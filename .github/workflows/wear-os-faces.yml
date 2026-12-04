@@ -1,0 +1,128 @@
+name: Build Wear OS watch faces
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+      - master
+    paths:
+      - "wearos/**"
+      - ".github/workflows/wear-os-faces.yml"
+
+permissions:
+  contents: read
+
+env:
+  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: "true"
+
+jobs:
+  build-watch-faces:
+    name: Build watch face APKs
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v5
+        with:
+          node-version: 22.x
+          cache: npm
+          cache-dependency-path: wearos/package-lock.json
+
+      - name: Set up Java
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - name: Install Android build tools
+        run: |
+          set -euo pipefail
+          SDKMANAGER="${ANDROID_HOME}/cmdline-tools/latest/bin/sdkmanager"
+          if [ ! -x "$SDKMANAGER" ]; then
+            SDKMANAGER="$(command -v sdkmanager)"
+          fi
+          set +o pipefail
+          yes | "$SDKMANAGER" --licenses >/dev/null
+          set -o pipefail
+          "$SDKMANAGER" --install "platforms;android-34" "build-tools;34.0.0"
+
+      - name: Install renderer
+        working-directory: wearos
+        run: npm ci
+
+      - name: Build and sign
+        working-directory: wearos
+        env:
+          WEAR_VERSION_CODE: ${{ github.run_number }}
+          # A dedicated key if one is set, otherwise the app's release key. Without either, each run makes
+          # a throwaway key and people must uninstall before updating, so set one before sharing widely.
+          WEAR_KEYSTORE_BASE64: ${{ secrets.WEAR_KEYSTORE_BASE64 || secrets.ANDROID_KEYSTORE_BASE64 }}
+          WEAR_KEYSTORE_PASSWORD: ${{ secrets.WEAR_KEYSTORE_PASSWORD || secrets.ANDROID_KEYSTORE_PASSWORD }}
+          WEAR_KEY_ALIAS: ${{ secrets.WEAR_KEY_ALIAS || secrets.ANDROID_KEY_ALIAS }}
+          WEAR_KEY_PASSWORD: ${{ secrets.WEAR_KEY_PASSWORD || secrets.ANDROID_KEY_PASSWORD }}
+        run: node build.mjs
+
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v6
+        with:
+          name: nepsis-wear-faces
+          path: wearos/dist/*.apk
+          if-no-files-found: error
+
+  publish-watch-faces:
+    name: Publish rolling watch face release
+    needs: build-watch-faces
+    runs-on: ubuntu-latest
+    if: github.event_name == 'workflow_dispatch' || github.ref == 'refs/heads/main' || github.ref == 'refs/heads/master'
+    permissions:
+      contents: write
+
+    steps:
+      - name: Download APK artifact
+        uses: actions/download-artifact@v7
+        with:
+          name: nepsis-wear-faces
+          path: release-files
+
+      - name: Publish rolling GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cat > release-notes.md <<'EOF'
+          ## Nepsis Shield watch faces for Wear OS
+
+          Two watch faces for Pixel Watch and other Wear OS 4+ watches, rebuilt whenever they change.
+
+          - St Michael: https://github.com/${{ github.repository }}/releases/download/wear-faces-latest/nepsis-st-michael.apk
+          - Orthodox Digital: https://github.com/${{ github.repository }}/releases/download/wear-faces-latest/nepsis-orthodox-digital.apk
+
+          Install with adb over Wireless debugging; the steps are on the Download page of the app.
+
+          Build details:
+          - Commit: ${{ github.sha }}
+          - Run: ${{ github.run_number }}
+          EOF
+
+          if gh release view wear-faces-latest --repo "${{ github.repository }}" >/dev/null 2>&1; then
+            gh release edit wear-faces-latest \
+              --repo "${{ github.repository }}" \
+              --title "Nepsis Shield watch faces (Wear OS)" \
+              --notes-file release-notes.md \
+              --prerelease
+          else
+            gh release create wear-faces-latest \
+              --repo "${{ github.repository }}" \
+              --title "Nepsis Shield watch faces (Wear OS)" \
+              --notes-file release-notes.md \
+              --prerelease
+          fi
+
+          gh release upload wear-faces-latest release-files/*.apk --repo "${{ github.repository }}" --clobber

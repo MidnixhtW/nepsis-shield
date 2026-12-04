@@ -35,3 +35,13 @@ test-results
 # TypeScript incremental build cache
 *.tsbuildinfo
 /narration-samples/
+
+# Wear OS watch faces: generated art, build output and signing keys stay out of git
+/wearos/.keys/
+*.keystore
+*.jks
+/wearos/faces/*/build/
+/wearos/faces/*/res/drawable-nodpi/
+/wearos/faces/*/res/raw/
+/wearos/faces/*/res/font/
+/wearos/faces/*/art/placements.json

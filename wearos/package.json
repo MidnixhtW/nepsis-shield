@@ -1,0 +1,14 @@
+{
+  "name": "nepsis-wear-faces",
+  "private": true,
+  "type": "module",
+  "description": "Nepsis Shield watch faces for Wear OS (Watch Face Format). Separate from the web app's dependencies.",
+  "scripts": {
+    "build": "node build.mjs",
+    "build:st-michael": "node build.mjs st-michael",
+    "build:orthodox-digital": "node build.mjs orthodox-digital"
+  },
+  "devDependencies": {
+    "@resvg/resvg-js": "^2.6.2"
+  }
+}

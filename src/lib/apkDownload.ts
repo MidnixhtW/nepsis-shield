@@ -146,6 +146,16 @@ export const APK_DOWNLOAD_HOST = APK_DOWNLOAD_URL.startsWith("https://")
   ? new URL(APK_DOWNLOAD_URL).hostname
   : "this site";
 
+/** Wear OS watch faces, published by .github/workflows/wear-os-faces.yml to a rolling release. */
+export const WEAR_FACES_RELEASE_TAG = "wear-faces-latest";
+
+export function buildWearFaceUrl(repository: string, fileName: string) {
+  const normalized = normalizeGitHubRepository(repository);
+  return normalized
+    ? `https://github.com/${normalized}/releases/download/${WEAR_FACES_RELEASE_TAG}/${fileName}`
+    : "";
+}
+
 export const AAB_DOWNLOAD_HOST = AAB_DOWNLOAD_URL.startsWith("https://")
   ? new URL(AAB_DOWNLOAD_URL).hostname
   : "this site";

@@ -13,6 +13,7 @@ import { ApkDownloadButton } from "@/components/app/ApkDownloadButton";
 import { OrthodoxCrossIcon } from "@/components/app/OrthodoxCrossIcon";
 import { PwaInstallCard } from "@/components/app/PwaInstallCard";
 import { ShareDistributionCard } from "@/components/app/ShareDistributionCard";
+import { WearOsFacesCard } from "@/components/app/WearOsFacesCard";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -158,6 +159,7 @@ export default function Download() {
         <PwaInstallCard />
         <QrDownloadCard qrCodeUrl={qrCodeUrl} installPageUrl={installPageUrl} />
         <ApkDownloadCard />
+        <WearOsFacesCard />
       </div>
 
       <div className="mt-4 grid gap-4 lg:grid-cols-2">

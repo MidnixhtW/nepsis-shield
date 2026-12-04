@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.nepsisshield.wear.orthodoxdigital"
+    android:versionCode="1"
+    android:versionName="1.0">
+  <uses-sdk android:minSdkVersion="33" android:targetSdkVersion="34" />
+  <uses-feature android:name="android.hardware.type.watch" />
+  <!-- Heart rate and steps -->
+  <uses-permission android:name="android.permission.BODY_SENSORS" />
+  <uses-permission android:name="android.permission.health.READ_HEART_RATE" />
+  <uses-permission android:name="android.permission.ACTIVITY_RECOGNITION" />
+  <application
+      android:label="@string/app_name"
+      android:icon="@drawable/preview"
+      android:hasCode="false">
+    <property
+        android:name="com.google.wear.watchface.format.version"
+        android:value="1" />
+  </application>
+</manifest>
