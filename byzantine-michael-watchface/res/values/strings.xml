@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="app_name">St Michael Byzantine</string>
+  <string name="cfg_western_pascha">Western Pascha date</string>
+  <string name="cfg_western_pascha_desc">Use the Western date of Pascha for movable feasts</string>
+</resources>
