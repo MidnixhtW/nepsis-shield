@@ -6,7 +6,8 @@ test("a first visit lands on the homepage, and Start opens setup", async ({ page
     sessionStorage.setItem("nepsis-shield:st-michael-intro-seen:historic-icon-v1", "true");
   });
   await page.goto("/");
-  await expect(page.getByRole("heading", { name: "Orthodox prayer for every day", level: 1 })).toBeVisible();
+  // Once the page runs, the opening h1 becomes today's icon and feast, and this line stays as the h2 below it.
+  await expect(page.getByRole("heading", { name: "Orthodox prayer for every day", level: 2 })).toBeVisible();
 
   await page.getByRole("link", { name: /Start now/ }).first().click();
   await expect(page).toHaveURL(/\/today$/);
