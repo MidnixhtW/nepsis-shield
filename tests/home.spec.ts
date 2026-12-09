@@ -6,7 +6,7 @@ test("a first visit lands on the homepage, and Start opens setup", async ({ page
     sessionStorage.setItem("nepsis-shield:st-michael-intro-seen:historic-icon-v1", "true");
   });
   await page.goto("/");
-  await expect(page.getByRole("heading", { name: "Orthodox prayer for every day" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Orthodox prayer for every day", level: 1 })).toBeVisible();
 
   await page.getByRole("link", { name: /Start now/ }).first().click();
   await expect(page).toHaveURL(/\/today$/);
@@ -20,9 +20,10 @@ test("someone who has set up their rule goes straight to Today", async ({ page }
   await page.goto("/");
   await expect(page).toHaveURL(/\/today$/);
 
-  // The 60-second reset is one tap from the header.
-  await page.getByRole("button", { name: "60-second reset" }).click();
-  const reset = page.getByRole("dialog");
+  // The 60-second reset is at the top of Help in the header.
+  await page.getByRole("button", { name: "Need help now" }).click();
+  await page.getByRole("dialog", { name: "Need help now?" }).getByRole("button", { name: "Start a 60-second reset" }).click();
+  const reset = page.getByRole("dialog").filter({ has: page.getByRole("button", { name: "Exit reset" }) });
   await expect(reset.getByRole("heading", { name: "Breathe" })).toBeVisible();
   await reset.getByRole("button", { name: "Exit reset" }).click();
   await expect(reset).toBeHidden();

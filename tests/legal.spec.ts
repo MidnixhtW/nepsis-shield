@@ -1,7 +1,7 @@
 import { expect, test } from "./fixtures";
 
-test("the policies are linked from every page's footer", async ({ page }) => {
-  await page.goto("/about");
+test("the policies are linked from Me and from each policy page's footer", async ({ page }) => {
+  await page.goto("/me");
   const policies = page.getByRole("navigation", { name: "Policies" }).last();
   await policies.getByRole("link", { name: "Terms of Use" }).click();
   await expect(page.getByRole("heading", { name: "Terms of Use", level: 1 })).toBeVisible();
@@ -20,7 +20,7 @@ test("the icon of the day and the install QR code come from the site itself", as
   await page.goto("/today");
   await expect(page.locator("#main-content")).toBeVisible();
   await page.goto("/download");
-  const qr = page.getByRole("img", { name: "QR code that opens the Nepsis Shield install page" });
+  const qr = page.getByRole("img", { name: "Code that opens the Nepsis Shield install page" });
   await expect(qr).toHaveAttribute("src", "/install-qr.svg");
   await expect.poll(() => qr.evaluate((image: HTMLImageElement) => image.naturalWidth)).toBeGreaterThan(0);
   expect(outside).toEqual([]);

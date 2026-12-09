@@ -69,5 +69,9 @@ test("Today shows a word from the Fathers", async ({ page }) => {
   await page.goto("/today");
   const card = page.getByRole("region", { name: "A word from the Fathers" });
   await expect(card).toBeVisible();
+  // Below 1024px Today folds the saying (TodayFold), so on a phone open it before reading the source line.
+  if ((page.viewportSize()?.width ?? 1280) < 1024) {
+    await card.getByRole("button", { name: /A word from the Fathers/ }).click();
+  }
   await expect(card.getByText(/Sayings of the Holy Fathers, tr\. E\. A\. Wallis Budge/)).toBeVisible();
 });

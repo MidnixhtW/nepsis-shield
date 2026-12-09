@@ -28,7 +28,10 @@ test("the Reader setting plays recorded prayers in the chosen voice", async ({ p
 
 test("the full-screen prayer offers a reader choice", async ({ page }) => {
   await page.goto("/pray?tab=daily&begin=morning");
-  const reader = page.getByRole("dialog").getByRole("combobox", { name: "Reader" });
+  // The voice choice is folded under Sound in the session header.
+  const session = page.getByRole("dialog");
+  await session.getByRole("button", { name: "Sound" }).click();
+  const reader = session.getByRole("combobox", { name: "Voice reading aloud" });
   await expect(reader).toHaveValue("abba");
   await reader.selectOption("maria");
   await page.goto("/settings#reader");

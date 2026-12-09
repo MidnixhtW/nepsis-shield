@@ -18,5 +18,7 @@ test("during the fast, today's day can be marked kept and stays kept", async ({ 
   await expect(page.getByRole("button", { name: "Kept today" })).toBeVisible();
   await page.reload();
   await expect(page.getByRole("button", { name: "Kept today" })).toBeVisible();
-  await expect(page.getByText("1 of 40 days kept", { exact: false })).toBeVisible();
+  // Today's day is marked kept in the whole journey, with no running score.
+  await page.getByRole("button", { name: "See the whole journey" }).click();
+  await expect(page.locator('section[aria-labelledby="season-journey-title"] li[aria-current="date"] [aria-label="Kept"]')).toBeVisible();
 });
