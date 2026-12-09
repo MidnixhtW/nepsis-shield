@@ -11,7 +11,7 @@ test("Me holds the prayer log and Settings, and the header menu holds search and
   await page.getByRole("button", { name: "Open menu" }).click();
   const menu = page.getByRole("dialog");
   await expect(menu.getByRole("searchbox", { name: "Go to a part of the app" })).toBeVisible();
-  await expect(menu.getByRole("button", { name: /Theme: Church Year/ })).toBeVisible();
+  await expect(menu.getByRole("button", { name: /^Theme: / })).toBeVisible();
 });
 
 test("More under When it's hard on Today opens the Help panel", async ({ page }) => {

@@ -18,7 +18,7 @@ test("the length chosen in the prayer is the one Today names and begins", async 
   await expect(page.getByText(/The Watch rule, about a minute\./)).toBeVisible();
   await page.getByRole("link", { name: /^Begin/ }).click();
   const dialog = page.getByRole("dialog");
-  await expect(dialog.getByText(/Watch rule, 1 \//)).toBeVisible();
+  await expect(dialog.getByText(/Watch rule, part 1 of/)).toBeVisible();
   await expect(dialog.getByText(/Holy God, Holy Mighty, Holy Immortal/).first()).toBeVisible({ timeout: 10_000 }).catch(() => {});
 });
 
@@ -36,15 +36,20 @@ test("the Watchfulness Log counts days a rule was kept, privately", async ({ pag
     localStorage.setItem("daily_rhythm:v1", JSON.stringify({ __wrapped: 1, v: { records, intentions: [], favoritePrayerIds: [], customRuleSteps: [] }, ts: Date.now() }));
   });
   await page.goto("/me");
-  const log = page.getByRole("region", { name: /Prayer log/ });
-  await expect(log).toContainText("3 days in a row");
-  await expect(log).toContainText("3 in 12 weeks");
+  // Me says how many days this week a rule was prayed, with no streak to keep.
+  const log = page.getByRole("region", { name: "This week" });
+  await expect(log).toContainText("You prayed on 3 days this week.");
 });
 
 test("Watchfulness mode turns the screen black and counts taps anywhere", async ({ page }) => {
   await page.goto("/pray?tab=counter");
-  await page.getByRole("group", { name: "Pulse every" }).getByRole("radio", { name: "10", exact: true }).click();
-  await page.getByRole("button", { name: "Begin in the dark" }).click();
+  // The marker choice lives in Rope settings.
+  await page.getByRole("button", { name: "Rope settings" }).click();
+  const settings = page.getByRole("dialog", { name: "Rope settings" });
+  await settings.getByRole("group", { name: "Marker every" }).getByRole("radio", { name: "10", exact: true }).click();
+  await page.keyboard.press("Escape");
+  await expect(settings).toHaveCount(0);
+  await page.getByRole("button", { name: "Pray in the dark" }).click();
   const rope = page.getByRole("button", { name: /Prayer rope, dark mode/ });
   await expect(rope).toHaveCSS("background-color", "rgb(0, 0, 0)");
   await rope.click({ position: { x: 40, y: 300 } });
@@ -56,8 +61,12 @@ test("Watchfulness mode turns the screen black and counts taps anywhere", async 
 
 test("the prayer rope counts knots pulled past the line, and waits at a marker when asked", async ({ page }) => {
   await page.goto("/pray?tab=counter");
-  await page.getByRole("group", { name: "Pulse every" }).getByRole("radio", { name: "10", exact: true }).click();
-  await page.getByRole("switch", { name: "Pause at each marker" }).click();
+  await page.getByRole("button", { name: "Rope settings" }).click();
+  const settings = page.getByRole("dialog", { name: "Rope settings" });
+  await settings.getByRole("group", { name: "Marker every" }).getByRole("radio", { name: "10", exact: true }).click();
+  await settings.getByRole("switch", { name: "Pause at each marker" }).click();
+  await page.keyboard.press("Escape");
+  await expect(settings).toHaveCount(0);
   await page.getByRole("radiogroup", { name: "How to count" }).getByRole("radio", { name: "Pull the rope" }).click();
   const rope = page.getByRole("button", { name: /^Prayer rope, 0 knots/ });
   // Three knots' worth of pull, in small steps as a thumb moves.

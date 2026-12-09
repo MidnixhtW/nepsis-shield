@@ -2,7 +2,7 @@ import { expect, test } from "./fixtures";
 
 test("the Rosary steps bead by bead through a decade", async ({ page }) => {
   await page.goto("/pray?tab=rosary");
-  await expect(page.getByText("Added with Western Rite Orthodoxy in mind.")).toBeVisible();
+  await expect(page.getByText(/Prayed in Western Rite Orthodox parishes/)).toBeVisible();
 
   await page.getByRole("radio", { name: "Sorrowful" }).click();
   await expect(page.getByText(/prayed on Tuesday and Friday/)).toBeVisible();

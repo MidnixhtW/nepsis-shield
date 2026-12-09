@@ -8,6 +8,8 @@ test("setup accepts several needs and a rule version that can be changed later",
   const onboarding = page.getByRole("dialog");
 
   await onboarding.getByRole("button", { name: "Continue" }).click(); // welcome
+  await onboarding.getByRole("radio", { name: /^Orthodox/ }).click();
+  await onboarding.getByRole("button", { name: "Continue" }).click(); // how do you pray
   await onboarding.getByRole("button", { name: /Old Calendar/ }).click();
   await onboarding.getByRole("button", { name: "Continue" }).click(); // calling and calendar
 
