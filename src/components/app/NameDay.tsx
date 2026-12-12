@@ -1,3 +1,4 @@
+import type { CalendarMode } from "@/lib/settings";
 import { useEffect, useMemo, useState, type FormEvent } from "react";
 import { format } from "date-fns";
 import { BellRing, ExternalLink, Sparkles } from "lucide-react";
@@ -19,7 +20,7 @@ import { WESTERN_SAINTS } from "@/content/westernSaints";
 /** True once native name-day reminders are on, so Today can roll them forward each year. */
 const NATIVE_KEY = "nameday:native-reminders";
 
-function nameDayReminder(patron: PatronSaint, calendar: "gregorian" | "julian") {
+function nameDayReminder(patron: PatronSaint, calendar: CalendarMode) {
   const date = nextNameDay(patron, new Date(), calendar);
   const at = addDays(date, -1);
   at.setHours(19, 0, 0, 0);

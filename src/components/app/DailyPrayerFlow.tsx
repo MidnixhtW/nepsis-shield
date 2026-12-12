@@ -209,11 +209,11 @@ export function DailyPrayerFlow() {
   }, []);
   // Names from the Names tab are prayed just before the closing prayer.
   const steps = useMemo(() => {
-    const built = buildFlow(time, mode, { humility });
+    const built = buildFlow(time, mode, { humility, day: today, calendar: settings.calendarMode });
     const flow = mode === "standard" || mode === "long" ? withSilence(built) : built;
     const remember = commemorationStep(names);
     return remember ? [...flow.slice(0, -1), remember, flow[flow.length - 1]] : flow;
-  }, [time, mode, names, humility]);
+  }, [time, mode, names, humility, today, settings.calendarMode]);
   const progressKey = `${format(today, "yyyy-MM-dd")}:${time}:${mode}${humility && time === "morning" ? ":humility" : ""}`;
   // An intention for this prayer: a name from the prayer list (whose lamp is lit at the end) or a few words.
   const [intention, setIntention] = useState<Intention>(null);

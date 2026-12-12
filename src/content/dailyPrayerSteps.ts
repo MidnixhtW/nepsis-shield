@@ -1,5 +1,6 @@
 // The daily prayer offices: each time of day and rule length as a list of steps.
 import { litanyOfHumility } from "@/content/litanyOfHumility";
+import { daysBetween, paschaFor, type ChurchCalendar } from "@/lib/fastingSeasons";
 
 export type PrayerTime = "morning" | "evening" | "night";
 
@@ -313,7 +314,12 @@ export function knownPrayerMode(mode: unknown): PrayerMode | undefined {
   return mode === "short" || mode === "standard" || mode === "long" || mode === "seraphim" || mode === "watch" ? mode : undefined;
 }
 
-export type FlowExtras = { humility?: boolean };
+export type FlowExtras = {
+  humility?: boolean;
+  /** The day being prayed and its calendar, so the Paschal season can change the opening. */
+  day?: Date;
+  calendar?: ChurchCalendar;
+};
 
 /** Read the saved extras (set in the prayer's options), so every screen that sizes a prayer agrees with the reader. */
 export function savedFlowExtras(saved: { humility?: unknown } | undefined): FlowExtras {
@@ -330,8 +336,23 @@ function baseFlow(time: PrayerTime, mode: PrayerMode) {
   return [shortFlows[time][0], ...standardExtras[time], ...longExtras[time], ...shortFlows[time].slice(1)];
 }
 
+const paschalTroparion: PrayerStep = {
+  title: "Christ is risen",
+  body: ["Christ is risen from the dead, trampling down death by death, and upon those in the tombs bestowing life. (3x)"],
+};
+
+/** From Pascha to its Leave-taking the troparion of Pascha is said in place of "O Heavenly King"; from the Ascension
+ *  until Pentecost "O Heavenly King" is left out. */
+function forTheSeason(flow: PrayerStep[], day: Date | undefined, calendar: ChurchCalendar | undefined) {
+  if (!day || !calendar) return flow;
+  const fromPascha = daysBetween(paschaFor(day.getFullYear(), calendar), day);
+  if (fromPascha < 0 || fromPascha > 48) return flow;
+  const swap = fromPascha <= 38 ? paschalTroparion : null;
+  return flow.flatMap((step) => (step.title === "O Heavenly King" ? (swap ? [swap] : []) : [step]));
+}
+
 export function buildFlow(time: PrayerTime, mode: PrayerMode, extras: FlowExtras = {}) {
-  const flow = baseFlow(time, mode);
+  const flow = forTheSeason(baseFlow(time, mode), extras.day, extras.calendar);
   // The Litany of Humility, when chosen, comes in morning prayers just before the closing prayers. The two short
   // rules (St. Seraphim's and the Watch) stay as they were given.
   if (!extras.humility || time !== "morning" || mode === "seraphim" || mode === "watch") return flow;

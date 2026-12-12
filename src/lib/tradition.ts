@@ -1,5 +1,5 @@
 import type { AppSettings, Jurisdiction } from "@/lib/settings";
-import { addDays, dateOnly, daysBetween, fixedDate, orthodoxPascha, type ChurchCalendar } from "@/lib/fastingSeasons";
+import { addDays, dateOnly, daysBetween, fixedDate, paschaFor, type ChurchCalendar } from "@/lib/fastingSeasons";
 import { getStoredItem, setStoredItem } from "@/lib/deviceStorage";
 
 // How the person prays. One answer sets the jurisdiction, the Western Rite switch and the calendar, so the
@@ -22,19 +22,23 @@ export function isEasternCatholic(tradition: Tradition) {
 
 export function traditionPatch(tradition: Tradition, current: AppSettings): Partial<AppSettings> {
   const orthodoxJurisdiction = ORTHODOX_JURISDICTIONS.includes(current.jurisdiction) ? current.jurisdiction : "oca";
+  // Orthodox parishes all keep the Orthodox Pascha, whichever calendar they use for fixed feasts.
+  const orthodoxCalendar = current.calendarMode === "western" ? "gregorian" : current.calendarMode;
   switch (tradition) {
     case "orthodox":
-      return { jurisdiction: orthodoxJurisdiction, westernRite: false };
+      return { jurisdiction: orthodoxJurisdiction, westernRite: false, calendarMode: orthodoxCalendar };
     case "western-rite":
       // Western Rite parishes are in the Antiochian Archdiocese and ROCOR.
       return {
         jurisdiction: current.jurisdiction === "rocor" ? "rocor" : "antiochian",
         westernRite: true,
+        calendarMode: orthodoxCalendar,
       };
+    // Most Melkite and Ruthenian parishes in the Americas keep Easter with Rome. Settings can change it.
     case "melkite":
-      return { jurisdiction: "melkite", westernRite: false, calendarMode: "gregorian" };
+      return { jurisdiction: "melkite", westernRite: false, calendarMode: "western" };
     case "byzantine-catholic":
-      return { jurisdiction: "ruthenian", westernRite: false, calendarMode: "gregorian" };
+      return { jurisdiction: "ruthenian", westernRite: false, calendarMode: "western" };
   }
 }
 
@@ -140,7 +144,7 @@ export function westernSeason(day: Date, calendar: ChurchCalendar): WesternSeaso
   // On the Old Calendar, Christmas falls on January 7, so early January can still be Advent.
   const lastChristmas = fixedDate(year - 1, 12, 25, calendar);
   const epiphany = fixedDate(year, 1, 6, calendar);
-  const pascha = orthodoxPascha(year);
+  const pascha = paschaFor(year, calendar);
   const p = daysBetween(pascha, today);
 
   if (today < lastChristmas) {

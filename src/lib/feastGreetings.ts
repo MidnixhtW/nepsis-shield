@@ -1,13 +1,13 @@
 // The traditional greetings exchanged on the great feasts, for the days they are used.
 // Kept free of app imports so it can be tested directly.
-import { churchDate, daysBetween, orthodoxPascha, type ChurchCalendar } from "./fastingSeasons";
+import { churchDate, daysBetween, paschaFor, type ChurchCalendar } from "./fastingSeasons";
 
 export type FeastGreeting = { feast: string; greeting: string; response: string };
 
 const PASCHA: Omit<FeastGreeting, "feast"> = { greeting: "Christ is risen!", response: "Indeed He is risen!" };
 
 export function feastGreeting(day: Date, calendar: ChurchCalendar): FeastGreeting | null {
-  const fromPascha = daysBetween(orthodoxPascha(day.getFullYear()), day);
+  const fromPascha = daysBetween(paschaFor(day.getFullYear(), calendar), day);
   // The Paschal greeting is used from Pascha through the Leave-taking (day 38).
   if (fromPascha === 0) return { feast: "Pascha", ...PASCHA };
   if (fromPascha > 0 && fromPascha <= 38) return { feast: "Paschal season", ...PASCHA };

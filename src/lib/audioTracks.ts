@@ -1,3 +1,4 @@
+import { getSettings } from "@/lib/settings";
 import { buildFlow, savedFlowExtras, type PrayerTime } from "@/content/dailyPrayerSteps";
 import { getStoredItem } from "@/lib/deviceStorage";
 import { clipUrl, getReader, READERS } from "@/lib/narration";
@@ -52,7 +53,11 @@ const PRAYER_TITLES: Record<PrayerTime, string> = {
 // Steps that have no recording yet are left out, so the prayer never falls silent mid-way.
 function prayerTrack(time: PrayerTime): AudioTrack | null {
   const reader = getReader();
-  const steps = buildFlow(time, savedPrayerMode(), savedFlowExtras(getStoredItem<{ humility?: boolean }>(PRAYER_PREFS_KEY)));
+  const steps = buildFlow(time, savedPrayerMode(), {
+    ...savedFlowExtras(getStoredItem<{ humility?: boolean }>(PRAYER_PREFS_KEY)),
+    day: new Date(),
+    calendar: getSettings().calendarMode,
+  });
   const segments = steps
     .map((step) => ({ url: clipUrl(reader === "device" ? "abba" : reader, step.body), title: step.title, lines: step.body }))
     .filter((segment): segment is AudioSegment => !!segment.url);

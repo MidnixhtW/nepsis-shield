@@ -1,6 +1,7 @@
 import { fetchJsonCached } from "@/lib/privacyFetch";
 import { readOfflineDay, saveOfflineDay } from "@/lib/offlineDays";
 import type { CalendarMode } from "@/lib/settings";
+import { orthocalCalendar } from "@/lib/fastingSeasons";
 
 export type OrthocalPassage = {
   book?: string;
@@ -78,7 +79,7 @@ export function buildOrthocalApiUrl(date: Date, mode: CalendarMode) {
   const yyyy = date.getFullYear();
   const m = date.getMonth() + 1;
   const d = date.getDate();
-  return `https://orthocal.info/api/${mode}/${yyyy}/${m}/${d}/`;
+  return `https://orthocal.info/api/${orthocalCalendar(mode)}/${yyyy}/${m}/${d}/`;
 }
 
 function isEpistle(r?: OrthocalReading) {

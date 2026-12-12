@@ -46,7 +46,7 @@ import {
 } from "@/lib/responderMode";
 import { cn } from "@/lib/utils";
 
-const calendarModes = ["gregorian", "julian"] as const;
+const calendarModes = ["gregorian", "julian", "western"] as const;
 const jurisdictions = ["oca", "goarch", "antiochian", "rocor", "melkite", "ruthenian"] as const;
 const languages = ["en", "el", "ru", "ar"] as const;
 
@@ -195,7 +195,7 @@ export default function Settings() {
           <div className="flex items-start justify-between gap-3">
             <div>
               <h2 className="text-base font-semibold tracking-tight">Calendar</h2>
-              <p id="calendar-mode-help" className="mt-1 text-sm text-muted-foreground">Choose New Calendar (Gregorian) or Old Calendar (Julian).</p>
+              <p id="calendar-mode-help" className="mt-1 text-sm text-muted-foreground">Keep the calendar your parish keeps. If you are not sure, ask.</p>
             </div>
             <CalendarDays className="h-5 w-5 text-muted-foreground" />
           </div>
@@ -207,8 +207,9 @@ export default function Settings() {
                 <SelectValue placeholder="Choose calendar" />
               </SelectTrigger>
               <SelectContent>
-                <SelectItem value="gregorian">New Calendar (Gregorian)</SelectItem>
+                <SelectItem value="gregorian">New Calendar, Orthodox Pascha</SelectItem>
                 <SelectItem value="julian">Old Calendar (Julian)</SelectItem>
+                <SelectItem value="western">New Calendar, Pascha with Rome</SelectItem>
               </SelectContent>
             </Select>
           </div>

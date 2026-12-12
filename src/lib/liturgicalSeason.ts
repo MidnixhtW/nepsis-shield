@@ -1,6 +1,6 @@
 // Which liturgical color season a day falls in, for the Church Year theme.
 // Kept free of app imports so it can be tested directly.
-import { churchDate, daysBetween, orthodoxPascha, type ChurchCalendar } from "./fastingSeasons";
+import { churchDate, daysBetween, paschaFor, type ChurchCalendar } from "./fastingSeasons";
 
 export type LiturgicalSeason = "ordinary" | "lent" | "pascha" | "pentecost" | "theotokos" | "nativity-fast" | "nativity";
 
@@ -12,7 +12,7 @@ export function liturgicalSeason(day: Date, calendar: ChurchCalendar): Liturgica
   // The Annunciation keeps its blue even when it falls in Lent.
   if (month === 3 && date === 25) return "theotokos";
 
-  const fromPascha = daysBetween(orthodoxPascha(day.getFullYear()), day);
+  const fromPascha = daysBetween(paschaFor(day.getFullYear(), calendar), day);
   if (fromPascha >= -48 && fromPascha < 0) return "lent";
   if (fromPascha >= 0 && fromPascha < 49) return "pascha";
   if (fromPascha >= 49 && fromPascha <= 56) return "pentecost";

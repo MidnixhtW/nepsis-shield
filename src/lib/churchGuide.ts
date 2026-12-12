@@ -3,7 +3,7 @@
 // sitemap lists them, so people searching for "Nativity Fast 2026" or "prayer to St Nicholas" find the app.
 import { GREAT_FEASTS, type GreatFeast } from "@/content/greatFeasts";
 import { nameDaySaints } from "@/content/nameDaySaints";
-import { addDays, dateOnly, fixedDate, orthodoxPascha, seasonsForYear, type ChurchCalendar, type SeasonId } from "@/lib/fastingSeasons";
+import { addDays, dateOnly, fixedDate, paschaFor, seasonsForYear, type ChurchCalendar, type SeasonId } from "@/lib/fastingSeasons";
 import { patronNeeds } from "@/lib/patronSaints";
 
 export type GuideKind = "feast" | "fast" | "saint" | "hub";
@@ -26,7 +26,7 @@ export function slugify(text: string) {
 /** The civil date of a feast in a given year (its Church year for fixed feasts). */
 export function feastDate(feast: GreatFeast, year: number, calendar: ChurchCalendar) {
   if (feast.fixed) return fixedDate(year, feast.fixed.month, feast.fixed.day, calendar);
-  return addDays(orthodoxPascha(year), feast.fromPascha ?? 0);
+  return addDays(paschaFor(year, calendar), feast.fromPascha ?? 0);
 }
 
 /** The next time a feast is kept on or after `from`, on the given calendar. */

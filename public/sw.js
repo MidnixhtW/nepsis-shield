@@ -141,7 +141,7 @@ async function refillOfflineDays() {
     const existing = await idb(db, "days", "readonly", (s) => s.get(key));
     if (existing && Date.now() - existing.savedAt < REFRESH_AFTER_MS) continue;
     try {
-      const url = `https://orthocal.info/api/${mode}/${date.getFullYear()}/${date.getMonth() + 1}/${date.getDate()}/`;
+      const url = `https://orthocal.info/api/${mode === "julian" ? "julian" : "gregorian"}/${date.getFullYear()}/${date.getMonth() + 1}/${date.getDate()}/`;
       const response = await fetch(url, { referrerPolicy: "no-referrer" });
       if (!response.ok) continue;
       const day = await response.json();

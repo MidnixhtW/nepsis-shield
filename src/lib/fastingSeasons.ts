@@ -3,7 +3,9 @@
 // which both calendars share; fixed-date fasts shift by 13 days for Old Calendar users (1900-2099).
 // Kept free of app imports so it can be tested directly.
 
-export type ChurchCalendar = "gregorian" | "julian";
+/** "western" keeps New Calendar fixed feasts with the Gregorian (Western) Pascha, as most Melkite and Ruthenian
+ *  parishes in the Americas do. */
+export type ChurchCalendar = "gregorian" | "julian" | "western";
 
 export type SeasonId = "great-lent" | "holy-week" | "paschal" | "apostles-fast" | "dormition-fast" | "nativity-fast";
 
@@ -59,6 +61,35 @@ export function orthodoxPascha(year: number) {
   const month = Math.floor((d + e + 114) / 31);
   const day = ((d + e + 114) % 31) + 1;
   return addDays(new Date(year, month - 1, day), OLD_CALENDAR_OFFSET);
+}
+
+/** Western (Gregorian) Easter, via the anonymous Gregorian computus. */
+export function westernPascha(year: number) {
+  const a = year % 19;
+  const b = Math.floor(year / 100);
+  const c = year % 100;
+  const d = Math.floor(b / 4);
+  const e = b % 4;
+  const f = Math.floor((b + 8) / 25);
+  const g = Math.floor((b - f + 1) / 3);
+  const h = (19 * a + b - d - g + 15) % 30;
+  const i = Math.floor(c / 4);
+  const k = c % 4;
+  const l = (32 + 2 * e + 2 * i - h - k) % 7;
+  const m = Math.floor((a + 11 * h + 22 * l) / 451);
+  const month = Math.floor((h + l - 7 * m + 114) / 31);
+  const day = ((h + l - 7 * m + 114) % 31) + 1;
+  return new Date(year, month - 1, day);
+}
+
+/** Pascha for the chosen reckoning. */
+export function paschaFor(year: number, calendar: ChurchCalendar) {
+  return calendar === "western" ? westernPascha(year) : orthodoxPascha(year);
+}
+
+/** The orthocal.info calendar to read: it only knows the Orthodox New and Old Calendars. */
+export function orthocalCalendar(calendar: ChurchCalendar): "gregorian" | "julian" {
+  return calendar === "julian" ? "julian" : "gregorian";
 }
 
 /** A fixed church date (e.g. Nov 15) as a civil date under the chosen calendar. */
@@ -118,7 +149,7 @@ function instance(id: SeasonId, start: Date, end: Date): SeasonInstance {
 
 /** All seasons that start in a given civil year (the Old Calendar Nativity Fast may end in the next year). */
 export function seasonsForYear(year: number, calendar: ChurchCalendar): SeasonInstance[] {
-  const pascha = orthodoxPascha(year);
+  const pascha = paschaFor(year, calendar);
   const seasons = [
     instance("great-lent", addDays(pascha, -48), addDays(pascha, -9)),
     instance("holy-week", addDays(pascha, -8), addDays(pascha, -1)),
