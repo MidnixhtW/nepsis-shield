@@ -1,3 +1,4 @@
+import { timerDoneHaptic } from "@/lib/haptics";
 import { useEffect, useRef, useState } from "react";
 import { AlarmClock, Pause, Play, RotateCcw } from "lucide-react";
 import { Card } from "@/components/ui/card";
@@ -35,7 +36,7 @@ export function StillnessTimer() {
       if (next === 0) {
         window.clearInterval(id);
         setRunning(false);
-        if (navigator.vibrate) navigator.vibrate(200);
+        timerDoneHaptic();
         toast.success("Time is up. Glory to God for all things.");
       }
     }, 250);

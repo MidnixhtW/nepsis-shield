@@ -1,7 +1,7 @@
 // After `vite build`: writes dist/<page>.html for each public page, with that page's title, description and canonical
 // link, and its text already rendered, so crawlers and link previews that skip JavaScript see the real page.
 // The app still starts as usual on top of it. Run by `npm run build`.
-import { mkdir, readFile, rm, writeFile } from "node:fs/promises";
+import { mkdir, readdir, readFile, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { build } from "vite";
@@ -86,5 +86,10 @@ await writeFile(
 const pkg = JSON.parse(await readFile(path.join(root, "package.json"), "utf8"));
 await writeFile(path.join(dist, "version.json"), `${JSON.stringify({ version: pkg.version })}\n`);
 
+// Every script and style the build made, so the service worker can keep screens the person never opened
+// (Saints, About, a saint's page) for the day there is no signal. Fonts load with the CSS and are cached as used.
+const assets = (await readdir(path.join(dist, "assets"))).filter((name) => /\.(js|css)$/.test(name)).map((name) => `/assets/${name}`);
+await writeFile(path.join(dist, "asset-list.json"), `${JSON.stringify(assets)}\n`);
+
 await rm(serverOut, { recursive: true, force: true });
-console.log(`prerender: wrote ${written} pages, sitemap.xml and version.json`);
+console.log(`prerender: wrote ${written} pages, sitemap.xml, version.json and asset-list.json`);
