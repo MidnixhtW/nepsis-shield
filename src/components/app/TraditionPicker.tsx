@@ -1,5 +1,5 @@
 import { Check } from "lucide-react";
-import { toast } from "@/hooks/use-toast";
+import { toast } from "sonner";
 import { useSettings } from "@/hooks/useSettings";
 import { choiceHaptic } from "@/lib/haptics";
 import { cn } from "@/lib/utils";
@@ -26,7 +26,7 @@ export function TraditionPicker({ onChosen, quiet = false }: { onChosen?: (tradi
                 choiceHaptic();
                 updateSettings(traditionPatch(option.id, settings));
                 markTraditionChosen();
-                if (!selected && !quiet) toast({ title: `Set to ${option.title}`, description: "You can change this anytime in Settings." });
+                if (!selected && !quiet) toast(`Set to ${option.title}`, { description: "You can change this anytime in Settings." });
                 onChosen?.(option.id);
               }}
               className="flex min-h-14 w-full items-center gap-3 py-3 text-left transition-colors active:bg-muted/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"

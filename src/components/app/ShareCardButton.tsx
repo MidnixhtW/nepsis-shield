@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Share2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { shareCard, type ShareCardInput } from "@/lib/shareCard";
-import { showError, showSuccess } from "@/utils/toast";
+import { toast } from "sonner";
 
 // "Share" makes a story-sized image of this card and opens the share sheet (or saves the image).
 export function ShareCardButton({ card, fileName, label = "Share" }: { card: ShareCardInput; fileName: string; label?: string }) {
@@ -12,9 +12,9 @@ export function ShareCardButton({ card, fileName, label = "Share" }: { card: Sha
     setBusy(true);
     try {
       const result = await shareCard(card, fileName);
-      if (result === "saved") showSuccess("Image saved. Post it to your story or send it to a friend.");
+      if (result === "saved") toast.success("Image saved. Post it to your story or send it to a friend.");
     } catch (error) {
-      if ((error as Error)?.name !== "AbortError") showError("Couldn't make the image. Please try again.");
+      if ((error as Error)?.name !== "AbortError") toast.error("Couldn't make the image. Please try again.");
     } finally {
       setBusy(false);
     }

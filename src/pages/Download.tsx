@@ -7,7 +7,7 @@ import { clearInstallPrompt, isStandalone, subscribeToInstallPrompt, type Before
 import { LOOK_AROUND_STATE } from "@/lib/appEvents";
 import { APK_DOWNLOAD_IS_DIRECT, APK_DOWNLOAD_URL } from "@/lib/apkDownload";
 import { INSTALL_PAGE_URL } from "@/lib/publicSite";
-import { showSuccess } from "@/utils/toast";
+import { toast } from "sonner";
 
 type Device = "iphone" | "android" | "desktop";
 
@@ -56,7 +56,7 @@ export default function Download() {
     await prompt.prompt();
     const choice = await prompt.userChoice;
     clearInstallPrompt();
-    if (choice.outcome === "accepted") showSuccess("Installing Nepsis Shield.");
+    if (choice.outcome === "accepted") toast.success("Installing Nepsis Shield.");
   }
 
   const actionLabel = prompt ? "Install Nepsis Shield" : device === "desktop" ? "Install on this computer" : "Add to Home Screen";
@@ -69,7 +69,7 @@ export default function Download() {
         return;
       }
       await navigator.clipboard.writeText(INSTALL_PAGE_URL);
-      showSuccess("Link copied.");
+      toast.success("Link copied.");
     } catch {
       // Closing the share sheet is not an error.
     }

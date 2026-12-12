@@ -46,7 +46,7 @@ import {
   removeStoredItem,
   setStoredItem,
 } from "@/lib/deviceStorage";
-import { showError, showSuccess } from "@/utils/toast";
+import { toast } from "sonner";
 import { fetchJsonCached } from "@/lib/privacyFetch";
 import { fetchBollsChapter, resolveBollsBookId } from "@/lib/bible/bolls";
 import { cn } from "@/lib/utils";
@@ -345,9 +345,9 @@ export function OrthodoxBible() {
   async function copyText(text: string) {
     try {
       await navigator.clipboard.writeText(text);
-      showSuccess("Copied to clipboard.");
+      toast.success("Copied to clipboard.");
     } catch {
-      showError("Couldn't copy.");
+      toast.error("Couldn't copy.");
     }
   }
 
@@ -380,9 +380,9 @@ export function OrthodoxBible() {
       url.pathname = "/read";
       url.searchParams.set("read", "bible");
       await navigator.clipboard.writeText(url.toString());
-      showSuccess("Link copied.");
+      toast.success("Link copied.");
     } catch {
-      showError("Couldn't copy link.");
+      toast.error("Couldn't copy link.");
     }
   }
 

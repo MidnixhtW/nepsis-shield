@@ -1,7 +1,6 @@
 import { fetchJsonCached } from "@/lib/privacyFetch";
 import { readOfflineDay, saveOfflineDay } from "@/lib/offlineDays";
 import type { CalendarMode } from "@/lib/settings";
-import { getDailyFastingRule } from "@/lib/fastingRules";
 
 export type OrthocalPassage = {
   book?: string;
@@ -162,7 +161,6 @@ export async function fetchDailyData(date: Date, mode: CalendarMode = "gregorian
   const fastingDesc = day.fast_level_desc?.trim() || "No fast";
   // Orthocal can attach an allowance ("Fish, Wine and Oil are Allowed") to non-fasting days; it only means something during a fast.
   const fastingException = fastingLevel > 0 ? day.fast_exception_desc?.trim() || undefined : undefined;
-  const fallbackFastingRule = getDailyFastingRule(date);
 
   const toneValue = typeof day.tone === "number" ? day.tone : undefined;
   const toneDesc = day.tone_desc?.trim() || undefined;
@@ -173,7 +171,7 @@ export async function fetchDailyData(date: Date, mode: CalendarMode = "gregorian
     cache,
     fasting: {
       level: fastingLevel,
-      description: fastingDesc === "No fast" ? fallbackFastingRule.description : fastingDesc,
+      description: fastingDesc,
       exception: fastingException,
     },
     // Orthocal lists the day's main commemorations under `feasts`, so lead with them.

@@ -6,7 +6,7 @@ import { Card } from "@/components/ui/card";
 import { BACKGROUNDS, GLOSSARY, JOURNEY_STAGES } from "@/content/becomingOrthodox";
 import { getStoredItem, setStoredItem } from "@/lib/deviceStorage";
 import { cn } from "@/lib/utils";
-import { showError, showSuccess } from "@/utils/toast";
+import { toast } from "sonner";
 
 const KEY = "journey:becoming-orthodox:v1";
 
@@ -46,10 +46,10 @@ export function BecomingOrthodox() {
       if (navigator.share) await navigator.share({ title: "My journey into Orthodoxy", text });
       else {
         await navigator.clipboard.writeText(text);
-        showSuccess("Copied. Paste it in a message to your sponsor or priest.");
+        toast.success("Copied. Paste it in a message to your sponsor or priest.");
       }
     } catch (error) {
-      if ((error as Error)?.name !== "AbortError") showError("Couldn't share. Please try again.");
+      if ((error as Error)?.name !== "AbortError") toast.error("Couldn't share. Please try again.");
     }
   }
 

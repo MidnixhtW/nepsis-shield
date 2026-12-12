@@ -14,7 +14,7 @@ import {
   type GroupView,
   type SavedGroup,
 } from "@/lib/prayerGroups";
-import { showError, showSuccess } from "@/utils/toast";
+import { toast } from "sonner";
 
 // A prayer partner is a prayer group of two, named so both phones recognise it. It uses the same private link,
 // first names only, and the same three-day "prayed today" marks as any group.
@@ -31,10 +31,10 @@ async function sendInvite(group: SavedGroup) {
     if (navigator.share) await navigator.share({ title: "Pray with me", text, url });
     else {
       await navigator.clipboard.writeText(`${text} ${url}`);
-      showSuccess("Invite copied. Send it to your friend.");
+      toast.success("Invite copied. Send it to your friend.");
     }
   } catch (error) {
-    if ((error as Error)?.name !== "AbortError") showError("Couldn't share the invite.");
+    if ((error as Error)?.name !== "AbortError") toast.error("Couldn't share the invite.");
   }
 }
 
@@ -61,9 +61,9 @@ function PartnerRow({ group }: { group: SavedGroup }) {
     try {
       await markPrayed(group);
       await load();
-      showSuccess("They'll see that you prayed for them today.");
+      toast.success("They'll see that you prayed for them today.");
     } catch (problem) {
-      showError(problem instanceof GroupServiceError ? problem.message : "Couldn't mark it. Please try again.");
+      toast.error(problem instanceof GroupServiceError ? problem.message : "Couldn't mark it. Please try again.");
     } finally {
       setBusy(false);
     }
@@ -117,7 +117,7 @@ export function PrayerPartner() {
       const group = await createGroup(`${PARTNER_PREFIX}${name.trim()} & a friend`, name);
       await sendInvite(group);
     } catch (problem) {
-      showError(problem instanceof GroupServiceError ? problem.message : "Couldn't start it. Please try again.");
+      toast.error(problem instanceof GroupServiceError ? problem.message : "Couldn't start it. Please try again.");
     } finally {
       setBusy(false);
     }

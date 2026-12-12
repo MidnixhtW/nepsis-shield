@@ -12,7 +12,7 @@ import {
   nativeRemindersAvailable,
   scheduleSystemPrayerReminder,
 } from "@/lib/systemPrayerReminders";
-import { showError, showSuccess } from "@/utils/toast";
+import { toast } from "sonner";
 import { REMINDER_PREFS_KEY } from "@/lib/prayerReminderPrefs";
 import { useSettings } from "@/hooks/useSettings";
 import { syncWebPush, webPushActive, webPushSupported, type PushReminders, type PushResult } from "@/lib/webPush";
@@ -125,14 +125,14 @@ export function PrayerReminders() {
     if (result.ok) {
       savePref(key, { enabled: true, time });
       await reminderStatus.refresh();
-      if (!quiet) showSuccess(`${label} reminder set for ${displayTime(time)} every day.`);
+      if (!quiet) toast.success(`${label} reminder set for ${displayTime(time)} every day.`);
       return;
     }
     if ("reason" in result && result.reason === "permission-denied") {
-      showError("Notifications are turned off for Nepsis Shield. Turn them on in your phone's settings, then try again.");
+      toast.error("Notifications are turned off for Nepsis Shield. Turn them on in your phone's settings, then try again.");
       return;
     }
-    showError("Couldn't set the reminder. Please try again.");
+    toast.error("Couldn't set the reminder. Please try again.");
   }
 
   // In a browser that can take notifications, every change goes to the server so it can send them on time.
@@ -142,11 +142,11 @@ export function PrayerReminders() {
       const result = await syncWebPush(enabledTimes(next), ask);
       if ("reason" in result) {
         setPushOn(false);
-        if (ask) showError(PUSH_PROBLEM[result.reason]);
+        if (ask) toast.error(PUSH_PROBLEM[result.reason]);
         return;
       }
       setPushOn(Object.values(next).some((item) => item.enabled));
-      if (ask && next[key].enabled) showSuccess(`${prayerLabels[key]}: a notification every day at ${displayTime(next[key].time)}.`);
+      if (ask && next[key].enabled) toast.success(`${prayerLabels[key]}: a notification every day at ${displayTime(next[key].time)}.`);
     } finally {
       setBusy(null);
     }
@@ -166,14 +166,14 @@ export function PrayerReminders() {
       } else {
         const result = await cancelSystemPrayerReminder(key);
         if (!result.ok) {
-          showError("Couldn't turn the reminder off. Please try again.");
+          toast.error("Couldn't turn the reminder off. Please try again.");
           return;
         }
         savePref(key, { enabled: false });
         await reminderStatus.refresh();
       }
     } catch {
-      showError("Couldn't change the reminder. Please try again.");
+      toast.error("Couldn't change the reminder. Please try again.");
     } finally {
       setBusy(null);
     }
@@ -191,7 +191,7 @@ export function PrayerReminders() {
       try {
         await schedule(key, time, true);
       } catch {
-        showError("Couldn't move the reminder to the new time.");
+        toast.error("Couldn't move the reminder to the new time.");
       }
     }
   }

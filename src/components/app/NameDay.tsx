@@ -12,7 +12,7 @@ import { createAllDayEventsIcs, downloadTextFile } from "@/lib/ics";
 import { nameDayStatus, nextNameDay, type PatronSaint } from "@/lib/nameDay";
 import { PATRON_SAINT_CHANGED_EVENT, getPatronSaint, setPatronSaint } from "@/lib/patronSaint";
 import { isNativeReminderUnavailable, scheduleSeasonReminders } from "@/lib/systemPrayerReminders";
-import { showError, showSuccess } from "@/utils/toast";
+import { toast } from "sonner";
 import { searchNameDaySaints, type NameDaySaint } from "@/content/nameDaySaints";
 import { WESTERN_SAINTS } from "@/content/westernSaints";
 
@@ -59,7 +59,7 @@ export function PatronSaintSettings() {
     setDay(saint.day);
     setPicked(true);
     setPatronSaint({ name: saint.name.slice(0, 60), month: saint.month, day: saint.day });
-    showSuccess(`${saint.name} saved as your patron saint.`);
+    toast.success(`${saint.name} saved as your patron saint.`);
   }
 
   function save(event: FormEvent) {
@@ -67,7 +67,7 @@ export function PatronSaintSettings() {
     const trimmed = name.trim().slice(0, 60);
     if (!trimmed) return;
     setPatronSaint({ name: trimmed, month, day: Math.min(Math.max(day, 1), 31) });
-    showSuccess(`${trimmed} saved as your patron saint.`);
+    toast.success(`${trimmed} saved as your patron saint.`);
   }
 
   async function remind() {
@@ -76,7 +76,7 @@ export function PatronSaintSettings() {
     const result = await scheduleSeasonReminders([reminder], "nameday");
     if (result.ok) {
       setStoredItem(NATIVE_KEY, true);
-      showSuccess("You'll be reminded the evening before your name day.");
+      toast.success("You'll be reminded the evening before your name day.");
       return;
     }
     if (isNativeReminderUnavailable(result)) {
@@ -85,10 +85,10 @@ export function PatronSaintSettings() {
         createAllDayEventsIcs([{ uid: "name-day", title: `Name day: ${patron.name}`, description: `Holy ${patron.name}, pray to God for me.`, date, yearly: true }]),
         "text/calendar",
       );
-      showSuccess("Calendar file downloaded. Open it to add your name day every year.");
+      toast.success("Calendar file downloaded. Open it to add your name day every year.");
       return;
     }
-    showError("Couldn't set the name-day reminder.");
+    toast.error("Couldn't set the name-day reminder.");
   }
 
   return (

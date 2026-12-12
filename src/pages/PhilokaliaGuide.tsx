@@ -30,7 +30,7 @@ import { Separator } from "@/components/ui/separator";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Textarea } from "@/components/ui/textarea";
 import { lockPhilokaliaGuide } from "@/lib/philokaliaUnlock";
-import { showError, showSuccess } from "@/utils/toast";
+import { toast } from "sonner";
 import { PageContainer } from "@/components/app/PageContainer";
 import { PremiumPageHeader } from "@/components/app/PremiumPageHeader";
 
@@ -329,7 +329,7 @@ export default function PhilokaliaGuide() {
     storeGuideCode(next);
     setCode(next);
     setCodeDraft("");
-    showSuccess("Guide connected on this device.");
+    toast.success("Guide connected on this device.");
   }
 
   function forgetCode() {
@@ -343,7 +343,7 @@ export default function PhilokaliaGuide() {
       (window as unknown as { SpeechRecognition?: new () => SpeechRecognitionLike; webkitSpeechRecognition?: new () => SpeechRecognitionLike }).webkitSpeechRecognition;
 
     if (!SpeechRecognitionCtor) {
-      showError("Voice dictation is not available in this browser.");
+      toast.error("Voice dictation is not available in this browser.");
       return;
     }
 
@@ -369,7 +369,7 @@ export default function PhilokaliaGuide() {
 
   function hideGuide() {
     lockPhilokaliaGuide();
-    showSuccess("Philokalia Guide hidden again.");
+    toast.success("Philokalia Guide hidden again.");
     navigate("/today");
   }
 

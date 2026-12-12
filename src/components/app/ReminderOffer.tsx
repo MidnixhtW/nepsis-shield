@@ -5,7 +5,7 @@ import { Card } from "@/components/ui/card";
 import { getStoredItem, setStoredItem } from "@/lib/deviceStorage";
 import { turnOnPrayerReminder } from "@/lib/prayerReminderPrefs";
 import { getScheduledPrayerReminders, nativeRemindersAvailable } from "@/lib/systemPrayerReminders";
-import { showError, showSuccess } from "@/utils/toast";
+import { toast } from "sonner";
 
 const DISMISSED_KEY = "reminder-offer:dismissed";
 
@@ -41,11 +41,11 @@ export function ReminderOffer() {
     const result = await turnOnPrayerReminder("morning", time);
     setBusy(false);
     if (result.ok) {
-      showSuccess(`Morning prayer reminder set for ${time}.`);
+      toast.success(`Morning prayer reminder set for ${time}.`);
       putAway();
       return;
     }
-    showError(
+    toast.error(
       "reason" in result && result.reason === "permission-denied"
         ? "Notifications are turned off for Nepsis Shield. Allow them in your phone's settings."
         : "Couldn't set the reminder.",

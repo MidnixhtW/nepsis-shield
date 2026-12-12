@@ -5,7 +5,7 @@ import { Separator } from "@/components/ui/separator";
 import { Switch } from "@/components/ui/switch";
 import { APP_REMINDER_OPTIONS, getAppReminderPrefs, setAppReminder, type AppReminderKey } from "@/lib/appReminders";
 import { nativeRemindersAvailable } from "@/lib/systemPrayerReminders";
-import { showError } from "@/utils/toast";
+import { toast } from "sonner";
 
 // Settings: the reminders beyond the prayer times. Each is off until turned on; at most one of them comes in a day.
 export function OtherReminders() {
@@ -21,7 +21,7 @@ export function OtherReminders() {
     if (!result.ok && on) {
       setPrefs((current) => ({ ...current, [key]: false }));
       await setAppReminder(key, false);
-      showError(
+      toast.error(
         result.reason === "permission-denied"
           ? "Notifications are turned off for Nepsis Shield. Allow them in your phone's settings."
           : "Couldn't set that reminder.",

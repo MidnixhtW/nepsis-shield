@@ -7,7 +7,7 @@ import { Card } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { getStoredItem, setStoredItem } from "@/lib/deviceStorage";
-import { showSuccess } from "@/utils/toast";
+import { toast } from "sonner";
 
 const STORE_KEY = "personalized-path:v1";
 
@@ -89,7 +89,7 @@ export function PersonalizedPath() {
 
   function save() {
     setStoredItem(STORE_KEY, prefs);
-    showSuccess("Your path was saved.");
+    toast.success("Your path was saved.");
   }
 
   return (

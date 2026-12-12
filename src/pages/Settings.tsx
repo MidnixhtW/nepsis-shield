@@ -24,7 +24,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { Switch } from "@/components/ui/switch";
-import { toast } from "@/hooks/use-toast";
+import { toast } from "sonner";
 import { useSettings } from "@/hooks/useSettings";
 import { PageContainer } from "@/components/app/PageContainer";
 import { PrayerReminders } from "@/components/app/PrayerReminders";
@@ -78,53 +78,53 @@ export default function Settings() {
   function saveCalendarMode(value: string) {
     if (!isCalendarMode(value)) return;
     updateSettings({ calendarMode: value });
-    toast({ title: "Calendar updated", description: "Daily guidance will use your selected calendar." });
+    toast("Calendar updated", { description: "Daily guidance will use your selected calendar." });
   }
 
   function saveJurisdiction(value: string) {
     if (!isJurisdiction(value)) return;
     updateSettings({ jurisdiction: value });
-    toast({ title: "Jurisdiction updated", description: "Source links and parish suggestions were adjusted." });
+    toast("Jurisdiction updated", { description: "Source links and parish suggestions were adjusted." });
   }
 
   function saveLanguage(value: string) {
     if (!isLanguagePref(value)) return;
     updateSettings({ language: value });
-    toast({ title: "Content language updated", description: "Link suggestions will prefer that language when available. The interface remains in English." });
+    toast("Content language updated", { description: "Link suggestions will prefer that language when available. The interface remains in English." });
   }
 
   function saveResponderMode(value: string) {
     if (!isResponder(value)) return;
     setResponderMode(value);
-    toast({ title: "Role updated", description: `${responderModeLabels[value]} mode is now your default.` });
+    toast("Role updated", { description: `${responderModeLabels[value]} mode is now your default.` });
   }
 
   async function checkOffline() {
     if (!("serviceWorker" in navigator)) {
-      toast({ variant: "destructive", title: "Not available here", description: "This browser can't keep the app for offline use." });
+      toast.error("Not available here", { description: "This browser can't keep the app for offline use." });
       return;
     }
 
     const registration = await navigator.serviceWorker.getRegistration();
     if (!registration) {
       setOfflineReady(false);
-      toast({ title: "Not ready yet", description: "Open the installed app once while you have signal, then check again." });
+      toast("Not ready yet", { description: "Open the installed app once while you have signal, then check again." });
       return;
     }
 
     await registration.update();
     setOfflineReady(true);
-    toast({ title: "Ready offline", description: "Prayers and core pages will open with no signal." });
+    toast("Ready offline", { description: "Prayers and core pages will open with no signal." });
   }
 
   function resetOnboarding() {
     removeStoredItem("onboarding:quickstart_done");
-    toast({ title: "Onboarding reset", description: "The quick-start role picker will show again next time." });
+    toast("Onboarding reset", { description: "The quick-start role picker will show again next time." });
   }
 
   function reset() {
     resetSettings();
-    toast({ title: "Settings reset", description: "Preferences are back to their defaults." });
+    toast("Settings reset", { description: "Preferences are back to their defaults." });
   }
 
   const roleTheme = responderModeAccentClasses[responderMode];

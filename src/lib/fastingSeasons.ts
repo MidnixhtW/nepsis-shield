@@ -337,7 +337,6 @@ function greatLentDay(index: number, civil: Date, calendar: ChurchCalendar): Jou
 
 function holyWeekDay(index: number, civil: Date, calendar: ChurchCalendar): JourneyDay {
   const church = churchDate(civil, calendar);
-  if (church.getMonth() === 2 && church.getDate() === 25) return annunciation();
   const days: JourneyDay[] = [
     {
       title: "Lazarus Saturday",
@@ -385,7 +384,16 @@ function holyWeekDay(index: number, civil: Date, calendar: ChurchCalendar): Jour
       practice: "Prepare your home and your heart for Pascha. Come to the midnight service tonight if you can.",
     },
   ];
-  return days[Math.min(index, days.length - 1)];
+  const day = days[Math.min(index, days.length - 1)];
+  // Holy Week outranks the Annunciation, so the feast is noted on the day instead of replacing it.
+  // Great Friday and Saturday stay on wine and oil at most; earlier in the week fish is allowed.
+  if (church.getMonth() === 2 && church.getDate() === 25) {
+    const fast = index >= 6
+      ? "The fast is kept with wine and oil at most; ask your priest."
+      : "Fish is traditionally allowed today.";
+    return { ...day, theme: `${day.theme} The Annunciation falls today as well.`, practice: `${day.practice} ${fast}` };
+  }
+  return day;
 }
 
 function paschalDay(index: number): JourneyDay {

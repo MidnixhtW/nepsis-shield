@@ -6,7 +6,7 @@ import { Card } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
 import { getStoredItem, setStoredItem } from "@/lib/deviceStorage";
 import { markHabitComplete } from "@/lib/dailyHabits";
-import { showSuccess } from "@/utils/toast";
+import { toast } from "sonner";
 
 const STORE_KEY = "prayer-challenges:v1";
 
@@ -137,7 +137,7 @@ export function PrayerChallenges() {
 
     if (!exists) {
       if (selected.habit) markHabitComplete(selected.habit, true);
-      showSuccess("Challenge day marked complete.");
+      toast.success("Challenge day marked complete.");
     }
   }
 

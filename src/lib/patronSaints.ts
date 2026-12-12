@@ -981,10 +981,6 @@ export function tokenizeSaintQuery(query: string) {
     .filter((word) => word.length > 1 && !stopWords.has(word));
 }
 
-export function matchesPatronNeed(item: PatronNeed, query: string) {
-  return scorePatronNeed(item, query) > 0;
-}
-
 export function scorePatronNeed(item: PatronNeed, query: string) {
   const tokens = tokenizeSaintQuery(query);
   if (!tokens.length) return 0;
@@ -1008,32 +1004,4 @@ export function findPatronNeeds(query: string, limit = 3) {
 export function isCrisisQuery(query: string) {
   const normalized = query.toLowerCase();
   return crisisWords.some((word) => normalized.includes(word));
-}
-
-export function buildSaintAssistantReply(query: string) {
-  const matches = findPatronNeeds(query, 3);
-  const crisis = isCrisisQuery(query);
-
-  if (!query.trim()) {
-    return {
-      crisis: false,
-      matches,
-      message: "Tell me what you are facing (depression, anxiety, grief, illness, work, travel, family, or another need), and I’ll suggest a saint from the app’s patron guide.",
-    };
-  }
-
-  if (!matches.length) {
-    return {
-      crisis,
-      matches,
-      message: "I could not find a close patron-saint match in the local guide. Try a simpler phrase like anxiety, depression, grief, illness, family, work, travel, confession, or anger.",
-    };
-  }
-
-  const top = matches[0];
-  return {
-    crisis,
-    matches,
-    message: `For “${query.trim()},” start with ${top.saints}. ${top.note} You can pray simply: “Holy saint of God, pray to God for me.”`,
-  };
 }

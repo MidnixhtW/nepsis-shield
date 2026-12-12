@@ -2,7 +2,7 @@ import { useState, type RefObject } from "react";
 import { Share2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { shareCard } from "@/lib/shareCard";
-import { showError, showSuccess } from "@/utils/toast";
+import { toast } from "sonner";
 
 const MAX = 360;
 
@@ -30,16 +30,16 @@ export function ShareSelectionButton({
   async function share() {
     const text = selectedWithin(container.current);
     if (!text) {
-      showSuccess("Select the words you want to share, then tap Share.");
+      toast.success("Select the words you want to share, then tap Share.");
       return;
     }
     setBusy(true);
     try {
       const clipped = text.length > MAX ? `${text.slice(0, MAX).replace(/\s+\S*$/, "")}…` : text;
       const result = await shareCard({ eyebrow, text: clipped, attribution }, "verse.png");
-      if (result === "saved") showSuccess("Image saved. Send it to a friend or post it.");
+      if (result === "saved") toast.success("Image saved. Send it to a friend or post it.");
     } catch (error) {
-      if ((error as Error)?.name !== "AbortError") showError("Couldn't make the image. Please try again.");
+      if ((error as Error)?.name !== "AbortError") toast.error("Couldn't make the image. Please try again.");
     } finally {
       setBusy(false);
     }

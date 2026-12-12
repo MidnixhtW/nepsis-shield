@@ -5,11 +5,11 @@ import { Card } from "@/components/ui/card";
 import { MONTH_NAMES, WESTERN_SAINTS, type WesternSaint } from "@/content/westernSaints";
 import { setPatronSaint } from "@/lib/patronSaint";
 import { ocaSaintSearchUrl } from "@/lib/patronSaints";
-import { showSuccess } from "@/utils/toast";
+import { toast } from "sonner";
 
 function choose(saint: WesternSaint) {
   setPatronSaint({ name: saint.name.replace(/^Saint /, "St. ").replace(/,.*$/, ""), month: saint.month, day: saint.day });
-  showSuccess(`${saint.name} saved as your patron saint.`);
+  toast.success(`${saint.name} saved as your patron saint.`);
 }
 
 // Saints page: the Western saints of the undivided Church, in feast order, with name days.

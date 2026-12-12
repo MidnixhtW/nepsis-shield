@@ -5,7 +5,7 @@ import { Separator } from "@/components/ui/separator";
 import { Button } from "@/components/ui/button";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { Progress } from "@/components/ui/progress";
-import { showSuccess } from "@/utils/toast";
+import { toast } from "sonner";
 
 const PRESETS = [1, 3, 5, 10, 15, 20, 30] as const;
 
@@ -36,7 +36,7 @@ export function StillnessTimer() {
         window.clearInterval(id);
         setRunning(false);
         if (navigator.vibrate) navigator.vibrate(200);
-        showSuccess("Time is up. Glory to God for all things.");
+        toast.success("Time is up. Glory to God for all things.");
       }
     }, 250);
 

@@ -4,7 +4,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
-import { showError, showSuccess } from "@/utils/toast";
+import { toast } from "sonner";
 
 export type BeforeInstallPromptEvent = Event & {
   prompt: () => Promise<void>;
@@ -53,7 +53,7 @@ export function PwaInstallCard() {
     const onInstalled = () => {
       setInstalled(true);
       clearInstallPrompt();
-      showSuccess("Nepsis Shield is installed.");
+      toast.success("Nepsis Shield is installed.");
     };
 
     window.addEventListener("appinstalled", onInstalled);
@@ -86,7 +86,7 @@ export function PwaInstallCard() {
 
   async function install() {
     if (!installEvent) {
-      showSuccess(browserHint);
+      toast.success(browserHint);
       return;
     }
 
@@ -95,27 +95,27 @@ export function PwaInstallCard() {
     clearInstallPrompt();
 
     if (choice.outcome === "accepted") {
-      showSuccess("Installing Nepsis Shield.");
+      toast.success("Installing Nepsis Shield.");
     } else {
-      showSuccess(browserHint);
+      toast.success(browserHint);
     }
   }
 
   async function refreshOfflineCache() {
     if (!("serviceWorker" in navigator)) {
-      showError("Offline support is not available in this browser.");
+      toast.error("Offline support is not available in this browser.");
       return;
     }
 
     const registration = await navigator.serviceWorker.getRegistration();
     if (!registration) {
-      showError("Offline support is enabled after the published app is opened once while online.");
+      toast.error("Offline support is enabled after the published app is opened once while online.");
       return;
     }
 
     await registration.update();
     setSwReady(true);
-    showSuccess("Offline-ready pages checked.");
+    toast.success("Offline-ready pages checked.");
   }
 
   return (

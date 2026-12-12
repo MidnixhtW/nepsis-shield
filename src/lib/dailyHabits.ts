@@ -344,14 +344,6 @@ export function addIntention(text: string) {
   return true;
 }
 
-export function toggleIntention(id: string) {
-  mutateStore((store) => {
-    store.intentions = store.intentions.map((item) =>
-      item.id === id ? { ...item, answered: !item.answered } : item,
-    );
-  });
-}
-
 export function removeIntention(id: string) {
   mutateStore((store) => {
     store.intentions = store.intentions.filter((item) => item.id !== id);

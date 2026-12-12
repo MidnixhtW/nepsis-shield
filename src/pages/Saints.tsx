@@ -9,7 +9,7 @@ import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
 import { searchLocalSaintLibrary, upsertDailySaints } from "@/lib/localSaintSearch";
 import { ocaSaintSearchUrl, patronNeeds } from "@/lib/patronSaints";
-import { showError, showSuccess } from "@/utils/toast";
+import { toast } from "sonner";
 import { PageContainer } from "@/components/app/PageContainer";
 import { PremiumPageHeader } from "@/components/app/PremiumPageHeader";
 import { WesternSaintsCard } from "@/components/app/WesternSaintsCard";
@@ -19,9 +19,9 @@ async function copyPrayer(label: string, prayer: string) {
 
   try {
     await navigator.clipboard.writeText(prayer);
-    showSuccess(`${label} prayer copied.`);
+    toast.success(`${label} prayer copied.`);
   } catch {
-    showError("Couldn't copy prayer.");
+    toast.error("Couldn't copy prayer.");
   }
 }
 

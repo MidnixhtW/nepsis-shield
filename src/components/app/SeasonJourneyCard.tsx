@@ -25,7 +25,7 @@ import { startsOpenOnWideScreen } from "@/lib/wideScreen";
 import { COUNTED_FASTS, getFastCount, keepFastTogether, keptOnThisDevice, type FastCounts } from "@/lib/fastCount";
 import { PARISH_CHANGED_EVENT, getParish, newParishCode, parishLink, setParish, type Parish } from "@/lib/parish";
 import { Input } from "@/components/ui/input";
-import { showError, showSuccess } from "@/utils/toast";
+import { toast } from "sonner";
 
 const STORE_KEY = "fasting-journeys:v1";
 /** True once native fast reminders are on, so they can be rolled forward each time the app opens. */
@@ -50,10 +50,10 @@ function ShareSeasonButton({ season }: { season: SeasonInstance }) {
         return;
       }
       await navigator.clipboard.writeText(`${text} ${url}`);
-      showSuccess("Invitation copied. Paste it anywhere to share.");
+      toast.success("Invitation copied. Paste it anywhere to share.");
     } catch (error) {
       // Closing the share sheet is not an error worth reporting.
-      if ((error as Error)?.name !== "AbortError") showError("Couldn't share right now.");
+      if ((error as Error)?.name !== "AbortError") toast.error("Couldn't share right now.");
     }
   }
 
@@ -81,7 +81,7 @@ function FastRemindersButton({ today, calendar }: { today: Date; calendar: Churc
       if (result.ok) {
         setStoredItem(FAST_REMINDERS_KEY, true);
         setNativeOn(true);
-        showSuccess(`You'll be reminded the evening before each fast (${reminders.length} in the next year).`);
+        toast.success(`You'll be reminded the evening before each fast (${reminders.length} in the next year).`);
         return;
       }
       if (isNativeReminderUnavailable(result)) {
@@ -94,10 +94,10 @@ function FastRemindersButton({ today, calendar }: { today: Date; calendar: Churc
           })),
         );
         downloadTextFile("orthodox-fasts.ics", ics, "text/calendar");
-        showSuccess("Calendar file downloaded. Open it to add the fasts, with an alert the evening before each.");
+        toast.success("Calendar file downloaded. Open it to add the fasts, with an alert the evening before each.");
         return;
       }
-      showError(
+      toast.error(
         "reason" in result && result.reason === "permission-denied"
           ? "Notifications are turned off for Nepsis Shield. Allow them in your phone's settings."
           : "Couldn't set fast reminders.",
@@ -161,7 +161,7 @@ function KeepingTogether({ season }: { season: SeasonInstance }) {
     const next = await keepFastTogether(season);
     setBusy(false);
     if (next === null) {
-      showError("Couldn't add you right now. Please try again.");
+      toast.error("Couldn't add you right now. Please try again.");
       return;
     }
     setCounts(next);
@@ -177,9 +177,9 @@ function KeepingTogether({ season }: { season: SeasonInstance }) {
         return;
       }
       await navigator.clipboard.writeText(`${text} ${url}`);
-      showSuccess("Parish link copied. Send it to your parish group.");
+      toast.success("Parish link copied. Send it to your parish group.");
     } catch (error) {
-      if ((error as Error)?.name !== "AbortError") showError("Couldn't share right now.");
+      if ((error as Error)?.name !== "AbortError") toast.error("Couldn't share right now.");
     }
   }
 

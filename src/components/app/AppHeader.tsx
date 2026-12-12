@@ -33,7 +33,7 @@ import { OPEN_HELP_EVENT, OPEN_MENU_EVENT } from "@/lib/appEvents";
 import { searchDestinations } from "@/lib/destinations";
 import { CURRENT_VERSION } from "@/lib/releaseInfo";
 import { useResponderMode } from "@/lib/responderMode";
-import { showSuccess } from "@/utils/toast";
+import { toast } from "sonner";
 import { t } from "@/i18n";
 
 function startTutorial() {
@@ -218,7 +218,7 @@ export function AppHeader({ compact = false }: { compact?: boolean }) {
     if (secretTaps.current.length >= 7) {
       secretTaps.current = [];
       unlockPhilokaliaGuide();
-      showSuccess("Philokalia Guide unlocked.");
+      toast.success("Philokalia Guide unlocked.");
       navigate("/philokalia");
     }
   }

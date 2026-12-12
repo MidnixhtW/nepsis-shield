@@ -33,7 +33,7 @@ import {
   savePrayerResume,
   useDailyRhythm,
 } from "@/lib/dailyHabits";
-import { showSuccess } from "@/utils/toast";
+import { toast } from "sonner";
 import { canPlayItems, startNarration, stopReadAloud } from "@/lib/readAloud";
 import { READERS, clipUrl, useReader } from "@/lib/narration";
 import { AudioRing } from "@/components/app/AudioRing";
@@ -319,7 +319,7 @@ export function DailyPrayerFlow() {
       setIntention(null);
       setReadingAloud(false);
       if (immersive) setFinished(true);
-      else showSuccess("Prayer marked complete for today.");
+      else toast.success("Prayer marked complete for today.");
       return;
     }
     // Beginning the prayer opens the distraction-free view.

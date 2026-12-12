@@ -4,7 +4,7 @@ import { Card } from "@/components/ui/card";
 import { feastGreeting } from "@/lib/feastGreetings";
 import type { ChurchCalendar } from "@/lib/fastingSeasons";
 import { PUBLIC_SITE_URL } from "@/lib/publicSite";
-import { showError, showSuccess } from "@/utils/toast";
+import { toast } from "sonner";
 
 // The feast's greeting on Today, with a button to send it to someone.
 export function FeastGreetingCard({ today, calendar }: { today: Date; calendar: ChurchCalendar }) {
@@ -19,9 +19,9 @@ export function FeastGreetingCard({ today, calendar }: { today: Date; calendar: 
         return;
       }
       await navigator.clipboard.writeText(text);
-      showSuccess("Greeting copied. Paste it anywhere to share.");
+      toast.success("Greeting copied. Paste it anywhere to share.");
     } catch (error) {
-      if ((error as Error)?.name !== "AbortError") showError("Couldn't share right now.");
+      if ((error as Error)?.name !== "AbortError") toast.error("Couldn't share right now.");
     }
   }
 

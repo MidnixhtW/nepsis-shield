@@ -23,7 +23,7 @@ import { recordBackup } from "@/lib/backupReminder";
 
 import { decryptJson, encryptJson, type EncryptedBlob } from "@/lib/cryptoVault";
 import { downloadTextFile } from "@/lib/ics";
-import { showError, showSuccess } from "@/utils/toast";
+import { toast } from "sonner";
 import { PassphraseMeter } from "@/components/app/PassphraseMeter";
 import { PageContainer } from "@/components/app/PageContainer";
 import { PremiumPageHeader } from "@/components/app/PremiumPageHeader";
@@ -212,12 +212,12 @@ export default function Privacy() {
 
   async function exportEncrypted() {
     if (!exportPass) {
-      showError("Enter an export passphrase.");
+      toast.error("Enter an export passphrase.");
       return;
     }
 
     if (!isStrongPassphrase(exportPass)) {
-      showError(strongPassphraseMessage);
+      toast.error(strongPassphraseMessage);
       return;
     }
 
@@ -240,9 +240,9 @@ export default function Privacy() {
         "application/json",
       );
       recordBackup();
-      showSuccess("Encrypted export downloaded.");
+      toast.success("Encrypted export downloaded.");
     } catch {
-      showError("Couldn't export.");
+      toast.error("Couldn't export.");
     }
   }
 
@@ -281,7 +281,7 @@ export default function Privacy() {
   async function onImportFile(file: File | null) {
     if (!file) return;
     if (!importPass) {
-      showError("Enter the import passphrase.");
+      toast.error("Enter the import passphrase.");
       return;
     }
 
@@ -294,14 +294,14 @@ export default function Privacy() {
       payload = await decryptJson<ExportPayload>(parsed.blob, importPass);
       if (payload.v !== 1) throw new Error("bad version");
     } catch {
-      showError("Couldn't import (wrong passphrase or file).");
+      toast.error("Couldn't import (wrong passphrase or file).");
       return;
     }
 
     // Compute preview with allow-list + schema validation
     const { accepted, privacyChanges, otherCount } = diffPreview(payload.items);
     if (Object.keys(accepted).length === 0) {
-      showError("Nothing to import: no valid keys found.");
+      toast.error("Nothing to import: no valid keys found.");
       return;
     }
 
@@ -339,12 +339,12 @@ export default function Privacy() {
     setRollbackSnapshot(snapshot);
     setLastImportMeta({ at: Date.now(), sourceName: file.name });
 
-    showSuccess("Import complete. Refresh to see updates.");
+    toast.success("Import complete. Refresh to see updates.");
   }
 
   function rollbackLastImport() {
     if (!rollbackSnapshot) {
-      showError("No recent import to roll back.");
+      toast.error("No recent import to roll back.");
       return;
     }
 
@@ -363,7 +363,7 @@ export default function Privacy() {
 
     setRollbackSnapshot(null);
     setLastImportMeta(null);
-    showSuccess("Rolled back last import.");
+    toast.success("Rolled back last import.");
   }
 
   return (

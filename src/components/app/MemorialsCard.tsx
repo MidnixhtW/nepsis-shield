@@ -10,7 +10,7 @@ import { addDays } from "@/lib/fastingSeasons";
 import { createAllDayEventsIcs, downloadTextFile } from "@/lib/ics";
 import { daysUntil, memorialsFor, soulSaturdays, type Memorial } from "@/lib/memorials";
 import { isNativeReminderUnavailable, scheduleSeasonReminders } from "@/lib/systemPrayerReminders";
-import { showError, showSuccess } from "@/utils/toast";
+import { toast } from "sonner";
 
 /** Show the card when a memorial is this close. */
 const SOON_DAYS = 7;
@@ -71,7 +71,7 @@ export function MemorialsCard({ today }: { today: Date }) {
     if (result.ok) {
       setStoredItem(NATIVE_KEY, true);
       setNativeOn(true);
-      showSuccess("You'll be reminded the evening before each memorial day.");
+      toast.success("You'll be reminded the evening before each memorial day.");
       return;
     }
     if (isNativeReminderUnavailable(result)) {
@@ -84,10 +84,10 @@ export function MemorialsCard({ today }: { today: Date }) {
         })),
       );
       downloadTextFile("memorial-days.ics", ics, "text/calendar");
-      showSuccess("Calendar file downloaded. Open it to add the memorial days.");
+      toast.success("Calendar file downloaded. Open it to add the memorial days.");
       return;
     }
-    showError("Couldn't set memorial reminders.");
+    toast.error("Couldn't set memorial reminders.");
   }
 
   return (

@@ -36,7 +36,7 @@ import {
 } from "@/components/ui/accordion";
 import { cn } from "@/lib/utils";
 import { responderModeAccentClasses, responderModeLabels, useResponderMode, type ResponderMode } from "@/lib/responderMode";
-import { showError, showSuccess } from "@/utils/toast";
+import { toast } from "sonner";
 import { PageContainer } from "@/components/app/PageContainer";
 import { PremiumPageHeader } from "@/components/app/PremiumPageHeader";
 
@@ -181,9 +181,9 @@ const entries: ManualEntry[] = [
 async function copyText(label: string, text: string) {
   try {
     await navigator.clipboard.writeText(text);
-    showSuccess(`${label} copied.`);
+    toast.success(`${label} copied.`);
   } catch {
-    showError("Couldn't copy text.");
+    toast.error("Couldn't copy text.");
   }
 }
 

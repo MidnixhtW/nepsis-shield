@@ -34,7 +34,7 @@ import {
 import type { EncryptedBlob } from "@/lib/cryptoVault";
 import { decryptString, encryptString } from "@/lib/cryptoVault";
 import { isStrongPassphrase, strongPassphraseMessage } from "@/lib/passphraseStrength";
-import { showError, showSuccess } from "@/utils/toast";
+import { toast } from "sonner";
 import { PassphraseMeter } from "@/components/app/PassphraseMeter";
 
 function keyForDay(dayKey: string) {
@@ -100,7 +100,7 @@ export function DailyReflection() {
     if (!saveEnabled || legacyPlaintextNote === null) return;
 
     if (!isStrongPassphrase(passphrase)) {
-      showError(strongPassphraseMessage);
+      toast.error(strongPassphraseMessage);
       return;
     }
 
@@ -115,9 +115,9 @@ export function DailyReflection() {
       setNote(legacyPlaintextNote);
       setLegacyPlaintextNote(null);
       setLocked(false);
-      showSuccess("Legacy plaintext journal note encrypted.");
+      toast.success("Legacy plaintext journal note encrypted.");
     } catch {
-      showError("Couldn't migrate legacy note.");
+      toast.error("Couldn't migrate legacy note.");
     }
   }
 
@@ -130,7 +130,7 @@ export function DailyReflection() {
     }
 
     if (!isStrongPassphrase(passphrase)) {
-      showError(strongPassphraseMessage);
+      toast.error(strongPassphraseMessage);
       return;
     }
 
@@ -145,9 +145,9 @@ export function DailyReflection() {
       const raw = await decryptString(stored.blob, passphrase);
       setNote(raw);
       setLocked(false);
-      showSuccess("Journal unlocked for this session.");
+      toast.success("Journal unlocked for this session.");
     } catch {
-      showError("Couldn't unlock. Check your passphrase.");
+      toast.error("Couldn't unlock. Check your passphrase.");
     }
   }
 
@@ -169,7 +169,7 @@ export function DailyReflection() {
           { ttlMs: NOTE_TTL_MS },
         );
       } catch {
-        showError("Couldn't save securely.");
+        toast.error("Couldn't save securely.");
       }
     })();
   }, [note, dayKey, saveEnabled, passphrase, locked]);
@@ -259,7 +259,7 @@ export function DailyReflection() {
                             setNote("");
                             setLegacyPlaintextNote(null);
                             setLocked(false);
-                            showSuccess("Saved reflections deleted.");
+                            toast.success("Saved reflections deleted.");
                           }}
                         >
                           <Trash2 className="mr-2 h-4 w-4" /> Delete saved notes
@@ -345,7 +345,7 @@ export function DailyReflection() {
                   className="rounded-2xl"
                   onClick={() => {
                     if (legacyPlaintextNote !== null) {
-                      showError("Encrypt the legacy plaintext note before editing.");
+                      toast.error("Encrypt the legacy plaintext note before editing.");
                       return;
                     }
                     setNote((n) => (n ? n : `${prompt}\n\n` + "• "));

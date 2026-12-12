@@ -18,7 +18,7 @@ import { cn } from "@/lib/utils";
 import { hallowCardClass, hallowGlowClass } from "@/components/app/hallowCard";
 
 import { responderModeOrder, useResponderMode, type ResponderMode } from "@/lib/responderMode";
-import { showError, showSuccess } from "@/utils/toast";
+import { toast } from "sonner";
 
 type ResponderTheme = {
   card: string;
@@ -311,9 +311,9 @@ export function DutyModeCard({ onOpenFieldManual }: { onOpenFieldManual?: () => 
   async function copyPrayer() {
     try {
       await navigator.clipboard.writeText(active.prayer);
-      showSuccess(`${active.label} prayer copied.`);
+      toast.success(`${active.label} prayer copied.`);
     } catch {
-      showError("Couldn't copy prayer.");
+      toast.error("Couldn't copy prayer.");
     }
   }
 
@@ -324,9 +324,9 @@ export function DutyModeCard({ onOpenFieldManual }: { onOpenFieldManual?: () => 
 
     try {
       await navigator.clipboard.writeText(brief);
-      showSuccess(`${active.label} brief copied.`);
+      toast.success(`${active.label} brief copied.`);
     } catch {
-      showError("Couldn't copy brief.");
+      toast.error("Couldn't copy brief.");
     }
   }
 

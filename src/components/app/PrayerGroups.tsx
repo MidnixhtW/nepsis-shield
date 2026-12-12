@@ -34,7 +34,7 @@ import {
   type GroupView,
   type SavedGroup,
 } from "@/lib/prayerGroups";
-import { showError, showSuccess } from "@/utils/toast";
+import { toast } from "sonner";
 
 const MAX_REQUEST = 280;
 
@@ -61,9 +61,9 @@ async function shareInvite(group: { id: string; name: string }) {
       return;
     }
     await navigator.clipboard.writeText(`${text} ${url}`);
-    showSuccess("Invite link copied. Send it to the people you want to pray with.");
+    toast.success("Invite link copied. Send it to the people you want to pray with.");
   } catch (error) {
-    if ((error as Error)?.name !== "AbortError") showError("Couldn't share the invite right now.");
+    if ((error as Error)?.name !== "AbortError") toast.error("Couldn't share the invite right now.");
   }
 }
 
@@ -158,10 +158,10 @@ function CreateGroup({ onCreated }: { onCreated: (group: SavedGroup) => void }) 
     setBusy(true);
     try {
       const group = await createGroup(name, memberName);
-      showSuccess("Group created. Share the invite link to bring others in.");
+      toast.success("Group created. Share the invite link to bring others in.");
       onCreated(group);
     } catch (error) {
-      showError(errorText(error));
+      toast.error(errorText(error));
     } finally {
       setBusy(false);
     }
@@ -199,10 +199,10 @@ function JoinGroup({ id, onJoined, onCancel }: { id: string; onJoined: (id: stri
     setBusy(true);
     try {
       const group = await joinGroup(id, memberName);
-      showSuccess(`You joined ${group.name}.`);
+      toast.success(`You joined ${group.name}.`);
       onJoined(group.id);
     } catch (error) {
-      showError(errorText(error));
+      toast.error(errorText(error));
     } finally {
       setBusy(false);
     }
@@ -254,10 +254,10 @@ function GroupDetail({ group, onBack }: { group: SavedGroup; onBack: () => void 
     setBusy(true);
     try {
       await action();
-      if (success) showSuccess(success);
+      if (success) toast.success(success);
       await load();
     } catch (error) {
-      showError(errorText(error));
+      toast.error(errorText(error));
     } finally {
       setBusy(false);
     }
@@ -274,10 +274,10 @@ function GroupDetail({ group, onBack }: { group: SavedGroup; onBack: () => void 
     setBusy(true);
     try {
       await closeGroup(group);
-      showSuccess("Group closed.");
+      toast.success("Group closed.");
       onBack();
     } catch (error) {
-      showError(errorText(error));
+      toast.error(errorText(error));
       setBusy(false);
     }
   }

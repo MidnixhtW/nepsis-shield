@@ -7,7 +7,7 @@ import { Separator } from "@/components/ui/separator";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { getStoredItem, setStoredItem } from "@/lib/deviceStorage";
 import { markHabitComplete } from "@/lib/dailyHabits";
-import { showSuccess } from "@/utils/toast";
+import { toast } from "sonner";
 
 const STORE_KEY = "sleep-mode:v1";
 const durations = [3, 5, 10, 20] as const;
@@ -105,7 +105,7 @@ export function SleepMode() {
       : [today, ...store.completedDates].slice(0, 60);
     updateStore({ ...store, completedDates: nextDates, preferredMinutes: minutes });
     markHabitComplete("prayer", true);
-    showSuccess("Sleep mode completed. Rest in peace.");
+    toast.success("Sleep mode completed. Rest in peace.");
   }
 
   function resetTimer() {

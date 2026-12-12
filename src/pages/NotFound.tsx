@@ -1,20 +1,11 @@
 import { useLocation } from "react-router";
-import { useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { OrthodoxCrossIcon } from "@/components/app/OrthodoxCrossIcon";
 import { PageContainer } from "@/components/app/PageContainer";
 import { PremiumSurface } from "@/components/app/PremiumSurface";
 
 const NotFound = () => {
-
   const location = useLocation();
-
-  useEffect(() => {
-    console.error(
-      "404 Error: User attempted to access non-existent route:",
-      location.pathname,
-    );
-  }, [location.pathname]);
 
   return (
     <PageContainer width="compact" className="grid place-items-center py-10">

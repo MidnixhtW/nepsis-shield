@@ -40,7 +40,7 @@ import { RuleVariantPicker } from "@/components/app/RuleVariantPicker";
 import { Switch } from "@/components/ui/switch";
 import { nativeRemindersAvailable } from "@/lib/systemPrayerReminders";
 import { turnOnPrayerReminder } from "@/lib/prayerReminderPrefs";
-import { showSuccess } from "@/utils/toast";
+import { toast } from "sonner";
 import { OrthodoxCrossIcon } from "@/components/app/OrthodoxCrossIcon";
 import { useSettings } from "@/hooks/useSettings";
 import type { CalendarMode } from "@/lib/settings";
@@ -398,7 +398,7 @@ export function QuickStartDialog({ children }: { children: ReactNode }) {
     if (canRemind && remind) {
       const time = remindAt[reminderKey];
       void turnOnPrayerReminder(reminderKey, time).then((result) => {
-        if (result.ok) showSuccess(`${reminderKey === "night" ? "Night" : "Morning"} prayer reminder set for ${time}.`);
+        if (result.ok) toast.success(`${reminderKey === "night" ? "Night" : "Morning"} prayer reminder set for ${time}.`);
       });
     }
     setOpen(false);

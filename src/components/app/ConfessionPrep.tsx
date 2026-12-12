@@ -27,7 +27,7 @@ import {
 import type { EncryptedBlob } from "@/lib/cryptoVault";
 import { decryptJson, decryptString, encryptJson } from "@/lib/cryptoVault";
 import { isStrongPassphrase, strongPassphraseMessage } from "@/lib/passphraseStrength";
-import { showError, showSuccess } from "@/utils/toast";
+import { toast } from "sonner";
 import { PassphraseMeter } from "@/components/app/PassphraseMeter";
 
 type MapBool = Record<string, boolean>;
@@ -157,14 +157,14 @@ export function ConfessionPrep() {
         ttlMs: NOTE_TTL_MS,
       });
       removeStoredItem(selectsKey(wk));
-    })().catch(() => showError("Couldn't save securely."));
+    })().catch(() => toast.error("Couldn't save securely."));
   }, [checks, note, wk, saveEnabled, pass, locked]);
 
   async function migrateLegacyPlaintextPrep() {
     if (!saveEnabled || legacyPlaintextNote === null || legacyPlaintextChecks === null) return;
 
     if (!isStrongPassphrase(pass)) {
-      showError(strongPassphraseMessage);
+      toast.error(strongPassphraseMessage);
       return;
     }
 
@@ -184,9 +184,9 @@ export function ConfessionPrep() {
       setLegacyPlaintextNote(null);
       setLegacyPlaintextChecks(null);
       setLocked(false);
-      showSuccess("Legacy plaintext confession prep encrypted.");
+      toast.success("Legacy plaintext confession prep encrypted.");
     } catch {
-      showError("Couldn't migrate legacy confession prep.");
+      toast.error("Couldn't migrate legacy confession prep.");
     }
   }
 
@@ -194,7 +194,7 @@ export function ConfessionPrep() {
     if (!saveEnabled) return;
 
     if (!isStrongPassphrase(pass)) {
-      showError(strongPassphraseMessage);
+      toast.error(strongPassphraseMessage);
       return;
     }
 
@@ -231,9 +231,9 @@ export function ConfessionPrep() {
         setNote(migratedPayload.note);
       }
       setLocked(false);
-      showSuccess("Confession prep unlocked for this session.");
+      toast.success("Confession prep unlocked for this session.");
     } catch {
-      showError("Couldn't unlock. Check your passphrase.");
+      toast.error("Couldn't unlock. Check your passphrase.");
     }
   }
 
@@ -324,7 +324,7 @@ export function ConfessionPrep() {
             setLegacyPlaintextNote(null);
             setLegacyPlaintextChecks(null);
             setLocked(false);
-            showSuccess("Cleared saved confession prep.");
+            toast.success("Cleared saved confession prep.");
           }}
         >
           Delete saved
