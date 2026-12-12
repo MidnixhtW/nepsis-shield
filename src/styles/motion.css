@@ -1,12 +1,18 @@
-/* The vigil lamp and the breathing ring. (The page used to take a tint by the hour; it washed the light theme grey at
-   night, so the page is now the same flat colour all day.) */
+/* The only ambient motion left: the vigil lamp's flicker and the breathing ring. Both carry meaning. */
 @layer base {
-  /* A lit vigil lamp: a gold glow and a slow flicker, the one bit of ambient motion in the app. */
-  /* A flame is flame-coloured in every theme. */
+  /* The bright flame reads on dark pages but is about 1.6:1 on Day's paper, so light pages get a deeper amber (3.8:1). */
   .lamp-lit {
-    color: hsl(40 92% 62%);
-    filter: drop-shadow(0 0 6px hsl(40 92% 58% / 0.7));
+    color: hsl(32 90% 38%);
     animation: lamp-flicker 3.2s ease-in-out infinite;
+  }
+
+  html:is(.dark, .seasonal, .midnight, .lenten, .red-dark) .lamp-lit {
+    color: hsl(40 92% 62%);
+  }
+
+  /* Night watch keeps every colour red, the flame included, so the eyes stay adjusted to the dark. */
+  html.night-watch .lamp-lit {
+    color: hsl(var(--foreground));
   }
 
   @keyframes lamp-flicker {
