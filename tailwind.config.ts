@@ -43,6 +43,8 @@ export default {
       "2xl": "var(--shadow-pop)",
       inner: "none",
     },
+    // No glass: sticky bars and floating panels are opaque, so backdrop-blur-* generates nothing.
+    backdropBlur: { none: "0" },
     extend: {
       // The fonts the app actually loads (see styles/foundation.css and styles/typography.css).
       // Five steps and no more, the way a prayer book is set: small labels 13 (for reading outdoors), controls 15,

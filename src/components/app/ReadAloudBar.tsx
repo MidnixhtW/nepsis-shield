@@ -12,7 +12,7 @@ export function ReadAloudBar({ className }: { className?: string }) {
     <div
       role="region"
       aria-label="Reading aloud"
-      className={cn("flex items-center gap-1 rounded-2xl border border-accent/35 bg-card/95 py-1.5 pl-3 pr-1 shadow-xl backdrop-blur-xl", className)}
+      className={cn("flex items-center gap-1 rounded-2xl border border-accent/35 bg-card py-1.5 pl-3 pr-1 shadow-xl", className)}
     >
       <Volume2 aria-hidden className="h-4 w-4 shrink-0 text-accent" />
       <div className="min-w-0 flex-1 px-1.5">

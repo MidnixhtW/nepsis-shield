@@ -114,7 +114,7 @@ export function ThemeToggle({
           size={variant === "icon" ? "icon" : "default"}
           variant="ghost"
           className={cn(
-            "border border-primary/30 bg-card/75 text-foreground shadow-sm backdrop-blur hover:border-primary/55 hover:bg-primary/10 hover:text-primary",
+            "border border-primary/30 bg-card text-foreground shadow-sm hover:border-primary/55 hover:bg-primary/10 hover:text-primary",
             variant === "icon"
               ? "h-10 w-10 rounded-md"
               : "h-11 w-full justify-between rounded-md px-3 font-semibold",
@@ -129,7 +129,7 @@ export function ThemeToggle({
           {variant === "row" ? <ChevronDown className="ml-2 h-4 w-4 shrink-0 text-muted-foreground" /> : null}
         </Button>
       </DropdownMenuTrigger>
-      <DropdownMenuContent align="end" className="max-h-[var(--radix-dropdown-menu-content-available-height)] w-64 overflow-y-auto border-primary/25 bg-popover/95 p-1.5 backdrop-blur-xl">
+      <DropdownMenuContent align="end" className="max-h-[var(--radix-dropdown-menu-content-available-height)] w-64 overflow-y-auto border-primary/25 bg-popover p-1.5">
         <DropdownMenuLabel className="px-2 py-2 text-xs text-muted-foreground">
           Interface palette
         </DropdownMenuLabel>

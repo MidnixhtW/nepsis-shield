@@ -189,7 +189,7 @@ async function copyText(label: string, text: string) {
 
 function QuickCard({ title, description, icon }: { title: string; description: string; icon: ReactNode }) {
   return (
-    <div className="card-interactive rounded-2xl border border-border/60 bg-background/55 p-4 shadow-sm backdrop-blur">
+    <div className="card-interactive rounded-2xl border border-border/60 bg-background p-4 shadow-sm">
       <div className="flex items-start gap-3">
         <span className="icon-medallion h-10 w-10">{icon}</span>
         <div>

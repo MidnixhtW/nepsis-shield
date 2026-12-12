@@ -197,7 +197,7 @@ function guideResponse(input: string) {
 
 function SectionCard({ title, children, icon }: { title: string; children: React.ReactNode; icon: React.ReactNode }) {
   return (
-    <Card className="rounded-3xl border-border/60 bg-card/90 p-5 text-card-foreground shadow-sm backdrop-blur-xl">
+    <Card className="rounded-3xl border-border/60 bg-card p-5 text-card-foreground shadow-sm">
       <div className="flex items-center gap-2">
         <span className="grid h-9 w-9 place-items-center rounded-2xl bg-primary/10 text-primary">{icon}</span>
         <h2 className="text-lg font-semibold tracking-tight">{title}</h2>

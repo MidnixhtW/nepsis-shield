@@ -372,7 +372,7 @@ export function DutyModeCard({ onOpenFieldManual }: { onOpenFieldManual?: () => 
             </div>
           </div>
 
-          <div className="rounded-3xl border border-border/60 bg-background/70 p-4 shadow-sm backdrop-blur">
+          <div className="rounded-3xl border border-border/60 bg-background p-4 shadow-sm">
             <div className="flex items-start gap-3">
               <span className={cn("grid h-11 w-11 shrink-0 place-items-center rounded-2xl transition-colors duration-300", theme.icon)}>
                 <Icon className="h-5 w-5" />

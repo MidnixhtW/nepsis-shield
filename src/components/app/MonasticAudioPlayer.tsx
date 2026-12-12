@@ -101,7 +101,7 @@ export function MonasticAudioPlayer() {
   if (!open) {
     return createPortal(
       <div className="fixed inset-x-3 bottom-[calc(6rem+env(safe-area-inset-bottom))] z-[45] mx-auto max-w-xl">
-        <div className="candlelight-card flex w-full items-center gap-2 rounded-full border py-2 pl-2 pr-2 backdrop-blur-xl">
+        <div className="candlelight-card flex w-full items-center gap-2 rounded-full border py-2 pl-2 pr-2">
           <button
             type="button"
             onClick={togglePlay}

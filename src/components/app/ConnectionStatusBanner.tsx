@@ -47,10 +47,10 @@ export function ConnectionStatusBanner() {
         role="status"
         aria-live="polite"
         className={
-          "pointer-events-auto flex max-w-md items-center gap-3 rounded-2xl border px-4 py-3 text-sm font-medium shadow-lg backdrop-blur-xl " +
+          "pointer-events-auto flex max-w-md items-center gap-3 rounded-2xl border px-4 py-3 text-sm font-medium shadow-lg " +
           (isOffline
-            ? "border-icon-gold/[0.58] bg-secondary/[0.58] text-liturgical-warm"
-            : "border-success/40 bg-success/[0.14] text-success")
+            ? "border-icon-gold/[0.58] bg-secondary text-accent"
+            : "border-success/40 bg-card text-success")
         }
       >
         <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-white/10">
