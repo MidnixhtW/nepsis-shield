@@ -1,8 +1,8 @@
 /* Foundation: page basics, resets, accessibility modes and the page-enter motion. */
 body {
-  background-color: #071008;
-  color: #dce8da;
   font-family: 'Atkinson Hyperlegible Next Variable', ui-sans-serif, system-ui, sans-serif;
+  line-height: 1.55;
+  letter-spacing: 0.006em;
   -webkit-tap-highlight-color: transparent;
 }
 
@@ -22,10 +22,14 @@ html[data-role] {
   --font-ui: "Barlow Condensed", "Arial Narrow", ui-sans-serif, sans-serif;
 }
 
-h1, h2, h3, .font-display {
+h1, h2, h3, h4, .font-display {
   font-family: var(--font-heading);
   font-weight: var(--heading-weight);
   letter-spacing: var(--heading-tracking);
+}
+
+:where(button, [role="button"], nav, .premium-eyebrow) {
+  font-family: var(--font-ui);
 }
 
 /* The radar and scanlines belong to the field manual, so they show only in a service role. */
@@ -49,14 +53,14 @@ html:not([data-role]) .tactical-radar-field {
   width: 6px;
 }
 ::-webkit-scrollbar-track {
-  background: #050b06;
+  background: hsl(var(--background));
 }
 ::-webkit-scrollbar-thumb {
-  background: #28572b;
+  background: hsl(var(--border));
   border-radius: 2px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #397c3d;
+  background: hsl(var(--input));
 }
 
 @layer base {
@@ -71,8 +75,10 @@ html:not([data-role]) .tactical-radar-field {
     overflow-x: hidden;
   }
 
+  /* index.html paints the boot screen dark; the page colour must win once the styles load, or Day shows dark below short pages. */
   html {
     scroll-behavior: smooth;
+    background-color: hsl(var(--background));
   }
 
   #root {

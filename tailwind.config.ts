@@ -45,6 +45,7 @@ export default {
       // stock palette (red-500, lime-700, ...), which would ignore the theme.
       colors: {
         success: "hsl(var(--success))",
+        hover: "hsl(var(--hover))",
         cinnabar: "hsl(var(--cinnabar))",
         "icon-gold": "hsl(var(--icon-gold))",
         "liturgical-warm": "hsl(var(--liturgical-warm))",

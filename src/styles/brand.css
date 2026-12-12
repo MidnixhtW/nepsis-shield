@@ -1,0 +1,200 @@
+/* Nepsis Shield tokens. Two pages (Day, Night) and three variants (Field, Black & Red, Night watch).
+   Legacy theme ids stay valid: parchment, blue-cream, paschal, seasonal-light use Day; seasonal, midnight, lenten use Night;
+   red-dark keeps its Black & Red look. night-watch is new.
+   The liturgical season only sets --season (the ribbon). */
+@layer base {
+  :root,
+  html:is(.seasonal-light, .parchment, .blue-cream, .paschal) {
+    color-scheme: light;
+    --background: 40 22% 95%;
+    --foreground: 24 16% 10%;
+    --card: 40 30% 98%;
+    --card-foreground: 24 16% 10%;
+    --popover: 40 30% 98%;
+    --popover-foreground: 24 16% 10%;
+    --primary: 8 70% 38%;
+    --primary-foreground: 40 30% 97%;
+    --secondary: 38 16% 90%;
+    --secondary-foreground: 24 16% 10%;
+    --muted: 38 16% 90%;
+    --muted-foreground: 28 10% 33%;
+    --accent: 34 62% 27%;
+    --accent-foreground: 40 30% 97%;
+    --hover: 38 18% 89%;
+    --destructive: 352 60% 30%;
+    --destructive-foreground: 40 30% 97%;
+    --border: 36 14% 80%;
+    --input: 32 10% 50%;
+    --ring: 212 62% 36%;
+    --radius: 0.25rem;
+
+    --rubric: 7 72% 37%;
+    --brass: 38 50% 36%;
+    --field: 80 18% 14%;
+    --success: 140 40% 25%;
+    --season: 215 34% 34%;
+    --shadow-pop: 0 1px 2px hsl(24 16% 10% / 0.08), 0 8px 24px -8px hsl(24 16% 10% / 0.22);
+
+    --sidebar-background: var(--background);
+    --sidebar-foreground: var(--foreground);
+    --sidebar-primary: var(--primary);
+    --sidebar-primary-foreground: var(--primary-foreground);
+    --sidebar-accent: var(--hover);
+    --sidebar-accent-foreground: var(--foreground);
+    --sidebar-border: var(--border);
+    --sidebar-ring: var(--ring);
+
+    /* Legacy names read by existing classes (text-cinnabar, text-icon-gold, ...). Removed in step 7. */
+    --cinnabar: var(--rubric);
+    --icon-gold: var(--brass);
+    --liturgical-warm: var(--brass);
+    --byzantine-blue: var(--ring);
+    --season-solid: var(--primary);
+    --season-solid-foreground: var(--primary-foreground);
+    --season-glow: var(--season);
+  }
+
+  /* Night. .dark is added to every dark theme by ThemeClassSync after hydration; the explicit ids cover first paint.
+     red-dark and night-watch are listed so they inherit Night at first paint; their own blocks below override it. */
+  html:is(.dark, .seasonal, .midnight, .lenten, .red-dark, .night-watch) {
+    color-scheme: dark;
+    --background: 70 10% 6%;
+    --foreground: 40 24% 86%;
+    --card: 70 9% 9%;
+    --card-foreground: 40 24% 86%;
+    --popover: 70 9% 9%;
+    --popover-foreground: 40 24% 86%;
+    --primary: 8 66% 62%;
+    --primary-foreground: 20 30% 8%;
+    --secondary: 70 7% 13%;
+    --secondary-foreground: 40 24% 86%;
+    --muted: 70 7% 13%;
+    --muted-foreground: 40 9% 66%;
+    --accent: 40 50% 62%;
+    --accent-foreground: 20 30% 8%;
+    --hover: 70 8% 15%;
+    --destructive: 356 62% 66%;
+    --destructive-foreground: 20 30% 8%;
+    --border: 70 7% 20%;
+    --input: 60 6% 46%;
+    --ring: 212 70% 70%;
+    --rubric: 8 66% 64%;
+    --brass: 40 48% 58%;
+    --field: 78 16% 10%;
+    --success: 140 32% 58%;
+    --season: 215 40% 66%;
+    --shadow-pop: 0 0 0 1px hsl(var(--border)), 0 12px 32px -8px hsl(0 0% 0% / 0.6);
+  }
+
+  /* Field (theme id "dark", "Olive & Brass"): only that theme carries .dark without another dark id. */
+  html.dark:where(:not(.seasonal, .midnight, .lenten, .red-dark, .night-watch)) {
+    --background: 78 18% 7%;
+    --card: 78 15% 10%;
+    --popover: 78 15% 10%;
+    --foreground: 44 26% 86%;
+    --card-foreground: 44 26% 86%;
+    --popover-foreground: 44 26% 86%;
+    --muted-foreground: 44 10% 66%;
+    --border: 78 10% 20%;
+    --input: 70 8% 46%;
+    --primary: 40 48% 58%;
+    --primary-foreground: 78 30% 8%;
+  }
+
+  /* Black & Red (theme id "red-dark"): Night on neutral black, crimson actions. Same look its users chose. */
+  html.red-dark {
+    --background: 0 0% 3%;
+    --card: 0 0% 7%;
+    --popover: 0 0% 7%;
+    --secondary: 0 0% 12%;
+    --muted: 0 0% 12%;
+    --hover: 0 0% 14%;
+    --foreground: 0 6% 91%;
+    --card-foreground: 0 6% 91%;
+    --popover-foreground: 0 6% 91%;
+    --secondary-foreground: 0 6% 91%;
+    --muted-foreground: 0 4% 68%;
+    --primary: 354 74% 65%;
+    --primary-foreground: 0 0% 4%;
+    --accent: 354 64% 70%;
+    --accent-foreground: 0 0% 4%;
+    --rubric: 354 72% 64%;
+    --destructive: 350 70% 74%;
+    --destructive-foreground: 0 0% 4%;
+    --border: 0 0% 18%;
+    --input: 0 0% 46%;
+  }
+
+  /* Night watch (theme id "night-watch"): every colour red. Complete, so nothing from Night shows through. */
+  html.night-watch {
+    color-scheme: dark;
+    --background: 0 0% 0%;
+    --foreground: 6 85% 64%;
+    --card: 0 45% 5%;
+    --card-foreground: 6 85% 64%;
+    --popover: 0 45% 5%;
+    --popover-foreground: 6 85% 64%;
+    --primary: 6 82% 56%;
+    --primary-foreground: 0 0% 0%;
+    --secondary: 0 40% 8%;
+    --secondary-foreground: 6 85% 64%;
+    --muted: 0 40% 8%;
+    --muted-foreground: 6 70% 58%;
+    --accent: 6 70% 58%;
+    --accent-foreground: 0 0% 0%;
+    --hover: 0 40% 9%;
+    --destructive: 0 100% 62%;
+    --destructive-foreground: 0 0% 0%;
+    --border: 0 45% 20%;
+    --input: 4 52% 42%;
+    --ring: 6 85% 64%;
+    --rubric: 6 85% 64%;
+    --brass: 6 70% 58%;
+    --field: 0 45% 5%;
+    --success: 6 70% 58%;
+    --shadow-pop: 0 0 0 1px hsl(var(--border));
+  }
+
+  /* Season ribbon, Day */
+  html[data-season="ordinary"] { --season: 215 34% 34%; }
+  html[data-season="lent"] { --season: 272 38% 36%; }
+  html[data-season="pascha"] { --season: 356 70% 40%; }
+  html[data-season="pentecost"] { --season: 140 46% 28%; }
+  html[data-season="theotokos"] { --season: 205 72% 32%; }
+  html[data-season="nativity-fast"] { --season: 350 58% 32%; }
+  html[data-season="nativity"] { --season: 40 72% 32%; }
+
+  /* Season ribbon, Night, Field and Black & Red */
+  html:is(.dark, .seasonal, .midnight, .lenten, .red-dark)[data-season="ordinary"] { --season: 215 40% 66%; }
+  html:is(.dark, .seasonal, .midnight, .lenten, .red-dark)[data-season="lent"] { --season: 272 34% 66%; }
+  html:is(.dark, .seasonal, .midnight, .lenten, .red-dark)[data-season="pascha"] { --season: 356 68% 62%; }
+  html:is(.dark, .seasonal, .midnight, .lenten, .red-dark)[data-season="pentecost"] { --season: 140 40% 54%; }
+  html:is(.dark, .seasonal, .midnight, .lenten, .red-dark)[data-season="theotokos"] { --season: 205 66% 62%; }
+  html:is(.dark, .seasonal, .midnight, .lenten, .red-dark)[data-season="nativity-fast"] { --season: 350 52% 62%; }
+  html:is(.dark, .seasonal, .midnight, .lenten, .red-dark)[data-season="nativity"] { --season: 42 72% 58%; }
+
+  /* Night watch keeps everything red */
+  html.night-watch[data-season] { --season: 6 85% 64%; }
+
+  /* Accessibility: high contrast wins over every theme: the light block by coming later at equal specificity, the dark one at (0,2,1). */
+  html.a11y-high-contrast {
+    --background: 0 0% 100%;
+    --foreground: 0 0% 4%;
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 4%;
+    --muted-foreground: 0 0% 20%;
+    --border: 0 0% 30%;
+    --input: 0 0% 20%;
+  }
+  html.a11y-high-contrast:is(.dark, .seasonal, .midnight, .lenten, .red-dark, .night-watch) {
+    --background: 0 0% 0%;
+    --foreground: 0 0% 100%;
+    --card: 0 0% 0%;
+    --card-foreground: 0 0% 100%;
+    --muted-foreground: 0 0% 82%;
+    --primary: 8 90% 70%;
+    --primary-foreground: 0 0% 0%;
+    --border: 0 0% 70%;
+    --input: 0 0% 82%;
+  }
+}
