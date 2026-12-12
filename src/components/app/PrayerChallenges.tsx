@@ -1,6 +1,5 @@
-import { useMemo, useState } from "react";
-import { BookOpen, CheckCircle2, Flame, Hand, HeartHandshake, RotateCcw, ShieldCheck, Sparkles } from "lucide-react";
-import { Badge } from "@/components/ui/badge";
+import { useState } from "react";
+import { BookOpen, CheckCircle2, Hand, HeartHandshake, RotateCcw, ShieldCheck, Sparkles } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
@@ -29,13 +28,13 @@ const challenges: Challenge[] = [
     icon: Hand,
     habit: "prayer",
     days: [
-      "Say the Jesus Prayer slowly 12 times.",
-      "Say it 25 times, returning gently when distracted.",
+      "Say the Jesus Prayer slowly, with attention, for a few minutes.",
+      "Say the Jesus Prayer slowly, with attention, for a few minutes.",
       "Pray it for someone who frustrates you.",
       "Use it during one stressful moment today.",
       "Say it before checking your phone tonight.",
-      "Pray it with three slow breaths.",
-      "Close the week with gratitude and 33 repetitions.",
+      "Pray it slowly, attending to the words. Leave any method of breathing to your spiritual father.",
+      "Close the week with gratitude. Say the Jesus Prayer slowly, with attention, for a few minutes.",
     ],
   },
   {
@@ -108,11 +107,6 @@ export function PrayerChallenges() {
   const nextDay = Math.min(completedCount + 1, selected.days.length);
   const Icon = selected.icon;
 
-  const activeChallenges = useMemo(
-    () => challenges.filter((challenge) => (store[challenge.id]?.completedDays.length ?? 0) > 0).length,
-    [store],
-  );
-
   function update(next: ChallengeStore) {
     setStore(next);
     saveStore(next);
@@ -137,7 +131,7 @@ export function PrayerChallenges() {
 
     if (!exists) {
       if (selected.habit) markHabitComplete(selected.habit, true);
-      toast.success("Challenge day marked complete.");
+      toast.success("Noted. Glory to God.");
     }
   }
 
@@ -152,15 +146,12 @@ export function PrayerChallenges() {
       <Card className="rounded-3xl border-primary/20 bg-gradient-to-br from-primary/10 via-card to-card p-5 shadow-sm sm:p-6">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
           <div>
-            <p className="text-xs font-semibold text-primary">Challenges</p>
+            <p className="text-xs font-semibold text-primary">Guided paths</p>
             <h2 className="mt-1 text-2xl font-semibold tracking-tight">Choose a guided path.</h2>
             <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted-foreground">
               Short Orthodox practice plans for prayer, Scripture, watchfulness, and mercy.
             </p>
           </div>
-          <Badge variant="secondary" className="w-fit rounded-full px-3 py-1 text-xs font-semibold">
-            {activeChallenges} active
-          </Badge>
         </div>
       </Card>
 
@@ -206,16 +197,16 @@ export function PrayerChallenges() {
             </Button>
           </div>
 
-          {/* Where you are in the challenge, with no percent and no bar: a missed day just waits. */}
+          {/* Where you are on the path, with no percent and no bar: a missed day just waits. */}
           <p className="meta-label mt-5 text-muted-foreground">
-            {completedCount >= selected.days.length ? "Every day kept. Glory to God." : `Day ${completedCount + 1} of ${selected.days.length}`}
+            {completedCount >= selected.days.length ? "The path is finished. Begin again whenever you wish." : `Day ${completedCount + 1} of ${selected.days.length}`}
           </p>
 
           <Separator className="my-5" />
 
           <div className="rounded-3xl border border-primary/20 bg-primary/5 p-4">
             <p className="flex items-center gap-2 text-sm font-semibold">
-              <Flame className="h-4 w-4 text-primary" /> Today’s focus: Day {nextDay}
+              Today’s focus: Day {nextDay}
             </p>
             <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
               {selected.days[nextDay - 1]}

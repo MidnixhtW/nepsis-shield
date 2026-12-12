@@ -18,6 +18,8 @@ import {
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
+import { useSettings } from "@/hooks/useSettings";
+import { getTradition, isEasternCatholic } from "@/lib/tradition";
 import { Separator } from "@/components/ui/separator";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 
@@ -106,6 +108,8 @@ const calendarContent: Record<CalendarLens, { title: string; items: string[] }> 
 export function InclusiveChristianPath({ compact = false }: { compact?: boolean }) {
   const [lens, setLens] = useState<CalendarLens>("both");
   const selected = calendarContent[lens];
+  const { settings } = useSettings();
+  const easternCatholic = isEasternCatholic(getTradition(settings));
 
   return (
     <Card className="overflow-hidden rounded-3xl border-border/60 bg-card shadow-sm">
@@ -130,7 +134,7 @@ export function InclusiveChristianPath({ compact = false }: { compact?: boolean 
                 Nepsis Shield is an Orthodox prayer companion. <em>Nepsis</em> means watchfulness: staying awake to God and guarding the heart. You do not need to be Orthodox to start. Begin with a short prayer, and learn the rest a little at a time.
               </p>
               <p className="mt-2 max-w-3xl text-sm leading-relaxed text-muted-foreground">
-                Eastern Catholics (Byzantine, Melkite, Ruthenian, Ukrainian) pray these same prayers. Your calendar and some commemorations may differ, so follow your parish. In Settings you can choose Melkite or Byzantine Catholic to get your own parish finder.
+                Byzantine Catholics (Melkite, Ruthenian, Ukrainian and others) pray these same prayers. Your calendar and some commemorations may differ, so follow your parish. In Settings you can choose Melkite or Byzantine Catholic to get your own parish finder.
               </p>
             </div>
 
@@ -236,6 +240,7 @@ export function InclusiveChristianPath({ compact = false }: { compact?: boolean 
               </div>
 
               <div className="mt-3 grid gap-3 lg:grid-cols-3">
+                {easternCatholic ? null : (
                 <div className="rounded-2xl border border-border/60 bg-muted/20 p-4">
                   <Compass className="h-5 w-5 text-primary" />
                   <h3 className="mt-2 text-sm font-semibold">Respectful tone</h3>
@@ -243,6 +248,7 @@ export function InclusiveChristianPath({ compact = false }: { compact?: boolean 
                     Teach Orthodox Christianity as an invitation into the fullness of the early Church, not as an attack on other Christians.
                   </p>
                 </div>
+                )}
                 <div className="rounded-2xl border border-border/60 bg-muted/20 p-4">
                   <Landmark className="h-5 w-5 text-primary" />
                   <h3 className="mt-2 text-sm font-semibold">Early Church roots</h3>

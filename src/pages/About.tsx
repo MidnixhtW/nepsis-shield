@@ -60,8 +60,8 @@ export default function About() {
             to see that support first.
           </p>
           <p>
-            The prayers and calendar follow the Orthodox Church, and every Christian is welcome to pray with it. Eastern Catholics
-            (Byzantine, Melkite, Ruthenian, Ukrainian) pray these same prayers, though the calendar and some commemorations may differ,
+            The prayers and calendar follow the Orthodox Church, and every Christian is welcome to pray with it. Byzantine Catholics
+            (Melkite, Ruthenian, Ukrainian and others) pray these same prayers, though the calendar and some commemorations may differ,
             so follow your parish; in Settings you can choose Melkite or Byzantine Catholic. For Western Rite Orthodox parishes the app
             includes the Rosary and the Angelus, which Catholics can pray too.
           </p>

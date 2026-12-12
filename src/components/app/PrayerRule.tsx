@@ -128,7 +128,7 @@ export function PrayerRule() {
 
     const extras = [] as Array<{ id: string; label: string }>;
 
-    if (prefs.includePsalm50) extras.push({ id: "psalm50", label: "Psalm 50" });
+    if (prefs.includePsalm50) extras.push({ id: "psalm50", label: "Psalm 50 (51)" });
     if (prefs.includeCreed) extras.push({ id: "creed", label: "The Nicene Creed" });
     if (prefs.includeMeals) {
       extras.push({ id: "before_meals", label: "Before meals" });
@@ -289,7 +289,7 @@ export function PrayerRule() {
 
                 <div className="flex items-center justify-between gap-3">
                   <div>
-                    <p className="text-sm font-medium">Include Psalm 50</p>
+                    <p className="text-sm font-medium">Include Psalm 50 (51)</p>
                     <p className="text-sm text-muted-foreground">Optional</p>
                   </div>
                   <Switch

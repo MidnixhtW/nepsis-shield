@@ -43,7 +43,7 @@ function fastReminders(today: Date, calendar: ChurchCalendar) {
 function ShareSeasonButton({ season }: { season: SeasonInstance }) {
   async function share() {
     const url = `${PUBLIC_SITE_URL}/today`;
-    const text = `I'm keeping the ${season.name} with Nepsis Shield, a free Orthodox companion: a short prayer and practice for each day, the saints, and a quiet record. No account needed.`;
+    const text = `A free Orthodox companion for the ${season.name}: a short prayer and practice for each day.`;
     try {
       if (navigator.share) {
         await navigator.share({ title: `${season.name} with Nepsis Shield`, text, url });

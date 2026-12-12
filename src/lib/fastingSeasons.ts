@@ -310,7 +310,7 @@ function greatLentDay(index: number, civil: Date, calendar: ChurchCalendar): Jou
     31: {
       title: "Thursday of the Great Canon",
       theme: "The whole Great Canon of St. Andrew of Crete is read: a long, honest lament that ends in hope.",
-      practice: "If you can, attend the service tonight. If not, read a portion of the Canon slowly at home.",
+      practice: "Last night or this week, read a portion of the Canon slowly.",
     },
     33: {
       title: "Saturday of the Akathist",

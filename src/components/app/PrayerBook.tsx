@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useSettings } from "@/hooks/useSettings";
 import { Link, useSearchParams } from "react-router";
 import { SHARED_PRAYERS, WESTERN_PRAYERS, type SharedPrayer } from "@/content/sharedPrayers";
 import { litanyOfHumility, LITANY_OF_HUMILITY_NOTE } from "@/content/litanyOfHumility";
@@ -130,7 +131,13 @@ const FOR_NOW: Record<string, { title: string; first: string; prayers: SharedPra
 export function PrayerBook({ showRule = true }: { showRule?: boolean }) {
   const [saintFilter, setSaintFilter] = useState<string>("all");
   const [searchParams] = useSearchParams();
-  const forNow = FOR_NOW[searchParams.get("for") ?? ""];
+  const { settings } = useSettings();
+  const forNowBase = FOR_NOW[searchParams.get("for") ?? ""];
+  // Latin devotions such as the Litany of Humility appear only for those who pray the Western Rite.
+  const forNow =
+    forNowBase && !settings.westernRite
+      ? { ...forNowBase, prayers: forNowBase.prayers.filter((prayer) => prayer.id !== "litany-of-humility") }
+      : forNowBase;
   const rhythm = useDailyRhythm();
   const allowedCats =
     SAINT_FILTERS.find((f) => f.id === saintFilter)?.cats ??
@@ -251,6 +258,7 @@ export function PrayerBook({ showRule = true }: { showRule?: boolean }) {
             </AccordionContent>
           </AccordionItem>
 
+          {settings.westernRite ? (
           <AccordionItem value="western" className="mt-3 border-none">
             <AccordionTrigger className="rounded-2xl border border-border/60 bg-muted/20 px-4 text-left hover:no-underline">
               <span className="inline-flex items-center gap-2">
@@ -283,6 +291,7 @@ export function PrayerBook({ showRule = true }: { showRule?: boolean }) {
               </div>
             </AccordionContent>
           </AccordionItem>
+          ) : null}
 
           <AccordionItem value="st-michael" className="mt-3 border-none">
             <AccordionTrigger className="rounded-2xl border border-primary/25 bg-primary/10 px-4 text-left hover:no-underline">

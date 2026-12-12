@@ -22,6 +22,8 @@ export type QA = {
   a: string;
   sourceLabel: string;
   sourceUrl: string;
+  /** Written for an Orthodox reader (comparisons with Rome, Orthodox ecclesiology). Hidden for Eastern Catholics. */
+  audience?: "orthodox";
 };
 
 export const QA_ITEMS: QA[] = [
@@ -97,6 +99,7 @@ export const QA_ITEMS: QA[] = [
   {
     category: "Sacraments",
     q: "How are people usually received into the OCA from other Christian groups?",
+    audience: "orthodox",
     a: [
       "Reception depends on the person's background, and the Church applies pastoral discernment.",
       "The OCA Q&A discusses recognition of Trinitarian baptism and common reception by Chrismation (along with confession and Eucharist), rather than a one-size-fits-all approach.",
@@ -215,6 +218,7 @@ export const QA_ITEMS: QA[] = [
   {
     category: "Saints & icons",
     q: "How does the OCA explain the sinlessness of Mary?",
+    audience: "orthodox",
     a: [
       "The OCA Q&A addresses how Orthodoxy understands Mary's holiness.",
       "If you're comparing Orthodox and Roman Catholic ideas (e.g., Immaculate Conception), use the OCA page to keep distinctions clear.",
@@ -259,6 +263,7 @@ export const QA_ITEMS: QA[] = [
   {
     category: "Daily life",
     q: "What does the OCA say about the Rosary?",
+    audience: "orthodox",
     a: [
       "The OCA Q&A notes that the Roman Catholic Rosary is not an Orthodox devotion in its present form.",
       "Western Rite Orthodox parishes do pray the Rosary, and practice varies between parishes. The app has the traditional form with fifteen mysteries under Pray, in Rosary and Angelus.",
@@ -463,6 +468,7 @@ export const QA_ITEMS: QA[] = [
   {
     category: "Church history",
     q: "Which is the original Church?",
+    audience: "orthodox",
     a: [
       "The OCA Q&A 'The Original Christian Church' addresses the question historically and ecclesiologically.",
       "A helpful framing: Orthodoxy understands itself as the continuation of the one, apostolic Church from Pentecost, faithful to apostolic teaching and worship.",
@@ -474,6 +480,7 @@ export const QA_ITEMS: QA[] = [
   {
     category: "Church history",
     q: "What does 'upon this rock I will build my church' mean?",
+    audience: "orthodox",
     a: [
       "The OCA Q&A presents the Orthodox interpretation of Matthew 16:18.",
       "It emphasizes the confession of faith in Christ and Christ Himself as the true foundation.",
@@ -484,6 +491,7 @@ export const QA_ITEMS: QA[] = [
   {
     category: "Church history",
     q: "What is the 'branch theory' and how does Orthodoxy view it?",
+    audience: "orthodox",
     a: [
       "The OCA Q&A addresses 'branch theory' (the idea that the Church exists as multiple equal branches).",
       "Orthodoxy typically rejects this as inadequate, because the Church is one and visible, not a federation of separate bodies.",
@@ -498,6 +506,7 @@ export const QA_ITEMS: QA[] = [
   {
     category: "Other Christians",
     q: "What about other Christians? Can they be saved?",
+    audience: "orthodox",
     a: [
       "We hold to the truth that the Orthodox Church is the Church of Christ.",
       "We also trust the mercy of God and avoid pretending we can read hearts or judge the final state of anyone.",
@@ -509,6 +518,7 @@ export const QA_ITEMS: QA[] = [
   {
     category: "Other Christians",
     q: "May Orthodox receive Communion in Roman Catholic churches?",
+    audience: "orthodox",
     a: [
       "The OCA Q&A states that Orthodox Christians are not permitted to receive Communion in non-Orthodox communities, because Eucharistic communion expresses a unity that does not yet exist.",
       "It is about the visible unity of the Church and says nothing about anyone's personal holiness.",
@@ -530,6 +540,7 @@ export const QA_ITEMS: QA[] = [
   {
     category: "Other Christians",
     q: "How does the OCA address credibility / historical legitimacy of Orthodoxy?",
+    audience: "orthodox",
     a: [
       "The OCA Q&A 'Credibility of the Orthodox Church' addresses historical and spiritual questions from someone coming from an evangelical background.",
       "It's helpful if you're sorting out whether Orthodoxy is 'just another denomination' or the continuation of apostolic Christianity.",

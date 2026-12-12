@@ -8,6 +8,8 @@ import { nextMemorial, parseDay } from "@/lib/memorials";
 import { LampButton } from "@/components/app/LampButton";
 import { useLitLamps } from "@/lib/vigilLamps";
 import { cn } from "@/lib/utils";
+import { useSettings } from "@/hooks/useSettings";
+import { getTradition, traditionWord } from "@/lib/tradition";
 import {
   getCommemorations,
   setCommemorations,
@@ -128,6 +130,7 @@ function NameList({
 // Names of the living and departed, prayed in the daily flow and printable for church.
 export function CommemorationList() {
   const [list, setList] = useState<Commemorations>(getCommemorations);
+  const { settings } = useSettings();
 
   function update(next: Commemorations) {
     setCommemorations(next);
@@ -141,7 +144,7 @@ export function CommemorationList() {
       <Card className="rounded-3xl border-border/60 bg-card p-5 shadow-sm">
         <h2 className="text-xl font-semibold tracking-tight">Names to remember</h2>
         <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
-          Orthodox Christians pray by name for the living and the departed, and bring these names to the priest to be remembered at the Liturgy. Names you add here are prayed in the daily prayers. Light a lamp beside a name when you pray for them; it burns until morning. The list stays only on this device.
+          {traditionWord(getTradition(settings))} Christians pray by name for the living and the departed, and bring these names to the priest to be remembered at the Liturgy. Names you add here are prayed in the daily prayers. Light a lamp beside a name when you pray for them; it burns until morning. The list stays only on this device.
         </p>
         <div className="mt-4">
           <Button type="button" variant="outline" className="rounded-xl" disabled={!hasNames} onClick={() => window.print()}>

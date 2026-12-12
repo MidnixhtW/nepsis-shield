@@ -38,13 +38,13 @@ const timeChoices: Array<{ id: TimeChoice; label: string }> = [
 
 const routes: Record<Need, Array<{ label: string; line: string; to: string; icon: typeof Hand }>> = {
   peace: [
-    { label: "Jesus Prayer", line: "Begin with repetition and breath.", to: "/pray?tab=counter", icon: Hand },
+    { label: "Jesus Prayer", line: "Begin slowly, with attention to the words.", to: "/pray?tab=counter", icon: Hand },
     { label: "Sleep Mode", line: "Use at night when your mind will not settle.", to: "/pray?tab=sleep", icon: MoonStar },
     { label: "Journal", line: "Write one sentence and let it rest.", to: "/pray?tab=journal", icon: Compass },
   ],
   discipline: [
     { label: "Daily Prayer", line: "The simplest repeatable rule.", to: "/pray?tab=daily", icon: Hand },
-    { label: "Challenges", line: "Choose a 7 or 14 day path.", to: "/learn?tab=challenges", icon: CheckCircle2 },
+    { label: "Guided paths", line: "Choose a 7 or 14 day path.", to: "/learn?tab=challenges", icon: CheckCircle2 },
     { label: "Reading Plans", line: "Add Scripture without overload.", to: "/read?read=plans", icon: BookOpen },
   ],
   scripture: [
@@ -55,7 +55,7 @@ const routes: Record<Need, Array<{ label: string; line: string; to: string; icon
   temptation: [
     { label: "Jesus Prayer", line: "A fast interruption for the moment.", to: "/pray?tab=counter", icon: Hand },
     { label: "Prep", line: "Examine patterns without despair.", to: "/pray?tab=prep", icon: ShieldAlert },
-    { label: "Watchfulness Challenge", line: "Train attention over time.", to: "/learn?tab=challenges", icon: CheckCircle2 },
+    { label: "Watchfulness path", line: "Train attention over time.", to: "/learn?tab=challenges", icon: CheckCircle2 },
   ],
   sleep: [
     { label: "Sleep Mode", line: "Night prayer, dim screen, timer.", to: "/pray?tab=sleep", icon: MoonStar },

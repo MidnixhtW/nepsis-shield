@@ -22,6 +22,8 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { QA_ITEMS, type Category, type QA } from "@/content/catechesisQuestions";
+import { useSettings } from "@/hooks/useSettings";
+import { getTradition, isEasternCatholic } from "@/lib/tradition";
 
 function practicalToolFor(item: QA) {
   const text = `${item.category} ${item.q}`.toLowerCase();
@@ -88,33 +90,40 @@ function categoryOrder(c: Exclude<Category, "All">) {
 export function CatechesisQA() {
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState<Category>("All");
+  const { settings } = useSettings();
+  const easternCatholic = isEasternCatholic(getTradition(settings));
+  // Answers written for an Orthodox reader are left out for Eastern Catholics.
+  const items = useMemo(
+    () => (easternCatholic ? QA_ITEMS.filter((item) => item.audience !== "orthodox") : QA_ITEMS),
+    [easternCatholic],
+  );
 
   const categories = useMemo(() => {
     const set = new Set<Exclude<Category, "All">>();
-    for (const item of QA_ITEMS) set.add(item.category);
+    for (const item of items) set.add(item.category);
     return Array.from(set).sort((a, b) => categoryOrder(a) - categoryOrder(b));
-  }, []);
+  }, [items]);
 
   const countsByCategory = useMemo(() => {
     const counts = new Map<Category, number>();
-    counts.set("All", QA_ITEMS.length);
+    counts.set("All", items.length);
     for (const c of categories) counts.set(c, 0);
-    for (const item of QA_ITEMS) {
+    for (const item of items) {
       counts.set(item.category, (counts.get(item.category) ?? 0) + 1);
     }
     return counts;
-  }, [categories]);
+  }, [categories, items]);
 
   const filtered = useMemo(() => {
     const q = normalize(query);
-    return QA_ITEMS.filter((item) => {
+    return items.filter((item) => {
       const categoryOk = category === "All" ? true : item.category === category;
       if (!categoryOk) return false;
       if (!q) return true;
       const hay = `${item.q}\n${item.a}\n${item.sourceLabel}\n${item.sourceUrl}`.toLowerCase();
       return hay.includes(q);
     });
-  }, [query, category]);
+  }, [query, category, items]);
 
   const grouped = useMemo(() => {
     const map = new Map<Exclude<Category, "All">, QA[]>();

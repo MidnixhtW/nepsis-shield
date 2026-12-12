@@ -33,6 +33,8 @@ import { OPEN_HELP_EVENT, OPEN_MENU_EVENT } from "@/lib/appEvents";
 import { searchDestinations } from "@/lib/destinations";
 import { CURRENT_VERSION } from "@/lib/releaseInfo";
 import { useResponderMode } from "@/lib/responderMode";
+import { useSettings } from "@/hooks/useSettings";
+import { getTradition, traditionWord } from "@/lib/tradition";
 import { toast } from "sonner";
 import { t } from "@/i18n";
 
@@ -201,6 +203,7 @@ export function AppHeader({ compact = false }: { compact?: boolean }) {
   const now = useNow();
   const [role] = useResponderMode();
   const [menuOpen, setMenuOpen] = useState(false);
+  const { settings } = useSettings();
   useEffect(() => {
     const show = () => setMenuOpen(true);
     window.addEventListener(OPEN_MENU_EVENT, show);
@@ -270,7 +273,7 @@ export function AppHeader({ compact = false }: { compact?: boolean }) {
               </button>
             </SheetTitle>
             <SheetDescription className="max-w-[17rem] text-xs leading-relaxed">
-              Prayer, Scripture, the saints, and a quiet Orthodox rhythm for every day.
+              Prayer, Scripture, the saints, and a quiet {traditionWord(getTradition(settings))} rhythm for every day.
             </SheetDescription>
           </SheetHeader>
 

@@ -97,7 +97,7 @@ test("Look around first closes setup for now and leaves a way back", async ({ pa
   await expect(page.getByRole("region", { name: "Set up your daily rule" }).getByRole("button", { name: "Set up", exact: true })).toBeVisible();
 });
 
-test("a Melkite picks their church in setup, skips the calendar question and is not asked again on Today", async ({ page }) => {
+test("a Melkite picks their church in setup, sees the calendar question with Pascha with Rome and is not asked again on Today", async ({ page }) => {
   await page.addInitScript(() => {
     if (!sessionStorage.getItem("test:cleared")) {
       localStorage.clear();
@@ -111,7 +111,8 @@ test("a Melkite picks their church in setup, skips the calendar question and is 
   await onboarding.getByRole("radio", { name: /Melkite Greek Catholic/ }).click();
   await onboarding.getByRole("button", { name: "Continue" }).click();
   await expect(onboarding.getByRole("heading", { name: /calling/ })).toBeVisible();
-  await expect(onboarding.getByText("Which calendar does your parish keep?")).toHaveCount(0);
+  await expect(onboarding.getByText("Which calendar does your parish keep?")).toBeVisible();
+  await expect(onboarding.getByRole("button", { name: /New Calendar, Pascha with Rome/ })).toBeVisible();
   await onboarding.getByRole("button", { name: "Begin later" }).click();
   await expect(onboarding).toBeHidden();
   await expect(page.getByRole("heading", { name: "How do you pray?" })).toHaveCount(0);

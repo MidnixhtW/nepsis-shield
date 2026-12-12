@@ -44,7 +44,7 @@ function buildLauncher(serving: boolean, philokalia: boolean, tradition: Traditi
     {
       title: "Start",
       tiles: [
-        { to: "/learn?tab=path", label: "Your next step", hint: "A path for you, and small challenges", icon: Route },
+        { to: "/learn?tab=path", label: "Your next step", hint: "A path for you, and short guided paths", icon: Route },
         ...(easternCatholic
           ? [{ to: "/learn?tab=liturgy", label: "Byzantine prayer life", hint: "The Divine Liturgy, step by step", icon: ChurchDomeIcon }]
           : [{ ...BECOMING_ORTHODOX, art: undefined }]),
@@ -88,7 +88,7 @@ function buildLauncher(serving: boolean, philokalia: boolean, tradition: Traditi
 const NEXT_STEP_VIEWS: Array<{ tab: LearnTab; label: string }> = [
   { tab: "path", label: "Your path" },
   { tab: "welcome", label: "Becoming Orthodox" },
-  { tab: "challenges", label: "Challenges" },
+  { tab: "challenges", label: "Guided paths" },
 ];
 
 // One page for the three ways in: a path chosen for you, the road into the Church, and short challenges.

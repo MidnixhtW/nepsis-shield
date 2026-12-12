@@ -177,12 +177,6 @@ export const standardExtras: Record<PrayerTime, PrayerStep[]> = {
         "O Holy Angel, keeping guard over my wretched soul and my passionate life, do not forsake me, a sinner, nor depart from me because of my incontinence. Do not give the evil enemy room to overcome me by force of this mortal body. Strengthen my weak and feeble hand, and set me on the way of salvation. Yea, O Holy Angel of God, guardian and protector of my wretched soul and body, forgive me everything by which I have offended you all the days of my life, and even what I have done this past night; protect me during this day, and guard me from every temptation of the enemy, that I may not anger God by any sin. Pray to the Lord for me, that He may confirm me in His fear and prove me a worthy servant of His goodness. Amen.",
       ],
     },
-    {
-      title: "App patron: St Michael the Archangel",
-      body: [
-        "Holy Archangel Michael, defend us in battle, guard this work, and pray to God for us.",
-      ],
-    },
   ],
   evening: [
     commonOpening[1],
@@ -225,7 +219,7 @@ export const standardExtras: Record<PrayerTime, PrayerStep[]> = {
 export const longExtras: Record<PrayerTime, PrayerStep[]> = {
   morning: [
     {
-      title: "Psalm 50 excerpts",
+      title: "Psalm 50 (51) excerpts",
       body: [
         "Have mercy on me, O God, according to Thy great mercy; and according to the multitude of Thy compassions blot out my transgression.",
         "Wash me thoroughly from mine iniquity, and cleanse me from my sin. For I know mine iniquity, and my sin is ever before me.",

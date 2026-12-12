@@ -71,6 +71,11 @@ export function churchWord(tradition: Tradition) {
   }
 }
 
+/** The word for the shared Byzantine tradition: "Orthodox" for the Orthodox, "Byzantine" for Eastern Catholics. */
+export function traditionWord(tradition: Tradition) {
+  return isEasternCatholic(tradition) ? "Byzantine" : "Orthodox";
+}
+
 /** The closing line under the day's fast, in the words each church would use. */
 export function fastingAdvice(tradition: Tradition) {
   return isEasternCatholic(tradition)

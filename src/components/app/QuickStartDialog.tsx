@@ -102,6 +102,13 @@ const calendarOptions: Array<{ id: CalendarMode; title: string; description: str
   },
 ];
 
+// Offered only to Eastern Catholics: Orthodox parishes all keep the Orthodox Pascha.
+const westernCalendarOption: { id: CalendarMode; title: string; description: string } = {
+  id: "western",
+  title: "New Calendar, Pascha with Rome",
+  description: "Nativity on December 25 and Pascha on the Western date.",
+};
+
 const needOptions: NeedOption[] = [
   {
     id: "peace",
@@ -136,7 +143,7 @@ const needOptions: NeedOption[] = [
   {
     id: "confession",
     title: "Confession preparation",
-    description: "A hopeful examen that leads to truth without despair.",
+    description: "Questions to bring to confession.",
     icon: <Sparkles className="h-5 w-5" />,
   },
   {
@@ -552,14 +559,15 @@ export function QuickStartDialog({ children }: { children: ReactNode }) {
                 })}
               </div>
 
-              {/* Melkite and Byzantine Catholic parishes in the U.S. keep the New Calendar, and choosing them set it already. */}
-              {easternCatholic ? null : (<>
+              {/* Eastern Catholics also see the New Calendar with Pascha on the Western date, which choosing their church set already. */}
               <h2 className="mt-10 text-xl font-semibold tracking-tight sm:text-2xl">Which calendar does your parish keep?</h2>
               <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted-foreground">
-                Fasts, feasts, and readings follow it. Nativity on December 25 is New Calendar; on January 7, Old Calendar. Not sure? Keep New Calendar.
+                {easternCatholic
+                  ? "Most Melkite and Ruthenian parishes in the Americas keep the New Calendar with Pascha on the Western date. Ask your parish."
+                  : "Fasts, feasts, and readings follow it. Nativity on December 25 is New Calendar; on January 7, Old Calendar. Not sure? Keep New Calendar."}
               </p>
               <div className="mt-4 grid gap-3 sm:grid-cols-2">
-                {calendarOptions.map((option) => (
+                {(easternCatholic ? [westernCalendarOption, ...calendarOptions] : calendarOptions).map((option) => (
                   <SelectionCard
                     key={option.id}
                     selected={settings.calendarMode === option.id}
@@ -570,7 +578,6 @@ export function QuickStartDialog({ children }: { children: ReactNode }) {
                   />
                 ))}
               </div>
-              </>)}
             </section>
           ) : null}
 
