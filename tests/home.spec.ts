@@ -20,9 +20,10 @@ test("someone who has set up their rule goes straight to Today", async ({ page }
   await page.goto("/");
   await expect(page).toHaveURL(/\/today$/);
 
-  // The prayer for a hard moment is one tap from the header.
-  await page.getByRole("button", { name: "Prayer in a hard moment" }).click();
-  const reset = page.getByRole("dialog");
+  // The prayer for a hard moment is at the top of Help in the header.
+  await page.getByRole("button", { name: "Need help now" }).click();
+  await page.getByRole("dialog", { name: "Need help now?" }).getByRole("button", { name: "Prayer in a hard moment" }).click();
+  const reset = page.getByRole("dialog").filter({ has: page.getByRole("heading", { name: "Breathe" }) });
   await expect(reset.getByRole("heading", { name: "Breathe" })).toBeVisible();
   await reset.getByRole("button", { name: "Stop" }).click();
   await expect(reset).toBeHidden();
