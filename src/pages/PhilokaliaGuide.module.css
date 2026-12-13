@@ -22,7 +22,6 @@
   font-size: var(--text-base);
   line-height: 1.65rem;
   font-weight: 600;
-  letter-spacing: -0.025em;
 }
 
 .noteTitle {
@@ -63,7 +62,7 @@
 }
 
 .quoteLine {
-  font-family: "Alegreya Variable", Georgia, serif;
+  font-family: var(--font-heading);
   font-size: var(--text-base);
   line-height: 1.65rem;
   font-style: italic;
@@ -312,19 +311,20 @@
 
 .ruleGrid {
   display: grid;
-  gap: var(--space-3);
+}
+
+.ruleGrid > * {
+  padding-block: var(--space-3);
+}
+
+.ruleGrid > * + * {
+  border-top: var(--hairline);
 }
 
 .aside {
   display: grid;
   align-content: start;
   gap: var(--space-4);
-}
-
-@media (min-width: 40rem) {
-  .ruleGrid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
 }
 
 @media (min-width: 64rem) {

@@ -94,7 +94,7 @@
 }
 
 .prayerText {
-  font-size: 1.05rem;
+  font-size: var(--text-base);
   color: hsl(var(--foreground) / 0.95);
 }
 

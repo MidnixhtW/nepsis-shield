@@ -64,7 +64,7 @@ export default function Download() {
   const actionLabel = prompt ? "Install Nepsis Shield" : device === "desktop" ? "Install on this computer" : "Add to Home Screen";
 
   async function share() {
-    const data = { title: "Nepsis Shield", text: "Orthodox prayer for every day. Free, no account, works with no signal.", url: INSTALL_PAGE_URL };
+    const data = { title: "Nepsis Shield", text: "Orthodox prayer for every day. It is free, needs no account and works with no signal.", url: INSTALL_PAGE_URL };
     try {
       if (navigator.share) {
         await navigator.share(data);

@@ -32,7 +32,7 @@
     --field: 80 18% 14%;
     --success: 140 40% 25%;
     --season: 215 34% 34%;
-    --shadow-pop: 0 1px 2px hsl(24 16% 10% / 0.08), 0 8px 24px -8px hsl(24 16% 10% / 0.22);
+    --shadow-pop: 0 0 0 1px hsl(var(--border)), 0 2px 6px hsl(24 16% 10% / 0.1);
   }
 
   /* Night. .dark is added to every dark theme by ThemeClassSync after hydration; the explicit ids cover first paint.
@@ -64,7 +64,7 @@
     --field: 78 16% 10%;
     --success: 140 32% 58%;
     --season: 215 40% 66%;
-    --shadow-pop: 0 0 0 1px hsl(var(--border)), 0 12px 32px -8px hsl(0 0% 0% / 0.6);
+    --shadow-pop: 0 0 0 1px hsl(var(--border)), 0 2px 8px hsl(0 0% 0% / 0.4);
   }
 
   /* Field (theme id "dark", "Olive & Brass"): only that theme carries .dark without another dark id. */

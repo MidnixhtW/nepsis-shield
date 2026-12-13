@@ -233,7 +233,7 @@ function SaintPage({ slug }: { slug: string }) {
           <span className="sr-only"> (opens in a new tab)</span>
         </a>
       </Section>
-      <KeepItInTheApp line="Keep this prayer with you, add the saint's feast as a name-day reminder, and pray each day with the Church." />
+      <KeepItInTheApp line="Keep this prayer with you and add the saint's feast as a name-day reminder." />
     </article>
   );
 }

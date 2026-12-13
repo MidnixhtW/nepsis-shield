@@ -80,7 +80,7 @@ const shelves: AudioShelf[] = [
 
 const listeningRules = [
   "Choose one short episode or hymn rather than endless scrolling.",
-  "Do not replace prayer with religious content. Listen, then pray simply.",
+  "When the recording ends, pray a few minutes in your own words.",
   "Use chant and Psalms to quiet the heart before sleep or before reading Scripture.",
   "If a teacher contradicts your priest or parish guidance, ask your priest.",
 ];

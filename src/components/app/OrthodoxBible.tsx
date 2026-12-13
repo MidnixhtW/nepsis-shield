@@ -10,7 +10,6 @@ import {
   type BaseTranslation,
   type TextTranslation,
 } from "@/lib/bible/osb";
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -710,9 +709,7 @@ export function OrthodoxBible() {
                     <h3 className={css.subtitle}>{browseTitle}</h3>
                     <span className={css.source}>{browseSource === "bolls" ? "Source: bolls.life" : "Source: bible-api.com"}</span>
                     {book?.deuterocanon ? (
-                      <Badge className={css.badge}>
-                        Orthodox book
-                      </Badge>
+                      <span className={css.badge}>Orthodox book</span>
                     ) : null}
                   </div>
                   <p className={css.note}>

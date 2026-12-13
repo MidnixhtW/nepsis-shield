@@ -42,7 +42,7 @@
 }
 
 .check {
-  font-size: 1.25rem;
+  font-size: var(--text-lg);
   flex-shrink: 0;
   color: hsl(var(--accent));
   opacity: 0;

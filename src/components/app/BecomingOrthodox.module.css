@@ -58,22 +58,19 @@
   background-color: hsl(var(--hover));
 }
 
+/* A plain numeral, like a numbered step in a service book; a check once the step is behind you. */
 .stageNumber {
-  display: grid;
-  width: 1.5rem;
-  height: 1.5rem;
-  place-items: center;
-  border-radius: 9999px;
+  display: inline-flex;
+  min-height: 1.25rem;
+  align-items: center;
   font-size: var(--text-xs);
-  line-height: 1.15rem;
-  font-weight: 700;
-  background-color: hsl(var(--muted));
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
   color: hsl(var(--muted-foreground));
 }
 
 .stageNumberReached {
-  background-color: hsl(var(--accent));
-  color: hsl(var(--accent-foreground));
+  color: hsl(var(--accent));
 }
 
 .tick {

@@ -22,7 +22,7 @@ function uniqueByUrl(items: Locator[]) {
 }
 
 const ASSEMBLY_US: Locator = {
-  label: "Assembly of Bishops (US): Parish Directory",
+  label: "Assembly of Bishops (US): parish directory",
   url: "https://www.assemblyofbishops.org/directories/parishes",
   hint: "Pan-Orthodox directory (US)",
 };
@@ -30,17 +30,17 @@ const ASSEMBLY_US: Locator = {
 const MORE_JURISDICTIONS: Locator[] = [
   ASSEMBLY_US,
   {
-    label: "ACROD: Parish Directory",
+    label: "ACROD: parish directory",
     url: "https://www.acrod.org/directories/search/parishes",
     hint: "American Carpatho-Russian Orthodox Diocese",
   },
   {
-    label: "Romanian Metropolia: Parish Directory",
+    label: "Romanian Metropolia: parish directory",
     url: "https://www.mitropolia.us/index.php/en/structure/parish-directory",
     hint: "Romanian Orthodox Metropolia of the Americas",
   },
   {
-    label: "UOC of USA: Parish Directory",
+    label: "UOC of USA: parish directory",
     url: "https://www.uocofusa.org/directories_parishes",
     hint: "Ukrainian Orthodox Church of the USA",
   },
@@ -50,7 +50,7 @@ const MORE_JURISDICTIONS: Locator[] = [
     hint: "Albanian Orthodox Diocese of the Americas",
   },
   {
-    label: "Bulgarian Diocese: Official Site",
+    label: "Bulgarian Diocese: official site",
     url: "https://www.bulgariandiocese.org/",
     hint: "Bulgarian Eastern Orthodox Diocese (USA/Canada/Australia)",
   },
@@ -71,12 +71,12 @@ function primaryLocatorsFor(jurisdiction: string): Locator[] {
   if (jurisdiction === "goarch") {
     return [
       {
-        label: "GOARCH Parish Directory",
+        label: "GOARCH parish directory",
         url: "https://www.goarch.org/parishes/",
         hint: "Greek Orthodox Archdiocese of America",
       },
       {
-        label: "GOARCH ParishDirectory Search",
+        label: "GOARCH parish directory search",
         url: "https://parishdirectory.goarch.org/",
         hint: "Alternate directory",
       },
@@ -87,19 +87,19 @@ function primaryLocatorsFor(jurisdiction: string): Locator[] {
   if (jurisdiction === "antiochian") {
     return [
       {
-        label: "Antiochian: Diocese Directory",
+        label: "Antiochian: diocese directory",
         url: "https://www.antiochian.org/parishes/diocesedirectory",
         hint: "Antiochian Orthodox Christian Archdiocese",
       },
       {
-        label: "Antiochian: Parish Map",
+        label: "Antiochian: parish map",
         url: "https://www.antiochian.org/parishes/map",
         hint: "Interactive map",
       },
       {
         label: "Antiochian Directory",
         url: "https://antiochiandirectory.org/",
-        hint: "Directory site",
+        hint: "antiochiandirectory.org",
       },
       ASSEMBLY_US,
     ];
@@ -108,7 +108,7 @@ function primaryLocatorsFor(jurisdiction: string): Locator[] {
   if (jurisdiction === "rocor") {
     return [
       {
-        label: "ROCOR: Parish & Clergy Directory",
+        label: "ROCOR: parish and clergy directory",
         url: "https://directory.stinnocentpress.com/",
         hint: "Russian Orthodox Church Outside Russia",
       },
@@ -139,7 +139,7 @@ function primaryLocatorsFor(jurisdiction: string): Locator[] {
   // Default / OCA
   return [
     {
-      label: "OCA Directory (Find a Parish)",
+      label: "OCA parish directory",
       url: "https://www.oca.org/parishes",
       hint: "Orthodox Church in America",
     },

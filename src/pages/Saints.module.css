@@ -99,7 +99,7 @@
 }
 
 .rowSource {
-  margin-top: 2px;
+  margin-top: var(--space-1);
   display: block;
   font-size: var(--text-xs);
   line-height: 1.15rem;

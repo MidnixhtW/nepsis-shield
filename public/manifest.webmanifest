@@ -1,6 +1,6 @@
 {
   "id": "/today",
-  "name": "Nepsis Shield: Orthodox Watchfulness & Prayer",
+  "name": "Nepsis Shield: Orthodox prayer and watchfulness",
   "short_name": "Nepsis Shield",
   "description": "Orthodox Christian prayers, Scripture readings, the saints and the fasts, with prayers for those who serve. Works offline.",
   "start_url": "/today",
@@ -94,7 +94,7 @@
     {
       "name": "60-second reset",
       "short_name": "Reset",
-      "description": "A one-minute reset.",
+      "description": "Breathe and pray for one minute.",
       "url": "/today#ground",
       "icons": [
         {

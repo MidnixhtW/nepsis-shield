@@ -92,9 +92,7 @@ export function MemorialsCard({ today }: { today: Date }) {
 
   return (
     <Card className={css.card} role="region" aria-label="Remembering the departed">
-      <p className={css.eyebrow}>
-        Remembering the departed
-      </p>
+      <h2 className={css.title}>Remembering the departed</h2>
       <ul className={css.list}>
         {soon.map((memorial) => (
           <li key={`${memorialTitle(memorial)}-${memorial.date.toISOString()}`} className={css.item}>

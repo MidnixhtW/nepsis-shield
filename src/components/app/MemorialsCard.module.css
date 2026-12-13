@@ -2,11 +2,9 @@
   padding-block: var(--space-5);
 }
 
-.eyebrow {
-  font-size: var(--text-xs);
-  line-height: 1.15rem;
-  font-weight: 600;
-  color: hsl(var(--accent));
+.title {
+  font-size: var(--text-lg);
+  line-height: var(--leading-tight);
 }
 
 .list {

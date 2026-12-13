@@ -16,7 +16,7 @@ export const helpItems: HelpItem[] = [
   {
     key: "anxious",
     label: "Anxious",
-    line: "Breathe. Jesus Prayer.",
+    line: "Breathe slowly and say the Jesus Prayer.",
     target: { section: "pray", tab: "counter" },
   },
   {
@@ -76,7 +76,7 @@ export const helpItems: HelpItem[] = [
   {
     key: "grateful",
     label: "Grateful",
-    line: "Write thanks.",
+    line: "Write down what you are thankful for.",
     target: { section: "pray", tab: "journal" },
   },
 ];

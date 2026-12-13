@@ -20,7 +20,7 @@ type PathPrefs = {
 };
 
 const needs: Array<{ id: Need; label: string; line: string }> = [
-  { id: "peace", label: "Peace", line: "Calm, prayer, and steadiness." },
+  { id: "peace", label: "Peace", line: "Steadiness and calm in prayer." },
   { id: "discipline", label: "Discipline", line: "A small daily rule." },
   { id: "scripture", label: "Scripture", line: "Read and reflect." },
   { id: "temptation", label: "Temptation", line: "Interrupt the spiral." },
@@ -38,16 +38,16 @@ const timeChoices: Array<{ id: TimeChoice; label: string }> = [
 const routes: Record<Need, Array<{ label: string; line: string; to: string }>> = {
   peace: [
     { label: "Jesus Prayer", line: "Begin slowly, with attention to the words.", to: "/pray?tab=counter" },
-    { label: "Sleep Mode", line: "Use at night when your mind will not settle.", to: "/pray?tab=sleep" },
+    { label: "Sleep mode", line: "Use at night when your mind will not settle.", to: "/pray?tab=sleep" },
     { label: "Journal", line: "Write one sentence and let it rest.", to: "/pray?tab=journal" },
   ],
   discipline: [
-    { label: "Daily Prayer", line: "The simplest repeatable rule.", to: "/pray?tab=daily" },
+    { label: "Daily prayer", line: "The simplest repeatable rule.", to: "/pray?tab=daily" },
     { label: "Guided paths", line: "Choose a 7 or 14 day path.", to: "/learn?tab=challenges" },
-    { label: "Reading Plans", line: "Add Scripture without overload.", to: "/read?read=plans" },
+    { label: "Reading plans", line: "Add Scripture without overload.", to: "/read?read=plans" },
   ],
   scripture: [
-    { label: "Daily Readings", line: "Start with what the Church gives today.", to: "/read?read=daily" },
+    { label: "Daily readings", line: "Start with what the Church gives today.", to: "/read?read=daily" },
     { label: "Bible", line: "Browse a passage directly.", to: "/read?read=bible" },
     { label: "Journal", line: "Save one phrase to carry.", to: "/pray?tab=journal" },
   ],
@@ -57,14 +57,14 @@ const routes: Record<Need, Array<{ label: string; line: string; to: string }>> =
     { label: "Watchfulness path", line: "Train attention over time.", to: "/learn?tab=challenges" },
   ],
   sleep: [
-    { label: "Sleep Mode", line: "Night prayer, dim screen, timer.", to: "/pray?tab=sleep" },
-    { label: "Evening Prayer", line: "Use the daily prayer flow at night.", to: "/pray?tab=daily" },
+    { label: "Sleep mode", line: "Night prayer, dim screen, timer.", to: "/pray?tab=sleep" },
+    { label: "Evening prayer", line: "Use the daily prayer flow at night.", to: "/pray?tab=daily" },
     { label: "Stillness", line: "A quiet timer if sleep is delayed.", to: "/pray?tab=counter" },
   ],
   learn: [
-    { label: "Start Guide", line: "The simplest overview.", to: "/learn?tab=welcome" },
+    { label: "Start guide", line: "The simplest overview.", to: "/learn?tab=welcome" },
     { label: "Q&A", line: "Search practical questions.", to: "/learn?tab=qa" },
-    { label: "Liturgy Help", line: "Understand worship step by step.", to: "/learn?tab=liturgy" },
+    { label: "Liturgy help", line: "Understand worship step by step.", to: "/learn?tab=liturgy" },
   ],
 };
 

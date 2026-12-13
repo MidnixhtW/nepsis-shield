@@ -1,5 +1,4 @@
 import { useEffect, useMemo, useState } from "react";
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
@@ -126,10 +125,9 @@ export function PwaInstallCard() {
             Install the app
           </h2>
           {/* Status is data, so it sits under the heading. */}
-          <div className={css.badges}>
-            <Badge variant="secondary">{installStatus}</Badge>
-            <Badge variant="secondary">{swReady ? "Works offline" : "Saving for offline…"}</Badge>
-          </div>
+          <p className={css.status}>
+            {installStatus}. {swReady ? "Works offline." : "Saving for offline…"}
+          </p>
           <p className={css.intro}>
             Add Nepsis Shield to your home screen from the browser. If the install prompt is not available on this device, use the manual steps below.
           </p>

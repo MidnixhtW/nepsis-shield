@@ -19,7 +19,7 @@ const groundingLines: Record<ResponderMode, string> = {
   dispatch: "Comms pause: shoulders down, voice slower, location and danger first.",
   custody: "Unit pause: settled face, fewer words, lawful order, least force needed.",
   chaplain: "Presence pause: listen first, speak softly, do not carry the whole sorrow alone.",
-  civilian: "Daily pause: breathe, soften your shoulders, pray simply, and take one faithful next step.",
+  civilian: "Daily pause: breathe, drop your shoulders, say a short prayer, then take the next step.",
 };
 
 const steps = [

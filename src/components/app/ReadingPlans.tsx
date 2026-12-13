@@ -101,7 +101,7 @@ export function ReadingPlans() {
       id: "psalter",
       title: "Psalter (weekly kathismata)",
       description:
-        "A simple weekly rhythm. Opens the equivalent Psalms in KJV numbering; your liturgical Psalter may use LXX numbering. If you miss a day, just continue with peace.",
+        "A simple weekly rhythm. Opens the equivalent Psalms in KJV numbering; your liturgical Psalter may use LXX numbering. If you miss a day, carry on in peace.",
       todayLabel: psalterToday.label,
       refToOpen: psalterToday.ref,
     },

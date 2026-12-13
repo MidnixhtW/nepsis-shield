@@ -6,7 +6,7 @@
 
   /* Layout helpers. .tap changes colour on press, never size. */
   .btn-wrap { height: auto; max-width: 100%; white-space: normal; overflow-wrap: break-word; text-align: left; line-height: 1.375; }
-  .tap { transition-property: color, background-color, border-color, opacity; transition-duration: 120ms; transition-timing-function: cubic-bezier(0.2, 0, 0, 1); }
+  .tap { transition-property: color, background-color, border-color, opacity; transition-duration: var(--fast); transition-timing-function: var(--ease); }
   @media (prefers-reduced-motion: reduce) { .tap { transition: none; } }
 
   /* One focus ring for every control, so components do not each repeat it. */

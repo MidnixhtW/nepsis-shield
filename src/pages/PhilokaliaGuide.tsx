@@ -49,7 +49,7 @@ const sources: GuideSource[] = [
   {
     title: "OCA: The Orthodox Faith",
     url: "https://www.oca.org/orthodoxy/the-orthodox-faith",
-    note: "Core catechetical library: doctrine, Scripture, worship, spirituality, sacraments, and Church life.",
+    note: "The OCA's catechism library on doctrine, Scripture, worship, the sacraments and Church life.",
     tags: ["catechism", "doctrine", "learn", "orthodox", "faith", "sacraments", "scripture"],
   },
   {
@@ -67,19 +67,19 @@ const sources: GuideSource[] = [
   {
     title: "OCA: Daily Readings",
     url: "https://www.oca.org/readings",
-    note: "Daily Scripture and saints for keeping learning tied to the Church calendar.",
+    note: "The day's Scripture readings and saints, by the Church calendar.",
     tags: ["read", "scripture", "bible", "saints", "calendar", "daily"],
   },
   {
     title: "Antiochian Orthodox Christian Archdiocese",
     url: "https://www.antiochian.org/",
-    note: "Canonical Orthodox jurisdiction with introductory teaching and parish resources.",
+    note: "Introductory teaching and a parish finder.",
     tags: ["antiochian", "learn", "new", "catechumen", "orthodox"],
   },
   {
     title: "Greek Orthodox Archdiocese of America",
     url: "https://www.goarch.org/",
-    note: "Canonical Orthodox church body with educational and liturgical resources.",
+    note: "Teaching and service texts from the Greek Orthodox Archdiocese.",
     tags: ["goarch", "greek", "learn", "new", "catechism", "orthodox"],
   },
   {
@@ -394,7 +394,7 @@ export default function PhilokaliaGuide() {
                     <Textarea
                       value={input}
                       onChange={(event) => setInput(event.target.value)}
-                      placeholder="Ask about prayer, catechism, OCA sources, fasting, confession, parish life, or mercy…"
+                      placeholder="Ask about prayer, fasting, confession or parish life"
                       className={css.question}
                     />
                     <div className={css.actions}>
@@ -439,7 +439,7 @@ export default function PhilokaliaGuide() {
                   )}
                 </SectionCard>
 
-                <SectionCard title="Quiet prompts">
+                <SectionCard title="Questions to start with">
                   <div className={css.links}>
                     {promptCards.map((card) => (
                       <button
@@ -462,7 +462,7 @@ export default function PhilokaliaGuide() {
             </TabsContent>
 
             <TabsContent value="sources" className={css.tabPanel}>
-              <SectionCard title="Source-based Orthodox learning">
+              <SectionCard title="Where to read">
                 <p className={css.text}>
                   Start with OCA catechesis, OCA Questions & Answers, OCA Prayers, and OCA Daily Readings. Compare introductory resources from canonical Orthodox jurisdictions, and bring important questions to your priest.
                 </p>
@@ -487,10 +487,10 @@ export default function PhilokaliaGuide() {
             </TabsContent>
 
             <TabsContent value="rule" className={css.tabPanel}>
-              <SectionCard title="A sober rule of use">
+              <SectionCard title="How to use the guide">
                 <div className={css.ruleGrid}>
                   <CalmNote title="Pray first" body="Begin with the Jesus Prayer or Psalm 50/51 before asking a question." />
-                  <CalmNote title="Keep it short" body="Ask one concrete question. Avoid endless browsing or spiritual curiosity." />
+                  <CalmNote title="Keep it short" body="Ask one concrete question, then stop." />
                   <CalmNote title="Confirm locally" body="Let your priest help shape fasting, confession, parish practice, and spiritual discipline." />
                   <CalmNote title="Choose mercy" body="End with one small act of repentance, gratitude, forgiveness, or service." />
                 </div>
@@ -516,7 +516,7 @@ export default function PhilokaliaGuide() {
               </div>
             </SectionCard>
 
-            <SectionCard title="Pastoral guardrail">
+            <SectionCard title="What this page is not">
               <p className={css.text}>
                 This page is a study and watchfulness aid. It does not replace confession, parish life, pastoral counsel, emergency help, or clinical care.
               </p>

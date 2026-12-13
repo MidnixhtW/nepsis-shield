@@ -57,14 +57,14 @@ export type RuleOfVigilance = {
 };
 
 export const needTitles: Record<VigilanceNeed, string> = {
-  peace: "Rule for Peace of Heart",
-  discipline: "Rule for Daily Prayer",
-  anger: "Rule for Meek Strength",
-  sleep: "Rule for Night Stillness",
-  scripture: "Rule for Scripture Habit",
-  confession: "Rule for Honest Return",
-  fasting: "Rule for Embodied Watchfulness",
-  exploring: "Rule for First Steps",
+  peace: "Rule for peace of heart",
+  discipline: "Rule for daily prayer",
+  anger: "Rule for meek strength",
+  sleep: "Rule for night stillness",
+  scripture: "Rule for reading Scripture",
+  confession: "Rule for honest return",
+  fasting: "Rule for fasting",
+  exploring: "Rule for first steps",
 };
 
 export const needLabels: Record<VigilanceNeed, string> = {
@@ -230,7 +230,7 @@ export const ruleVariants: Record<VigilanceNeed, RuleVariant[]> = {
       id: "examen",
       label: "Daily examen",
       description: "A short, hopeful look back at each day.",
-      pastoralNote: "Preparation is not self-accusation without hope. It is returning to the Physician with truth and trust.",
+      pastoralNote: "Prepare with hope. You are coming back to the Physician, so bring Him the truth and trust Him.",
       practice: "Each evening, name one thing to thank God for and one thing to bring to confession.",
       primaryAction: "Begin examen",
       target: { section: "pray", tab: "prep" },
@@ -287,7 +287,7 @@ export const ruleVariants: Record<VigilanceNeed, RuleVariant[]> = {
     {
       id: "first-steps",
       label: "First steps",
-      description: "One prayer, one reading, one act of mercy.",
+      description: "A prayer, a short reading and an act of mercy each day.",
       pastoralNote: "You do not need to understand everything today. Start with one prayer, one reading, and one act of mercy.",
       practice: "One prayer, one short reading, and one act of mercy, with no pressure.",
       primaryAction: "Take the first step",

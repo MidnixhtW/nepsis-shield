@@ -236,7 +236,7 @@ const TERMS: Section[] = [
     ),
   },
   {
-    heading: "Free to use, no payments, no refunds needed",
+    heading: "Free, with nothing to buy",
     body: (
       <p>
         The app is free. It has no purchases, subscriptions, donations or ads, so there is nothing to refund. If paid features are ever added, these

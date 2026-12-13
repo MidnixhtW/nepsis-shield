@@ -72,7 +72,7 @@
   margin-top: var(--space-4);
   padding-inline-end: var(--space-1);
   overflow-y: auto;
-  font-size: 1.02rem;
+  font-size: var(--text-base);
   line-height: var(--leading-body);
 }
 
