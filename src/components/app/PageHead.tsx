@@ -2,7 +2,8 @@ import type { ReactNode } from "react";
 import { cn } from "@/lib/utils";
 
 /**
- * A page opens like a chapter in a service book: a rule, the page's name, and its few actions on the same line.
+ * A page opens like a chapter in a service book: the page's name and its few actions on the same line. Size and
+ * space carry the title; there is no rule above it.
  * There is deliberately no prop for a label above the title or a line under it. Put facts in the page body,
  * next to what they describe.
  */
@@ -21,7 +22,7 @@ export function PageHead({
   className?: string;
 }) {
   return (
-    <header className={cn("mb-6 border-t-2 border-foreground pt-3 sm:mb-8", className)}>
+    <header className={cn("mb-6 pt-1 sm:mb-8", className)}>
       <div className="flex flex-wrap items-end justify-between gap-x-4 gap-y-3">
         <div className="flex min-w-0 items-end gap-2">
           {back}

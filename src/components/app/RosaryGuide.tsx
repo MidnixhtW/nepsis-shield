@@ -25,7 +25,7 @@ function isPaschaltide(date: Date) {
 
 function WesternRiteNote() {
   return (
-    <p className="px-1 text-sm leading-relaxed text-muted-foreground">
+    <p className="px-1 text-sm leading-relaxed text-foreground">
       Prayed in Western Rite Orthodox parishes, with the fifteen traditional mysteries. Follow your parish.
     </p>
   );
@@ -232,7 +232,7 @@ function RosaryCounter() {
               <Moon className="mt-0.5 h-5 w-5 shrink-0 text-muted-foreground" />
               <div className="min-w-0">
                 <p className="text-sm font-semibold">Pray in the dark</p>
-                <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
+                <p className="mt-1 text-sm leading-relaxed text-foreground">
                   The screen goes fully black. Tap anywhere for each bead, and feel a firm pulse after the tenth Hail Mary
                   of every decade. Hold for a second to leave; you pick up where you left off.
                 </p>

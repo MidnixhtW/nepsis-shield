@@ -97,7 +97,7 @@ export function PersonalizedPath() {
       <Card className="py-5 sm:py-6">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
           <div>
-            <p className="max-w-2xl text-sm leading-relaxed text-muted-foreground">
+            <p className="max-w-2xl text-sm leading-relaxed text-foreground">
               Pick your main need and available time. The app will give you a simple starting path.
             </p>
           </div>
@@ -122,7 +122,7 @@ export function PersonalizedPath() {
                   onClick={() => update({ need: need.id })}
                 >
                   <span className="flex items-center gap-2 text-sm font-semibold">
-                    <Icon className="h-4 w-4 text-primary" /> {need.label}
+                    <Icon className="h-4 w-4 text-muted-foreground" /> {need.label}
                   </span>
                   <span className="mt-1 block text-xs leading-relaxed text-muted-foreground">{need.line}</span>
                 </button>
@@ -144,7 +144,7 @@ export function PersonalizedPath() {
 
         <Card className="py-5 sm:py-6">
           <h3 className="text-xl font-semibold tracking-tight">Your {minutes}-minute path</h3>
-          <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+          <p className="mt-2 text-sm leading-relaxed text-foreground">
             Start with {main.label.toLowerCase()}. Keep it small enough to do every day.
           </p>
 

@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { ChevronRight, Compass } from "lucide-react";
+import { Compass } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { ONBOARDING_KEY, START_TUTORIAL_EVENT } from "@/components/app/QuickStartDialog";
@@ -46,7 +46,7 @@ export function SetupRuleCard() {
           Not now
         </Button>
         <Button type="button" variant="outline" size="sm" onClick={() => window.dispatchEvent(new Event(START_TUTORIAL_EVENT))}>
-          Set up <ChevronRight aria-hidden className="ml-1 h-4 w-4" />
+          Set up
         </Button>
       </div>
     </Card>

@@ -8,9 +8,9 @@ import type { DailyData } from "@/lib/orthocal";
 import { clockDate, prayerHourName, useNow, usesTwentyFourHourTime } from "@/lib/prayerHours";
 import { useResponderMode } from "@/lib/responderMode";
 
-// The top of Today: the day's icon across the full width, framed like a panel on an iconostasis. Nothing is written on
-// the icon itself, so no word covers a holy face. Under it, left aligned, the feast or season in ink behind the season's
-// ribbon, one line of facts for the day, the fast and the tone, then the credit and Share.
+// The top of Today: the day's icon, whole and uncropped, framed like a panel on an iconostasis, with its credit as the
+// caption. Nothing is written on the icon itself, so no word covers a holy face. Under it, left aligned, the feast or
+// season in ink behind the season's ribbon, one line of facts for the day, the fast and the tone, then Share.
 export function DayIconBanner({
   today,
   calendar,
@@ -84,25 +84,7 @@ export function DayIconBanner({
     </>
   );
 
-  return (
-    <section aria-label="Today's feast or season" className="pb-2 pt-1">
-      {!failed ? (
-        <>
-          <img
-            src={icon.imageUrl}
-            alt={icon.alt}
-            onError={() => setFailed(true)}
-            className="icon-panel block aspect-[5/4] max-h-[40vh] w-full bg-card object-cover object-[50%_16%] shortphone:max-h-[30vh] sm:aspect-[4/3] sm:max-h-[52vh]"
-          />
-          <div className="mt-4 px-1">{words}</div>
-        </>
-      ) : (
-        <div className="px-1">{words}</div>
-      )}
-      <div className="mt-1 flex items-center justify-between gap-4 px-1 text-sm text-foreground/75">
-        <a href={icon.sourceUrl} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 min-w-0 items-center truncate underline underline-offset-2 hover:text-foreground">
-          Icon: {icon.credit}
-        </a>
+  const share = (
         <ShareCardButton
           card={{
             context: format(today, "EEEE, MMMM d"),
@@ -111,7 +93,38 @@ export function DayIconBanner({
           }}
           fileName="today.png"
         />
-      </div>
+  );
+
+  return (
+    <section aria-label="Today's feast or season" className="pb-2 pt-1">
+      {!failed ? (
+        <>
+          {/* The whole icon at its own proportions, never cropped, set on a quiet ground the width of the page like a
+              panel in a museum case. Its credit is the caption, with Share on the same line. */}
+          <figure>
+            <div className="flex justify-center bg-muted/60 px-4 py-4">
+              <img
+                src={icon.imageUrl}
+                alt={icon.alt}
+                onError={() => setFailed(true)}
+                className="icon-panel block h-auto max-h-[40vh] w-auto max-w-full shortphone:max-h-[30vh] sm:max-h-[52vh]"
+              />
+            </div>
+            <figcaption className="mt-1 flex items-center justify-between gap-4 px-1 text-sm text-foreground/75">
+              <a href={icon.sourceUrl} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 min-w-0 items-center truncate underline underline-offset-2 hover:text-foreground">
+                Icon: {icon.credit}
+              </a>
+              {share}
+            </figcaption>
+          </figure>
+          <div className="mt-3 px-1">{words}</div>
+        </>
+      ) : (
+        <>
+          <div className="px-1">{words}</div>
+          <div className="mt-1 flex justify-end px-1">{share}</div>
+        </>
+      )}
     </section>
   );
 }

@@ -122,7 +122,6 @@ async function render(name, width, height, html) {
     html,body{margin:0;width:${width}px;height:${height}px}
     body{box-sizing:border-box;background:#262A1D;color:#E4DED3;font-family:"Atkinson",sans-serif}
     h1{font:600 84px/1 "Alegreya",serif;letter-spacing:0.005em;margin:0 0 16px}
-    h1 .n{color:#E07767}
     p{margin:0;color:#B0ABA0}
   </style>${html}`);
   await page.evaluate(() => document.fonts.ready);
@@ -137,7 +136,7 @@ await render(
   500,
   `<div style="display:flex;align-items:center;gap:48px;height:100%;padding:0 64px;box-sizing:border-box">
      <img src="${emblem}" style="width:240px;height:240px">
-     <div><h1><span class="n">N</span>epsis Shield</h1>
+     <div><h1>Nepsis Shield</h1>
      <p style="font-size:28px;line-height:1.3;max-width:560px">Prayer, Scripture, the saints and the fasts, for every day and for those who serve.</p></div>
    </div>`,
 );

@@ -12,7 +12,7 @@ const NotFound = () => {
       <Card surface className="w-full max-w-lg text-center sm:p-8">
         <BrandMark detail="simple" className="mx-auto h-10 w-10 text-foreground" />
         <h1 className="mt-5 font-display text-3xl">Page not found</h1>
-        <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+        <p className="mt-3 text-sm leading-relaxed text-foreground">
           That route doesn’t exist: <span className="font-mono text-foreground/80">{location.pathname}</span>
         </p>
         <div className="mt-6">

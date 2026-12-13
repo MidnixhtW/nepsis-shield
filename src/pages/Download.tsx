@@ -113,9 +113,9 @@ export default function Download() {
           </div>
         </section>
 
-        <section aria-labelledby="share-title" className="mt-16 border-t border-border/80 pt-10">
+        <section aria-labelledby="share-title" className="mt-16 pt-10">
           <h2 id="share-title" className="text-2xl">Give it to someone</h2>
-          <p className="scripture-text mt-2 text-base text-muted-foreground">
+          <p className="scripture-text mt-2 text-base text-foreground">
             Send the link, or let them scan the code from your screen. It opens this page on their phone.
           </p>
           <div className="mt-6 grid items-center gap-6 sm:grid-cols-[1fr_auto]">
@@ -132,7 +132,7 @@ export default function Download() {
         </section>
 
         {APK_DOWNLOAD_IS_DIRECT ? (
-          <p className="mt-14 border-t border-border/80 pt-6 text-sm leading-relaxed text-muted-foreground">
+          <p className="mt-14 border-t border-border/80 pt-6 text-sm leading-relaxed text-foreground">
             The Android app comes straight from the project, outside the Play Store, so Android asks once to allow installs from your
             browser. You can turn that back off afterward.
           </p>

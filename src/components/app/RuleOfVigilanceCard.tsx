@@ -27,7 +27,7 @@ function defaultRule() {
 function RuleRow({ icon, label, body }: { icon: React.ReactNode; label: string; body: string }) {
   return (
     <div className="rounded-lg bg-background/45 p-4">
-      <div className="flex items-center gap-2 text-primary">
+      <div className="flex items-center gap-2 text-foreground">
         {icon}
         <p className="text-xs font-semibold">{label}</p>
       </div>
@@ -107,7 +107,7 @@ export function RuleOfVigilanceCard({
             type="button"
             aria-expanded={choosingVersion}
             onClick={() => setChoosingVersion((open) => !open)}
-            className="mt-2 inline-flex items-center gap-1 rounded-md text-sm font-semibold text-primary underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring decoration-1 hover:decoration-2"
+            className="mt-2 inline-flex items-center gap-1 rounded-md text-sm font-semibold text-foreground underline decoration-border underline-offset-[3px] hover:decoration-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           >
             Change version ({rule.variantLabel})
             <ChevronDown className={"h-4 w-4 transition-transform " + (choosingVersion ? "rotate-180" : "")} />
@@ -115,7 +115,7 @@ export function RuleOfVigilanceCard({
           {choosingVersion ? (
             <RuleVariantPicker need={rule.need} value={rule.variant} onChange={chooseVersion} className="mt-3 sm:grid-cols-1" />
           ) : null}
-          <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{rule.pastoralNote}</p>
+          <p className="mt-3 text-sm leading-relaxed text-foreground">{rule.pastoralNote}</p>
           {onNavigate ? (
             <Button type="button" className="mt-6 h-12 px-6 font-bold text-primary-foreground" onClick={begin}>
               {rule.primaryAction}

@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { ChevronLeft, ChevronRight, Info, RotateCcw } from "lucide-react";
+import { ChevronLeft, Info, RotateCcw } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Progress } from "@/components/ui/progress";
@@ -67,7 +67,7 @@ export function LectioDivina() {
     <div className="grid gap-4">
       <Card className="py-5">
         <div className="flex items-start gap-3">
-          <Info aria-hidden className="mt-0.5 h-5 w-5 shrink-0 text-primary" />
+          <Info aria-hidden className="mt-0.5 h-5 w-5 shrink-0 text-muted-foreground" />
           <p className="text-sm leading-relaxed text-muted-foreground">
             <span className="font-semibold text-foreground">Lectio Divina</span> is the slow, prayerful reading of
             Scripture kept by St. Benedict and the monks of the West since before East and West divided. Here it uses
@@ -119,7 +119,7 @@ export function LectioDivina() {
               <ChevronLeft aria-hidden className="mr-1 h-4 w-4" /> Back
             </Button>
             <Button type="button" className="h-12 flex-1 sm:flex-none sm:px-10" onClick={() => go(step + 1)}>
-              {step === STEPS.length - 1 ? "Finish" : "Next"} <ChevronRight aria-hidden className="ml-1 h-4 w-4" />
+              {step === STEPS.length - 1 ? "Finish" : "Next"}
             </Button>
           </div>
         ) : null}

@@ -1,7 +1,6 @@
 import { Link } from "react-router";
 import { ChevronRight, Crosshair, Flame, Shield, SlidersHorizontal } from "lucide-react";
 import { Card } from "@/components/ui/card";
-import { Separator } from "@/components/ui/separator";
 import { SaintHaloIcon } from "@/components/app/OrthodoxMotifs";
 
 // Learn > For those who serve: the support the app adds for people who keep watch over others for a living.
@@ -18,19 +17,18 @@ export function ForThoseWhoServe() {
       <div className="flex items-start justify-between gap-3">
         <div>
           <h2 className="text-xl font-semibold tracking-tight">For those who keep watch over others</h2>
-          <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+          <p className="mt-2 text-sm leading-relaxed text-foreground">
             Every Christian keeps watch over something. Some do it for a living: military, police, fire, EMS, dispatch, corrections and chaplains. St Michael the Archangel, the app's patron, stands with them. These pages add prayers and guidance for that work.
           </p>
         </div>
-        <Shield className="h-5 w-5 shrink-0 text-primary" />
+        <Shield className="h-5 w-5 shrink-0 text-muted-foreground" />
       </div>
-      <Separator className="my-4" />
-      <ul className="grid gap-2">
+      <ul className="mt-4 grid divide-y divide-border/60">
         {links.map(({ to, label, hint, icon: Icon }) => (
           <li key={to}>
             <Link
               to={to}
-              className="tap flex items-center gap-3 rounded-lg border border-border/60 bg-background/50 px-4 py-3 hover:bg-background/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              className="tap flex min-h-11 items-center gap-3 px-1 py-3 hover:bg-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
             >
               <span aria-hidden className="shrink-0 text-muted-foreground">
                 <Icon className="h-4 w-4" />

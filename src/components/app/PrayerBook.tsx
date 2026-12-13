@@ -63,7 +63,7 @@ function SharedPrayerBlock({ prayer }: { prayer: SharedPrayer }) {
   return (
     <div className="rounded-lg border border-border/60 bg-muted/20 p-4">
       <p className="text-sm font-semibold">{prayer.title}</p>
-      <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{prayer.origin}</p>
+      <p className="mt-1 text-sm leading-relaxed text-foreground">{prayer.origin}</p>
       <div className="scripture-text mt-3 space-y-2 text-base">
         {prayer.lines.map((line, index) => (
           <p key={index}>{line}</p>
@@ -82,22 +82,21 @@ function LinkRow({
   href: string;
   note?: string;
 }) {
+  // One tappable row in a divide-y list: the whole row opens the source.
   return (
-    <div className="flex flex-col gap-1 rounded-lg border border-border/60 bg-background/40 p-4 sm:flex-row sm:items-center sm:justify-between">
-      <div className="min-w-0">
-        <p className="text-sm font-semibold">{label}</p>
-        {note ? <p className="mt-0.5 text-sm text-muted-foreground">{note}</p> : null}
-      </div>
-      <Button
-        asChild
-        variant="outline"
-        className="mt-2 w-fit shrink-0 border-border/60 sm:mt-0"
-      >
-        <a href={href} target="_blank" rel="noopener noreferrer">
-          Open
-        </a>
-      </Button>
-    </div>
+    <a
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="flex min-h-11 items-center gap-3 px-1 py-3 transition-colors hover:bg-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+    >
+      <span className="min-w-0 flex-1">
+        <span className="block text-sm font-semibold">{label}</span>
+        {note ? <span className="mt-0.5 block text-sm text-muted-foreground">{note}</span> : null}
+      </span>
+      <ExternalLink aria-hidden className="h-4 w-4 shrink-0 text-muted-foreground" />
+      <span className="sr-only"> (opens in a new tab)</span>
+    </a>
   );
 }
 
@@ -170,7 +169,7 @@ export function PrayerBook({ showRule = true }: { showRule?: boolean }) {
               Pin a few prayers to keep their full text one tap away.
             </p>
           </div>
-          <Pin aria-hidden className="h-5 w-5 text-primary" />
+          <Pin aria-hidden className="h-5 w-5 text-muted-foreground" />
         </div>
         <Separator className="my-4" />
         <div className="flex flex-wrap gap-2">
@@ -217,13 +216,13 @@ export function PrayerBook({ showRule = true }: { showRule?: boolean }) {
           <AccordionItem value="shared" className="border-none">
             <AccordionTrigger className="rounded-lg border border-border/60 bg-muted/20 px-4 text-left hover:no-underline">
               <span className="inline-flex items-center gap-2">
-                <BookOpen className="h-4 w-4 text-primary" /> Shared Christian basics
+                <BookOpen className="h-4 w-4 text-muted-foreground" /> Shared Christian basics
               </span>
             </AccordionTrigger>
             <AccordionContent className="pt-3">
               <div className="grid gap-3">
                 <div className="rounded-lg border border-border/60 bg-background/40 p-4">
-                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                  <p className="mt-2 text-sm leading-relaxed text-foreground">
                     The Lord's Prayer, Jesus Prayer, and Scripture prayer here use standard Orthodox wording. The short repentance, grief, thanksgiving, mercy, and away-from-Liturgy prayers below are original devotional aids, not replacements for parish prayer books or services.
                   </p>
                 </div>
@@ -240,12 +239,12 @@ export function PrayerBook({ showRule = true }: { showRule?: boolean }) {
           <AccordionItem value="catholic-orthodox" className="mt-3 border-none">
             <AccordionTrigger className="rounded-lg border border-border/60 bg-muted/20 px-4 text-left hover:no-underline">
               <span className="inline-flex items-center gap-2">
-                <BookOpen className="h-4 w-4 text-primary" /> Shared by Catholics and Orthodox
+                <BookOpen className="h-4 w-4 text-muted-foreground" /> Shared by Catholics and Orthodox
               </span>
             </AccordionTrigger>
             <AccordionContent className="pt-3">
               <div className="grid gap-3">
-                <p className="px-1 text-sm leading-relaxed text-muted-foreground">
+                <p className="px-1 text-sm leading-relaxed text-foreground">
                   Prayers from the centuries before East and West divided. Both Churches still pray them.
                 </p>
                 {SHARED_PRAYERS.map((prayer) => (
@@ -259,12 +258,12 @@ export function PrayerBook({ showRule = true }: { showRule?: boolean }) {
           <AccordionItem value="western" className="mt-3 border-none">
             <AccordionTrigger className="rounded-lg border border-border/60 bg-muted/20 px-4 text-left hover:no-underline">
               <span className="inline-flex items-center gap-2">
-                <BookOpen className="h-4 w-4 text-primary" /> Western prayers and the Western Rite
+                <BookOpen className="h-4 w-4 text-muted-foreground" /> Western prayers and the Western Rite
               </span>
             </AccordionTrigger>
             <AccordionContent className="pt-3">
               <div className="grid gap-3">
-                <p className="px-1 text-sm leading-relaxed text-muted-foreground">
+                <p className="px-1 text-sm leading-relaxed text-foreground">
                   Prayers of the Latin West. Western Rite Orthodox parishes, received into Orthodoxy since 1958, keep many of them, and Catholics pray them too. Practice differs between parishes, so follow yours.
                 </p>
                 <SharedPrayerBlock
@@ -293,7 +292,7 @@ export function PrayerBook({ showRule = true }: { showRule?: boolean }) {
           <AccordionItem value="st-michael" className="mt-3 border-none">
             <AccordionTrigger className="rounded-lg border border-border px-4 text-left hover:no-underline">
               <span className="inline-flex items-center gap-2">
-                <Shield className="h-4 w-4 text-primary" /> St. Michael the Archangel
+                <Shield className="h-4 w-4 text-muted-foreground" /> St. Michael the Archangel
               </span>
             </AccordionTrigger>
             <AccordionContent className="pt-3">
@@ -302,7 +301,7 @@ export function PrayerBook({ showRule = true }: { showRule?: boolean }) {
                   <h3 className="text-base font-semibold text-foreground">
                     Patron of Nepsis Shield
                   </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                  <p className="mt-2 text-sm leading-relaxed text-foreground">
                     These short prayers ask St. Michael's intercession and are written as devotional aids for watchfulness, duty, protection, and mercy. For full hymn texts, use the official Orthodox links below.
                   </p>
                   <div className="mt-3 flex flex-wrap gap-2">
@@ -338,7 +337,7 @@ export function PrayerBook({ showRule = true }: { showRule?: boolean }) {
           <AccordionItem value="morning" className="mt-3 border-none">
             <AccordionTrigger className="rounded-lg border border-border/60 bg-muted/20 px-4 text-left hover:no-underline">
               <span className="inline-flex items-center gap-2">
-                <Sun className="h-4 w-4 text-primary" /> Morning
+                <Sun className="h-4 w-4 text-muted-foreground" /> Morning
               </span>
             </AccordionTrigger>
             <AccordionContent className="pt-3">
@@ -369,7 +368,7 @@ export function PrayerBook({ showRule = true }: { showRule?: boolean }) {
           <AccordionItem value="evening" className="mt-3 border-none">
             <AccordionTrigger className="rounded-lg border border-border/60 bg-muted/20 px-4 text-left hover:no-underline">
               <span className="inline-flex items-center gap-2">
-                <MoonStar className="h-4 w-4 text-primary" /> Evening
+                <MoonStar className="h-4 w-4 text-muted-foreground" /> Evening
               </span>
             </AccordionTrigger>
             <AccordionContent className="pt-3">
@@ -400,7 +399,7 @@ export function PrayerBook({ showRule = true }: { showRule?: boolean }) {
           <AccordionItem value="night" className="mt-3 border-none">
             <AccordionTrigger className="rounded-lg border border-border/60 bg-muted/20 px-4 text-left hover:no-underline">
               <span className="inline-flex items-center gap-2">
-                <MoonStar className="h-4 w-4 text-primary" /> Night / before sleep
+                <MoonStar className="h-4 w-4 text-muted-foreground" /> Night / before sleep
               </span>
             </AccordionTrigger>
             <AccordionContent className="pt-3">
@@ -426,7 +425,7 @@ export function PrayerBook({ showRule = true }: { showRule?: boolean }) {
           <AccordionItem value="occasions" className="mt-3 border-none">
             <AccordionTrigger className="rounded-lg border border-border/60 bg-muted/20 px-4 text-left hover:no-underline">
               <span className="inline-flex items-center gap-2">
-                <Hand className="h-4 w-4 text-primary" /> OCA: Occasions
+                <Hand className="h-4 w-4 text-muted-foreground" /> OCA: Occasions
               </span>
             </AccordionTrigger>
             <AccordionContent className="pt-3">
@@ -435,7 +434,7 @@ export function PrayerBook({ showRule = true }: { showRule?: boolean }) {
                   <h3 className="text-base font-semibold text-foreground">
                     Official sources (OCA)
                   </h3>
-                  <div className="mt-3 grid gap-2">
+                  <div className="mt-3 grid divide-y divide-border/60">
                     {ocaOccasions.map((x) => (
                       <LinkRow key={x.href} label={x.label} href={x.href} note={x.note} />
                     ))}
@@ -448,7 +447,7 @@ export function PrayerBook({ showRule = true }: { showRule?: boolean }) {
           <AccordionItem value="communion" className="mt-3 border-none">
             <AccordionTrigger className="rounded-lg border border-border/60 bg-muted/20 px-4 text-left hover:no-underline">
               <span className="inline-flex items-center gap-2">
-                <Hand className="h-4 w-4 text-primary" /> More sources
+                <Hand className="h-4 w-4 text-muted-foreground" /> More sources
               </span>
             </AccordionTrigger>
             <AccordionContent className="pt-3">
@@ -461,7 +460,7 @@ export function PrayerBook({ showRule = true }: { showRule?: boolean }) {
                     <h3 className="text-base font-semibold text-foreground">
                       {group.group}
                     </h3>
-                    <div className="mt-3 grid gap-2">
+                    <div className="mt-3 grid divide-y divide-border/60">
                       {group.items.map((x) => (
                         <LinkRow key={x.href} label={x.label} href={x.href} note={x.note} />
                       ))}
@@ -475,7 +474,7 @@ export function PrayerBook({ showRule = true }: { showRule?: boolean }) {
           <AccordionItem value="meals" className="mt-3 border-none">
             <AccordionTrigger className="rounded-lg border border-border/60 bg-muted/20 px-4 text-left hover:no-underline">
               <span className="inline-flex items-center gap-2">
-                <Utensils className="h-4 w-4 text-primary" /> Meals
+                <Utensils className="h-4 w-4 text-muted-foreground" /> Meals
               </span>
             </AccordionTrigger>
             <AccordionContent className="pt-3">
@@ -507,7 +506,7 @@ export function PrayerBook({ showRule = true }: { showRule?: boolean }) {
             <AccordionContent className="pt-3">
               <div className="grid gap-3">
                 <div className="rounded-lg border border-border/60 bg-background/40 p-4">
-                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                  <p className="mt-2 text-sm leading-relaxed text-foreground">
                     These are Byzantine invocations and quick prayers you can say any time. For full hymn texts (troparia/kontakia) and lives, open the official OCA links.
                   </p>
 
@@ -608,8 +607,8 @@ export function PrayerBook({ showRule = true }: { showRule?: boolean }) {
                 </div>
 
                 <div className="rounded-lg border border-border/60 bg-background/40 p-4">
-                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                    For your patron saint, you can also use the "To one's Patron Saint" prayer in the Morning section and simply say the saint's name.
+                  <p className="mt-2 text-sm leading-relaxed text-foreground">
+                    For your patron saint, you can also use the “To one's Patron Saint” prayer in the Morning section and simply say the saint's name.
                   </p>
                 </div>
               </div>

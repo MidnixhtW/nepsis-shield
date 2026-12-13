@@ -75,7 +75,7 @@ export default function Saints() {
           <div className="flex items-start gap-3">
             <div className="min-w-0 flex-1">
               <h2 className="text-lg font-semibold tracking-tight">Search saints, patrons, and prayers</h2>
-              <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
+              <p className="mt-1 text-sm leading-relaxed text-foreground">
                 Try a saint name or a need like grief, travel, illness, anger, or depression.
               </p>
               <div className="mt-4 grid gap-2 sm:grid-cols-[1fr_auto]">
@@ -119,13 +119,13 @@ export default function Saints() {
             </div>
 
             {matchingSaintNames.length ? (
-              <div className="mt-4 grid gap-2 md:grid-cols-2">
+              <div className="mt-4 grid divide-y divide-border/60">
                 {matchingSaintNames.map((item) => (
                   <Button
                     key={`${item.source}:${item.dateKey ?? "patron"}:${item.name}`}
                     asChild
-                    variant="outline"
-                    className="btn-wrap h-auto min-h-12 justify-between border-border/60 bg-background/45 py-3"
+                    variant="ghost"
+                    className="btn-wrap h-auto min-h-12 justify-between rounded-none px-1 py-3"
                   >
                     <a href={ocaSaintSearchUrl(item.name)} target="_blank" rel="noopener noreferrer"><span className="sr-only"> (opens in a new tab) </span>
                       <span className="min-w-0 text-left">
@@ -155,9 +155,9 @@ export default function Saints() {
           <div className="flex flex-wrap items-end justify-between gap-2">
             <div>
               <h2 className="text-lg font-semibold tracking-tight">Patron saints and prayers</h2>
-              <p className="mt-1 max-w-2xl text-sm leading-relaxed text-muted-foreground">
+              <p className="mt-1 max-w-2xl text-sm leading-relaxed text-foreground">
                 Compact guidance for common needs. Open a card to read and copy the prayer, or see{" "}
-                <Link to="/saint-prayers" className="inline-flex min-h-11 items-center font-semibold text-primary underline-offset-2 underline decoration-1 hover:decoration-2">
+                <Link to="/saint-prayers" className="inline-flex min-h-11 items-center font-semibold text-foreground underline decoration-border underline-offset-[3px] hover:decoration-foreground">
                   every saint&rsquo;s prayer on its own page
                 </Link>
                 .
@@ -184,11 +184,11 @@ export default function Saints() {
                     <div className="flex items-start justify-between gap-3">
                       <div>
                         <p className="text-sm font-semibold tracking-tight text-foreground">{item.need}</p>
-                        <h3 className="mt-1 text-sm font-medium text-primary">{item.saints}</h3>
+                        <h3 className="mt-1 text-sm font-medium text-foreground">{item.saints}</h3>
                       </div>
                       <span className="mt-0.5 shrink-0 text-xs font-medium text-muted-foreground group-open:hidden">Prayer</span>
                     </div>
-                    <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{item.note}</p>
+                    <p className="mt-2 text-sm leading-relaxed text-foreground">{item.note}</p>
                   </summary>
 
                   <div className="mt-3 border-t border-border/50 pt-3">
@@ -217,7 +217,7 @@ export default function Saints() {
             </div>
           ) : null}
 
-          <p className="mt-4 rounded-xl border border-border/50 bg-background/45 p-3 text-sm leading-relaxed text-muted-foreground">
+          <p className="mt-4 rounded-xl border border-border/50 bg-background/45 p-3 text-sm leading-relaxed text-foreground">
             If you may harm yourself or someone else, seek immediate help from emergency services, a trusted person, clergy, or a qualified clinician. Prayer and treatment are not enemies.
           </p>
         </Card>
@@ -238,7 +238,7 @@ export default function Saints() {
               </div>
             </summary>
 
-            <div className="mt-4 grid gap-2 border-t border-border/50 pt-4">
+            <div className="mt-4 grid divide-y divide-border/60">
               {q.isLoading ? (
                 <p className="text-sm text-muted-foreground">Loading…</p>
               ) : q.isError ? (
@@ -249,7 +249,7 @@ export default function Saints() {
                     key={s}
                     asChild
                     variant="ghost"
-                    className="btn-wrap h-auto min-h-11 justify-between px-3 py-2"
+                    className="btn-wrap h-auto min-h-11 justify-between rounded-none px-1 py-2"
                   >
                     <a href={ocaSaintSearchUrl(s)} target="_blank" rel="noopener noreferrer"><span className="sr-only"> (opens in a new tab) </span>
                       <span className="font-medium">{s}</span>
@@ -264,7 +264,7 @@ export default function Saints() {
           </details>
         </Card>
 
-        <p className="px-1 text-center text-sm leading-relaxed text-muted-foreground">
+        <p className="px-1 text-center text-sm leading-relaxed text-foreground">
           Simple practice: “Holy [Name], pray to God for me.”
         </p>
       </div>

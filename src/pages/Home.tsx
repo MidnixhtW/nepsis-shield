@@ -25,7 +25,7 @@ function shouldSkipHome() {
 function StartButton() {
   return (
     <Button asChild className="h-14 px-8 text-base font-bold text-primary-foreground">
-      <Link to="/today">Start now, it&rsquo;s free</Link>
+      <Link to="/today">Open today&rsquo;s prayers</Link>
     </Button>
   );
 }
@@ -42,9 +42,9 @@ function TodayHero() {
 
 function HeroStatement() {
   return (
-    <div className="mx-auto max-w-2xl px-5 pb-12 pt-12 text-center sm:pt-20">
+    <div className="mx-auto max-w-2xl px-5 pb-12 pt-12 sm:pt-20">
       <h1 className="text-balance text-4xl leading-[1.1] sm:text-6xl">Orthodox prayer for every day</h1>
-      <p className="mx-auto mt-5 text-base leading-relaxed text-foreground">
+      <p className="mt-5 text-base leading-relaxed text-foreground">
         Morning, evening and night prayers, the day&rsquo;s readings and saints, and the fasts of the Church year.
       </p>
     </div>
@@ -68,7 +68,7 @@ function TodayHeroLive() {
         tone={query.data?.tone?.value}
         fasting={query.data?.fasting}
       />
-      {readings ? <p className="scripture-text mt-4 px-1 text-base text-muted-foreground">Today&rsquo;s readings: {readings}.</p> : null}
+      {readings ? <p className="scripture-text mt-4 px-1 text-base text-foreground">Today&rsquo;s readings: {readings}.</p> : null}
     </section>
   );
 }
@@ -92,15 +92,15 @@ export default function Home() {
         <TodayHero />
 
         {/* Then what the app is, in a sentence, one way in, and a page of the prayer book itself. */}
-        <section aria-labelledby="what-it-is" className="border-t border-border/60">
+        <section aria-labelledby="what-it-is">
           <div className="mx-auto grid max-w-6xl items-start gap-x-16 gap-y-10 px-5 py-16 sm:px-8 sm:py-20 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
             <div>
-              <h2 id="what-it-is" className="text-balance text-3xl leading-tight sm:text-5xl">Orthodox prayer for every day</h2>
-              <p className="scripture-text mt-5 text-lg text-muted-foreground">
+              <h2 id="what-it-is" className="text-balance text-3xl leading-tight sm:text-5xl">A prayer book for those who serve</h2>
+              <p className="scripture-text mt-5 text-lg text-foreground">
                 Morning, evening and night prayers, the day&rsquo;s readings and saints, and the fasts of the Church year. Free, with
                 no account, and it works with no signal.
               </p>
-              <p className="scripture-text mt-4 text-lg text-muted-foreground">
+              <p className="scripture-text mt-4 text-lg text-foreground">
                 <em>Nepsis</em> is the Church&rsquo;s word for watchfulness: keeping the heart awake to God.
               </p>
               <div className="mt-8">

@@ -69,15 +69,26 @@ export function SleepMode() {
   const progress = Math.round(((totalSeconds - remaining) / totalSeconds) * 100);
   const step = steps[stepIndex];
 
+  // A new length starts afresh. Pausing keeps the time left; the length cannot change while the timer runs.
   useEffect(() => {
-    if (running) return;
     setRemaining(minutes * 60);
-  }, [minutes, running]);
+  }, [minutes]);
 
+  // The time left is worked out from a Date.now() mark taken at Start, as the stillness timer does, so a locked or
+  // suspended phone loses no time: the next tick catches up.
+  const remainingRef = useRef(remaining);
+  remainingRef.current = remaining;
   useEffect(() => {
     if (!running) return;
-    const id = window.setInterval(() => setRemaining((current) => Math.max(current - 1, 0)), 1000);
-    return () => window.clearInterval(id);
+    const startedAt = Date.now();
+    const startRemaining = remainingRef.current;
+    const tick = () => setRemaining(Math.max(0, startRemaining - Math.floor((Date.now() - startedAt) / 1000)));
+    const id = window.setInterval(tick, 250);
+    document.addEventListener("visibilitychange", tick);
+    return () => {
+      window.clearInterval(id);
+      document.removeEventListener("visibilitychange", tick);
+    };
   }, [running]);
 
   // Finish once, after the countdown reaches zero (not inside the state update, which React may run twice).
@@ -146,12 +157,12 @@ export function SleepMode() {
           </div>
           <p className={dimmed ? "mt-4 text-lg leading-relaxed text-foreground" : "mt-4 text-lg leading-relaxed"}>{step.body}</p>
           <div className="mt-5 flex flex-wrap gap-2">
-            <Button type="button" variant="outline" disabled={stepIndex === 0} onClick={() => setStepIndex((i) => i - 1)}>
+            <Button type="button" variant="outline" className="min-h-14 px-5" disabled={stepIndex === 0} onClick={() => setStepIndex((i) => i - 1)}>
               Back
             </Button>
             <Button
               type="button"
-             
+              className="min-h-14 px-6"
               onClick={() => {
                 if (stepIndex === steps.length - 1) {
                   completeNight();
@@ -168,7 +179,7 @@ export function SleepMode() {
         <div className="grid content-start gap-4">
           <div>
             <p className={dimmed ? "text-xs font-semibold text-foreground" : "text-xs font-semibold text-muted-foreground"}>Timer length</p>
-            <ToggleGroup type="single" value={String(minutes)} onValueChange={(v) => v && updateMinutes(Number(v) as typeof durations[number])} className="mt-2 grid grid-cols-2 gap-2">
+            <ToggleGroup type="single" disabled={running} value={String(minutes)} onValueChange={(v) => v && updateMinutes(Number(v) as typeof durations[number])} className="mt-2 grid grid-cols-2 gap-2">
               {durations.map((duration) => (
                 <ToggleGroupItem key={duration} value={String(duration)} className="rounded-lg border border-border/60 data-[state=on]:bg-primary data-[state=on]:text-primary-foreground">
                   {duration} min
@@ -181,11 +192,11 @@ export function SleepMode() {
             <p className="text-4xl font-semibold tabular-nums">{formatTime(remaining)}</p>
             <Progress value={progress} aria-label="Sleep timer time passed" className="mt-3 h-2" />
             <div className="mt-4 flex gap-2">
-              <Button type="button" className="flex-1" onClick={() => setRunning((v) => !v)}>
-                {running ? <Pause className="mr-2 h-4 w-4" /> : <Play className="mr-2 h-4 w-4" />}
+              <Button type="button" className="h-16 flex-1 text-base" onClick={() => setRunning((v) => !v)}>
+                {running ? <Pause className="mr-2 h-5 w-5" /> : <Play className="mr-2 h-5 w-5" />}
                 {running ? "Pause" : "Start"}
               </Button>
-              <Button type="button" variant="outline" onClick={resetTimer} aria-label="Reset timer">
+              <Button type="button" variant="outline" className="h-16 w-16" onClick={resetTimer} aria-label="Reset timer">
                 <RotateCcw className="h-4 w-4" />
               </Button>
             </div>

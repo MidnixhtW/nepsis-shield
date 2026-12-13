@@ -100,7 +100,7 @@ export function DivineLiturgyCompanion() {
             <div className="mt-4 grid gap-4 lg:grid-cols-[1.1fr_0.9fr] lg:items-end">
               <div>
                 <h2 className="text-2xl font-semibold tracking-tight">Divine Liturgy companion</h2>
-                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                <p className="mt-2 text-sm leading-relaxed text-foreground">
                   A reverent guide for newcomers, catechumens, and lifelong faithful who want to follow the service with more attention.
                 </p>
               </div>
@@ -143,7 +143,7 @@ export function DivineLiturgyCompanion() {
                   </span>
                   <div>
                     <h4 className="text-sm font-semibold tracking-tight">{step.title}</h4>
-                    <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{step.cue}</p>
+                    <p className="mt-1 text-sm leading-relaxed text-foreground">{step.cue}</p>
                     <p className="mt-2 rounded-xl bg-muted/35 px-3 py-2 text-sm leading-relaxed">
                       <span className="font-semibold">Practice: </span>{step.response}
                     </p>
@@ -157,10 +157,10 @@ export function DivineLiturgyCompanion() {
         <div className="grid gap-4 content-start">
           <Card className="py-5">
             <div className="flex items-start gap-3">
-              <Hand className="mt-0.5 h-5 w-5 text-primary" />
+              <Hand className="mt-0.5 h-5 w-5 text-muted-foreground" />
               <div>
                 <h3 className="text-base font-semibold tracking-tight">Newcomer cues</h3>
-                <ul className="mt-3 list-disc space-y-2 pl-5 text-sm leading-relaxed text-muted-foreground">
+                <ul className="mt-3 list-disc space-y-2 pl-5 text-sm leading-relaxed text-foreground">
                   {beginnerCues.map((cue) => (
                     <li key={cue}>{cue}</li>
                   ))}
@@ -171,10 +171,10 @@ export function DivineLiturgyCompanion() {
 
           <Card className="py-5">
             <div className="flex items-start gap-3">
-              <ListChecks className="mt-0.5 h-5 w-5 text-primary" />
+              <ListChecks className="mt-0.5 h-5 w-5 text-muted-foreground" />
               <div>
                 <h3 className="text-base font-semibold tracking-tight">Communion preparation</h3>
-                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                <p className="mt-2 text-sm leading-relaxed text-foreground">
                   Preparation normally includes prayer, fasting, reconciliation, confession as needed, and blessing from your priest according to parish practice.
                 </p>
               </div>
@@ -183,7 +183,7 @@ export function DivineLiturgyCompanion() {
 
           <Card className="py-5">
             <div className="flex items-start gap-3">
-              <BookOpen className="mt-0.5 h-5 w-5 text-primary" />
+              <BookOpen className="mt-0.5 h-5 w-5 text-muted-foreground" />
               <div className="min-w-0 flex-1">
                 <h3 className="text-base font-semibold tracking-tight">Trusted sources</h3>
                 <div className="mt-3 grid gap-2">
@@ -202,7 +202,7 @@ export function DivineLiturgyCompanion() {
           <Card className="py-5">
             <div className="flex items-start gap-3">
               <Info className="mt-0.5 h-5 w-5 text-muted-foreground" />
-              <p className="text-sm leading-relaxed text-muted-foreground">
+              <p className="text-sm leading-relaxed text-foreground">
                 This guide supports participation; it does not replace your parish’s service book, priest, choir director, or local customs.
               </p>
             </div>

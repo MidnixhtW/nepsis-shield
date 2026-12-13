@@ -20,7 +20,7 @@ export function DayTimeline() {
   const doneCount = steps.filter((step) => step.done).length;
 
   return (
-    <nav aria-label={`Today's prayer: ${doneCount} of ${steps.length} lamps lit`} className="mt-4 border-t border-border/50 pt-4">
+    <nav aria-label={`Today's prayer: ${doneCount} of ${steps.length} lamps lit`} className="mt-6">
       <ol className="grid grid-cols-4">
         {steps.map((step) => (
           <li key={step.key} className="grid justify-items-center">

@@ -4,7 +4,8 @@ import { DailyContentStatus } from "@/components/app/DailyContentStatus";
 import { format } from "date-fns";
 import { BookOpen, ChevronDown, ExternalLink, HeartPulse, Leaf, Shield } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Skeleton } from "@/components/ui/skeleton";
+import { TextSkeleton } from "@/components/app/TextSkeleton";
+import { useDelayed } from "@/hooks/useDelayed";
 import type { AppSection } from "@/components/app/AppShell";
 import { RuleOfVigilanceCard } from "@/components/app/RuleOfVigilanceCard";
 import { SeasonJourneyCard } from "@/components/app/SeasonJourneyCard";
@@ -37,6 +38,8 @@ export function TodayOverview({ onNavigate, onOpenRoute }: {
   onOpenRoute?: (path: string) => void;
 }) {
   const { today, settings, query: q, retry } = useDailyCalendar();
+  // Placeholders only for a slow first load: cached days render at once, and a quick fetch shows nothing in between.
+  const showSkeleton = useDelayed(q.isLoading);
   const tradition = getTradition(settings);
   const western = tradition === "western-rite";
   // One invitation at a time: "How do you pray?" first, then setting up a rule.
@@ -97,12 +100,12 @@ export function TodayOverview({ onNavigate, onOpenRoute }: {
             </div>
           ) : null}
 
-          <section aria-labelledby="today-readings" className="border-t border-border/60 px-1 py-7">
+          <section aria-labelledby="today-readings" className="px-1 py-7">
             <h2 id="today-readings" className="text-2xl">Today&rsquo;s readings</h2>
             {western ? <p className="mt-1 text-sm text-muted-foreground">The Byzantine readings for today. Your parish reads the Western propers at Mass.</p> : null}
             <DailyContentStatus date={today} data={q.data} failed={q.isError} refreshing={q.isFetching} onRetry={retry} />
             {q.isLoading ? (
-              <Skeleton className="mt-4 h-20 w-full rounded-xl" />
+              showSkeleton ? <TextSkeleton heading lines={3} className="mt-3" /> : null
             ) : q.data ? (
               <>
                 <p className="mt-2 text-base font-semibold">
@@ -124,10 +127,10 @@ export function TodayOverview({ onNavigate, onOpenRoute }: {
             </Button>
           </section>
 
-          <section id="saints-fast" aria-labelledby="saints-fast-title" className="scroll-mt-24 border-t border-border/60 px-1 py-7">
+          <section id="saints-fast" aria-labelledby="saints-fast-title" className="scroll-mt-24 px-1 py-7">
             <h2 id="saints-fast-title" className="text-2xl">Saints and fast</h2>
             {q.isLoading ? (
-              <Skeleton className="mt-4 h-24 w-full rounded-xl" />
+              showSkeleton ? <TextSkeleton lines={4} className="mt-3" /> : null
             ) : q.data ? (
               <div className="mt-3 grid gap-3">
                 <ul className="grid gap-2 text-base">
@@ -179,7 +182,7 @@ export function TodayOverview({ onNavigate, onOpenRoute }: {
             </div>
           </section>
 
-          <section aria-labelledby="when-hard" className="border-t border-border/60 px-1 py-7">
+          <section aria-labelledby="when-hard" className="px-1 py-7">
             <h2 id="when-hard" className="text-2xl">When it&rsquo;s hard</h2>
             <p className="mt-1 text-sm text-muted-foreground">One tap to the prayer for the moment.</p>
             <div className="mt-3">
@@ -193,7 +196,7 @@ export function TodayOverview({ onNavigate, onOpenRoute }: {
         </div>
       </div>
 
-      <section aria-labelledby="your-rule" className="border-t border-border/60 pt-8">
+      <section aria-labelledby="your-rule" className="pt-8">
         <h2 id="your-rule" className="px-1 text-2xl">Your rule</h2>
         <div className="mt-5 grid items-start gap-5 md:grid-cols-2">
           <div className="grid min-w-0 gap-5">

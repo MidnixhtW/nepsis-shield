@@ -332,7 +332,7 @@ export function DailyPrayerFlow() {
   // Shorter words in the session footer, where the play button sits between Back and Next.
   const sessionNextLabel = stepIndex >= steps.length - 1 ? "Amen" : stepIndex === 0 ? "Begin" : "Next";
   const nextLabel = stepIndex >= steps.length - 1 ? "Mark complete" : stepIndex === 0 ? "Begin prayer" : "Next";
-  const nextIcon = stepIndex >= steps.length - 1 ? <Check className="ml-2 h-4 w-4" /> : <ChevronRight className="ml-2 h-4 w-4" />;
+  const nextIcon = stepIndex >= steps.length - 1 ? <Check className="ml-2 h-4 w-4" /> : null;
 
   return (
     <div className="grid gap-4">
@@ -361,7 +361,7 @@ export function DailyPrayerFlow() {
                 />
                 <span className="min-w-0">
                   <span className="flex items-center gap-2 font-display text-lg">
-                    <span className="text-primary">{prayerMeta[key].icon}</span>
+                    <span className="text-muted-foreground">{prayerMeta[key].icon}</span>
                     {prayerMeta[key].label}
                   </span>
                   <span className="mt-1 block text-sm leading-snug text-muted-foreground">
@@ -414,7 +414,7 @@ export function DailyPrayerFlow() {
             <label className="flex items-center justify-between gap-3 rounded-lg border border-border/60 bg-muted/20 px-3 py-2">
 
               <span className="inline-flex items-center gap-2 text-sm font-medium">
-                <Eye className="h-4 w-4 text-primary" /> Focus
+                <Eye className="h-4 w-4 text-muted-foreground" /> Focus
               </span>
               <Switch
                 aria-label="Focus prayer reading"
@@ -424,7 +424,7 @@ export function DailyPrayerFlow() {
             </label>
             <label className="flex items-center justify-between gap-3 rounded-lg border border-border/60 bg-muted/20 px-3 py-2">
               <span className="inline-flex items-center gap-2 text-sm font-medium">
-                <Type className="h-4 w-4 text-primary" /> Large text
+                <Type className="h-4 w-4 text-muted-foreground" /> Large text
               </span>
               <Switch
                 aria-label="Large prayer text"
@@ -434,7 +434,7 @@ export function DailyPrayerFlow() {
             </label>
             <label className="flex items-center justify-between gap-3 rounded-lg border border-border/60 bg-muted/20 px-3 py-2">
               <span className="inline-flex items-center gap-2 text-sm font-medium">
-                <Moon className="h-4 w-4 text-primary" /> Night
+                <Moon className="h-4 w-4 text-muted-foreground" /> Night
               </span>
               <Switch
                 aria-label="Night prayer reading"
@@ -530,18 +530,18 @@ export function DailyPrayerFlow() {
             <Button
               type="button"
               variant="outline"
-              className="border-border/60"
+              className="min-h-14 border-border/60"
               onClick={goBack}
               disabled={stepIndex === 0}
             >
               <ChevronLeft className="mr-2 h-4 w-4" /> Back
             </Button>
-            <Button type="button" onClick={goNext} disabled={nextDisabled}>
+            <Button type="button" className="h-16 px-6 text-base" onClick={goNext} disabled={nextDisabled}>
               {nextLabel}
               {nextIcon}
             </Button>
             {nextDisabled ? (
-              <Button type="button" variant="ghost" onClick={() => setSilenceLeft(0)}>
+              <Button type="button" variant="ghost" className="min-h-14" onClick={() => setSilenceLeft(0)}>
                 Skip the silence
               </Button>
             ) : null}
@@ -698,7 +698,7 @@ export function DailyPrayerFlow() {
             <footer className="shrink-0 border-t border-border/50 pb-[max(1rem,env(safe-area-inset-bottom))] pt-3">
               {/* Listening leads: the play button sits in the middle, large, with Back and Next on either side. */}
               <div className="mx-auto grid w-full max-w-2xl grid-cols-[1fr_auto_1fr] items-center gap-3 px-5 sm:px-8">
-                <Button type="button" variant="ghost" size="icon" className="h-12 w-12 justify-self-start" onClick={goBack} disabled={stepIndex === 0}>
+                <Button type="button" variant="ghost" size="icon" className="h-14 w-14 justify-self-start" onClick={goBack} disabled={stepIndex === 0}>
                   <ChevronLeft className="h-6 w-6" />
                   <span className="sr-only">Back</span>
                 </Button>
@@ -710,7 +710,7 @@ export function DailyPrayerFlow() {
                 <Button
                   type="button"
                   variant="outline"
-                  className="h-12 justify-self-end border-border/70 px-5"
+                  className="h-14 justify-self-end border-border/70 px-5"
                   onClick={() => (nextDisabled ? setSilenceLeft(0) : goNext())}
                 >
                   {nextDisabled ? `Skip (${silenceLeft})` : sessionNextLabel}

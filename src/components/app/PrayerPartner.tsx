@@ -26,7 +26,7 @@ function isPartner(group: SavedGroup) {
 
 async function sendInvite(group: SavedGroup) {
   const url = inviteLink(group.id);
-  const text = `Be my prayer partner? We'll each tap "I prayed for you" when we pray. First names only, no account.`;
+  const text = `Be my prayer partner? We'll each tap “I prayed for you” when we pray. First names only, no account.`;
   try {
     if (navigator.share) await navigator.share({ title: "Pray with me", text, url });
     else {
@@ -143,8 +143,8 @@ export function PrayerPartner() {
   return (
     <section aria-labelledby="partner-title" className="border-y border-border/80 py-5">
       <h3 id="partner-title" className="font-display text-lg">Pray with a friend</h3>
-      <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
-        Pray for one friend every day. Each of you taps "I prayed for you", and the other sees it. First names only, no account.
+      <p className="mt-1 text-sm leading-relaxed text-foreground">
+        Pray for one friend every day. Each of you taps “I prayed for you”, and the other sees it. First names only, no account.
       </p>
       {partners.length ? (
         <div className="mt-4 grid gap-3">

@@ -27,7 +27,7 @@ export function WeekDots() {
           </li>
         ))}
       </ol>
-      <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
+      <p className="mt-4 text-sm leading-relaxed text-foreground">
         {weekActiveDays === 0
           ? "Each day you pray here, a dot fills in. There is nothing to keep up; begin again whenever you return."
           : "Glory to God for every day you prayed. If you missed one, simply begin again."}

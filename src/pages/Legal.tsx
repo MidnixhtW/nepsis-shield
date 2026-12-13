@@ -68,7 +68,7 @@ const PRIVACY: Section[] = [
     heading: "Who we are",
     body: (
       <p>
-        Nepsis Shield ("the app", "we") is a free prayer app made by {OPERATOR_NAME}, an independent developer. It runs as a website at{" "}
+        Nepsis Shield (“the app”, “we”) is a free prayer app made by {OPERATOR_NAME}, an independent developer. It runs as a website at{" "}
         {PUBLIC_SITE_URL.replace("https://", "")} and as an Android app. It is not an official app of any Church. This policy covers both.
       </p>
     ),
@@ -128,7 +128,7 @@ const PRIVACY: Section[] = [
           delivered through your browser's own push service (Google, Apple, Mozilla or Microsoft), which sees only an encrypted message.
         </p>
         <p>
-          <span className="font-semibold text-foreground">Keeping a fast together (only if you tap "I'm keeping it").</span> The app sends which
+          <span className="font-semibold text-foreground">Keeping a fast together (only if you tap “I'm keeping it”).</span> The app sends which
           fast it is and a random number made on your device, tied to nothing about you. Only the total is ever shown. The numbers are deleted
           about four months later. If you keep the fasts with a parish, the app also sends that parish&rsquo;s code, a random string made when
           someone created the parish link, so the parish&rsquo;s own total can be shown. The parish&rsquo;s name is never sent to our server: it
@@ -309,7 +309,7 @@ const TERMS: Section[] = [
     heading: "No warranty, and limits on liability",
     body: (
       <p>
-        The app is provided free and "as is", without warranties of any kind. It may change, pause or stop, and outside services it relies on may
+        The app is provided free and “as is”, without warranties of any kind. It may change, pause or stop, and outside services it relies on may
         be unavailable. To the extent the law allows, {OPERATOR_NAME} is not liable for any indirect or consequential loss, or for loss of data
         kept on your device, arising from your use of the app. Nothing in these terms limits rights you have by law that cannot be limited.
       </p>
@@ -428,7 +428,7 @@ export default function Legal({ doc }: { doc: LegalDoc }) {
         <div className="grid gap-7">
           <p className="text-base leading-relaxed text-foreground">{meta.intro}</p>
           {CONTENT[doc].map((section) => (
-            <section key={section.heading} className="grid gap-2.5 text-sm leading-relaxed text-muted-foreground">
+            <section key={section.heading} className="grid gap-2.5 text-sm leading-relaxed text-foreground">
               <h2 className="text-lg font-semibold tracking-tight text-foreground">{section.heading}</h2>
               {section.body}
             </section>

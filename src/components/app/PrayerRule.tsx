@@ -157,7 +157,7 @@ export function PrayerRule() {
         <div>
           <div className="flex items-center gap-2">
             <h2 className="text-base font-semibold tracking-tight">My prayer rule</h2>
-            <Badge className="text-xs font-semibold text-primary">
+            <Badge className="text-xs font-semibold text-foreground">
               {doneCount}/{steps.length}
             </Badge>
           </div>
@@ -231,7 +231,7 @@ export function PrayerRule() {
           <AccordionItem value="customize" className="border-none">
             <AccordionTrigger className="rounded-lg border border-border/60 bg-muted/20 px-4 text-left hover:no-underline">
               <span className="inline-flex items-center gap-2">
-                <SlidersHorizontal className="h-4 w-4 text-primary" /> Customize
+                <SlidersHorizontal className="h-4 w-4 text-muted-foreground" /> Customize
               </span>
             </AccordionTrigger>
             <AccordionContent className="pt-3">
@@ -373,7 +373,7 @@ export function PrayerRule() {
           <AccordionItem value="privacy" className="mt-3 border-none">
             <AccordionTrigger className="rounded-lg border border-border/60 bg-muted/20 px-4 text-left hover:no-underline">
               <span className="inline-flex items-center gap-2">
-                <ShieldAlert className="h-4 w-4 text-primary" /> Privacy & saving
+                <ShieldAlert className="h-4 w-4 text-muted-foreground" /> Privacy & saving
               </span>
             </AccordionTrigger>
             <AccordionContent className="pt-3">

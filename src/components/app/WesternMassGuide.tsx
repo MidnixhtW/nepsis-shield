@@ -10,7 +10,7 @@ export function WesternMassGuide() {
         St. Gregory, with the Orthodox faith and in communion with the Orthodox bishops. Follow it part by part.
       </p>
       {WESTERN_MASS.map((section) => (
-        <section key={section.title} aria-labelledby={`mass-${section.title}`} className="border-t border-border/60 pt-5">
+        <section key={section.title} aria-labelledby={`mass-${section.title}`} className="pt-5">
           <h2 id={`mass-${section.title}`} className="text-2xl">{section.title}</h2>
           <ol className="mt-4 grid gap-5">
             {section.parts.map((part) => (
@@ -26,7 +26,7 @@ export function WesternMassGuide() {
         href="https://www.orthodoxwest.com/"
         target="_blank"
         rel="noopener noreferrer"
-        className="inline-flex min-h-11 w-fit items-center gap-2 text-sm text-primary underline underline-offset-4 decoration-1 hover:decoration-2"
+        className="inline-flex min-h-11 w-fit items-center gap-2 text-sm text-foreground underline decoration-border underline-offset-[3px] hover:decoration-foreground"
       >
         The Orthodox West, from the Antiochian Western Rite Vicariate <ExternalLink aria-hidden className="h-4 w-4" />
         <span className="sr-only"> (opens in a new tab)</span>

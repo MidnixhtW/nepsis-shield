@@ -15,6 +15,15 @@
     color: hsl(var(--foreground));
   }
 
+  /* Night watch turns pictures (the day's icon, the tile icons) into dim red, so one glance at the gold leaf does not
+     undo the eyes' dark adaptation. How it stays red only: grayscale gives each pixel one grey value L; brightness
+     scales it down so no later step clips; sepia and the hue turn make it a warm tone with green and blue a little
+     under its luminance; saturate(16) then pushes green and blue below zero (clamped to 0) while red stays in
+     proportion to L. The result is (about 0.47 L, 0, 0): the icon reads as a dim red print of itself. */
+  html.night-watch img {
+    filter: grayscale(1) brightness(0.078) sepia(1) hue-rotate(-48deg) saturate(16);
+  }
+
   @keyframes lamp-flicker {
     0%, 100% { opacity: 1; }
     45% { opacity: 0.86; }

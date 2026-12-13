@@ -146,7 +146,7 @@ export function PrayerChallenges() {
       <Card className="py-5 sm:py-6">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
           <div>
-            <p className="max-w-2xl text-sm leading-relaxed text-muted-foreground">
+            <p className="max-w-2xl text-sm leading-relaxed text-foreground">
               Short Orthodox practice plans for prayer, Scripture, watchfulness, and mercy.
             </p>
           </div>
@@ -167,7 +167,7 @@ export function PrayerChallenges() {
                 className="h-auto justify-start border-border/60 p-4 text-left"
                 onClick={() => startChallenge(challenge)}
               >
-                <ChallengeIcon className="mr-3 h-5 w-5 shrink-0 text-primary" />
+                <ChallengeIcon className="mr-3 h-5 w-5 shrink-0 text-muted-foreground" />
                 <span className="min-w-0">
                   <span className="block text-sm font-semibold leading-tight">{challenge.title}</span>
                   <span className="mt-1 block text-xs font-normal text-muted-foreground">
@@ -187,7 +187,7 @@ export function PrayerChallenges() {
               </span>
               <div>
                 <h3 className="text-xl font-semibold tracking-tight">{selected.title}</h3>
-                <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{selected.subtitle}</p>
+                <p className="mt-1 text-sm leading-relaxed text-foreground">{selected.subtitle}</p>
               </div>
             </div>
             <Button type="button" variant="outline" onClick={resetSelected}>
@@ -206,7 +206,7 @@ export function PrayerChallenges() {
             <p className="flex items-center gap-2 text-sm font-semibold">
               Today’s focus: Day {nextDay}
             </p>
-            <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+            <p className="mt-2 text-sm leading-relaxed text-foreground">
               {selected.days[nextDay - 1]}
             </p>
           </div>
@@ -222,7 +222,7 @@ export function PrayerChallenges() {
                   className="tap flex gap-3 rounded-lg border border-border/60 bg-background/50 p-3 text-left hover:border-input"
                   onClick={() => toggleDay(dayNumber)}
                 >
-                  <CheckCircle2 className={done ? "mt-0.5 h-5 w-5 shrink-0 text-primary" : "mt-0.5 h-5 w-5 shrink-0 text-muted-foreground/40"} />
+                  <CheckCircle2 className={done ? "mt-0.5 h-5 w-5 shrink-0 text-foreground" : "mt-0.5 h-5 w-5 shrink-0 text-muted-foreground/40"} />
                   <span>
                     <span className="block text-sm font-semibold">Day {dayNumber}</span>
                     <span className="mt-0.5 block text-sm leading-relaxed text-muted-foreground">{day}</span>

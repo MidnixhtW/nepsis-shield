@@ -275,7 +275,7 @@ function RulePreview({ rule, onVariantChange }: { rule: RuleOfVigilance; onVaria
       <div className="mt-6 grid gap-3">
         {rows.map(([label, body]) => (
           <div key={label} className="rounded-lg bg-background/45 p-4">
-            <p className="text-xs font-semibold text-primary">{label}</p>
+            <p className="text-xs font-semibold text-foreground">{label}</p>
             <p className="mt-1 text-sm leading-relaxed text-foreground/90">{body}</p>
           </div>
         ))}
@@ -293,7 +293,7 @@ function RuleSoFar({ rule }: { rule: RuleOfVigilance }) {
   ];
   return (
     <aside aria-label="Your rule so far" aria-live="polite" className="rounded-lg border border-border bg-card/50 p-4 sm:p-5">
-      <p className="text-xs font-semibold text-primary">Your rule so far</p>
+      <p className="text-xs font-semibold text-foreground">Your rule so far</p>
       <p className="mt-1 text-lg font-semibold tracking-tight">{rule.title}</p>
       <dl className="mt-3 grid gap-2 sm:grid-cols-3">
         {rows.map(([label, body]) => (
@@ -544,7 +544,7 @@ export function QuickStartDialog({ children }: { children: ReactNode }) {
                     <SelectionCard
                       key={role}
                       selected={selected}
-                      icon={<ShieldCheck className={cn("h-5 w-5", selected ? "text-primary" : "text-muted-foreground")} />}
+                      icon={<ShieldCheck className={cn("h-5 w-5", selected ? "text-foreground" : "text-muted-foreground")} />}
                       title={responderModeLabels[role]}
                       description={roleDescriptions[role]}
                       onClick={() => chooseRole(role)}
@@ -674,7 +674,6 @@ export function QuickStartDialog({ children }: { children: ReactNode }) {
             disabled={step === "need" && selectedNeeds.length === 0}
           >
             {step === "rule" ? "Seal this Daily Rule" : "Continue"}
-            <ChevronRight className="ml-2 h-5 w-5" />
           </Button>
         </div>
       </div>

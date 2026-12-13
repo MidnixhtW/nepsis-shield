@@ -169,11 +169,11 @@ function SectionPractice({ prayer, section, onNext }: { prayer: PrayerToLearn; s
     return (
       <div className="grid gap-4">
         <p className="font-serif text-lg leading-8 sm:text-xl sm:leading-9">{text}</p>
-        <p role="status" className="text-sm font-medium text-primary">
+        <p role="status" className="text-sm font-medium text-foreground">
           {result === "learned" ? "Learned. " : ""}You know this section. It comes back for review {formatDue(progress.due)}.
         </p>
         <div className="flex flex-wrap gap-2">
-          {onNext ? <Button onClick={onNext}>Next section <ChevronRight className="ml-1 h-4 w-4" /></Button> : null}
+          {onNext ? <Button onClick={onNext}>Next section</Button> : null}
           <Button variant="outline" onClick={() => { setResult(null); practiceAgain(prayer.id, section); }}>
             <RotateCcw className="mr-2 h-4 w-4" />Practice again
           </Button>
@@ -255,7 +255,7 @@ function PrayerPractice({ prayer }: { prayer: PrayerToLearn }) {
 
   return (
     <div className="grid min-w-0 gap-4">
-      <Link to={LIST_URL} className="inline-flex w-fit items-center gap-1 text-sm font-semibold text-primary">
+      <Link to={LIST_URL} className="inline-flex w-fit items-center gap-1 text-sm font-semibold text-foreground">
         <ChevronLeft className="h-4 w-4" />All prayers
       </Link>
       <Card className="py-5 sm:py-6">
@@ -266,7 +266,7 @@ function PrayerPractice({ prayer }: { prayer: PrayerToLearn }) {
           </div>
           <p className="rounded-lg border border-border px-4 py-2 text-right">
             <span className="block text-xs font-semibold text-muted-foreground">Known</span>
-            <span className="text-xl font-semibold text-primary">{known} / {total}</span>
+            <span className="text-xl font-semibold text-foreground">{known} / {total}</span>
           </p>
         </div>
         <Progress value={(known / total) * 100} className="mt-4 h-2" aria-label={`${known} of ${total} sections known`} />
@@ -274,7 +274,7 @@ function PrayerPractice({ prayer }: { prayer: PrayerToLearn }) {
 
       <Card className="py-5 sm:py-6">
         <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
-          <p className="text-xs font-semibold text-primary">Section {section + 1} of {total}</p>
+          <p className="text-xs font-semibold text-foreground">Section {section + 1} of {total}</p>
           {total > 1 ? (
             <div className="flex gap-2">
               <Button variant="outline" size="icon" onClick={() => go(section - 1)} disabled={section === 0} aria-label="Previous section">
@@ -333,7 +333,7 @@ function ReviewSession() {
 
   return (
     <div className="grid min-w-0 gap-4">
-      <Link to={LIST_URL} className="inline-flex w-fit items-center gap-1 text-sm font-semibold text-primary">
+      <Link to={LIST_URL} className="inline-flex w-fit items-center gap-1 text-sm font-semibold text-foreground">
         <ChevronLeft className="h-4 w-4" />All prayers
       </Link>
       <Card className="grid gap-4 py-5 sm:py-6">
@@ -357,7 +357,7 @@ function ReviewSession() {
         ) : (
           <>
             <p className="font-serif text-lg leading-8">{current.prayer.sections[current.section]}</p>
-            <p role="status" className="text-sm font-medium text-primary">
+            <p role="status" className="text-sm font-medium text-foreground">
               {outcome ? "Remembered. It comes back later next time." : "A few slips. It comes back tomorrow."}
             </p>
             <Button className="w-fit" onClick={() => { setOutcome(null); setIndex((value) => value + 1); }}>
@@ -407,7 +407,7 @@ function PrayerList() {
                   >
                     <span className="flex items-center justify-between gap-2">
                       <span className="font-semibold">{prayer.title}</span>
-                      <span className={cn("shrink-0 text-xs", known === total ? "font-semibold text-primary" : "text-muted-foreground")}>
+                      <span className={cn("shrink-0 text-xs", known === total ? "font-semibold text-foreground" : "text-muted-foreground")}>
                         {known === total ? <Check aria-hidden className="mr-1 inline h-3.5 w-3.5" /> : null}{status}
                       </span>
                     </span>

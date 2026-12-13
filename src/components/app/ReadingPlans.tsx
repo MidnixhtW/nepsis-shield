@@ -145,11 +145,11 @@ export function ReadingPlans() {
           <div className="rounded-lg border border-border/60 bg-muted/20 p-4">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="flex flex-wrap items-center gap-2">
-                <Badge className="text-xs font-semibold text-primary">
+                <Badge className="text-xs font-semibold text-foreground">
                   {format(today, "MMMM d")}
                 </Badge>
                 <Badge className="text-xs font-semibold text-muted-foreground">
-                  Tap "Open" to read
+                  Tap “Open” to read
                 </Badge>
               </div>
               <div className="flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
@@ -176,7 +176,7 @@ export function ReadingPlans() {
                         </Badge>
                       ) : null}
                     </div>
-                    <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
+                    <p className="mt-1 text-sm leading-relaxed text-foreground">
                       {p.description}
                     </p>
                     <p className="mt-2 text-sm font-semibold">Today: {p.todayLabel}</p>

@@ -105,9 +105,9 @@ function NameList({
       </form>
 
       {entries.length ? (
-        <ul className="mt-4 grid gap-2">
+        <ul className="mt-4 grid divide-y divide-border/60">
           {entries.map((entry) => (
-            <li key={entry.id} className="flex items-center gap-2 rounded-lg border border-border/60 bg-background/40 py-1.5 pl-1.5 pr-3">
+            <li key={entry.id} className="flex min-h-11 items-center gap-2 py-1.5 pl-0.5 pr-1">
               <LampButton id={entry.id} name={entry.name} lit={lit.has(entry.id)} />
               <span className="min-w-0 flex-1">
                 <span className="scripture-text block text-base">{entry.name}</span>
@@ -143,7 +143,7 @@ export function CommemorationList() {
     <div className="grid gap-4 sm:gap-5">
       <Card className="py-5">
         <h2 className="text-xl font-semibold tracking-tight">Names to remember</h2>
-        <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
+        <p className="mt-1 text-sm leading-relaxed text-foreground">
           {traditionWord(getTradition(settings))} Christians pray by name for the living and the departed, and bring these names to the priest to be remembered at the Liturgy. Names you add here are prayed in the daily prayers. Light a lamp beside a name when you pray for them; it burns until morning. The list stays only on this device.
         </p>
         <div className="mt-4">

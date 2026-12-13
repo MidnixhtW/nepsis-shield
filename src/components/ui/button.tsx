@@ -12,7 +12,7 @@ const variants = cva(
   {
     variants: {
       variant: {
-        // The one thing to do on a screen. Red, because in the book red means "do".
+        // The one thing to do on a screen. Red, because in the book red marks rubrics and the one action.
         default: "bg-primary text-primary-foreground hover:bg-primary/90 active:bg-primary/80",
         // Everything else a person can do.
         outline: "border-input bg-transparent text-foreground hover:bg-hover active:bg-hover/70",
@@ -21,9 +21,9 @@ const variants = cva(
         // Never filled at rest, so it cannot be mistaken for the primary action.
         destructive:
           "border-destructive bg-transparent text-destructive hover:bg-destructive hover:text-destructive-foreground",
-        // Always underlined, so a link never depends on colour alone. It sits inside a sentence, so it takes no
-        // height or padding of its own unless a size is asked for.
-        link: "min-h-0 border-0 text-primary underline decoration-1 underline-offset-[3px] hover:decoration-2",
+        // Ink with an underline, never red: red is kept for rubrics and the one action. It sits inside a sentence,
+        // so it takes no height or padding of its own unless a size is asked for.
+        link: "min-h-0 border-0 text-foreground underline decoration-border underline-offset-[3px] hover:decoration-foreground",
       },
       size: {
         default: "h-11 px-4",

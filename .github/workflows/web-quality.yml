@@ -42,6 +42,10 @@ jobs:
       - name: Typecheck
         run: pnpm typecheck
 
+      # The workflow has no separate ESLint step; this sits with the other static checks.
+      - name: Check for AI-look patterns (all caps, wide tracking, gradients, blur)
+        run: pnpm lint:tells
+
       - name: Build production app
         run: pnpm build
 

@@ -35,7 +35,7 @@ export function ServicesLibrary() {
   return (
     <div className="grid gap-4">
       <Card className="py-5 sm:py-6">
-        <p className="text-sm leading-relaxed text-muted-foreground">
+        <p className="text-sm leading-relaxed text-foreground">
           The services below are the Church's own prayer, said in monasteries and parishes every day. At home, read the parts marked for the Reader and the Choir, and leave out the priest's blessings. Your parish may use a different translation.
         </p>
       </Card>
@@ -47,7 +47,7 @@ export function ServicesLibrary() {
               <span>{service.when}</span>
               <span className="inline-flex items-center gap-1 text-muted-foreground"><Clock aria-hidden className="h-3.5 w-3.5" /> {service.minutes}</span>
             </p>
-            <p className="mt-2 flex-1 text-sm leading-relaxed text-muted-foreground">{service.summary}</p>
+            <p className="mt-2 flex-1 text-sm leading-relaxed text-foreground">{service.summary}</p>
             <Button type="button" variant="outline" className="mt-4 w-fit" onClick={() => open(service.id)} aria-label={`Pray ${service.title}`}>
               <BookOpen className="mr-2 h-4 w-4" /> Pray
             </Button>
@@ -127,7 +127,7 @@ function ServiceReader({ service, onBack }: { service: ServiceInfo; onBack: () =
           <FavoriteStar to={`/pray?tab=services&service=${service.id}`} label={service.title} />
         </div>
         <p className="text-sm text-muted-foreground">{service.when}</p>
-        <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{service.summary}</p>
+        <p className="mt-2 text-sm leading-relaxed text-foreground">{service.summary}</p>
         <div className="mt-4 grid gap-3 sm:grid-cols-[1fr_minmax(0,14rem)] sm:items-end">
           {sections.length > 1 ? (
             <label className="grid gap-1 text-xs font-semibold text-muted-foreground">
@@ -161,7 +161,7 @@ function ServiceReader({ service, onBack }: { service: ServiceInfo; onBack: () =
         {failed ? (
           <p className="text-sm text-muted-foreground">This service could not be opened. Check your connection and try again.</p>
         ) : !blocks ? (
-          <p className="text-sm text-muted-foreground" role="status">Opening {service.title}...</p>
+          <p className="text-sm text-muted-foreground" role="status">Opening {service.title}…</p>
         ) : (
           <div className="mx-auto grid max-w-2xl gap-3" style={{ fontSize }}>
             {blocks.map((block, index) => (
@@ -179,7 +179,7 @@ function ServiceBlockView({ block, index }: { block: ServiceBlock; index: number
   switch (block.kind) {
     case "heading":
       return (
-        <h3 id={`service-part-${index}`} className="mt-6 scroll-mt-24 border-t border-border/60 pt-5 text-[1.15em] font-semibold tracking-tight first:mt-0 first:border-t-0 first:pt-0">
+        <h3 id={`service-part-${index}`} className="mt-8 scroll-mt-24 text-[1.15em] font-semibold tracking-tight first:mt-0">
           {block.text}
         </h3>
       );

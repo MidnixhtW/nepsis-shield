@@ -48,9 +48,9 @@ function PracticalToolLink({ item }: { item: QA }) {
 
   return (
     <div className="rounded-lg border border-border p-3">
-      <p className="text-xs font-semibold text-primary">Practice next</p>
+      <p className="text-xs font-semibold text-foreground">Practice next</p>
       <div className="mt-2 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
-        <p className="text-sm leading-relaxed text-muted-foreground">
+        <p className="text-sm leading-relaxed text-foreground">
           Connect this teaching to a concrete prayer or reading action inside the app.
         </p>
         <Button asChild size="sm" className="shrink-0">
@@ -290,7 +290,7 @@ export function CatechesisQA() {
                               </a>
                             </Button>
                             <div className="break-words text-xs text-muted-foreground">
-                              Source: "{item.sourceUrl}"
+                              Source: “{item.sourceUrl}”
                             </div>
                           </div>
                         </div>
@@ -343,7 +343,7 @@ export function CatechesisQA() {
                         </a>
                       </Button>
                       <div className="break-words text-xs text-muted-foreground">
-                        Source: "{item.sourceUrl}"
+                        Source: “{item.sourceUrl}”
                       </div>
                     </div>
                   </div>
@@ -353,7 +353,7 @@ export function CatechesisQA() {
           </Accordion>
 
           <p className="mt-4 break-words text-sm text-muted-foreground">
-            Full OCA Q&A index: "https://www.oca.org/questions"
+            Full OCA Q&A index: “https://www.oca.org/questions”
           </p>
         </Card>
       )}

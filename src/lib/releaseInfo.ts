@@ -82,7 +82,7 @@ export const RELEASE_NOTES: ReleaseNote[] = [
       "Name days: choose your patron saint in Settings and Today greets you on the eve and the day, on the New or Old Calendar.",
       "Feast greetings on Today for Pascha, the Ascension, the Nativity and Theophany, with a button to send the greeting.",
       "Learn is now four groups (Start, Faith, Worship, Resources), laid out the same way as Pray.",
-      "On busy days Today shows two occasions and folds the rest behind \"Also today\".",
+      "On busy days Today shows two occasions and folds the rest behind “Also today”.",
       "Faster first load: pages you open less often now load only when you open them.",
       "Security update for the Android app, and unused parts removed.",
     ],

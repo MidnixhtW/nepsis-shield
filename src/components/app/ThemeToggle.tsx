@@ -22,13 +22,15 @@ export const themeOptions: Array<{
   value: AppTheme;
   label: string;
   description: string;
+  /** A second line under the description, for advice the theme cannot carry out itself. */
+  note?: string;
   swatch: [string, string];
 }> = [
   { value: "parchment", label: "Day", description: "Ink on a light page, for daylight and sun", swatch: ["#F5F3EF", "#A52F1D"] },
   { value: "midnight", label: "Night", description: "Light text on olive black, for after dark", swatch: ["#10110E", "#DE6F5E"] },
   { value: "dark", label: "Olive & Brass", description: "Olive and brass, matched to the shield", swatch: ["#13150F", "#C7A560"] },
   { value: "red-dark", label: "Black & Red", description: "Near-white text on black, with red", swatch: ["#080808", "#E86471"] },
-  { value: "night-watch", label: "Night watch (red only)", description: "Keeps your eyes adjusted to the dark", swatch: ["#000000", "#F16555"] },
+  { value: "night-watch", label: "Night watch (red only)", description: "Keeps your eyes adjusted to the dark", note: "Lower your brightness too.", swatch: ["#000000", "#F16555"] },
 ];
 
 /** Legacy ids show as the choice whose look they now take. */
@@ -126,6 +128,8 @@ export function ThemeToggle({
               <span className="min-w-0 flex-1">
                 <span className="block font-semibold leading-tight">{option.label}</span>
                 <span className="mt-0.5 block text-xs leading-tight text-muted-foreground">{option.description}</span>
+                {/* A page cannot dim the screen itself, so Night watch asks for it. */}
+                {option.note ? <span className="mt-0.5 block text-xs leading-tight text-foreground">{option.note}</span> : null}
               </span>
               <Check className={cn("h-4 w-4 shrink-0 text-foreground", selected ? "opacity-100" : "opacity-0")} />
             </DropdownMenuItem>

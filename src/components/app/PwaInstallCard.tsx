@@ -123,20 +123,20 @@ export function PwaInstallCard() {
       <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
         <div className="min-w-0">
           <h2 className="flex items-center gap-2 text-xl font-semibold tracking-tight">
-            <MonitorSmartphone aria-hidden className="h-5 w-5 shrink-0 text-primary" /> Install the app
+            <MonitorSmartphone aria-hidden className="h-5 w-5 shrink-0 text-muted-foreground" /> Install the app
           </h2>
           {/* Status is data, so it sits under the heading. */}
           <div className="mt-2 flex flex-wrap items-center gap-2">
             <Badge variant="secondary">{installStatus}</Badge>
             <Badge variant="secondary">{swReady ? "Works offline" : "Saving for offline…"}</Badge>
           </div>
-          <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted-foreground">
+          <p className="mt-2 max-w-2xl text-sm leading-relaxed text-foreground">
             Add Nepsis Shield to your home screen from the browser. If the install prompt is not available on this device, use the manual steps below.
           </p>
         </div>
         <div className="flex flex-col gap-2 sm:flex-row lg:shrink-0">
           {installed ? (
-            <div className="inline-flex min-h-10 items-center rounded-lg border border-border px-4 py-2 text-sm font-semibold text-primary">
+            <div className="inline-flex min-h-10 items-center rounded-lg border border-border px-4 py-2 text-sm font-semibold text-foreground">
               <Download className="mr-2 h-4 w-4" /> Installed
             </div>
           ) : (
@@ -155,12 +155,12 @@ export function PwaInstallCard() {
 
       <div className="grid gap-3 text-sm sm:grid-cols-2">
         <div className="rounded-lg border border-border/60 bg-background/45 p-4">
-          <p className="flex items-center gap-2 font-semibold"><Share2 className="h-4 w-4 text-primary" /> Manual web install</p>
-          <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{browserHint}</p>
+          <p className="flex items-center gap-2 font-semibold"><Share2 className="h-4 w-4 text-muted-foreground" /> Manual web install</p>
+          <p className="mt-1 text-sm leading-relaxed text-foreground">{browserHint}</p>
         </div>
         <div className="rounded-lg border border-border/60 bg-background/45 p-4">
-          <p className="flex items-center gap-2 font-semibold"><ShieldCheck className="h-4 w-4 text-primary" /> Works offline</p>
-          <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
+          <p className="flex items-center gap-2 font-semibold"><ShieldCheck className="h-4 w-4 text-muted-foreground" /> Works offline</p>
+          <p className="mt-1 text-sm leading-relaxed text-foreground">
             Install once with signal. After that, prayers and the next two weeks of readings open with no signal at all.
           </p>
         </div>

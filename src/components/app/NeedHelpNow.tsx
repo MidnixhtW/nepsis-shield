@@ -19,7 +19,7 @@ export function NeedHelpNow({
     <div className="min-w-0">
       <div className="min-w-0 break-words">
         <h2 className="text-2xl leading-tight">Take sixty seconds</h2>
-        <p className="scripture-text mt-1 text-base text-muted-foreground">Breathe, pray, then choose what is happening.</p>
+        <p className="scripture-text mt-1 text-base text-foreground">Breathe, pray, then choose what is happening.</p>
       </div>
       <GroundResetButton className="mt-4 h-12 w-full text-base font-semibold">Start a 60-second reset</GroundResetButton>
 
@@ -40,7 +40,7 @@ export function NeedHelpNow({
                 onChoose?.();
               }}
             >
-              <Icon className="mr-2 h-4 w-4 shrink-0 text-primary" />
+              <Icon className="mr-2 h-4 w-4 shrink-0 text-muted-foreground" />
               <span className="min-w-0 flex-1 break-words">
                 <span className="block text-sm font-semibold leading-tight">{item.label}</span>
                 <span className="block text-xs font-normal leading-snug text-muted-foreground">{item.line}</span>

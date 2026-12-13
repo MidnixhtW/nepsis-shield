@@ -51,7 +51,7 @@ function OfflineReader({ reader, name }: { reader: ReaderId; name: string }) {
   return (
     <div className="mt-4 rounded-lg border border-border/60 bg-background/45 p-4">
       <p className="text-sm font-semibold">Listen with no signal</p>
-      <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
+      <p className="mt-1 text-sm leading-relaxed text-foreground">
         {complete
           ? `${name}'s ${total} recordings are on this device and play offline.`
           : `Save ${name}'s ${total} recordings (about 25 MB) so the prayers play on a flight or in the field.${saved ? ` ${saved} saved so far.` : ""}`}

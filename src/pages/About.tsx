@@ -8,7 +8,7 @@ import { CONTACT_URL } from "@/lib/publicSite";
 
 function Section({ id, title, children }: { id: string; title: string; children: ReactNode }) {
   return (
-    <section aria-labelledby={id} className="border-t border-border/80 pt-8">
+    <section aria-labelledby={id} className="pt-4">
       <h2 id={id} className="text-2xl">{title}</h2>
       <div className="scripture-text mt-4 grid gap-4 text-base text-foreground/90">{children}</div>
     </section>
@@ -42,7 +42,7 @@ export default function About() {
 
       <main id="main-content" className="mx-auto grid max-w-2xl gap-12 px-5 pb-20 pt-8 sm:pt-12">
         {/* The page's name alone; what the app is and what the word means open the first section. */}
-        <h1 className="border-t-2 border-foreground pt-3 text-balance font-display text-3xl leading-[1.1]">About Nepsis Shield</h1>
+        <h1 className="pt-1 text-balance font-display text-3xl leading-[1.1]">About Nepsis Shield</h1>
 
         <Section id="what-it-is" title="What it is">
           <p>
@@ -97,6 +97,28 @@ export default function About() {
             <Link to="/terms" className="inline-flex min-h-11 items-center underline underline-offset-4">Terms of Use</Link>
             <Link to="/cookies" className="inline-flex min-h-11 items-center underline underline-offset-4">Cookie Policy</Link>
             <Link to="/download" className="inline-flex min-h-11 items-center underline underline-offset-4">Install</Link>
+          </p>
+        </Section>
+
+        <Section id="how-it-is-made" title="How this app is made">
+          <p>
+            Prayers, Scripture and titles are set in Alegreya, a book face with Greek and Cyrillic letters, so Greek and Church
+            Slavonic words appear in the same type as the English around them. Buttons, labels and settings are set in Atkinson
+            Hyperlegible Next, a face drawn for readers with low vision, which also helps in bright sun or when you are tired. Section
+            numbers and timers use the numerals of Barlow Condensed.
+          </p>
+          <p>
+            The icons are public-domain works from{" "}
+            <a href="https://commons.wikimedia.org" target="_blank" rel="noopener noreferrer" className="font-semibold underline underline-offset-4">
+              Wikimedia Commons<span className="sr-only"> (opens in a new tab)</span>
+            </a>
+            . Copies are kept on this site, so loading one sends nothing to another site. The icon on Today is shown whole, with no
+            words over it, and its caption links to its Commons page.
+          </p>
+          <p>
+            The mark is the round shield that soldier-saints such as George, Demetrius and Theodore carry in their icons. On it are an
+            equal-armed Greek cross and the letters IC XC NIKA, &ldquo;Jesus Christ conquers&rdquo;, the inscription stamped on the
+            prosphora seal in every Byzantine-rite church. The icons on the tabs, a censer, a Gospel book, a church dome and a figure for you, are drawn for this app.
           </p>
         </Section>
 
