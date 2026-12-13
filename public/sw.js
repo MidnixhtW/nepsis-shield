@@ -1,4 +1,4 @@
-const CACHE_NAME = "nepsis-shield-pwa-v18";
+const CACHE_NAME = "nepsis-shield-pwa-v19";
 const APP_SHELL = [
   "/",
   "/today",

@@ -23,6 +23,20 @@ def cells(ink, rows_expected, cols_expected):
             sub=band[:,c0:c1+1]; rr=np.where(sub.any(1))[0]
             res.append((c0, r0+rr[0], c1, r0+rr[-1]))
     return res
+def cells_by_column(ink, rows_expected, cols_expected):
+    # For sheets where parts in one row reach past the next row's top: split columns first, then rows inside each.
+    H,W=ink.shape; s=W/512
+    cols=runs(ink.any(0), int(10*s)); assert len(cols)==cols_expected, cols
+    grid=[]
+    for c0,c1 in cols:
+        band=ink[:,c0:c1+1]
+        rows=runs(band.any(1), int(4*s)); assert len(rows)==rows_expected, rows
+        col=[]
+        for r0,r1 in rows:
+            sub=band[r0:r1+1]; cc=np.where(sub.any(0))[0]
+            col.append((c0+cc[0], r0, c0+cc[-1], r1))
+        grid.append(col)
+    return [grid[c][r] for r in range(rows_expected) for c in range(cols_expected)]
 def square(img, box, pad, size, bg):
     x0,y0,x1,y1=box; w=x1-x0+1; h=y1-y0+1; side=int(max(w,h)*(1+2*pad))
     cx=(x0+x1)/2; cy=(y0+y1)/2
@@ -67,9 +81,9 @@ Image.fromarray(np.where(seal,0,255).astype('uint8')).save(f'{out}/shield-seal.p
 print('inner ring', inner, 'outer', outer, 'of', N)
 
 # Objects: photos on white, cut out on transparent ground.
-def cutouts(sheet, names, rows, cols, size):
+def cutouts(sheet, names, rows, cols, size, by_column=False):
     o=load(sheet); ol=np.asarray(o.convert('L')).astype(int)
-    for name, box in zip(names, cells(ol<200, rows, cols)):
+    for name, box in zip(names, (cells_by_column if by_column else cells)(ol<200, rows, cols)):
         if name is None: continue
         im=square(o, box, 0.04, size, (255,255,255)).convert('RGBA')
         px=np.asarray(im).astype(float)
@@ -85,6 +99,7 @@ def cutouts(sheet, names, rows, cols, size):
         a=np.asarray(Image.fromarray((a*255).astype('uint8')).filter(ImageFilter.MinFilter(3))).astype(float)/255
         Image.fromarray(np.dstack([rgb,a*255]).astype('uint8'),'RGBA').save(f'{out}/{name}.png')
 
-cutouts('objects', ['wool-knot','wood-bead','blue-bead','bronze-bead',None,None], 2, 3, 192)
-cutouts('rosary', ['orthodox-cross','theotokos-centre'], 1, 2, 256)
+# The rosary and the prayer rope, part by part, drawn to match the reference photos of a real blue wood rosary and a black wool rope.
+cutouts('rosary-parts', ['rosary-blue-bead','rosary-bronze-bead','rosary-angel','rosary-cross','rosary-icon','rosary-cord-knot'], 2, 3, 256, by_column=True)
+cutouts('rope-parts', ['rope-knot','rope-bead','rope-cross'], 1, 3, 256)
 print('ok')

@@ -2,43 +2,61 @@ import { useMemo } from "react";
 import type { RosaryBeadKind } from "@/lib/rosaryBeads";
 import { cn } from "@/lib/utils";
 import { ILLUSTRATION } from "@/lib/illustrations";
+import { alongCurve, type Placed as OnCurve } from "@/lib/curvePlace";
 
-type Placed = { kind: RosaryBeadKind; x: number; y: number };
+type Placed = OnCurve & { kind: RosaryBeadKind };
 
 const WIDTH = 300;
-const HEIGHT = 430;
+const HEIGHT = 500;
 const CX = 150;
-const CY = 146;
-const R = 118;
-const CENTRE_Y = CY + R;
+const CY = 160;
+const RX = 122;
+const RY = 136;
+const MEDAL_Y = 314;
 const PENDANT_UNITS = 7; // Cross, Our Father, three Hail Marys, Glory be, Our Father of the first mystery.
 
-const WEIGHT: Record<RosaryBeadKind, number> = { small: 1, chain: 0.8, large: 1.9, cross: 0, centre: 0 };
-const LOOP_PAD = 1.6;
+const WEIGHT: Record<RosaryBeadKind, number> = { small: 1, chain: 0.95, large: 1.75, cross: 0, centre: 0 };
+const LOOP_PAD = 1.4;
 
-function layout(units: RosaryBeadKind[]): Placed[] {
-  // The pendant, from the Cross up to the centerpiece.
-  const pendantY = [384, 344, 328, 314, 300, 290, 284];
-  const placed: Placed[] = units.slice(0, PENDANT_UNITS).map((kind, index) => ({ kind, x: CX, y: pendantY[index] }));
-
-  // The loop, starting at the centerpiece and going round to the left.
-  const loop = units.slice(PENDANT_UNITS, -1);
-  const total = loop.reduce((sum, kind) => sum + WEIGHT[kind], 0) + LOOP_PAD * 2;
-  let along = LOOP_PAD;
-  for (const kind of loop) {
-    const middle = along + WEIGHT[kind] / 2;
-    along += WEIGHT[kind];
-    const angle = Math.PI / 2 + (middle / total) * Math.PI * 2;
-    placed.push({ kind, x: CX + R * Math.cos(angle), y: CY + R * Math.sin(angle) });
-  }
-
-  placed.push({ kind: "centre", x: CX, y: CENTRE_Y });
-  return placed;
+// The loop hangs the way a rosary lies when it is held up: round at the top, drawn in toward the centrepiece below.
+function loopPoint(t: number) {
+  const theta = Math.PI / 2 + t * Math.PI * 2;
+  const pinch = 0.6 + 0.4 * ((1 - Math.sin(theta)) / 2);
+  return { x: CX + RX * Math.cos(theta) * pinch + 5 * Math.sin(3 * theta), y: CY + RY * Math.sin(theta) };
 }
 
+// The pendant, from just under the centrepiece down to the Cross, with a slight sway like the photo.
+const PENDANT_Y = [460, 412, 396, 383, 370, 357, 345];
+const pendantX = (y: number) => CX + 9 * Math.sin((y - MEDAL_Y) / 34);
+
+function layout(units: RosaryBeadKind[]) {
+  const loop = alongCurve(loopPoint);
+  const placed: Placed[] = units.slice(0, PENDANT_UNITS).map((kind, index) => ({ kind, x: pendantX(PENDANT_Y[index]), y: PENDANT_Y[index], deg: 90 }));
+
+  const ring = units.slice(PENDANT_UNITS, -1);
+  const total = ring.reduce((sum, kind) => sum + WEIGHT[kind], 0) + LOOP_PAD * 2;
+  let along = LOOP_PAD;
+  for (const kind of ring) {
+    const middle = along + WEIGHT[kind] / 2;
+    along += WEIGHT[kind];
+    placed.push({ kind, ...loop.at(middle / total) });
+  }
+
+  placed.push({ kind: "centre", x: CX, y: MEDAL_Y, deg: 0 });
+  const pendant = PENDANT_Y.slice().reverse().map((y) => `${pendantX(y).toFixed(1)} ${y}`);
+  return { placed, cord: loop.path, pendantCord: `M${CX} ${MEDAL_Y}L${pendant.join("L")}` };
+}
+
+// Each picture is cut out on a square. SIDE is that square on the 300 by 500 drawing; RING is the visible piece inside
+// it (half width, half height), for the gold ring and the glow.
+const SIDE: Record<RosaryBeadKind, number> = { small: 14, large: 21, chain: 19, cross: 82, centre: 46 };
+const RING: Record<RosaryBeadKind, [number, number]> = { small: [7, 7], large: [8.5, 9.5], chain: [9, 4.5], cross: [26, 38], centre: [17, 21] };
+
 /**
- * The whole Rosary drawn as it lies in the hand. Prayed beads fill in, the one under the fingers glows, and the chain
- * lights for each Glory be. The drawing is a button: tapping it moves to the next bead.
+ * The whole Rosary as it lies in the hand: blue wood beads, bronze beads for the Our Fathers, a tan cord knot for
+ * each Glory be, the icon centrepiece with its two angels and the painted Cross. Every piece is an ElevenLabs
+ * photograph. Prayed beads catch the light and the one under the fingers is ringed in gold. The drawing is a button:
+ * tapping it moves to the next bead.
  */
 export function RosaryBeads({
   units,
@@ -53,9 +71,10 @@ export function RosaryBeads({
   onTap: () => void;
   className?: string;
 }) {
-  const placed = useMemo(() => layout(units), [units]);
+  const { placed, cord, pendantCord } = useMemo(() => layout(units), [units]);
   const finished = current >= units.length;
   const here = placed[Math.min(current, placed.length - 1)];
+  const [hw, hh] = RING[here.kind];
 
   return (
     <button
@@ -63,7 +82,7 @@ export function RosaryBeads({
       onClick={onTap}
       disabled={finished}
       aria-label={finished ? "Rosary complete" : `Rosary beads, ${current + 1} of ${units.length}. Tap to move to the next bead.`}
-      className={cn("tap mx-auto block w-full max-w-[240px] rounded-lg outline-none focus-visible:ring-2 focus-visible:ring-ring", className)}
+      className={cn("tap mx-auto block w-full max-w-[250px] rounded-lg outline-none focus-visible:ring-2 focus-visible:ring-ring", className)}
       style={{ WebkitTapHighlightColor: "transparent" }}
     >
       <svg viewBox={`0 0 ${WIDTH} ${HEIGHT}`} className="h-auto w-full" aria-hidden="true">
@@ -74,37 +93,42 @@ export function RosaryBeads({
           </radialGradient>
         </defs>
 
-        {/* The cord. */}
-        <circle cx={CX} cy={CY} r={R} fill="none" stroke="#c7a679" strokeWidth={2.2} />
-        <line x1={CX} y1={CENTRE_Y} x2={CX} y2={360} stroke="#c7a679" strokeWidth={2.2} />
+        {/* The tan cord the beads are strung on. */}
+        <path d={cord} fill="none" stroke="#c4a57a" strokeWidth={2.4} strokeLinejoin="round" />
+        <path d={pendantCord} fill="none" stroke="#c4a57a" strokeWidth={2.4} strokeLinecap="round" />
 
         {!finished ? (
-          <circle cx={here.x} cy={here.y} r={here.kind === "small" || here.kind === "chain" ? 14 : 20} fill="url(#rb-glow)" className="motion-safe:animate-pulse" />
+          <circle cx={here.x} cy={here.y} r={Math.max(hw, hh) * 1.5 + 4} fill="url(#rb-glow)" className="motion-safe:animate-pulse" />
         ) : null}
+
+        {/* The two small bronze angels hang from the centrepiece, as on the rosary in the photo. */}
+        <image href={ILLUSTRATION.angel} x={CX - 44} y={MEDAL_Y - 4} width={22} height={22} transform={`rotate(14 ${CX - 33} ${MEDAL_Y + 7})`} />
+        <image href={ILLUSTRATION.angel} x={CX + 22} y={MEDAL_Y - 4} width={22} height={22} transform={`rotate(-14 ${CX + 33} ${MEDAL_Y + 7})`} />
 
         {placed.map((item, index) => {
           const prayed = index < current;
           const isHere = index === current;
-          const dim = !prayed && !isHere ? 0.7 : 1;
-          const ring = isHere ? "#f2d48a" : "#5e4318";
-          // Every bead and piece is a photograph made with ElevenLabs (see lib/illustrations). A ring marks where you are.
-          const mark = isHere ? <circle cx={item.x} cy={item.y} r={item.kind === "small" ? 8 : item.kind === "chain" ? 6 : 12} fill="none" stroke={ring} strokeWidth={1.5} /> : null;
-          const piece = (href: string, w: number, h: number, dy = 0, lit = false) => (
-            <g key={index} opacity={dim}>
-              <image href={href} x={item.x - w / 2} y={item.y - h / 2 + dy} width={w} height={h} style={lit ? { filter: "brightness(1.3)" } : undefined} />
-              {mark}
+          const side = SIDE[item.kind];
+          const [rx, ry] = RING[item.kind];
+          const href =
+            item.kind === "cross"
+              ? ILLUSTRATION.orthodoxCross
+              : item.kind === "centre"
+                ? ILLUSTRATION.theotokosIcon
+                : item.kind === "chain"
+                  ? ILLUSTRATION.cordKnot
+                  : item.kind === "large"
+                    ? ILLUSTRATION.bronzeBead
+                    : ILLUSTRATION.blueBead;
+          // Beads turn with the cord; the cord knot lies along it. The Cross and the icon hang straight.
+          const turn = item.kind === "chain" ? item.deg : item.kind === "large" ? item.deg + 90 : 0;
+          const lit = (prayed || isHere) && (item.kind === "small" || item.kind === "chain");
+          return (
+            <g key={index} opacity={!prayed && !isHere ? 0.78 : 1} transform={`translate(${item.x} ${item.y}) rotate(${turn})`}>
+              <image href={href} x={-side / 2} y={-side / 2} width={side} height={side} style={lit ? { filter: "brightness(1.35)" } : undefined} />
+              {isHere ? <ellipse rx={rx + 2.5} ry={ry + 2.5} fill="none" stroke="#f2d48a" strokeWidth={1.5} /> : null}
             </g>
           );
-          // A bronze Orthodox cross with a red field.
-          if (item.kind === "cross") return piece(ILLUSTRATION.orthodoxCross, 72, 72, -4);
-          // The centrepiece: a small icon of the Theotokos in a bronze frame.
-          if (item.kind === "centre") return piece(ILLUSTRATION.theotokosCentre, 40, 40);
-          // The Glory be is said on the cord between decades: a small bronze bead marks it.
-          if (item.kind === "chain") return piece(ILLUSTRATION.bronzeBead, 8, 8, 0, prayed || isHere);
-          // A bronze bead for each Our Father.
-          if (item.kind === "large") return piece(ILLUSTRATION.bronzeBead, 19, 19);
-          // Deep blue glass beads for the Hail Marys; the ones prayed catch the light.
-          return piece(ILLUSTRATION.blueBead, 13, 13, 0, prayed || isHere);
         })}
 
         {label ? (
