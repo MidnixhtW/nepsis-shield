@@ -1,17 +1,19 @@
 import { expect, test } from "./fixtures";
 
-test("the header shows the hour of prayer, in 24-hour time for service roles", async ({ page }) => {
+test("Today shows the date and the hour of prayer, in 24-hour time for service roles", async ({ page }) => {
   await page.clock.setFixedTime(new Date(2026, 9, 1, 15, 30)); // 15:30, the Ninth Hour
   await page.goto("/today");
-  // The hour name sits in the clock's title on every width, and in the line itself from the sm breakpoint up.
-  const clock = page.getByTitle("The hour of prayer: Ninth Hour");
-  await expect(clock).toContainText("Thu, Oct 1");
+  // The date left the header for the line under Today's heading (or is the heading, on a day with no feast), and
+  // the hour name follows it from the sm breakpoint up.
+  const clock = page.getByRole("region", { name: "Today's feast or season" });
+  await expect(clock).toContainText(/Thu, Oct 1|Thursday, October 1/);
+  await expect(clock).toContainText("Ninth Hour");
 
   await page.evaluate(() =>
     localStorage.setItem("nepsis:responder-mode", JSON.stringify({ __wrapped: 1, v: "military", ts: Date.now() })),
   );
   await page.reload();
-  await expect(clock).toContainText("1530, Oct 1");
+  await expect(clock).toContainText("1530");
 });
 
 test("the Help panel offers Psalm 90", async ({ page }) => {

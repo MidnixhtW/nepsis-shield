@@ -64,13 +64,11 @@ export function DayIconBanner({
         <SeasonRibbon className="mt-[0.3em] h-[0.8em] w-[0.32em] shrink-0 text-season" />
         <span className="min-w-0">{heading}</span>
       </Heading>
-      {line ? (
-        <p className="mt-1 text-balance text-base text-muted-foreground tabular-nums">
-          {line}
-          {/* The hour of prayer, as the header used to show it on wider screens. */}
-          <span className="hidden sm:inline"> · {prayerHourName(now)}</span>
-        </p>
-      ) : null}
+      {/* The hour of prayer follows the facts on wider screens, as the header used to show it. */}
+      <p className={"mt-1 text-balance text-base text-muted-foreground tabular-nums" + (line ? "" : " hidden sm:block")}>
+        {line}
+        <span className="hidden sm:inline">{line ? " · " : ""}{prayerHourName(now)}</span>
+      </p>
       {fast || tone ? (
         <ul aria-label="At a glance" className="mt-2 flex flex-wrap items-center gap-x-5 gap-y-1 text-foreground/75">
           {fast ? (

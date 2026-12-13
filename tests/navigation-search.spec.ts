@@ -17,6 +17,7 @@ test("the menu's Go to search finds sections by name or keyword", async ({ page 
 });
 
 test("every theme can be chosen, including the new ones", async ({ page }) => {
+  await page.emulateMedia({ colorScheme: "light" });
   // Patterns, since "Night" also begins "Night watch". Light themes carry no "dark" class. The test browser is in
   // light mode, so Match my phone picks the light Church Year theme.
   for (const [label, cls] of [["^Olive & Brass", "dark"], ["^Day", "parchment"], ["^Night(?! watch)", "midnight"], ["^Black & Red", "red-dark"], ["^Night watch", "night-watch"], ["^Match my phone", "seasonal-light"]] as const) {

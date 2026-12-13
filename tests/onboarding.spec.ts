@@ -44,7 +44,8 @@ test("create a personalized daily rule during onboarding", async ({ page }) => {
   await expect(onboarding).toBeHidden();
   // Today shows the rule compactly; open it to see the whole rule.
   await page.getByRole("button", { name: "Show rule" }).click();
-  await expect(page.getByRole("heading", { name: "Rule for Steady Prayer" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Daily prayer plan" })).toBeVisible();
+  await expect(page.getByText("Rule for Steady Prayer", { exact: true })).toBeVisible();
 });
 
 test("a first visit in a hard moment can skip setup and go straight to Help", async ({ page }) => {
