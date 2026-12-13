@@ -3,6 +3,8 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { getStoredItem, setStoredItem } from "@/lib/deviceStorage";
 import { churchDate, type ChurchCalendar } from "@/lib/fastingSeasons";
+import { cn } from "@/lib/utils";
+import css from "./ChurchYearLookBack.module.css";
 
 const HIDDEN_KEY = "church-year-look-back:hidden";
 const SHOWN_DAYS = 7;
@@ -28,17 +30,17 @@ export function ChurchYearLookBack({ today, calendar }: { today: Date; calendar:
   }
 
   return (
-    <Card className="py-5 sm:py-7" aria-labelledby="church-year-title">
-      <p className="text-sm text-muted-foreground">The Indiction, the beginning of the Church year</p>
-      <h2 id="church-year-title" className="mt-1 text-3xl">
+    <Card className={css.card} aria-labelledby="church-year-title">
+      <p className={css.kicker}>The Indiction, the beginning of the Church year</p>
+      <h2 id="church-year-title" className={css.title}>
         Thou blessest the crown of the year with Thy goodness
       </h2>
-      <div className="scripture-text mt-4 grid gap-2 text-lg">
+      <div className={cn("scripture-text", css.lines)}>
         {lines.map((line) => (
           <p key={line}>{line}</p>
         ))}
       </div>
-      <Button type="button" variant="ghost" size="sm" className="mt-2" onClick={hide}>
+      <Button type="button" variant="ghost" size="sm" className={css.dismiss} onClick={hide}>
         Put away
       </Button>
     </Card>

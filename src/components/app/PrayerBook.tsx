@@ -3,7 +3,7 @@ import { useSettings } from "@/hooks/useSettings";
 import { Link, useSearchParams } from "react-router";
 import { SHARED_PRAYERS, WESTERN_PRAYERS, type SharedPrayer } from "@/content/sharedPrayers";
 import { litanyOfHumility, LITANY_OF_HUMILITY_NOTE } from "@/content/litanyOfHumility";
-import { BookOpen, ExternalLink, Hand, MoonStar, Pin, Shield, Square, Sun, Utensils, Volume2 } from "lucide-react";
+import { ExternalLink, Stop, Volume } from "@/components/icons";
 import { prayerNarration } from "@/content/services/narration";
 import { clipUrl, useReader } from "@/lib/narration";
 import { spokenText } from "@/lib/narrationText";
@@ -23,6 +23,7 @@ import { PrayerRule } from "@/components/app/PrayerRule";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { toggleFavoritePrayer, useDailyRhythm } from "@/lib/dailyHabits";
 import { cn } from "@/lib/utils";
+import css from "./PrayerBook.module.css";
 import { morningTrinity, morningFather, morningTheotokos, morningAngel, morningPatron, eveningIntro, eveningFather, eveningChrist, eveningSpirit, eveningTheotokos, nightPrayer, theotokosShort, stMichaelInvocation, stMichaelBeforeWatch, stMichaelProtection, SAINT_PRAYERS, SAINT_FILTERS, sharedPrayerBasics, repentancePrayer, griefPrayer, absentFromLiturgyPrayer, thanksgivingPrayer, mercyPrayer, beforeMeals, afterMeals, ocaOccasions, favoritePrayerOptions, prayerSources } from "@/content/prayerBookTexts";
 
 // Each prayer can be read aloud on its own, from the chosen reader's recording or the phone's voice.
@@ -33,24 +34,24 @@ function PrayerBlock({ title, lines }: { title: string; lines: string[] }) {
   const part = { text: spokenText(spoken), audio: clipUrl(reader, spoken) };
   const playing = reading.title === title;
   return (
-    <div className="rounded-lg border border-border bg-muted/20 p-4">
-      <div className="flex items-center justify-between gap-2">
-        <h3 className="text-base font-semibold text-foreground">{title}</h3>
+    <div className={cn(css.panel, css.tinted)}>
+      <div className={css.panelHeader}>
+        <h3 className={css.panelTitle}>{title}</h3>
         {canPlayItems([part]) ? (
           <Button
             type="button"
             variant="ghost"
             size="sm"
-            className="-my-2 -mr-2 h-11 px-3 text-muted-foreground"
+            className={css.listen}
             aria-label={playing ? `Stop reading ${title}` : `Listen to ${title}`}
             onClick={() => (playing ? stopReadAloud() : startNarration(title, [part]))}
           >
-            {playing ? <Square aria-hidden className="h-4 w-4" /> : <Volume2 aria-hidden className="h-4 w-4" />}
-            <span className="ml-1.5 text-xs">{playing ? "Stop" : "Listen"}</span>
+            {playing ? <Stop /> : <Volume />}
+            <span className={css.listenLabel}>{playing ? "Stop" : "Listen"}</span>
           </Button>
         ) : null}
       </div>
-      <div className="scripture-text mt-2 space-y-2 text-base">
+      <div className={`scripture-text ${css.lines}`}>
         {lines.map((l, idx) => (
           <p key={idx}>{l}</p>
         ))}
@@ -61,10 +62,10 @@ function PrayerBlock({ title, lines }: { title: string; lines: string[] }) {
 
 function SharedPrayerBlock({ prayer }: { prayer: SharedPrayer }) {
   return (
-    <div className="rounded-lg border border-border bg-muted/20 p-4">
-      <p className="text-sm font-semibold">{prayer.title}</p>
-      <p className="mt-1 text-sm leading-relaxed text-foreground">{prayer.origin}</p>
-      <div className="scripture-text mt-3 space-y-2 text-base">
+    <div className={cn(css.panel, css.tinted)}>
+      <p className={css.sharedTitle}>{prayer.title}</p>
+      <p className={css.origin}>{prayer.origin}</p>
+      <div className={`scripture-text ${css.lines} ${css.linesAfterNote}`}>
         {prayer.lines.map((line, index) => (
           <p key={index}>{line}</p>
         ))}
@@ -88,13 +89,13 @@ function LinkRow({
       href={href}
       target="_blank"
       rel="noopener noreferrer"
-      className="flex min-h-11 items-center gap-3 px-1 py-3 transition-colors hover:bg-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+      className={css.linkRow}
     >
-      <span className="min-w-0 flex-1">
-        <span className="block text-sm font-semibold">{label}</span>
-        {note ? <span className="mt-0.5 block text-sm text-muted-foreground">{note}</span> : null}
+      <span className={css.linkText}>
+        <span className={css.linkLabel}>{label}</span>
+        {note ? <span className={css.linkNote}>{note}</span> : null}
       </span>
-      <ExternalLink aria-hidden className="h-4 w-4 shrink-0 text-muted-foreground" />
+      <ExternalLink aria-hidden className={css.linkIcon} />
       <span className="sr-only"> (opens in a new tab)</span>
     </a>
   );
@@ -147,12 +148,12 @@ export function PrayerBook({ showRule = true }: { showRule?: boolean }) {
   );
 
   return (
-    <div className="grid gap-4">
+    <div className={css.page}>
       {forNow ? (
-        <Card aria-labelledby="for-now-title" className="py-5">
-          <h2 id="for-now-title" className="text-2xl font-semibold tracking-tight">{forNow.title}</h2>
-          <p className="mt-2 text-base leading-relaxed text-foreground/85">{forNow.first}</p>
-          <div className="mt-4 grid gap-3">
+        <Card aria-labelledby="for-now-title" className={css.card}>
+          <h2 id="for-now-title" className={css.forNowTitle}>{forNow.title}</h2>
+          <p className={css.forNowLead}>{forNow.first}</p>
+          <div className={cn(css.stack, css.spaced)}>
             {forNow.prayers.map((prayer) => (
               <SharedPrayerBlock key={prayer.id} prayer={prayer} />
             ))}
@@ -161,17 +162,17 @@ export function PrayerBook({ showRule = true }: { showRule?: boolean }) {
       ) : null}
       {showRule && !forNow ? <PrayerRule /> : null}
 
-      <Card className="py-5">
-        <div className="flex items-start justify-between gap-4">
+      <Card className={css.card}>
+        <div className={css.header}>
           <div>
-            <h2 className="text-xl font-semibold tracking-tight">Pinned prayers</h2>
-            <p className="mt-1 text-sm text-muted-foreground">
+            <h2 className={css.sectionTitle}>Pinned prayers</h2>
+            <p className={css.lead}>
               Pin a few prayers to keep their full text one tap away.
             </p>
           </div>
         </div>
-        <Separator className="my-4" />
-        <div className="flex flex-wrap gap-2">
+        <Separator className={css.separator} />
+        <div className={css.pins}>
           {favoritePrayerOptions.map((prayer) => {
             const active = rhythm.favoritePrayerIds.includes(prayer.id);
             return (
@@ -180,17 +181,17 @@ export function PrayerBook({ showRule = true }: { showRule?: boolean }) {
                 type="button"
                 variant={active ? "default" : "outline"}
                 size="sm"
-                className="border-border"
+                aria-pressed={active}
+                className={css.outlined}
                 onClick={() => toggleFavoritePrayer(prayer.id)}
               >
-                <Pin aria-hidden className={cn("mr-2 h-3.5 w-3.5", active ? "fill-current" : "")} />
                 {prayer.title}
               </Button>
             );
           })}
         </div>
         {favoritePrayers.length ? (
-          <div className="mt-4 grid gap-3">
+          <div className={cn(css.stack, css.spaced)}>
             {favoritePrayers.map((prayer) => (
               <PrayerBlock key={prayer.id} title={prayer.title} lines={prayer.lines} />
             ))}
@@ -198,30 +199,28 @@ export function PrayerBook({ showRule = true }: { showRule?: boolean }) {
         ) : null}
       </Card>
 
-      <Card className="py-5">
-        <div className="flex items-start justify-between gap-4">
+      <Card className={css.card}>
+        <div className={css.header}>
           <div>
-            <h2 className="text-xl font-semibold tracking-tight">Prayers</h2>
+            <h2 className={css.sectionTitle}>Prayers</h2>
 
-            <p className="mt-1 text-sm text-muted-foreground">
+            <p className={css.lead}>
               The daily prayers, with links to Orthodox sources for other occasions.
             </p>
           </div>
         </div>
 
-        <Separator className="my-4" />
+        <Separator className={css.separator} />
 
-        <Accordion type="single" collapsible className="w-full">
-          <AccordionItem value="shared" className="border-none">
-            <AccordionTrigger className="rounded-lg border border-border bg-muted/20 px-4 text-left hover:no-underline">
-              <span className="inline-flex items-center gap-2">
-                <BookOpen className="h-4 w-4 text-muted-foreground" /> Shared Christian basics
-              </span>
+        <Accordion type="single" collapsible className={css.accordion}>
+          <AccordionItem value="shared" className={css.item}>
+            <AccordionTrigger className={cn(css.trigger, css.tinted)}>
+              <span>Shared Christian basics</span>
             </AccordionTrigger>
-            <AccordionContent className="pt-3">
-              <div className="grid gap-3">
-                <div className="rounded-lg border border-border p-4">
-                  <p className="mt-2 text-sm leading-relaxed text-foreground">
+            <AccordionContent className={css.content}>
+              <div className={css.stack}>
+                <div className={css.panel}>
+                  <p className={css.panelText}>
                     The Lord's Prayer, Jesus Prayer, and Scripture prayer here use standard Orthodox wording. The short repentance, grief, thanksgiving, mercy, and away-from-Liturgy prayers below are original devotional aids, not replacements for parish prayer books or services.
                   </p>
                 </div>
@@ -235,15 +234,13 @@ export function PrayerBook({ showRule = true }: { showRule?: boolean }) {
             </AccordionContent>
           </AccordionItem>
 
-          <AccordionItem value="catholic-orthodox" className="mt-3 border-none">
-            <AccordionTrigger className="rounded-lg border border-border bg-muted/20 px-4 text-left hover:no-underline">
-              <span className="inline-flex items-center gap-2">
-                <BookOpen className="h-4 w-4 text-muted-foreground" /> Shared by Catholics and Orthodox
-              </span>
+          <AccordionItem value="catholic-orthodox" className={cn(css.item, css.itemSpaced)}>
+            <AccordionTrigger className={cn(css.trigger, css.tinted)}>
+              <span>Shared by Catholics and Orthodox</span>
             </AccordionTrigger>
-            <AccordionContent className="pt-3">
-              <div className="grid gap-3">
-                <p className="px-1 text-sm leading-relaxed text-foreground">
+            <AccordionContent className={css.content}>
+              <div className={css.stack}>
+                <p className={css.intro}>
                   Prayers from the centuries before East and West divided. Both Churches still pray them.
                 </p>
                 {SHARED_PRAYERS.map((prayer) => (
@@ -254,15 +251,13 @@ export function PrayerBook({ showRule = true }: { showRule?: boolean }) {
           </AccordionItem>
 
           {settings.westernRite ? (
-          <AccordionItem value="western" className="mt-3 border-none">
-            <AccordionTrigger className="rounded-lg border border-border bg-muted/20 px-4 text-left hover:no-underline">
-              <span className="inline-flex items-center gap-2">
-                <BookOpen className="h-4 w-4 text-muted-foreground" /> Western prayers and the Western Rite
-              </span>
+          <AccordionItem value="western" className={cn(css.item, css.itemSpaced)}>
+            <AccordionTrigger className={cn(css.trigger, css.tinted)}>
+              <span>Western prayers and the Western Rite</span>
             </AccordionTrigger>
-            <AccordionContent className="pt-3">
-              <div className="grid gap-3">
-                <p className="px-1 text-sm leading-relaxed text-foreground">
+            <AccordionContent className={css.content}>
+              <div className={css.stack}>
+                <p className={css.intro}>
                   Prayers of the Latin West. Western Rite Orthodox parishes, received into Orthodoxy since 1958, keep many of them, and Catholics pray them too. Practice differs between parishes, so follow yours.
                 </p>
                 <SharedPrayerBlock
@@ -273,13 +268,13 @@ export function PrayerBook({ showRule = true }: { showRule?: boolean }) {
                 ))}
                 <Link
                   to="/pray?tab=rosary"
-                  className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-border px-4 text-sm font-semibold hover:bg-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                  className={css.devotionLink}
                 >
                   The Rosary, the Angelus and the Regina Caeli
                 </Link>
                 <Link
                   to="/pray?tab=stations"
-                  className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-border px-4 text-sm font-semibold hover:bg-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                  className={css.devotionLink}
                 >
                   The Way of the Cross
                 </Link>
@@ -288,40 +283,38 @@ export function PrayerBook({ showRule = true }: { showRule?: boolean }) {
           </AccordionItem>
           ) : null}
 
-          <AccordionItem value="st-michael" className="mt-3 border-none">
-            <AccordionTrigger className="rounded-lg border border-border px-4 text-left hover:no-underline">
-              <span className="inline-flex items-center gap-2">
-                <Shield className="h-4 w-4 text-muted-foreground" /> St. Michael the Archangel
-              </span>
+          <AccordionItem value="st-michael" className={cn(css.item, css.itemSpaced)}>
+            <AccordionTrigger className={css.trigger}>
+              <span>St. Michael the Archangel</span>
             </AccordionTrigger>
-            <AccordionContent className="pt-3">
-              <div className="grid gap-3">
-                <div className="rounded-lg border border-border p-4">
-                  <h3 className="text-base font-semibold text-foreground">
+            <AccordionContent className={css.content}>
+              <div className={css.stack}>
+                <div className={css.panel}>
+                  <h3 className={css.panelTitle}>
                     Patron of Nepsis Shield
                   </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-foreground">
+                  <p className={css.panelText}>
                     These short prayers ask St. Michael's intercession and are written as devotional aids for watchfulness, duty, protection, and mercy. For full hymn texts, use the official Orthodox links below.
                   </p>
-                  <div className="mt-3 flex flex-wrap gap-2">
-                    <Button asChild variant="outline" size="sm" className="border-border">
+                  <div className={css.links}>
+                    <Button asChild variant="outline" size="sm" className={css.outlined}>
                       <a
                         href="https://www.oca.org/saints/troparia/2021/11/08/103244-synaxis-of-the-archangel-michael-and-the-other-bodiless-powers"
                         target="_blank"
                         rel="noopener noreferrer"
                       >
                         Synaxis hymn texts (OCA)
-                        <ExternalLink className="ml-2 h-4 w-4" />
+                        <ExternalLink />
                       </a>
                     </Button>
-                    <Button asChild variant="outline" size="sm" className="border-border">
+                    <Button asChild variant="outline" size="sm" className={css.outlined}>
                       <a
                         href="https://www.oca.org/saints/lives/2021/11/08/103244-synaxis-of-the-archangel-michael-and-the-other-bodiless-powers"
                         target="_blank"
                         rel="noopener noreferrer"
                       >
                         Life & feast note (OCA)
-                        <ExternalLink className="ml-2 h-4 w-4" />
+                        <ExternalLink />
                       </a>
                     </Button>
                   </div>
@@ -333,14 +326,12 @@ export function PrayerBook({ showRule = true }: { showRule?: boolean }) {
             </AccordionContent>
           </AccordionItem>
 
-          <AccordionItem value="morning" className="mt-3 border-none">
-            <AccordionTrigger className="rounded-lg border border-border bg-muted/20 px-4 text-left hover:no-underline">
-              <span className="inline-flex items-center gap-2">
-                <Sun className="h-4 w-4 text-muted-foreground" /> Morning
-              </span>
+          <AccordionItem value="morning" className={cn(css.item, css.itemSpaced)}>
+            <AccordionTrigger className={cn(css.trigger, css.tinted)}>
+              <span>Morning</span>
             </AccordionTrigger>
-            <AccordionContent className="pt-3">
-              <div className="grid gap-3">
+            <AccordionContent className={css.content}>
+              <div className={css.stack}>
                 <PrayerBlock title="Morning Prayers" lines={morningTrinity} />
                 <PrayerBlock title="To the Father" lines={morningFather} />
                 <PrayerBlock title="To the Theotokos" lines={morningTheotokos} />
@@ -350,7 +341,7 @@ export function PrayerBook({ showRule = true }: { showRule?: boolean }) {
                 <Button
                   asChild
                   variant="outline"
-                  className="btn-wrap border-border"
+                  className={`btn-wrap ${css.outlined}`}
                 >
                   <a
                     href="https://www.oca.org/orthodoxy/prayers/morning-prayers"
@@ -364,14 +355,12 @@ export function PrayerBook({ showRule = true }: { showRule?: boolean }) {
             </AccordionContent>
           </AccordionItem>
 
-          <AccordionItem value="evening" className="mt-3 border-none">
-            <AccordionTrigger className="rounded-lg border border-border bg-muted/20 px-4 text-left hover:no-underline">
-              <span className="inline-flex items-center gap-2">
-                <MoonStar className="h-4 w-4 text-muted-foreground" /> Evening
-              </span>
+          <AccordionItem value="evening" className={cn(css.item, css.itemSpaced)}>
+            <AccordionTrigger className={cn(css.trigger, css.tinted)}>
+              <span>Evening</span>
             </AccordionTrigger>
-            <AccordionContent className="pt-3">
-              <div className="grid gap-3">
+            <AccordionContent className={css.content}>
+              <div className={css.stack}>
                 <PrayerBlock title="Evening Prayers" lines={eveningIntro} />
                 <PrayerBlock title="To the Father" lines={eveningFather} />
                 <PrayerBlock title="To Jesus Christ" lines={eveningChrist} />
@@ -381,7 +370,7 @@ export function PrayerBook({ showRule = true }: { showRule?: boolean }) {
                 <Button
                   asChild
                   variant="outline"
-                  className="btn-wrap border-border"
+                  className={`btn-wrap ${css.outlined}`}
                 >
                   <a
                     href="https://www.oca.org/orthodoxy/prayers/evening-prayers"
@@ -395,19 +384,17 @@ export function PrayerBook({ showRule = true }: { showRule?: boolean }) {
             </AccordionContent>
           </AccordionItem>
 
-          <AccordionItem value="night" className="mt-3 border-none">
-            <AccordionTrigger className="rounded-lg border border-border bg-muted/20 px-4 text-left hover:no-underline">
-              <span className="inline-flex items-center gap-2">
-                <MoonStar className="h-4 w-4 text-muted-foreground" /> Night / before sleep
-              </span>
+          <AccordionItem value="night" className={cn(css.item, css.itemSpaced)}>
+            <AccordionTrigger className={cn(css.trigger, css.tinted)}>
+              <span>Night / before sleep</span>
             </AccordionTrigger>
-            <AccordionContent className="pt-3">
-              <div className="grid gap-3">
+            <AccordionContent className={css.content}>
+              <div className={css.stack}>
                 <PrayerBlock title="Before sleep" lines={nightPrayer} />
                 <Button
                   asChild
                   variant="outline"
-                  className="btn-wrap border-border"
+                  className={`btn-wrap ${css.outlined}`}
                 >
                   <a
                     href="https://www.goarch.org/-/prayers-before-sleep"
@@ -421,19 +408,17 @@ export function PrayerBook({ showRule = true }: { showRule?: boolean }) {
             </AccordionContent>
           </AccordionItem>
 
-          <AccordionItem value="occasions" className="mt-3 border-none">
-            <AccordionTrigger className="rounded-lg border border-border bg-muted/20 px-4 text-left hover:no-underline">
-              <span className="inline-flex items-center gap-2">
-                <Hand className="h-4 w-4 text-muted-foreground" /> OCA: Occasions
-              </span>
+          <AccordionItem value="occasions" className={cn(css.item, css.itemSpaced)}>
+            <AccordionTrigger className={cn(css.trigger, css.tinted)}>
+              <span>OCA: Occasions</span>
             </AccordionTrigger>
-            <AccordionContent className="pt-3">
-              <div className="grid gap-3">
-                <div className="rounded-lg border border-border bg-muted/20 p-4">
-                  <h3 className="text-base font-semibold text-foreground">
+            <AccordionContent className={css.content}>
+              <div className={css.stack}>
+                <div className={cn(css.panel, css.tinted)}>
+                  <h3 className={css.panelTitle}>
                     Official sources (OCA)
                   </h3>
-                  <div className="mt-3 grid divide-y divide-border">
+                  <div className={css.rows}>
                     {ocaOccasions.map((x) => (
                       <LinkRow key={x.href} label={x.label} href={x.href} note={x.note} />
                     ))}
@@ -443,23 +428,21 @@ export function PrayerBook({ showRule = true }: { showRule?: boolean }) {
             </AccordionContent>
           </AccordionItem>
 
-          <AccordionItem value="communion" className="mt-3 border-none">
-            <AccordionTrigger className="rounded-lg border border-border bg-muted/20 px-4 text-left hover:no-underline">
-              <span className="inline-flex items-center gap-2">
-                <Hand className="h-4 w-4 text-muted-foreground" /> More sources
-              </span>
+          <AccordionItem value="communion" className={cn(css.item, css.itemSpaced)}>
+            <AccordionTrigger className={cn(css.trigger, css.tinted)}>
+              <span>More sources</span>
             </AccordionTrigger>
-            <AccordionContent className="pt-3">
-              <div className="grid gap-3">
+            <AccordionContent className={css.content}>
+              <div className={css.stack}>
                 {prayerSources.map((group) => (
                   <div
                     key={group.group}
-                    className="rounded-lg border border-border bg-muted/20 p-4"
+                    className={cn(css.panel, css.tinted)}
                   >
-                    <h3 className="text-base font-semibold text-foreground">
+                    <h3 className={css.panelTitle}>
                       {group.group}
                     </h3>
-                    <div className="mt-3 grid divide-y divide-border">
+                    <div className={css.rows}>
                       {group.items.map((x) => (
                         <LinkRow key={x.href} label={x.label} href={x.href} note={x.note} />
                       ))}
@@ -470,21 +453,19 @@ export function PrayerBook({ showRule = true }: { showRule?: boolean }) {
             </AccordionContent>
           </AccordionItem>
 
-          <AccordionItem value="meals" className="mt-3 border-none">
-            <AccordionTrigger className="rounded-lg border border-border bg-muted/20 px-4 text-left hover:no-underline">
-              <span className="inline-flex items-center gap-2">
-                <Utensils className="h-4 w-4 text-muted-foreground" /> Meals
-              </span>
+          <AccordionItem value="meals" className={cn(css.item, css.itemSpaced)}>
+            <AccordionTrigger className={cn(css.trigger, css.tinted)}>
+              <span>Meals</span>
             </AccordionTrigger>
-            <AccordionContent className="pt-3">
-              <div className="grid gap-3">
+            <AccordionContent className={css.content}>
+              <div className={css.stack}>
                 <PrayerBlock title="Before meals" lines={beforeMeals} />
                 <PrayerBlock title="After meals" lines={afterMeals} />
 
                 <Button
                   asChild
                   variant="outline"
-                  className="btn-wrap border-border"
+                  className={`btn-wrap ${css.outlined}`}
                 >
                   <a
                     href="https://www.oca.org/orthodoxy/prayers/before-and-after-meals"
@@ -498,36 +479,36 @@ export function PrayerBook({ showRule = true }: { showRule?: boolean }) {
             </AccordionContent>
           </AccordionItem>
 
-          <AccordionItem value="saints" className="mt-3 border-none">
-            <AccordionTrigger className="rounded-lg border border-border bg-muted/20 px-4 text-left hover:no-underline">
+          <AccordionItem value="saints" className={cn(css.item, css.itemSpaced)}>
+            <AccordionTrigger className={cn(css.trigger, css.tinted)}>
               <span>Saints & intercessions</span>
             </AccordionTrigger>
-            <AccordionContent className="pt-3">
-              <div className="grid gap-3">
-                <div className="rounded-lg border border-border p-4">
-                  <p className="mt-2 text-sm leading-relaxed text-foreground">
+            <AccordionContent className={css.content}>
+              <div className={css.stack}>
+                <div className={css.panel}>
+                  <p className={css.panelText}>
                     These are Byzantine invocations and quick prayers you can say any time. For full hymn texts (troparia/kontakia) and lives, open the official OCA links.
                   </p>
 
-                  <div className="mt-3 flex flex-wrap gap-2">
-                    <Button asChild variant="outline" size="sm" className="border-border">
+                  <div className={css.links}>
+                    <Button asChild variant="outline" size="sm" className={css.outlined}>
                       <a
                         href="https://www.oca.org/saints/troparia"
                         target="_blank"
                         rel="noopener noreferrer"
                       >
                         Troparia & Kontakia (OCA)
-                        <ExternalLink className="ml-2 h-4 w-4" />
+                        <ExternalLink />
                       </a>
                     </Button>
-                    <Button asChild variant="outline" size="sm" className="border-border">
+                    <Button asChild variant="outline" size="sm" className={css.outlined}>
                       <a
                         href="https://www.oca.org/saints/lives"
                         target="_blank"
                         rel="noopener noreferrer"
                       >
                         Lives of the Saints (OCA)
-                        <ExternalLink className="ml-2 h-4 w-4" />
+                        <ExternalLink />
                       </a>
                     </Button>
                   </div>
@@ -535,51 +516,51 @@ export function PrayerBook({ showRule = true }: { showRule?: boolean }) {
 
                 <PrayerBlock title="Short prayers to the Theotokos" lines={theotokosShort} />
 
-                <div className="rounded-lg border border-border bg-muted/20 p-4">
-                  <p className="text-sm font-medium text-foreground">
+                <div className={cn(css.panel, css.tinted)}>
+                  <p className={css.browseTitle}>
                     Browse
                   </p>
                   <ToggleGroup
                     type="single"
                     value={saintFilter}
                     onValueChange={(v) => v && setSaintFilter(v)}
-                    className="mt-2 flex flex-wrap justify-start gap-2"
+                    className={css.filters}
                   >
                     {SAINT_FILTERS.map((f) => (
                       <ToggleGroupItem
                         key={f.id}
                         value={f.id}
-                        className="h-9 rounded-lg border border-border px-3 text-xs font-semibold data-[state=on]:border-foreground data-[state=on]:bg-hover"
+                        className={css.filter}
                       >
                         {f.label}
                       </ToggleGroupItem>
                     ))}
                   </ToggleGroup>
-                  <p className="mt-2 text-sm text-muted-foreground">
+                  <p className={css.filterCount}>
                     Showing {filteredSaints.length}.
                   </p>
                 </div>
 
-                <div className="grid gap-3 sm:grid-cols-2">
+                <div className={css.saints}>
                   {filteredSaints.map((p) => (
                     <div
                       key={p.id}
-                      className="rounded-lg border border-border bg-muted/20 p-4"
+                      className={cn(css.panel, css.tinted)}
                     >
-                      <div className="flex items-start justify-between gap-3">
-                        <div className="min-w-0">
-                          <p className="text-sm font-semibold leading-tight">
+                      <div className={css.saintHeader}>
+                        <div className={css.saintText}>
+                          <p className={css.saintName}>
                             {p.title}
                           </p>
                           {p.subtitle ? (
-                            <p className="mt-0.5 text-sm text-muted-foreground">
+                            <p className={css.saintSubtitle}>
                               {p.subtitle}
                             </p>
                           ) : null}
                         </div>
                       </div>
 
-                      <div className="scripture-text mt-3 space-y-2 text-base">
+                      <div className={`scripture-text ${css.lines} ${css.linesAfterNote}`}>
                         {p.lines.map((l, idx) => (
                           <p key={idx}>{l}</p>
                         ))}
@@ -589,7 +570,7 @@ export function PrayerBook({ showRule = true }: { showRule?: boolean }) {
                         <Button
                           asChild
                           variant="outline"
-                          className="mt-3 w-fit border-border"
+                          className={cn(css.outlined, css.troparion)}
                         >
                           <a
                             href={p.ocaTroparionUrl}
@@ -597,7 +578,7 @@ export function PrayerBook({ showRule = true }: { showRule?: boolean }) {
                             rel="noopener noreferrer"
                           >
                             Troparion & Kontakion (OCA)
-                            <ExternalLink className="ml-2 h-4 w-4" />
+                            <ExternalLink />
                           </a>
                         </Button>
                       ) : null}
@@ -605,8 +586,8 @@ export function PrayerBook({ showRule = true }: { showRule?: boolean }) {
                   ))}
                 </div>
 
-                <div className="rounded-lg border border-border p-4">
-                  <p className="mt-2 text-sm leading-relaxed text-foreground">
+                <div className={css.panel}>
+                  <p className={css.panelText}>
                     For your patron saint, you can also use the “To one's Patron Saint” prayer in the Morning section and simply say the saint's name.
                   </p>
                 </div>

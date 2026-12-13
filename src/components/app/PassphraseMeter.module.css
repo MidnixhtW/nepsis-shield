@@ -1,0 +1,53 @@
+.meter {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.bars {
+  display: flex;
+  flex: 1 1 0%;
+  gap: var(--space-2);
+}
+
+.bar {
+  height: 0.375rem;
+  flex: 1 1 0%;
+  border-radius: 9999px;
+  background-color: hsl(var(--muted));
+}
+
+.bar[data-level="weak"] {
+  background-color: hsl(var(--destructive));
+}
+
+.bar[data-level="fair"] {
+  background-color: hsl(var(--brass));
+}
+
+.bar[data-level="good"] {
+  background-color: hsl(var(--accent));
+}
+
+.bar[data-level="strong"] {
+  background-color: hsl(var(--success));
+}
+
+.label {
+  font-size: var(--text-xs);
+  line-height: 1.15rem;
+  font-weight: 600;
+  color: hsl(var(--muted-foreground));
+}
+
+.hints {
+  font-size: var(--text-xs);
+  line-height: 1.15rem;
+  color: hsl(var(--muted-foreground));
+}

@@ -1,5 +1,4 @@
 import { useState } from "react";
-import { Share2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { shareCard, type ShareCardInput } from "@/lib/shareCard";
 import { toast } from "sonner";
@@ -22,7 +21,7 @@ export function ShareCardButton({ card, fileName, label = "Share" }: { card: Sha
 
   return (
     <Button type="button" variant="outline" size="sm" disabled={busy} onClick={() => void share()}>
-      <Share2 className="mr-1.5 h-4 w-4" /> {busy ? "Making image…" : label}
+      {busy ? "Making image…" : label}
     </Button>
   );
 }

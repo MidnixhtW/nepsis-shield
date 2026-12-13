@@ -1,8 +1,9 @@
-import { ExternalLink, PlayCircle, Radio } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { useAudio } from "@/components/app/AudioProvider";
 import { getSanctuaryTrack } from "@/lib/audioTracks";
+import css from "./OrthodoxAudioLibrary.module.css";
+import { ExternalLink, Play } from "@/components/icons";
 
 type AudioShelf = {
   title: string;
@@ -96,41 +97,41 @@ export function OrthodoxAudioLibrary() {
   }
 
   return (
-    <div className="grid gap-8">
+    <div className={css.library}>
       <Card>
-        <h2 className="font-display text-2xl leading-tight">Orthodox audio for the whole day</h2>
-        <p className="mt-2 max-w-3xl text-sm leading-relaxed text-foreground">
+        <h2 className={css.title}>Orthodox audio for the whole day</h2>
+        <p className={css.lead}>
           Listen to the morning, evening and night prayers read aloud, with the words on screen, or to Ancient Faith Radio live: chant and hymns day and night, or talks. Add a quiet ambient sound and a sleep timer.
         </p>
-        <div className="mt-4 flex flex-wrap gap-2">
-          <Button type="button" className="h-12 px-6 font-bold text-primary-foreground" onClick={openSanctuary}>
-            <PlayCircle className="mr-2 h-5 w-5" /> Open the player
+        <div className={css.actions}>
+          <Button type="button" variant="outline" className={css.action} onClick={openSanctuary}>
+            <Play className={css.actionIcon} /> Listen
           </Button>
-          <Button type="button" variant="outline" className="h-12 px-6 font-bold" onClick={openRadio}>
-            <Radio className="mr-2 h-5 w-5" /> Live chant radio
+          <Button type="button" variant="outline" className={css.action} onClick={openRadio}>
+            Live chant radio
           </Button>
         </div>
       </Card>
 
-      <div className="grid gap-8 md:grid-cols-2 md:gap-x-8">
+      <div className={css.shelves}>
         {shelves.map((shelf) => (
           <section key={shelf.title}>
-            <h3 className="font-display text-lg leading-snug">{shelf.title}</h3>
-            <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{shelf.description}</p>
-            <ul className="mt-2 divide-y divide-border border-y border-border">
+            <h3 className={css.heading}>{shelf.title}</h3>
+            <p className={css.shelfNote}>{shelf.description}</p>
+            <ul className={css.links}>
               {shelf.links.map((link) => (
                 <li key={link.href}>
                   <a
                     href={link.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex min-h-14 items-center gap-3 px-1 py-3 transition-colors hover:bg-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
+                    className={css.link}
                   >
-                    <span className="min-w-0 flex-1">
-                      <span className="block font-semibold">{link.label}</span>
-                      <span className="mt-0.5 block text-sm leading-relaxed text-muted-foreground">{link.note}</span>
+                    <span className={css.linkBody}>
+                      <span className={css.linkLabel}>{link.label}</span>
+                      <span className={css.linkNote}>{link.note}</span>
                     </span>
-                    <ExternalLink aria-hidden className="h-4 w-4 shrink-0 text-muted-foreground" />
+                    <ExternalLink aria-hidden className={css.linkIcon} />
                   </a>
                 </li>
               ))}
@@ -140,13 +141,13 @@ export function OrthodoxAudioLibrary() {
       </div>
 
       <section>
-        <h3 className="font-display text-lg leading-snug">A rule for listening</h3>
-        <ul className="mt-2 list-disc space-y-1.5 pl-5 text-sm leading-relaxed text-foreground">
+        <h3 className={css.heading}>A rule for listening</h3>
+        <ul className={css.rules}>
           {listeningRules.map((rule) => (
             <li key={rule}>{rule}</li>
           ))}
         </ul>
-        <p className="mt-4 text-sm leading-relaxed text-foreground">
+        <p className={css.closing}>
           Before sleep, play one quiet hymn or Psalm, then stop the audio and pray the Jesus Prayer slowly until sleep comes.
         </p>
       </section>

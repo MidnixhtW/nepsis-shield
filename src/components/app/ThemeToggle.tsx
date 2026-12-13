@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Check, ChevronDown, Palette } from "lucide-react";
+import { Check, ChevronDown, Sun } from "@/components/icons";
 import { useTheme } from "next-themes";
 import { Button } from "@/components/ui/button";
 import {
@@ -13,6 +13,7 @@ import {
 import { cn } from "@/lib/utils";
 import { DEFAULT_THEME, THEME_CHOSEN_KEY, followsSystemAppearance, systemChurchYearTheme, type AppTheme } from "@/components/app/ThemeProvider";
 import { removeStoredItem, setStoredItem } from "@/lib/deviceStorage";
+import css from "./ThemeToggle.module.css";
 
 /**
  * The picker's choices after "Match my phone". Older ids (blue-cream, paschal, lenten) still render, as Day or Night,
@@ -38,8 +39,8 @@ const SHOWN_AS: Partial<Record<AppTheme, AppTheme>> = { "blue-cream": "parchment
 
 function Swatch({ colors }: { colors: [string, string] }) {
   return (
-    <span aria-hidden className="grid h-4 w-4 shrink-0 place-items-center rounded-full border border-foreground/25" style={{ background: colors[0] }}>
-      <span className="h-1.5 w-1.5 rounded-full" style={{ background: colors[1] }} />
+    <span aria-hidden className={css.swatch} style={{ background: colors[0] }}>
+      <span className={css.swatchDot} style={{ background: colors[1] }} />
     </span>
   );
 }
@@ -73,42 +74,37 @@ export function ThemeToggle({
           type="button"
           size={variant === "icon" ? "icon" : "default"}
           variant="ghost"
-          className={cn(
-            "border border-input bg-transparent text-foreground hover:bg-hover",
-            variant === "icon"
-              ? "h-10 w-10 rounded-md"
-              : "h-11 w-full justify-between rounded-md px-3 font-semibold",
-          )}
+          className={cn(css.trigger, variant === "icon" ? css.triggerIcon : css.triggerRow)}
           aria-label={`Theme: ${activeLabel}. Choose appearance.`}
           title={`Theme: ${activeLabel}`}
         >
-          <span className={cn("flex min-w-0 items-center", variant === "icon" && "justify-center")}>
-            <Palette className={cn("h-[18px] w-[18px]", variant === "row" && "mr-2 shrink-0 text-muted-foreground")} />
-            {variant === "row" ? <span className="truncate">{activeLabel}</span> : null}
+          <span className={css.triggerLabel}>
+            {/* Icon-only on the slim variant; the row says the theme in words. */}
+            {variant === "row" ? <span className={css.current}>{activeLabel}</span> : <Sun className={css.themeGlyph} />}
           </span>
-          {variant === "row" ? <ChevronDown className="ml-2 h-4 w-4 shrink-0 text-muted-foreground" /> : null}
+          {variant === "row" ? <ChevronDown className={css.chevron} /> : null}
         </Button>
       </DropdownMenuTrigger>
-      <DropdownMenuContent align="end" className="max-h-[var(--radix-dropdown-menu-content-available-height)] w-64 overflow-y-auto border-border bg-popover p-1.5">
-        <DropdownMenuLabel className="px-2 py-2 text-sm font-semibold">Theme</DropdownMenuLabel>
+      <DropdownMenuContent align="end" className={css.menu}>
+        <DropdownMenuLabel className={css.menuLabel}>Theme</DropdownMenuLabel>
         <DropdownMenuSeparator />
         <DropdownMenuItem
-          className="gap-3 rounded-sm px-2.5 py-2.5 focus:bg-hover focus:text-foreground"
+          className={css.choice}
           onSelect={() => {
             removeStoredItem(THEME_CHOSEN_KEY);
             setAuto(true);
             setTheme(systemChurchYearTheme());
           }}
         >
-          <span aria-hidden className="flex h-4 w-4 shrink-0 overflow-hidden rounded-full border border-foreground/25">
-            <span className="h-full w-1/2" style={{ background: "#10110E" }} />
-            <span className="h-full w-1/2" style={{ background: "#F5F3EF" }} />
+          <span aria-hidden className={css.splitSwatch}>
+            <span className={css.splitHalf} style={{ background: "#10110E" }} />
+            <span className={css.splitHalf} style={{ background: "#F5F3EF" }} />
           </span>
-          <span className="min-w-0 flex-1">
-            <span className="block font-semibold leading-tight">Match my phone</span>
-            <span className="mt-0.5 block text-xs leading-tight text-muted-foreground">Day or Night, as your phone is set</span>
+          <span className={css.choiceText}>
+            <span className={css.choiceName}>Match my phone</span>
+            <span className={css.choiceDescription}>Day or Night, as your phone is set</span>
           </span>
-          <Check className={cn("h-4 w-4 shrink-0 text-foreground", auto ? "opacity-100" : "opacity-0")} />
+          <Check className={cn(css.check, auto && css.checkOn)} />
         </DropdownMenuItem>
         {themes.map((option) => {
           const selected = !auto && option.value === activeTheme;
@@ -116,7 +112,7 @@ export function ThemeToggle({
           return (
             <DropdownMenuItem
               key={option.value}
-              className="gap-3 rounded-sm px-2.5 py-2.5 focus:bg-hover focus:text-foreground"
+              className={css.choice}
               onSelect={() => {
                 setStoredItem(THEME_CHOSEN_KEY, true);
                 setAuto(false);
@@ -125,13 +121,13 @@ export function ThemeToggle({
             >
               <Swatch colors={option.swatch} />
 
-              <span className="min-w-0 flex-1">
-                <span className="block font-semibold leading-tight">{option.label}</span>
-                <span className="mt-0.5 block text-xs leading-tight text-muted-foreground">{option.description}</span>
+              <span className={css.choiceText}>
+                <span className={css.choiceName}>{option.label}</span>
+                <span className={css.choiceDescription}>{option.description}</span>
                 {/* A page cannot dim the screen itself, so Night watch asks for it. */}
-                {option.note ? <span className="mt-0.5 block text-xs leading-tight text-foreground">{option.note}</span> : null}
+                {option.note ? <span className={css.choiceNote}>{option.note}</span> : null}
               </span>
-              <Check className={cn("h-4 w-4 shrink-0 text-foreground", selected ? "opacity-100" : "opacity-0")} />
+              <Check className={cn(css.check, selected && css.checkOn)} />
             </DropdownMenuItem>
           );
         })}

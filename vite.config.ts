@@ -16,7 +16,7 @@ export default defineConfig({
           if (/node_modules[\\/](react|react-dom|scheduler)[\\/]/.test(id)) return "vendor-react";
           if (/node_modules[\\/](react-router|@remix-run)[\\/]/.test(id)) return "vendor-router";
           if (/node_modules[\\/](@radix-ui|@floating-ui|react-remove-scroll|react-remove-scroll-bar|react-style-singleton|use-callback-ref|use-sidecar|aria-hidden|get-nonce)[\\/]/.test(id)) return "vendor-ui";
-          if (/node_modules[\\/](@tanstack|date-fns|tailwind-merge|clsx|class-variance-authority|sonner)[\\/]/.test(id)) return "vendor-utils";
+          if (/node_modules[\\/](@tanstack|date-fns|clsx|class-variance-authority|sonner)[\\/]/.test(id)) return "vendor-utils";
           return undefined;
         },
       },

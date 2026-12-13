@@ -1,0 +1,134 @@
+.page {
+  min-height: 100dvh;
+  background: hsl(var(--background));
+  color: hsl(var(--foreground));
+}
+
+.header {
+  margin-inline: auto;
+  display: flex;
+  max-width: 42rem;
+  align-items: center;
+  padding-inline: var(--space-3);
+  padding-top: max(0.75rem, env(safe-area-inset-top));
+}
+
+.back {
+  padding-inline: var(--space-3);
+}
+
+.main {
+  margin-inline: auto;
+  display: grid;
+  max-width: 42rem;
+  gap: var(--space-6);
+  padding: var(--space-6) var(--space-5) 5rem;
+}
+
+.title {
+  padding-top: var(--space-1);
+  text-wrap: balance;
+  font-size: var(--text-title);
+  line-height: 1.1;
+}
+
+.section {
+  padding-top: var(--space-4);
+}
+
+.sectionTitle {
+  font-size: var(--text-xl);
+  line-height: var(--leading-tight);
+}
+
+.sectionBody {
+  margin-top: var(--space-4);
+  display: grid;
+  gap: var(--space-4);
+  font-size: var(--text-base);
+  line-height: 1.65rem;
+  color: hsl(var(--foreground) / 0.9);
+}
+
+.link {
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.sourceLink {
+  color: hsl(var(--foreground));
+}
+
+.quiet {
+  color: hsl(var(--muted-foreground));
+}
+
+.pageLinks {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: var(--space-5);
+  font-family: var(--font-ui);
+  font-size: var(--text-sm);
+  line-height: 1.4rem;
+}
+
+.pageLink {
+  display: inline-flex;
+  min-height: var(--tap);
+  align-items: center;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.sources {
+  border-top: 1px solid hsl(var(--border) / 0.8);
+  padding-top: var(--space-5);
+}
+
+.sourcesSummary {
+  display: flex;
+  min-height: var(--tap);
+  cursor: pointer;
+  list-style: none;
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--font-heading);
+  font-weight: var(--heading-weight);
+  letter-spacing: var(--heading-tracking);
+  font-size: var(--text-base);
+  line-height: 1.65rem;
+}
+
+.sourcesSummary::-webkit-details-marker {
+  display: none;
+}
+
+.sourcesToggle {
+  color: hsl(var(--muted-foreground));
+  transition: transform 300ms var(--ease);
+}
+
+.sources[open] .sourcesToggle {
+  transform: rotate(45deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sourcesToggle {
+    transition: none;
+  }
+}
+
+.sourceList {
+  margin-top: var(--space-4);
+  display: grid;
+  gap: var(--space-3);
+  font-size: var(--text-base);
+  line-height: 1.65rem;
+}
+
+@media (min-width: 40rem) {
+  .main {
+    padding-top: var(--space-6);
+  }
+}

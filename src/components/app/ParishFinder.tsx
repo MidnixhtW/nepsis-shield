@@ -1,7 +1,9 @@
-import { ExternalLink, Church } from "lucide-react";
+import { ExternalLink } from "@/components/icons";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
+import { cn } from "@/lib/utils";
+import css from "./ParishFinder.module.css";
 import { useSettings } from "@/hooks/useSettings";
 
 type Locator = {
@@ -147,22 +149,22 @@ function primaryLocatorsFor(jurisdiction: string): Locator[] {
 
 function LocatorButtons({ items }: { items: Locator[] }) {
   return (
-    <div className="grid gap-2">
+    <div className={css.locators}>
       {items.map((l) => (
         <Button
           key={l.url}
           asChild
           variant="outline"
-          className="btn-wrap h-11 justify-between border-border hover:bg-hover"
+          className={cn("btn-wrap", css.locator)}
         >
           <a href={l.url} target="_blank" rel="noopener noreferrer">
-            <span className="min-w-0">
-              <span className="block truncate font-semibold">{l.label}</span>
+            <span className={css.locatorText}>
+              <span className={css.locatorLabel}>{l.label}</span>
               {l.hint ? (
-                <span className="block truncate text-xs text-muted-foreground">{l.hint}</span>
+                <span className={css.locatorHint}>{l.hint}</span>
               ) : null}
             </span>
-            <ExternalLink className="h-4 w-4" />
+            <ExternalLink aria-hidden />
           </a>
         </Button>
       ))}
@@ -176,49 +178,46 @@ export function ParishFinder() {
   const more = uniqueByUrl(MORE_JURISDICTIONS.filter((l) => !primary.some((p) => p.url === l.url)));
 
   return (
-    <div className="grid gap-4">
-      <Card className="py-5">
-        <div className="flex items-start justify-between gap-3">
+    <div className={css.root}>
+      <Card className={css.card}>
+        <div className={css.header}>
           <div>
-            <h2 className="text-xl font-semibold tracking-tight">Parish finder</h2>
-            <p className="mt-1 text-sm text-muted-foreground">
+            <h2 className={css.title}>Parish finder</h2>
+            <p className={css.lead}>
               Directories for the church chosen in Settings come first.
             </p>
           </div>
         </div>
 
-        <Separator className="my-4" />
+        <Separator className={css.separator} />
 
-        <div className="grid gap-4">
+        <div className={css.groups}>
           <div>
-            <h3 className="text-base font-semibold text-foreground">
+            <h3 className={css.groupTitle}>
               Recommended
             </h3>
-            <div className="mt-2">
+            <div className={css.groupList}>
               <LocatorButtons items={primary} />
             </div>
           </div>
 
           <div>
-            <p className="text-sm font-medium text-foreground">
+            <p className={css.moreTitle}>
               More jurisdictions
             </p>
-            <p className="mt-1 text-sm text-muted-foreground">
+            <p className={css.lead}>
               If your parish is not listed above, try the Assembly of Bishops directory.
             </p>
-            <div className="mt-2">
+            <div className={css.groupList}>
               <LocatorButtons items={more} />
             </div>
           </div>
         </div>
 
-        <div className="mt-4 rounded-lg border border-border bg-muted/20 p-4">
-          <div className="flex items-start gap-3">
-            <Church className="mt-0.5 h-4 w-4 text-muted-foreground" />
-            <p className="text-sm text-muted-foreground">
-              When visiting, check the parish website for service times. They often change with the season.
-            </p>
-          </div>
+        <div className={css.note}>
+          <p className={css.noteText}>
+            When visiting, check the parish website for service times. They often change with the season.
+          </p>
         </div>
       </Card>
     </div>

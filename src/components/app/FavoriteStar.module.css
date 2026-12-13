@@ -1,0 +1,31 @@
+.star {
+  display: grid;
+  height: 2.25rem;
+  width: 2.25rem;
+  flex-shrink: 0;
+  place-items: center;
+  border-radius: 9999px;
+  color: hsl(var(--muted-foreground));
+}
+
+@media (pointer: coarse) {
+  .star {
+    height: var(--tap);
+    width: var(--tap);
+  }
+}
+
+@media (hover: hover) {
+  .star:hover {
+    background-color: hsl(var(--hover));
+  }
+}
+
+.star[aria-pressed="true"] {
+  color: hsl(var(--accent));
+}
+
+.icon {
+  width: 18px;
+  height: 18px;
+}

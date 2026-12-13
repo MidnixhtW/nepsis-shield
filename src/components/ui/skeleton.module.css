@@ -1,0 +1,12 @@
+@layer ui {
+.skeleton {
+  border-radius: var(--radius);
+  border: 1px solid hsl(var(--border) / 0.6);
+  background-color: hsl(var(--muted));
+  animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+@keyframes pulse {
+  50% { opacity: 0.5; }
+}
+}

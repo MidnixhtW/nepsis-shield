@@ -1,0 +1,138 @@
+.trigger {
+  border: 1px solid hsl(var(--input));
+  background-color: transparent;
+  color: hsl(var(--foreground));
+  border-radius: var(--radius);
+}
+
+.triggerIcon {
+  height: 2.5rem;
+  width: 2.5rem;
+}
+
+.triggerRow {
+  height: var(--tap);
+  width: 100%;
+  justify-content: space-between;
+  padding-inline: var(--space-3);
+  font-weight: 600;
+}
+
+.triggerLabel {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+}
+
+.triggerIcon .triggerLabel {
+  justify-content: center;
+}
+
+.themeGlyph {
+  width: 18px;
+  height: 18px;
+}
+
+.current {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.chevron {
+  margin-left: var(--space-2);
+  width: 1rem;
+  height: 1rem;
+  flex-shrink: 0;
+  color: hsl(var(--muted-foreground));
+}
+
+.menu {
+  max-height: var(--radix-dropdown-menu-content-available-height);
+  width: 16rem;
+  overflow-y: auto;
+  border-color: hsl(var(--border));
+  background-color: hsl(var(--popover));
+  padding: var(--space-2);
+}
+
+.menuLabel {
+  padding: var(--space-2);
+  font-size: var(--text-sm);
+  line-height: 1.4rem;
+  font-weight: 600;
+}
+
+.choice {
+  gap: var(--space-3);
+  border-radius: calc(var(--radius) / 2);
+  padding: var(--space-3);
+}
+
+.swatch {
+  display: grid;
+  height: 1rem;
+  width: 1rem;
+  flex-shrink: 0;
+  place-items: center;
+  border-radius: 9999px;
+  border: 1px solid hsl(var(--foreground) / 0.25);
+}
+
+.swatchDot {
+  height: 0.375rem;
+  width: 0.375rem;
+  border-radius: 9999px;
+}
+
+/* Half night, half day: the "Match my phone" swatch. */
+.splitSwatch {
+  display: flex;
+  height: 1rem;
+  width: 1rem;
+  flex-shrink: 0;
+  overflow: hidden;
+  border-radius: 9999px;
+  border: 1px solid hsl(var(--foreground) / 0.25);
+}
+
+.splitHalf {
+  height: 100%;
+  width: 50%;
+}
+
+.choiceText {
+  min-width: 0;
+  flex: 1 1 0%;
+}
+
+.choiceName {
+  display: block;
+  font-weight: 600;
+  line-height: var(--leading-tight);
+}
+
+.choiceDescription,
+.choiceNote {
+  margin-top: 2px;
+  display: block;
+  font-size: var(--text-xs);
+  line-height: var(--leading-tight);
+  color: hsl(var(--muted-foreground));
+}
+
+.choiceNote {
+  color: hsl(var(--foreground));
+}
+
+.check {
+  width: 1rem;
+  height: 1rem;
+  flex-shrink: 0;
+  color: hsl(var(--foreground));
+  opacity: 0;
+}
+
+.checkOn {
+  opacity: 1;
+}

@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { CheckCircle2, MoonStar, Pause, Play, RotateCcw } from "lucide-react";
+import { Pause, Play, Reset } from "@/components/icons";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Progress } from "@/components/ui/progress";
@@ -8,6 +8,8 @@ import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { getStoredItem, setStoredItem } from "@/lib/deviceStorage";
 import { markHabitComplete } from "@/lib/dailyHabits";
 import { toast } from "sonner";
+import { cn } from "@/lib/utils";
+import css from "./SleepMode.module.css";
 
 const STORE_KEY = "sleep-mode:v1";
 const durations = [3, 5, 10, 20] as const;
@@ -127,37 +129,37 @@ export function SleepMode() {
   const recentCount = useMemo(() => store.completedDates.slice(0, 7).length, [store.completedDates]);
 
   return (
-    <Card className={dimmed ? "py-5 text-foreground sm:py-6" : "py-5 sm:py-6"}>
-      <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
+    <Card className={cn(css.card, dimmed && css.cardDimmed)}>
+      <div className={css.top}>
         <div>
-          <p className={dimmed ? "max-w-2xl text-sm leading-relaxed text-foreground" : "max-w-2xl text-sm leading-relaxed text-muted-foreground"}>
+          <p className={cn(css.intro, dimmed && css.dimmedText)}>
             Short prayers for the night, a dimmed screen and a Jesus Prayer timer.
           </p>
         </div>
-        <div className="flex flex-wrap gap-2">
+        <div className={css.topActions}>
           <Button type="button" variant={dimmed ? "secondary" : "outline"} onClick={() => setDimmed((v) => !v)}>
-            <MoonStar className="mr-2 h-4 w-4" /> {dimmed ? "Brighten" : "Dim"}
+            {dimmed ? "Brighten" : "Dim"}
           </Button>
           <Button type="button" variant={completedToday ? "secondary" : "default"} onClick={completeNight}>
-            <CheckCircle2 className="mr-2 h-4 w-4" /> {completedToday ? "Done tonight" : "Mark done"}
+            {completedToday ? "Done tonight" : "Mark done"}
           </Button>
         </div>
       </div>
 
-      <Separator className={dimmed ? "my-5 bg-card" : "my-5"} />
+      <Separator className={cn(css.separator, dimmed && css.separatorDimmed)} />
 
-      <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_18rem]">
+      <div className={css.layout}>
         <div>
-          <h3 className="text-xl font-semibold tracking-tight">{step.title}</h3>
-          <p className="mt-1 text-sm text-muted-foreground tabular-nums">Step {stepIndex + 1} of {steps.length}</p>
-          <p className={dimmed ? "mt-4 text-lg leading-relaxed text-foreground" : "mt-4 text-lg leading-relaxed"}>{step.body}</p>
-          <div className="mt-5 flex flex-wrap gap-2">
-            <Button type="button" variant="outline" className="min-h-14 px-5" disabled={stepIndex === 0} onClick={() => setStepIndex((i) => i - 1)}>
+          <h3 className={css.stepTitle}>{step.title}</h3>
+          <p className={css.stepCount}>Step {stepIndex + 1} of {steps.length}</p>
+          <p className={cn(css.stepBody, dimmed && css.dimmedText)}>{step.body}</p>
+          <div className={css.stepActions}>
+            <Button type="button" variant="outline" className={css.stepButton} disabled={stepIndex === 0} onClick={() => setStepIndex((i) => i - 1)}>
               Back
             </Button>
             <Button
               type="button"
-              className="min-h-14 px-6"
+              className={css.stepButton}
               onClick={() => {
                 if (stepIndex === steps.length - 1) {
                   completeNight();
@@ -171,33 +173,33 @@ export function SleepMode() {
           </div>
         </div>
 
-        <div className="grid content-start gap-4">
+        <div className={css.side}>
           <div>
-            <p className={dimmed ? "text-xs font-semibold text-foreground" : "text-xs font-semibold text-muted-foreground"}>Timer length</p>
-            <ToggleGroup type="single" disabled={running} value={String(minutes)} onValueChange={(v) => v && updateMinutes(Number(v) as typeof durations[number])} className="mt-2 grid grid-cols-2 gap-2">
+            <p className={cn(css.label, dimmed && css.dimmedText)}>Timer length</p>
+            <ToggleGroup type="single" disabled={running} value={String(minutes)} onValueChange={(v) => v && updateMinutes(Number(v) as typeof durations[number])} className={css.lengths}>
               {durations.map((duration) => (
-                <ToggleGroupItem key={duration} value={String(duration)} className="rounded-lg border border-border/60 data-[state=on]:bg-primary data-[state=on]:text-primary-foreground">
+                <ToggleGroupItem key={duration} value={String(duration)} className={css.length}>
                   {duration} min
                 </ToggleGroupItem>
               ))}
             </ToggleGroup>
           </div>
 
-          <div className="border-t border-border/60 pt-4">
-            <p className="text-4xl font-semibold tabular-nums">{formatTime(remaining)}</p>
-            <Progress value={progress} aria-label="Sleep timer time passed" className="mt-3 h-2" />
-            <div className="mt-4 flex gap-2">
-              <Button type="button" className="h-16 flex-1 text-base" onClick={() => setRunning((v) => !v)}>
-                {running ? <Pause className="mr-2 h-5 w-5" /> : <Play className="mr-2 h-5 w-5" />}
+          <div className={css.clock}>
+            <p className={css.remaining}>{formatTime(remaining)}</p>
+            <Progress value={progress} aria-label="Sleep timer time passed" className={css.progress} />
+            <div className={css.controls}>
+              <Button type="button" className={css.start} onClick={() => setRunning((v) => !v)}>
+                {running ? <Pause /> : <Play />}
                 {running ? "Pause" : "Start"}
               </Button>
-              <Button type="button" variant="outline" className="h-16 w-16" onClick={resetTimer} aria-label="Reset timer">
-                <RotateCcw className="h-4 w-4" />
+              <Button type="button" variant="outline" className={css.reset} onClick={resetTimer} aria-label="Reset timer">
+                <Reset />
               </Button>
             </div>
           </div>
 
-          <p className={dimmed ? "text-sm text-foreground" : "text-sm text-muted-foreground"}>
+          <p className={cn(css.recent, dimmed && css.dimmedText)}>
             Kept on {recentCount} night{recentCount === 1 ? "" : "s"} recently. If you fall asleep before the end, that is all right.
           </p>
         </div>

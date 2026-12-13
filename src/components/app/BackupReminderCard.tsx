@@ -1,9 +1,9 @@
 import { useState } from "react";
 import { Link } from "react-router";
-import { HardDriveDownload } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { isBackupDue, snoozeBackupReminder } from "@/lib/backupReminder";
+import css from "./BackupReminderCard.module.css";
 
 // Monthly nudge to export: all data lives only on this device and is lost with it.
 export function BackupReminderCard() {
@@ -11,15 +11,14 @@ export function BackupReminderCard() {
   if (!due) return null;
 
   return (
-    <Card className="flex flex-wrap items-start gap-3 py-4 sm:items-center sm:py-5" role="region" aria-label="Backup reminder">
-      <HardDriveDownload className="mt-0.5 h-5 w-5 shrink-0 text-accent sm:mt-0" />
-      <div className="min-w-0 flex-1">
-        <p className="text-sm font-semibold">Back up your prayer data</p>
-        <p className="mt-0.5 text-sm leading-relaxed text-foreground">
+    <Card className={css.card} role="region" aria-label="Backup reminder">
+      <div className={css.body}>
+        <p className={css.title}>Back up your prayer data</p>
+        <p className={css.text}>
           Your rule, journal, and progress are saved only on this device. An encrypted backup keeps them safe if you change phones or clear your browser.
         </p>
       </div>
-      <div className="flex gap-2">
+      <div className={css.actions}>
         <Button
           type="button"
           variant="ghost"

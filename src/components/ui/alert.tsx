@@ -1,16 +1,14 @@
 import * as React from "react";
 
 import { cn } from "@/lib/utils";
+import css from "./alert.module.css";
 
 const Alert = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivElement>>(
   ({ className, ...props }, ref) => (
     <div
       ref={ref}
       role="alert"
-      className={cn(
-        "relative w-full rounded-md border bg-background p-4 text-foreground [&>svg]:absolute [&>svg]:left-4 [&>svg]:top-4 [&>svg~*]:pl-7",
-        className,
-      )}
+      className={cn(css.alert, className)}
       {...props}
     />
   ),
@@ -24,7 +22,7 @@ const AlertTitle = React.forwardRef<
   // A paragraph: alert titles sit inside page sections, and a fixed heading level broke the outline.
   <p
     ref={ref}
-    className={cn("mb-1 font-medium leading-snug", className)}
+    className={cn(css.title, className)}
     {...props}
   />
 ));
@@ -36,7 +34,7 @@ const AlertDescription = React.forwardRef<
 >(({ className, ...props }, ref) => (
   <div
     ref={ref}
-    className={cn("text-sm [&_p]:leading-relaxed", className)}
+    className={cn(css.description, className)}
     {...props}
   />
 ));

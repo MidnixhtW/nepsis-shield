@@ -354,8 +354,9 @@ export function buildFlow(time: PrayerTime, mode: PrayerMode, extras: FlowExtras
 }
 
 export function recommendedTime(now = new Date()): PrayerTime {
+  // The same hours as the Pray tab: before four in the morning is still the night before.
   const hour = now.getHours();
-  if (hour < 12) return "morning";
-  if (hour < 20) return "evening";
+  if (hour >= 4 && hour < 12) return "morning";
+  if (hour >= 12 && hour < 20) return "evening";
   return "night";
 }

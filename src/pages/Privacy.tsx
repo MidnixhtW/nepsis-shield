@@ -2,7 +2,6 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router";
 import { LOOK_AROUND_STATE } from "@/lib/appEvents";
 
-import { Download, Shield, Upload } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -21,6 +20,8 @@ import { PassphraseMeter } from "@/components/app/PassphraseMeter";
 import { PageContainer } from "@/components/app/PageContainer";
 import { PageHead } from "@/components/app/PageHead";
 import { isStrongPassphrase, strongPassphraseMessage } from "@/lib/passphraseStrength";
+import { cn } from "@/lib/utils";
+import css from "./Privacy.module.css";
 
 function safeKeys(): string[] {
   try {
@@ -350,157 +351,156 @@ export default function Privacy() {
         title="Privacy and your data"
         actions={<Button asChild variant="outline" size="sm"><Link to="/today" state={LOOK_AROUND_STATE}>Back to app</Link></Button>}
       />
-      <p className="mx-1 text-sm leading-relaxed text-foreground">
-        <span className="font-semibold text-foreground">Independent project:</span> Nepsis Shield is not an official app of the Orthodox Church in America.
+      <p className={css.notice}>
+        <span className={css.strong}>Independent project:</span> Nepsis Shield is not an official app of the Orthodox Church in America.
       </p>
 
-      <div className="mt-5 grid gap-4">
-        <Card className="py-5">
-          <h2 className="text-base font-semibold tracking-tight">Outside sources</h2>
-          <p className="mt-1 text-sm leading-relaxed text-foreground">
+      <div className={css.cards}>
+        <Card className={css.card}>
+          <h2 className={css.cardTitle}>Outside sources</h2>
+          <p className={css.text}>
             Some content is fetched from public services. Requests are made from your browser, so these providers may see your IP
             address and what you ask for (dates and passages). Your journal and confession notes are never sent to them.
           </p>
 
-          <dl className="mt-4 divide-y divide-border/60 border-y border-border/60 text-sm">
-            <div className="grid gap-1 py-3 sm:grid-cols-[10rem_1fr]">
-              <dt className="font-semibold">orthocal.info</dt>
-              <dd className="text-muted-foreground">Daily calendar: fasting, saints and readings.</dd>
+          <dl className={css.sources}>
+            <div className={css.source}>
+              <dt className={css.sourceName}>orthocal.info</dt>
+              <dd className={css.sourceUse}>Daily calendar: fasting, saints and readings.</dd>
             </div>
-            <div className="grid gap-1 py-3 sm:grid-cols-[10rem_1fr]">
-              <dt className="font-semibold">bible-api.com</dt>
-              <dd className="text-muted-foreground">Bible text for many references.</dd>
+            <div className={css.source}>
+              <dt className={css.sourceName}>bible-api.com</dt>
+              <dd className={css.sourceUse}>Bible text for many references.</dd>
             </div>
-            <div className="grid gap-1 py-3 sm:grid-cols-[10rem_1fr]">
-              <dt className="font-semibold">bolls.life</dt>
-              <dd className="text-muted-foreground">Bible text, including the NKJV and Brenton&rsquo;s Septuagint.</dd>
+            <div className={css.source}>
+              <dt className={css.sourceName}>bolls.life</dt>
+              <dd className={css.sourceUse}>Bible text, including the NKJV and Brenton&rsquo;s Septuagint.</dd>
             </div>
-            <div className="grid gap-1 py-3 sm:grid-cols-[10rem_1fr]">
-              <dt className="font-semibold">github.com</dt>
-              <dd className="text-muted-foreground">The newest Android build, on the Install page only.</dd>
+            <div className={css.source}>
+              <dt className={css.sourceName}>github.com</dt>
+              <dd className={css.sourceUse}>The newest Android build, on the Install page only.</dd>
             </div>
           </dl>
 
-          <div className="mt-5 grid gap-5 text-sm leading-relaxed text-foreground">
+          <div className={css.details}>
             <section>
-              <h3 className="font-semibold">Visit counts on the website</h3>
-              <p className="mt-1">
+              <h3 className={css.detailTitle}>Visit counts on the website</h3>
+              <p className={css.detailText}>
                 nepsisshield.com counts page visits with Vercel Web Analytics so we know which parts of the app are used. It uses no cookies, does not identify you, and never sees anything you write or save in the app: prayers, names, notes, and progress stay on this device. Browsers that send Do Not Track or Global Privacy Control are not counted. The Android app does not count visits.
               </p>
             </section>
 
             <section>
-              <h3 className="font-semibold">Prayer groups and prayer partners, only if you use them</h3>
-              <p className="mt-1">
+              <h3 className={css.detailTitle}>Prayer groups and prayer partners, only if you use them</h3>
+              <p className={css.detailText}>
                 A prayer group (a prayer partner is simply a group of two) keeps these on our server: the group's name, the prayer requests you add, who marked prayer each day, and the first name you choose, shown with those. Anyone with the group's link can join and read it, so share the link only with people you trust. Requests are deleted after 30 days, daily prayer marks after 3 days, and a group left unused for 90 days is deleted. The group's creator can close it, which deletes everything in it at once. There are no accounts, and no email or phone number is ever asked for.
               </p>
             </section>
 
             <section>
-              <h3 className="font-semibold">Prayer reminders, only if you turn them on</h3>
-              <p className="mt-1">
+              <h3 className={css.detailTitle}>Prayer reminders, only if you turn them on</h3>
+              <p className={css.detailText}>
                 If you turn on prayer reminders in a browser or the web app, our server keeps what it needs to send them: the push address your browser gives us (it does not name you), your time zone, the reminder times you chose, and the date each reminder last went out. Turning every reminder off deletes it at once, and it is deleted automatically if you do not open the app for four months. The Android app's reminders never leave your phone.
               </p>
             </section>
 
             <section>
-              <h3 className="font-semibold">Keeping a fast together, only if you tap &ldquo;I&rsquo;m keeping it&rdquo;</h3>
-              <p className="mt-1">
+              <h3 className={css.detailTitle}>Keeping a fast together, only if you tap &ldquo;I&rsquo;m keeping it&rdquo;</h3>
+              <p className={css.detailText}>
                 During a fast, Today can show how many people are keeping it with the app. If you add yourself, the app sends which fast and a random number made on this device, tied to nothing about you. Only the total is ever shown, and the numbers are deleted about four months later.
               </p>
             </section>
 
             <p>
-              Requests are sent with <span className="font-semibold text-foreground">no-referrer</span>, and copies are kept on this device so the same thing is not asked twice. The full details are in the{" "}
-              <Link to="/privacy-policy" className="font-semibold text-foreground underline underline-offset-2">Privacy Policy</Link> and{" "}
-              <Link to="/cookies" className="font-semibold text-foreground underline underline-offset-2">Cookie Policy</Link>.
+              Requests are sent with <span className={css.strong}>no-referrer</span>, and copies are kept on this device so the same thing is not asked twice. The full details are in the{" "}
+              <Link to="/privacy-policy" className={css.link}>Privacy Policy</Link> and{" "}
+              <Link to="/cookies" className={css.link}>Cookie Policy</Link>.
             </p>
           </div>
         </Card>
 
-        <Card id="backup" className="scroll-mt-24 py-5">
-          <h2 className="text-base font-semibold tracking-tight">Encrypted backup</h2>
-          <p className="mt-1 text-sm leading-relaxed text-foreground">
+        <Card id="backup" className={cn(css.card, css.anchored)}>
+          <h2 className={css.cardTitle}>Encrypted backup</h2>
+          <p className={css.text}>
             A backup file of your journal notes, confession preparation (checks and notes), the Jesus Prayer counter, prayer rule
             progress, Bible bookmarks, reading plans and settings, locked with a passphrase. Nothing else is included. Do not keep
             sensitive notes as copied text or screenshots.
           </p>
 
           {legacyPlaintextDetected ? (
-            <Alert className="mt-4 rounded-lg border-destructive/30 bg-destructive/10">
-              <Shield className="h-4 w-4" />
-              <AlertTitle className="text-sm font-semibold">Some old notes are not encrypted</AlertTitle>
-              <AlertDescription className="mt-1 text-xs text-muted-foreground">
+            <Alert className={css.warning}>
+              <AlertTitle className={css.warningTitle}>Some old notes are not encrypted</AlertTitle>
+              <AlertDescription className={css.warningText}>
                 Old journal notes, confession notes, or confession checklist selections are still stored as plaintext on this device. They are excluded from exports and hidden in the app until you open the relevant section and encrypt them with a strong passphrase, or delete saved data.
               </AlertDescription>
             </Alert>
           ) : null}
 
-          <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+          <p className={css.advice}>
             If you keep an encrypted journal or confession preparation, download a fresh backup after changes and keep the passphrase somewhere safe. The app cannot recover a forgotten passphrase.
           </p>
 
-          <div className="mt-5 grid gap-x-8 gap-y-6 border-t border-border/60 pt-5 lg:grid-cols-2">
+          <div className={css.backup}>
             <section>
-              <h3 className="text-sm font-semibold">Export</h3>
-              <p className="mt-1 text-sm text-muted-foreground">
+              <h3 className={css.backupTitle}>Export</h3>
+              <p className={css.hint}>
                 Choose a passphrase of at least 12 characters. You will need it to import later.
               </p>
-              <div className="mt-3 grid gap-2">
+              <div className={css.form}>
                 <Input
                   type="password"
                   value={exportPass}
                   onChange={(e) => setExportPass(e.target.value)}
                   placeholder="Export passphrase"
-                  className="h-11 rounded-lg"
+                  className={css.control}
                 />
                 <PassphraseMeter passphrase={exportPass} />
-                <Button className="h-11" onClick={exportEncrypted}>
-                  <Download className="mr-2 h-4 w-4" /> Download encrypted backup
+                <Button className={css.control} onClick={exportEncrypted}>
+                  Download encrypted backup
                 </Button>
               </div>
             </section>
 
             <section>
-              <h3 className="text-sm font-semibold">Import</h3>
-              <p className="mt-1 text-sm text-muted-foreground">
+              <h3 className={css.backupTitle}>Import</h3>
+              <p className={css.hint}>
                 Importing replaces anything on this device that the backup also holds.
               </p>
-              <div className="mt-3 grid gap-2">
+              <div className={css.form}>
                 <Input
                   type="password"
                   value={importPass}
                   onChange={(e) => setImportPass(e.target.value)}
                   placeholder="Import passphrase"
-                  className="h-11 rounded-lg"
+                  className={css.control}
                 />
                 <PassphraseMeter passphrase={importPass} compact />
-                <div className="flex flex-wrap items-center gap-2">
-                  <Button asChild variant="outline" className="h-11 border-border/60">
-                    <label className="cursor-pointer">
+                <div className={css.importActions}>
+                  <Button asChild variant="outline" className={cn(css.control, css.softBorder)}>
+                    <label className={css.fileLabel}>
                       <input
                         type="file"
                         accept="application/json"
-                        className="hidden"
+                        className={css.fileInput}
                         onChange={(e) => onImportFile(e.target.files?.[0] ?? null)}
                       />
-                      <span className="inline-flex items-center">
-                        <Upload className="mr-2 h-4 w-4" /> Choose file
+                      <span className={css.fileLabelText}>
+                        Choose file
                       </span>
                     </label>
                   </Button>
 
                   {lastImportMeta && (
-                    <div className="flex items-center gap-2">
+                    <div className={css.undo}>
                       <Button
                         type="button"
                         variant="outline"
-                        className="h-11 border-border/60"
+                        className={cn(css.control, css.softBorder)}
                         onClick={rollbackLastImport}
                       >
                         Undo last import
                       </Button>
-                      <span className="text-xs text-muted-foreground">
+                      <span className={css.undoNote}>
                         Imported {lastImportMeta.sourceName ? `“${lastImportMeta.sourceName}”` : "backup"} at{" "}
                         {new Date(lastImportMeta.at).toLocaleString()}
                       </span>
@@ -511,7 +511,7 @@ export default function Privacy() {
             </section>
           </div>
 
-          <p className="mt-5 text-sm text-muted-foreground">
+          <p className={css.footnote}>
             The backup is encrypted with your passphrase (PBKDF2 and AES-GCM). A short or common passphrase can be guessed offline by anyone who gets the file or the browser&rsquo;s storage, so a strong one is required. If you forget it, the backup cannot be opened.
           </p>
         </Card>

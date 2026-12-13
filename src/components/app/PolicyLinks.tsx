@@ -1,6 +1,7 @@
 import { Link } from "react-router";
 import { cn } from "@/lib/utils";
 import { OPERATOR_NAME } from "@/lib/publicSite";
+import css from "./PolicyLinks.module.css";
 
 const LINKS = [
   { to: "/privacy-policy", label: "Privacy Policy" },
@@ -11,17 +12,17 @@ const LINKS = [
 /** The policies and who runs the app, at the foot of every standalone page and on Me. */
 export function PolicyLinks({ className }: { className?: string }) {
   return (
-    <nav aria-label="Policies" className={cn("flex flex-wrap justify-center gap-x-4 gap-y-1 text-xs text-muted-foreground", className)}>
+    <nav aria-label="Policies" className={cn(css.nav, className)}>
       {LINKS.map((link) => (
         <Link
           key={link.to}
           to={link.to}
-          className="inline-flex min-h-11 items-center rounded underline-offset-2 hover:text-foreground hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          className={css.link}
         >
           {link.label}
         </Link>
       ))}
-      <span className="py-1">© {new Date().getFullYear()} {OPERATOR_NAME}</span>
+      <span className={css.notice}>© {new Date().getFullYear()} {OPERATOR_NAME}</span>
     </nav>
   );
 }

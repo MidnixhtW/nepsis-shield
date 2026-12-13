@@ -1,0 +1,37 @@
+/* One row that scrolls sideways, so it never pushes Begin off the first screen. */
+.row {
+  display: flex;
+  gap: var(--space-2);
+  margin-inline: calc(var(--space-1) * -1);
+  padding-inline: var(--space-1);
+  padding-bottom: var(--space-1);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.row::-webkit-scrollbar {
+  display: none;
+}
+
+.item {
+  flex-shrink: 0;
+}
+
+.chip {
+  display: inline-flex;
+  min-height: var(--tap);
+  align-items: center;
+  padding-inline: var(--space-4);
+  border: 1px solid hsl(var(--border) / 0.6);
+  border-radius: var(--radius);
+  background: hsl(var(--background) / 0.6);
+  font-size: var(--text-sm);
+  line-height: 1.4rem;
+  font-weight: 600;
+}
+
+@media (hover: hover) {
+  .chip:hover {
+    background: hsl(var(--hover));
+  }
+}

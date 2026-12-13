@@ -1,5 +1,6 @@
 import { passphraseStrength } from "@/lib/passphraseStrength";
 import { cn } from "@/lib/utils";
+import css from "./PassphraseMeter.module.css";
 
 export function PassphraseMeter({
   passphrase,
@@ -14,37 +15,22 @@ export function PassphraseMeter({
 
   const bars = [0, 1, 2, 3].map((i) => {
     const on = s.score >= i + 1;
-    const color =
-      s.score <= 1
-        ? "bg-destructive"
-        : s.score === 2
-          ? "bg-brass"
-          : s.score === 3
-            ? "bg-accent"
-            : "bg-success";
+    const level = s.score <= 1 ? "weak" : s.score === 2 ? "fair" : s.score === 3 ? "good" : "strong";
 
-    return (
-      <div
-        key={i}
-        className={cn(
-          "h-1.5 flex-1 rounded-full bg-muted",
-          on && color,
-        )}
-      />
-    );
+    return <div key={i} className={css.bar} data-level={on ? level : undefined} />;
   });
 
   return (
-    <div className={cn("grid gap-2", className)}>
-      <div className="flex items-center justify-between gap-3">
-        <div className="flex flex-1 gap-1.5">{bars}</div>
-        <span className="text-xs font-semibold text-muted-foreground">
+    <div className={cn(css.meter, className)}>
+      <div className={css.row}>
+        <div className={css.bars}>{bars}</div>
+        <span className={css.label}>
           {passphrase ? s.label : ""}
         </span>
       </div>
 
       {!compact && passphrase ? (
-        <div className="text-xs text-muted-foreground">
+        <div className={css.hints}>
           {s.hints.length ? s.hints.join(" ") : "Looks good."}
         </div>
       ) : null}

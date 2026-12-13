@@ -24,7 +24,7 @@ function removeLauncherIconSet(directory) {
   }
 }
 
-// The Nepsis Shield mark (public/app-icon.svg): the brass shield, Greek cross and IC XC NI KA on flat olive.
+// The Nepsis Shield mark (public/app-icon.svg): the brass shield, three-bar Byzantine cross and IC XC NI KA on flat olive.
 const background = `<?xml version="1.0" encoding="utf-8"?>
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="108dp"

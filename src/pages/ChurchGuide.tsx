@@ -1,7 +1,7 @@
 import { useEffect, type ReactNode } from "react";
 import { Link, useLocation } from "react-router";
 import { format } from "date-fns";
-import { ExternalLink } from "lucide-react";
+import { ExternalLink } from "@/components/icons";
 import { Button } from "@/components/ui/button";
 import { BrandMark } from "@/components/app/BrandMark";
 import { GREAT_FEASTS } from "@/content/greatFeasts";
@@ -20,6 +20,8 @@ import { ocaSaintSearchUrl } from "@/lib/patronSaints";
 import { LOOK_AROUND_STATE } from "@/lib/appEvents";
 import { SITE_ORIGIN } from "@/lib/routeMeta";
 import NotFound from "@/pages/NotFound";
+import { cn } from "@/lib/utils";
+import css from "./ChurchGuide.module.css";
 
 const LONG = "EEEE, MMMM d, yyyy";
 
@@ -43,11 +45,11 @@ function useGuideMeta(page: GuidePage) {
 
 function Shell({ children }: { children: ReactNode }) {
   return (
-    <div className="min-h-dvh bg-background text-foreground">
-      <header className="mx-auto flex max-w-4xl items-center justify-between gap-4 px-5 pt-[max(1rem,env(safe-area-inset-top))] sm:px-8 sm:pt-6">
-        <Link to="/" className="flex items-center gap-3 rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
-          <BrandMark detail="simple" className="h-9 w-9 text-foreground" />
-          <span className="font-display text-base font-semibold">Nepsis Shield</span>
+    <div className={css.page}>
+      <header className={css.header}>
+        <Link to="/" className={css.brand}>
+          <BrandMark detail="simple" className={css.brandMark} />
+          <span className={css.brandName}>Nepsis Shield</span>
         </Link>
         <Button asChild variant="ghost">
           <Link to="/today" state={LOOK_AROUND_STATE}>
@@ -55,15 +57,15 @@ function Shell({ children }: { children: ReactNode }) {
           </Link>
         </Button>
       </header>
-      <main id="main-content" className="mx-auto max-w-3xl px-5 pb-20 pt-10 sm:px-8 sm:pt-16">
+      <main id="main-content" className={css.main}>
         {children}
       </main>
-      <footer className="border-t border-border/50">
-        <nav aria-label="Site" className="mx-auto flex max-w-4xl flex-wrap items-center gap-x-6 gap-y-2 px-5 py-8 text-sm text-foreground/75 sm:px-8">
-          <Link to="/feasts" className="hover:text-foreground">Feasts and fasts</Link>
-          <Link to="/saint-prayers" className="hover:text-foreground">Prayers to the saints</Link>
-          <Link to="/about" className="hover:text-foreground">About</Link>
-          <Link to="/download" className="hover:text-foreground">Install</Link>
+      <footer className={css.footer}>
+        <nav aria-label="Site" className={css.footerNav}>
+          <Link to="/feasts" className={css.footerLink}>Feasts and fasts</Link>
+          <Link to="/saint-prayers" className={css.footerLink}>Prayers to the saints</Link>
+          <Link to="/about" className={css.footerLink}>About</Link>
+          <Link to="/download" className={css.footerLink}>Install</Link>
         </nav>
       </footer>
     </div>
@@ -72,33 +74,33 @@ function Shell({ children }: { children: ReactNode }) {
 
 function Section({ title, children }: { title: string; children: ReactNode }) {
   return (
-    <section className="py-7">
-      <h2 className="text-2xl">{title}</h2>
-      <div className="mt-3 grid gap-3 text-base leading-relaxed">{children}</div>
+    <section className={css.section}>
+      <h2 className={css.sectionTitle}>{title}</h2>
+      <div className={css.sectionBody}>{children}</div>
     </section>
   );
 }
 
 function KeepItInTheApp({ line }: { line: string }) {
   return (
-    <section className="py-8">
-      <p className="scripture-text max-w-lg text-lg">{line}</p>
-      <div className="mt-5 flex flex-wrap gap-3">
-        <Button asChild className="h-12 px-7 text-base font-semibold">
+    <section className={css.keep}>
+      <p className={cn("scripture-text", css.keepLine)}>{line}</p>
+      <div className={css.keepActions}>
+        <Button asChild className={css.keepPrimary}>
           <Link to="/today">Open Nepsis Shield</Link>
         </Button>
-        <Button asChild variant="outline" className="h-12 px-6">
+        <Button asChild variant="outline" className={css.keepSecondary}>
           <Link to="/download">Install on your phone</Link>
         </Button>
       </div>
-      <p className="mt-3 text-sm text-foreground/75">Free, with no account. It works with no signal.</p>
+      <p className={css.keepNote}>Free, with no account. It works with no signal.</p>
     </section>
   );
 }
 
 function Breadcrumb({ to, label }: { to: string; label: string }) {
   return (
-    <Link to={to} className="text-sm font-semibold text-foreground underline decoration-border underline-offset-[3px] hover:decoration-foreground">
+    <Link to={to} className={css.breadcrumb}>
       {label}
     </Link>
   );
@@ -115,26 +117,26 @@ function FeastPage({ slug }: { slug: string }) {
   return (
     <article>
       <Breadcrumb to="/feasts" label="Feasts and fasts" />
-      <h1 className="mt-3 text-balance text-4xl sm:text-5xl">{feast.name}</h1>
-      <p className="scripture-text mt-3 text-lg text-foreground/85">
+      <h1 className={css.title}>{feast.name}</h1>
+      <p className={cn("scripture-text", css.lead)}>
         {feast.fixed
           ? `Next kept on ${format(next, LONG)} on the New Calendar, and ${format(nextOld, LONG)} on the Old Calendar.`
           : `Next kept on ${format(next, LONG)}, on both the New and the Old Calendar, since it follows Pascha.`}
       </p>
       {feast.greeting ? (
-        <p className="mt-4 text-lg">
-          The greeting: <span className="text-rubric">{feast.greeting.greeting}</span> And the answer:{" "}
-          <span className="text-rubric">{feast.greeting.response}</span>
+        <p className={css.greeting}>
+          The greeting: <span className={css.greetingWords}>{feast.greeting.greeting}</span> And the answer:{" "}
+          <span className={css.greetingWords}>{feast.greeting.response}</span>
         </p>
       ) : null}
-      <div className="h-6" />
+      <div className={css.leadGap} />
       <Section title="The feast">
         {feast.about.map((paragraph) => (
           <p key={paragraph}>{paragraph}</p>
         ))}
       </Section>
       <Section title="Dates">
-        <ul className="grid gap-1">
+        <ul className={css.dates}>
           <li>{format(next, LONG)}{feast.fixed ? " (New Calendar)" : ""}</li>
           {feast.fixed ? <li>{format(nextOld, LONG)} (Old Calendar)</li> : null}
           <li>{format(following, LONG)}{feast.fixed ? " (New Calendar, the year after)" : " (the year after)"}</li>
@@ -142,8 +144,8 @@ function FeastPage({ slug }: { slug: string }) {
       </Section>
       <Section title="The services and hymns">
         <p>The day&rsquo;s readings, hymns and lives of the saints are on the Orthodox Church in America&rsquo;s calendar.</p>
-        <a href={ocaLivesUrl(next)} target="_blank" rel="noopener noreferrer" className="inline-flex w-fit items-center gap-1.5 font-semibold text-foreground underline decoration-border underline-offset-[3px] hover:decoration-foreground">
-          The feast on the OCA calendar <ExternalLink aria-hidden className="h-4 w-4" />
+        <a href={ocaLivesUrl(next)} target="_blank" rel="noopener noreferrer" className={css.external}>
+          The feast on the OCA calendar <ExternalLink />
           <span className="sr-only"> (opens in a new tab)</span>
         </a>
       </Section>
@@ -163,34 +165,34 @@ function FastPage({ id }: { id: SeasonId }) {
   return (
     <article>
       <Breadcrumb to="/feasts" label="Feasts and fasts" />
-      <h1 className="mt-3 text-balance text-4xl sm:text-5xl">
+      <h1 className={css.title}>
         The {season.name} {season.start.getFullYear()}
       </h1>
-      <p className="scripture-text mt-3 text-lg text-foreground/85">
+      <p className={cn("scripture-text", css.lead)}>
         {format(season.start, "MMMM d")} to {format(season.end, LONG)} on the New Calendar
         {seasonOld && seasonOld.start.getTime() !== season.start.getTime()
           ? `, and ${format(seasonOld.start, "MMMM d")} to ${format(seasonOld.end, LONG)} on the Old Calendar`
           : ", on both calendars"}
         . {season.length} days.
       </p>
-      <div className="h-6" />
+      <div className={css.leadGap} />
       <Section title="The fast">
         <p>{season.summary}</p>
       </Section>
       <Section title="How it is kept">
         <p>{season.fastingNote}</p>
-        <p className="text-foreground/80">Ask your priest how to keep it with your health, work and duty in mind.</p>
+        <p className={css.advice}>Ask your priest how to keep it with your health, work and duty in mind.</p>
       </Section>
       <Section title="Day by day">
-        <ol className="grid gap-5">
+        <ol className={css.days}>
           {days.map(({ index, day }) => (
             <li key={index}>
-              <p className="text-sm text-foreground/75">
+              <p className={css.dayDate}>
                 Day {index + 1}, {format(new Date(season.start.getFullYear(), season.start.getMonth(), season.start.getDate() + index), "EEEE, MMMM d")}
               </p>
-              <p className="font-semibold">{day.title}</p>
-              {day.prayer ? <p className="scripture-text mt-1">{day.prayer.text}</p> : null}
-              <p className="mt-1 text-foreground/85">{day.practice}</p>
+              <p className={css.dayTitle}>{day.title}</p>
+              {day.prayer ? <p className={cn("scripture-text", css.dayPrayer)}>{day.prayer.text}</p> : null}
+              <p className={css.dayPractice}>{day.practice}</p>
             </li>
           ))}
         </ol>
@@ -209,13 +211,13 @@ function SaintPage({ slug }: { slug: string }) {
   return (
     <article>
       <Breadcrumb to="/saint-prayers" label="Prayers to the saints" />
-      <h1 className="mt-3 text-balance text-4xl sm:text-5xl">Prayer to {saint.name.replace(/^Holy /, "the Holy ")}</h1>
-      <p className="scripture-text mt-3 text-lg text-foreground/85">
+      <h1 className={css.title}>Prayer to {saint.name.replace(/^Holy /, "the Holy ")}</h1>
+      <p className={cn("scripture-text", css.lead)}>
         Asked for help {saint.needs.map((item) => item.note.replace(/\.$/, "").replace(/^For /, "for ")).join("; ")}.
       </p>
-      <div className="h-6" />
+      <div className={css.leadGap} />
       <Section title="The prayer">
-        <p className="scripture-text drop-cap text-xl leading-relaxed">{saint.prayer}</p>
+        <p className={cn("scripture-text drop-cap", css.prayer)}>{saint.prayer}</p>
       </Section>
       {feast ? (
         <Section title="Feast day">
@@ -226,8 +228,8 @@ function SaintPage({ slug }: { slug: string }) {
         </Section>
       ) : null}
       <Section title="The life">
-        <a href={ocaSaintSearchUrl(saint.search)} target="_blank" rel="noopener noreferrer" className="inline-flex w-fit items-center gap-1.5 font-semibold text-foreground underline decoration-border underline-offset-[3px] hover:decoration-foreground">
-          Read the life on the OCA website <ExternalLink aria-hidden className="h-4 w-4" />
+        <a href={ocaSaintSearchUrl(saint.search)} target="_blank" rel="noopener noreferrer" className={css.external}>
+          Read the life on the OCA website <ExternalLink />
           <span className="sr-only"> (opens in a new tab)</span>
         </a>
       </Section>
@@ -244,25 +246,25 @@ function FeastsIndex() {
   const fasts = GUIDE_FASTS.map((id) => upcomingFast(id, now, "gregorian")).filter((season) => season !== null);
   return (
     <article>
-      <h1 className="text-balance text-4xl sm:text-5xl">Feasts and fasts of the Orthodox Church</h1>
-      <p className="scripture-text mt-3 text-lg text-foreground/85">Pascha, the Twelve Great Feasts and the fasts of the year, soonest first. Dates are on the New Calendar; each page gives the Old Calendar too.</p>
-      <div className="h-6" />
+      <h1 className={css.indexTitle}>Feasts and fasts of the Orthodox Church</h1>
+      <p className={cn("scripture-text", css.lead)}>Pascha, the Twelve Great Feasts and the fasts of the year, soonest first. Dates are on the New Calendar; each page gives the Old Calendar too.</p>
+      <div className={css.leadGap} />
       <Section title="The great feasts">
-        <ul className="grid gap-2">
+        <ul className={css.entries}>
           {feasts.map(({ feast, next }) => (
             <li key={feast.slug}>
-              <Link to={`/feasts/${feast.slug}`} className="font-semibold underline-offset-2 hover:underline">{feast.name}</Link>
-              <span className="text-foreground/75">, {format(next, "MMMM d, yyyy")}</span>
+              <Link to={`/feasts/${feast.slug}`} className={css.entryLink}>{feast.name}</Link>
+              <span className={css.entryNote}>, {format(next, "MMMM d, yyyy")}</span>
             </li>
           ))}
         </ul>
       </Section>
       <Section title="The fasts">
-        <ul className="grid gap-2">
+        <ul className={css.entries}>
           {fasts.map((season) => (
             <li key={season!.id}>
-              <Link to={`/fasts/${season!.id}`} className="font-semibold underline-offset-2 hover:underline">The {season!.name}</Link>
-              <span className="text-foreground/75">, {format(season!.start, "MMMM d")} to {format(season!.end, "MMMM d, yyyy")}</span>
+              <Link to={`/fasts/${season!.id}`} className={css.entryLink}>The {season!.name}</Link>
+              <span className={css.entryNote}>, {format(season!.start, "MMMM d")} to {format(season!.end, "MMMM d, yyyy")}</span>
             </li>
           ))}
         </ul>
@@ -276,15 +278,15 @@ function SaintsIndex() {
   const saints = [...GUIDE_SAINTS].sort((a, b) => a.name.replace(/^(Saints?|Holy) /, "").localeCompare(b.name.replace(/^(Saints?|Holy) /, "")));
   return (
     <article>
-      <h1 className="text-balance text-4xl sm:text-5xl">Prayers to the saints</h1>
-      <p className="scripture-text mt-3 text-lg text-foreground/85">Short prayers to the saints Orthodox Christians ask for help, each with what they are asked for.</p>
-      <div className="h-6" />
+      <h1 className={css.indexTitle}>Prayers to the saints</h1>
+      <p className={cn("scripture-text", css.lead)}>Short prayers to the saints Orthodox Christians ask for help, each with what they are asked for.</p>
+      <div className={css.leadGap} />
       <Section title="Saints by name">
-        <ul className="grid gap-3">
+        <ul className={css.saintEntries}>
           {saints.map((saint) => (
             <li key={saint.slug}>
-              <Link to={`/saints/${saint.slug}`} className="font-semibold underline-offset-2 hover:underline">{saint.name}</Link>
-              <p className="text-foreground/75">{saint.needs.map((item) => item.need).join(", ")}</p>
+              <Link to={`/saints/${saint.slug}`} className={css.entryLink}>{saint.name}</Link>
+              <p className={css.entryNote}>{saint.needs.map((item) => item.need).join(", ")}</p>
             </li>
           ))}
         </ul>

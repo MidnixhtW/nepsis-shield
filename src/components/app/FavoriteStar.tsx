@@ -1,6 +1,7 @@
-import { Star } from "lucide-react";
+import { Star } from "@/components/icons";
 import { favoriteFor, toggleFavorite, useFavorites } from "@/lib/favorites";
 import { cn } from "@/lib/utils";
+import css from "./FavoriteStar.module.css";
 
 // A star that adds a place to Favorites (shown on Me and Today). `to` is the in-app link.
 export function FavoriteStar({ to, label, className }: { to: string; label?: string; className?: string }) {
@@ -20,13 +21,9 @@ export function FavoriteStar({ to, label, className }: { to: string; label?: str
         event.stopPropagation();
         toggleFavorite({ ...item, label: name });
       }}
-      className={cn(
-        "grid h-9 w-9 touch:h-11 touch:w-11 shrink-0 place-items-center rounded-full text-muted-foreground transition-colors hover:bg-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
-        active && "text-accent",
-        className,
-      )}
+      className={cn(css.star, className)}
     >
-      <Star aria-hidden className={cn("h-[18px] w-[18px]", active && "fill-current")} />
+      <Star aria-hidden className={css.icon} fill={active ? "currentColor" : "none"} />
     </button>
   );
 }

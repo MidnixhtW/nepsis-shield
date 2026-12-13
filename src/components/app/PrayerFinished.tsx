@@ -1,10 +1,11 @@
 import { Link } from "react-router";
 import * as Dialog from "@radix-ui/react-dialog";
-import { BookOpen } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import type { PrayerTime } from "@/content/dailyPrayerSteps";
 import { useDailyCalendar } from "@/hooks/useDailyCalendar";
 import { sayingAfterPrayer } from "@/content/fathersSayings";
+import { cn } from "@/lib/utils";
+import css from "./PrayerFinished.module.css";
 
 const NEXT_LINE: Record<PrayerTime, string> = {
   morning: "Evening prayers come later today.",
@@ -27,33 +28,33 @@ export function PrayerFinished({ time, prayerName, onDone }: { time: PrayerTime;
   const spark = sayingAfterPrayer(new Date(), time);
 
   return (
-    <div className="flex min-h-0 flex-1 flex-col">
-      <div className="min-h-0 flex-1 overflow-y-auto">
-        <div className="mx-auto grid w-full max-w-xl justify-items-center px-6 py-10 text-center sm:py-14">
-          <Dialog.Title className="text-4xl font-semibold tracking-tight">Glory to God</Dialog.Title>
-          <p className="mt-3 text-base text-muted-foreground">You have prayed the {prayerName}.</p>
-          <p className="scripture-text mt-8 text-xl leading-relaxed">{CHURCH_LINE[time]}</p>
-          <figure className="mt-14 w-full">
-            <p className="text-sm font-semibold text-foreground">A word for the road</p>
-            <blockquote className="scripture-text mt-3 text-lg leading-relaxed">{spark.text}</blockquote>
-            <figcaption className="mt-2 text-sm text-muted-foreground">{spark.who}</figcaption>
+    <div className={css.root}>
+      <div className={css.scroll}>
+        <div className={css.body}>
+          <Dialog.Title className={css.title}>Glory to God</Dialog.Title>
+          <p className={css.prayed}>You have prayed the {prayerName}.</p>
+          <p className={cn("scripture-text", css.church)}>{CHURCH_LINE[time]}</p>
+          <figure className={css.word}>
+            <p className={css.wordLabel}>A word for the road</p>
+            <blockquote className={cn("scripture-text", css.saying)}>{spark.text}</blockquote>
+            <figcaption className={css.who}>{spark.who}</figcaption>
           </figure>
           {saint ? (
-            <p className="mt-8 text-sm text-muted-foreground">
-              Today: <span className="font-semibold text-foreground">{saint}</span>.
+            <p className={css.saint}>
+              Today: <span className={css.saintName}>{saint}</span>.
             </p>
           ) : null}
-          <p className="mt-3 text-sm text-muted-foreground">{NEXT_LINE[time]}</p>
+          <p className={css.next}>{NEXT_LINE[time]}</p>
         </div>
       </div>
-      <footer className="shrink-0 border-t border-border pb-[max(1rem,env(safe-area-inset-bottom))] pt-3">
-        <div className="mx-auto flex w-full max-w-xl items-center justify-between gap-3 px-5">
-          <Button asChild variant="outline" className="h-12 border-border px-5">
+      <footer className={css.footer}>
+        <div className={css.actions}>
+          <Button asChild variant="outline" className={css.readings}>
             <Link to="/read?read=daily" onClick={onDone}>
-              <BookOpen className="mr-2 h-4 w-4" /> Today's readings
+              Today's readings
             </Link>
           </Button>
-          <Button type="button" className="h-12 flex-1 sm:flex-none sm:px-10" onClick={onDone}>
+          <Button type="button" className={css.done} onClick={onDone}>
             Done
           </Button>
         </div>

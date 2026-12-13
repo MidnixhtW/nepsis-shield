@@ -1,0 +1,26 @@
+.page {
+  padding-block: var(--space-6);
+}
+
+.title {
+  font-size: var(--text-title);
+  line-height: 1.1;
+}
+
+.text {
+  margin-top: var(--space-3);
+  font-size: var(--text-base);
+  line-height: var(--leading-body);
+  color: hsl(var(--foreground));
+}
+
+.path {
+  word-break: break-all;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: var(--text-sm);
+  line-height: 1.4rem;
+}
+
+.action {
+  margin-top: var(--space-5);
+}

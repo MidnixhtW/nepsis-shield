@@ -5,6 +5,7 @@ import { Card } from "@/components/ui/card";
 import { PageContainer } from "@/components/app/PageContainer";
 import { PageHead } from "@/components/app/PageHead";
 import { CURRENT_BUILD, CURRENT_VERSION, RELEASE_NOTES } from "@/lib/releaseInfo";
+import css from "./ReleaseNotes.module.css";
 
 export default function ReleaseNotes() {
   return (
@@ -19,16 +20,16 @@ export default function ReleaseNotes() {
         }
       />
 
-      <div className="grid gap-4">
+      <div className={css.list}>
         {RELEASE_NOTES.map((release) => (
-          <Card key={release.version} className="py-5">
-            <h2 className="font-display text-xl leading-snug">
+          <Card key={release.version} className={css.release}>
+            <h2 className={css.version}>
               {release.version === CURRENT_VERSION ? `${release.version}, this version (build ${CURRENT_BUILD})` : release.version}
             </h2>
-            <p className="mt-1 text-sm text-muted-foreground tabular-nums">{release.date}</p>
-            <p className="mt-3 text-base leading-relaxed">{release.title}</p>
+            <p className={css.date}>{release.date}</p>
+            <p className={css.summary}>{release.title}</p>
 
-            <ul className="mt-3 list-disc space-y-2 pl-5 text-sm leading-relaxed text-foreground">
+            <ul className={css.changes}>
               {release.changes.map((change) => (
                 <li key={change}>{change}</li>
               ))}

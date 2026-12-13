@@ -1,6 +1,7 @@
 import { useId, useState, type ReactNode } from "react";
-import { ChevronDown } from "lucide-react";
+import { ChevronDown } from "@/components/icons";
 import { startsOpenOnWideScreen } from "@/lib/wideScreen";
+import css from "./TodayFold.module.css";
 
 // On a phone, Today keeps its secondary pieces folded so the page reads in a screen or two. The heading and one line
 // stay visible; a tap opens the rest. On wider screens there is room, so it starts open.
@@ -11,19 +12,19 @@ export function TodayFold({ title, hint, children }: { title: string; hint?: str
   if (open) return <>{children}</>;
 
   return (
-    <section aria-label={title} className="border-t border-border/60 px-1 py-5">
+    <section aria-label={title} className={css.section}>
       <button
         type="button"
         aria-expanded={false}
         aria-controls={panelId}
         onClick={() => setOpen(true)}
-        className="flex min-h-11 w-full items-center gap-3 rounded-xl text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+        className={css.toggle}
       >
-        <span className="min-w-0 flex-1">
-          <span className="block text-xl">{title}</span>
-          {hint ? <span className="mt-0.5 block text-sm text-foreground/75">{hint}</span> : null}
+        <span className={css.text}>
+          <span className={css.title}>{title}</span>
+          {hint ? <span className={css.hint}>{hint}</span> : null}
         </span>
-        <ChevronDown aria-hidden className="h-5 w-5 shrink-0 text-accent" />
+        <ChevronDown className={css.chevron} />
       </button>
       <div id={panelId} hidden />
     </section>

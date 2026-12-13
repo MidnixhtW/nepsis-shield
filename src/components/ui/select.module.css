@@ -1,0 +1,136 @@
+@layer ui {
+.trigger {
+  display: flex;
+  height: var(--tap);
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  border-radius: var(--radius);
+  border: 1px solid hsl(var(--input));
+  background-color: hsl(var(--background));
+  padding: var(--space-2) var(--space-3);
+  font-size: var(--text-sm);
+  line-height: 1.4rem;
+}
+
+.trigger:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.trigger > span {
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 1;
+}
+
+.triggerIcon {
+  width: 1rem;
+  height: 1rem;
+  opacity: 0.5;
+}
+
+.scrollButton {
+  display: flex;
+  cursor: default;
+  align-items: center;
+  justify-content: center;
+  padding-block: var(--space-1);
+}
+
+.icon {
+  width: 1rem;
+  height: 1rem;
+}
+
+.content {
+  position: relative;
+  z-index: 50;
+  max-height: 24rem;
+  min-width: 8rem;
+  overflow: hidden;
+  border-radius: var(--radius);
+  border: var(--hairline);
+  background-color: hsl(var(--popover));
+  color: hsl(var(--popover-foreground));
+  box-shadow: var(--shadow-pop);
+}
+
+.content[data-state="open"] {
+  animation: fadeIn 150ms;
+}
+
+.content[data-state="closed"] {
+  animation: fadeOut 150ms;
+}
+
+.popper[data-side="bottom"] {
+  translate: 0 var(--space-1);
+}
+
+.popper[data-side="top"] {
+  translate: 0 calc(var(--space-1) * -1);
+}
+
+.popper[data-side="left"] {
+  translate: calc(var(--space-1) * -1) 0;
+}
+
+.popper[data-side="right"] {
+  translate: var(--space-1) 0;
+}
+
+.viewport {
+  padding: var(--space-1);
+}
+
+.viewportPopper {
+  height: var(--radix-select-trigger-height);
+  width: 100%;
+  min-width: var(--radix-select-trigger-width);
+}
+
+.item {
+  position: relative;
+  display: flex;
+  min-height: var(--tap);
+  width: 100%;
+  cursor: default;
+  user-select: none;
+  align-items: center;
+  border-radius: calc(var(--radius) / 2);
+  padding: var(--space-2) var(--space-2) var(--space-2) 2rem;
+  font-size: var(--text-sm);
+  line-height: 1.4rem;
+  outline: none;
+}
+
+.item:focus {
+  background-color: hsl(var(--hover));
+  color: hsl(var(--foreground));
+}
+
+.item[data-disabled] {
+  pointer-events: none;
+  opacity: 0.5;
+}
+
+.indicator {
+  position: absolute;
+  left: var(--space-2);
+  display: flex;
+  height: 0.875rem;
+  width: 0.875rem;
+  align-items: center;
+  justify-content: center;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+}
+
+@keyframes fadeOut {
+  to { opacity: 0; }
+}
+}

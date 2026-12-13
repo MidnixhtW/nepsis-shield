@@ -1,0 +1,39 @@
+.section {
+  display: grid;
+  gap: var(--space-5);
+  border-bottom: 1px solid hsl(var(--border) / 0.6);
+  padding-inline: var(--space-1);
+  padding-bottom: var(--space-6);
+}
+
+.title {
+  font-size: var(--text-xl);
+  line-height: var(--leading-tight);
+}
+
+.lead {
+  margin-top: var(--space-1);
+  font-size: var(--text-sm);
+  line-height: 1.4rem;
+  color: hsl(var(--muted-foreground));
+}
+
+.prayerTitle {
+  font-size: var(--text-base);
+  line-height: 1.65rem;
+  font-weight: 600;
+}
+
+.arabic {
+  margin-top: var(--space-2);
+  text-align: right;
+  font-size: var(--text-lg);
+  line-height: 2;
+}
+
+.english {
+  margin-top: var(--space-2);
+  font-size: var(--text-base);
+  line-height: var(--leading-body);
+  color: hsl(var(--foreground) / 0.8);
+}

@@ -1,0 +1,43 @@
+.invite {
+  padding-inline: var(--space-1);
+  font-size: var(--text-base);
+  line-height: 1.65rem;
+  color: hsl(var(--foreground));
+}
+
+.inviteLink {
+  display: inline-flex;
+  min-height: var(--tap);
+  align-items: center;
+  color: hsl(var(--foreground));
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.patron {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  padding-inline: var(--space-1);
+}
+
+.icon {
+  width: 4.5rem;
+  height: 6rem;
+  flex-shrink: 0;
+  object-fit: cover;
+}
+
+.text {
+  min-width: 0;
+}
+
+.name {
+  font-size: var(--text-lg);
+  line-height: var(--leading-snug);
+}
+
+.nameDay {
+  margin-top: var(--space-1);
+  color: hsl(var(--muted-foreground));
+}

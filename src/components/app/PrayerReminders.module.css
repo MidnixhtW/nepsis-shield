@@ -1,0 +1,105 @@
+.card {
+  scroll-margin-top: 6rem;
+  padding-block: var(--space-5);
+}
+
+.header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.title {
+  font-size: var(--text-base);
+  line-height: 1.65rem;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+}
+
+.intro {
+  margin-top: var(--space-1);
+  font-size: var(--text-sm);
+  line-height: 1.4rem;
+  color: hsl(var(--muted-foreground));
+}
+
+.separator {
+  margin-block: var(--space-4);
+}
+
+/* Plain rows on the page, set apart by hairlines rather than a box each. */
+.list {
+  display: grid;
+}
+
+.list > * + * {
+  border-top: var(--hairline);
+}
+
+.row {
+  display: grid;
+  gap: var(--space-3);
+  padding-block: var(--space-4);
+}
+
+.list > .row:first-child {
+  padding-top: 0;
+}
+
+@media (min-width: 40rem) {
+  .row {
+    grid-template-columns: 1fr auto;
+    align-items: center;
+  }
+}
+
+.rowMain {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.rowLabel {
+  font-size: var(--text-sm);
+  line-height: 1.4rem;
+  font-weight: 600;
+}
+
+.rowHint {
+  font-size: var(--text-sm);
+  line-height: 1.4rem;
+  color: hsl(var(--muted-foreground));
+}
+
+.rowControls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+@media (min-width: 40rem) {
+  .rowControls {
+    justify-content: flex-end;
+  }
+}
+
+.time {
+  height: 2.5rem;
+  border: 1px solid hsl(var(--input));
+  border-radius: var(--radius);
+  background-color: hsl(var(--background));
+  padding-inline: var(--space-3);
+  font-size: var(--text-sm);
+  line-height: 1.4rem;
+}
+
+@media (pointer: coarse) {
+  .time {
+    min-height: var(--tap);
+  }
+}
+
+.calendarButton {
+  border-color: hsl(var(--border));
+}

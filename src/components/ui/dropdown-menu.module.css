@@ -1,0 +1,67 @@
+@layer ui {
+.content {
+  z-index: 50;
+  min-width: 8rem;
+  overflow: hidden;
+  border-radius: var(--radius);
+  border: var(--hairline);
+  background-color: hsl(var(--popover));
+  padding: var(--space-1);
+  color: hsl(var(--popover-foreground));
+  box-shadow: var(--shadow-pop);
+}
+
+.content[data-state="open"] {
+  animation: fadeIn 150ms;
+}
+
+.content[data-state="closed"] {
+  animation: fadeOut 150ms;
+}
+
+.item {
+  position: relative;
+  display: flex;
+  min-height: var(--tap);
+  cursor: default;
+  user-select: none;
+  align-items: center;
+  border-radius: calc(var(--radius) / 2);
+  padding: var(--space-2);
+  font-size: var(--text-sm);
+  line-height: 1.4rem;
+  outline: none;
+}
+
+.item:focus {
+  background-color: hsl(var(--hover));
+  color: hsl(var(--foreground));
+}
+
+.item[data-disabled] {
+  pointer-events: none;
+  opacity: 0.5;
+}
+
+.label {
+  padding: var(--space-2);
+  font-size: var(--text-xs);
+  line-height: 1.15rem;
+  font-weight: 500;
+  color: hsl(var(--muted-foreground));
+}
+
+.separator {
+  margin: var(--space-1) calc(var(--space-1) * -1);
+  height: 1px;
+  background-color: hsl(var(--border));
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+}
+
+@keyframes fadeOut {
+  to { opacity: 0; }
+}
+}

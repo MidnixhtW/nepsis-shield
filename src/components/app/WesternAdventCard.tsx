@@ -1,6 +1,8 @@
 import { format } from "date-fns";
 import { Card } from "@/components/ui/card";
 import { ADVENT_WEEKS, adventStart, adventWeek } from "@/content/westernAdvent";
+import { cn } from "@/lib/utils";
+import css from "./WesternAdventCard.module.css";
 
 // The Advent wreath, for Western Rite users: shown on Today from the first Sunday of Advent until Christmas Eve, with
 // that week's candles lit and the Sunday's collect. A Western custom, labeled as one, alongside the Nativity Fast.
@@ -8,7 +10,7 @@ const CANDLE_COLOR = { violet: "#6b3fa0", rose: "#d9779b" } as const;
 
 function Wreath({ lit }: { lit: number }) {
   return (
-    <svg viewBox="0 0 200 90" className="h-20 w-auto" role="img" aria-label={`${lit} of 4 Advent candles lit`}>
+    <svg viewBox="0 0 200 90" className={css.wreath} role="img" aria-label={`${lit} of 4 Advent candles lit`}>
       <ellipse cx="100" cy="74" rx="92" ry="13" fill="#2f5a34" />
       <ellipse cx="100" cy="72" rx="78" ry="8" fill="#3f7343" />
       {ADVENT_WEEKS.map((week, index) => {
@@ -34,22 +36,22 @@ export function WesternAdventCard({ today }: { today: Date }) {
   const sunday = new Date(adventStart(today.getFullYear()).getTime() + (week - 1) * 7 * 86_400_000);
 
   return (
-    <Card className="py-5">
-      <div className="flex items-center gap-4">
+    <Card className={css.card}>
+      <div className={css.header}>
         <Wreath lit={week} />
-        <div className="min-w-0">
-          <h2 className="text-xl">{current.theme}</h2>
-          <p className="text-sm text-muted-foreground tabular-nums">Western Advent, week {week} of 4</p>
-          <p className="mt-1 text-sm text-muted-foreground">
+        <div className={css.heading}>
+          <h2 className={css.theme}>{current.theme}</h2>
+          <p className={cn(css.meta, css.week)}>Western Advent, week {week} of 4</p>
+          <p className={cn(css.meta, css.instruction)}>
             Light {week === 1 ? "the first candle" : `${week} candles`}{current.candle === "rose" ? ", now with the rose candle for Gaudete" : ""} at evening prayer.
           </p>
         </div>
       </div>
-      <figure className="mt-6">
-        <figcaption className="text-sm font-semibold">Collect for {format(sunday, "MMMM d")}</figcaption>
-        <p className="scripture-text mt-2 text-base leading-relaxed">{current.collect}</p>
+      <figure className={css.collect}>
+        <figcaption className={css.collectTitle}>Collect for {format(sunday, "MMMM d")}</figcaption>
+        <p className={`scripture-text ${css.collectText}`}>{current.collect}</p>
       </figure>
-      <p className="mt-3 text-sm leading-relaxed text-foreground">
+      <p className={css.note}>
         A Western custom, kept in Western Rite parishes and by Catholics. The Nativity Fast continues as usual.
       </p>
     </Card>

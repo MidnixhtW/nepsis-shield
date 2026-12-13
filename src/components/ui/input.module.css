@@ -1,0 +1,38 @@
+@layer ui {
+.input {
+  display: flex;
+  height: var(--tap);
+  width: 100%;
+  border-radius: var(--radius);
+  border: 1px solid hsl(var(--input));
+  background-color: hsl(var(--background));
+  padding: var(--space-2) var(--space-3);
+  font-size: var(--text-base);
+  line-height: 1.65rem;
+}
+
+.input::file-selector-button {
+  border-width: 0;
+  background-color: transparent;
+  font-size: var(--text-sm);
+  line-height: 1.4rem;
+  font-weight: 500;
+  color: hsl(var(--foreground));
+}
+
+.input::placeholder {
+  color: hsl(var(--muted-foreground));
+}
+
+.input:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+@media (min-width: 48rem) {
+  .input {
+    font-size: var(--text-sm);
+    line-height: 1.4rem;
+  }
+}
+}

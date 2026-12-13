@@ -1,0 +1,179 @@
+.intro {
+  margin-bottom: var(--space-5);
+  max-width: 65ch;
+  padding-inline: var(--space-1);
+  font-size: var(--text-base);
+  line-height: var(--leading-body);
+}
+
+.cards {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.searchCard {
+  padding-block: var(--space-4);
+}
+
+.card {
+  padding-block: var(--space-5);
+}
+
+.searchLabel {
+  font-size: var(--text-base);
+  line-height: 1.65rem;
+  font-weight: 600;
+}
+
+.searchField {
+  position: relative;
+  margin-top: var(--space-2);
+}
+
+.searchIcon {
+  position: absolute;
+  left: var(--space-3);
+  top: 50%;
+  font-size: 1rem;
+  transform: translateY(-50%);
+  color: hsl(var(--muted-foreground));
+}
+
+.searchInput {
+  height: 3rem;
+  border-radius: var(--radius);
+  padding-left: 2.5rem;
+  font-size: var(--text-base);
+  line-height: 1.65rem;
+}
+
+.status {
+  margin-top: var(--space-2);
+  font-size: var(--text-sm);
+  line-height: 1.4rem;
+  color: hsl(var(--muted-foreground));
+}
+
+.cardTitle {
+  font-size: var(--text-lg);
+  line-height: 1.75rem;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+}
+
+.cardLead {
+  margin-top: var(--space-1);
+  font-size: var(--text-base);
+  line-height: 1.65rem;
+  color: hsl(var(--muted-foreground));
+}
+
+.accordion {
+  position: relative;
+  margin-top: var(--space-4);
+  width: 100%;
+}
+
+.trigger {
+  min-height: 3rem;
+  text-align: left;
+  font-size: var(--text-base);
+  line-height: 1.65rem;
+}
+
+.trigger:hover {
+  text-decoration: none;
+}
+
+.content {
+  padding-top: var(--space-1);
+}
+
+.entry {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.subtitle {
+  font-size: var(--text-sm);
+  line-height: 1.4rem;
+  font-weight: 600;
+  color: hsl(var(--muted-foreground));
+}
+
+.prayer {
+  margin-top: var(--space-2);
+  font-size: var(--text-base);
+  line-height: var(--leading-body);
+  color: hsl(var(--foreground) / 0.9);
+}
+
+.subheading {
+  font-size: var(--text-sm);
+  line-height: 1.4rem;
+  font-weight: 600;
+}
+
+.steps {
+  margin-top: var(--space-2);
+  padding-left: var(--space-5);
+  font-size: var(--text-base);
+  line-height: var(--leading-body);
+  color: hsl(var(--foreground) / 0.85);
+}
+
+.practice {
+  list-style: decimal;
+}
+
+.checklist {
+  margin-top: var(--space-3);
+  list-style: disc;
+}
+
+.steps > li + li {
+  margin-top: var(--space-2);
+}
+
+.copy {
+  width: fit-content;
+}
+
+.briefTitle {
+  font-size: var(--text-base);
+  line-height: 1.65rem;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+}
+
+.focus {
+  margin-top: var(--space-1);
+  font-size: var(--text-base);
+  line-height: var(--leading-body);
+  color: hsl(var(--foreground) / 0.85);
+}
+
+.briefPrayer {
+  margin-top: var(--space-3);
+  border-left: 2px solid hsl(var(--border));
+  padding-left: var(--space-4);
+  font-size: var(--text-base);
+  line-height: var(--leading-body);
+}
+
+.copyBrief {
+  margin-top: var(--space-3);
+}
+
+.careText {
+  margin-top: var(--space-2);
+  font-size: var(--text-base);
+  line-height: var(--leading-body);
+  color: hsl(var(--foreground) / 0.9);
+}
+
+@media (min-width: 40rem) {
+  .searchCard {
+    padding-block: var(--space-5);
+  }
+}

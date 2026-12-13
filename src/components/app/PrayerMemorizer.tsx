@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import { Link, useSearchParams } from "react-router";
-import { Check, ChevronLeft, ChevronRight, Eye, EyeOff, RotateCcw } from "lucide-react";
+import { Check, ChevronLeft, ChevronRight } from "@/components/icons";
 import {
   AlertDialog,
   AlertDialogAction,
@@ -15,6 +15,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Progress } from "@/components/ui/progress";
+import css from "./PrayerMemorizer.module.css";
 import { PRAYER_GROUPS, PRAYERS_TO_LEARN, findPrayerToLearn, type PrayerToLearn } from "@/content/prayersToLearn";
 import {
   STEPS,
@@ -114,24 +115,21 @@ function TapInOrder({ text, onDone }: { text: string; onDone: (slips: number) =>
   }
 
   return (
-    <div className="grid gap-4">
-      <p className="min-h-24 rounded-lg border border-border p-4 font-serif text-lg leading-8 sm:text-xl sm:leading-9" aria-label="Your answer so far">
-        {placed ? pieces.slice(0, placed).join(" ") : <span className="text-muted-foreground">Tap the first words…</span>}
+    <div className={css.stack}>
+      <p className={css.framedReading} aria-label="Your answer so far">
+        {placed ? pieces.slice(0, placed).join(" ") : <span className={css.placeholder}>Tap the first words…</span>}
       </p>
-      <p role="status" className="min-h-5 text-sm text-muted-foreground">
+      <p role="status" className={css.slips}>
         {wrong !== null ? "Not that one. What comes next?" : slips ? `${slips} slip${slips === 1 ? "" : "s"} so far` : ""}
       </p>
-      <div role="group" aria-label="Words to tap" className="flex flex-wrap gap-2">
+      <div role="group" aria-label="Words to tap" className={css.pool}>
         {pool.map(({ piece, id }) =>
           used.includes(id) ? null : (
             <button
               key={id}
               type="button"
               onClick={() => tap(id, piece)}
-              className={cn(
-                "min-h-11 rounded-lg border bg-card px-3 py-2 text-left font-serif text-base transition-colors hover:border-input hover:bg-hover",
-                wrong === id && "border-destructive bg-destructive/10",
-              )}
+              className={cn(css.word, wrong === id && css.wordWrong)}
             >
               {piece}
             </button>
@@ -146,11 +144,11 @@ function TapInOrder({ text, onDone }: { text: string; onDone: (slips: number) =>
 
 function StepTrack({ level }: { level: number }) {
   return (
-    <ol aria-label="Steps" className="grid grid-cols-4 gap-1.5">
+    <ol aria-label="Steps" className={css.steps}>
       {STEPS.map((step, index) => (
-        <li key={step} aria-current={index === level ? "step" : undefined} className="grid gap-1.5">
-          <span className={cn("h-1.5 rounded-full", index < level ? "bg-primary" : index === level ? "bg-primary/60" : "bg-muted")} />
-          <span className={cn("text-xs leading-tight", index === level ? "font-semibold text-foreground" : "text-muted-foreground")}>{step}</span>
+        <li key={step} aria-current={index === level ? "step" : undefined} className={css.step}>
+          <span className={cn(css.stepBar, index < level && css.stepBarDone, index === level && css.stepBarCurrent)} />
+          <span className={cn(css.stepLabel, index === level && css.stepLabelCurrent)}>{step}</span>
         </li>
       ))}
     </ol>
@@ -167,15 +165,15 @@ function SectionPractice({ prayer, section, onNext }: { prayer: PrayerToLearn; s
 
   if (progress.learned) {
     return (
-      <div className="grid gap-4">
-        <p className="font-serif text-lg leading-8 sm:text-xl sm:leading-9">{text}</p>
-        <p role="status" className="text-sm font-medium text-foreground">
+      <div className={css.stack}>
+        <p className={css.reading}>{text}</p>
+        <p role="status" className={css.statusLine}>
           {result === "learned" ? "Learned. " : ""}You know this section. It comes back for review {formatDue(progress.due)}.
         </p>
-        <div className="flex flex-wrap gap-2">
+        <div className={css.actions}>
           {onNext ? <Button onClick={onNext}>Next section</Button> : null}
           <Button variant="outline" onClick={() => { setResult(null); practiceAgain(prayer.id, section); }}>
-            <RotateCcw className="mr-2 h-4 w-4" />Practice again
+            Practice again
           </Button>
         </div>
       </div>
@@ -189,11 +187,11 @@ function SectionPractice({ prayer, section, onNext }: { prayer: PrayerToLearn; s
   };
 
   return (
-    <div className="grid gap-4">
+    <div className={css.stack}>
       <StepTrack level={level} />
       {level === 3 ? (
         <>
-          <p className="text-sm text-muted-foreground">Now from memory: tap the words in the right order.</p>
+          <p className={css.muted}>Now from memory: tap the words in the right order.</p>
           <TapInOrder
             key={round}
             text={text}
@@ -207,36 +205,35 @@ function SectionPractice({ prayer, section, onNext }: { prayer: PrayerToLearn; s
             }}
           />
           {result === "again" ? (
-            <div className="flex flex-wrap items-center gap-3">
-              <p className="text-sm text-muted-foreground">A few slips. Try it once more.</p>
+            <div className={css.retry}>
+              <p className={css.muted}>A few slips. Try it once more.</p>
               <Button variant="outline" onClick={() => { setResult(null); setRound((value) => value + 1); }}>Try again</Button>
             </div>
           ) : null}
         </>
       ) : (
         <>
-          <p className="text-sm text-muted-foreground">
+          <p className={css.muted}>
             {level === 0
               ? "Read it aloud once or twice, slowly."
               : level === 1
                 ? "Say the whole section aloud, filling in the missing words."
                 : "Only the first letter of each word is left. Say the whole section aloud."}
           </p>
-          <p className="min-h-24 rounded-lg border border-border p-4 font-serif text-lg leading-8 sm:text-xl sm:leading-9">
+          <p className={css.framedReading}>
             {level === 0 || peek ? text : level === 1 ? faded(text) : firstLetters(text)}
           </p>
-          <div className="flex flex-wrap gap-2">
+          <div className={css.actions}>
             {level > 0 ? (
               <Button variant="outline" onClick={() => setPeek((value) => !value)}>
-                {peek ? <EyeOff className="mr-2 h-4 w-4" /> : <Eye className="mr-2 h-4 w-4" />}
                 {peek ? "Hide it again" : "Show me"}
               </Button>
             ) : null}
             <Button onClick={advance} disabled={peek}>
-              <Check className="mr-2 h-4 w-4" />{level === 0 ? "I've read it" : "I said it"}
+              {level === 0 ? "I've read it" : "I said it"}
             </Button>
           </div>
-          {peek ? <p className="text-sm text-muted-foreground">Hide it, then say it once without looking to move on.</p> : null}
+          {peek ? <p className={css.muted}>Hide it, then say it once without looking to move on.</p> : null}
         </>
       )}
     </div>
@@ -254,34 +251,34 @@ function PrayerPractice({ prayer }: { prayer: PrayerToLearn }) {
   const go = (next: number) => setSection(Math.max(0, Math.min(total - 1, next)));
 
   return (
-    <div className="grid min-w-0 gap-4">
-      <Link to={LIST_URL} className="inline-flex w-fit items-center gap-1 text-sm font-semibold text-foreground">
-        <ChevronLeft className="h-4 w-4" />All prayers
+    <div className={css.page}>
+      <Link to={LIST_URL} className={css.back}>
+        <ChevronLeft aria-hidden />All prayers
       </Link>
-      <Card className="py-5 sm:py-6">
-        <div className="flex flex-wrap items-start justify-between gap-3">
-          <div className="min-w-0">
-            <h2 className="text-2xl font-semibold tracking-tight">{prayer.title}</h2>
-            <p className="mt-1 text-sm text-muted-foreground">{prayer.hint}</p>
+      <Card className={css.card}>
+        <div className={css.head}>
+          <div className={css.headText}>
+            <h2 className={css.title}>{prayer.title}</h2>
+            <p className={css.meta}>{prayer.hint}</p>
           </div>
-          <p className="rounded-lg border border-border px-4 py-2 text-right">
-            <span className="block text-xs font-semibold text-muted-foreground">Known</span>
-            <span className="text-xl font-semibold text-foreground">{known} / {total}</span>
+          <p className={css.tally}>
+            <span className={css.tallyLabel}>Known</span>
+            <span className={css.tallyValue}>{known} / {total}</span>
           </p>
         </div>
-        <Progress value={(known / total) * 100} className="mt-4 h-2" aria-label={`${known} of ${total} sections known`} />
+        <Progress value={(known / total) * 100} className={css.progress} aria-label={`${known} of ${total} sections known`} />
       </Card>
 
-      <Card className="py-5 sm:py-6">
-        <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
-          <p className="text-xs font-semibold text-foreground">Section {section + 1} of {total}</p>
+      <Card className={css.card}>
+        <div className={css.sectionBar}>
+          <p className={css.sectionLabel}>Section {section + 1} of {total}</p>
           {total > 1 ? (
-            <div className="flex gap-2">
+            <div className={css.pager}>
               <Button variant="outline" size="icon" onClick={() => go(section - 1)} disabled={section === 0} aria-label="Previous section">
-                <ChevronLeft className="h-4 w-4" />
+                <ChevronLeft />
               </Button>
               <Button variant="outline" size="icon" onClick={() => go(section + 1)} disabled={section === total - 1} aria-label="Next section">
-                <ChevronRight className="h-4 w-4" />
+                <ChevronRight />
               </Button>
             </div>
           ) : null}
@@ -296,9 +293,9 @@ function PrayerPractice({ prayer }: { prayer: PrayerToLearn }) {
 
       <AlertDialog>
         <AlertDialogTrigger asChild>
-          <Button variant="ghost" size="sm" className="w-fit"><RotateCcw className="mr-2 h-4 w-4" />Start this prayer over</Button>
+          <Button variant="ghost" size="sm" className={css.fit}>Start this prayer over</Button>
         </AlertDialogTrigger>
-        <AlertDialogContent className="w-[calc(100%_-_2rem)] rounded-lg sm:max-w-md">
+        <AlertDialogContent className={css.dialog}>
           <AlertDialogHeader>
             <AlertDialogTitle>Start {prayer.title} over?</AlertDialogTitle>
             <AlertDialogDescription>This clears every section you know of this prayer, and its reviews, from this device.</AlertDialogDescription>
@@ -323,26 +320,26 @@ function ReviewSession() {
 
   if (!current) {
     return (
-      <Card className="grid gap-3 py-5 sm:py-6">
-        <h2 className="text-xl font-semibold">{queue.length ? "Review done." : "Nothing to review today."}</h2>
-        <p className="text-sm text-muted-foreground">Each section comes back a little later every time you remember it.</p>
-        <Button asChild className="w-fit"><Link to={LIST_URL}>All prayers</Link></Button>
+      <Card className={css.reviewDone}>
+        <h2 className={css.reviewTitle}>{queue.length ? "Review done." : "Nothing to review today."}</h2>
+        <p className={css.muted}>Each section comes back a little later every time you remember it.</p>
+        <Button asChild className={css.fit}><Link to={LIST_URL}>All prayers</Link></Button>
       </Card>
     );
   }
 
   return (
-    <div className="grid min-w-0 gap-4">
-      <Link to={LIST_URL} className="inline-flex w-fit items-center gap-1 text-sm font-semibold text-foreground">
-        <ChevronLeft className="h-4 w-4" />All prayers
+    <div className={css.page}>
+      <Link to={LIST_URL} className={css.back}>
+        <ChevronLeft aria-hidden />All prayers
       </Link>
-      <Card className="grid gap-4 py-5 sm:py-6">
+      <Card className={css.reviewCard}>
         <div>
-          <h2 className="text-xl font-semibold">
+          <h2 className={css.reviewTitle}>
             {current.prayer.title}
-            {current.prayer.sections.length > 1 ? <span className="text-muted-foreground">, section {current.section + 1}</span> : null}
+            {current.prayer.sections.length > 1 ? <span className={css.placeholder}>, section {current.section + 1}</span> : null}
           </h2>
-          <p className="mt-1 text-sm text-muted-foreground tabular-nums">Review {index + 1} of {queue.length}</p>
+          <p className={cn(css.meta, css.numbers)}>Review {index + 1} of {queue.length}</p>
         </div>
         {outcome === null ? (
           <TapInOrder
@@ -356,11 +353,11 @@ function ReviewSession() {
           />
         ) : (
           <>
-            <p className="font-serif text-lg leading-8">{current.prayer.sections[current.section]}</p>
-            <p role="status" className="text-sm font-medium text-foreground">
+            <p className={css.reviewReading}>{current.prayer.sections[current.section]}</p>
+            <p role="status" className={css.statusLine}>
               {outcome ? "Remembered. It comes back later next time." : "A few slips. It comes back tomorrow."}
             </p>
-            <Button className="w-fit" onClick={() => { setOutcome(null); setIndex((value) => value + 1); }}>
+            <Button className={css.fit} onClick={() => { setOutcome(null); setIndex((value) => value + 1); }}>
               {index + 1 < queue.length ? "Next" : "Finish"}
             </Button>
           </>
@@ -377,24 +374,24 @@ function PrayerList() {
   const due = dueReviews(state);
 
   return (
-    <div className="grid min-w-0 gap-4">
-      <Card className="py-5 sm:py-6">
-        <h2 className="text-2xl font-semibold tracking-tight">Learn by heart.</h2>
-        <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+    <div className={css.page}>
+      <Card className={css.card}>
+        <h2 className={css.title}>Learn by heart.</h2>
+        <p className={css.intro}>
           One short section at a time: read it, then say it as the words fade, then from first letters, then tap it in order.
           Learned sections come back for a quick review after 1, 3, 7, 14 and 30 days.
         </p>
         {due.length ? (
-          <div className="mt-4 flex flex-wrap items-center gap-3 rounded-lg border border-border p-4">
-            <p className="min-w-0 flex-1 text-sm font-semibold">{due.length} section{due.length === 1 ? "" : "s"} to review today</p>
+          <div className={css.due}>
+            <p className={css.dueText}>{due.length} section{due.length === 1 ? "" : "s"} to review today</p>
             <Button asChild><Link to={`${LIST_URL}&review=1`}>Start review</Link></Button>
           </div>
         ) : null}
       </Card>
       {PRAYER_GROUPS.map((group) => (
-        <section key={group.id} aria-label={group.title} className="grid gap-2">
-          <h3 className="px-1 text-xs font-semibold text-muted-foreground">{group.title}</h3>
-          <ul className="grid gap-2 sm:grid-cols-2">
+        <section key={group.id} aria-label={group.title} className={css.group}>
+          <h3 className={css.groupTitle}>{group.title}</h3>
+          <ul className={css.prayers}>
             {PRAYERS_TO_LEARN.filter((prayer) => prayer.group === group.id).map((prayer) => {
               const known = learnedCount(state, prayer);
               const total = prayer.sections.length;
@@ -403,16 +400,16 @@ function PrayerList() {
                 <li key={prayer.id}>
                   <Link
                     to={`${LIST_URL}&prayer=${prayer.id}`}
-                    className="grid h-full gap-1 rounded-lg border bg-card p-4 transition-colors hover:border-input hover:bg-hover"
+                    className={css.prayer}
                   >
-                    <span className="flex items-center justify-between gap-2">
-                      <span className="font-semibold">{prayer.title}</span>
-                      <span className={cn("shrink-0 text-xs", known === total ? "font-semibold text-foreground" : "text-muted-foreground")}>
-                        {known === total ? <Check aria-hidden className="mr-1 inline h-3.5 w-3.5" /> : null}{status}
+                    <span className={css.prayerHead}>
+                      <span className={css.prayerTitle}>{prayer.title}</span>
+                      <span className={cn(css.prayerStatus, known === total && css.prayerStatusKnown)}>
+                        {known === total ? <Check aria-hidden className={css.knownIcon} /> : null}{status}
                       </span>
                     </span>
-                    <span className="text-xs text-muted-foreground">{prayer.hint}</span>
-                    {known && known < total ? <Progress value={(known / total) * 100} className="mt-1 h-1" aria-hidden /> : null}
+                    <span className={css.prayerHint}>{prayer.hint}</span>
+                    {known && known < total ? <Progress value={(known / total) * 100} className={css.prayerProgress} aria-hidden /> : null}
                   </Link>
                 </li>
               );

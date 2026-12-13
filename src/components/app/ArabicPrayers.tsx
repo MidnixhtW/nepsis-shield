@@ -1,5 +1,7 @@
 // Short prayers in Arabic as Melkite and Antiochian parishes pray them, with the English beside each. Shown in Learn by
 // heart for Melkite users and anyone who chose Arabic.
+import css from "./ArabicPrayers.module.css";
+
 const PRAYERS = [
   {
     title: "Trisagion",
@@ -21,16 +23,16 @@ const PRAYERS = [
 
 export function ArabicPrayers() {
   return (
-    <section aria-labelledby="arabic-prayers" className="grid gap-5 border-b border-border/60 px-1 pb-8">
+    <section aria-labelledby="arabic-prayers" className={css.section}>
       <div>
-        <h2 id="arabic-prayers" className="text-2xl">In Arabic</h2>
-        <p className="mt-1 text-sm text-muted-foreground">As Melkite and Antiochian parishes pray them.</p>
+        <h2 id="arabic-prayers" className={css.title}>In Arabic</h2>
+        <p className={css.lead}>As Melkite and Antiochian parishes pray them.</p>
       </div>
       {PRAYERS.map((prayer) => (
         <div key={prayer.title}>
-          <h3 className="text-lg font-semibold">{prayer.title}</h3>
-          <p lang="ar" dir="rtl" className="mt-2 text-right text-2xl leading-loose">{prayer.arabic}</p>
-          <p className="scripture-text mt-2 text-base leading-relaxed text-foreground/80">{prayer.english}</p>
+          <h3 className={css.prayerTitle}>{prayer.title}</h3>
+          <p lang="ar" dir="rtl" className={css.arabic}>{prayer.arabic}</p>
+          <p className={`scripture-text ${css.english}`}>{prayer.english}</p>
         </div>
       ))}
     </section>

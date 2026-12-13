@@ -1,5 +1,4 @@
 import { useState, type RefObject } from "react";
-import { Share2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { shareCard } from "@/lib/shareCard";
 import { toast } from "sonner";
@@ -56,7 +55,7 @@ export function ShareSelectionButton({
       onMouseDown={(event) => event.preventDefault()}
       onClick={() => void share()}
     >
-      <Share2 aria-hidden className="mr-1.5 h-4 w-4" /> {busy ? "Making image…" : "Share"}
+      {busy ? "Making image…" : "Share"}
     </Button>
   );
 }

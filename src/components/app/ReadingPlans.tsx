@@ -2,12 +2,12 @@ import { useEffect, useMemo, useState } from "react";
 import { useCurrentDay } from "@/hooks/useCurrentDay";
 import { format } from "date-fns";
 import { useNavigate } from "react-router";
-import { Play, RotateCcw } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Checkbox } from "@/components/ui/checkbox";
 import { getStoredItem, removeStoredItem, setStoredItem } from "@/lib/deviceStorage";
+import css from "./ReadingPlans.module.css";
 
 function dayKey(d = new Date()) {
   return format(d, "yyyy-MM-dd");
@@ -125,43 +125,43 @@ export function ReadingPlans() {
   }
 
   return (
-    <div className="grid gap-4">
-      <Card className="py-5">
-        <h2 className="text-xl font-semibold tracking-tight">Reading plans</h2>
-        <p className="mt-1 text-sm text-muted-foreground">A short passage each day. Readings for {format(today, "MMMM d")}.</p>
+    <div className={css.stack}>
+      <Card className={css.card}>
+        <h2 className={css.title}>Reading plans</h2>
+        <p className={css.note}>A short passage each day. Readings for {format(today, "MMMM d")}.</p>
 
-        <ul className="mt-4 divide-y divide-border border-y border-border">
+        <ul className={css.plans}>
           {plans.map((p) => {
             const done = completion[p.id] ?? false;
             return (
-              <li key={p.id} className="py-4">
-                <div className="flex items-start justify-between gap-3">
+              <li key={p.id} className={css.plan}>
+                <div className={css.planBody}>
                   <div>
-                    <div className="flex flex-wrap items-center gap-2">
-                      <p className="text-sm font-semibold tracking-tight">{p.title}</p>
+                    <div className={css.planHead}>
+                      <p className={css.planTitle}>{p.title}</p>
                       {done ? (
-                        <Badge className="text-success">
+                        <Badge className={css.done}>
                           Done
                         </Badge>
                       ) : null}
                     </div>
-                    <p className="mt-1 text-sm leading-relaxed text-foreground">
+                    <p className={css.planDescription}>
                       {p.description}
                     </p>
-                    <p className="mt-2 text-sm font-semibold">Today: {p.todayLabel}</p>
+                    <p className={css.planToday}>Today: {p.todayLabel}</p>
                   </div>
 
-                  <div className="flex flex-col items-end gap-2">
+                  <div className={css.planActions}>
                     <Button
                       type="button"
-                      className="h-11"
+                      className={css.open}
                       aria-label={`Open ${p.todayLabel}`}
                       onClick={() => openRef(p.refToOpen, p.id)}
                     >
-                      <Play className="mr-2 h-4 w-4" /> Open
+                      Open
                     </Button>
 
-                    <label className="flex min-h-11 items-center gap-2 text-sm text-muted-foreground">
+                    <label className={css.markDone}>
                       <Checkbox
                         aria-label={`Mark ${p.title} done for today`}
                         checked={done}
@@ -177,22 +177,22 @@ export function ReadingPlans() {
         </ul>
       </Card>
 
-      <Card className="py-5">
-        <h3 className="text-base font-semibold tracking-tight">Gospel plan start date</h3>
-        <p className="mt-1 text-sm text-muted-foreground">Start the Gospel plan today. You can reset it at any time.</p>
+      <Card className={css.card}>
+        <h3 className={css.subtitle}>Gospel plan start date</h3>
+        <p className={css.note}>Start the Gospel plan today. You can reset it at any time.</p>
 
-        <div className="mt-4 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
-          <p className="text-sm">
+        <div className={css.startRow}>
+          <p className={css.startStatus}>
             {gospelStart ? (
               <>
-                Started <span className="font-semibold">{gospelStart}</span>, day {gospelDayIndex + 1}
+                Started <span className={css.startDate}>{gospelStart}</span>, day {gospelDayIndex + 1}
               </>
             ) : (
-              <span className="text-muted-foreground">Not started yet.</span>
+              <span className={css.notStarted}>Not started yet.</span>
             )}
           </p>
 
-          <div className="flex flex-wrap gap-2">
+          <div className={css.startActions}>
             <Button
               type="button"
               onClick={() => {
@@ -205,18 +205,18 @@ export function ReadingPlans() {
             <Button
               type="button"
               variant="outline"
-              className="border-border"
+              className={css.reset}
               onClick={() => {
                 removeStoredItem(gospelStartKey());
                 setGospelStart(null);
               }}
             >
-              <RotateCcw className="mr-2 h-4 w-4" /> Reset
+              Reset
             </Button>
           </div>
         </div>
 
-        <p className="mt-3 text-sm text-muted-foreground">
+        <p className={css.footnote}>
           Reading plans are a help to prayer. Ask your priest or spiritual father how to adapt them.
         </p>
       </Card>

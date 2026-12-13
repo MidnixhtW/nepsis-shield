@@ -5,10 +5,12 @@ import { dayIcon } from "@/lib/dayIcon";
 import { SeasonRibbon } from "@/components/app/SeasonRibbon";
 import { ShareCardButton } from "@/components/app/ShareCardButton";
 import type { DailyData } from "@/lib/orthocal";
-import { clockDate, prayerHourName, useNow, usesTwentyFourHourTime } from "@/lib/prayerHours";
+import { clockDate, clockTime, prayerHourName, useNow } from "@/lib/prayerHours";
 import { useResponderMode } from "@/lib/responderMode";
+import { cn } from "@/lib/utils";
+import css from "./DayIconBanner.module.css";
 
-// The top of Today: the day's icon, whole and uncropped, framed like a panel on an iconostasis, with its credit as the
+// The top of Today: the day's icon, whole and uncropped, in a thin brass mount, with its credit as the
 // caption. Nothing is written on the icon itself, so no word covers a holy face. Under it, left aligned, the feast or
 // season in ink behind the season's ribbon, one line of facts for the day, the fast and the tone, then Share.
 export function DayIconBanner({
@@ -45,7 +47,7 @@ export function DayIconBanner({
   const [role] = useResponderMode();
   const headingIsDate = ordinary && !firstSaint;
   const line = [
-    headingIsDate ? (usesTwentyFourHourTime(role) ? format(now, "HHmm") : "") : clockDate(now, role, today),
+    headingIsDate ? clockTime(now, role) : clockDate(now, role, today),
     westernSeason ?? "",
     active
       ? icon.title === active.season.name
@@ -60,25 +62,25 @@ export function DayIconBanner({
   const words = (
     <>
       {/* The ribbon marks where the year stands, in the season's colour; the name itself is ink, as red means "do". */}
-      <Heading className="flex items-start gap-2.5 text-balance text-3xl leading-tight shortphone:text-2xl sm:text-4xl">
-        <SeasonRibbon className="mt-[0.3em] h-[0.8em] w-[0.32em] shrink-0 text-season" />
-        <span className="min-w-0">{heading}</span>
+      <Heading className={cn(css.title, headingLevel === "h2" && css.titleSecondary)}>
+        <SeasonRibbon className={css.ribbon} />
+        <span className={css.titleText}>{heading}</span>
       </Heading>
       {/* The hour of prayer follows the facts on wider screens, as the header used to show it. */}
-      <p className={"mt-1 text-balance text-base text-muted-foreground tabular-nums" + (line ? "" : " hidden sm:block")}>
+      <p className={cn(css.line, !line && css.lineEmpty)}>
         {line}
-        <span className="hidden sm:inline">{line ? " · " : ""}{prayerHourName(now)}</span>
+        <span className={css.hour}>{line ? " · " : ""}{prayerHourName(now)}</span>
       </p>
       {fast || tone ? (
-        <ul aria-label="At a glance" className="mt-2 flex flex-wrap items-center gap-x-5 gap-y-1 text-foreground/75">
+        <ul aria-label="At a glance" className={css.glance}>
           {fast ? (
-            <li className="meta-label inline-flex min-h-7 items-center gap-2">
-              <span aria-hidden className={"h-2 w-2 rounded-full " + FAST_DOT[fast.kind]} />
+            <li className={cn("meta-label", css.glanceItem)}>
+              <span aria-hidden className={cn(css.fastDot, FAST_DOT[fast.kind])} />
               <span className="sr-only">Fasting today: </span>
               {fast.label}
             </li>
           ) : null}
-          {tone ? <li className="meta-label inline-flex min-h-7 items-center tabular-nums">Tone {tone}</li> : null}
+          {tone ? <li className={cn("meta-label", css.glanceItem, css.tone)}>Tone {tone}</li> : null}
         </ul>
       ) : null}
     </>
@@ -96,33 +98,32 @@ export function DayIconBanner({
   );
 
   return (
-    <section aria-label="Today's feast or season" className="pb-2 pt-1">
+    <section aria-label="Today's feast or season" className={css.section}>
       {!failed ? (
         <>
-          {/* The whole icon at its own proportions, never cropped, set on a quiet ground the width of the page like a
-              panel in a museum case. Its credit is the caption, with Share on the same line. */}
-          <figure>
-            <div className="flex justify-center bg-muted/60 px-4 py-4">
-              <img
-                src={icon.imageUrl}
-                alt={icon.alt}
-                onError={() => setFailed(true)}
-                className="icon-panel block h-auto max-h-[40vh] w-auto max-w-full shortphone:max-h-[30vh] sm:max-h-[52vh]"
-              />
-            </div>
-            <figcaption className="mt-1 flex items-center justify-between gap-4 px-1 text-sm text-foreground/75">
-              <a href={icon.sourceUrl} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 min-w-0 items-center truncate underline underline-offset-2 hover:text-foreground">
+          {/* The whole icon at its own proportions, never cropped, in a thin brass mount the size of the icon, like a
+              plate in a prayer book. Its credit is the caption, set to the icon's width. */}
+          <figure className={css.plate}>
+            <img
+              src={icon.imageUrl}
+              alt={icon.alt}
+              onError={() => setFailed(true)}
+              className={cn("icon-panel", css.icon)}
+            />
+            <figcaption className={css.caption}>
+              <a href={icon.sourceUrl} target="_blank" rel="noopener noreferrer" className={css.credit}>
                 Icon: {icon.credit}
+                <span className="sr-only"> (opens in a new tab)</span>
               </a>
-              {share}
             </figcaption>
           </figure>
-          <div className="mt-3 px-1">{words}</div>
+          <div className={css.words}>{words}</div>
+          <div className={css.shareAlone}>{share}</div>
         </>
       ) : (
         <>
-          <div className="px-1">{words}</div>
-          <div className="mt-1 flex justify-end px-1">{share}</div>
+          <div className={css.wordsAlone}>{words}</div>
+          <div className={css.shareAlone}>{share}</div>
         </>
       )}
     </section>
@@ -132,7 +133,7 @@ export function DayIconBanner({
 // The day's fast in a word, the way the printed Church calendars mark it: crimson for a strict fast, gold when the
 // fast is relaxed (wine and oil, fish), green when there is no fast. The label also says it, so the colour is a help only.
 type FastKind = "strict" | "relaxed" | "free";
-const FAST_DOT: Record<FastKind, string> = { strict: "bg-destructive", relaxed: "bg-brass", free: "bg-success" };
+const FAST_DOT: Record<FastKind, string> = { strict: css.fastStrict, relaxed: css.fastRelaxed, free: css.fastFree };
 
 export function fastBadge(fasting: DailyData["fasting"]): { label: string; kind: FastKind } {
   if (!fasting.level) return { label: "No fast today", kind: "free" };

@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { Link } from "react-router";
-import { ChevronRight } from "lucide-react";
+import { ChevronRight } from "@/components/icons";
 import { FavoriteStar } from "@/components/app/FavoriteStar";
 import { WatchfulnessLog } from "@/components/app/WatchfulnessLog";
 import { PatronOpening } from "@/components/app/PatronOpening";
@@ -11,34 +11,31 @@ import { CURRENT_VERSION } from "@/lib/releaseInfo";
 import { PolicyLinks } from "@/components/app/PolicyLinks";
 import { PageHead } from "@/components/app/PageHead";
 import { t } from "@/i18n";
+import css from "./MeHub.module.css";
 
 // Same row as the lists on Learn.
 function Row({ to, label, hint, trailing }: { to: string; label: string; hint?: string; trailing?: ReactNode }) {
   return (
-    <li className="relative">
+    <li className={css.item}>
       <Link
         to={to}
-        className="flex min-h-14 items-center gap-3 px-1 py-3 transition-colors hover:bg-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
+        className={css.row}
       >
-        <span className="min-w-0 flex-1">
-          <span className="block truncate font-display text-lg leading-tight">{label}</span>
-          {hint ? <span className="mt-0.5 block truncate text-sm text-muted-foreground">{hint}</span> : null}
+        <span className={css.rowText}>
+          <span className={css.rowLabel}>{label}</span>
+          {hint ? <span className={css.rowHint}>{hint}</span> : null}
         </span>
-        {trailing ? <span className="w-9 shrink-0" /> : <ChevronRight aria-hidden className="h-4 w-4 shrink-0 text-muted-foreground" />}
+        {trailing ? <span className={css.trailingSpace} /> : <ChevronRight aria-hidden className={css.chevron} />}
       </Link>
-      {trailing ? <span className="absolute right-0 top-1/2 -translate-y-1/2">{trailing}</span> : null}
+      {trailing ? <span className={css.trailing}>{trailing}</span> : null}
     </li>
   );
 }
 
-// In two columns the rule starts at the second line, so both columns stay level.
-const TWO_COLUMN_ROWS =
-  "grid sm:grid-cols-2 sm:gap-x-6 [&>li]:border-border [&>li+li]:border-t sm:[&>li+li]:border-t-0 sm:[&>li:nth-child(n+3)]:border-t";
-
 function Section({ title, children }: { title: string; children: ReactNode }) {
   return (
     <section>
-      <h2 className="mb-2 px-1 text-xl">{title}</h2>
+      <h2 className={css.sectionTitle}>{title}</h2>
       {children}
     </section>
   );
@@ -59,8 +56,8 @@ export function MeHub() {
   const recent = useRecentPlaces();
 
   return (
-    <div className="mx-auto grid w-full max-w-3xl gap-8">
-      <PageHead title={t("me.title")} className="mb-0 sm:mb-0" />
+    <div className={css.hub}>
+      <PageHead title={t("me.title")} className={css.intro} />
 
       <PatronOpening />
 
@@ -70,13 +67,13 @@ export function MeHub() {
 
       <Section title="Favorites">
         {favorites.length ? (
-          <ul className="grid divide-y divide-border">
+          <ul className={css.list}>
             {favorites.map((favorite) => (
               <Row key={favorite.to} to={favorite.to} label={favorite.label} hint={favorite.area} trailing={<FavoriteStar to={favorite.to} label={favorite.label} />} />
             ))}
           </ul>
         ) : (
-          <p className="px-1 py-3 text-sm leading-relaxed text-foreground">
+          <p className={css.empty}>
             Tap the star on any prayer, service or topic to add it to Favorites, here and on Today.
           </p>
         )}
@@ -84,7 +81,7 @@ export function MeHub() {
 
       {recent.length ? (
         <Section title="Recently opened">
-          <ul className="grid divide-y divide-border">
+          <ul className={css.list}>
             {recent.map((place) => (
               <Row key={place.to} to={place.to} label={place.label} hint={`${place.area}, ${timeAgo(place.at).toLowerCase()}`} />
             ))}
@@ -93,7 +90,7 @@ export function MeHub() {
       ) : null}
 
       <Section title="Yours">
-        <ul className={TWO_COLUMN_ROWS}>
+        <ul className={css.twoColumns}>
           <Row to="/pray?tab=rule" label="My prayer plan" hint="Your rule of prayer: length and steps" />
           <Row to="/pray?tab=names" label="Prayer list" hint="Names of the living and the departed" />
           <Row to="/pray?tab=journal" label="Journal" hint="Reflections and the day's examen" />
@@ -103,14 +100,14 @@ export function MeHub() {
       </Section>
 
       <Section title="App">
-        <ul className={TWO_COLUMN_ROWS}>
+        <ul className={css.twoColumns}>
           <Row to="/settings" label="Settings" hint="Reminders, calendar, text size" />
           <Row to="/privacy" label="Your data and backup" hint="Your data stays on this device" />
           <Row to="/download" label="Install and share" hint="Android app, home screen, QR code" />
           <Row to="/about" label="About" hint="Purpose, sources and what's new" />
         </ul>
-        <div className="px-1 pt-2">
-          <span className="text-xs font-medium text-muted-foreground">Version {CURRENT_VERSION}</span>
+        <div className={css.versionRow}>
+          <span className={css.version}>Version {CURRENT_VERSION}</span>
         </div>
       </Section>
       <PolicyLinks />

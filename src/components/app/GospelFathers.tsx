@@ -1,8 +1,9 @@
 import { useId, useState } from "react";
-import { ChevronDown } from "lucide-react";
+import { ChevronDown } from "@/components/icons";
 import { hasCommentary, useChapterCommentary, type FatherQuote } from "@/lib/commentary";
 import type { OrthocalReading } from "@/lib/orthocal";
 import { cn } from "@/lib/utils";
+import css from "./GospelFathers.module.css";
 
 const FIRST_SHOWN = 4;
 
@@ -46,44 +47,44 @@ export function GospelFathers({ reading }: { reading?: OrthocalReading }) {
   const shown = showAll ? quotes : quotes.slice(0, FIRST_SHOWN);
 
   return (
-    <section className="border-y border-border/60">
+    <section className={css.section}>
       <button
         type="button"
         aria-expanded={open}
         aria-controls={panelId}
         onClick={() => setOpen((value) => !value)}
-        className="flex min-h-14 w-full items-center gap-3 px-1 py-3 text-left hover:bg-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
+        className={css.toggle}
       >
-        <span className="min-w-0 flex-1">
-          <span className="block font-display text-lg">The Fathers on this Gospel</span>
-          <span className="block text-sm text-muted-foreground">
+        <span className={css.toggleText}>
+          <span className={css.toggleTitle}>The Fathers on this Gospel</span>
+          <span className={css.toggleMeta}>
             {quotes.length} {quotes.length === 1 ? "passage" : "passages"} from Chrysostom, Cyril and others
           </span>
         </span>
-        <ChevronDown aria-hidden className={cn("h-5 w-5 shrink-0 text-muted-foreground transition-transform", open && "rotate-180")} />
+        <ChevronDown className={cn(css.chevron, open && css.chevronOpen)} />
       </button>
       {open ? (
-        <div id={panelId} className="grid gap-4 border-t border-border/60 px-1 py-4">
+        <div id={panelId} className={css.panel}>
           {shown.map((quote, index) => (
             <figure key={index}>
-              <figcaption className="text-sm font-semibold">
+              <figcaption className={css.father}>
                 {quote.father}
-                <span className="font-normal text-muted-foreground">, on {quote.range ? `${book} ${quote.range}` : quote.where}</span>
+                <span className={css.where}>, on {quote.range ? `${book} ${quote.range}` : quote.where}</span>
               </figcaption>
-              <blockquote className="scripture-text mt-1 text-lg leading-relaxed text-foreground">{quote.text}</blockquote>
-              <p className="mt-1 text-xs text-muted-foreground">{quote.source}</p>
+              <blockquote className={cn("scripture-text", css.quote)}>{quote.text}</blockquote>
+              <p className={css.source}>{quote.source}</p>
             </figure>
           ))}
           {quotes.length > FIRST_SHOWN ? (
             <button
               type="button"
               onClick={() => setShowAll((value) => !value)}
-              className="min-h-11 justify-self-start rounded-lg px-1 text-sm font-semibold text-foreground underline decoration-border underline-offset-[3px] hover:decoration-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              className={css.more}
             >
               {showAll ? "Show fewer" : `Show all ${quotes.length}`}
             </button>
           ) : null}
-          <p className="text-sm text-muted-foreground">
+          <p className={css.credit}>
             Public domain translations, gathered by the Historical Christian Faith Commentaries Database. Read them with the Church: one Father is a witness, not the whole Tradition.
           </p>
         </div>

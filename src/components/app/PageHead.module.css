@@ -1,0 +1,45 @@
+.head {
+  margin-bottom: var(--space-5);
+  padding-top: var(--space-1);
+}
+
+@media (min-width: 40rem) {
+  .head {
+    margin-bottom: var(--space-6);
+  }
+}
+
+.bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-3) var(--space-4);
+}
+
+.lead {
+  display: flex;
+  min-width: 0;
+  align-items: flex-end;
+  gap: var(--space-2);
+}
+
+.title {
+  min-width: 0;
+  text-wrap: balance;
+  font-size: var(--text-title);
+  line-height: 1.1;
+  overflow-wrap: anywhere;
+}
+
+/* Focused only by the router, to announce the new page; a ring around a heading would read as a control. */
+.title:focus {
+  outline: none;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}

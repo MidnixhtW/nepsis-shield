@@ -1,22 +1,23 @@
-import { ExternalLink } from "lucide-react";
+import { ExternalLink } from "@/components/icons";
 import { WESTERN_MASS } from "@/content/westernMass";
+import css from "./WesternMassGuide.module.css";
 
 // The Western Rite Mass, part by part, for Western Rite Orthodox users and anyone visiting a Western Rite parish.
 export function WesternMassGuide() {
   return (
-    <div className="grid gap-8 px-1">
-      <p className="scripture-text text-lg leading-relaxed text-foreground/90">
+    <div className={css.guide}>
+      <p className={`scripture-text ${css.intro}`}>
         Western Rite Orthodox parishes celebrate the Mass of the ancient Western Church, the Liturgy of St. Tikhon or of
         St. Gregory, with the Orthodox faith and in communion with the Orthodox bishops. Follow it part by part.
       </p>
       {WESTERN_MASS.map((section) => (
-        <section key={section.title} aria-labelledby={`mass-${section.title}`} className="pt-5">
-          <h2 id={`mass-${section.title}`} className="text-2xl">{section.title}</h2>
-          <ol className="mt-4 grid gap-5">
+        <section key={section.title} aria-labelledby={`mass-${section.title}`} className={css.section}>
+          <h2 id={`mass-${section.title}`} className={css.sectionTitle}>{section.title}</h2>
+          <ol className={css.parts}>
             {section.parts.map((part) => (
               <li key={part.title}>
-                <h3 className="text-lg font-semibold">{part.title}</h3>
-                <p className="mt-1 text-base leading-relaxed text-foreground/85">{part.body}</p>
+                <h3 className={css.partTitle}>{part.title}</h3>
+                <p className={css.partBody}>{part.body}</p>
               </li>
             ))}
           </ol>
@@ -26,9 +27,9 @@ export function WesternMassGuide() {
         href="https://www.orthodoxwest.com/"
         target="_blank"
         rel="noopener noreferrer"
-        className="inline-flex min-h-11 w-fit items-center gap-2 text-sm text-foreground underline decoration-border underline-offset-[3px] hover:decoration-foreground"
+        className={css.link}
       >
-        The Orthodox West, from the Antiochian Western Rite Vicariate <ExternalLink aria-hidden className="h-4 w-4" />
+        The Orthodox West, from the Antiochian Western Rite Vicariate <ExternalLink aria-hidden className={css.linkIcon} />
         <span className="sr-only"> (opens in a new tab)</span>
       </a>
     </div>

@@ -1,0 +1,124 @@
+.panel {
+  padding-block: var(--space-5);
+}
+
+.title {
+  font-size: var(--text-base);
+  line-height: 1.65rem;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+}
+
+.note {
+  margin-top: var(--space-1);
+  font-size: var(--text-sm);
+  line-height: 1.4rem;
+  color: hsl(var(--muted-foreground));
+}
+
+.controls {
+  display: grid;
+  gap: var(--space-3);
+  margin-top: var(--space-4);
+}
+
+@media (min-width: 40rem) {
+  .controls {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: end;
+  }
+}
+
+.field {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.fieldLabel {
+  font-size: var(--text-sm);
+  line-height: 1.4rem;
+  font-weight: 500;
+  color: hsl(var(--foreground));
+}
+
+.search {
+  height: var(--tap);
+}
+
+.sortGroup {
+  justify-content: flex-start;
+  gap: var(--space-2);
+}
+
+.sortItem {
+  height: var(--tap);
+  padding-inline: var(--space-3);
+  border: 1px solid hsl(var(--border) / 0.6);
+  border-radius: var(--radius);
+  font-size: var(--text-xs);
+  line-height: 1.15rem;
+  font-weight: 600;
+}
+
+.sortItem[data-state="on"] {
+  border-color: hsl(var(--foreground));
+  background: hsl(var(--hover));
+}
+
+.list {
+  margin-top: var(--space-5);
+}
+
+.list > * + * {
+  border-top: var(--hairline);
+}
+
+.row {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-2);
+  padding-block: var(--space-3);
+}
+
+@media (min-width: 40rem) {
+  .row {
+    flex-direction: row;
+    align-items: center;
+  }
+}
+
+.rowRef {
+  font-size: var(--text-sm);
+  line-height: 1.4rem;
+  font-weight: 600;
+}
+
+.rowMeta {
+  margin-top: var(--space-1);
+  font-size: var(--text-sm);
+  line-height: 1.4rem;
+  color: hsl(var(--muted-foreground));
+}
+
+.rowActions {
+  display: flex;
+  gap: var(--space-2);
+}
+
+.remove {
+  color: hsl(var(--muted-foreground));
+}
+
+@media (hover: hover) {
+  .remove:hover {
+    color: hsl(var(--foreground));
+  }
+}
+
+.empty {
+  margin-top: var(--space-5);
+  font-size: var(--text-sm);
+  line-height: 1.4rem;
+  color: hsl(var(--muted-foreground));
+}

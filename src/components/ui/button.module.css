@@ -1,0 +1,138 @@
+@layer ui {
+.button {
+  display: inline-flex;
+  min-height: var(--tap);
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  white-space: nowrap;
+  border-radius: var(--radius);
+  border: 1px solid transparent;
+  font-size: var(--text-sm);
+  line-height: 1.4rem;
+  font-weight: 600;
+  transition-property: color, background-color, border-color, text-decoration-color, fill, stroke;
+  transition-duration: var(--fast);
+  transition-timing-function: var(--ease);
+}
+
+.button:disabled {
+  pointer-events: none;
+  opacity: 0.5;
+}
+
+.button svg {
+  pointer-events: none;
+  width: 1.125rem;
+  height: 1.125rem;
+  flex-shrink: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .button {
+    transition: none;
+  }
+}
+
+/* The one thing to do on a screen. Red, because in the book red marks rubrics and the one action. */
+.primary {
+  background-color: hsl(var(--primary));
+  color: hsl(var(--primary-foreground));
+}
+
+.primary:active {
+  background-color: hsl(var(--primary) / 0.8);
+}
+
+/* Everything else a person can do. */
+.outline {
+  border-color: hsl(var(--input));
+  background-color: transparent;
+  color: hsl(var(--foreground));
+}
+
+.outline:active,
+.ghost:active {
+  background-color: hsl(var(--hover) / 0.7);
+}
+
+.secondary {
+  background-color: hsl(var(--secondary));
+  color: hsl(var(--secondary-foreground));
+}
+
+.ghost {
+  color: hsl(var(--foreground));
+}
+
+/* Never filled at rest, so it cannot be mistaken for the primary action. */
+.destructive {
+  border-color: hsl(var(--destructive));
+  background-color: transparent;
+  color: hsl(var(--destructive));
+}
+
+/* Ink with an underline, never red: red is kept for rubrics and the one action. It sits inside a sentence,
+   so it takes no height or padding of its own unless a size is asked for. */
+.link {
+  min-height: 0;
+  border-width: 0;
+  color: hsl(var(--foreground));
+  text-decoration-line: underline;
+  text-decoration-color: hsl(var(--border));
+  text-underline-offset: 3px;
+}
+
+@media (hover: hover) {
+  .primary:hover {
+    background-color: hsl(var(--primary) / 0.9);
+  }
+  .primary:active {
+    background-color: hsl(var(--primary) / 0.8);
+  }
+  .outline:hover,
+  .secondary:hover,
+  .ghost:hover {
+    background-color: hsl(var(--hover));
+  }
+  .outline:active,
+  .ghost:active {
+    background-color: hsl(var(--hover) / 0.7);
+  }
+  .destructive:hover {
+    background-color: hsl(var(--destructive));
+    color: hsl(var(--destructive-foreground));
+  }
+  .link:hover {
+    text-decoration-color: hsl(var(--foreground));
+  }
+}
+
+.sizeDefault {
+  height: var(--tap);
+  padding-inline: var(--space-4);
+}
+
+.sizeSm {
+  height: 2.25rem;
+  padding-inline: var(--space-3);
+}
+
+@media (pointer: coarse) {
+  .sizeSm {
+    height: var(--tap);
+  }
+}
+
+.sizeLg {
+  height: 3rem;
+  padding-inline: var(--space-5);
+  font-size: var(--text-base);
+  line-height: 1.65rem;
+}
+
+.sizeIcon {
+  height: var(--tap);
+  width: var(--tap);
+}
+}

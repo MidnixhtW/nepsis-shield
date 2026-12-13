@@ -1,9 +1,12 @@
 /*
- * App styles, in cascade order. Tailwind gathers every @layer block into its base, components and
- * utilities sections, so within a layer the later file wins; keep this order when adding files.
- * Every theme's colours live in styles/brand.css, which comes last so its tokens win.
+ * App styles, in cascade order. Global rules sit in named layers; the UI kit's modules sit in the
+ * "ui" layer, and every other component module is unlayered, so a screen's own styles always beat
+ * the kit's defaults, whatever order the bundles load in. Every theme's colours live in
+ * styles/brand.css, which comes last so its tokens win.
  */
-@import "./styles/tailwind.css";
+@layer reset, base, components, ui;
+@import "./styles/tokens.css";
+@import "./styles/reset.css";
 @import "./styles/foundation.css";
 @import "./styles/typography.css";
 @import "./styles/motion.css";

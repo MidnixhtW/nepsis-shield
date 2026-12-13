@@ -1,0 +1,39 @@
+.card {
+  padding-block: var(--space-4);
+}
+
+@media (min-width: 40rem) {
+  .card {
+    padding-block: var(--space-5);
+  }
+}
+
+.title {
+  font-weight: 600;
+}
+
+.text {
+  margin-top: 2px;
+  font-size: var(--text-sm);
+  line-height: 1.4rem;
+  color: hsl(var(--muted-foreground));
+}
+
+.actions {
+  margin-top: var(--space-3);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--space-2);
+}
+
+.time {
+  height: var(--tap);
+  border: 1px solid hsl(var(--input));
+  border-radius: var(--radius);
+  background-color: hsl(var(--background));
+  padding-inline: var(--space-3);
+  font-size: var(--text-sm);
+  line-height: 1.4rem;
+}

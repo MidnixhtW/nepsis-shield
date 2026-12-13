@@ -1,6 +1,8 @@
-import { ExternalLink, Music } from "lucide-react";
+import { ExternalLink } from "@/components/icons";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
+import { cn } from "@/lib/utils";
+import css from "./DivineLiturgyCompanion.module.css";
 import { useAudio } from "@/components/app/AudioProvider";
 import { getSanctuaryTrack } from "@/lib/audioTracks";
 
@@ -83,37 +85,37 @@ export function DivineLiturgyCompanion() {
   const { playTrack } = useAudio();
 
   return (
-    <div className="grid gap-6">
+    <div className={css.root}>
       <Card>
-        <h2 className="text-2xl font-semibold tracking-tight">Divine Liturgy companion</h2>
-        <p className="mt-2 max-w-prose text-sm leading-relaxed text-foreground">
+        <h2 className={css.title}>Divine Liturgy companion</h2>
+        <p className={css.intro}>
           What happens at each part of the service, and what the people do.
         </p>
-        <div className="mt-4 flex flex-wrap gap-2">
+        <div className={css.actions}>
           <Button asChild className="btn-wrap">
             <a href="https://www.oca.org/orthodoxy/the-orthodox-faith/worship/the-divine-liturgy" target="_blank" rel="noopener noreferrer">
-              Read the OCA guide <ExternalLink aria-hidden className="h-4 w-4" />
+              Read the OCA guide <ExternalLink aria-hidden />
               <span className="sr-only"> (opens in a new tab)</span>
             </a>
           </Button>
           <Button type="button" variant="outline" className="btn-wrap" onClick={() => playTrack(getSanctuaryTrack("afr-music"))}>
-            <Music aria-hidden className="h-4 w-4" /> Live chant radio
+            Live chant radio
           </Button>
         </div>
       </Card>
 
-      <div className="grid gap-6 lg:grid-cols-[minmax(0,1.25fr)_minmax(280px,0.75fr)]">
-        <Card className="py-5">
-          <h3 className="text-lg font-semibold tracking-tight">The service, part by part</h3>
-          <ol className="mt-3 divide-y divide-border">
+      <div className={css.columns}>
+        <Card className={css.card}>
+          <h3 className={css.partsTitle}>The service, part by part</h3>
+          <ol className={css.parts}>
             {liturgyFlow.map((step, index) => (
-              <li key={step.title} className="flex items-start gap-3 py-4">
-                <span className="numeral w-5 shrink-0 text-right text-base text-muted-foreground">{index + 1}</span>
+              <li key={step.title} className={css.part}>
+                <span className={cn("numeral", css.partNumber)}>{index + 1}</span>
                 <div>
-                  <h4 className="text-sm font-semibold tracking-tight">{step.title}</h4>
-                  <p className="mt-1 text-sm leading-relaxed text-foreground">{step.cue}</p>
-                  <p className="mt-2 text-sm leading-relaxed">
-                    <span className="font-semibold">Practice: </span>
+                  <h4 className={css.partTitle}>{step.title}</h4>
+                  <p className={css.partCue}>{step.cue}</p>
+                  <p className={css.partPractice}>
+                    <span className={css.strong}>Practice: </span>
                     {step.response}
                   </p>
                 </div>
@@ -122,36 +124,36 @@ export function DivineLiturgyCompanion() {
           </ol>
         </Card>
 
-        <div className="grid content-start gap-6">
-          <Card className="py-5">
-            <h3 className="text-base font-semibold tracking-tight">If you are new</h3>
-            <ul className="mt-3 list-disc space-y-2 pl-5 text-sm leading-relaxed text-foreground marker:text-muted-foreground">
+        <div className={css.aside}>
+          <Card className={css.card}>
+            <h3 className={css.cardTitle}>If you are new</h3>
+            <ul className={css.cues}>
               {beginnerCues.map((cue) => (
                 <li key={cue}>{cue}</li>
               ))}
             </ul>
           </Card>
 
-          <Card className="py-5">
-            <h3 className="text-base font-semibold tracking-tight">Communion preparation</h3>
-            <p className="mt-2 text-sm leading-relaxed text-foreground">
+          <Card className={css.card}>
+            <h3 className={css.cardTitle}>Communion preparation</h3>
+            <p className={css.cardText}>
               Preparation normally includes prayer, fasting, reconciliation, confession as needed, and blessing from your priest according to parish practice.
             </p>
           </Card>
 
-          <Card className="py-5">
-            <h3 className="text-base font-semibold tracking-tight">Service texts and guides</h3>
-            <ul className="mt-2 divide-y divide-border">
+          <Card className={css.card}>
+            <h3 className={css.cardTitle}>Service texts and guides</h3>
+            <ul className={css.sources}>
               {sourceLinks.map((link) => (
                 <li key={link.href}>
                   <a
                     href={link.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex min-h-11 items-center justify-between gap-3 px-1 py-2.5 text-sm font-medium hover:bg-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
+                    className={css.source}
                   >
                     {link.label}
-                    <ExternalLink aria-hidden className="h-4 w-4 shrink-0 text-muted-foreground" />
+                    <ExternalLink aria-hidden className={css.sourceIcon} />
                     <span className="sr-only"> (opens in a new tab)</span>
                   </a>
                 </li>
@@ -159,7 +161,7 @@ export function DivineLiturgyCompanion() {
             </ul>
           </Card>
 
-          <p className="text-sm leading-relaxed text-muted-foreground">
+          <p className={css.note}>
             This guide helps you take part; it does not replace your parish’s service book, priest, choir director, or local customs.
           </p>
         </div>

@@ -1,5 +1,6 @@
 import { cn } from "@/lib/utils";
 import { ruleVariants, type VigilanceNeed } from "@/lib/ruleOfVigilance";
+import css from "./RuleVariantPicker.module.css";
 
 // Lets someone pick which version of their rule to keep, e.g. "Daily examen" or "Preparing for confession".
 export function RuleVariantPicker({
@@ -17,7 +18,7 @@ export function RuleVariantPicker({
   const active = variants.find((variant) => variant.id === value)?.id ?? variants[0].id;
 
   return (
-    <div role="radiogroup" aria-label="Version of this rule" className={cn("grid gap-2 sm:grid-cols-3", className)}>
+    <div role="radiogroup" aria-label="Version of this rule" className={cn(css.picker, className)}>
       {variants.map((variant) => {
         const selected = variant.id === active;
         return (
@@ -27,13 +28,11 @@ export function RuleVariantPicker({
             role="radio"
             aria-checked={selected}
             onClick={() => onChange(variant.id)}
-            className={cn(
-              "rounded-lg border px-3 py-2.5 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
-              selected ? "border-foreground bg-hover" : "border-border hover:bg-hover",
-            )}
+            className={css.option}
+            data-selected={selected || undefined}
           >
-            <span className={cn("block text-sm font-semibold", selected ? "text-accent" : "text-foreground")}>{variant.label}</span>
-            <span className="mt-0.5 block text-xs leading-snug text-muted-foreground">{variant.description}</span>
+            <span className={css.label}>{variant.label}</span>
+            <span className={css.description}>{variant.description}</span>
           </button>
         );
       })}

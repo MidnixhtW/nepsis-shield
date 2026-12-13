@@ -1,18 +1,20 @@
 import { SAYINGS_SOURCE, sayingForDay } from "@/content/fathersSayings";
 import { ShareCardButton } from "@/components/app/ShareCardButton";
+import { cn } from "@/lib/utils";
+import css from "./FathersSayingCard.module.css";
 
 // One saying of the Desert Fathers each day on Today.
 export function FathersSayingCard({ today }: { today: Date }) {
   const saying = sayingForDay(today);
   return (
-    <section className="px-1 py-7" role="region" aria-label="A word from the Fathers">
-      <h2 className="text-2xl">A word from the Fathers</h2>
-      <figure className="mt-3">
-        <blockquote className="scripture-text text-xl leading-relaxed">{saying.text}</blockquote>
-        <figcaption className="mt-2 text-sm font-semibold text-foreground/80">{saying.who}</figcaption>
+    <section className={css.section} role="region" aria-label="A word from the Fathers">
+      <h2 className={css.title}>A word from the Fathers</h2>
+      <figure className={css.figure}>
+        <blockquote className={cn("scripture-text", css.saying)}>{saying.text}</blockquote>
+        <figcaption className={css.who}>{saying.who}</figcaption>
       </figure>
-      <div className="mt-3 flex flex-wrap items-center justify-between gap-2">
-        <p className="text-sm text-foreground/70">{SAYINGS_SOURCE}</p>
+      <div className={css.footer}>
+        <p className={css.source}>{SAYINGS_SOURCE}</p>
         <ShareCardButton card={{ context: "A word from the Fathers", text: saying.text, attribution: saying.who }} fileName="word-from-the-fathers.png" />
       </div>
     </section>

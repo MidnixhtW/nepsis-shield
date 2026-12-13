@@ -1,0 +1,183 @@
+.page {
+  min-height: 100dvh;
+  background: hsl(var(--background));
+  color: hsl(var(--foreground));
+}
+
+.header {
+  margin-inline: auto;
+  display: flex;
+  max-width: 42rem;
+  align-items: center;
+  padding-inline: var(--space-3);
+  padding-top: max(0.75rem, env(safe-area-inset-top));
+}
+
+.back {
+  padding-inline: var(--space-3);
+}
+
+.main {
+  margin-inline: auto;
+  max-width: 42rem;
+  padding-inline: var(--space-5);
+  padding-bottom: 5rem;
+}
+
+.intro {
+  padding-top: var(--space-6);
+}
+
+.title {
+  text-wrap: balance;
+  font-size: var(--text-title);
+  line-height: 1.1;
+}
+
+.lead {
+  margin-top: var(--space-4);
+  font-size: var(--text-base);
+  line-height: var(--leading-body);
+  color: hsl(var(--foreground));
+}
+
+.actions {
+  margin-top: var(--space-6);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-2);
+}
+
+.primary {
+  height: 3.5rem;
+  padding-inline: var(--space-6);
+  font-size: var(--text-base);
+  line-height: 1.65rem;
+  font-weight: 600;
+}
+
+.note {
+  font-size: var(--text-sm);
+  line-height: 1.4rem;
+  color: hsl(var(--muted-foreground));
+}
+
+.quietLink {
+  display: inline-flex;
+  min-height: var(--tap);
+  align-items: center;
+  font-size: var(--text-sm);
+  line-height: 1.4rem;
+  color: hsl(var(--muted-foreground));
+  text-underline-offset: 4px;
+}
+
+@media (hover: hover) {
+  .quietLink:hover {
+    color: hsl(var(--foreground));
+    text-decoration: underline;
+  }
+}
+
+.share {
+  margin-top: 3.5rem;
+}
+
+.shareTitle {
+  font-size: var(--text-xl);
+  line-height: var(--leading-tight);
+}
+
+.shareText {
+  margin-top: var(--space-2);
+  font-size: var(--text-base);
+  line-height: 1.65rem;
+  color: hsl(var(--foreground));
+}
+
+.shareBody {
+  margin-top: var(--space-5);
+  display: grid;
+  align-items: center;
+  gap: var(--space-5);
+}
+
+.shareActions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-2);
+}
+
+.shareButton {
+  height: 3rem;
+  padding-inline: var(--space-5);
+}
+
+/* A QR code needs a white quiet zone to scan, whatever the theme. */
+.qr {
+  width: 9rem;
+  height: 9rem;
+  border-radius: var(--radius);
+  background: white;
+  padding: var(--space-2);
+}
+
+.apkNote {
+  margin-top: 3.5rem;
+  border-top: 1px solid hsl(var(--border) / 0.8);
+  padding-top: var(--space-5);
+  font-size: var(--text-sm);
+  line-height: var(--leading-body);
+  color: hsl(var(--foreground));
+}
+
+.dialogTitle {
+  font-size: var(--text-lg);
+  line-height: 1.75rem;
+}
+
+.steps {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.step {
+  display: flex;
+  gap: var(--space-4);
+}
+
+.stepNumber {
+  font-family: var(--font-heading);
+  font-weight: var(--heading-weight);
+  letter-spacing: var(--heading-tracking);
+  font-size: var(--text-lg);
+  line-height: 1;
+  color: hsl(var(--accent));
+  font-variant-numeric: tabular-nums;
+}
+
+.stepText {
+  font-size: var(--text-base);
+  line-height: 1.65rem;
+}
+
+.done {
+  margin-top: var(--space-2);
+  height: 3rem;
+}
+
+@media (min-width: 40rem) {
+  .intro {
+    padding-top: var(--space-6);
+  }
+
+  .shareBody {
+    grid-template-columns: 1fr auto;
+  }
+
+  .dialog {
+    max-width: 28rem;
+  }
+}

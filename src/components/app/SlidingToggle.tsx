@@ -1,5 +1,6 @@
 import { useLayoutEffect, useRef, useState } from "react";
 import { cn } from "@/lib/utils";
+import css from "./SlidingToggle.module.css";
 
 // A row of choices where the highlight glides to the one chosen, so the change is seen rather than just happening.
 // Still for reduced motion. Behaves as a radio group: arrow keys move the choice.
@@ -48,7 +49,7 @@ export function SlidingToggle<T extends string>({
       ref={row}
       role="radiogroup"
       aria-label={label}
-      className={cn("relative inline-flex max-w-full flex-wrap gap-y-1 rounded-lg border border-border/60 bg-background/40 p-1", className)}
+      className={cn(css.group, className)}
       onKeyDown={(event) => {
         if (event.key === "ArrowRight" || event.key === "ArrowDown") {
           event.preventDefault();
@@ -63,12 +64,11 @@ export function SlidingToggle<T extends string>({
       {box ? (
         <span
           aria-hidden
-          className="absolute left-0 top-0 rounded-full bg-hover ring-1 ring-foreground/30 transition-transform duration-300 motion-reduce:transition-none"
+          className={css.highlight}
           style={{
             width: box.width,
             height: box.height,
             transform: `translate(${box.left}px, ${box.top}px)`,
-            transitionTimingFunction: "cubic-bezier(0.34, 1.3, 0.64, 1)",
           }}
         />
       ) : null}
@@ -82,10 +82,7 @@ export function SlidingToggle<T extends string>({
             aria-checked={checked}
             tabIndex={checked || (!options.some((item) => item.id === value) && option === options[0]) ? 0 : -1}
             onClick={() => onChange(option.id)}
-            className={cn(
-              "relative z-10 h-11 whitespace-nowrap rounded-lg px-3.5 text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
-              checked ? "font-semibold text-foreground" : "text-muted-foreground hover:text-foreground",
-            )}
+            className={css.option}
           >
             {option.label}
           </button>

@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link } from "react-router";
-import { Square, Users, Volume2 } from "lucide-react";
+import { Stop, Volume } from "@/components/icons";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -9,6 +9,7 @@ import { cn } from "@/lib/utils";
 import { canPlayItems, startNarration, stopReadAloud, useReadAloud } from "@/lib/readAloud";
 import { clipUrl, useReader } from "@/lib/narration";
 import { spokenText } from "@/lib/narrationText";
+import css from "./FamilyPrayer.module.css";
 
 type Part = "tonight" | "learn" | "stories" | "parents";
 
@@ -24,22 +25,19 @@ export function FamilyPrayer() {
   const [part, setPart] = useState<Part>("tonight");
 
   return (
-    <div className="grid gap-4">
-      <Card className="py-5 sm:py-6">
-        <p className="text-sm leading-relaxed text-foreground">
+    <div className={css.page}>
+      <Card className={css.card}>
+        <p className={css.intro}>
           The home is a little church. A few minutes before the icons each evening, with simple prayers your children can say with you, is how faith is passed on.
         </p>
-        <div role="group" aria-label="Family sections" className="mt-4 flex flex-wrap gap-2">
+        <div role="group" aria-label="Family sections" className={css.parts}>
           {PARTS.map(({ id, label }) => (
             <button
               key={id}
               type="button"
               aria-pressed={part === id}
               onClick={() => setPart(id)}
-              className={cn(
-                "inline-flex min-h-11 items-center rounded-lg border px-3.5 text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
-                part === id ? "border-foreground bg-hover text-foreground" : "border-border text-muted-foreground hover:text-foreground",
-              )}
+              className={css.part}
             >
               {label}
             </button>
@@ -57,24 +55,24 @@ export function FamilyPrayer() {
 
 function TonightPrayer() {
   return (
-    <Card className="py-5 sm:py-6">
-      <h3 className="text-lg font-semibold tracking-tight">Evening prayer together, about 5 minutes</h3>
-      <ol className="mt-4 grid gap-4">
+    <Card className={css.card}>
+      <h3 className={css.cardTitle}>Evening prayer together, about 5 minutes</h3>
+      <ol className={css.steps}>
         {EVENING_PRAYER.map((step, index) => (
-          <li key={step.title} className="flex items-start gap-3">
-            <span aria-hidden className="numeral w-5 shrink-0 text-right text-base text-muted-foreground">
+          <li key={step.title} className={css.step}>
+            <span aria-hidden className={`numeral ${css.stepNumber}`}>
               {index + 1}
             </span>
             <div>
-              <p className="font-semibold">{step.title}</p>
-              <p className="text-xs font-semibold text-muted-foreground">{step.who}</p>
-              {step.note ? <p className="mt-1 text-sm leading-relaxed text-foreground">{step.note}</p> : null}
-              {step.say ? <p className="scripture-text mt-2 whitespace-pre-line text-[1.08rem] leading-relaxed">{step.say}</p> : null}
+              <p className={css.stepTitle}>{step.title}</p>
+              <p className={css.stepWho}>{step.who}</p>
+              {step.note ? <p className={css.stepNote}>{step.note}</p> : null}
+              {step.say ? <p className={`scripture-text ${css.stepSay}`}>{step.say}</p> : null}
             </div>
           </li>
         ))}
       </ol>
-      <p className="mt-5 text-sm leading-relaxed text-foreground">
+      <p className={css.source}>
         The prayer for the family is from {ST_TIKHON}; the blessing is Numbers 6:24–26.
       </p>
     </Card>
@@ -83,20 +81,20 @@ function TonightPrayer() {
 
 function PrayersToLearn() {
   return (
-    <Card className="py-5 sm:py-6">
-      <h3 className="text-lg font-semibold tracking-tight">Short prayers children can learn</h3>
-      <p className="mt-1 text-sm text-muted-foreground">
+    <Card className={css.card}>
+      <h3 className={css.cardTitle}>Short prayers children can learn</h3>
+      <p className={css.cardLead}>
         Learn one at a time. Say it together until your child can say it alone. Older children can practice the longer ones, and the Creed and Our Father, in{" "}
-        <Link to="/learn?tab=byheart" className="font-semibold text-foreground underline decoration-border underline-offset-[3px] hover:decoration-foreground">Learn by heart</Link>.
+        <Link to="/learn?tab=byheart" className={css.link}>Learn by heart</Link>.
       </p>
-      <ul className="mt-3 divide-y divide-border">
+      <ul className={css.prayerList}>
         {CHILD_PRAYERS.map((prayer) => (
-          <li key={prayer.text} className="py-4">
-            <p className="scripture-text text-[1.08rem] leading-relaxed">{prayer.text}</p>
-            <p className="mt-1 text-sm text-muted-foreground">{prayer.when}</p>
-            {prayer.source ? <p className="mt-1 text-sm text-muted-foreground">From {prayer.source}</p> : null}
+          <li key={prayer.text} className={css.prayer}>
+            <p className={`scripture-text ${css.prayerText}`}>{prayer.text}</p>
+            <p className={css.prayerMeta}>{prayer.when}</p>
+            {prayer.source ? <p className={css.prayerMeta}>From {prayer.source}</p> : null}
             {prayer.learnId ? (
-              <Link to={`/learn?tab=byheart&prayer=${prayer.learnId}`} className="mt-2 inline-block text-sm font-semibold text-foreground underline decoration-border underline-offset-[3px] hover:decoration-foreground">
+              <Link to={`/learn?tab=byheart&prayer=${prayer.learnId}`} className={cn(css.link, css.practice)}>
                 Practice it by heart
               </Link>
             ) : null}
@@ -116,37 +114,37 @@ function SaintStories() {
     return { text: spokenText(lines), audio: clipUrl(reader, lines) };
   };
   return (
-    <Card className="py-5 sm:py-6">
-      <h3 className="text-lg font-semibold tracking-tight">Saint stories for children</h3>
-      <p className="mt-1 text-sm text-muted-foreground">Short enough for bedtime. Read one, then ask what your child noticed.</p>
-      <Accordion type="single" collapsible className="mt-3">
+    <Card className={css.card}>
+      <h3 className={css.cardTitle}>Saint stories for children</h3>
+      <p className={css.cardLead}>Short enough for bedtime. Read one, then ask what your child noticed.</p>
+      <Accordion type="single" collapsible className={css.stories}>
         {SAINT_STORIES.map((story) => (
           <AccordionItem key={story.saint} value={story.saint}>
-            <AccordionTrigger className="text-left">
+            <AccordionTrigger className={css.storyTrigger}>
               <span>
-                <span className="block font-semibold">{story.title}</span>
-                <span className="block text-xs font-normal text-muted-foreground">{story.saint}, {story.day}</span>
+                <span className={css.storyTitle}>{story.title}</span>
+                <span className={css.storyMeta}>{story.saint}, {story.day}</span>
               </span>
             </AccordionTrigger>
             <AccordionContent>
-              <div className="grid gap-3">
+              <div className={css.story}>
                 {canPlayItems([listen(story)]) ? (
                   <Button
                     type="button"
                     variant="outline"
                     size="sm"
-                    className="w-fit"
+                    className={css.listen}
                     aria-pressed={reading.title === story.title}
                     onClick={() => (reading.title === story.title ? stopReadAloud() : startNarration(story.title, [listen(story)]))}
                   >
-                    {reading.title === story.title ? <Square className="mr-2 h-4 w-4" /> : <Volume2 className="mr-2 h-4 w-4" />}
+                    {reading.title === story.title ? <Stop /> : <Volume />}
                     {reading.title === story.title ? "Stop" : "Read it to me"}
                   </Button>
                 ) : null}
                 {story.story.map((paragraph) => (
-                  <p key={paragraph.slice(0, 24)} className="scripture-text text-[1.05rem] leading-relaxed">{paragraph}</p>
+                  <p key={paragraph.slice(0, 24)} className={`scripture-text ${css.storyText}`}>{paragraph}</p>
                 ))}
-                <p className="text-sm font-semibold">{story.lesson}</p>
+                <p className={css.lesson}>{story.lesson}</p>
               </div>
             </AccordionContent>
           </AccordionItem>
@@ -158,18 +156,18 @@ function SaintStories() {
 
 function ParentNotes() {
   return (
-    <Card className="py-5 sm:py-6">
-      <h3 className="text-lg font-semibold tracking-tight">For parents</h3>
-      <ul className="mt-3 list-disc space-y-2 pl-5 text-sm leading-relaxed marker:text-muted-foreground">
+    <Card className={css.card}>
+      <h3 className={css.cardTitle}>For parents</h3>
+      <ul className={css.notes}>
         {PARENT_NOTES.map((note) => (
           <li key={note}>{note}</li>
         ))}
       </ul>
-      <div className="mt-6">
-        <h4 className="text-sm font-semibold">Pray for each other during the day</h4>
-        <p className="mt-1 text-sm text-muted-foreground">A family prayer group lets everyone share requests and see who has prayed, even when you are apart.</p>
-        <Button asChild variant="outline" size="sm" className="mt-3">
-          <Link to="/pray?tab=groups"><Users aria-hidden className="h-4 w-4" /> Start a family group</Link>
+      <div className={css.group}>
+        <h4 className={css.groupTitle}>Pray for each other during the day</h4>
+        <p className={css.cardLead}>A family prayer group lets everyone share requests and see who has prayed, even when you are apart.</p>
+        <Button asChild variant="outline" size="sm" className={css.groupButton}>
+          <Link to="/pray?tab=groups">Start a family group</Link>
         </Button>
       </div>
     </Card>

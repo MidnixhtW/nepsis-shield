@@ -1,0 +1,60 @@
+.nav {
+  margin-top: var(--space-5);
+}
+
+.order {
+  border-bottom: var(--hairline);
+}
+
+.row {
+  display: flex;
+  min-height: var(--tap);
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding-block: var(--space-2);
+  border-top: var(--hairline);
+  color: hsl(var(--muted-foreground));
+  text-decoration: none;
+}
+
+.row:focus-visible {
+  outline-offset: -2px;
+}
+
+.label {
+  font-size: var(--text-base);
+  line-height: var(--leading-snug);
+}
+
+.row[data-current] {
+  color: hsl(var(--foreground));
+}
+
+.row[data-current] .label {
+  font-weight: 600;
+}
+
+.row[data-done] {
+  color: hsl(var(--foreground));
+}
+
+/* The status reads like a rubric in the margin: small capitals, red for the hour that has come. */
+.status {
+  font-size: var(--text-xs);
+  font-variant-caps: all-small-caps;
+  letter-spacing: 0.08em;
+  color: hsl(var(--muted-foreground));
+}
+
+.row[data-current] .status {
+  color: hsl(var(--rubric));
+}
+
+@media (hover: hover) {
+  .row:hover .label {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+    text-decoration-thickness: 1px;
+  }
+}

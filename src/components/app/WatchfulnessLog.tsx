@@ -1,4 +1,6 @@
 import { useDailyRhythm } from "@/lib/dailyHabits";
+import { cn } from "@/lib/utils";
+import css from "./WatchfulnessLog.module.css";
 
 // A private, quiet line about this week: how many days a rule was prayed. No grid, no run of days, nothing to chase.
 // A missed day is simply not counted.
@@ -14,8 +16,8 @@ export function WatchfulnessLog() {
 
   return (
     <section aria-labelledby="watchfulness-log-title">
-      <h2 id="watchfulness-log-title" className="px-1 text-xl">This week</h2>
-      <p className="scripture-text mt-1 px-1 text-lg">{line}</p>
+      <h2 id="watchfulness-log-title" className={css.title}>This week</h2>
+      <p className={cn("scripture-text", css.line)}>{line}</p>
     </section>
   );
 }

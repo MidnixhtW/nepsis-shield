@@ -1,0 +1,58 @@
+.page {
+  margin-inline: auto;
+  min-height: 100dvh;
+  width: 100%;
+  padding-bottom: calc(var(--space-6) + env(safe-area-inset-bottom));
+  padding-left: max(var(--space-4), env(safe-area-inset-left));
+  padding-right: max(var(--space-4), env(safe-area-inset-right));
+  padding-top: max(var(--space-5), env(safe-area-inset-top));
+}
+
+@media (min-width: 40rem) {
+  .page {
+    padding-bottom: var(--space-6);
+    padding-left: max(var(--space-5), env(safe-area-inset-left));
+    padding-right: max(var(--space-5), env(safe-area-inset-right));
+    padding-top: max(var(--space-6), env(safe-area-inset-top));
+  }
+}
+
+@media (min-width: 64rem) {
+  .page {
+    padding-inline: var(--space-6);
+    padding-top: var(--space-6);
+  }
+}
+
+.compact {
+  max-width: 56rem;
+}
+
+.default {
+  max-width: 64rem;
+}
+
+.wide {
+  max-width: 72rem;
+}
+
+.policies {
+  margin-top: var(--space-6);
+}
+
+/* Pages outside the main tabs still show the read-aloud player while something is playing. */
+.player {
+  pointer-events: none;
+  position: fixed;
+  inset-inline: 0;
+  bottom: max(var(--space-4), env(safe-area-inset-bottom));
+  z-index: 40;
+  margin-inline: auto;
+  width: 100%;
+  max-width: 28rem;
+  padding-inline: var(--space-4);
+}
+
+.playerBar {
+  pointer-events: auto;
+}

@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { cn } from "@/lib/utils";
+import css from "./PageHead.module.css";
 
 /** The page's name and its few actions on one line. No eyebrow or subtitle: facts belong in the page body. */
 export function PageHead({
@@ -17,19 +18,19 @@ export function PageHead({
   className?: string;
 }) {
   return (
-    <header className={cn("mb-6 pt-1 sm:mb-8", className)}>
-      <div className="flex flex-wrap items-end justify-between gap-x-4 gap-y-3">
-        <div className="flex min-w-0 items-end gap-2">
+    <header className={cn(css.head, className)}>
+      <div className={css.bar}>
+        <div className={css.lead}>
           {back}
           <h1
             id="page-title"
             tabIndex={-1}
-            className="min-w-0 text-balance font-display text-3xl leading-[1.1] [overflow-wrap:anywhere] focus:outline-none"
+            className={css.title}
           >
             {title}
           </h1>
         </div>
-        {actions ? <div className="flex flex-wrap items-center gap-2">{actions}</div> : null}
+        {actions ? <div className={css.actions}>{actions}</div> : null}
       </div>
     </header>
   );

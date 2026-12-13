@@ -1,38 +1,36 @@
 import { Link } from "react-router";
-import { ChevronRight, Crosshair, Flame, SlidersHorizontal } from "lucide-react";
+import { ChevronRight } from "@/components/icons";
 import { Card } from "@/components/ui/card";
-import { SaintHaloIcon } from "@/components/app/OrthodoxMotifs";
+import { cn } from "@/lib/utils";
+import css from "./ForThoseWhoServe.module.css";
 
 // Learn > For those who serve: the support the app adds for people who keep watch over others for a living.
 const links = [
-  { to: "/field-manual", label: "Life and service guide", hint: "Stress, grief, duty and travel, role by role", icon: Crosshair },
-  { to: "/saints", label: "Saints", hint: "Warrior saints and patrons of those who serve", icon: SaintHaloIcon },
-  { to: "/pray?tab=services&service=fallen-warriors", label: "Canon for the Fallen in Battle", hint: "The Church's prayer for those who gave their lives", icon: Flame },
-  { to: "/settings#role", label: "Choose your service role", hint: "Show this support first across the app", icon: SlidersHorizontal },
+  { to: "/field-manual", label: "Life and service guide", hint: "Stress, grief, duty and travel, role by role" },
+  { to: "/saints", label: "Saints", hint: "Warrior saints and patrons of those who serve" },
+  { to: "/pray?tab=services&service=fallen-warriors", label: "Canon for the Fallen in Battle", hint: "The Church's prayer for those who gave their lives" },
+  { to: "/settings#role", label: "Choose your service role", hint: "Show this support first across the app" },
 ];
 
 export function ForThoseWhoServe() {
   return (
-    <Card className="py-5">
-      <h2 className="text-xl font-semibold tracking-tight">For those who keep watch over others</h2>
-      <p className="mt-2 text-sm leading-relaxed text-foreground">
+    <Card className={css.card}>
+      <h2 className={css.title}>For those who keep watch over others</h2>
+      <p className={css.intro}>
         Every Christian keeps watch over something. Some do it for a living: military, police, fire, EMS, dispatch, corrections and chaplains. St Michael the Archangel, the app's patron, stands with them. These pages add prayers and guidance for that work.
       </p>
-      <ul className="mt-4 grid divide-y divide-border/60">
-        {links.map(({ to, label, hint, icon: Icon }) => (
+      <ul className={css.list}>
+        {links.map(({ to, label, hint }) => (
           <li key={to}>
             <Link
               to={to}
-              className="tap flex min-h-11 items-center gap-3 px-1 py-3 hover:bg-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
+              className={cn("tap", css.link)}
             >
-              <span aria-hidden className="shrink-0 text-muted-foreground">
-                <Icon className="h-4 w-4" />
+              <span className={css.text}>
+                <span className={css.label}>{label}</span>
+                <span className={css.hint}>{hint}</span>
               </span>
-              <span className="min-w-0 flex-1">
-                <span className="block text-sm font-semibold">{label}</span>
-                <span className="block text-xs text-muted-foreground">{hint}</span>
-              </span>
-              <ChevronRight className="h-4 w-4 shrink-0 text-muted-foreground" />
+              <ChevronRight className={css.chevron} />
             </Link>
           </li>
         ))}

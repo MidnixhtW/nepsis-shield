@@ -1,0 +1,53 @@
+@layer ui {
+.list {
+  display: flex;
+  max-width: 100%;
+  touch-action: pan-x;
+  align-items: stretch;
+  justify-content: flex-start;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-behavior: smooth;
+  border-bottom: var(--hairline);
+  color: hsl(var(--muted-foreground));
+  scrollbar-width: none;
+}
+
+.list::-webkit-scrollbar {
+  display: none;
+}
+
+.trigger {
+  margin-bottom: -1px;
+  display: inline-flex;
+  min-height: var(--tap);
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+  border-bottom: 2px solid transparent;
+  padding-inline: var(--space-4);
+  font-size: var(--text-sm);
+  line-height: 1.4rem;
+  color: hsl(var(--muted-foreground));
+}
+
+/* Drawn inside, so the scrolling list does not clip it. */
+.trigger:focus-visible {
+  outline-offset: -2px;
+}
+
+.trigger:disabled {
+  pointer-events: none;
+  opacity: 0.5;
+}
+
+.trigger[data-state="active"] {
+  border-bottom-color: hsl(var(--primary));
+  color: hsl(var(--foreground));
+}
+
+.content {
+  margin-top: var(--space-2);
+}
+}

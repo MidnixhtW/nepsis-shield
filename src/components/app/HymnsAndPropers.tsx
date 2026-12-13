@@ -1,7 +1,6 @@
 import { useMemo, useState } from "react";
 import { useCurrentDay } from "@/hooks/useCurrentDay";
 import { format } from "date-fns";
-import { ExternalLink, PlayCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
@@ -16,6 +15,9 @@ import { useAudio } from "@/components/app/AudioProvider";
 import { useSettings } from "@/hooks/useSettings";
 import { getSanctuaryTrack } from "@/lib/audioTracks";
 import { buildOcaDailyUrl } from "@/lib/orthocal";
+import { cn } from "@/lib/utils";
+import css from "./HymnsAndPropers.module.css";
+import { ExternalLink } from "@/components/icons";
 
 type DailySource = "preferred" | "oca" | "goarch";
 
@@ -47,26 +49,26 @@ export function HymnsAndPropers() {
   );
 
   return (
-    <div className="grid gap-4">
-      <Card className="py-5">
-        <div className="flex items-start justify-between gap-3">
+    <div className={css.stack}>
+      <Card className={css.card}>
+        <div className={css.header}>
           <div>
-            <h2 className="text-xl font-semibold tracking-tight">Hymns & propers</h2>
+            <h2 className={css.title}>Hymns & propers</h2>
           </div>
         </div>
 
-        <Separator className="my-4" />
+        <Separator className={css.separator} />
 
-        <div className="grid gap-3">
-          <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+        <div className={css.body}>
+          <div className={css.dateRow}>
             <div>
-              <p className="text-sm font-semibold">{format(today, "MMMM d")}</p>
+              <p className={css.date}>{format(today, "MMMM d")}</p>
             </div>
 
-            <div className="grid gap-2 sm:justify-items-end">
-              <p className="text-sm font-medium text-foreground">Daily source</p>
+            <div className={css.sourceField}>
+              <p className={css.sourceLabel}>Daily source</p>
               <Select value={source} onValueChange={(v) => setSource(v as DailySource)}>
-                <SelectTrigger aria-label="Daily hymn source" className="h-10 w-full rounded-lg sm:w-[220px]">
+                <SelectTrigger aria-label="Daily hymn source" className={css.sourceTrigger}>
                   <SelectValue placeholder="Choose" />
                 </SelectTrigger>
                 <SelectContent>
@@ -80,36 +82,36 @@ export function HymnsAndPropers() {
 
           <Button asChild className="btn-wrap">
             <a href={openUrl} target="_blank" rel="noopener noreferrer"><span className="sr-only"> (opens in a new tab) </span>
-              Open daily texts <ExternalLink className="ml-2 h-4 w-4" />
+              Open daily texts <ExternalLink className={css.openIcon} />
             </a>
           </Button>
 
-          <div className="grid gap-2 sm:grid-cols-2">
+          <div className={css.links}>
             <Button
               asChild
               variant="outline"
-              className="btn-wrap h-11 justify-between border-border hover:bg-hover"
+              className={cn("btn-wrap", css.linkButton)}
             >
               <a
                 href="https://www.oca.org/saints/troparia"
                 target="_blank"
                 rel="noopener noreferrer"
               ><span className="sr-only"> (opens in a new tab) </span>
-                Troparia & Kontakia (OCA) <ExternalLink className="h-4 w-4" />
+                Troparia & Kontakia (OCA) <ExternalLink />
               </a>
             </Button>
 
             <Button
               type="button"
               variant="outline"
-              className="btn-wrap h-11 justify-between border-border hover:border-input hover:bg-hover"
+              className={cn("btn-wrap", css.linkButton, css.radioButton)}
               onClick={() => playTrack(getSanctuaryTrack("afr-music"))}
             >
-              Play live chant radio <PlayCircle className="h-4 w-4" />
+              Play live chant radio
             </Button>
           </div>
 
-          <p className="break-words text-sm text-muted-foreground">
+          <p className={css.credit}>
             Hymns are taken from the OCA, the Greek Orthodox Archdiocese and the AGES Digital Chant Stand.
           </p>
         </div>

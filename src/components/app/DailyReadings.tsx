@@ -1,7 +1,7 @@
 import { useDailyCalendar } from "@/hooks/useDailyCalendar";
 import { format } from "date-fns";
 import { DailyContentStatus } from "@/components/app/DailyContentStatus";
-import { ExternalLink, Square, Volume2 } from "lucide-react";
+import { ExternalLink, Stop, Volume } from "@/components/icons";
 import {
   Accordion,
   AccordionContent,
@@ -23,17 +23,19 @@ import { getStoredItem, setStoredItem } from "@/lib/deviceStorage";
 import { prefsKey, type ReadPrefs } from "@/lib/bible/reader";
 import { markHabitComplete } from "@/lib/dailyHabits";
 import { GospelFathers } from "@/components/app/GospelFathers";
+import { cn } from "@/lib/utils";
+import css from "./DailyReadings.module.css";
 
 // Shaped like the two readings that replace it: a name, the reference, then lines of text. Shown only after a delay.
 function ReadingsSkeleton() {
   return (
-    <div role="status" className="grid gap-3">
+    <div role="status" className={css.skeleton}>
       <span className="sr-only">Loading readings</span>
       {Array.from({ length: 2 }).map((_, index) => (
-        <div key={index} className="border-t border-border/60 pt-4">
-          <Skeleton className="h-5 w-24 rounded-sm border-0" />
-          <Skeleton className="mt-1.5 h-3.5 w-32 rounded-sm border-0" />
-          <TextSkeleton lines={4} className="mt-4" />
+        <div key={index} className={css.reading}>
+          <Skeleton className={css.skeletonName} />
+          <Skeleton className={css.skeletonRef} />
+          <TextSkeleton lines={4} className={css.skeletonText} />
         </div>
       ))}
     </div>
@@ -75,26 +77,26 @@ function ReadingCard({
 }) {
   const textRef = useRef<HTMLParagraphElement>(null);
   return (
-    <div className="border-t border-border/60 pt-4">
-      <div className="flex items-center justify-between gap-3">
-        <div className="min-w-0">
-          <h3 className="font-display text-lg leading-snug">{label}</h3>
-          {display ? <p className="text-sm text-muted-foreground">{display}</p> : null}
+    <div className={css.reading}>
+      <div className={css.readingHeader}>
+        <div className={css.readingName}>
+          <h3 className={css.readingTitle}>{label}</h3>
+          {display ? <p className={css.reference}>{display}</p> : null}
         </div>
         {text ? <ShareSelectionButton container={textRef} attribution={display || label} context={label} /> : null}
       </div>
 
       {text ? (
-        <p ref={textRef} className="scripture-text mt-3 whitespace-pre-wrap text-foreground" style={{ fontSize: `${size}px` }}>
+        <p ref={textRef} className={cn("scripture-text", css.text)} style={{ fontSize: `${size}px` }}>
           {text}
         </p>
       ) : (
-        <div className="mt-3 grid gap-2">
-          <p className="text-sm text-muted-foreground">
+        <div className={css.missing}>
+          <p className={css.muted}>
             Text was not included in the calendar feed for this reading.
           </p>
           {onReadInApp ? (
-            <Button type="button" variant="outline" className="w-fit" onClick={onReadInApp}>
+            <Button type="button" variant="outline" className={css.fit} onClick={onReadInApp}>
               Read in app
             </Button>
           ) : null}
@@ -150,25 +152,25 @@ export function DailyReadings() {
   const gospelRef = gospel?.display ?? gospel?.short_display;
 
   return (
-    <Card className="py-5 sm:py-6">
-      <div className="flex items-start justify-between gap-4">
+    <Card className={css.card}>
+      <div className={css.top}>
         <div>
-          <h2 className="text-xl font-semibold tracking-tight">Epistle & Gospel</h2>
-          <div className="mt-1 flex flex-wrap items-center gap-1 text-sm text-muted-foreground">
+          <h2 className={css.title}>Epistle & Gospel</h2>
+          <div className={css.day}>
             <span>{offset === 0 ? "Today" : format(today, "EEEE, MMMM d")}</span>
-            <Button type="button" variant="ghost" size="sm" className="px-2" disabled={offset <= -7} onClick={() => setOffset((value) => value - 1)}>
+            <Button type="button" variant="ghost" size="sm" className={css.dayButton} disabled={offset <= -7} onClick={() => setOffset((value) => value - 1)}>
               Previous day
             </Button>
             {offset < 0 ? (
-              <Button type="button" variant="ghost" size="sm" className="px-2" onClick={() => setOffset(0)}>
+              <Button type="button" variant="ghost" size="sm" className={css.dayButton} onClick={() => setOffset(0)}>
                 Back to today
               </Button>
             ) : null}
           </div>
         </div>
         {canReadAloud() && q.data ? (
-          <Button type="button" variant="outline" size="sm" className="shrink-0" aria-pressed={listening} onClick={listen}>
-            {listening ? <Square className="h-4 w-4" /> : <Volume2 className="h-4 w-4" />}
+          <Button type="button" variant="outline" size="sm" className={css.listen} aria-pressed={listening} onClick={listen}>
+            {listening ? <Stop /> : <Volume />}
             {listening ? "Stop" : "Listen"}
           </Button>
         ) : null}
@@ -177,30 +179,30 @@ export function DailyReadings() {
         <>
           {/* The Gospel's first line opens the page, to carry through the day. */}
           {gospelLine ? (
-            <figure className="mt-6">
-              <blockquote className="scripture-text text-2xl leading-snug">&ldquo;{gospelLine}&rdquo;</blockquote>
-              <figcaption className="meta-label mt-2 text-muted-foreground">{gospel?.short_display ?? gospel?.display}</figcaption>
+            <figure className={css.gospelLine}>
+              <blockquote className={cn("scripture-text", css.gospelQuote)}>&ldquo;{gospelLine}&rdquo;</blockquote>
+              <figcaption className={cn("meta-label", css.gospelRef)}>{gospel?.short_display ?? gospel?.display}</figcaption>
             </figure>
           ) : null}
-          <div role="group" aria-label="Text size" className="mt-4 flex items-center gap-1 text-muted-foreground">
-            <span className="mr-1 text-sm">Text size</span>
-            <Button type="button" variant="ghost" size="icon" className="font-display text-sm" aria-label="Smaller text" disabled={size <= MIN_SIZE} onClick={() => change(-1)}>
+          <div role="group" aria-label="Text size" className={css.size}>
+            <span className={css.sizeLabel}>Text size</span>
+            <Button type="button" variant="ghost" size="icon" className={css.sizeSmaller} aria-label="Smaller text" disabled={size <= MIN_SIZE} onClick={() => change(-1)}>
               A
             </Button>
-            <Button type="button" variant="ghost" size="icon" className="font-display text-xl" aria-label="Larger text" disabled={size >= MAX_SIZE} onClick={() => change(1)}>
+            <Button type="button" variant="ghost" size="icon" className={css.sizeLarger} aria-label="Larger text" disabled={size >= MAX_SIZE} onClick={() => change(1)}>
               A
             </Button>
           </div>
         </>
       ) : null}
 
-      <Separator className="my-4" />
+      <Separator className={css.separator} />
       <DailyContentStatus date={today} data={q.data} failed={q.isError} refreshing={q.isFetching} onRetry={retry} />
 
       {q.isLoading ? (
         showSkeleton ? <ReadingsSkeleton /> : null
       ) : q.data ? (
-        <div className="grid gap-3">
+        <div className={css.readings}>
           <ReadingCard
             label="Epistle"
             display={epistleRef}
@@ -219,25 +221,25 @@ export function DailyReadings() {
           <GospelFathers reading={gospel} />
 
           {others.length ? (
-            <Accordion type="single" collapsible className="w-full">
+            <Accordion type="single" collapsible className={css.others}>
               <AccordionItem value="others">
-                <AccordionTrigger className="text-left">Other readings ({others.length})</AccordionTrigger>
+                <AccordionTrigger className={css.othersTrigger}>Other readings ({others.length})</AccordionTrigger>
                 <AccordionContent>
-                  <div className="divide-y divide-border">
+                  <div className={css.otherList}>
                     {others.map((r, idx) => {
                       const disp = r.display ?? r.short_display ?? r.description;
                       const t = readingText(r, Number.POSITIVE_INFINITY);
                       return (
-                        <div key={idx} className="py-3 first:pt-0">
-                          <p className="text-sm font-semibold leading-snug">{disp ?? "Reading"}</p>
+                        <div key={idx} className={css.other}>
+                          <p className={css.otherName}>{disp ?? "Reading"}</p>
                           {t ? (
-                            <p className="mt-2 whitespace-pre-wrap text-sm text-foreground">{t}</p>
+                            <p className={css.otherText}>{t}</p>
                           ) : disp ? (
-                            <Button type="button" variant="outline" size="sm" className="mt-2 w-fit" onClick={() => openRef(disp)}>
+                            <Button type="button" variant="outline" size="sm" className={css.otherButton} onClick={() => openRef(disp)}>
                               Read in app
                             </Button>
                           ) : (
-                            <p className="mt-2 text-sm text-muted-foreground">Open the OCA page for the full reading.</p>
+                            <p className={css.otherMissing}>Open the OCA page for the full reading.</p>
                           )}
                         </div>
                       );
@@ -252,9 +254,9 @@ export function DailyReadings() {
             href={q.data.sources.ocaDailyUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex min-h-11 items-center gap-1.5 self-start text-sm text-muted-foreground underline-offset-4 hover:text-foreground hover:underline"
+            className={css.oca}
           >
-            The full readings on oca.org <ExternalLink aria-hidden className="h-3.5 w-3.5" />
+            The full readings on oca.org <ExternalLink />
             <span className="sr-only"> (opens in a new tab)</span>
           </a>
         </div>

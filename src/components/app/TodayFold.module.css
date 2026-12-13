@@ -1,0 +1,40 @@
+.section {
+  border-top: 1px solid hsl(var(--border) / 0.6);
+  padding: var(--space-5) var(--space-1);
+}
+
+.toggle {
+  display: flex;
+  min-height: var(--tap);
+  width: 100%;
+  align-items: center;
+  gap: var(--space-3);
+  border-radius: var(--radius);
+  text-align: left;
+}
+
+.text {
+  min-width: 0;
+  flex: 1 1 0%;
+}
+
+.title {
+  display: block;
+  font-size: var(--text-lg);
+  line-height: 1.75rem;
+}
+
+.hint {
+  display: block;
+  margin-top: 2px;
+  font-size: var(--text-sm);
+  line-height: 1.4rem;
+  color: hsl(var(--foreground) / 0.75);
+}
+
+.chevron {
+  width: 1.25rem;
+  height: 1.25rem;
+  flex-shrink: 0;
+  color: hsl(var(--accent));
+}

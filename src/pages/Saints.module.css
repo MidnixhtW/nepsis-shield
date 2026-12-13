@@ -1,0 +1,260 @@
+.icon {
+  width: 1rem;
+  height: 1rem;
+  flex-shrink: 0;
+}
+
+.iconAfter {
+  margin-left: var(--space-2);
+}
+
+.cards {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.card {
+  padding-block: var(--space-4);
+}
+
+.cardTitle {
+  font-size: var(--text-base);
+  line-height: 1.65rem;
+  font-weight: 600;
+}
+
+.text {
+  margin-top: var(--space-1);
+  font-size: var(--text-sm);
+  line-height: var(--leading-body);
+  color: hsl(var(--foreground));
+}
+
+.quiet {
+  margin-top: var(--space-1);
+  font-size: var(--text-sm);
+  line-height: 1.4rem;
+  color: hsl(var(--muted-foreground));
+}
+
+.blockNote {
+  margin-top: var(--space-4);
+}
+
+.measure {
+  max-width: 42rem;
+}
+
+.searchBody {
+  min-width: 0;
+}
+
+.searchRow {
+  margin-top: var(--space-4);
+  display: grid;
+  gap: var(--space-2);
+}
+
+.searchInput {
+  height: var(--tap);
+}
+
+.rows {
+  display: grid;
+}
+
+.rows > * + * {
+  border-top: 1px solid hsl(var(--border) / 0.6);
+}
+
+.nameResults {
+  margin-top: var(--space-4);
+}
+
+.commemorations {
+  margin-top: var(--space-4);
+}
+
+.row {
+  height: auto;
+  min-height: 3rem;
+  justify-content: space-between;
+  border-radius: 0;
+  padding: var(--space-3) var(--space-1);
+}
+
+.rowCompact {
+  min-height: var(--tap);
+  padding-block: var(--space-2);
+}
+
+.rowText {
+  min-width: 0;
+  text-align: left;
+}
+
+.rowName {
+  display: block;
+  font-weight: 500;
+}
+
+.rowSource {
+  margin-top: 2px;
+  display: block;
+  font-size: var(--text-xs);
+  line-height: 1.15rem;
+  font-weight: 400;
+  color: hsl(var(--muted-foreground));
+}
+
+.commemoration {
+  font-weight: 500;
+}
+
+.inlineLink {
+  font-weight: 600;
+  color: hsl(var(--foreground));
+  text-decoration: underline;
+  text-decoration-color: hsl(var(--border));
+  text-underline-offset: 3px;
+}
+
+@media (hover: hover) {
+  .inlineLink:hover {
+    text-decoration-color: hsl(var(--foreground));
+  }
+}
+
+.patrons {
+  margin-top: var(--space-4);
+  border-block: 1px solid hsl(var(--border) / 0.6);
+}
+
+.patrons > * + * {
+  border-top: 1px solid hsl(var(--border) / 0.6);
+}
+
+.patron {
+  padding-block: var(--space-3);
+}
+
+.patronSummary {
+  min-height: var(--tap);
+  cursor: pointer;
+  list-style: none;
+  border-radius: calc(var(--radius) / 2);
+  outline-offset: 2px;
+}
+
+.patronSummary::-webkit-details-marker {
+  display: none;
+}
+
+.patronNeed {
+  font-size: var(--text-sm);
+  line-height: 1.4rem;
+  font-weight: 600;
+  color: hsl(var(--foreground));
+}
+
+.patronSaints {
+  margin-top: var(--space-1);
+  font-family: var(--font-ui);
+  font-size: var(--text-sm);
+  line-height: 1.4rem;
+  font-weight: 500;
+  letter-spacing: normal;
+  color: hsl(var(--foreground));
+}
+
+.patronNote {
+  margin-top: var(--space-2);
+  font-size: var(--text-sm);
+  line-height: var(--leading-body);
+  color: hsl(var(--foreground));
+}
+
+.patronBody {
+  margin-top: var(--space-3);
+}
+
+.patronPrayer {
+  font-size: var(--text-base);
+  line-height: 1.65rem;
+  color: hsl(var(--foreground));
+}
+
+.patronActions {
+  margin-top: var(--space-3);
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.softBorder {
+  border-color: hsl(var(--border) / 0.6);
+}
+
+.more {
+  margin-top: var(--space-4);
+}
+
+.care {
+  margin-top: var(--space-4);
+  font-size: var(--text-sm);
+  line-height: var(--leading-body);
+  color: hsl(var(--foreground));
+}
+
+.todaySummary {
+  cursor: pointer;
+  list-style: none;
+}
+
+.todaySummary::-webkit-details-marker {
+  display: none;
+}
+
+.todayHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.openHint {
+  font-size: var(--text-xs);
+  line-height: 1.15rem;
+  font-weight: 500;
+  color: hsl(var(--muted-foreground));
+}
+
+.status {
+  font-size: var(--text-sm);
+  line-height: 1.4rem;
+  color: hsl(var(--muted-foreground));
+}
+
+.error {
+  font-size: var(--text-sm);
+  line-height: 1.4rem;
+  color: hsl(var(--destructive));
+}
+
+.closing {
+  padding-inline: var(--space-1);
+  font-size: var(--text-sm);
+  line-height: var(--leading-body);
+  color: hsl(var(--foreground));
+}
+
+@media (min-width: 40rem) {
+  .card {
+    padding-block: var(--space-5);
+  }
+
+  .searchRow {
+    grid-template-columns: 1fr auto;
+  }
+}

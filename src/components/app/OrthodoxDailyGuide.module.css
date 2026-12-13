@@ -1,0 +1,129 @@
+.root {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.card {
+  padding-block: var(--space-5);
+}
+
+.header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+.title {
+  font-size: var(--text-lg);
+  line-height: 1.75rem;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+}
+
+.sectionTitle {
+  font-size: var(--text-base);
+  line-height: 1.65rem;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+}
+
+.lead {
+  margin-top: var(--space-1);
+  font-size: var(--text-sm);
+  line-height: 1.4rem;
+  color: hsl(var(--muted-foreground));
+}
+
+.separator {
+  margin-block: var(--space-4);
+}
+
+.rhythm {
+  display: grid;
+  gap: var(--space-3);
+}
+
+@media (min-width: 40rem) {
+  .rhythm {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.moment {
+  border: var(--hairline);
+  border-radius: var(--radius);
+  background-color: hsl(var(--muted) / 0.2);
+  padding: var(--space-4);
+}
+
+.momentTitle {
+  font-size: var(--text-base);
+  line-height: 1.65rem;
+  font-weight: 600;
+  color: hsl(var(--foreground));
+}
+
+.momentText {
+  margin-top: var(--space-1);
+  font-size: var(--text-sm);
+  line-height: 1.4rem;
+}
+
+.topics {
+  width: 100%;
+}
+
+.topic {
+  border-style: none;
+}
+
+.catechism {
+  margin-top: var(--space-3);
+}
+
+.topicTrigger {
+  border: var(--hairline);
+  border-radius: var(--radius);
+  background-color: hsl(var(--muted) / 0.2);
+  padding-inline: var(--space-4);
+  text-align: left;
+  text-decoration-line: none;
+}
+
+.topicContent {
+  padding-top: var(--space-3);
+}
+
+.topicBody {
+  display: grid;
+  gap: var(--space-3);
+  border: var(--hairline);
+  border-radius: var(--radius);
+  background-color: hsl(var(--background));
+  padding: var(--space-4);
+}
+
+.muted {
+  font-size: var(--text-sm);
+  line-height: 1.4rem;
+  color: hsl(var(--muted-foreground));
+}
+
+.bullets {
+  display: grid;
+  gap: var(--space-2);
+  list-style: disc;
+  padding-left: var(--space-5);
+  font-size: var(--text-sm);
+  line-height: var(--leading-body);
+}
+
+.outline {
+  border-color: hsl(var(--border));
+}
+
+.linkIcon {
+  font-size: 1rem;
+  margin-inline-start: var(--space-2);
+}

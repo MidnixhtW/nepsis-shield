@@ -1,6 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
 import { useSearchParams } from "react-router";
-import { ArrowLeft, BookOpen, Clock, Square, Volume2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { ReaderFontSizeSlider } from "@/components/app/ReaderFontSizeSlider";
@@ -13,6 +12,8 @@ import { serviceNarration } from "@/content/services/narration";
 import { clipUrl, useReader } from "@/lib/narration";
 import { spokenText } from "@/lib/narrationText";
 import { FavoriteStar } from "@/components/app/FavoriteStar";
+import css from "./ServicesLibrary.module.css";
+import { Stop, Volume } from "@/components/icons";
 
 const FONT_KEY = "services:font-size";
 
@@ -33,23 +34,23 @@ export function ServicesLibrary() {
   if (active) return <ServiceReader service={active} onBack={() => open(null)} />;
 
   return (
-    <div className="grid gap-4">
-      <Card className="py-5 sm:py-6">
-        <p className="text-sm leading-relaxed text-foreground">
+    <div className={css.stack}>
+      <Card className={css.introCard}>
+        <p className={css.body}>
           The services below are the Church's own prayer, said in monasteries and parishes every day. At home, read the parts marked for the Reader and the Choir, and leave out the priest's blessings. Your parish may use a different translation.
         </p>
       </Card>
-      <div className="grid gap-3 sm:grid-cols-2">
+      <div className={css.services}>
         {SERVICES.map((service) => (
-          <Card key={service.id} className="flex flex-col py-5">
-            <h3 className="text-lg font-semibold tracking-tight">{service.title}</h3>
-            <p className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-semibold text-accent">
+          <Card key={service.id} className={css.service}>
+            <h3 className={css.serviceTitle}>{service.title}</h3>
+            <p className={css.serviceMeta}>
               <span>{service.when}</span>
-              <span className="inline-flex items-center gap-1 text-muted-foreground"><Clock aria-hidden className="h-3.5 w-3.5" /> {service.minutes}</span>
+              <span className={css.serviceMinutes}>{service.minutes}</span>
             </p>
-            <p className="mt-2 flex-1 text-sm leading-relaxed text-foreground">{service.summary}</p>
-            <Button type="button" variant="outline" className="mt-4 w-fit" onClick={() => open(service.id)} aria-label={`Pray ${service.title}`}>
-              <BookOpen className="mr-2 h-4 w-4" /> Pray
+            <p className={css.serviceSummary}>{service.summary}</p>
+            <Button type="button" variant="outline" className={css.pray} onClick={() => open(service.id)} aria-label={`Pray ${service.title}`}>
+              Pray
             </Button>
           </Card>
         ))}
@@ -115,25 +116,25 @@ function ServiceReader({ service, onBack }: { service: ServiceInfo; onBack: () =
   }
 
   return (
-    <article className="grid gap-4" aria-labelledby="service-title">
+    <article className={css.stack} aria-labelledby="service-title">
       <div>
         <Button type="button" variant="ghost" size="sm" onClick={onBack}>
-          <ArrowLeft className="mr-2 h-4 w-4" /> All services
+          All services
         </Button>
       </div>
-      <Card className="py-5 sm:py-6">
-        <div className="flex items-start justify-between gap-2">
-          <h2 id="service-title" className="text-2xl font-semibold tracking-tight">{service.title}</h2>
+      <Card className={css.introCard}>
+        <div className={css.readerHeader}>
+          <h2 id="service-title" className={css.readerTitle}>{service.title}</h2>
           <FavoriteStar to={`/pray?tab=services&service=${service.id}`} label={service.title} />
         </div>
-        <p className="text-sm text-muted-foreground">{service.when}</p>
-        <p className="mt-2 text-sm leading-relaxed text-foreground">{service.summary}</p>
-        <div className="mt-4 grid gap-3 sm:grid-cols-[1fr_minmax(0,14rem)] sm:items-end">
+        <p className={css.readerWhen}>{service.when}</p>
+        <p className={css.readerSummary}>{service.summary}</p>
+        <div className={css.readerControls}>
           {sections.length > 1 ? (
-            <label className="grid gap-1 text-xs font-semibold text-muted-foreground">
+            <label className={css.control}>
               Go to
               <select
-                className="h-11 rounded-md border border-border/60 bg-background px-3 text-sm text-foreground"
+                className={css.partSelect}
                 defaultValue=""
                 onChange={(event) => event.target.value && goTo(event.target.value)}
               >
@@ -144,33 +145,33 @@ function ServiceReader({ service, onBack }: { service: ServiceInfo; onBack: () =
               </select>
             </label>
           ) : <span />}
-          <div className="grid gap-1 text-xs font-semibold text-muted-foreground">
+          <div className={css.control}>
             Text size
             <ReaderFontSizeSlider value={fontSize} onChange={changeFont} label="Service text size" />
           </div>
         </div>
         {canSpeak && blocks ? (
-          <Button type="button" variant="outline" size="sm" className="mt-4" aria-pressed={speaking} onClick={() => toggleSpeech()}>
-            {speaking ? <Square className="mr-2 h-4 w-4" /> : <Volume2 className="mr-2 h-4 w-4" />}
+          <Button type="button" variant="outline" size="sm" className={css.readAloud} aria-pressed={speaking} onClick={() => toggleSpeech()}>
+            {speaking ? <Stop className={css.buttonIcon} /> : <Volume className={css.buttonIcon} />}
             {speaking ? "Stop reading" : "Read aloud"}
           </Button>
         ) : null}
       </Card>
 
-      <Card className="py-5 sm:py-8">
+      <Card className={css.textCard}>
         {failed ? (
-          <p className="text-sm text-muted-foreground">This service could not be opened. Check your connection and try again.</p>
+          <p className={css.status}>This service could not be opened. Check your connection and try again.</p>
         ) : !blocks ? (
-          <p className="text-sm text-muted-foreground" role="status">Opening {service.title}…</p>
+          <p className={css.status} role="status">Opening {service.title}…</p>
         ) : (
-          <div className="mx-auto grid max-w-2xl gap-3" style={{ fontSize }}>
+          <div className={css.text} style={{ fontSize }}>
             {blocks.map((block, index) => (
               <ServiceBlockView key={index} block={block} index={index} />
             ))}
           </div>
         )}
       </Card>
-      <p className="px-2 text-sm leading-relaxed text-muted-foreground">Text: {service.source}</p>
+      <p className={css.source}>Text: {service.source}</p>
     </article>
   );
 }
@@ -179,28 +180,28 @@ function ServiceBlockView({ block, index }: { block: ServiceBlock; index: number
   switch (block.kind) {
     case "heading":
       return (
-        <h3 id={`service-part-${index}`} className="mt-8 scroll-mt-24 text-[1.15em] font-semibold tracking-tight first:mt-0">
+        <h3 id={`service-part-${index}`} className={css.partHeading}>
           {block.text}
         </h3>
       );
     case "subheading":
-      return <h4 className="mt-3 text-[0.75em] font-semibold text-accent">{block.text}</h4>;
+      return <h4 className={css.partSubheading}>{block.text}</h4>;
     case "rubric":
-      return <p className="text-[0.82em] italic leading-relaxed text-muted-foreground">{block.text}</p>;
+      return <p className={css.rubric}>{block.text}</p>;
     case "refrain":
-      return <p className="scripture-text font-semibold leading-relaxed text-primary">{block.text}</p>;
+      return <p className={cn("scripture-text", css.refrain)}>{block.text}</p>;
     case "verse":
       return (
-        <p className="scripture-text leading-relaxed">
+        <p className={cn("scripture-text", css.prayer)}>
           {block.text.split("\n").map((line, i) => (
-            <span key={i} className={cn("block", i > 0 && !line.startsWith("  ") && "mt-2", line.startsWith("  ") && "pl-6")}>{line.trim()}</span>
+            <span key={i} className={cn(css.line, i > 0 && !line.startsWith("  ") && css.lineSpaced, line.startsWith("  ") && css.lineIndented)}>{line.trim()}</span>
           ))}
         </p>
       );
     default:
       return (
-        <p className="scripture-text leading-relaxed">
-          {block.who ? <span className="mr-2 text-[0.72em] font-semibold text-muted-foreground">{block.who}</span> : null}
+        <p className={cn("scripture-text", css.prayer)}>
+          {block.who ? <span className={css.who}>{block.who}</span> : null}
           {block.text}
         </p>
       );

@@ -1,0 +1,47 @@
+/* The wrapper and each slot add no box, so the cards sit in Today's own layout. */
+.moments,
+.slot {
+  display: contents;
+}
+
+.slotFolded {
+  display: none;
+}
+
+.more {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid hsl(var(--border) / 0.6);
+  border-radius: var(--radius);
+  background: hsl(var(--card) / 0.6);
+  text-align: left;
+  font-size: var(--text-sm);
+  line-height: 1.4rem;
+}
+
+.moreText {
+  min-width: 0;
+}
+
+.moreLabel {
+  font-weight: 600;
+}
+
+.moreList {
+  color: hsl(var(--muted-foreground));
+}
+
+.chevron {
+  width: 1rem;
+  height: 1rem;
+  flex-shrink: 0;
+  transition: transform var(--fast) var(--ease);
+}
+
+.chevronOpen {
+  transform: rotate(180deg);
+}

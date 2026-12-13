@@ -1,7 +1,8 @@
 import { useEffect, useState } from "react";
-import { Pause, Play } from "lucide-react";
+import { Pause, Play } from "@/components/icons";
 import { playbackProgress, useReadAloud } from "@/lib/readAloud";
 import { cn } from "@/lib/utils";
+import css from "./AudioRing.module.css";
 
 const STROKE = 3;
 
@@ -38,13 +39,13 @@ export function AudioRing({ on, onToggle, className, large = false }: { on: bool
       aria-label={on ? "Stop reading" : "Read aloud"}
       onClick={onToggle}
       className={cn(
-        "relative grid shrink-0 place-items-center rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring active:scale-95 transition-transform",
-        large ? "h-[68px] w-[68px] bg-primary text-primary-foreground" : "h-[52px] w-[52px] text-foreground",
+        css.ring,
+        large ? css.ringLarge : css.ringSmall,
         className,
       )}
     >
-      <svg aria-hidden width={SIZE} height={SIZE} className={cn("absolute inset-0 -rotate-90", on && !measured && "animate-[spin_3s_linear_infinite]")}>
-        <circle cx={SIZE / 2} cy={SIZE / 2} r={RADIUS} fill="none" strokeWidth={STROKE} className={large ? "stroke-transparent" : "stroke-border"} />
+      <svg aria-hidden width={SIZE} height={SIZE} className={cn(css.dial, on && !measured && css.dialTurning)}>
+        <circle cx={SIZE / 2} cy={SIZE / 2} r={RADIUS} fill="none" strokeWidth={STROKE} className={large ? css.trackLarge : css.trackSmall} />
         {on ? (
           <circle
             cx={SIZE / 2}
@@ -55,11 +56,11 @@ export function AudioRing({ on, onToggle, className, large = false }: { on: bool
             strokeLinecap="round"
             strokeDasharray={CIRCUMFERENCE}
             strokeDashoffset={dash}
-            className={cn(large ? "stroke-current opacity-70" : "stroke-accent", "transition-[stroke-dashoffset] duration-150")}
+            className={cn(large ? css.progressLarge : css.progressSmall, css.progress)}
           />
         ) : null}
       </svg>
-      {on ? <Pause className={large ? "h-7 w-7" : "h-5 w-5"} /> : <Play className={large ? "ml-1 h-7 w-7" : "ml-0.5 h-5 w-5"} />}
+      {on ? <Pause className={large ? css.iconLarge : css.iconSmall} /> : <Play className={large ? cn(css.playLarge, css.iconLarge) : cn(css.playSmall, css.iconSmall)} />}
     </button>
   );
 }

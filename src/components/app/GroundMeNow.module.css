@@ -1,0 +1,146 @@
+.panel {
+  padding: var(--space-5);
+}
+
+.title {
+  font-size: var(--text-xl);
+  line-height: var(--leading-tight);
+}
+
+.step {
+  margin-top: var(--space-1);
+  font-size: var(--text-sm);
+  line-height: 1.4rem;
+  color: hsl(var(--muted-foreground));
+}
+
+.safety {
+  margin-top: var(--space-4);
+  font-size: var(--text-sm);
+  line-height: var(--leading-body);
+  color: hsl(var(--foreground));
+}
+
+.body {
+  margin-top: var(--space-5);
+  font-size: var(--text-base);
+  line-height: var(--leading-body);
+}
+
+.steps {
+  margin-top: var(--space-4);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-2);
+}
+
+.stepButton {
+  display: flex;
+  min-height: var(--tap);
+  align-items: center;
+  padding: var(--space-2) var(--space-3);
+  border: var(--hairline);
+  border-radius: var(--radius);
+  text-align: left;
+  font-size: var(--text-sm);
+  line-height: 1.4rem;
+  color: hsl(var(--muted-foreground));
+}
+
+@media (hover: hover) {
+  .stepButton:hover {
+    background: hsl(var(--hover));
+  }
+}
+
+.stepButton[aria-current="step"] {
+  border-color: hsl(var(--foreground));
+  background: hsl(var(--hover));
+  color: hsl(var(--foreground));
+}
+
+.actions {
+  margin-top: var(--space-5);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.actionsEnd {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+@media (min-width: 40rem) {
+  .actions {
+    flex-direction: row;
+    justify-content: space-between;
+  }
+
+  .actionsEnd {
+    flex-direction: row;
+  }
+}
+
+.dialog {
+  max-height: calc(100dvh - 2rem);
+  overflow-y: auto;
+  border-radius: var(--radius);
+  padding: 0;
+}
+
+@media (min-width: 40rem) {
+  .dialog {
+    max-width: 32rem;
+  }
+}
+
+.card {
+  scroll-margin-top: 6rem;
+  padding-block: var(--space-5);
+}
+
+.cardRow {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.cardText {
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+
+.cardTitle {
+  font-size: var(--text-lg);
+  line-height: 1.75rem;
+}
+
+.cardLine {
+  margin-top: var(--space-1);
+  font-size: var(--text-sm);
+  line-height: var(--leading-body);
+  color: hsl(var(--foreground));
+}
+
+.start {
+  height: auto;
+  align-self: flex-start;
+  white-space: normal;
+  text-align: left;
+  line-height: var(--leading-tight);
+}
+
+@media (min-width: 64rem) {
+  .cardRow {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .start {
+    flex-shrink: 0;
+    align-self: auto;
+  }
+}

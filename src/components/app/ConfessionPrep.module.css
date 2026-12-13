@@ -1,0 +1,174 @@
+.card {
+  padding-block: var(--space-5);
+}
+
+.header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.title {
+  font-size: var(--text-base);
+  line-height: 1.65rem;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+}
+
+.lead {
+  margin-top: var(--space-1);
+  font-size: var(--text-sm);
+  line-height: 1.4rem;
+  color: hsl(var(--muted-foreground));
+}
+
+.status {
+  flex-shrink: 0;
+  font-size: var(--text-sm);
+  line-height: 1.4rem;
+  font-weight: 500;
+}
+
+.statusOff {
+  color: hsl(var(--muted-foreground));
+}
+
+.statusLocked {
+  color: hsl(var(--accent));
+}
+
+.statusSaved {
+  color: hsl(var(--success));
+}
+
+.prompts {
+  margin-top: var(--space-3);
+}
+
+.prompt {
+  display: flex;
+  min-height: var(--tap);
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  border-bottom: var(--hairline);
+  padding: var(--space-3) var(--space-1);
+}
+
+.promptLabel {
+  font-size: var(--text-sm);
+  line-height: 1.4rem;
+}
+
+.hint,
+.muted {
+  font-size: var(--text-sm);
+  line-height: 1.4rem;
+  color: hsl(var(--muted-foreground));
+}
+
+.hint {
+  margin-top: var(--space-2);
+}
+
+.notes {
+  margin-top: var(--space-4);
+}
+
+.fieldLabel,
+.switchLabel {
+  font-size: var(--text-sm);
+  line-height: 1.4rem;
+  font-weight: 500;
+}
+
+.fieldLabel {
+  color: hsl(var(--foreground));
+}
+
+.noteField {
+  margin-top: var(--space-2);
+  min-height: 7rem;
+}
+
+.actions {
+  margin-top: var(--space-4);
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.quiet {
+  color: hsl(var(--muted-foreground));
+}
+
+@media (hover: hover) {
+  .quiet:hover {
+    color: hsl(var(--foreground));
+  }
+}
+
+.more {
+  margin-top: var(--space-4);
+  width: 100%;
+}
+
+.trigger {
+  text-align: left;
+}
+
+.privacy {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.switchRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.passphrase {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.warning {
+  font-size: var(--text-sm);
+  line-height: var(--leading-body);
+  color: hsl(var(--destructive));
+}
+
+.passRow {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+@media (min-width: 40rem) {
+  .passRow {
+    flex-direction: row;
+    align-items: center;
+  }
+}
+
+.passControl {
+  height: var(--tap);
+}
+
+.lastItem {
+  border-bottom-width: 0;
+}
+
+.links {
+  display: grid;
+  gap: var(--space-2);
+}
+
+@media (min-width: 40rem) {
+  .links {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

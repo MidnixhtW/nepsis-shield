@@ -1,0 +1,234 @@
+.root {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.card {
+  padding-block: var(--space-5);
+}
+
+.sectionTitle {
+  font-size: var(--text-xl);
+  line-height: var(--leading-tight);
+  font-weight: 600;
+  letter-spacing: -0.025em;
+}
+
+.intro {
+  margin-top: var(--space-2);
+  font-size: var(--text-sm);
+  line-height: var(--leading-body);
+  color: hsl(var(--foreground));
+}
+
+.stages {
+  margin-top: var(--space-4);
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-2);
+}
+
+@media (min-width: 40rem) {
+  .stages {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+}
+
+.stage {
+  display: flex;
+  height: 100%;
+  width: 100%;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-1);
+  border: 1px solid hsl(var(--border));
+  border-radius: var(--radius);
+  padding: var(--space-3);
+  text-align: left;
+}
+
+@media (hover: hover) {
+  .stage:hover {
+    background-color: hsl(var(--hover));
+  }
+}
+
+.stageActive {
+  border-color: hsl(var(--foreground));
+  background-color: hsl(var(--hover));
+}
+
+.stageNumber {
+  display: grid;
+  width: 1.5rem;
+  height: 1.5rem;
+  place-items: center;
+  border-radius: 9999px;
+  font-size: var(--text-xs);
+  line-height: 1.15rem;
+  font-weight: 700;
+  background-color: hsl(var(--muted));
+  color: hsl(var(--muted-foreground));
+}
+
+.stageNumberReached {
+  background-color: hsl(var(--accent));
+  color: hsl(var(--accent-foreground));
+}
+
+.tick {
+  font-size: 0.875rem;
+}
+
+.stageTitle {
+  font-size: var(--text-sm);
+  font-weight: 600;
+  line-height: var(--leading-tight);
+}
+
+.stageHeading {
+  font-size: var(--text-lg);
+  line-height: var(--leading-tight);
+  font-weight: 600;
+  letter-spacing: -0.025em;
+}
+
+.stageMeta {
+  margin-top: var(--space-1);
+  font-size: var(--text-sm);
+  line-height: 1.4rem;
+  color: hsl(var(--muted-foreground));
+}
+
+.about {
+  margin-top: var(--space-2);
+  font-size: var(--text-sm);
+  line-height: var(--leading-body);
+  color: hsl(var(--foreground) / 0.9);
+}
+
+.subhead {
+  margin-top: var(--space-5);
+  font-size: var(--text-sm);
+  line-height: 1.4rem;
+  font-weight: 600;
+}
+
+.expect,
+.notes {
+  display: grid;
+  gap: var(--space-2);
+  list-style: disc;
+  padding-left: var(--space-5);
+  font-size: var(--text-sm);
+  line-height: var(--leading-body);
+}
+
+.expect {
+  margin-top: var(--space-2);
+}
+
+.expect li::marker,
+.notes li::marker {
+  color: hsl(var(--muted-foreground));
+}
+
+.steps {
+  margin-top: var(--space-1);
+}
+
+.steps > * + * {
+  border-top: var(--hairline);
+}
+
+.step {
+  display: flex;
+  min-height: var(--tap);
+  width: 100%;
+  align-items: flex-start;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-1);
+  text-align: left;
+  font-size: var(--text-sm);
+  line-height: 1.4rem;
+}
+
+@media (hover: hover) {
+  .step:hover {
+    background-color: hsl(var(--hover));
+  }
+}
+
+/* The row fills its divider-to-divider band, so the ring sits inside it. */
+.step:focus-visible {
+  outline-offset: -2px;
+}
+
+.box {
+  margin-top: 2px;
+  display: grid;
+  width: 1.25rem;
+  height: 1.25rem;
+  flex-shrink: 0;
+  place-items: center;
+  border: 1px solid hsl(var(--border));
+  border-radius: var(--radius);
+}
+
+.boxChecked {
+  border-color: hsl(var(--accent));
+  background-color: hsl(var(--accent));
+  color: hsl(var(--accent-foreground));
+}
+
+.stepDone {
+  color: hsl(var(--muted-foreground));
+  text-decoration-line: line-through;
+}
+
+.actions {
+  margin-top: var(--space-5);
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.groupTrigger {
+  font-size: var(--text-base);
+  line-height: 1.65rem;
+  font-weight: 600;
+}
+
+.backgroundTrigger {
+  font-size: var(--text-sm);
+  line-height: 1.4rem;
+  font-weight: 600;
+}
+
+.background:last-child,
+.lastGroup {
+  border-bottom-width: 0;
+}
+
+.glossary {
+  display: grid;
+  gap: var(--space-3);
+}
+
+@media (min-width: 40rem) {
+  .glossary {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.term {
+  font-size: var(--text-sm);
+  line-height: 1.4rem;
+  font-weight: 600;
+}
+
+.meaning {
+  font-size: var(--text-sm);
+  line-height: var(--leading-body);
+  color: hsl(var(--foreground));
+}

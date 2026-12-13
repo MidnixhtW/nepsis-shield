@@ -2,6 +2,7 @@ import { useMemo } from "react";
 import { cn } from "@/lib/utils";
 import { ILLUSTRATION, LIT_KNOT } from "@/lib/illustrations";
 import { alongCurve } from "@/lib/curvePlace";
+import css from "./PrayerRopeLoop.module.css";
 
 // The Jesus Prayer counter drawn as a prayer rope (komboskini). Knots prayed this round are lit and the current knot
 // is ringed.
@@ -87,14 +88,14 @@ export function PrayerRopeLoop({
       onClick={onTap}
       aria-label={`Prayer rope. Count a prayer. ${count} of ${goal} today.`}
       className={cn(
-        "relative mx-auto block w-full max-w-[19rem] rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+        css.rope,
         className,
       )}
       style={{ WebkitTapHighlightColor: "transparent" }}
     >
-      <svg viewBox={`0 0 ${W} ${H}`} className="h-auto w-full" aria-hidden>
+      <svg viewBox={`0 0 ${W} ${H}`} className={css.drawing} aria-hidden>
         {/* Re-keyed on each count so the tug animation replays. */}
-        <g key={count} className="motion-safe:animate-[rope-tug_280ms_ease-out]">
+        <g key={count} className={css.tug}>
           <path d={cord} fill="none" stroke="#0e0e10" strokeWidth={3} />
 
           {placed.map(({ unit, x, y, deg }, i) => {
@@ -128,15 +129,15 @@ export function PrayerRopeLoop({
         </g>
       </svg>
 
-      <span className="pointer-events-none absolute inset-x-0 top-[39.5%] grid -translate-y-1/2 justify-items-center">
-        <span className="text-5xl font-semibold tabular-nums tracking-tight">{count}</span>
-        <span className="mt-1 text-sm font-semibold text-muted-foreground">of {goal}</span>
+      <span className={css.readout}>
+        <span className={css.count}>{count}</span>
+        <span className={cn(css.line, css.goal)}>of {goal}</span>
         {rounds && !reached ? (
-          <span className="mt-1 text-sm tabular-nums text-foreground/80">
+          <span className={cn(css.line, css.round)}>
             Round {round} of {rounds}, knot {onRope + 1}
           </span>
         ) : null}
-        <span className="mt-1 text-sm text-muted-foreground">{reached ? "Glory to God" : "Tap to pray"}</span>
+        <span className={css.line}>{reached ? "Glory to God" : "Tap to pray"}</span>
       </span>
     </button>
   );

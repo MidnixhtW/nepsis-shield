@@ -1,0 +1,29 @@
+@layer ui {
+.textarea {
+  display: flex;
+  min-height: 5rem;
+  width: 100%;
+  border-radius: var(--radius);
+  border: 1px solid hsl(var(--input));
+  background-color: hsl(var(--background));
+  padding: var(--space-2) var(--space-3);
+  font-size: var(--text-base);
+  line-height: 1.65rem;
+}
+
+.textarea::placeholder {
+  color: hsl(var(--muted-foreground));
+}
+
+.textarea:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+@media (min-width: 48rem) {
+  .textarea {
+    font-size: var(--text-sm);
+    line-height: 1.4rem;
+  }
+}
+}

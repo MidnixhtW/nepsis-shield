@@ -1,6 +1,6 @@
 import { useId, useState } from "react";
-import { ScrollText } from "lucide-react";
 import { hasCommentary, useChapterCommentary } from "@/lib/commentary";
+import css from "./VerseFathers.module.css";
 
 // Tap-to-open commentary of the Church Fathers under a Gospel verse, inline, so the place in the chapter is never
 // lost (the Catena pattern). Shows nothing for verses or books without commentary.
@@ -19,24 +19,23 @@ export function VerseFathers({ book, chapter, verse }: { book?: string; chapter?
         aria-expanded={open}
         aria-controls={panelId}
         onClick={() => setOpen((value) => !value)}
-        className="ml-1 inline-flex min-h-11 items-center gap-1 rounded-lg px-2 align-middle font-sans text-xs font-semibold text-foreground underline decoration-border underline-offset-[3px] hover:decoration-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+        className={css.toggle}
       >
-        <ScrollText aria-hidden className="h-3.5 w-3.5" />
         Fathers ({quotes.length})
         <span className="sr-only"> on {book} {chapter}:{verse}</span>
       </button>
       {open ? (
-        <div id={panelId} className="my-3 grid gap-3 border-l-2 border-border pl-4">
+        <div id={panelId} className={css.panel}>
           {quotes.map((quote, index) => (
             <figure key={index}>
-              <figcaption className="font-sans text-sm font-semibold">
+              <figcaption className={css.father}>
                 {quote.father}
-                <span className="font-normal text-muted-foreground">, {quote.source}{quote.range ? `, on ${quote.range}` : ""}</span>
+                <span className={css.source}>, {quote.source}{quote.range ? `, on ${quote.range}` : ""}</span>
               </figcaption>
-              <blockquote className="mt-1 text-base leading-relaxed text-foreground/90">{quote.text}</blockquote>
+              <blockquote className={css.quote}>{quote.text}</blockquote>
             </figure>
           ))}
-          <p className="font-sans text-sm text-muted-foreground">
+          <p className={css.credit}>
             Public domain translations, gathered by the Historical Christian Faith Commentaries Database. Read them with the Church: one Father is a witness, not the whole Tradition.
           </p>
         </div>

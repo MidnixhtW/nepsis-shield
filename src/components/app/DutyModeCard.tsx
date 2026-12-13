@@ -1,24 +1,13 @@
-import type { LucideIcon } from "lucide-react";
-import {
-  Ambulance,
-  Flag,
-  Flame,
-  HeartHandshake,
-  HeartPulse,
-  Radio,
-  ShieldCheck,
-  Users,
-} from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { cn } from "@/lib/utils";
 import { responderModeOrder, useResponderMode, type ResponderMode } from "@/lib/responderMode";
 import { toast } from "sonner";
+import css from "./DutyModeCard.module.css";
 
 type ResponderBrief = {
   label: string;
   badge: string;
-  icon: LucideIcon;
   focus: string;
   prayer: string;
   steps: string[];
@@ -30,7 +19,6 @@ const responderModes: Record<ResponderMode, ResponderBrief> = {
   civilian: {
     label: "Everyday life",
     badge: "Everyday faithfulness",
-    icon: Users,
     focus: "Build watchfulness in ordinary life: home, work, school, family, stress, rest, and the next faithful step.",
     prayer:
       "Lord Jesus Christ, steady my heart in the ordinary duties of this day. Teach me to pray simply, act faithfully, and return to peace without fear. Amen.",
@@ -45,7 +33,6 @@ const responderModes: Record<ResponderMode, ResponderBrief> = {
   law: {
     label: "Law enforcement",
     badge: "Firm without anger",
-    icon: ShieldCheck,
     focus: "Protect life, preserve truth, and keep command presence without contempt.",
     prayer:
       "Lord Jesus Christ, guard my mind, my words, and my hands. Make me watchful without fear, firm without anger, and merciful without weakness. Amen.",
@@ -60,7 +47,6 @@ const responderModes: Record<ResponderMode, ResponderBrief> = {
   military: {
     label: "Military",
     badge: "Mission with restraint",
-    icon: Flag,
     focus: "Stay mission-ready while guarding humility, discipline, lawful obedience, and the souls entrusted to your left and right.",
     prayer:
       "Lord Jesus Christ, guard me in danger, steady me under orders, and keep my strength obedient to mercy, truth, and lawful duty. Protect my unit and those we are sent to defend. Amen.",
@@ -75,7 +61,6 @@ const responderModes: Record<ResponderMode, ResponderBrief> = {
   fire: {
     label: "Fire & rescue",
     badge: "Courage with crew discipline",
-    icon: Flame,
     focus: "Move fast, stay humble, protect the crew, and serve the person in front of you.",
     prayer:
       "Lord of mercy, give me courage without recklessness, speed without panic, and love for every soul we are sent to protect. Amen.",
@@ -90,7 +75,6 @@ const responderModes: Record<ResponderMode, ResponderBrief> = {
   ems: {
     label: "EMS / medical",
     badge: "Clinical calm",
-    icon: Ambulance,
     focus: "Treat the patient as an icon of God while your training keeps the scene moving.",
     prayer:
       "Christ the Physician, steady my hands and clear my mind. Help me treat this person, not only the problem, with skill, patience, and mercy. Amen.",
@@ -105,7 +89,6 @@ const responderModes: Record<ResponderMode, ResponderBrief> = {
   dispatch: {
     label: "Dispatch / comms",
     badge: "Voice in the storm",
-    icon: Radio,
     focus: "Be the calm line between panic and help, even when no one sees the weight you carry.",
     prayer:
       "Lord Jesus Christ, make my voice calm, my listening sharp, and my heart protected from despair. Guide the responders I cannot see. Amen.",
@@ -120,7 +103,6 @@ const responderModes: Record<ResponderMode, ResponderBrief> = {
   custody: {
     label: "Corrections / custody",
     badge: "Order with restraint",
-    icon: Users,
     focus: "Keep order without cruelty and remember that every confined person remains a person.",
     prayer:
       "Lord, set a guard over my mouth and my temper. Help me keep order with justice, restraint, and remembrance of every person’s dignity. Amen.",
@@ -135,7 +117,6 @@ const responderModes: Record<ResponderMode, ResponderBrief> = {
   chaplain: {
     label: "Chaplain / peer support",
     badge: "Presence before answers",
-    icon: HeartHandshake,
     focus: "Bring prayerful presence without forcing words, fixing grief, or carrying everything alone.",
     prayer:
       "Holy Spirit, teach me when to speak, when to be silent, and when to simply remain. Make me a servant of peace and not the center of the moment. Amen.",
@@ -156,7 +137,6 @@ function listOf(items: string[]) {
 export function DutyModeCard({ onOpenFieldManual }: { onOpenFieldManual?: () => void }) {
   const [mode, setMode] = useResponderMode();
   const active = responderModes[mode];
-  const Icon = active.icon;
 
   async function copyPrayer() {
     try {
@@ -181,18 +161,17 @@ export function DutyModeCard({ onOpenFieldManual }: { onOpenFieldManual?: () => 
   }
 
   return (
-    <Card className="py-5 sm:py-6">
-      <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,22rem),1fr))] items-start gap-6">
+    <Card className={css.card}>
+      <div className={css.layout}>
         <div>
-          <h2 className="font-display text-2xl">Life and service modes</h2>
-          <p className="mt-2 text-sm leading-relaxed text-foreground">
+          <h2 className={css.title}>Life and service modes</h2>
+          <p className={css.intro}>
             Prayer, focus and reset language for ordinary life, public safety and service work.
           </p>
 
-          <div className="mt-4 grid grid-cols-[repeat(auto-fit,minmax(min(100%,10rem),1fr))] gap-2">
+          <div className={css.modes}>
             {responderModeOrder.map((key) => {
               const item = responderModes[key];
-              const ItemIcon = item.icon;
               const selected = mode === key;
               return (
                 <Button
@@ -200,16 +179,12 @@ export function DutyModeCard({ onOpenFieldManual }: { onOpenFieldManual?: () => 
                   type="button"
                   variant="outline"
                   aria-pressed={selected}
-                  className={cn(
-                    "h-auto min-h-16 justify-start whitespace-normal px-3 py-2 text-left leading-tight",
-                    selected && "border-foreground bg-hover",
-                  )}
+                  className={css.mode}
                   onClick={() => setMode(key)}
                 >
-                  <ItemIcon aria-hidden className="shrink-0 text-muted-foreground" />
-                  <span className="min-w-0 flex-1 break-words">
-                    <span className="block text-sm font-semibold leading-tight">{item.label}</span>
-                    <span className="block text-xs font-normal leading-tight text-muted-foreground">{item.badge}</span>
+                  <span className={css.modeText}>
+                    <span className={css.modeLabel}>{item.label}</span>
+                    <span className={css.modeBadge}>{item.badge}</span>
                   </span>
                 </Button>
               );
@@ -217,33 +192,31 @@ export function DutyModeCard({ onOpenFieldManual }: { onOpenFieldManual?: () => 
           </div>
         </div>
 
-        <div className="min-w-0 break-words">
-          <h3 className="flex items-center gap-2 font-display text-xl">
-            <Icon aria-hidden className="h-5 w-5 shrink-0 text-accent" />
+        <div className={css.brief}>
+          <h3 className={css.briefTitle}>
             {active.label}
           </h3>
 
-          <p className="mt-3 text-sm leading-relaxed">{active.focus}</p>
+          <p className={css.focus}>{active.focus}</p>
 
-          <blockquote className="scripture-text mt-3 border-l-2 border-border pl-4 leading-relaxed">{active.prayer}</blockquote>
+          <blockquote className={cn("scripture-text", css.prayer)}>{active.prayer}</blockquote>
 
-          <ol className="mt-4 grid gap-2 text-sm leading-relaxed">
+          <ol className={css.steps}>
             {active.steps.map((step, index) => (
-              <li key={step} className="flex gap-3">
-                <span className="numeral w-4 shrink-0 text-right text-muted-foreground">{index + 1}</span>
+              <li key={step} className={css.step}>
+                <span className={cn("numeral", css.stepNumber)}>{index + 1}</span>
                 <span>{step}</span>
               </li>
             ))}
           </ol>
 
-          <p className="mt-4 flex items-start gap-2 text-sm leading-relaxed">
-            <HeartPulse aria-hidden className="mt-0.5 h-4 w-4 shrink-0 text-accent" />
-            <span>{active.reset}</span>
+          <p className={css.reset}>
+            {active.reset}
           </p>
 
-          <p className="mt-4 text-sm text-muted-foreground">For {listOf(active.suitedFor)}.</p>
+          <p className={css.suited}>For {listOf(active.suitedFor)}.</p>
 
-          <div className="mt-4 flex flex-wrap gap-2">
+          <div className={css.actions}>
             <Button type="button" size="sm" variant="outline" onClick={copyPrayer}>
               Copy prayer
             </Button>

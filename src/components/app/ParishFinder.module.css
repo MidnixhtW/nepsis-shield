@@ -1,0 +1,109 @@
+.root {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.card {
+  padding-block: var(--space-5);
+}
+
+.header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.title {
+  font-size: var(--text-lg);
+  line-height: 1.75rem;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+}
+
+.lead {
+  margin-top: var(--space-1);
+  font-size: var(--text-sm);
+  line-height: 1.4rem;
+  color: hsl(var(--muted-foreground));
+}
+
+.separator {
+  margin-block: var(--space-4);
+}
+
+.groups {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.groupTitle {
+  font-size: var(--text-base);
+  line-height: 1.65rem;
+  font-weight: 600;
+  color: hsl(var(--foreground));
+}
+
+.moreTitle {
+  font-size: var(--text-sm);
+  line-height: 1.4rem;
+  font-weight: 500;
+  color: hsl(var(--foreground));
+}
+
+.groupList {
+  margin-top: var(--space-2);
+}
+
+.locators {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.locator {
+  height: var(--tap);
+  justify-content: space-between;
+  border-color: hsl(var(--border));
+}
+
+@media (hover: hover) {
+  .locator:hover {
+    background-color: hsl(var(--hover));
+  }
+}
+
+.locatorText {
+  min-width: 0;
+}
+
+.locatorLabel,
+.locatorHint {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.locatorLabel {
+  font-weight: 600;
+}
+
+.locatorHint {
+  font-size: var(--text-xs);
+  line-height: 1.15rem;
+  color: hsl(var(--muted-foreground));
+}
+
+.note {
+  margin-top: var(--space-4);
+  border: var(--hairline);
+  border-radius: var(--radius);
+  background-color: hsl(var(--muted) / 0.2);
+  padding: var(--space-4);
+}
+
+.noteText {
+  font-size: var(--text-sm);
+  line-height: 1.4rem;
+  color: hsl(var(--muted-foreground));
+}

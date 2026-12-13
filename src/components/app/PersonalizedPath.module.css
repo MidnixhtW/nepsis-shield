@@ -1,0 +1,158 @@
+.page {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.intro {
+  max-width: 42rem;
+  font-size: var(--text-sm);
+  line-height: var(--leading-body);
+  color: hsl(var(--foreground));
+}
+
+.layout {
+  display: grid;
+  gap: var(--space-4);
+}
+
+@media (min-width: 64rem) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr) 20rem;
+  }
+}
+
+.card {
+  padding-block: var(--space-5);
+}
+
+.label {
+  font-size: var(--text-sm);
+  line-height: 1.4rem;
+  font-weight: 600;
+}
+
+.needs {
+  margin-top: var(--space-3);
+  display: grid;
+  gap: var(--space-2);
+}
+
+@media (min-width: 40rem) {
+  .needs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.need {
+  border: 1px solid hsl(var(--border));
+  border-radius: var(--radius);
+  padding: var(--space-4);
+  text-align: left;
+}
+
+.need[data-active] {
+  border-color: hsl(var(--foreground));
+  background-color: hsl(var(--muted));
+}
+
+@media (hover: hover) {
+  .need:not([data-active]):hover {
+    border-color: hsl(var(--input));
+  }
+}
+
+.needLabel {
+  display: block;
+  font-size: var(--text-sm);
+  line-height: 1.4rem;
+  font-weight: 600;
+}
+
+.needLine {
+  margin-top: var(--space-1);
+  display: block;
+  font-size: var(--text-xs);
+  line-height: var(--leading-body);
+  color: hsl(var(--muted-foreground));
+}
+
+.separator {
+  margin-block: var(--space-5);
+}
+
+.times {
+  margin-top: var(--space-3);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-2);
+}
+
+@media (min-width: 40rem) {
+  .times {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.time {
+  border: 1px solid hsl(var(--border));
+  border-radius: var(--radius);
+}
+
+.time[data-state="on"] {
+  background-color: hsl(var(--primary));
+  color: hsl(var(--primary-foreground));
+}
+
+.pathTitle {
+  font-size: var(--text-lg);
+  line-height: 1.75rem;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+}
+
+.pathIntro {
+  margin-top: var(--space-2);
+  font-size: var(--text-sm);
+  line-height: var(--leading-body);
+  color: hsl(var(--foreground));
+}
+
+.steps {
+  margin-top: var(--space-4);
+  display: grid;
+  gap: var(--space-2);
+}
+
+.step {
+  height: auto;
+  justify-content: flex-start;
+  padding: var(--space-3) var(--space-4);
+  text-align: left;
+}
+
+.stepText {
+  min-width: 0;
+  flex: 1 1 0%;
+}
+
+.stepLabel {
+  display: block;
+  font-size: var(--text-sm);
+  line-height: 1.4rem;
+  font-weight: 600;
+}
+
+.stepLine {
+  margin-top: 2px;
+  display: block;
+  white-space: normal;
+  font-size: var(--text-xs);
+  line-height: 1.15rem;
+  font-weight: 400;
+  opacity: 0.8;
+}
+
+.save {
+  margin-top: var(--space-4);
+  width: 100%;
+}

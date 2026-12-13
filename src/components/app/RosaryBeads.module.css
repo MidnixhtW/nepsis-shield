@@ -1,0 +1,20 @@
+.beads {
+  display: block;
+  width: 100%;
+  max-width: 250px;
+  margin-inline: auto;
+  border-radius: var(--radius);
+}
+
+.drawing {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* In drawing units, so the label keeps its place inside the loop at any root font size. */
+.label {
+  fill: hsl(var(--muted-foreground));
+  font-size: 15px;
+  font-weight: 500;
+}

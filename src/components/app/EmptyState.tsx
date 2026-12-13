@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { Card } from "@/components/ui/card";
+import css from "./EmptyState.module.css";
 
 export function EmptyState({
   icon,
@@ -7,21 +8,24 @@ export function EmptyState({
   description,
   action,
 }: {
-  icon: ReactNode;
+  /** Optional; empty states read as plain text, so new callers should leave it out. */
+  icon?: ReactNode;
   title: string;
   description: string;
   action?: ReactNode;
 }) {
   return (
-    <Card className="py-5">
-      <h3 className="flex items-center gap-2 font-display text-xl">
-        <span aria-hidden className="text-muted-foreground">
-          {icon}
-        </span>
+    <Card className={css.card}>
+      <h3 className={css.title}>
+        {icon ? (
+          <span aria-hidden className={css.icon}>
+            {icon}
+          </span>
+        ) : null}
         {title}
       </h3>
-      <p className="mt-2 max-w-prose text-sm leading-relaxed text-foreground">{description}</p>
-      {action ? <div className="mt-4">{action}</div> : null}
+      <p className={css.description}>{description}</p>
+      {action ? <div className={css.action}>{action}</div> : null}
     </Card>
   );
 }

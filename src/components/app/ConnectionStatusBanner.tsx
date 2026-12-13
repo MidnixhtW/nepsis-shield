@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { Wifi, WifiOff } from "lucide-react";
+import css from "./ConnectionStatusBanner.module.css";
 
 type ConnectionState = "online" | "offline" | "reconnected";
 
@@ -42,18 +42,12 @@ export function ConnectionStatusBanner() {
   const isOffline = status === "offline";
 
   return (
-    <div className="pointer-events-none fixed inset-x-0 top-3 z-[100] flex justify-center px-4">
+    <div className={css.dock}>
       <div
         role="status"
         aria-live="polite"
-        className={
-          "pointer-events-auto flex max-w-md items-center gap-3 rounded-lg border px-4 py-3 text-sm font-medium shadow-sm " +
-          (isOffline
-            ? "border-border bg-secondary text-accent"
-            : "border-success/40 bg-card text-success")
-        }
+        className={`${css.banner} ${isOffline ? css.offline : css.reconnected}`}
       >
-        {isOffline ? <WifiOff aria-hidden className="h-4 w-4 shrink-0" /> : <Wifi aria-hidden className="h-4 w-4 shrink-0" />}
         <span>{isOffline ? "Offline. Everything saved on this phone still works." : "Back online."}</span>
       </div>
     </div>

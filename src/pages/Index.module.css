@@ -1,0 +1,41 @@
+.placeholder {
+  margin-inline: auto;
+  display: grid;
+  width: 100%;
+  max-width: 56rem;
+  gap: var(--space-5);
+}
+
+.placeholderLead {
+  height: 14rem;
+  border-radius: var(--radius);
+}
+
+.placeholderMiddle {
+  height: 9rem;
+  border-radius: var(--radius);
+}
+
+.placeholderFoot {
+  height: 6rem;
+  border-radius: var(--radius);
+}
+
+.sections {
+  display: grid;
+  gap: var(--space-6);
+}
+
+.today {
+  margin-inline: auto;
+  display: grid;
+  width: 100%;
+  max-width: 56rem;
+  gap: var(--space-5);
+}
+
+@media (min-width: 64rem) {
+  .today {
+    max-width: 72rem;
+  }
+}

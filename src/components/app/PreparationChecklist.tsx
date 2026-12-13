@@ -1,11 +1,12 @@
 import { useEffect, useMemo, useState } from "react";
 import { format } from "date-fns";
-import { ExternalLink } from "lucide-react";
+import { ExternalLink } from "@/components/icons";
 import { Card } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Button } from "@/components/ui/button";
 import { getStoredItem, setStoredItem, removeStoredItem } from "@/lib/deviceStorage";
+import css from "./PreparationChecklist.module.css";
 
 type PrepProgress = Record<string, boolean>;
 
@@ -45,25 +46,25 @@ export function PreparationChecklist() {
   }, [progress, weekKey]);
 
   return (
-    <Card className="py-5">
-      <div className="flex items-start justify-between gap-3">
+    <Card className={css.card}>
+      <div className={css.header}>
         <div>
-          <h2 className="text-base font-semibold tracking-tight">Preparation for Communion</h2>
-          <p className="mt-1 text-sm text-muted-foreground">
+          <h2 className={css.title}>Preparation for Communion</h2>
+          <p className={css.lead}>
             A short weekly examination, kept on this device.
           </p>
         </div>
       </div>
 
-      <Separator className="my-4" />
+      <Separator className={css.separator} />
 
-      <div className="grid gap-2">
+      <div className={css.items}>
         {ITEMS.map((i) => (
           <label
             key={i.id}
-            className="flex items-center justify-between gap-3 rounded-lg border border-border bg-muted/20 px-4 py-3"
+            className={css.item}
           >
-            <span className="text-sm font-medium">{i.label}</span>
+            <span className={css.itemLabel}>{i.label}</span>
             <Checkbox
               checked={!!progress[i.id]}
               onCheckedChange={(v) =>
@@ -74,11 +75,11 @@ export function PreparationChecklist() {
         ))}
       </div>
 
-      <div className="mt-3 flex flex-wrap gap-2">
+      <div className={css.actions}>
         <Button
           type="button"
           variant="outline"
-          className="border-border"
+          className={css.outline}
           onClick={() => setProgress({})}
         >
           Reset this week
@@ -86,39 +87,39 @@ export function PreparationChecklist() {
         <Button
           type="button"
           variant="ghost"
-          className="text-muted-foreground hover:text-foreground"
+          className={css.quiet}
           onClick={() => removeStoredItem(storageKey(weekKey))}
         >
           Clear saved data
         </Button>
       </div>
 
-      <div className="mt-4 rounded-lg border border-border bg-muted/20 p-4">
-        <div className="flex items-start justify-between gap-3">
+      <div className={css.texts}>
+        <div className={css.header}>
           <div>
-            <p className="text-sm font-semibold">Helpful texts</p>
-            <p className="mt-1 text-sm text-muted-foreground">
+            <p className={css.textsTitle}>Helpful texts</p>
+            <p className={css.lead}>
               Use the Church's words to prepare with attention and humility.
             </p>
           </div>
         </div>
-        <div className="mt-3 grid gap-2 sm:grid-cols-2">
-          <Button asChild variant="outline" className="border-border">
+        <div className={css.links}>
+          <Button asChild variant="outline" className={css.outline}>
             <a
               href="https://www.oca.org/orthodoxy/prayers/prayers-before-holy-communion"
               target="_blank"
               rel="noopener noreferrer"
             >
-              Prayers before Communion <ExternalLink className="ml-2 h-4 w-4" />
+              Prayers before Communion <ExternalLink className={css.linkIcon} />
             </a>
           </Button>
-          <Button asChild variant="outline" className="border-border">
+          <Button asChild variant="outline" className={css.outline}>
             <a
               href="https://www.oca.org/orthodoxy/prayers/prayers-after-holy-communion"
               target="_blank"
               rel="noopener noreferrer"
             >
-              Prayers after Communion <ExternalLink className="ml-2 h-4 w-4" />
+              Prayers after Communion <ExternalLink className={css.linkIcon} />
             </a>
           </Button>
         </div>

@@ -1,11 +1,11 @@
 import { useEffect, useRef, useState } from "react";
-import { ChevronLeft, Info, RotateCcw } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Progress } from "@/components/ui/progress";
 import { useDailyCalendar } from "@/hooks/useDailyCalendar";
 import { readingText } from "@/lib/orthocal";
 import { softHaptic } from "@/lib/haptics";
+import css from "./LectioDivina.module.css";
 
 // When no Gospel is saved for today (first use with no signal), pray with Christ's invitation instead.
 const FALLBACK = {
@@ -64,61 +64,58 @@ export function LectioDivina() {
   const clock = `${Math.floor(left / 60)}:${String(left % 60).padStart(2, "0")}`;
 
   return (
-    <div className="grid gap-4">
-      <Card className="py-5">
-        <div className="flex items-start gap-3">
-          <Info aria-hidden className="mt-0.5 h-5 w-5 shrink-0 text-muted-foreground" />
-          <p className="text-sm leading-relaxed text-muted-foreground">
-            <span className="font-semibold text-foreground">Lectio Divina</span> is the slow, prayerful reading of
-            Scripture kept by St. Benedict and the monks of the West since before East and West divided. Here it uses
-            today&rsquo;s Gospel. About ten minutes.
-          </p>
-        </div>
+    <div className={css.page}>
+      <Card className={css.card}>
+        <p className={css.noteText}>
+          <span className={css.noteName}>Lectio Divina</span> is the slow, prayerful reading of
+          Scripture kept by St. Benedict and the monks of the West since before East and West divided. Here it uses
+          today&rsquo;s Gospel. About ten minutes.
+        </p>
       </Card>
 
-      <Card className="py-5 sm:py-6">
-        <Progress value={((done ? STEPS.length : step + 1) / STEPS.length) * 100} aria-label={done ? "Lectio Divina complete" : `Step ${step + 1} of ${STEPS.length}`} className="h-1.5" />
+      <Card className={css.card}>
+        <Progress value={((done ? STEPS.length : step + 1) / STEPS.length) * 100} aria-label={done ? "Lectio Divina complete" : `Step ${step + 1} of ${STEPS.length}`} className={css.progress} />
 
         {done ? (
-          <div className="py-8 text-center">
-            <h2 ref={headingRef} tabIndex={-1} className="text-3xl focus:outline-none">Carry the word with you</h2>
-            <p className="scripture-text mx-auto mt-4 max-w-md text-lg leading-relaxed">
+          <div className={css.done}>
+            <h2 ref={headingRef} tabIndex={-1} className={css.stepTitle}>Carry the word with you</h2>
+            <p className={`scripture-text ${css.doneText}`}>
               Take the word or phrase into the day. Return to it when you wait, drive, or stand watch.
             </p>
-            <Button type="button" variant="outline" className="mt-6" onClick={() => go(0)}>
-              <RotateCcw aria-hidden className="mr-2 h-4 w-4" /> Begin again
+            <Button type="button" variant="outline" className={css.again} onClick={() => go(0)}>
+              Begin again
             </Button>
           </div>
         ) : (
-          <div className="mt-5">
-            <h2 ref={headingRef} tabIndex={-1} className="text-3xl focus:outline-none">{current.name}</h2>
-            <p className="mt-1 text-sm text-muted-foreground">
+          <div className={css.stepBody}>
+            <h2 ref={headingRef} tabIndex={-1} className={css.stepTitle}>{current.name}</h2>
+            <p className={css.stepMeta}>
               Step {step + 1} of {STEPS.length}, <span lang="la">{current.latin}</span>
             </p>
-            <p className="mt-2 text-base leading-relaxed text-foreground/90">{current.line}</p>
+            <p className={css.stepLine}>{current.line}</p>
 
-            <figure className="mt-5 rounded-lg border border-border bg-muted/20 p-4">
-              <figcaption className="text-sm font-semibold text-muted-foreground">{reference}</figcaption>
-              <blockquote className="scripture-text mt-2 max-h-[45vh] overflow-y-auto text-lg leading-relaxed">{text}</blockquote>
+            <figure className={css.passage}>
+              <figcaption className={css.reference}>{reference}</figcaption>
+              <blockquote className={`scripture-text ${css.passageText}`}>{text}</blockquote>
             </figure>
 
             {step === 3 ? (
-              <div className="mt-5 flex flex-wrap items-center gap-3">
+              <div className={css.rest}>
                 <Button type="button" variant="outline" onClick={() => setResting((value) => !value)}>
                   {resting ? "Pause" : left === REST_SECONDS ? "Start two minutes of rest" : "Continue resting"}
                 </Button>
-                <span role="timer" aria-live="off" className="text-lg font-semibold tabular-nums">{clock}</span>
+                <span role="timer" aria-live="off" className={css.clock}>{clock}</span>
               </div>
             ) : null}
           </div>
         )}
 
         {!done ? (
-          <div className="mt-6 flex items-center justify-between gap-3">
-            <Button type="button" variant="outline" className="h-12 px-5" disabled={step === 0} onClick={() => go(step - 1)}>
-              <ChevronLeft aria-hidden className="mr-1 h-4 w-4" /> Back
+          <div className={css.nav}>
+            <Button type="button" variant="outline" className={css.back} disabled={step === 0} onClick={() => go(step - 1)}>
+              Back
             </Button>
-            <Button type="button" className="h-12 flex-1 sm:flex-none sm:px-10" onClick={() => go(step + 1)}>
+            <Button type="button" className={css.next} onClick={() => go(step + 1)}>
               {step === STEPS.length - 1 ? "Finish" : "Next"}
             </Button>
           </div>

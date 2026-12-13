@@ -1,10 +1,11 @@
 import { timerDoneHaptic } from "@/lib/haptics";
 import { useEffect, useRef, useState } from "react";
-import { Check, Pause, Play, RotateCcw } from "lucide-react";
+import { Pause, Play } from "@/components/icons";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { Progress } from "@/components/ui/progress";
+import css from "./StillnessTimer.module.css";
 
 const PRESETS = [1, 3, 5, 10, 15, 20, 30] as const;
 
@@ -70,13 +71,13 @@ export function StillnessTimer() {
   }
 
   return (
-    <Card className="py-5">
-      <h2 className="text-base font-semibold tracking-tight">Stillness timer</h2>
-      <p className="mt-1 text-sm text-muted-foreground">A few quiet minutes for prayer or Scripture.</p>
+    <Card className={css.card}>
+      <h2 className={css.title}>Stillness timer</h2>
+      <p className={css.intro}>A few quiet minutes for prayer or Scripture.</p>
 
-      <div className="mt-4 grid gap-4">
+      <div className={css.body}>
         <div>
-          <p className="text-sm font-medium text-foreground">
+          <p className={css.label}>
             Duration
           </p>
           <ToggleGroup
@@ -87,13 +88,13 @@ export function StillnessTimer() {
               setMinutes(Number(v) as typeof PRESETS[number]);
             }}
             disabled={running}
-            className="mt-2 flex flex-wrap justify-start gap-2"
+            className={css.presets}
           >
             {PRESETS.map((m) => (
               <ToggleGroupItem
                 key={m}
                 value={String(m)}
-                className="h-11 rounded-lg border border-border/60 px-3 data-[state=on]:border-foreground data-[state=on]:bg-hover"
+                className={css.preset}
               >
                 {m} min
               </ToggleGroupItem>
@@ -101,46 +102,46 @@ export function StillnessTimer() {
           </ToggleGroup>
         </div>
 
-        <div className="border-t border-border/60 pt-4">
+        <div className={css.clock}>
           {endedAt !== null ? (
             // The end, in place: the words, the bell already rung, and the time since the end still counting.
             <div role="status">
-              <p className="font-display text-xl leading-snug">Time is up. Glory to God for all things.</p>
-              <p className="mt-1 text-sm text-muted-foreground tabular-nums">
+              <p className={css.ended}>Time is up. Glory to God for all things.</p>
+              <p className={css.kept}>
                 {fmt(duration)} kept, and {fmt(since)} since.
               </p>
-              <Button type="button" className="mt-3 h-16 w-full text-base" onClick={finish}>
-                <Check className="mr-2 h-5 w-5" /> Done
+              <Button type="button" className={css.done} onClick={finish}>
+                Done
               </Button>
             </div>
           ) : (
             <>
-              <p className="text-2xl font-semibold tabular-nums">{fmt(remaining)}</p>
-              <Progress value={pct} aria-label="Stillness time passed" className="mt-3 h-2.5 rounded-full" />
-              <div className="mt-3 flex flex-wrap gap-2">
+              <p className={css.remaining}>{fmt(remaining)}</p>
+              <Progress value={pct} aria-label="Stillness time passed" className={css.progress} />
+              <div className={css.controls}>
                 <Button
                   type="button"
                   variant={running ? "secondary" : "default"}
-                  className="h-16 min-w-[8rem] flex-1 text-base"
+                  className={css.start}
                   onClick={() => setRunning((r) => !r)}
                 >
                   {running ? (
-                    <Pause className="mr-2 h-5 w-5" />
+                    <Pause />
                   ) : (
-                    <Play className="mr-2 h-5 w-5" />
+                    <Play />
                   )}
                   {running ? "Pause" : "Start"}
                 </Button>
                 <Button
                   type="button"
                   variant="outline"
-                  className="min-h-14 border-border/60"
+                  className={css.reset}
                   onClick={() => {
                     setRunning(false);
                     setRemaining(minutes * 60);
                   }}
                 >
-                  <RotateCcw className="mr-2 h-4 w-4" /> Reset
+                  Reset
                 </Button>
               </div>
             </>

@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { ChevronDown, Clock3, Compass, Eye, MoonStar, Plus, ShieldCheck, Sun } from "lucide-react";
+import { ChevronDown } from "@/components/icons";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { RuleVariantPicker } from "@/components/app/RuleVariantPicker";
@@ -14,6 +14,7 @@ import {
   type RuleTarget,
 } from "@/lib/ruleOfVigilance";
 import type { AppSection } from "@/components/app/AppShell";
+import css from "./RuleOfVigilanceCard.module.css";
 
 function defaultRule() {
   return buildRuleOfVigilance({
@@ -23,14 +24,11 @@ function defaultRule() {
   });
 }
 
-function RuleRow({ icon, label, body }: { icon: React.ReactNode; label: string; body: string }) {
+function RuleRow({ label, body }: { label: string; body: string }) {
   return (
-    <div className="py-3">
-      <dt className="flex items-center gap-2 text-sm font-semibold text-foreground">
-        {icon}
-        {label}
-      </dt>
-      <dd className="mt-1 text-sm leading-relaxed text-foreground">{body}</dd>
+    <div className={css.row}>
+      <dt className={css.rowLabel}>{label}</dt>
+      <dd className={css.rowBody}>{body}</dd>
     </div>
   );
 }
@@ -81,12 +79,11 @@ export function RuleOfVigilanceCard({
 
   if (compact && !expanded) {
     return (
-      <Card className="flex flex-wrap items-center gap-3 py-4 sm:py-5">
-        <Compass className="h-5 w-5 shrink-0 text-accent" />
-        <p className="min-w-0 flex-1 text-sm">
-          <span className="text-muted-foreground">Your prayer plan: </span>
-          <span className="font-semibold">{rule.title}</span>
-          <span className="text-muted-foreground">, {rule.variantLabel}</span>
+      <Card className={css.compact}>
+        <p className={css.compactText}>
+          <span className={css.muted}>Your prayer plan: </span>
+          <span className={css.strong}>{rule.title}</span>
+          <span className={css.muted}>, {rule.variantLabel}</span>
         </p>
         {/* Pray now above already begins the prayers, so this line only opens the rule. */}
         <Button type="button" variant="outline" size="sm" aria-expanded={false} onClick={() => setExpanded(true)}>
@@ -97,43 +94,43 @@ export function RuleOfVigilanceCard({
   }
 
   return (
-    <Card className="py-5 sm:py-7">
-      <div className="grid gap-6 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:items-start">
-        <div className="min-w-0">
-          <h2 className="font-display text-3xl leading-tight">Daily prayer plan</h2>
-          <p className="mt-1 text-sm text-muted-foreground">{rule.title}</p>
+    <Card className={css.card}>
+      <div className={css.layout}>
+        <div className={css.main}>
+          <h2 className={css.title}>Daily prayer plan</h2>
+          <p className={css.subtitle}>{rule.title}</p>
           <button
             type="button"
             aria-expanded={choosingVersion}
             onClick={() => setChoosingVersion((open) => !open)}
-            className="mt-2 inline-flex items-center gap-1 rounded-md text-sm font-semibold text-foreground underline decoration-border underline-offset-[3px] hover:decoration-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            className={css.versionToggle}
           >
             Change version ({rule.variantLabel})
-            <ChevronDown className={"h-4 w-4 transition-transform " + (choosingVersion ? "rotate-180" : "")} />
+            <ChevronDown className={css.chevron} data-open={choosingVersion || undefined} />
           </button>
           {choosingVersion ? (
-            <RuleVariantPicker need={rule.need} value={rule.variant} onChange={chooseVersion} className="mt-3 sm:grid-cols-1" />
+            <RuleVariantPicker need={rule.need} value={rule.variant} onChange={chooseVersion} className={css.variantPicker} />
           ) : null}
-          <p className="mt-3 text-sm leading-relaxed text-foreground">{rule.pastoralNote}</p>
+          <p className={css.note}>{rule.pastoralNote}</p>
           {onNavigate ? (
-            <Button type="button" className="mt-6 h-12 px-6 font-bold text-primary-foreground" onClick={begin}>
+            <Button type="button" className={css.begin} onClick={begin}>
               {rule.primaryAction}
             </Button>
           ) : (
-            <div className="mt-6 inline-flex min-h-12 items-center rounded-lg border border-dashed border-border bg-muted/30 px-6 text-sm font-semibold text-muted-foreground">
+            <div className={css.beginPlaceholder}>
               {rule.primaryAction}
             </div>
           )}
         </div>
 
-        <dl className="divide-y divide-border border-y border-border">
-          <RuleRow icon={<Sun className="h-4 w-4" />} label="Morning" body={rule.morning} />
-          <RuleRow icon={<Clock3 className="h-4 w-4" />} label="Midday" body={rule.midday} />
-          <RuleRow icon={<MoonStar className="h-4 w-4" />} label="Evening" body={rule.evening} />
-          <RuleRow icon={<ShieldCheck className="h-4 w-4" />} label="Pressure" body={rule.underPressure} />
-          {rule.practice ? <RuleRow icon={<Eye className="h-4 w-4" />} label="Focus" body={rule.practice} /> : null}
+        <dl className={css.rows}>
+          <RuleRow label="Morning" body={rule.morning} />
+          <RuleRow label="Midday" body={rule.midday} />
+          <RuleRow label="Evening" body={rule.evening} />
+          <RuleRow label="Pressure" body={rule.underPressure} />
+          {rule.practice ? <RuleRow label="Focus" body={rule.practice} /> : null}
           {(rule.also ?? []).map((item) => (
-            <RuleRow key={item.need} icon={<Plus className="h-4 w-4" />} label={`Also: ${item.label}`} body={item.body} />
+            <RuleRow key={item.need} label={`Also: ${item.label}`} body={item.body} />
           ))}
         </dl>
       </div>

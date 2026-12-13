@@ -1,0 +1,80 @@
+.page {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.card {
+  padding-block: var(--space-5);
+}
+
+.noteText {
+  font-size: var(--text-sm);
+  line-height: var(--leading-body);
+  color: hsl(var(--foreground));
+}
+
+.noteName {
+  font-weight: 600;
+  color: hsl(var(--foreground));
+}
+
+.title {
+  font-size: var(--text-lg);
+  line-height: 1.75rem;
+}
+
+.meta {
+  margin-top: var(--space-1);
+  font-size: var(--text-sm);
+  line-height: 1.4rem;
+  color: hsl(var(--muted-foreground));
+}
+
+.progressLine {
+  font-variant-numeric: tabular-nums;
+}
+
+.days {
+  display: flex;
+  gap: var(--space-2);
+  margin-top: var(--space-4);
+}
+
+.day {
+  height: 0.75rem;
+  flex: 1 1 0%;
+  border-radius: 9999px;
+  background-color: hsl(var(--muted));
+}
+
+.dayPrayed {
+  background-color: hsl(var(--primary));
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  margin-top: var(--space-4);
+}
+
+.kept {
+  font-size: var(--text-base);
+  line-height: 1.65rem;
+}
+
+.form {
+  display: grid;
+  gap: var(--space-3);
+  margin-top: var(--space-3);
+}
+
+.field {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.submit {
+  height: 3rem;
+}

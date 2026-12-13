@@ -14,6 +14,7 @@ import { TodayOverview } from "@/components/app/TodayOverview";
 import NotFound from "@/pages/NotFound";
 import { saveGlobalResume } from "@/lib/dailyHabits";
 import { recordVisit } from "@/lib/recentPlaces";
+import css from "./Index.module.css";
 
 const loadLearnHub = () => import("@/components/app/LearnHub");
 const loadPrayerHub = () => import("@/components/app/PrayerHub");
@@ -38,10 +39,10 @@ function preloadTabs() {
 // Shaped like the screen it stands in for, so the page never looks empty while a tab loads.
 function SectionPlaceholder() {
   return (
-    <div role="status" aria-label="Loading" className="mx-auto grid w-full max-w-4xl gap-5">
-      <Skeleton className="h-56 rounded-lg" />
-      <Skeleton className="h-36 rounded-lg" />
-      <Skeleton className="h-24 rounded-lg" />
+    <div role="status" aria-label="Loading" className={css.placeholder}>
+      <Skeleton className={css.placeholderLead} />
+      <Skeleton className={css.placeholderMiddle} />
+      <Skeleton className={css.placeholderFoot} />
     </div>
   );
 }
@@ -216,9 +217,9 @@ const Index = () => {
       <ChunkBoundary resetKey={section}>
       <Suspense fallback={<SectionPlaceholder />}>
 
-        <div className="grid gap-8 sm:gap-10 lg:gap-12">
+        <div className={css.sections}>
           {section === "today" ? (
-            <div className="mx-auto grid w-full max-w-4xl gap-5 sm:gap-6 lg:max-w-6xl">
+            <div className={css.today}>
               <TodayOverview onNavigate={navigateTo} onOpenRoute={(path) => navigate(path)} />
             </div>
           ) : null}

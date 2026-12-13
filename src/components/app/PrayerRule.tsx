@@ -1,12 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { format } from "date-fns";
-import {
-  CalendarPlus,
-  ExternalLink,
-  RotateCcw,
-  SlidersHorizontal,
-  Trash2,
-} from "lucide-react";
+import { ExternalLink, Trash } from "@/components/icons";
 import {
   Accordion,
   AccordionContent,
@@ -29,6 +23,8 @@ import {
 } from "@/lib/deviceStorage";
 import { addCustomRuleStep, removeCustomRuleStep, useDailyRhythm } from "@/lib/dailyHabits";
 import { createSimpleIcs, downloadTextFile } from "@/lib/ics";
+import { cn } from "@/lib/utils";
+import css from "./PrayerRule.module.css";
 
 type RuleMode = "short" | "standard" | "long";
 
@@ -149,54 +145,54 @@ export function PrayerRule() {
   }
 
   return (
-    <Card className="py-5">
-      <div className="flex items-start justify-between gap-4">
+    <Card className={css.card}>
+      <div className={css.header}>
         <div>
-          <div className="flex items-center gap-2">
-            <h2 className="text-base font-semibold tracking-tight">My prayer rule</h2>
-            <Badge className="text-xs font-semibold text-foreground">
+          <div className={css.titleRow}>
+            <h2 className={css.title}>My prayer rule</h2>
+            <Badge className={css.count}>
               {doneCount}/{steps.length}
             </Badge>
           </div>
-          <p className="mt-1 text-sm text-muted-foreground">
+          <p className={css.intro}>
             Enough for each day: prayer, Scripture, repentance, work, intercession and mercy.
           </p>
         </div>
       </div>
 
-      <Separator className="my-4" />
+      <Separator className={css.separator} />
 
-      <div className="grid gap-4">
-        <div className="rounded-lg border border-border p-4">
-          <p className="text-sm font-semibold">Rule mode</p>
-          <p className="mt-1 text-sm text-muted-foreground">
+      <div className={css.body}>
+        <div className={css.modeBox}>
+          <p className={css.modeLabel}>Rule mode</p>
+          <p className={css.intro}>
             Standard suits most people. Keep it with humility, and ask your priest before increasing it.
           </p>
           <ToggleGroup
             type="single"
             value={prefs.mode}
             onValueChange={(value) => value && setPrefs((p) => ({ ...p, mode: value as RuleMode }))}
-            className="mt-3 flex flex-wrap justify-start gap-2"
+            className={css.modes}
           >
-            <ToggleGroupItem value="short" className="rounded-lg border border-border px-3 data-[state=on]:border-foreground data-[state=on]:bg-hover">
+            <ToggleGroupItem value="short" className={css.mode}>
               Short
             </ToggleGroupItem>
-            <ToggleGroupItem value="standard" className="rounded-lg border border-border px-3 data-[state=on]:border-foreground data-[state=on]:bg-hover">
+            <ToggleGroupItem value="standard" className={css.mode}>
               Standard
             </ToggleGroupItem>
-            <ToggleGroupItem value="long" className="rounded-lg border border-border px-3 data-[state=on]:border-foreground data-[state=on]:bg-hover">
+            <ToggleGroupItem value="long" className={css.mode}>
               Longer
             </ToggleGroupItem>
           </ToggleGroup>
         </div>
 
-        <div className="grid gap-2">
+        <div className={css.steps}>
           {steps.map((s) => (
             <label
               key={s.id}
-              className="flex items-center justify-between gap-3 rounded-lg border border-border bg-muted/20 px-4 py-3"
+              className={css.step}
             >
-              <span className="min-w-0 break-words text-sm font-medium leading-snug">{s.label}</span>
+              <span className={css.stepLabel}>{s.label}</span>
               <Checkbox
                 checked={!!progress[s.id]}
                 onCheckedChange={(v) =>
@@ -206,34 +202,32 @@ export function PrayerRule() {
             </label>
           ))}
           {!saveEnabled ? (
-            <p className="text-sm text-muted-foreground">
+            <p className={css.muted}>
               Saving is off, so your ticks are not kept.
             </p>
           ) : null}
         </div>
 
-        <div className="flex flex-wrap gap-2">
+        <div className={css.actions}>
           <Button
             variant="outline"
-            className="border-border"
+            className={css.outlined}
             onClick={() => setProgress({})}
           >
-            <RotateCcw className="mr-2 h-4 w-4" /> Reset today
+            Reset today
           </Button>
         </div>
 
-        <Accordion type="multiple" className="w-full">
-          <AccordionItem value="customize" className="border-none">
-            <AccordionTrigger className="rounded-lg border border-border bg-muted/20 px-4 text-left hover:no-underline">
-              <span className="inline-flex items-center gap-2">
-                <SlidersHorizontal className="h-4 w-4 text-muted-foreground" /> Customize
-              </span>
+        <Accordion type="multiple" className={css.accordion}>
+          <AccordionItem value="customize" className={css.accordionItem}>
+            <AccordionTrigger className={css.customizeTrigger}>
+              Customize
             </AccordionTrigger>
-            <AccordionContent className="pt-3">
-              <div className="grid gap-3 rounded-lg border border-border bg-background p-4">
-                <div className="grid gap-2 rounded-lg border border-border bg-muted/20 p-3">
-                  <p className="text-sm font-medium">Custom steps</p>
-                  <div className="flex gap-2">
+            <AccordionContent className={css.panelBody}>
+              <div className={css.panel}>
+                <div className={css.custom}>
+                  <p className={css.optionLabel}>Custom steps</p>
+                  <div className={css.addRow}>
                     <Input
                       value={customStepText}
                       onChange={(event) => setCustomStepText(event.target.value)}
@@ -241,25 +235,25 @@ export function PrayerRule() {
                         if (event.key === "Enter") addCustomStep();
                       }}
                       placeholder="Add a prayer, psalm, or intention"
-                      className="rounded-lg"
+                      className={css.addInput}
                     />
                     <Button type="button" onClick={addCustomStep}>
                       Add
                     </Button>
                   </div>
                   {rhythm.customRuleSteps.length ? (
-                    <div className="grid gap-2">
+                    <div className={css.customList}>
                       {rhythm.customRuleSteps.map((step) => (
-                        <div key={step.id} className="flex items-center justify-between gap-2 rounded-lg border border-border px-3 py-2">
-                          <span className="min-w-0 text-sm">{step.label}</span>
+                        <div key={step.id} className={css.customStep}>
+                          <span className={css.customStepLabel}>{step.label}</span>
                           <Button
                             type="button"
                             variant="ghost"
                             size="icon"
-                            className="h-8 w-8 shrink-0 text-muted-foreground hover:text-destructive"
+                            className={css.removeStep}
                             onClick={() => removeCustomRuleStep(step.id)}
                           >
-                            <Trash2 className="h-4 w-4" />
+                            <Trash />
                             <span className="sr-only">Remove custom step</span>
                           </Button>
                         </div>
@@ -268,10 +262,10 @@ export function PrayerRule() {
                   ) : null}
                 </div>
 
-                <div className="flex items-center justify-between gap-3">
+                <div className={css.option}>
                   <div>
-                    <p className="text-sm font-medium">Include Before/After Meals</p>
-                    <p className="text-sm text-muted-foreground">Common prayers</p>
+                    <p className={css.optionLabel}>Include Before/After Meals</p>
+                    <p className={css.muted}>Common prayers</p>
                   </div>
 
                   <Switch
@@ -282,10 +276,10 @@ export function PrayerRule() {
                   />
                 </div>
 
-                <div className="flex items-center justify-between gap-3">
+                <div className={css.option}>
                   <div>
-                    <p className="text-sm font-medium">Include Psalm 50 (51)</p>
-                    <p className="text-sm text-muted-foreground">Optional</p>
+                    <p className={css.optionLabel}>Include Psalm 50 (51)</p>
+                    <p className={css.muted}>Optional</p>
                   </div>
                   <Switch
                     checked={prefs.includePsalm50}
@@ -295,10 +289,10 @@ export function PrayerRule() {
                   />
                 </div>
 
-                <div className="flex items-center justify-between gap-3">
+                <div className={css.option}>
                   <div>
-                    <p className="text-sm font-medium">Include the Creed</p>
-                    <p className="text-sm text-muted-foreground">Optional</p>
+                    <p className={css.optionLabel}>Include the Creed</p>
+                    <p className={css.muted}>Optional</p>
                   </div>
                   <Switch
                     checked={prefs.includeCreed}
@@ -308,11 +302,11 @@ export function PrayerRule() {
                   />
                 </div>
 
-                <div className="flex flex-col gap-2 sm:flex-row sm:flex-wrap">
+                <div className={css.links}>
                   <Button
                     type="button"
                     variant="outline"
-                    className="btn-wrap border-border"
+                    className={cn("btn-wrap", css.outlined)}
                     onClick={() => {
                       const now = new Date();
                       const start = new Date(
@@ -344,20 +338,20 @@ export function PrayerRule() {
                       downloadTextFile("morning-prayer.ics", ics, "text/calendar");
                     }}
                   >
-                    <CalendarPlus className="mr-2 h-4 w-4" /> Add morning prayer to calendar
+                    Add morning prayer to calendar
                   </Button>
 
                   <Button
                     asChild
                     variant="outline"
-                    className="btn-wrap border-border"
+                    className={cn("btn-wrap", css.outlined)}
                   >
                     <a
                       href="https://www.oca.org/orthodoxy/prayers"
                       target="_blank"
                       rel="noopener noreferrer"
                     >
-                      Browse OCA prayer texts <ExternalLink className="ml-2 h-4 w-4" />
+                      Browse OCA prayer texts <ExternalLink className={css.trailingIcon} />
                     </a>
                   </Button>
                 </div>
@@ -365,28 +359,28 @@ export function PrayerRule() {
             </AccordionContent>
           </AccordionItem>
 
-          <AccordionItem value="privacy" className="mt-3 border-none">
-            <AccordionTrigger className="text-left">Privacy and saving</AccordionTrigger>
-            <AccordionContent className="pt-3">
-              <div className="rounded-lg border border-border bg-muted/20 p-4">
-                <p className="text-sm text-muted-foreground">
+          <AccordionItem value="privacy" className={cn(css.accordionItem, css.privacyItem)}>
+            <AccordionTrigger className={css.privacyTrigger}>Privacy and saving</AccordionTrigger>
+            <AccordionContent className={css.panelBody}>
+              <div className={css.privacyBox}>
+                <p className={css.muted}>
                   When this is on, your ticks and choices are kept on this device for 14 days.
                 </p>
 
-                <div className="mt-3 flex items-center justify-between gap-3 rounded-lg border border-border bg-background px-4 py-3">
+                <div className={css.rememberRow}>
                   <div>
-                    <p className="text-sm font-medium">Remember on this device</p>
-                    <p className="text-sm text-muted-foreground">On by default</p>
+                    <p className={css.optionLabel}>Remember on this device</p>
+                    <p className={css.muted}>On by default</p>
                   </div>
                   <Switch checked={saveEnabled} onCheckedChange={setSaveEnabled} />
                 </div>
 
                 {saveEnabled ? (
-                  <div className="mt-3">
+                  <div className={css.clear}>
                     <Button
                       type="button"
                       variant="outline"
-                      className="border-border"
+                      className={css.outlined}
                       onClick={() => {
                         removeStoredItem(prefsKey());
                         cleanupStoredByPrefix("prayer_rule:progress:", 0);
@@ -394,7 +388,7 @@ export function PrayerRule() {
                         setProgress({});
                       }}
                     >
-                      <Trash2 className="mr-2 h-4 w-4" /> Clear saved data
+                      Clear saved data
                     </Button>
                   </div>
                 ) : null}
@@ -403,7 +397,7 @@ export function PrayerRule() {
           </AccordionItem>
         </Accordion>
 
-        <p className="text-sm text-muted-foreground">
+        <p className={css.muted}>
           Ask your priest or spiritual father before taking on a larger rule.
         </p>
       </div>

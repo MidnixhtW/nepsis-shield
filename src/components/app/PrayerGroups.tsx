@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState, type FormEvent } from "react";
 import { Link, useSearchParams } from "react-router";
-import { ArrowLeft, Check, HandHeart, Lock, Plus, Share2, Trash2, Users } from "lucide-react";
+import { Check, Trash } from "@/components/icons";
 import {
   AlertDialog,
   AlertDialogAction,
@@ -35,6 +35,8 @@ import {
   type SavedGroup,
 } from "@/lib/prayerGroups";
 import { toast } from "sonner";
+import { cn } from "@/lib/utils";
+import css from "./PrayerGroups.module.css";
 
 const MAX_REQUEST = 280;
 
@@ -69,11 +71,10 @@ async function shareInvite(group: { id: string; name: string }) {
 
 function PrivacyNote() {
   return (
-    <p className="flex items-start gap-2 text-sm leading-relaxed text-foreground">
-      <Lock aria-hidden className="mt-0.5 h-3.5 w-3.5 shrink-0" />
+    <p className={css.privacy}>
       <span>
         Anyone with a group's link can join it and read it. Our server keeps the group's name, the requests you add, and the days you mark prayer, each with the first name you choose. Requests are deleted after 30 days, and a group left unused for 90 days is deleted.{" "}
-        <Link to="/privacy-policy" className="font-semibold underline underline-offset-2">Privacy Policy</Link>
+        <Link to="/privacy-policy" className={css.inlineLink}>Privacy Policy</Link>
       </span>
     </p>
   );
@@ -82,14 +83,14 @@ function PrivacyNote() {
 // Prayer requests can show a person's faith and health, so nothing is sent until the person agrees.
 function ConsentCheck({ id, checked, onChange }: { id: string; checked: boolean; onChange: (checked: boolean) => void }) {
   return (
-    <div className="flex items-start gap-3 sm:col-span-2">
-      <Checkbox id={id} checked={checked} onCheckedChange={(value) => onChange(value === true)} className="mt-0.5 h-5 w-5" required />
-      <Label htmlFor={id} className="text-sm font-normal leading-relaxed text-foreground">
+    <div className={css.consent}>
+      <Checkbox id={id} checked={checked} onCheckedChange={(value) => onChange(value === true)} className={css.consentBox} required />
+      <Label htmlFor={id} className={css.consentLabel}>
         I agree that the group's name, my first name, and the requests and prayer marks I add are kept on the Nepsis Shield server and shown to
         anyone with the group's link, as the{" "}
-        <Link to="/privacy-policy" className="font-semibold text-foreground underline underline-offset-2">Privacy Policy</Link> explains. I am 13 or
+        <Link to="/privacy-policy" className={css.inlineLink}>Privacy Policy</Link> explains. I am 13 or
         older and will follow the{" "}
-        <Link to="/terms" className="font-semibold text-foreground underline underline-offset-2">Terms of Use</Link>.
+        <Link to="/terms" className={css.inlineLink}>Terms of Use</Link>.
       </Label>
     </div>
   );
@@ -117,21 +118,21 @@ export function PrayerGroups() {
   if (open) return <GroupDetail group={open} onBack={() => setParam("group", null)} />;
 
   return (
-    <div className="grid gap-4">
-      <Card className="py-5 sm:py-6">
-        <p className="text-sm leading-relaxed text-foreground">
+    <div className={css.page}>
+      <Card className={css.card}>
+        <p className={css.text}>
           Make a small group for your family, parish, unit or friends. Share prayer requests, and see who has prayed today. There are no accounts and no feed.
         </p>
       </Card>
 
       {groups.length ? (
-        <div className="grid gap-3 sm:grid-cols-2">
+        <div className={css.groups}>
           {groups.map((group) => (
-            <Card key={group.id} className="flex flex-col py-5">
-              <h3 className="text-lg font-semibold tracking-tight">{group.name}</h3>
-              <p className="mt-1 text-sm text-muted-foreground">You pray here as {group.memberName}{group.adminKey ? ", you started this group" : ""}</p>
-              <Button type="button" variant="outline" className="mt-4 w-fit" onClick={() => setParam("group", group.id)}>
-                <Users className="mr-2 h-4 w-4" /> Open {group.name}
+            <Card key={group.id} className={css.group}>
+              <h3 className={css.cardTitle}>{group.name}</h3>
+              <p className={css.meta}>You pray here as {group.memberName}{group.adminKey ? ", you started this group" : ""}</p>
+              <Button type="button" variant="outline" className={css.openButton} onClick={() => setParam("group", group.id)}>
+                Open {group.name}
               </Button>
             </Card>
           ))}
@@ -166,20 +167,20 @@ function CreateGroup({ onCreated }: { onCreated: (group: SavedGroup) => void }) 
   }
 
   return (
-    <Card className="py-5 sm:py-6">
-      <h3 className="text-lg font-semibold tracking-tight">Start a group</h3>
-      <form className="mt-3 grid gap-3 sm:grid-cols-2" onSubmit={(event) => void submit(event)}>
-        <div className="grid gap-1.5">
+    <Card className={css.card}>
+      <h3 className={css.cardTitle}>Start a group</h3>
+      <form className={css.createForm} onSubmit={(event) => void submit(event)}>
+        <div className={css.field}>
           <Label htmlFor="group-name">Group name</Label>
           <Input id="group-name" value={name} maxLength={60} required placeholder="Our family" onChange={(event) => setName(event.target.value)} />
         </div>
-        <div className="grid gap-1.5">
+        <div className={css.field}>
           <Label htmlFor="group-member-name">Your first name</Label>
           <Input id="group-member-name" value={memberName} maxLength={40} required autoComplete="given-name" onChange={(event) => setMemberName(event.target.value)} />
         </div>
         <ConsentCheck id="group-create-consent" checked={agreed} onChange={setAgreed} />
-        <Button type="submit" className="w-fit" disabled={busy || !name.trim() || !memberName.trim() || !agreed}>
-          <Plus className="mr-2 h-4 w-4" /> Create group
+        <Button type="submit" className={css.fit} disabled={busy || !name.trim() || !memberName.trim() || !agreed}>
+          Create group
         </Button>
       </form>
     </Card>
@@ -207,18 +208,18 @@ function JoinGroup({ id, onJoined, onCancel }: { id: string; onJoined: (id: stri
   }
 
   return (
-    <Card className="grid gap-4 py-5 sm:py-6">
+    <Card className={cn(css.card, css.join)}>
       <div>
-        <h2 className="text-2xl font-semibold tracking-tight">Join a prayer group</h2>
-        <p className="mt-2 text-sm leading-relaxed text-foreground">Someone invited you to pray with them. Choose the first name the group will see.</p>
+        <h2 className={css.viewTitle}>Join a prayer group</h2>
+        <p className={css.joinIntro}>Someone invited you to pray with them. Choose the first name the group will see.</p>
       </div>
-      <form className="grid gap-3" onSubmit={(event) => void submit(event)}>
-        <div className="grid gap-1.5">
+      <form className={css.joinForm} onSubmit={(event) => void submit(event)}>
+        <div className={css.field}>
           <Label htmlFor="join-member-name">Your first name</Label>
           <Input id="join-member-name" value={memberName} maxLength={40} required autoComplete="given-name" onChange={(event) => setMemberName(event.target.value)} />
         </div>
         <ConsentCheck id="group-join-consent" checked={agreed} onChange={setAgreed} />
-        <div className="flex flex-wrap gap-2">
+        <div className={css.actions}>
           <Button type="submit" disabled={busy || !memberName.trim() || !agreed}>Join group</Button>
           <Button type="button" variant="ghost" onClick={onCancel}>Not now</Button>
         </div>
@@ -280,64 +281,64 @@ function GroupDetail({ group, onBack }: { group: SavedGroup; onBack: () => void 
   }
 
   return (
-    <article className="grid gap-4" aria-labelledby="group-title">
+    <article className={css.page} aria-labelledby="group-title">
       <div>
         <Button type="button" variant="ghost" size="sm" onClick={onBack}>
-          <ArrowLeft className="mr-2 h-4 w-4" /> All groups
+          All groups
         </Button>
       </div>
-      <Card className="py-5 sm:py-6">
-        <h2 id="group-title" className="text-2xl font-semibold tracking-tight">{view?.name ?? group.name}</h2>
-        <p className="mt-1 text-sm text-muted-foreground">You pray here as {group.memberName}.</p>
-        {problem ? <p className="mt-3 text-sm text-destructive" role="alert">{problem}</p> : null}
+      <Card className={css.card}>
+        <h2 id="group-title" className={css.viewTitle}>{view?.name ?? group.name}</h2>
+        <p className={css.meta}>You pray here as {group.memberName}.</p>
+        {problem ? <p className={css.problem} role="alert">{problem}</p> : null}
         {view ? (
-          <div className="mt-4 grid gap-3">
-            <div className="flex flex-wrap items-center gap-2">
+          <div className={css.status}>
+            <div className={css.statusActions}>
               <Button
                 type="button"
                 disabled={busy || view.youPrayedToday}
                 aria-pressed={view.youPrayedToday}
                 onClick={() => void run(() => markPrayed(group), "Thank you. The group can see you prayed today.")}
               >
-                {view.youPrayedToday ? <Check className="mr-2 h-4 w-4" /> : <HandHeart className="mr-2 h-4 w-4" />}
+                {view.youPrayedToday ? <Check className={css.buttonIcon} /> : null}
                 {view.youPrayedToday ? "You prayed today" : "I prayed for the group today"}
               </Button>
               <Button type="button" variant="outline" onClick={() => void shareInvite(view)}>
-                <Share2 className="mr-2 h-4 w-4" /> Invite
+                Invite
               </Button>
             </div>
-            <p className="text-sm text-muted-foreground">
+            <p className={css.muted}>
               {view.prayedToday.length ? `Prayed today: ${view.prayedToday.join(", ")}` : "No one has marked prayer yet today."}
             </p>
           </div>
         ) : !problem ? (
-          <p className="mt-3 text-sm text-muted-foreground" role="status">Opening the group…</p>
+          <p className={css.opening} role="status">Opening the group…</p>
         ) : null}
       </Card>
 
       {view ? (
-        <Card className="py-5 sm:py-6">
-          <h3 className="text-lg font-semibold tracking-tight">Prayer requests</h3>
-          <form className="mt-3 grid gap-2" onSubmit={(event) => void submit(event)}>
+        <Card className={css.card}>
+          <h3 className={css.cardTitle}>Prayer requests</h3>
+          <form className={css.requestForm} onSubmit={(event) => void submit(event)}>
             <Label htmlFor="group-request">Ask the group to pray</Label>
             <Textarea id="group-request" value={text} maxLength={MAX_REQUEST} rows={3} placeholder="For my father, who is in the hospital" onChange={(event) => setText(event.target.value)} />
-            <div className="flex items-center justify-between gap-2">
-              <span className="text-xs text-muted-foreground">{text.length}/{MAX_REQUEST}</span>
+            <div className={css.requestFooter}>
+              <span className={css.count}>{text.length}/{MAX_REQUEST}</span>
               <Button type="submit" size="sm" disabled={busy || !text.trim()}>Share request</Button>
             </div>
           </form>
           {view.intentions.length ? (
-            <ul className="mt-4 grid gap-3">
+            <ul className={css.requests}>
               {view.intentions.map((item) => (
-                <li key={item.id} className="rounded-lg border border-border p-4">
-                  <p className="scripture-text leading-relaxed">{item.text}</p>
-                  <div className="mt-2 flex items-center justify-between gap-2">
-                    <span className="text-xs font-semibold text-muted-foreground">
+                <li key={item.id} className={css.request}>
+                  <p className={cn("scripture-text", css.requestText)}>{item.text}</p>
+                  <div className={css.requestMeta}>
+                    <span className={css.requestBy}>
                       {item.by}, {new Date(item.created).toLocaleDateString(undefined, { month: "short", day: "numeric" })}
                     </span>
                     {item.mine || group.adminKey ? (
                       <Button type="button" variant="ghost" size="sm" aria-label={`Remove the request from ${item.by}`} onClick={() => void run(() => removeRequest(group, item.id), "Request removed.")}>
-                        <Trash2 className="h-4 w-4" />
+                        <Trash />
                       </Button>
                     ) : null}
                   </div>
@@ -345,19 +346,19 @@ function GroupDetail({ group, onBack }: { group: SavedGroup; onBack: () => void 
               ))}
             </ul>
           ) : (
-            <p className="mt-4 text-sm text-muted-foreground">No requests yet. Share the first one.</p>
+            <p className={css.empty}>No requests yet. Share the first one.</p>
           )}
         </Card>
       ) : null}
 
-      <div className="flex flex-wrap gap-2">
+      <div className={css.actions}>
         <Button type="button" variant="ghost" size="sm" onClick={() => { forgetGroup(group.id); onBack(); }}>
           Leave this group on this device
         </Button>
         {group.adminKey ? (
           <AlertDialog>
             <AlertDialogTrigger asChild>
-              <Button type="button" variant="ghost" size="sm" className="text-destructive">Close the group for everyone</Button>
+              <Button type="button" variant="ghost" size="sm" className={css.danger}>Close the group for everyone</Button>
             </AlertDialogTrigger>
             <AlertDialogContent>
               <AlertDialogHeader>

@@ -1,0 +1,40 @@
+.section {
+  padding: var(--space-6) var(--space-1);
+}
+
+.title {
+  font-size: var(--text-xl);
+  line-height: var(--leading-snug);
+}
+
+.figure {
+  margin-top: var(--space-3);
+}
+
+.saying {
+  font-size: var(--text-lg);
+  line-height: var(--leading-body);
+}
+
+.who {
+  margin-top: var(--space-2);
+  font-size: var(--text-sm);
+  line-height: 1.4rem;
+  font-weight: 600;
+  color: hsl(var(--foreground) / 0.8);
+}
+
+.footer {
+  margin-top: var(--space-3);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.source {
+  font-size: var(--text-sm);
+  line-height: 1.4rem;
+  color: hsl(var(--foreground) / 0.7);
+}

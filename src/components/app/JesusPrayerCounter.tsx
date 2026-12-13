@@ -1,6 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { format } from "date-fns";
-import { Minus, Moon, Plus, RotateCcw, Settings2, Target, Trash2 } from "lucide-react";
 import { DarkPrayerRope } from "@/components/app/DarkPrayerRope";
 import { PrayerRopeLoop } from "@/components/app/PrayerRopeLoop";
 import { HoldToContinue, RopeTrack } from "@/components/app/RopeTrack";
@@ -27,6 +26,8 @@ import {
   removeStoredItem,
   setStoredItem,
 } from "@/lib/deviceStorage";
+import { cn } from "@/lib/utils";
+import css from "./JesusPrayerCounter.module.css";
 
 function storageKeyForDay(dayKey: string) {
   return `jesus_prayer_count:${dayKey}`;
@@ -149,16 +150,16 @@ export function JesusPrayerCounter() {
   }, []);
 
   return (
-    <div className="grid gap-4">
-      <Card className="py-5">
-        <div className="flex items-start justify-end gap-3">
+    <div className={css.page}>
+      <Card className={css.card}>
+        <div className={css.top}>
           <Dialog open={ruleOpen} onOpenChange={setRuleOpen}>
             <DialogTrigger asChild>
               <Button variant="outline" size="sm">
-                <Target className="mr-2 h-4 w-4" /> Rule
+                Rule
               </Button>
             </DialogTrigger>
-            <DialogContent className="rounded-lg">
+            <DialogContent className={css.dialog}>
               <DialogHeader>
                 <DialogTitle>Your daily rule</DialogTitle>
                 <DialogDescription>
@@ -166,12 +167,12 @@ export function JesusPrayerCounter() {
                   count helps attention. Missing a day carries no penalty here.
                 </DialogDescription>
               </DialogHeader>
-              <div className="grid gap-3">
+              <div className={css.ruleForm}>
                 <Input
                   value={goalDraft}
                   onChange={(e) => setGoalDraft(e.target.value)}
                   inputMode="numeric"
-                  className="h-11 rounded-lg"
+                  className={css.ruleInput}
                 />
                 <Button
                   onClick={() => {
@@ -189,8 +190,8 @@ export function JesusPrayerCounter() {
           </Dialog>
         </div>
 
-        <div className="grid gap-4">
-          <div className="grid justify-items-center gap-4 pt-2">
+        <div className={css.body}>
+          <div className={css.counter}>
             <SlidingToggle
               label="How to count"
               options={[
@@ -207,56 +208,56 @@ export function JesusPrayerCounter() {
               <PrayerRopeLoop count={count} goal={goal} markerEvery={pulseEvery} onTap={knot} />
             ) : (
               <>
-                <p className="text-3xl tabular-nums">{count}</p>
+                <p className={css.count}>{count}</p>
                 <RopeTrack count={count} every={pulseEvery} onKnot={knot} locked={waiting} stopAtMarker={markerPause} />
               </>
             )}
             {waiting ? <HoldToContinue onDone={() => setHeldMarker(count)} /> : null}
-            <p className="scripture-text max-w-xs text-balance text-center text-xl leading-snug">
+            <p className={`scripture-text ${css.prayer}`}>
               Lord Jesus Christ, Son of God, have mercy on me, a sinner.
             </p>
-            <p className="text-sm text-muted-foreground" aria-live="polite">
+            <p className={css.left} aria-live="polite">
               {count >= goal ? "Today's rule is prayed. Glory to God." : `${goal - count} left in today's rule`}
             </p>
           </div>
 
-          <div className="grid grid-cols-2 gap-3">
+          <div className={css.pair}>
             <Button
               onClick={() => setCount((c) => Math.max(0, c - 1))}
               variant="outline"
-              className="h-12 rounded-lg border-border"
+              className={cn(css.big, css.outlined)}
             >
-              <Minus className="mr-2 h-4 w-4" /> -1
+              -1
             </Button>
             <Button
               onClick={knot}
               disabled={waiting}
-              className="h-12 bg-primary text-primary-foreground hover:bg-primary/90"
+              className={cn(css.big, css.add)}
             >
-              <Plus className="mr-2 h-4 w-4" /> +1
+              +1
             </Button>
           </div>
 
-          <div className="grid grid-cols-2 gap-3">
+          <div className={css.pair}>
             <Button
               type="button"
               variant="outline"
-              className="h-12 border-border"
+              className={cn(css.big, css.outlined)}
               onClick={() => setDark(true)}
             >
-              <Moon aria-hidden className="mr-2 h-4 w-4" /> Pray in the dark
+              Pray in the dark
             </Button>
             <Dialog>
               <DialogTrigger asChild>
                 <Button
                   type="button"
                   variant="ghost"
-                  className="h-12 text-muted-foreground hover:text-foreground"
+                  className={cn(css.big, css.quiet)}
                 >
-                  <Settings2 aria-hidden className="mr-2 h-4 w-4" /> Rope settings
+                  Rope settings
                 </Button>
               </DialogTrigger>
-              <DialogContent className="max-h-[85dvh] overflow-y-auto">
+              <DialogContent className={css.settings}>
                 <DialogHeader>
                   <DialogTitle>Rope settings</DialogTitle>
                   <DialogDescription>
@@ -264,9 +265,9 @@ export function JesusPrayerCounter() {
                     marker. Hold for a second to leave.
                   </DialogDescription>
                 </DialogHeader>
-                <div className="grid">
-                  <div className="flex flex-wrap items-center gap-2 border-b border-border py-4">
-                    <span id="pulse-label" className="text-sm font-semibold">
+                <div className={css.settingsList}>
+                  <div className={cn(css.setting, css.pulseRow)}>
+                    <span id="pulse-label" className={css.settingName}>
                       Marker every
                     </span>
                     <ToggleGroup
@@ -278,23 +279,23 @@ export function JesusPrayerCounter() {
                         setStoredItem(PULSE_KEY, value);
                       }}
                       aria-labelledby="pulse-label"
-                      className="flex flex-wrap gap-1.5"
+                      className={css.pulses}
                     >
                       {PULSE_OPTIONS.map((option) => (
                         <ToggleGroupItem
                           key={option}
                           value={String(option)}
-                          className="h-8 rounded-lg border border-border px-3 text-xs data-[state=on]:border-foreground data-[state=on]:bg-hover"
+                          className={css.pulse}
                         >
                           {option}
                         </ToggleGroupItem>
                       ))}
                     </ToggleGroup>
                   </div>
-                  <label className="flex items-start justify-between gap-4 border-b border-border py-4">
-                    <span className="min-w-0">
-                      <span className="block text-sm font-semibold">Pause at each marker</span>
-                      <span className="mt-1 block text-xs leading-relaxed text-muted-foreground">
+                  <label className={cn(css.setting, css.switchRow)}>
+                    <span className={css.settingText}>
+                      <span className={css.settingLabel}>Pause at each marker</span>
+                      <span className={cn(css.settingHelp, css.settingHelpSmall)}>
                         At every marker bead, hold the cross for one breath before the count goes on.
                       </span>
                     </span>
@@ -308,10 +309,10 @@ export function JesusPrayerCounter() {
                     />
                   </label>
 
-                  <label className="flex items-start justify-between gap-4 border-b border-border py-4">
-                    <span className="min-w-0">
-                      <span className="block text-sm font-semibold">Click for each knot</span>
-                      <span className="mt-1 block text-sm leading-relaxed text-muted-foreground">
+                  <label className={cn(css.setting, css.switchRow)}>
+                    <span className={css.settingText}>
+                      <span className={css.settingLabel}>Click for each knot</span>
+                      <span className={cn(css.settingHelp, css.settingHelpBody)}>
                         A soft wooden click with each knot and a deeper one at each marker. For phones that cannot
                         vibrate here, like iPhone. Keep the sound low.
                       </span>
@@ -327,11 +328,11 @@ export function JesusPrayerCounter() {
                     />
                   </label>
 
-                  <div className="border-b border-border py-4">
-                    <div className="flex items-center justify-between gap-3">
+                  <div className={css.setting}>
+                    <div className={css.rememberRow}>
                       <div>
-                        <p className="text-sm font-medium">Remember on this device</p>
-                        <p className="text-sm text-muted-foreground">
+                        <p className={css.rememberTitle}>Remember on this device</p>
+                        <p className={css.rememberNote}>
                           Kept only on this phone. Each day's count clears after 14 days.
                         </p>
                       </div>
@@ -342,11 +343,11 @@ export function JesusPrayerCounter() {
                       />
                     </div>
                     {saveEnabled ? (
-                      <div className="mt-3">
+                      <div className={css.clear}>
                         <Button
                           type="button"
                           variant="outline"
-                          className="border-border"
+                          className={css.outlined}
                           onClick={() => {
                             clearStoredByPrefix("jesus_prayer_count:");
                             removeStoredItem(goalKey());
@@ -355,16 +356,16 @@ export function JesusPrayerCounter() {
                             setGoalDraft("100");
                           }}
                         >
-                          <Trash2 className="mr-2 h-4 w-4" /> Clear saved data
+                          Clear saved data
                         </Button>
                       </div>
                     ) : null}
                   </div>
-                  <div className="grid grid-cols-2 gap-3 pt-4">
+                  <div className={cn(css.pair, css.tens)}>
                     <Button
                       onClick={() => setCount((c) => Math.max(0, c - 10))}
                       variant="outline"
-                      className="h-12 rounded-lg border-border"
+                      className={cn(css.big, css.outlined)}
                     >
                       -10
                     </Button>
@@ -375,7 +376,7 @@ export function JesusPrayerCounter() {
                         setCount((c) => c + 10);
                       }}
                       variant="outline"
-                      className="h-12 rounded-lg border-border"
+                      className={cn(css.big, css.outlined)}
                     >
                       +10
                     </Button>
@@ -383,16 +384,16 @@ export function JesusPrayerCounter() {
                   <Button
                     onClick={() => setCount(0)}
                     variant="ghost"
-                    className="h-11 rounded-lg text-muted-foreground hover:text-foreground"
+                    className={cn(css.reset, css.quiet)}
                   >
-                    <RotateCcw className="mr-2 h-4 w-4" /> Reset for today
+                    Reset for today
                   </Button>
 
                   <a
                     href="https://www.oca.org/orthodoxy/the-orthodox-faith/spirituality/prayer-fasting-and-almsgiving/the-jesus-prayer"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex min-h-11 items-center text-sm text-foreground underline decoration-border underline-offset-[3px] hover:decoration-foreground"
+                    className={css.link}
                   >
                     About the Jesus Prayer<span className="sr-only"> (opens in a new tab)</span>
                   </a>

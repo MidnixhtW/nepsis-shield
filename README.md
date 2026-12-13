@@ -97,7 +97,7 @@ Without them it publishes an unsigned APK. To set up signing:
 
 ## Icons
 
-The mark is a round shield with a Greek cross and IC XC NI KA. The sources are `public/brand-mark.svg`,
+The mark is a round shield with a three-bar Byzantine cross and IC XC NI KA. The sources are `public/brand-mark.svg`,
 `public/app-icon.svg` and `public/favicon.svg`; `node scripts/generate-web-icons.mjs` renders the PNG icons,
 `favicon.ico` and `og-image.png` from them. The Android adaptive icon sources are in `resources/android/`.
 

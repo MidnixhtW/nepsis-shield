@@ -1,11 +1,11 @@
 import { useEffect, useRef, useState } from "react";
-import { ChevronLeft, Info, RotateCcw } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Progress } from "@/components/ui/progress";
 import { STATIONS, STATIONS_CLOSE, STATIONS_RESPONSE, STATIONS_VERSICLE } from "@/content/stations";
 import { getStoredItem, setStoredItem } from "@/lib/deviceStorage";
 import { softHaptic } from "@/lib/haptics";
+import css from "./StationsGuide.module.css";
 
 const PLACE_KEY = "stations:place";
 
@@ -35,62 +35,59 @@ export function StationsGuide() {
   const station = STATIONS[Math.min(index, STATIONS.length - 1)];
 
   return (
-    <div className="grid gap-4">
-      <Card className="py-5">
-        <div className="flex items-start gap-3">
-          <Info aria-hidden className="mt-0.5 h-5 w-5 shrink-0 text-muted-foreground" />
-          <p className="text-sm leading-relaxed text-muted-foreground">
-            <span className="font-semibold text-foreground">A Western devotion.</span> The Way of the Cross is prayed in
-            Western Rite Orthodox parishes and by Catholics, often on Fridays and in Lent. Nine stations come from the
-            Gospels; five come from holy tradition. Practice varies, so follow your parish.
-          </p>
-        </div>
+    <div className={css.page}>
+      <Card className={css.card}>
+        <p className={css.noteText}>
+          <span className={css.noteName}>A Western devotion.</span> The Way of the Cross is prayed in
+          Western Rite Orthodox parishes and by Catholics, often on Fridays and in Lent. Nine stations come from the
+          Gospels; five come from holy tradition. Practice varies, so follow your parish.
+        </p>
       </Card>
 
-      <Card className="py-5 sm:py-6">
+      <Card className={css.card}>
         <Progress
           value={((done ? STATIONS.length : index + 1) / STATIONS.length) * 100}
           aria-label={done ? "Way of the Cross complete" : `Station ${index + 1} of ${STATIONS.length}`}
-          className="h-1.5"
+          className={css.progress}
         />
 
         {done ? (
-          <div className="py-8 text-center">
-            <h2 ref={headingRef} tabIndex={-1} className="text-3xl focus:outline-none">
+          <div className={css.done}>
+            <h2 ref={headingRef} tabIndex={-1} className={css.stepTitle}>
               Glory to Thy Passion, O Lord
             </h2>
-            <p className="scripture-text mx-auto mt-4 max-w-md text-lg leading-relaxed">
+            <p className={`scripture-text ${css.doneText}`}>
               Glory to Thy long-suffering, O Lord, glory to Thee. Keep vigil with us until the third day.
             </p>
-            <Button type="button" variant="outline" className="mt-6" onClick={() => go(0)}>
-              <RotateCcw aria-hidden className="mr-2 h-4 w-4" /> Begin again
+            <Button type="button" variant="outline" className={css.again} onClick={() => go(0)}>
+              Begin again
             </Button>
           </div>
         ) : (
-          <div className="mt-5">
-            <h2 ref={headingRef} tabIndex={-1} className="text-2xl focus:outline-none sm:text-3xl">
+          <div className={css.stepBody}>
+            <h2 ref={headingRef} tabIndex={-1} className={css.stepTitle}>
               {station.title}
             </h2>
-            <p className="mt-1 text-sm text-muted-foreground"><span className="tabular-nums">Station {index + 1} of {STATIONS.length}</span> · {station.source}</p>
+            <p className={css.stepMeta}><span className={css.count}>Station {index + 1} of {STATIONS.length}</span> · {station.source}</p>
 
-            <div className="scripture-text mt-5 space-y-3 text-lg leading-relaxed">
+            <div className={`scripture-text ${css.reading}`}>
               <p>
-                <span className="font-semibold text-rubric">V.</span> {STATIONS_VERSICLE}
+                <span className={css.versicle}>V.</span> {STATIONS_VERSICLE}
                 <br />
-                <span className="font-semibold text-rubric">R.</span> {STATIONS_RESPONSE}
+                <span className={css.versicle}>R.</span> {STATIONS_RESPONSE}
               </p>
               <p>{station.meditation}</p>
-              <p className="text-foreground/85">{STATIONS_CLOSE}</p>
+              <p className={css.close}>{STATIONS_CLOSE}</p>
             </div>
           </div>
         )}
 
         {!done ? (
-          <div className="mt-6 flex items-center justify-between gap-3">
-            <Button type="button" variant="outline" className="h-12 px-5" disabled={index === 0} onClick={() => go(index - 1)}>
-              <ChevronLeft aria-hidden className="mr-1 h-4 w-4" /> Back
+          <div className={css.nav}>
+            <Button type="button" variant="outline" className={css.back} disabled={index === 0} onClick={() => go(index - 1)}>
+              Back
             </Button>
-            <Button type="button" className="h-12 flex-1 sm:flex-none sm:px-10" onClick={() => go(index + 1)}>
+            <Button type="button" className={css.next} onClick={() => go(index + 1)}>
               {index === STATIONS.length - 1 ? "Finish" : "Next station"}
             </Button>
           </div>

@@ -1,0 +1,28 @@
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-1) var(--space-4);
+  font-size: var(--text-xs);
+  line-height: 1.15rem;
+  color: hsl(var(--muted-foreground));
+}
+
+.link {
+  display: inline-flex;
+  min-height: var(--tap);
+  align-items: center;
+  border-radius: var(--radius);
+  text-underline-offset: 2px;
+}
+
+@media (hover: hover) {
+  .link:hover {
+    color: hsl(var(--foreground));
+    text-decoration-line: underline;
+  }
+}
+
+.notice {
+  padding-block: var(--space-1);
+}

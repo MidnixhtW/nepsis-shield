@@ -1,21 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { VerseFathers } from "@/components/app/VerseFathers";
-import {
-  BookOpen,
-  Bookmark,
-  ChevronLeft,
-  ChevronRight,
-  Copy,
-  ExternalLink,
-  EyeOff,
-  Search,
-  Star,
-  Trash2,
-  Type,
-  WrapText,
-  Link2,
-} from "lucide-react";
+import { ChevronLeft, ChevronRight, ExternalLink } from "@/components/icons";
 import { BIBLE_BOOKS, getBookByName } from "@/lib/bible/books";
 import {
   apiNameForBook,
@@ -51,6 +37,7 @@ import { fetchBollsChapter, resolveBollsBookId } from "@/lib/bible/bolls";
 import { cn } from "@/lib/utils";
 import { BibleBookmarksPanel } from "@/components/app/BibleBookmarksPanel";
 import { bibleApiUrl, bookmarksKey, lastReadKey, saveEnabledKey, LAST_READ_TTL_MS, BOOKMARKS_TTL_MS, splitBookChapter, isInteractiveTarget, prefsKey, normalizeRefForBolls, bollsSlugForBase, sortBookmarks, type BibleApiVerse, type BibleApiResponse, type BookmarkItem, type BookmarkSort, type FallbackSource, type ReadPrefs } from "@/lib/bible/reader";
+import css from "./OrthodoxBible.module.css";
 
 const ORTHODOX_DEFAULT_KEY = "bible:orthodox-default:v1";
 
@@ -364,9 +351,7 @@ export function OrthodoxBible() {
     return sortBookmarks(filtered, bookmarkSort);
   }, [bookmarks, bookmarkQuery, bookmarkSort]);
 
-  const readerClass =
-    (prefs.lineWidth === "wide" ? "max-w-none" : "max-w-3xl") +
-    " mx-auto scripture-text";
+  const readerClass = cn("scripture-text", css.reader, prefs.lineWidth === "wide" && css.readerWide, memorizeMode && css.readerMemorize);
 
   const readerStyle = useMemo(
     () => ({ fontSize: `${prefs.fontSize}px`, lineHeight: 1.75 } as React.CSSProperties),
@@ -386,23 +371,23 @@ export function OrthodoxBible() {
   }
 
   return (
-    <div className="grid gap-4">
-      <Card className="py-5">
-        <div className="flex items-start justify-between gap-4">
+    <div className={css.stack}>
+      <Card className={css.card}>
+        <div className={css.header}>
           <div>
-            <h2 className="text-xl font-semibold tracking-tight">Bible</h2>
-            <p className="mt-1 text-sm text-muted-foreground">
+            <h2 className={css.title}>Bible</h2>
+            <p className={css.note}>
               OSB-aligned book list. Text is from public sources (not the OSB translation).
             </p>
           </div>
         </div>
 
-        <Separator className="my-4" />
+        <Separator className={css.separator} />
 
-        <div className="grid gap-3">
-          <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-            <div className="flex items-center gap-2">
-              <span className="text-xs font-semibold text-muted-foreground">Base text</span>
+        <div className={css.settings}>
+          <div className={css.baseRow}>
+            <div className={css.baseField}>
+              <span className={css.label}>Base text</span>
               <ToggleGroup
                 type="single"
                 aria-label="Bible base translation"
@@ -410,90 +395,90 @@ export function OrthodoxBible() {
                 onValueChange={(v) => {
                   if (v) setBase(v as BaseTranslation);
                 }}
-                className="flex flex-wrap gap-2"
+                className={css.actions}
               >
                 <ToggleGroupItem
                   value="orthodox"
-                  className="h-9 rounded-lg border border-border px-3 data-[state=on]:border-foreground data-[state=on]:bg-hover"
+                  className={css.option}
                 >
                   LXX + NKJV
                 </ToggleGroupItem>
                 <ToggleGroupItem
                   value="nkjv"
-                  className="h-9 rounded-lg border border-border px-3 data-[state=on]:border-foreground data-[state=on]:bg-hover"
+                  className={css.option}
                 >
                   NKJV
                 </ToggleGroupItem>
                 <ToggleGroupItem
                   value="lxx"
-                  className="h-9 rounded-lg border border-border px-3 data-[state=on]:border-foreground data-[state=on]:bg-hover"
+                  className={css.option}
                 >
                   LXX
                 </ToggleGroupItem>
                 <ToggleGroupItem
                   value="web"
-                  className="h-9 rounded-lg border border-border px-3 data-[state=on]:border-foreground data-[state=on]:bg-hover"
+                  className={css.option}
                 >
                   WEB
                 </ToggleGroupItem>
                 <ToggleGroupItem
                   value="kjv"
-                  className="h-9 rounded-lg border border-border px-3 data-[state=on]:border-foreground data-[state=on]:bg-hover"
+                  className={css.option}
                 >
                   KJV
                 </ToggleGroupItem>
               </ToggleGroup>
             </div>
 
-            <div className="flex flex-wrap gap-2">
+            <div className={css.actions}>
               <Button
                 type="button"
                 variant="outline"
-                className="h-10 border-border"
+                className={css.linkButton}
                 onClick={copyLinkToHere}
               >
-                <Link2 className="mr-2 h-4 w-4" /> Copy link
+                Copy link
               </Button>
 
               <Button
                 asChild
                 variant="outline"
-                className="btn-wrap h-10 border-border"
+                className={cn("btn-wrap", css.linkButton)}
               >
                 <a
                   href="https://www.oca.org/questions/scripture/canon-of-scripture"
                   target="_blank"
                   rel="noopener noreferrer"
                 ><span className="sr-only"> (opens in a new tab) </span>
-                  OCA: Canon of Scripture <ExternalLink className="ml-2 h-4 w-4" />
+                  OCA: Canon of Scripture <ExternalLink className={css.trailingIcon} />
                 </a>
               </Button>
             </div>
           </div>
 
           <div>
-            <div className="flex flex-wrap items-center justify-between gap-3">
-              <h3 className="text-base font-semibold text-foreground">
+            <div className={css.appearanceHead}>
+              <h3 className={css.appearanceTitle}>
                 Reading appearance
               </h3>
-              <div className="flex items-center gap-2 text-xs text-muted-foreground">
-                <Type className="h-4 w-4" /> {prefs.fontSize}px
-                <span aria-hidden className="mx-1">·</span>
-                <WrapText className="h-4 w-4" /> {prefs.lineWidth === "wide" ? "Wide" : "Comfort"}
+              <div className={css.appearanceSummary}>
+                {prefs.fontSize}px
+                <span aria-hidden className={css.dot}>·</span>
+                {prefs.lineWidth === "wide" ? "Wide" : "Comfort"}
               </div>
             </div>
 
-            <div className="mt-3 grid gap-3 sm:grid-cols-2 sm:items-center">
-              <div className="grid gap-2">
-                <p className="text-xs font-semibold text-muted-foreground">Font size</p>
+            <div className={css.appearance}>
+              <div className={css.field}>
+                <p className={css.label}>Font size</p>
                 <ReaderFontSizeSlider
                   value={prefs.fontSize}
                   onChange={(fontSize) => setPrefs((p) => ({ ...p, fontSize }))}
                 />
               </div>
 
-              <div className="grid gap-2">
-                <p className="text-xs font-semibold text-muted-foreground">Line width</p>
+              <div className={css.field}>
+                <p className={css.label}>Line width</p>
                 <ToggleGroup
                   type="single"
                   aria-label="Bible reading line width"
@@ -502,17 +487,17 @@ export function OrthodoxBible() {
                     if (!v) return;
                     setPrefs((p) => ({ ...p, lineWidth: v as ReadPrefs["lineWidth"] }));
                   }}
-                  className="justify-start gap-2"
+                  className={css.widthGroup}
                 >
                   <ToggleGroupItem
                     value="normal"
-                    className="h-11 rounded-lg border border-border px-3 text-sm font-semibold data-[state=on]:border-foreground data-[state=on]:bg-hover"
+                    className={css.widthOption}
                   >
                     Comfort
                   </ToggleGroupItem>
                   <ToggleGroupItem
                     value="wide"
-                    className="h-11 rounded-lg border border-border px-3 text-sm font-semibold data-[state=on]:border-foreground data-[state=on]:bg-hover"
+                    className={css.widthOption}
                   >
                     Wide
                   </ToggleGroupItem>
@@ -521,91 +506,91 @@ export function OrthodoxBible() {
             </div>
           </div>
 
-          <p className="text-sm text-muted-foreground">
+          <p className={css.muted}>
             Bible text comes from bible-api.com and bolls.life. New King James Version® copyright © 1982 by Thomas Nelson. Brenton's Septuagint (1851), the KJV, the WEB and the Douay-Rheims are in the public domain.
           </p>
         </div>
       </Card>
 
-      <Card className="py-5">
-        <h3 className="text-base font-semibold tracking-tight">Privacy</h3>
-        <p className="mt-1 text-sm text-muted-foreground">
+      <Card className={css.card}>
+        <h3 className={css.subtitle}>Privacy</h3>
+        <p className={css.note}>
           When this is on, bookmarks and your last place are kept on this device only.
         </p>
 
-        <div className="mt-4 divide-y divide-border border-y border-border">
-          <div className="flex min-h-14 items-center justify-between gap-3 py-3">
+        <div className={css.privacy}>
+          <div className={css.privacyRow}>
             <div>
-              <p className="text-sm font-medium">Remember on this device</p>
-              <p className="text-sm text-muted-foreground">Your last place is forgotten after 30 days.</p>
+              <p className={css.privacyLabel}>Remember on this device</p>
+              <p className={css.muted}>Your last place is forgotten after 30 days.</p>
             </div>
             <Switch aria-label="Remember Bible reading on this device" checked={saveEnabled} onCheckedChange={setSaveEnabled} />
           </div>
 
-          <div className="flex min-h-14 items-center justify-between gap-3 py-3">
+          <div className={css.privacyRow}>
             <div>
-              <p className="text-sm font-medium">Memorize mode</p>
-              <p className="text-sm text-muted-foreground">Hide verse numbers to focus.</p>
+              <p className={css.privacyLabel}>Memorize mode</p>
+              <p className={css.muted}>Hide verse numbers to focus.</p>
             </div>
             <Switch aria-label="Bible memorize mode" checked={memorizeMode} onCheckedChange={setMemorizeMode} />
           </div>
 
           {saveEnabled ? (
-            <div className="py-3">
+            <div className={css.privacyClear}>
               <Button
                 type="button"
                 variant="outline"
-                className="border-border"
+                className={css.outline}
                 onClick={() => {
                   removeStoredItem(lastReadKey());
                   removeStoredItem(bookmarksKey());
                   setBookmarks([]);
                 }}
               >
-                <Trash2 className="mr-2 h-4 w-4" /> Clear saved data
+                Clear saved data
               </Button>
             </div>
           ) : null}
         </div>
       </Card>
 
-      <Tabs value={tab} onValueChange={(v) => setTab(v as typeof tab)} className="w-full">
-        <TabsList className="grid w-full grid-cols-2 sm:grid-cols-3">
+      <Tabs value={tab} onValueChange={(v) => setTab(v as typeof tab)} className={css.tabs}>
+        <TabsList className={css.tabList}>
           <TabsTrigger
             value="browse"
-            className="min-h-10 flex-col gap-1 whitespace-normal rounded-md px-2 py-2 text-xs leading-tight sm:flex-row sm:gap-2 sm:px-3 sm:text-sm"
+            className={css.tab}
           >
-            <BookOpen className="h-4 w-4 sm:mr-2" /> Browse
+            Browse
           </TabsTrigger>
           <TabsTrigger
             value="reference"
-            className="min-h-10 flex-col gap-1 whitespace-normal rounded-md px-2 py-2 text-xs leading-tight sm:flex-row sm:gap-2 sm:px-3 sm:text-sm"
+            className={css.tab}
           >
-            <Search className="h-4 w-4 sm:mr-2" /> Reference
+            Reference
           </TabsTrigger>
           <TabsTrigger
             value="bookmarks"
-            className="min-h-10 flex-col gap-1 whitespace-normal rounded-md px-2 py-2 text-xs leading-tight sm:flex-row sm:gap-2 sm:px-3 sm:text-sm"
+            className={css.tab}
           >
-            <Star className="h-4 w-4 sm:mr-2" /> Bookmarks
+            Bookmarks
           </TabsTrigger>
         </TabsList>
 
-        <TabsContent value="browse" className="mt-4">
-          <div className="grid gap-4">
-            <Card className="py-5">
-              <div className="grid gap-3 sm:grid-cols-[1fr_auto] sm:items-end">
-                <div className="grid gap-2 sm:grid-cols-2">
-                  <div className="grid gap-2">
-                    <p className="text-sm font-medium text-foreground">
+        <TabsContent value="browse" className={css.tabPanel}>
+          <div className={css.stack}>
+            <Card className={css.card}>
+              <div className={css.form}>
+                <div className={css.bookChapter}>
+                  <div className={css.field}>
+                    <p className={css.fieldLabel}>
                       Book
                     </p>
                     <Select value={bookName} onValueChange={setBookName}>
-                      <SelectTrigger aria-label="Bible book" className="h-11 rounded-lg">
+                      <SelectTrigger aria-label="Bible book" className={css.bookTrigger}>
                         <SelectValue placeholder="Choose a book" />
                       </SelectTrigger>
-                      <SelectContent className="max-h-[60vh]">
-                        <div className="px-2 pb-2 pt-2 text-xs font-semibold text-muted-foreground">
+                      <SelectContent className={css.bookList}>
+                        <div className={css.bookGroup}>
                           Old Testament
                         </div>
                         {ot.map((b) => (
@@ -613,7 +598,7 @@ export function OrthodoxBible() {
                             {b.name}{b.deuterocanon ? " (Orthodox)" : ""}
                           </SelectItem>
                         ))}
-                        <div className="px-2 pb-2 pt-3 text-xs font-semibold text-muted-foreground">
+                        <div className={cn(css.bookGroup, css.bookGroupLater)}>
                           New Testament
                         </div>
                         {nt.map((b) => (
@@ -625,20 +610,20 @@ export function OrthodoxBible() {
                     </Select>
                   </div>
 
-                  <div className="grid gap-2">
-                    <p className="text-sm font-medium text-foreground">
+                  <div className={css.field}>
+                    <p className={css.fieldLabel}>
                       Chapter
                     </p>
-                    <div className="flex gap-2">
+                    <div className={css.chapterPicker}>
                       <Button
                         type="button"
                         variant="outline"
-                        className="h-11 w-11 shrink-0 border-border p-0"
+                        className={css.chapterStep}
                         aria-label="Previous Bible chapter"
                         disabled={chapter === 1}
                         onClick={() => setChapter((c) => Math.max(1, c - 1))}
                       >
-                        <ChevronLeft aria-hidden="true" className="h-4 w-4" />
+                        <ChevronLeft aria-hidden="true" className={css.smallIcon} />
                       </Button>
                       <Input
                         aria-label="Bible chapter number"
@@ -649,40 +634,39 @@ export function OrthodoxBible() {
                           setChapter(Math.max(1, Math.floor(n)));
                         }}
                         inputMode="numeric"
-                        className="h-11 rounded-lg text-center"
+                        className={css.chapterInput}
                       />
                       <Button
                         type="button"
                         variant="outline"
-                        className="h-11 w-11 shrink-0 border-border p-0"
+                        className={css.chapterStep}
                         aria-label="Next Bible chapter"
                         onClick={() => setChapter((c) => c + 1)}
                       >
-                        <ChevronRight aria-hidden="true" className="h-4 w-4" />
+                        <ChevronRight aria-hidden="true" className={css.smallIcon} />
                       </Button>
                     </div>
-                    <p className="text-sm text-muted-foreground">{textAvailabilityNote}</p>
-                    <p className="text-sm text-muted-foreground">Tip: focus the reading text, then use J/K to change chapters.</p>
+                    <p className={css.muted}>{textAvailabilityNote}</p>
+                    <p className={css.muted}>Tip: focus the reading text, then use J/K to change chapters.</p>
                   </div>
                 </div>
 
-                <div className="flex flex-wrap gap-2">
+                <div className={css.actions}>
                   {saveEnabled ? (
                     <Button
                       variant={isBookmarked ? "secondary" : "outline"}
-                      className="h-11 border-border"
+                      className={css.toolButton}
                       onClick={() => {
                         const ref = `${bookName} ${chapter}`;
                         if (isBookmarked) removeBookmark(ref);
                         else addBookmark(ref);
                       }}
                     >
-                      <Bookmark className="mr-2 h-4 w-4" />
                       {isBookmarked ? "Bookmarked" : "Bookmark"}
                     </Button>
                   ) : (
-                    <div className="inline-flex h-11 items-center rounded-lg border border-dashed border-border bg-muted/30 px-4 text-sm font-semibold text-muted-foreground">
-                      <Bookmark className="mr-2 h-4 w-4" /> Bookmark off
+                    <div className={css.bookmarkOff}>
+                      Bookmark off
                     </div>
                   )}
 
@@ -690,7 +674,7 @@ export function OrthodoxBible() {
                     type="button"
                     variant="outline"
 
-                    className="h-11 border-border"
+                    className={css.toolButton}
                     onClick={() => {
                       const text = [
                         browseTitle,
@@ -705,13 +689,13 @@ export function OrthodoxBible() {
                     }}
                     disabled={!browseVerses.length}
                   >
-                    <Copy className="mr-2 h-4 w-4" /> Copy
+                    Copy
                   </Button>
 
                   {browseSource === "bible-api" ? (
-                    <Button asChild variant="outline" className="h-11 border-border">
+                    <Button asChild variant="outline" className={css.toolButton}>
                       <a href={browseUrl} target="_blank" rel="noopener noreferrer"><span className="sr-only"> (opens in a new tab) </span>
-                        Open JSON <ExternalLink className="ml-2 h-4 w-4" />
+                        Open JSON <ExternalLink className={css.trailingIcon} />
                       </a>
                     </Button>
                   ) : null}
@@ -719,59 +703,59 @@ export function OrthodoxBible() {
               </div>
             </Card>
 
-            <Card className="py-5">
-              <div className="flex items-start justify-between gap-3">
+            <Card className={css.card}>
+              <div className={css.header}>
                 <div>
-                  <div className="flex flex-wrap items-center gap-2">
-                    <h3 className="text-base font-semibold tracking-tight">{browseTitle}</h3>
-                    <span className="text-xs text-muted-foreground">{browseSource === "bolls" ? "Source: bolls.life" : "Source: bible-api.com"}</span>
+                  <div className={css.titleRow}>
+                    <h3 className={css.subtitle}>{browseTitle}</h3>
+                    <span className={css.source}>{browseSource === "bolls" ? "Source: bolls.life" : "Source: bible-api.com"}</span>
                     {book?.deuterocanon ? (
-                      <Badge className="text-xs font-semibold text-foreground">
+                      <Badge className={css.badge}>
                         Orthodox book
                       </Badge>
                     ) : null}
                   </div>
-                  <p className="mt-1 text-sm text-muted-foreground">
+                  <p className={css.note}>
                     Translation: “{browseQuery.data?.translation_id || translation}”
                   </p>
                 </div>
               </div>
 
-              <Separator className="my-4" />
+              <Separator className={css.separator} />
 
               {browseQuery.isError ? (
-                <div className="space-y-2">
-                  <p className="text-sm text-destructive">
+                <div className={css.failure}>
+                  <p className={css.error}>
                     Couldn't load {bookName} {chapter} from the current public text sources.
                   </p>
                   <Button variant="outline" disabled={browseQuery.isFetching} onClick={() => void browseQuery.refetch()}>{browseQuery.isFetching ? "Retrying…" : "Retry chapter"}</Button>
-                  <p className="text-sm text-muted-foreground">
+                  <p className={css.muted}>
                     Some books of the Orthodox canon are missing from the public texts this reader uses. The OCA explains the canon:
                   </p>
-                  <Button asChild variant="outline" className="border-border">
+                  <Button asChild variant="outline" className={css.outline}>
                     <a
                       href="https://www.oca.org/questions/scripture/canon-of-scripture"
                       target="_blank"
                       rel="noopener noreferrer"
                     ><span className="sr-only"> (opens in a new tab) </span>
-                      OCA canon explanation <ExternalLink className="ml-2 h-4 w-4" />
+                      OCA canon explanation <ExternalLink className={css.trailingIcon} />
                     </a>
                   </Button>
                 </div>
               ) : browseQuery.isLoading ? (
-                <p className="text-sm text-muted-foreground">Fetching chapter…</p>
+                <p className={css.muted}>Fetching chapter…</p>
               ) : browseVerses.length ? (
-                <div data-bible-reader tabIndex={0} aria-label={`${browseTitle} reading text; J for previous chapter, K for next chapter`} className={cn(readerClass, "rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2", memorizeMode ? "space-y-4" : "space-y-3")} style={readerStyle}>
+                <div data-bible-reader tabIndex={0} aria-label={`${browseTitle} reading text; J for previous chapter, K for next chapter`} className={cn(readerClass, css.readerFocusable)} style={readerStyle}>
                   {browseVerses.map((v, idx) => (
-                    <div key={idx} className="leading-relaxed">
+                    <div key={idx} className={css.verse}>
                       {memorizeMode ? (
-                        <span className="text-foreground/90">{truncateVerse(v.text)}</span>
+                        <span className={css.verseText}>{truncateVerse(v.text)}</span>
                       ) : (
                         <>
-                          <span className="mr-2 align-top text-xs font-semibold text-muted-foreground">
+                          <span className={css.verseNumber}>
                             {v.chapter}:{v.verse}
                           </span>
-                          <span className="text-foreground/90">{truncateVerse(v.text)}</span>
+                          <span className={css.verseText}>{truncateVerse(v.text)}</span>
                           <VerseFathers book={bookName} chapter={v.chapter} verse={v.verse} />
                         </>
                       )}
@@ -779,68 +763,65 @@ export function OrthodoxBible() {
                   ))}
                 </div>
               ) : (
-                <p className="text-sm text-muted-foreground">No text returned.</p>
+                <p className={css.muted}>No text returned.</p>
               )}
 
               {memorizeMode ? (
-                <div className="mt-4 flex items-center gap-2 text-xs text-muted-foreground">
-                  <EyeOff className="h-4 w-4" /> Verse numbers hidden
+                <div className={css.hiddenNote}>
+                  Verse numbers hidden
                 </div>
               ) : null}
             </Card>
           </div>
         </TabsContent>
 
-        <TabsContent value="reference" className="mt-4">
-          <div className="grid gap-4">
-            <Card className="py-5">
-              <div className="grid gap-3 sm:grid-cols-[1fr_auto] sm:items-end">
-                <div className="grid gap-2">
-                  <p className="text-sm font-medium text-foreground">
+        <TabsContent value="reference" className={css.tabPanel}>
+          <div className={css.stack}>
+            <Card className={css.card}>
+              <div className={css.form}>
+                <div className={css.field}>
+                  <p className={css.fieldLabel}>
                     Reference
                   </p>
-                  <div className="relative">
-                    <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
-                    <Input
-                      aria-label="Scripture reference"
-                      value={refInput}
-                      onChange={(e) => setRefInput(e.target.value)}
-                      placeholder="Try: John 1:1-5, Psalm 50, Tobit 1"
-                      className="h-11 rounded-lg pl-10"
-                      onKeyDown={(e) => {
-                        if (e.key === "Enter") setRefSubmitted(refInput);
-                      }}
-                    />
-                  </div>
-                  <p className="text-sm text-muted-foreground">
+                  <Input
+                    aria-label="Scripture reference"
+                    value={refInput}
+                    onChange={(e) => setRefInput(e.target.value)}
+                    placeholder="Try: John 1:1-5, Psalm 50, Tobit 1"
+                    className={css.refInput}
+                    onKeyDown={(e) => {
+                      if (e.key === "Enter") setRefSubmitted(refInput);
+                    }}
+                  />
+                  <p className={css.muted}>
                     The default, LXX + NKJV, reads the Old Testament in the Septuagint (Brenton) and the New Testament in the NKJV, the pattern of the Orthodox Study Bible. Some Orthodox books may not be in every public text.
                   </p>
                 </div>
-                <Button className="h-11" onClick={() => setRefSubmitted(refInput)}>
+                <Button className={css.read} onClick={() => setRefSubmitted(refInput)}>
                   Read
                 </Button>
               </div>
             </Card>
 
-            <Card className="py-5">
-              <div className="flex flex-wrap items-start justify-between gap-3">
+            <Card className={css.card}>
+              <div className={cn(css.header, css.headerWrap)}>
                 <div>
-                  <div className="flex flex-wrap items-center gap-2">
-                    <h3 className="text-base font-semibold tracking-tight">
+                  <div className={css.titleRow}>
+                    <h3 className={css.subtitle}>
                       {refQuery.isLoading ? "Loading…" : refQuery.data?.reference || refSubmitted}
                     </h3>
-                    <span className="text-xs text-muted-foreground">{refSource === "bolls" ? "Source: bolls.life" : "Source: bible-api.com"}</span>
+                    <span className={css.source}>{refSource === "bolls" ? "Source: bolls.life" : "Source: bible-api.com"}</span>
                   </div>
-                  <p className="mt-1 text-sm text-muted-foreground">
+                  <p className={css.note}>
                     Text source translation: “{refQuery.data?.translation_id || base}”
                   </p>
                 </div>
 
-                <div className="flex flex-wrap gap-2">
+                <div className={css.actions}>
                   <Button
                     type="button"
                     variant="outline"
-                    className="border-border"
+                    className={css.outline}
                     onClick={() => {
                       const title = refQuery.data?.reference || refSubmitted;
                       const verses = refQuery.data?.verses ?? [];
@@ -857,41 +838,41 @@ export function OrthodoxBible() {
                     }}
                     disabled={!(refQuery.data?.verses?.length ?? 0)}
                   >
-                    <Copy className="mr-2 h-4 w-4" /> Copy
+                    Copy
                   </Button>
                   {refSource === "bible-api" ? (
-                    <Button asChild variant="outline" className="border-border">
+                    <Button asChild variant="outline" className={css.outline}>
                       <a href={refUrl} target="_blank" rel="noopener noreferrer"><span className="sr-only"> (opens in a new tab) </span>
-                        Open JSON <ExternalLink className="ml-2 h-4 w-4" />
+                        Open JSON <ExternalLink className={css.trailingIcon} />
                       </a>
                     </Button>
                   ) : null}
                 </div>
               </div>
 
-              <Separator className="my-4" />
+              <Separator className={css.separator} />
 
               {refQuery.isError ? (
-                <div className="grid gap-3">
-                  <p role="status" className="text-sm text-destructive">
+                <div className={css.refFailure}>
+                  <p role="status" className={css.error}>
                     Couldn't load that reference. Check your connection, try another translation, or use Browse.
                   </p>
-                  <Button variant="outline" className="w-fit" disabled={refQuery.isFetching} onClick={() => void refQuery.refetch()}>{refQuery.isFetching ? "Retrying…" : "Retry passage"}</Button>
+                  <Button variant="outline" className={css.retry} disabled={refQuery.isFetching} onClick={() => void refQuery.refetch()}>{refQuery.isFetching ? "Retrying…" : "Retry passage"}</Button>
                 </div>
               ) : refQuery.isLoading ? (
-                <p className="text-sm text-muted-foreground">Fetching passage…</p>
+                <p className={css.muted}>Fetching passage…</p>
               ) : (refQuery.data?.verses?.length ?? 0) ? (
-                <div className={cn(readerClass, memorizeMode ? "space-y-4" : "space-y-3")} style={readerStyle}>
+                <div className={readerClass} style={readerStyle}>
                   {(refQuery.data?.verses ?? []).map((v, idx) => (
-                    <div key={idx} className="leading-relaxed">
+                    <div key={idx} className={css.verse}>
                       {memorizeMode ? (
-                        <span className="text-foreground/90">{truncateVerse(v.text)}</span>
+                        <span className={css.verseText}>{truncateVerse(v.text)}</span>
                       ) : (
                         <>
-                          <span className="mr-2 align-top text-xs font-semibold text-muted-foreground">
+                          <span className={css.verseNumber}>
                             {v.chapter}:{v.verse}
                           </span>
-                          <span className="text-foreground/90">{truncateVerse(v.text)}</span>
+                          <span className={css.verseText}>{truncateVerse(v.text)}</span>
                           <VerseFathers book={refBook?.name ?? v.book_name} chapter={v.chapter} verse={v.verse} />
                         </>
                       )}
@@ -899,19 +880,19 @@ export function OrthodoxBible() {
                   ))}
                 </div>
               ) : (
-                <p className="text-sm text-muted-foreground">No text returned.</p>
+                <p className={css.muted}>No text returned.</p>
               )}
 
               {memorizeMode ? (
-                <div className="mt-4 flex items-center gap-2 text-xs text-muted-foreground">
-                  <EyeOff className="h-4 w-4" /> Verse numbers hidden
+                <div className={css.hiddenNote}>
+                  Verse numbers hidden
                 </div>
               ) : null}
             </Card>
           </div>
         </TabsContent>
 
-        <TabsContent value="bookmarks" className="mt-4">
+        <TabsContent value="bookmarks" className={css.tabPanel}>
           <BibleBookmarksPanel
             bookmarks={sortedFilteredBookmarks}
             saveEnabled={saveEnabled}
@@ -935,20 +916,20 @@ export function OrthodoxBible() {
         </TabsContent>
       </Tabs>
 
-      <Card className="py-5">
-        <h3 className="text-base font-semibold tracking-tight">Orthodox note</h3>
-        <p className="mt-2 text-sm text-muted-foreground">
+      <Card className={css.card}>
+        <h3 className={css.subtitle}>Orthodox note</h3>
+        <p className={css.orthodoxNote}>
           The Orthodox Study Bible reads the Old Testament from the Septuagint and the New Testament in the NKJV.
           This reader follows its book list, using public texts.
         </p>
-        <div className="mt-4">
+        <div className={css.orthodoxAction}>
           <Button asChild className="btn-wrap">
             <a
               href="https://www.oca.org/questions/scripture/canon-of-scripture"
               target="_blank"
               rel="noopener noreferrer"
             ><span className="sr-only"> (opens in a new tab) </span>
-              Open OCA canon explanation <ExternalLink className="ml-2 h-4 w-4" />
+              Open OCA canon explanation <ExternalLink className={css.trailingIcon} />
             </a>
           </Button>
         </div>

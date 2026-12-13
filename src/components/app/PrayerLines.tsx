@@ -1,3 +1,5 @@
+import css from "./PrayerLines.module.css";
+
 // A prayer's lines set as the Church's service books set them: directions in red (rubrics), repeat marks such as
 // "(3x)" in red, and a red initial on the first line that is prayed. The text itself is never changed, because
 // recorded narration is matched to it word for word.
@@ -18,7 +20,7 @@ function WithRepeatMarks({ text }: { text: string }) {
     <>
       {text.split(REPEAT).map((part, index) =>
         index % 2 === 1 ? (
-          <span key={index} className="text-rubric">
+          <span key={index} className={css.repeat}>
             {part}
           </span>
         ) : (

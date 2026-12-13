@@ -1,0 +1,36 @@
+.dock {
+  pointer-events: none;
+  position: fixed;
+  inset-inline: 0;
+  top: var(--space-3);
+  z-index: 100;
+  display: flex;
+  justify-content: center;
+  padding-inline: var(--space-4);
+}
+
+.banner {
+  pointer-events: auto;
+  display: flex;
+  max-width: 28rem;
+  align-items: center;
+  gap: var(--space-3);
+  border-radius: var(--radius);
+  border: 1px solid;
+  padding: var(--space-3) var(--space-4);
+  font-size: var(--text-sm);
+  line-height: 1.4rem;
+  font-weight: 500;
+}
+
+.offline {
+  border-color: hsl(var(--border));
+  background-color: hsl(var(--secondary));
+  color: hsl(var(--accent));
+}
+
+.reconnected {
+  border-color: hsl(var(--success) / 0.4);
+  background-color: hsl(var(--card));
+  color: hsl(var(--success));
+}

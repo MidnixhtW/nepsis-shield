@@ -1,5 +1,4 @@
 import { useState, type ElementType } from "react";
-import { TimerReset } from "lucide-react";
 import { Button, type ButtonProps } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { CrisisResources } from "@/components/app/CrisisResources";
@@ -9,9 +8,9 @@ import {
   DialogDescription,
   DialogTitle,
 } from "@/components/ui/dialog";
-import { cn } from "@/lib/utils";
 import { useResponderMode, type ResponderMode } from "@/lib/responderMode";
 import { BreathingRing } from "@/components/app/BreathingRing";
+import css from "./GroundMeNow.module.css";
 
 const groundingLines: Record<ResponderMode, string> = {
   military: "Mission pause: regain breath, check your buddy, return to lawful next action.",
@@ -53,30 +52,27 @@ export function GroundResetPanel({ onExit, inDialog = false }: { onExit: () => v
   const Description: ElementType = inDialog ? DialogDescription : "p";
 
   return (
-    <div className="p-6">
-      <Title className="font-display text-2xl leading-tight">{current.title}</Title>
-      <p className="mt-1 text-sm text-muted-foreground">
+    <div className={css.panel}>
+      <Title className={css.title}>{current.title}</Title>
+      <p className={css.step}>
         60-second reset, step {stepIndex + 1} of {steps.length}
       </p>
-      <Description className="mt-4 text-sm leading-relaxed text-foreground">
+      <Description className={css.safety}>
         If you are in immediate danger, follow emergency procedures first. This reset is for regaining calm when you are safe enough to pause.
       </Description>
 
-      <div className="mt-5 text-lg leading-relaxed">
+      <div className={css.body}>
         {stepIndex === 0 ? <BreathingRing /> : null}
         {current.body}
       </div>
       <CrisisResources />
 
-      <div role="group" className="mt-4 grid grid-cols-2 gap-2" aria-label="Four reset steps">
+      <div role="group" className={css.steps} aria-label="Four reset steps">
         {steps.map((step, index) => (
           <button
             key={step.title}
             type="button"
-            className={cn(
-              "flex min-h-11 items-center rounded-lg border px-3 py-2 text-left text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
-              index === stepIndex ? "border-foreground bg-hover text-foreground" : "border-border text-muted-foreground hover:bg-hover",
-            )}
+            className={css.stepButton}
             aria-current={index === stepIndex ? "step" : undefined}
             onClick={() => setStepIndex(index)}
           >
@@ -85,11 +81,11 @@ export function GroundResetPanel({ onExit, inDialog = false }: { onExit: () => v
         ))}
       </div>
 
-      <div className="mt-5 flex flex-col gap-2 sm:flex-row sm:justify-between">
+      <div className={css.actions}>
         <Button type="button" variant="outline" onClick={onExit}>
           Exit reset
         </Button>
-        <div className="flex flex-col gap-2 sm:flex-row">
+        <div className={css.actionsEnd}>
           <Button type="button" variant="outline" onClick={() => setStepIndex(0)}>
             Restart
           </Button>
@@ -105,7 +101,7 @@ export function GroundResetPanel({ onExit, inDialog = false }: { onExit: () => v
 export function GroundResetDialog({ open, onOpenChange }: { open: boolean; onOpenChange: (open: boolean) => void }) {
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-h-[calc(100dvh-2rem)] overflow-y-auto rounded-lg p-0 sm:max-w-[32rem]">
+      <DialogContent className={css.dialog}>
         {/* The content unmounts on close, so every reset starts again at Breathe. */}
         <GroundResetPanel inDialog onExit={() => onOpenChange(false)} />
       </DialogContent>
@@ -136,16 +132,16 @@ export function GroundMeNow() {
   const [mode] = useResponderMode();
 
   return (
-    <Card id="ground" className="scroll-mt-24 py-5 sm:py-6">
-      <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
-        <div className="min-w-0 break-words">
-          <h2 className="font-display text-xl">Ground me now</h2>
-          <p className="mt-1 text-sm leading-relaxed text-foreground">
+    <Card id="ground" className={css.card}>
+      <div className={css.cardRow}>
+        <div className={css.cardText}>
+          <h2 className={css.cardTitle}>Ground me now</h2>
+          <p className={css.cardLine}>
             {groundingLines[mode]}
           </p>
         </div>
-        <GroundResetButton className="h-auto self-start whitespace-normal text-left leading-tight lg:shrink-0 lg:self-auto">
-          <TimerReset className="h-4 w-4 shrink-0" /> Start 60-second reset
+        <GroundResetButton className={css.start}>
+          Start 60-second reset
         </GroundResetButton>
       </div>
       <CrisisResources />

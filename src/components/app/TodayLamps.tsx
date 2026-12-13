@@ -4,6 +4,8 @@ import { Card } from "@/components/ui/card";
 import { LampButton } from "@/components/app/LampButton";
 import { COMMEMORATIONS_CHANGED_EVENT, getCommemorations, type Commemorations } from "@/lib/commemorations";
 import { useLitLamps } from "@/lib/vigilLamps";
+import { cn } from "@/lib/utils";
+import css from "./TodayLamps.module.css";
 
 const SHOWN = 6;
 
@@ -23,24 +25,24 @@ export function TodayLamps() {
   const litCount = names.filter((entry) => lit.has(entry.id)).length;
 
   return (
-    <Card className="py-4 sm:py-5" aria-labelledby="today-lamps-title">
-      <div className="flex items-baseline justify-between gap-3">
-        <h2 id="today-lamps-title" className="text-xl">
+    <Card className={css.card} aria-labelledby="today-lamps-title">
+      <div className={css.header}>
+        <h2 id="today-lamps-title" className={css.title}>
           Names to remember
         </h2>
-        <p className="text-sm text-muted-foreground">
+        <p className={css.count}>
           {litCount ? `${litCount} ${litCount === 1 ? "lamp" : "lamps"} lit` : "Light a lamp as you pray"}
         </p>
       </div>
-      <ul className="mt-2 grid gap-x-4 sm:grid-cols-2">
+      <ul className={css.names}>
         {names.slice(0, SHOWN).map((entry) => (
-          <li key={entry.id} className="flex min-w-0 items-center gap-1">
+          <li key={entry.id} className={css.name}>
             <LampButton id={entry.id} name={entry.name} lit={lit.has(entry.id)} />
-            <span className="scripture-text truncate text-base">{entry.name}</span>
+            <span className={cn("scripture-text", css.nameText)}>{entry.name}</span>
           </li>
         ))}
       </ul>
-      <Link to="/pray?tab=names" className="mt-2 inline-flex min-h-11 items-center text-sm font-semibold text-foreground underline decoration-border underline-offset-[3px] hover:decoration-foreground">
+      <Link to="/pray?tab=names" className={css.edit}>
         {names.length > SHOWN ? `All ${names.length} names` : "Edit the list"}
       </Link>
     </Card>

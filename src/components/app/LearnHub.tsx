@@ -1,8 +1,6 @@
 import type { ReactNode } from "react";
 import { Link } from "react-router";
-import { BookMarked, Headphones, Library, MapPin, MessageCircleQuestion, Music, Route, Shield } from "lucide-react";
 import { useSettings } from "@/hooks/useSettings";
-import { ChurchDomeIcon, GospelBookIcon, IconPanelIcon, SaintHaloIcon, ThreeBarCrossIcon } from "@/components/app/OrthodoxMotifs";
 import { continueTile, LauncherIntro, SectionBackBar, SectionLauncher, type LauncherGroup } from "@/components/app/SectionLauncher";
 import { CatechesisQA } from "@/components/app/CatechesisQA";
 import { InclusiveChristianPath } from "@/components/app/InclusiveChristianPath";
@@ -25,15 +23,15 @@ import { SaintStoriesFeed } from "@/components/app/SaintStoriesFeed";
 import { isPhilokaliaUnlocked } from "@/lib/philokaliaUnlock";
 import { useRecentPlaces } from "@/lib/recentPlaces";
 import { useResponderMode } from "@/lib/responderMode";
-import { cn } from "@/lib/utils";
 import { t } from "@/i18n";
+import css from "./LearnHub.module.css";
 
 export type LearnTab = "welcome" | "path" | "challenges" | "creed" | "byheart" | "guide" | "qa" | "liturgy" | "audio" | "library" | "hymns" | "parish" | "serve" | "stories" | "mass";
 
 // welcome, path and challenges are the three parts of "Your next step"; guide and serve are old names for one page.
 // Eastern Catholics see the Orthodox road under More, for reference, rather than as their next step.
-const BECOMING_ORTHODOX = { to: "/learn?tab=welcome", art: "theophany", label: "Becoming Orthodox", hint: "From a first visit to baptism", icon: ThreeBarCrossIcon };
-const ORTHODOX_FOR_REFERENCE = { to: "/learn?tab=welcome", art: "theophany", label: "How people become Orthodox", hint: "The Orthodox road, for reference", icon: ThreeBarCrossIcon };
+const BECOMING_ORTHODOX = { to: "/learn?tab=welcome", art: "theophany", label: "Becoming Orthodox", hint: "From a first visit to baptism" };
+const ORTHODOX_FOR_REFERENCE = { to: "/learn?tab=welcome", art: "theophany", label: "How people become Orthodox", hint: "The Orthodox road, for reference" };
 
 function buildLauncher(serving: boolean, philokalia: boolean, tradition: Tradition = "orthodox"): LauncherGroup[] {
   const easternCatholic = isEasternCatholic(tradition);
@@ -41,42 +39,42 @@ function buildLauncher(serving: boolean, philokalia: boolean, tradition: Traditi
     {
       title: "Start",
       tiles: [
-        { to: "/learn?tab=path", label: "Your next step", hint: "A path for you, and short guided paths", icon: Route },
+        { to: "/learn?tab=path", label: "Your next step", hint: "A path for you, and short guided paths" },
         ...(easternCatholic
-          ? [{ to: "/learn?tab=liturgy", label: "Byzantine prayer life", hint: "The Divine Liturgy, step by step", icon: ChurchDomeIcon }]
+          ? [{ to: "/learn?tab=liturgy", label: "Byzantine prayer life", hint: "The Divine Liturgy, step by step" }]
           : [{ ...BECOMING_ORTHODOX, art: undefined }]),
         ...(tradition === "western-rite"
-          ? [{ to: "/learn?tab=mass", label: "The Western Rite Mass", hint: "The Liturgy of St. Tikhon, part by part", icon: ChurchDomeIcon }]
+          ? [{ to: "/learn?tab=mass", label: "The Western Rite Mass", hint: "The Liturgy of St. Tikhon, part by part" }]
           : []),
       ],
     },
     {
       title: "Saints",
       tiles: [
-        { to: "/learn?tab=stories", art: "george", label: "Saint stories", hint: "One-minute stories to swipe and hear", icon: IconPanelIcon },
-        { to: "/saints", art: "nicholas", label: "Lives and name days", hint: "Lives, patrons and name days", icon: SaintHaloIcon },
+        { to: "/learn?tab=stories", art: "george", label: "Saint stories", hint: "One-minute stories to swipe and hear" },
+        { to: "/saints", art: "nicholas", label: "Lives and name days", hint: "Lives, patrons and name days" },
         serving
-          ? { to: "/learn?tab=serve", art: "michael", label: "On duty", hint: "Prayer before, during and after a shift", icon: Shield }
-          : { to: "/learn?tab=serve", art: "michael", label: "Faith at work", hint: "Prayer for work, stress and daily life", icon: Shield },
+          ? { to: "/learn?tab=serve", art: "michael", label: "On duty", hint: "Prayer before, during and after a shift" }
+          : { to: "/learn?tab=serve", art: "michael", label: "Faith at work", hint: "Prayer for work, stress and daily life" },
       ],
     },
     {
       title: "Faith and worship",
       tiles: [
-        { to: "/learn?tab=byheart", label: "Learn by heart", hint: "The Creed, Our Father, Psalm 90 and more", icon: GospelBookIcon },
-        { to: "/learn?tab=qa", label: "Questions and answers", hint: "Icons, fasting, saints and more", icon: MessageCircleQuestion },
-        { to: "/learn?tab=liturgy", label: "Divine Liturgy", hint: "Follow the service step by step", icon: ChurchDomeIcon },
-        { to: "/learn?tab=hymns", label: "Hymns of the day", hint: "Troparia and kontakia", icon: Music },
-        ...(philokalia ? [{ to: "/philokalia", label: "Philokalia guide", hint: "The Fathers on watchfulness", icon: BookMarked }] : []),
+        { to: "/learn?tab=byheart", label: "Learn by heart", hint: "The Creed, Our Father, Psalm 90 and more" },
+        { to: "/learn?tab=qa", label: "Questions and answers", hint: "Icons, fasting, saints and more" },
+        { to: "/learn?tab=liturgy", label: "Divine Liturgy", hint: "Follow the service step by step" },
+        { to: "/learn?tab=hymns", label: "Hymns of the day", hint: "Troparia and kontakia" },
+        ...(philokalia ? [{ to: "/philokalia", label: "Philokalia guide", hint: "The Fathers on watchfulness" }] : []),
       ],
     },
     {
       title: "More",
       tiles: [
-        { to: "/learn?tab=parish", label: "Find a parish", hint: "Churches near you", icon: MapPin },
+        { to: "/learn?tab=parish", label: "Find a parish", hint: "Churches near you" },
         ...(easternCatholic ? [{ ...ORTHODOX_FOR_REFERENCE, art: undefined }] : []),
-        { to: "/learn?tab=audio", label: "Audio", hint: "Chant, talks and radio", icon: Headphones },
-        { to: "/learn?tab=library", label: "Library", hint: "Articles and resources from your church", icon: Library },
+        { to: "/learn?tab=audio", label: "Audio", hint: "Chant, talks and radio" },
+        { to: "/learn?tab=library", label: "Library", hint: "Articles and resources from your church" },
       ],
     },
   ];
@@ -95,18 +93,15 @@ function NextStep({ tab }: { tab: LearnTab }) {
     easternCatholic && view.tab === "welcome" ? { ...view, label: "How people become Orthodox" } : view,
   );
   return (
-    <div className="grid gap-4">
-      <nav aria-label="Your next step" className="flex flex-wrap gap-x-6 border-b border-border">
+    <div className={css.stack}>
+      <nav aria-label="Your next step" className={css.steps}>
         {views.map((view) => (
           <Link
             key={view.tab}
             to={`/learn?tab=${view.tab}`}
             replace
             aria-current={view.tab === tab ? "page" : undefined}
-            className={cn(
-              "-mb-px inline-flex min-h-11 items-center border-b-2 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
-              view.tab === tab ? "border-primary text-foreground" : "border-transparent text-muted-foreground hover:text-foreground",
-            )}
+            className={css.step}
           >
             {view.label}
           </Link>
@@ -127,7 +122,7 @@ function NextStep({ tab }: { tab: LearnTab }) {
 }
 
 const onDuty = (
-  <div className="grid gap-5">
+  <div className={css.stackLoose}>
     <DutyModeCard />
     <ForThoseWhoServe />
     <OrthodoxDailyGuide />
@@ -158,7 +153,7 @@ function ByHeart() {
   const { settings } = useSettings();
   const arabic = settings.jurisdiction === "melkite" || settings.language === "ar";
   return (
-    <div className="grid gap-6">
+    <div className={css.stackLoose}>
       {arabic ? <ArabicPrayers /> : null}
       <PrayerMemorizer />
     </div>
@@ -176,7 +171,7 @@ export function LearnHub({ tab }: { tab: LearnTab | null }) {
 
   if (!tab) {
     return (
-      <div className="grid min-w-0 gap-5">
+      <div className={css.hub}>
         <LauncherIntro title={t("learn.title")} />
         <SectionLauncher groups={groups} lead={lead ?? null} />
       </div>
@@ -203,7 +198,7 @@ export function LearnHub({ tab }: { tab: LearnTab | null }) {
   };
 
   return (
-    <div className="grid min-w-0 gap-4 sm:gap-5">
+    <div className={css.practice}>
       <SectionBackBar backTo="/learn" backLabel="Learn" title={titles[tab]} favoriteTo={`/learn?tab=${tab}`} />
       {content[tab]}
     </div>

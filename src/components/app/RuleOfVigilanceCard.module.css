@@ -1,0 +1,172 @@
+.compact {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+  padding-block: var(--space-4);
+}
+
+.compactText {
+  min-width: 0;
+  flex: 1 1 0%;
+  font-size: var(--text-sm);
+  line-height: 1.4rem;
+}
+
+.muted {
+  color: hsl(var(--muted-foreground));
+}
+
+.strong {
+  font-weight: 600;
+}
+
+.card {
+  padding-block: var(--space-5);
+}
+
+@media (min-width: 40rem) {
+  .compact {
+    padding-block: var(--space-5);
+  }
+
+  .card {
+    padding-block: var(--space-6);
+  }
+}
+
+.layout {
+  display: grid;
+  gap: var(--space-5);
+}
+
+@media (min-width: 64rem) {
+  .layout {
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+    align-items: start;
+  }
+}
+
+.main {
+  min-width: 0;
+}
+
+/* Heads the whole card, so it takes the section size. */
+.title {
+  font-family: var(--font-heading);
+  font-weight: var(--heading-weight);
+  letter-spacing: var(--heading-tracking);
+  font-size: var(--text-xl);
+  line-height: var(--leading-tight);
+}
+
+.subtitle {
+  margin-top: var(--space-1);
+  font-size: var(--text-sm);
+  line-height: 1.4rem;
+  color: hsl(var(--muted-foreground));
+}
+
+.versionToggle {
+  margin-top: var(--space-2);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  border-radius: var(--radius);
+  font-size: var(--text-sm);
+  line-height: 1.4rem;
+  font-weight: 600;
+  color: hsl(var(--foreground));
+  text-decoration-line: underline;
+  text-decoration-color: hsl(var(--border));
+  text-underline-offset: 3px;
+}
+
+@media (hover: hover) {
+  .versionToggle:hover {
+    text-decoration-color: hsl(var(--foreground));
+  }
+}
+
+.chevron {
+  width: 1rem;
+  height: 1rem;
+  transition: transform var(--fast) var(--ease);
+}
+
+.chevron[data-open] {
+  transform: rotate(180deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chevron {
+    transition: none;
+  }
+}
+
+.variantPicker {
+  margin-top: var(--space-3);
+}
+
+/* One column beside the rule; the element selector outranks the picker's own three-column rule. */
+@media (min-width: 40rem) {
+  div.variantPicker {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.note {
+  margin-top: var(--space-3);
+  font-size: var(--text-sm);
+  line-height: var(--leading-body);
+  color: hsl(var(--foreground));
+}
+
+.begin {
+  margin-top: var(--space-5);
+  height: 3rem;
+  padding-inline: var(--space-5);
+  font-weight: 700;
+  color: hsl(var(--primary-foreground));
+}
+
+.beginPlaceholder {
+  margin-top: var(--space-5);
+  display: inline-flex;
+  min-height: 3rem;
+  align-items: center;
+  border: 1px dashed hsl(var(--border));
+  border-radius: var(--radius);
+  background-color: hsl(var(--muted) / 0.3);
+  padding-inline: var(--space-5);
+  font-size: var(--text-sm);
+  line-height: 1.4rem;
+  font-weight: 600;
+  color: hsl(var(--muted-foreground));
+}
+
+.rows {
+  border-block: var(--hairline);
+}
+
+.rows > * + * {
+  border-top: var(--hairline);
+}
+
+.row {
+  padding-block: var(--space-3);
+}
+
+.rowLabel {
+  font-size: var(--text-sm);
+  line-height: 1.4rem;
+  font-weight: 600;
+  color: hsl(var(--foreground));
+}
+
+.rowBody {
+  margin-top: var(--space-1);
+  font-size: var(--text-sm);
+  line-height: var(--leading-body);
+  color: hsl(var(--foreground));
+}

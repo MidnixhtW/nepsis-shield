@@ -1,0 +1,52 @@
+/* Pure black in every theme so OLED pixels switch off, and text barely lit (Tailwind neutral-800) to keep night vision. */
+.screen {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  user-select: none;
+  touch-action: none;
+  background-color: #000;
+}
+
+.layout {
+  pointer-events: none;
+  display: flex;
+  height: 100%;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding-block: max(2rem, env(safe-area-inset-top));
+  text-align: center;
+}
+
+.dim {
+  color: #262626;
+}
+
+.hint {
+  font-size: var(--text-xs);
+  line-height: 1.15rem;
+}
+
+.count {
+  font-size: 2.25rem;
+  line-height: 2.5rem;
+  font-weight: 300;
+  font-variant-numeric: tabular-nums;
+}
+
+.footer {
+  font-size: var(--text-sm);
+  line-height: 1.4rem;
+}
+
+.toggle {
+  position: absolute;
+  right: var(--space-3);
+  top: max(0.75rem, env(safe-area-inset-top));
+  min-height: var(--tap);
+  border-radius: var(--radius);
+  padding-inline: var(--space-3);
+  font-size: var(--text-xs);
+  line-height: 1.15rem;
+}

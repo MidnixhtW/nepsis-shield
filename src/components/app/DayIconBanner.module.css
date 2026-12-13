@@ -1,0 +1,178 @@
+.section {
+  padding-top: var(--space-1);
+  padding-bottom: var(--space-2);
+}
+
+/* The plate is as wide as the icon, so there is no empty band either side of it. The caption sits centred under
+   it and may run wider than the icon, so a short credit stays on one or two lines. */
+.plate {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-inline: auto;
+}
+
+/* The whole icon at its own proportions, never cropped, inside a double rule: a sliver of page, then brass. */
+.icon {
+  display: block;
+  height: auto;
+  max-height: 40vh;
+  width: auto;
+  max-width: 100%;
+  box-shadow:
+    0 0 0 3px hsl(var(--background)),
+    0 0 0 4px hsl(var(--brass) / 0.45);
+}
+
+@media (max-width: 39.99rem) and (max-height: 760px) {
+  .icon {
+    max-height: 30vh;
+  }
+}
+
+@media (min-width: 40rem) {
+  .icon {
+    max-height: 52vh;
+  }
+}
+
+.caption {
+  max-width: 32ch;
+  padding-top: var(--space-3);
+  text-align: center;
+  font-size: var(--text-xs);
+  line-height: var(--leading-snug);
+  letter-spacing: 0.02em;
+  color: hsl(var(--muted-foreground));
+}
+
+.credit {
+  display: inline-block;
+  padding-block: var(--space-2);
+  text-decoration: none;
+}
+
+@media (hover: hover) {
+  .credit:hover {
+    color: hsl(var(--foreground));
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.25em;
+  }
+}
+
+.words {
+  margin-top: var(--space-3);
+  padding-inline: var(--space-1);
+}
+
+.wordsAlone {
+  padding-inline: var(--space-1);
+}
+
+/* Share sits under the day's facts, left aligned with them, not floating alone at the far edge. */
+.shareAlone {
+  margin-top: var(--space-3);
+  padding-inline: var(--space-1);
+}
+
+/* The page title. */
+.title {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  text-wrap: balance;
+  font-size: var(--text-title);
+  line-height: 1.1;
+}
+
+/* Small phones keep the title short so Begin and the shield prayers stay on the first screen. */
+@media (max-width: 39.99rem) and (max-height: 760px) {
+  .title {
+    font-size: var(--text-xl);
+  }
+}
+
+/* As an h2 under another page's h1 (the landing page), it is a section heading. */
+.titleSecondary {
+  font-size: var(--text-xl);
+  line-height: var(--leading-tight);
+}
+
+.ribbon {
+  margin-top: 0.3em;
+  height: 0.8em;
+  width: 0.32em;
+  flex-shrink: 0;
+  color: hsl(var(--season));
+}
+
+.titleText {
+  min-width: 0;
+}
+
+.line {
+  margin-top: var(--space-1);
+  text-wrap: balance;
+  font-size: var(--text-base);
+  line-height: 1.65rem;
+  color: hsl(var(--muted-foreground));
+  font-variant-numeric: tabular-nums;
+}
+
+/* With no facts to show, the line appears only on wider screens, for the hour. */
+.lineEmpty {
+  display: none;
+}
+
+.hour {
+  display: none;
+}
+
+@media (min-width: 40rem) {
+  .lineEmpty {
+    display: block;
+  }
+
+  .hour {
+    display: inline;
+  }
+}
+
+.glance {
+  margin-top: var(--space-2);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1) var(--space-5);
+  color: hsl(var(--foreground) / 0.75);
+}
+
+.glanceItem {
+  display: inline-flex;
+  min-height: 1.75rem;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.tone {
+  font-variant-numeric: tabular-nums;
+}
+
+.fastDot {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 9999px;
+}
+
+.fastStrict {
+  background: hsl(var(--destructive));
+}
+
+.fastRelaxed {
+  background: hsl(var(--brass));
+}
+
+.fastFree {
+  background: hsl(var(--success));
+}

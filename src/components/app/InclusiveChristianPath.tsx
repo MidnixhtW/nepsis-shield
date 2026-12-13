@@ -1,12 +1,13 @@
 import { useState } from "react";
 import { Link } from "react-router";
-import { BookOpen, Hand, Heart, MessageCircleQuestion } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { useSettings } from "@/hooks/useSettings";
 import { getTradition, isEasternCatholic } from "@/lib/tradition";
 import { Separator } from "@/components/ui/separator";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
+import { cn } from "@/lib/utils";
+import css from "./InclusiveChristianPath.module.css";
 
 type CalendarLens = "orthodox" | "shared" | "both";
 
@@ -23,10 +24,10 @@ function PathButton({
     <Button
       asChild
       variant={variant}
-      className="tap h-auto min-h-11 justify-start whitespace-normal border-border px-4 py-3 text-left leading-snug"
+      className={cn("tap", css.pathButton)}
     >
       <Link to={to}>
-        <span className="min-w-0 break-words">{children}</span>
+        <span className={css.pathLabel}>{children}</span>
       </Link>
     </Button>
   );
@@ -75,79 +76,79 @@ export function InclusiveChristianPath({ compact = false }: { compact?: boolean 
 
   return (
     <Card>
-      <div className="grid gap-4 lg:grid-cols-[1.4fr_0.9fr] lg:items-end">
+      <div className={css.header}>
         <div>
-          <h2 className="text-2xl font-semibold tracking-tight">Keep watch in prayer</h2>
-          <p className="mt-2 max-w-3xl text-sm leading-relaxed text-foreground">
+          <h2 className={css.title}>Keep watch in prayer</h2>
+          <p className={css.intro}>
             Nepsis Shield is an Orthodox prayer companion. <em>Nepsis</em> means watchfulness: staying awake to God and guarding the heart. You do not need to be Orthodox to start. Begin with a short prayer, and learn the rest a little at a time.
           </p>
-          <p className="mt-2 max-w-3xl text-sm leading-relaxed text-foreground">
+          <p className={css.intro}>
             Byzantine Catholics (Melkite, Ruthenian, Ukrainian and others) pray these same prayers. Your calendar and some commemorations may differ, so follow your parish. In Settings you can choose Melkite or Byzantine Catholic to get your own parish finder.
           </p>
         </div>
-        <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-1">
+        <div className={css.start}>
           <PathButton variant="default" to="/pray?tab=prayers">
-            <Hand className="mr-2 h-4 w-4" /> Start with prayer
+            Start with prayer
           </PathButton>
           <PathButton to="/learn?tab=qa">
-            <MessageCircleQuestion className="mr-2 h-4 w-4" /> Learn about Orthodoxy
+            Learn about Orthodoxy
           </PathButton>
         </div>
       </div>
 
-      <Separator className="my-5" />
+      <Separator className={css.separator} />
 
-      <div className="grid max-w-3xl gap-5">
+      <div className={css.sections}>
         {sections
           .filter((section) => !compact || !section.full)
           .map((section) => (
             <section key={section.title}>
-              <h3 className="font-display text-lg leading-snug">{section.title}</h3>
-              <p className="mt-1 text-sm leading-relaxed text-foreground">{section.body}</p>
+              <h3 className={css.sectionTitle}>{section.title}</h3>
+              <p className={css.sectionBody}>{section.body}</p>
             </section>
           ))}
 
         {!compact ? (
           <>
             <section>
-              <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-                <h3 className="font-display text-lg leading-snug">The calendar</h3>
+              <div className={css.calendarHead}>
+                <h3 className={css.sectionTitle}>The calendar</h3>
                 <ToggleGroup
                   type="single"
                   value={lens}
                   onValueChange={(value) => value && setLens(value as CalendarLens)}
                   aria-label="Calendar view"
-                  className="flex flex-wrap justify-start gap-2"
+                  className={css.lenses}
                 >
-                  <ToggleGroupItem value="orthodox" className="rounded-lg border border-border px-3 text-sm font-semibold data-[state=on]:border-foreground data-[state=on]:bg-hover">
+                  <ToggleGroupItem value="orthodox" className={css.lens}>
                     Orthodox
                   </ToggleGroupItem>
-                  <ToggleGroupItem value="shared" className="rounded-lg border border-border px-3 text-sm font-semibold data-[state=on]:border-foreground data-[state=on]:bg-hover">
+                  <ToggleGroupItem value="shared" className={css.lens}>
                     Shared
                   </ToggleGroupItem>
-                  <ToggleGroupItem value="both" className="rounded-lg border border-border px-3 text-sm font-semibold data-[state=on]:border-foreground data-[state=on]:bg-hover">
+                  <ToggleGroupItem value="both" className={css.lens}>
                     Both
                   </ToggleGroupItem>
                 </ToggleGroup>
               </div>
-              <p className="mt-2 text-sm leading-relaxed text-foreground">{calendarContent[lens]}</p>
+              <p className={css.calendarBody}>{calendarContent[lens]}</p>
             </section>
 
             <section>
-              <h3 className="font-display text-lg leading-snug">A word on tone</h3>
-              <p className="mt-1 text-sm leading-relaxed text-foreground">
+              <h3 className={css.sectionTitle}>A word on tone</h3>
+              <p className={css.sectionBody}>
                 {easternCatholic ? null : "Orthodoxy is offered here as an invitation into the faith of the early Church, never as an attack on other Christians. "}
                 Fasting, confession, preparing for Communion and being received into the Church all need a priest&rsquo;s guidance.
               </p>
             </section>
 
-            <div className="flex flex-wrap gap-2">
+            <div className={css.more}>
               <PathButton to="/read?read=plans">
-                <BookOpen className="mr-2 h-4 w-4" /> Reading plans
+                Reading plans
               </PathButton>
               <PathButton to="/pray?tab=counter">Jesus Prayer</PathButton>
               <PathButton to="/pray?tab=journal">
-                <Heart className="mr-2 h-4 w-4" /> Reflection
+                Reflection
               </PathButton>
             </div>
           </>

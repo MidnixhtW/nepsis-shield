@@ -1,0 +1,26 @@
+.alert {
+  margin-top: var(--space-6);
+  display: grid;
+  max-width: 28rem;
+  gap: var(--space-3);
+}
+
+.title {
+  font-family: "Alegreya Variable", Georgia, serif;
+  font-size: var(--text-base);
+  line-height: 1.65rem;
+  font-weight: 600;
+  color: hsl(var(--foreground));
+}
+
+.body {
+  font-size: var(--text-sm);
+  line-height: var(--leading-body);
+  color: hsl(var(--foreground));
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}

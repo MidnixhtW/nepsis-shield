@@ -1,8 +1,9 @@
 import { useState } from "react";
-import { Check } from "lucide-react";
+import { Check } from "@/components/icons";
 import { Card } from "@/components/ui/card";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { cn } from "@/lib/utils";
+import css from "./CommunionPrep.module.css";
 
 // Practice differs between parishes, so the checklist defers to the priest throughout.
 
@@ -58,15 +59,15 @@ const after: Array<{ title: string; lines: string[] }> = [
 
 function PrayerSection({ id, title, hint, prayers }: { id: string; title: string; hint: string; prayers: typeof before }) {
   return (
-    <Card className="py-5">
-      <h3 className="text-lg font-semibold tracking-tight">{title}</h3>
-      <p className="mt-1 text-sm text-muted-foreground">{hint}</p>
-      <Accordion type="multiple" defaultValue={[`${id}-0`]} className="mt-3">
+    <Card className={css.card}>
+      <h3 className={css.sectionTitle}>{title}</h3>
+      <p className={css.hint}>{hint}</p>
+      <Accordion type="multiple" defaultValue={[`${id}-0`]} className={css.prayers}>
         {prayers.map((prayer, index) => (
           <AccordionItem key={prayer.title} value={`${id}-${index}`}>
-            <AccordionTrigger className="text-left">{prayer.title}</AccordionTrigger>
+            <AccordionTrigger className={css.prayerTrigger}>{prayer.title}</AccordionTrigger>
             <AccordionContent>
-              <div className="scripture-text grid gap-3 text-[1.05rem]">
+              <div className={cn("scripture-text", css.prayerText)}>
                 {prayer.lines.map((line) => (
                   <p key={line}>{line}</p>
                 ))}
@@ -83,13 +84,13 @@ export function CommunionPrep() {
   const [done, setDone] = useState<number[]>([]);
 
   return (
-    <div className="grid gap-4 sm:gap-5">
-      <Card className="py-5">
-        <h2 className="text-xl font-semibold tracking-tight">Preparing for Holy Communion</h2>
-        <p className="mt-1 text-sm leading-relaxed text-foreground">
+    <div className={css.root}>
+      <Card className={css.card}>
+        <h2 className={css.title}>Preparing for Holy Communion</h2>
+        <p className={css.intro}>
           We do not come because we are worthy, but because Christ calls us to be healed. Practice differs between parishes and jurisdictions, so follow your priest's guidance above anything here.
         </p>
-        <ul className="mt-3 divide-y divide-border">
+        <ul className={css.checklist}>
           {checklist.map((item, index) => {
             const checked = done.includes(index);
             return (
@@ -98,17 +99,14 @@ export function CommunionPrep() {
                   type="button"
                   aria-pressed={checked}
                   onClick={() => setDone((current) => (checked ? current.filter((value) => value !== index) : [...current, index]))}
-                  className="flex min-h-11 w-full items-start gap-3 px-1 py-3 text-left text-sm hover:bg-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
+                  className={css.step}
                 >
                   <span
-                    className={cn(
-                      "mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-md border",
-                      checked ? "border-accent bg-accent text-accent-foreground" : "border-border",
-                    )}
+                    className={cn(css.box, checked && css.boxChecked)}
                   >
-                    {checked ? <Check className="h-3.5 w-3.5" /> : null}
+                    {checked ? <Check className={css.tick} /> : null}
                   </span>
-                  <span className={cn(checked && "text-muted-foreground line-through")}>{item}</span>
+                  <span className={cn(checked && css.stepDone)}>{item}</span>
                 </button>
               </li>
             );

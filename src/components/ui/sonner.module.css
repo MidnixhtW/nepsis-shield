@@ -1,0 +1,22 @@
+@layer ui {
+.toast {
+  background-color: hsl(var(--background));
+  color: hsl(var(--foreground));
+  border-color: hsl(var(--border));
+  box-shadow: var(--shadow-pop);
+}
+
+.description {
+  color: hsl(var(--muted-foreground));
+}
+
+.actionButton {
+  background-color: hsl(var(--primary));
+  color: hsl(var(--primary-foreground));
+}
+
+.cancelButton {
+  background-color: hsl(var(--muted));
+  color: hsl(var(--muted-foreground));
+}
+}

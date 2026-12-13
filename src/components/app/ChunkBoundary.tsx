@@ -1,5 +1,6 @@
 import { Component, type ReactNode } from "react";
 import { Button } from "@/components/ui/button";
+import css from "./ChunkBoundary.module.css";
 
 type Props = { children: ReactNode; fallback?: ReactNode; resetKey?: string };
 type State = { failed: boolean };
@@ -21,10 +22,10 @@ export class ChunkBoundary extends Component<Props, State> {
     if (!this.state.failed) return this.props.children;
     if (this.props.fallback !== undefined) return this.props.fallback;
     return (
-      <div role="alert" className="mt-8 grid max-w-md gap-3">
-        <p className="font-serif text-lg font-semibold text-foreground">This screen needs a signal the first time</p>
-        <p className="text-sm leading-relaxed text-foreground">Once it opens with a connection, it stays on this phone for offline use. Today is ready now.</p>
-        <div className="flex flex-wrap gap-2">
+      <div role="alert" className={css.alert}>
+        <p className={css.title}>This screen needs a signal the first time</p>
+        <p className={css.body}>Once it opens with a connection, it stays on this phone for offline use. Today is ready now.</p>
+        <div className={css.actions}>
           <Button type="button" onClick={() => window.location.reload()}>
             Try again
           </Button>

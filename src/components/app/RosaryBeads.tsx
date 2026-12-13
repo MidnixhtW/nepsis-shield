@@ -3,6 +3,7 @@ import type { RosaryBeadKind } from "@/lib/rosaryBeads";
 import { cn } from "@/lib/utils";
 import { ILLUSTRATION } from "@/lib/illustrations";
 import { alongCurve, type Placed as OnCurve } from "@/lib/curvePlace";
+import css from "./RosaryBeads.module.css";
 
 type Placed = OnCurve & { kind: RosaryBeadKind };
 
@@ -74,10 +75,10 @@ export function RosaryBeads({
       onClick={onTap}
       disabled={finished}
       aria-label={finished ? "Rosary complete" : `Rosary beads, ${current + 1} of ${units.length}. Tap to move to the next bead.`}
-      className={cn("tap mx-auto block w-full max-w-[250px] rounded-lg outline-none focus-visible:ring-2 focus-visible:ring-ring", className)}
+      className={cn("tap", css.beads, className)}
       style={{ WebkitTapHighlightColor: "transparent" }}
     >
-      <svg viewBox={`0 0 ${WIDTH} ${HEIGHT}`} className="h-auto w-full" aria-hidden="true">
+      <svg viewBox={`0 0 ${WIDTH} ${HEIGHT}`} className={css.drawing} aria-hidden="true">
         <path d={cord} fill="none" stroke="#c4a57a" strokeWidth={2.4} strokeLinejoin="round" />
         <path d={pendantCord} fill="none" stroke="#c4a57a" strokeWidth={2.4} strokeLinecap="round" />
 
@@ -111,7 +112,7 @@ export function RosaryBeads({
         })}
 
         {label ? (
-          <text x={CX} y={CY + 5} textAnchor="middle" className="fill-muted-foreground text-[15px] font-medium">
+          <text x={CX} y={CY + 5} textAnchor="middle" className={css.label}>
             {label}
           </text>
         ) : null}

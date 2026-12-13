@@ -1,16 +1,15 @@
-import type { ComponentType } from "react";
-import { ArrowLeft, ChevronRight } from "lucide-react";
+import { ChevronRight } from "@/components/icons";
 import { Link } from "react-router";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { FavoriteStar } from "@/components/app/FavoriteStar";
 import { PageHead } from "@/components/app/PageHead";
+import css from "./SectionLauncher.module.css";
 
 export type LauncherTile = {
   /** In-app link the tile opens, such as /pray?tab=services. */
   to: string;
   label: string;
   hint: string;
-  icon: ComponentType<{ className?: string }>;
   /** How long it takes, as a short badge ("5 min"), when that is known. */
   duration?: string;
   /** The word on the lead card's button; "Begin" unless set. */
@@ -27,7 +26,7 @@ export type LauncherGroup = { title: string; tiles: LauncherTile[] };
 // a few groups.
 export function SectionLauncher({ groups, lead }: { groups: LauncherGroup[]; lead?: LauncherTile | null }) {
   return (
-    <div className="grid gap-9">
+    <div className={css.launcher}>
       {lead ? <LeadCard tile={lead} /> : null}
       {groups.map((group) =>
         group.tiles.every((tile) => tile.art) ? <ArtShelf key={group.title} group={group} /> : <ListGroup key={group.title} group={group} />,
@@ -40,27 +39,27 @@ export function SectionLauncher({ groups, lead }: { groups: LauncherGroup[]; lea
 function ArtShelf({ group }: { group: LauncherGroup }) {
   return (
     <section aria-labelledby={groupId(group.title)}>
-      <h2 id={groupId(group.title)} className="mb-3 px-1 text-xl">
+      <h2 id={groupId(group.title)} className={css.groupTitle}>
         {group.title}
       </h2>
-      <ul className="-mx-4 flex snap-x snap-mandatory scroll-px-4 gap-3 overflow-x-auto px-4 pb-2 sm:scroll-px-0 [scrollbar-width:none] sm:-mx-0 sm:px-0 [&::-webkit-scrollbar]:hidden">
+      <ul className={css.shelf}>
         {group.tiles.map((tile) => (
-          <li key={tile.to} className="w-[9.5rem] shrink-0 snap-start sm:w-44">
+          <li key={tile.to} className={css.shelfItem}>
             <Link
               to={tile.to}
-              className="group block rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+              className={css.tile}
             >
-              <span className="icon-panel relative block aspect-[3/4] overflow-hidden bg-card">
+              <span className={`icon-panel ${css.tileFrame}`}>
                 <img
                   src={tileArt(tile.art!)}
                   alt=""
                   loading="lazy"
                   decoding="async"
-                  className="h-full w-full object-cover transition-transform duration-500 ease-brand group-active:scale-[0.985] motion-reduce:transition-none"
+                  className={css.tileArt}
                 />
               </span>
-              <span className="mt-2.5 block px-0.5 font-display text-base leading-snug">{tile.label}</span>
-              {tile.duration ? <span className="meta-label mt-0.5 block px-0.5 text-muted-foreground">{tile.duration}</span> : null}
+              <span className={css.tileName}>{tile.label}</span>
+              {tile.duration ? <span className={`meta-label ${css.tileDuration}`}>{tile.duration}</span> : null}
             </Link>
           </li>
         ))}
@@ -72,19 +71,19 @@ function ArtShelf({ group }: { group: LauncherGroup }) {
 function ListGroup({ group }: { group: LauncherGroup }) {
   return (
     <section aria-labelledby={groupId(group.title)}>
-      <h2 id={groupId(group.title)} className="mb-2 px-1 text-xl">
+      <h2 id={groupId(group.title)} className={`${css.groupTitle} ${css.groupTitleList}`}>
         {group.title}
       </h2>
-      <ul className="grid border-t border-border/80 sm:grid-cols-2">
+      <ul className={css.list}>
         {group.tiles.map(({ to, label, duration }) => (
-          <li key={to} className="border-b border-border/80">
+          <li key={to} className={css.listItem}>
             <Link
               to={to}
-              className="flex min-h-14 items-center gap-3 px-1 py-3 transition-colors hover:bg-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
+              className={css.row}
             >
-              <span className="min-w-0 flex-1 font-display text-lg leading-tight">{label}</span>
-              {duration ? <span className="meta-label shrink-0 text-muted-foreground">{duration}</span> : null}
-              <ChevronRight aria-hidden className="h-4 w-4 shrink-0 text-muted-foreground" />
+              <span className={css.rowLabel}>{label}</span>
+              {duration ? <span className={`meta-label ${css.rowDuration}`}>{duration}</span> : null}
+              <ChevronRight aria-hidden className={css.chevron} />
             </Link>
           </li>
         ))}
@@ -102,22 +101,22 @@ function groupId(title: string) {
 function LeadCard({ tile }: { tile: LauncherTile }) {
   const meta = tile.duration;
   return (
-    <Link to={tile.to} className="group block focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring">
+    <Link to={tile.to} className={css.lead}>
       <figure>
         {tile.art ? (
-          <div className="flex justify-center bg-muted/60 px-4 py-4">
+          <div className={css.leadArt}>
             <img
               src={tileArt(tile.art)}
               alt=""
               decoding="async"
-              className="icon-panel block h-auto max-h-[36vh] w-auto max-w-full shortphone:max-h-[28vh]"
+              className={`icon-panel ${css.leadImage}`}
             />
           </div>
         ) : null}
-        <figcaption className={"flex items-end justify-between gap-4 border-b border-border py-4" + (tile.art ? "" : " border-t")}>
-          <span className="min-w-0">
-            <span className="block font-display text-3xl leading-tight">{tile.label}</span>
-            {meta ? <span className="mt-1 block text-xs text-muted-foreground">{meta}</span> : null}
+        <figcaption className={tile.art ? css.leadCaption : `${css.leadCaption} ${css.leadCaptionRuled}`}>
+          <span className={css.leadText}>
+            <span className={css.leadTitle}>{tile.label}</span>
+            {meta ? <span className={css.leadMeta}>{meta}</span> : null}
           </span>
           <span className={buttonVariants({ size: "lg" })}>{tile.cta ?? "Begin"}</span>
         </figcaption>
@@ -139,14 +138,14 @@ export function continueTile(groups: LauncherGroup[], recent: { to: string }[]):
 // Shown above an open practice: a way back to the tiles, the practice's name, and its star.
 export function SectionBackBar({ backTo, backLabel, title, favoriteTo }: { backTo: string; backLabel: string; title: string; favoriteTo?: string }) {
   return (
-    <div className="flex min-w-0 items-center gap-2">
-      <Button asChild variant="ghost" size="sm" className="shrink-0 px-2.5">
+    <div className={css.backBar}>
+      <Button asChild variant="ghost" size="sm" className={css.backButton}>
         <Link to={backTo}>
-          <ArrowLeft className="mr-1.5 h-4 w-4" /> {backLabel}
+          {backLabel}
         </Link>
       </Button>
-      <ChevronRight aria-hidden className="h-4 w-4 shrink-0 text-muted-foreground/60" />
-      <h1 className="min-w-0 flex-1 truncate text-lg font-semibold tracking-tight">{title}</h1>
+      <ChevronRight aria-hidden className={css.crumb} />
+      <h1 className={css.backTitle}>{title}</h1>
       {favoriteTo ? <FavoriteStar to={favoriteTo} label={title} /> : null}
     </div>
   );
@@ -154,5 +153,5 @@ export function SectionBackBar({ backTo, backLabel, title, favoriteTo }: { backT
 
 // A section's plain name at the top of its starting screen, the same word as its tab.
 export function LauncherIntro({ title }: { title: string }) {
-  return <PageHead title={title} className="mb-0 sm:mb-0" />;
+  return <PageHead title={title} className={css.intro} />;
 }

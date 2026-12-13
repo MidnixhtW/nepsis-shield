@@ -9,5 +9,7 @@
   .tap { transition-property: color, background-color, border-color, opacity; transition-duration: 120ms; transition-timing-function: cubic-bezier(0.2, 0, 0, 1); }
   @media (prefers-reduced-motion: reduce) { .tap { transition: none; } }
 
-  :where(.app-page, .app-shell) :focus-visible { outline: 2px solid hsl(var(--ring)); outline-offset: 3px; }
+  /* One focus ring for every control, so components do not each repeat it. */
+  :focus-visible { outline: 2px solid hsl(var(--ring)); outline-offset: 2px; }
+  :focus:not(:focus-visible) { outline: none; }
 }

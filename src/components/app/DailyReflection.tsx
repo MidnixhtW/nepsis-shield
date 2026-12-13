@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { useDailyCalendar } from "@/hooks/useDailyCalendar";
 import { DailyContentStatus } from "@/components/app/DailyContentStatus";
 import { format } from "date-fns";
-import { ExternalLink, KeyRound, PenLine, Trash2 } from "lucide-react";
+import { ExternalLink } from "@/components/icons";
 import {
   Accordion,
   AccordionContent,
@@ -27,6 +27,8 @@ import { decryptString, encryptString } from "@/lib/cryptoVault";
 import { isStrongPassphrase, strongPassphraseMessage } from "@/lib/passphraseStrength";
 import { toast } from "sonner";
 import { PassphraseMeter } from "@/components/app/PassphraseMeter";
+import { cn } from "@/lib/utils";
+import css from "./DailyReflection.module.css";
 
 function keyForDay(dayKey: string) {
   return `reflection:${dayKey}`;
@@ -158,10 +160,10 @@ export function DailyReflection() {
 
   const saveStatus = !saveEnabled ? "Not saved" : locked ? "Locked" : "Encrypted";
   const saveStatusClass = !saveEnabled
-    ? "text-muted-foreground"
+    ? css.statusOff
     : locked
-      ? "text-accent"
-      : "text-success";
+      ? css.statusLocked
+      : css.statusOn;
 
   const prompt = useMemo(() => {
     if (!q.data) return "";
@@ -175,75 +177,74 @@ export function DailyReflection() {
   }, [q.data]);
 
   return (
-    <Card className="py-5">
-      <div className="flex items-start justify-between gap-4">
+    <Card className={css.card}>
+      <div className={css.top}>
         <div>
-          <h2 className="text-xl font-semibold tracking-tight">Reflection</h2>
-          <p className="mt-1 text-sm text-muted-foreground">
+          <h2 className={css.title}>Reflection</h2>
+          <p className={cn(css.muted, css.intro)}>
             One question for the day and a few honest sentences. Journal date: {dayKey}.
             {dayKey !== format(today, "yyyy-MM-dd") ? " Your open note stays on this date; reopen Reflection to start today’s note." : ""}
           </p>
         </div>
-        <p className={`shrink-0 text-sm font-medium ${saveStatusClass}`}>{saveStatus}</p>
+        <p className={cn(css.status, saveStatusClass)}>{saveStatus}</p>
       </div>
 
-      <Separator className="my-4" />
+      <Separator className={css.separator} />
       <DailyContentStatus date={today} data={q.data} failed={q.isError} refreshing={q.isFetching} onRetry={retry} />
 
       {q.isLoading ? (
-        <p className="text-sm text-muted-foreground">Loading today…</p>
+        <p className={css.muted}>Loading today…</p>
       ) : q.data ? (
-        <div className="grid gap-4">
-          <p className="text-base leading-relaxed">{prompt}</p>
+        <div className={css.body}>
+          <p className={css.prompt}>{prompt}</p>
 
-          <Accordion type="single" collapsible className="w-full">
+          <Accordion type="single" collapsible className={css.privacy}>
             <AccordionItem value="privacy">
-              <AccordionTrigger className="text-left">Privacy and saving</AccordionTrigger>
+              <AccordionTrigger className={css.privacyTrigger}>Privacy and saving</AccordionTrigger>
               <AccordionContent>
-                <p className="text-sm leading-relaxed">
+                <p className={css.privacyNote}>
                   Journal notes are private. If you turn saving on, notes are encrypted and kept on this device. Your passphrase is needed to read them and is never stored.
                 </p>
 
-                <div className="mt-3 flex min-h-11 items-center justify-between gap-3 border-y border-border py-3">
+                <div className={css.saveRow}>
                   <div>
-                    <p className="text-sm font-medium">Save on this device (encrypted)</p>
-                    <p className="text-sm text-muted-foreground">Off unless you turn it on.</p>
+                    <p className={css.label}>Save on this device (encrypted)</p>
+                    <p className={css.muted}>Off unless you turn it on.</p>
                   </div>
                   <Switch aria-label="Save reflection encrypted on this device" checked={saveEnabled} onCheckedChange={setSaveEnabled} />
                 </div>
 
                 {saveEnabled ? (
-                  <div className="mt-4">
+                  <div className={css.passphraseBlock}>
                     {legacyPlaintextNote !== null ? (
-                      <p className="mb-3 text-sm leading-relaxed text-destructive">
+                      <p className={css.legacy}>
                         A note from an older version of the app was found unencrypted. It stays hidden until you enter a passphrase and encrypt it.
                       </p>
                     ) : null}
-                    <p className="text-sm font-medium text-foreground">Passphrase, kept only while the app is open</p>
-                    <div className="mt-2 flex flex-col gap-2 sm:flex-row sm:items-center">
-                      <div className="relative flex-1">
-                        <KeyRound aria-hidden className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+                    <p className={css.label}>Passphrase, kept only while the app is open</p>
+                    <div className={css.passphraseRow}>
+                      <div className={css.passphraseField}>
                         <Input
                           type="password"
                           aria-label="Reflection encryption passphrase"
                           value={passphrase}
                           onChange={(e) => setPassphrase(e.target.value)}
                           placeholder="Enter a strong passphrase"
-                          className="h-11 pl-10"
+                          className={css.passphraseInput}
                         />
                       </div>
-                      <Button type="button" className="h-11" onClick={unlockAndLoad} disabled={!passphrase}>
+                      <Button type="button" className={css.unlock} onClick={unlockAndLoad} disabled={!passphrase}>
                         {legacyPlaintextNote !== null ? "Encrypt older note" : "Unlock"}
                       </Button>
                     </div>
-                    <PassphraseMeter passphrase={passphrase} className="mt-3" />
-                    <p className="mt-2 text-sm text-muted-foreground">
+                    <PassphraseMeter passphrase={passphrase} className={css.meter} />
+                    <p className={cn(css.muted, css.spaced)}>
                       Use at least 12 characters. A short or common passphrase can be guessed by anyone who gets this phone&rsquo;s storage or a backup.
                     </p>
                   </div>
                 ) : null}
 
-                <div className="mt-4 flex flex-wrap items-center gap-3">
+                <div className={css.deleteRow}>
                   <Button
                     type="button"
                     variant="destructive"
@@ -255,25 +256,25 @@ export function DailyReflection() {
                       toast.success("Saved reflections deleted.");
                     }}
                   >
-                    <Trash2 className="h-4 w-4" /> Delete saved notes
+                    Delete saved notes
                   </Button>
-                  <p className="text-sm text-muted-foreground">Notes are deleted after 30 days.</p>
+                  <p className={css.muted}>Notes are deleted after 30 days.</p>
                 </div>
               </AccordionContent>
             </AccordionItem>
           </Accordion>
 
           <div>
-            <p className="text-sm font-medium text-foreground">Journal</p>
+            <p className={css.label}>Journal</p>
             <Textarea
               aria-label={`Reflection journal for ${dayKey}`}
               value={note}
               onChange={(e) => setNote(e.target.value)}
               placeholder="Two or three honest sentences is enough."
-              className="mt-2 min-h-32"
+              className={css.journal}
               disabled={saveEnabled && locked}
             />
-            <p className="mt-2 text-sm text-muted-foreground">
+            <p className={cn(css.muted, css.spaced)}>
               {!saveEnabled
                 ? "Not saved. This text is lost if you leave or refresh."
                 : locked
@@ -282,7 +283,7 @@ export function DailyReflection() {
             </p>
           </div>
 
-          <div className="flex flex-wrap gap-2">
+          <div className={css.actions}>
             <Button
               type="button"
               onClick={() => {
@@ -294,11 +295,11 @@ export function DailyReflection() {
                 if (saveEnabled) setLocked(false);
               }}
             >
-              <PenLine className="h-4 w-4" /> Start writing
+              Start writing
             </Button>
             <Button asChild variant="outline">
               <a href={q.data.sources.ocaDailyUrl} target="_blank" rel="noopener noreferrer">
-                The day on oca.org <ExternalLink aria-hidden className="h-4 w-4" />
+                The day on oca.org <ExternalLink />
                 <span className="sr-only"> (opens in a new tab)</span>
               </a>
             </Button>

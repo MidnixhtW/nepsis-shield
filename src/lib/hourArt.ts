@@ -10,7 +10,7 @@ const DAY_IMAGE_FOR_TILE: Record<string, string> = {
   lamentation: "lamentation-icon",
   ladder: "the-ladder-of-divine-ascent",
 };
-const ALTERNATE: Record<string, string> = { pantocrator: "transfiguration", theotokos: "annunciation", lamentation: "ladder", ladder: "transfiguration" };
+const ALTERNATE: Record<string, string> = { pantocrator: "transfiguration", theotokos: "michael", lamentation: "ladder", ladder: "transfiguration" };
 
 export function artAvoidingToday(art: string, now: Date, calendar: ChurchCalendar) {
   const match = DAY_IMAGE_FOR_TILE[art];

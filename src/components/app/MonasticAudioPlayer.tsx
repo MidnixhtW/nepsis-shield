@@ -1,23 +1,12 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import {
-  ChevronDown,
-  Clock3,
-  FileText,
-  Pause,
-  Play,
-  Radio,
-  SkipBack,
-  SkipForward,
-  SlidersHorizontal,
-  Volume2,
-  X,
-} from "lucide-react";
+import { ChevronDown, Close, Pause, Play, SkipBack, SkipForward, Volume } from "@/components/icons";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { useAudio } from "@/components/app/AudioProvider";
 import { BrandMark } from "@/components/app/BrandMark";
 import { ambientTracks, sanctuaryTracks } from "@/lib/audioTracks";
+import css from "./MonasticAudioPlayer.module.css";
 
 const TIMERS = ["Off", "15 min", "30 min", "60 min"] as const;
 type TimerLabel = (typeof TIMERS)[number];
@@ -98,28 +87,28 @@ export function MonasticAudioPlayer() {
   // Drawn on the page itself (a portal), so the app's animated layout cannot pull it out of place.
   if (!open) {
     return createPortal(
-      <div className="fixed inset-x-3 bottom-[calc(6rem+env(safe-area-inset-bottom))] z-[45] mx-auto max-w-xl">
-        <div className="flex w-full items-center gap-2 rounded-lg border border-border bg-card py-2 pl-2 pr-2">
+      <div className={css.mini}>
+        <div className={css.miniBar}>
           <button
             type="button"
             onClick={togglePlay}
-            className="grid h-11 w-11 shrink-0 place-items-center rounded-lg border border-input text-foreground hover:bg-hover"
+            className={css.miniPlay}
           >
-            {isPlaying ? <Pause className="h-4 w-4" /> : <Play className="h-4 w-4" />}
+            {isPlaying ? <Pause className={css.miniIcon} /> : <Play className={css.miniIcon} />}
             <span className="sr-only">{isPlaying ? "Pause" : "Play"}</span>
           </button>
-          <button type="button" onClick={() => setOpen(true)} className="min-w-0 flex-1 text-left">
-            <span className="block truncate text-sm font-semibold">{currentTrack.title}</span>
-            <span className="block truncate text-sm text-muted-foreground">
+          <button type="button" onClick={() => setOpen(true)} className={css.miniTrack}>
+            <span className={css.miniTitle}>{currentTrack.title}</span>
+            <span className={css.miniStatus}>
               {statusLine ?? (live ? "Live radio" : segment ? segment.title : currentTrack.subtitle)}
             </span>
           </button>
           <button
             type="button"
             onClick={stopTrack}
-            className="grid h-11 w-11 shrink-0 place-items-center rounded-full text-muted-foreground hover:text-foreground"
+            className={css.miniClose}
           >
-            <X className="h-4 w-4" />
+            <Close className={css.miniIcon} />
             <span className="sr-only">Stop and close the player</span>
           </button>
         </div>
@@ -129,46 +118,46 @@ export function MonasticAudioPlayer() {
   }
 
   return createPortal(
-    <div role="dialog" aria-modal="true" aria-label="Prayers read aloud and radio" className="fixed inset-0 z-[90] overflow-y-auto bg-background text-foreground">
-      <div className="relative mx-auto flex min-h-dvh max-w-3xl flex-col px-5 py-5 sm:px-8 sm:py-8">
-        <div className="flex items-center justify-between gap-3">
-          <Button type="button" variant="ghost" size="icon" className="h-11 w-11" onClick={() => setOpen(false)}>
-            <ChevronDown className="h-5 w-5" />
+    <div role="dialog" aria-modal="true" aria-label="Prayers read aloud and radio" className={css.player}>
+      <div className={css.page}>
+        <div className={css.topBar}>
+          <Button type="button" variant="ghost" size="icon" onClick={() => setOpen(false)}>
+            <ChevronDown />
             <span className="sr-only">Minimize player</span>
           </Button>
-          <p className="text-sm font-semibold">Listen</p>
-          <Button type="button" variant="ghost" size="icon" className="h-11 w-11" onClick={stopTrack}>
-            <X className="h-5 w-5" />
+          <p className={css.topLabel}>Listen</p>
+          <Button type="button" variant="ghost" size="icon" onClick={stopTrack}>
+            <Close />
             <span className="sr-only">Stop and close</span>
           </Button>
         </div>
 
-        <div className="flex flex-1 flex-col items-center gap-6 py-6 sm:gap-8">
-          <div className="mt-2 grid h-[min(12rem,52vw)] w-[min(12rem,52vw)] place-items-center text-foreground">
-            {live ? <Radio className="h-12 w-12" /> : <BrandMark detail="full" className="h-32 w-32" />}
+        <div className={css.main}>
+          <div className={css.art}>
+            <BrandMark detail="full" className={css.artMark} />
           </div>
 
-          <section className="w-full min-w-0 text-center">
-            <h1 className="mx-auto max-w-xl text-3xl font-semibold tracking-tight sm:text-4xl">{currentTrack.title}</h1>
-            <p className="mt-2 text-base text-muted-foreground">{currentTrack.subtitle}</p>
+          <section className={css.nowPlaying}>
+            <h1 className={css.title}>{currentTrack.title}</h1>
+            <p className={css.subtitle}>{currentTrack.subtitle}</p>
             {live ? (
-              <p className="mt-2 inline-flex items-center gap-2 text-sm font-semibold text-foreground">
-                <span aria-hidden className="h-2 w-2 rounded-full bg-primary" /> Live
+              <p className={css.live}>
+                <span aria-hidden className={css.liveDot} /> Live
               </p>
             ) : null}
             {statusLine ? (
-              <p role="status" className={cn("mx-auto mt-3 max-w-md text-base", failed ? "text-foreground" : "text-muted-foreground")}>
+              <p role="status" className={cn(css.status, failed && css.statusFailed)}>
                 {statusLine}
               </p>
             ) : null}
           </section>
 
-          <section className="w-full rounded-lg border border-border bg-card p-5 sm:p-6">
+          <section className={css.controls}>
             {live ? null : (
-              <div className="space-y-2">
-                <p className="text-sm font-semibold text-foreground">
+              <div className={css.progress}>
+                <p className={css.partTitle}>
                   {segment?.title}
-                  <span className="font-normal text-muted-foreground">, part {segmentIndex + 1} of {segments.length}</span>
+                  <span className={css.partCount}>, part {segmentIndex + 1} of {segments.length}</span>
                 </p>
                 <input
                   type="range"
@@ -178,49 +167,48 @@ export function MonasticAudioPlayer() {
                   step={1}
                   value={Math.min(position, duration || 0)}
                   onChange={(event) => seek(Number(event.target.value))}
-                  className="h-2 w-full accent-primary"
+                  className={css.range}
                 />
-                <div className="flex justify-between text-sm tabular-nums text-muted-foreground">
+                <div className={css.times}>
                   <span>{clock(position)}</span>
                   <span>{clock(duration)}</span>
                 </div>
               </div>
             )}
 
-            <div className="mt-5 flex items-center justify-center gap-6">
+            <div className={css.transport}>
               {live ? null : (
-                <Button type="button" variant="ghost" size="icon" className="h-12 w-12" disabled={segmentIndex === 0} onClick={() => skipSegment(-1)}>
-                  <SkipBack className="h-5 w-5" />
+                <Button type="button" variant="ghost" size="icon" className={css.skip} disabled={segmentIndex === 0} onClick={() => skipSegment(-1)}>
+                  <SkipBack />
                   <span className="sr-only">Previous part</span>
                 </Button>
               )}
-              <Button type="button" className="h-20 w-20 text-primary-foreground" onClick={togglePlay}>
-                {isPlaying ? <Pause className="h-9 w-9" /> : <Play className="ml-1 h-9 w-9" />}
+              <Button type="button" className={css.play} onClick={togglePlay}>
+                {isPlaying ? <Pause /> : <Play className={css.playIcon} />}
                 <span className="sr-only">{isPlaying ? "Pause" : failed ? "Try again" : "Play"}</span>
               </Button>
               {live ? null : (
-                <Button type="button" variant="ghost" size="icon" className="h-12 w-12" disabled={segmentIndex >= segments.length - 1} onClick={() => skipSegment(1)}>
-                  <SkipForward className="h-5 w-5" />
+                <Button type="button" variant="ghost" size="icon" className={css.skip} disabled={segmentIndex >= segments.length - 1} onClick={() => skipSegment(1)}>
+                  <SkipForward />
                   <span className="sr-only">Next part</span>
                 </Button>
               )}
             </div>
 
-            <div className={cn("mt-6 grid gap-2", live ? "grid-cols-2" : "grid-cols-3")}>
-              <ToolButton active={showMixer} icon={<SlidersHorizontal className="h-4 w-4" />} label="Ambient" onClick={() => setShowMixer((v) => !v)} />
-              {live ? null : <ToolButton active={showText} icon={<FileText className="h-4 w-4" />} label="Text" onClick={() => setShowText((v) => !v)} />}
+            <div className={cn(css.tools, live && css.toolsLive)}>
+              <ToolButton active={showMixer} label="Ambient" onClick={() => setShowMixer((v) => !v)} />
+              {live ? null : <ToolButton active={showText} label="Text" onClick={() => setShowText((v) => !v)} />}
               <ToolButton
                 active={timer !== "Off"}
-                icon={<Clock3 className="h-4 w-4" />}
                 label={timer === "Off" ? "Timer" : timer}
                 onClick={() => setTimer((current) => TIMERS[(TIMERS.indexOf(current) + 1) % TIMERS.length])}
               />
             </div>
 
             {showMixer ? (
-              <div className="mt-5 border-t border-border pt-4">
-                <p className="text-sm text-muted-foreground">A quiet sound under the prayer, made on your phone.</p>
-                <div className="mt-3 grid gap-2 sm:grid-cols-3">
+              <div className={css.panel}>
+                <p className={css.panelNote}>A quiet sound under the prayer, made on your phone.</p>
+                <div className={css.ambients}>
                   {ambientTracks.map((option) => {
                     const active = ambientTrack?.id === option.id;
                     return (
@@ -228,10 +216,7 @@ export function MonasticAudioPlayer() {
                         key={option.id}
                         type="button"
                         aria-pressed={active}
-                        className={cn(
-                          "min-h-11 rounded-lg border px-3 py-2 text-sm font-semibold transition-colors",
-                          active ? "border-foreground text-foreground" : "border-border text-muted-foreground hover:border-input hover:text-foreground",
-                        )}
+                        className={css.ambient}
                         onClick={() => setAmbientTrack(active ? null : option)}
                       >
                         {option.title}
@@ -239,8 +224,8 @@ export function MonasticAudioPlayer() {
                     );
                   })}
                 </div>
-                <div className="mt-4 flex items-center gap-3">
-                  <Volume2 aria-hidden className="h-4 w-4 text-muted-foreground" />
+                <div className={css.volume}>
+                  <Volume aria-hidden className={css.volumeIcon} />
                   <input
                     type="range"
                     aria-label="Ambient volume"
@@ -249,17 +234,17 @@ export function MonasticAudioPlayer() {
                     step="0.05"
                     value={ambientVolume}
                     onChange={(event) => setAmbientVolume(Number(event.target.value))}
-                    className="h-2 w-full accent-primary"
+                    className={css.range}
                   />
-                  <span className="w-12 text-right text-sm tabular-nums text-muted-foreground">{Math.round(ambientVolume * 100)}%</span>
+                  <span className={css.volumeValue}>{Math.round(ambientVolume * 100)}%</span>
                 </div>
               </div>
             ) : null}
 
             {!live && showText && segment ? (
-              <div className="mt-5 border-t border-border pt-4 text-left">
-                <p className="text-sm font-semibold text-foreground">{segment.title}</p>
-                <div className="scripture-text mt-3 max-h-72 space-y-3 overflow-y-auto text-lg leading-relaxed text-foreground">
+              <div className={cn(css.panel, css.textPanel)}>
+                <p className={css.partTitle}>{segment.title}</p>
+                <div className={cn("scripture-text", css.lines)}>
                   {segment.lines.map((line, index) => (
                     <p key={index}>{line}</p>
                   ))}
@@ -268,9 +253,9 @@ export function MonasticAudioPlayer() {
             ) : null}
           </section>
 
-          <section aria-labelledby="sanctuary-choices" className="w-full">
-            <h2 id="sanctuary-choices" className="px-1 text-sm font-semibold text-muted-foreground">Listen to</h2>
-            <ul className="mt-2 grid divide-y divide-border overflow-hidden rounded-lg border border-border bg-card">
+          <section aria-labelledby="sanctuary-choices" className={css.choices}>
+            <h2 id="sanctuary-choices" className={css.choicesTitle}>Listen to</h2>
+            <ul className={css.trackList}>
               {tracks.map((track) => {
                 const active = track.id === currentTrack.id;
                 return (
@@ -279,20 +264,19 @@ export function MonasticAudioPlayer() {
                       type="button"
                       aria-current={active ? "true" : undefined}
                       onClick={() => (active ? togglePlay() : playTrack(track))}
-                      className="flex min-h-14 w-full items-center gap-3 px-4 py-2 text-left hover:bg-hover"
+                      className={css.track}
                     >
-                      {track.kind === "radio" ? <Radio aria-hidden className="h-5 w-5 shrink-0 text-accent" /> : <BrandMark detail="seal" className="h-5 w-5 shrink-0 text-accent" />}
-                      <span className="min-w-0 flex-1">
-                        <span className="block font-semibold leading-tight">{track.title}</span>
-                        <span className="block text-sm text-muted-foreground">{track.subtitle}</span>
+                      <span className={css.trackText}>
+                        <span className={css.trackTitle}>{track.title}</span>
+                        <span className={css.trackSubtitle}>{track.subtitle}</span>
                       </span>
-                      {active && isPlaying ? <Pause aria-hidden className="h-4 w-4 text-foreground" /> : <Play aria-hidden className="h-4 w-4 text-muted-foreground" />}
+                      {active && isPlaying ? <Pause aria-hidden className={css.trackPlaying} /> : <Play aria-hidden className={css.trackPlay} />}
                     </button>
                   </li>
                 );
               })}
             </ul>
-            <p className="mt-3 px-1 text-sm text-muted-foreground">
+            <p className={css.footnote}>
               Radio is streamed live from Ancient Faith Radio and needs a signal. The prayers are the app&rsquo;s own recordings.
             </p>
           </section>
@@ -303,19 +287,15 @@ export function MonasticAudioPlayer() {
   );
 }
 
-function ToolButton({ active, icon, label, onClick }: { active: boolean; icon: React.ReactNode; label: string; onClick: () => void }) {
+function ToolButton({ active, label, onClick }: { active: boolean; label: string; onClick: () => void }) {
   return (
     <button
       type="button"
       aria-pressed={active}
       onClick={onClick}
-      className={cn(
-        "flex min-h-12 items-center justify-center gap-2 rounded-lg border px-2 text-sm font-semibold transition-colors",
-        active ? "border-foreground text-foreground" : "border-border text-muted-foreground hover:border-input hover:text-foreground",
-      )}
+      className={css.tool}
     >
-      {icon}
-      <span className="truncate">{label}</span>
+      <span className={css.toolLabel}>{label}</span>
     </button>
   );
 }

@@ -1,0 +1,102 @@
+.feed {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.intro {
+  padding-inline: var(--space-1);
+  font-size: var(--text-sm);
+  line-height: 1.4rem;
+  color: hsl(var(--muted-foreground));
+}
+
+/* One story per screen, snapping like a stories feed. */
+.stories {
+  display: grid;
+  grid-auto-rows: 100%;
+  gap: var(--space-3);
+  height: calc(100dvh - 15rem);
+  min-height: 26rem;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scroll-snap-type: y mandatory;
+  border-radius: var(--radius);
+}
+
+.slide {
+  scroll-snap-align: start;
+}
+
+.story {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  padding: var(--space-5);
+  border: var(--hairline);
+  border-radius: var(--radius);
+  background: hsl(var(--card));
+}
+
+@media (min-width: 40rem) {
+  .story {
+    padding: var(--space-6);
+  }
+}
+
+.title {
+  font-size: var(--text-lg);
+  line-height: var(--leading-tight);
+  font-weight: 600;
+  letter-spacing: -0.025em;
+}
+
+@media (min-width: 40rem) {
+  .title {
+    font-size: var(--text-xl);
+  }
+}
+
+.saint {
+  margin-top: var(--space-1);
+  font-size: var(--text-sm);
+  line-height: 1.4rem;
+  color: hsl(var(--muted-foreground));
+}
+
+.text {
+  display: grid;
+  flex: 1 1 0%;
+  align-content: start;
+  gap: var(--space-3);
+  margin-top: var(--space-4);
+  padding-inline-end: var(--space-1);
+  overflow-y: auto;
+  font-size: 1.02rem;
+  line-height: var(--leading-body);
+}
+
+.lesson {
+  font-weight: 600;
+  color: hsl(var(--accent));
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  margin-top: var(--space-4);
+}
+
+.listenIcon {
+  margin-inline-end: var(--space-2);
+}
+
+.count {
+  margin-inline-start: auto;
+  font-size: var(--text-xs);
+  line-height: 1.15rem;
+  color: hsl(var(--muted-foreground));
+}

@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState, type FormEvent } from "react";
 import { format } from "date-fns";
 import { Link } from "react-router";
-import { BellRing, Check, ChevronDown, ExternalLink, Leaf, Share2, Users } from "lucide-react";
+import { Check, ChevronDown, ExternalLink } from "@/components/icons";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { getStoredItem, setStoredItem } from "@/lib/deviceStorage";
@@ -26,6 +26,7 @@ import { COUNTED_FASTS, getFastCount, keepFastTogether, keptOnThisDevice, type F
 import { PARISH_CHANGED_EVENT, getParish, newParishCode, parishLink, setParish, type Parish } from "@/lib/parish";
 import { Input } from "@/components/ui/input";
 import { toast } from "sonner";
+import css from "./SeasonJourneyCard.module.css";
 
 const STORE_KEY = "fasting-journeys:v1";
 /** True once native fast reminders are on, so they can be rolled forward each time the app opens. */
@@ -59,7 +60,7 @@ function ShareSeasonButton({ season }: { season: SeasonInstance }) {
 
   return (
     <Button type="button" variant="ghost" size="sm" onClick={() => void share()}>
-      <Share2 className="mr-2 h-4 w-4" /> Invite someone
+      Invite someone
     </Button>
   );
 }
@@ -109,14 +110,14 @@ function FastRemindersButton({ today, calendar }: { today: Date; calendar: Churc
 
   if (nativeOn) {
     return (
-      <p className="inline-flex items-center gap-1.5 text-sm text-muted-foreground">
-        <BellRing className="h-3.5 w-3.5 text-accent" /> Fast reminders are on
+      <p className={css.remindersOn}>
+        Fast reminders are on
       </p>
     );
   }
   return (
     <Button type="button" variant="outline" size="sm" disabled={busy} onClick={() => void enable()}>
-      <BellRing className="mr-2 h-4 w-4" /> Remind me when fasts begin
+      Remind me when fasts begin
     </Button>
   );
 }
@@ -213,10 +214,9 @@ function KeepingTogether({ season }: { season: SeasonInstance }) {
         : `Be the first to keep the ${season.name} together.`;
 
   return (
-    <div className="mt-4">
-      <div className="flex flex-wrap items-center gap-2">
-        <Users aria-hidden className="h-4 w-4 shrink-0 text-accent" />
-        <p role="status" className="min-w-0 flex-1 text-sm">{line}</p>
+    <div className={css.together}>
+      <div className={css.togetherRow}>
+        <p role="status" className={css.togetherLine}>{line}</p>
         {kept ? null : (
           <Button type="button" size="sm" variant="outline" disabled={busy} onClick={() => void join()}>
             I'm keeping it
@@ -224,25 +224,25 @@ function KeepingTogether({ season }: { season: SeasonInstance }) {
         )}
       </div>
       {parish ? (
-        <Button type="button" variant="link" size="sm" className="h-auto min-h-11 px-0" onClick={() => void shareParish(parish)}>
+        <Button type="button" variant="link" size="sm" className={css.inlineAction} onClick={() => void shareParish(parish)}>
           Share the {parish.name} link
         </Button>
       ) : naming ? (
-        <form onSubmit={startParish} className="mt-2 flex flex-wrap gap-2">
+        <form onSubmit={startParish} className={css.parishForm}>
           <Input
             value={parishName}
             onChange={(event) => setParishName(event.target.value)}
             placeholder="Parish name, e.g. St Nicholas"
             aria-label="Parish name"
             maxLength={60}
-            className="min-w-0 flex-1"
+            className={css.parishInput}
           />
           <Button type="submit" size="sm" disabled={!parishName.trim()}>
             Make the link
           </Button>
         </form>
       ) : (
-        <Button type="button" variant="link" size="sm" className="h-auto min-h-11 px-0" onClick={() => setNaming(true)}>
+        <Button type="button" variant="link" size="sm" className={css.inlineAction} onClick={() => setNaming(true)}>
           Keep the fasts with your parish
         </Button>
       )}
@@ -254,12 +254,12 @@ function KeepingTogether({ season }: { season: SeasonInstance }) {
 // ("Christ is born!") is on the feast-greeting card, so it is not repeated here.
 function FastEnding({ season, kept }: { season: SeasonInstance; kept: number[] }) {
   return (
-    <Card className="py-5 sm:py-7" aria-labelledby="season-ending-title">
-      <h2 id="season-ending-title" className="text-3xl">
+    <Card className={cn(css.card, css.cardRoomy)} aria-labelledby="season-ending-title">
+      <h2 id="season-ending-title" className={css.title}>
         {FEAST_AFTER_FAST[season.id] ?? season.name}
       </h2>
-      <p className="mt-1 text-sm text-muted-foreground">The {season.name} is complete.</p>
-      <p className="mt-3 text-sm text-muted-foreground">
+      <p className={css.meta}>The {season.name} is complete.</p>
+      <p className={css.endNote}>
         The feast is for everyone, whatever the fast was.
       </p>
     </Card>
@@ -277,20 +277,20 @@ function readStore(): JourneyStore {
 
 function DayBody({ day }: { day: JourneyDay }) {
   return (
-    <div className="grid gap-4">
-      <p className="text-sm leading-relaxed text-foreground">{day.theme}</p>
+    <div className={css.dayBody}>
+      <p className={css.text}>{day.theme}</p>
       {day.prayer ? (
-        <figure className="border-l-2 border-border pl-4">
-          <blockquote className="scripture-text text-[1.05rem] text-foreground/95">{day.prayer.text}</blockquote>
-          <figcaption className="mt-2 text-xs font-semibold text-accent">{day.prayer.source}</figcaption>
+        <figure className={css.prayer}>
+          <blockquote className={cn("scripture-text", css.prayerText)}>{day.prayer.text}</blockquote>
+          <figcaption className={cn(css.accentLabel, css.prayerSource)}>{day.prayer.source}</figcaption>
         </figure>
       ) : null}
       <div>
-        <p className="text-xs font-semibold text-accent">Today's practice</p>
-        <p className="mt-1 text-sm leading-relaxed text-foreground/90">{day.practice}</p>
+        <p className={css.accentLabel}>Today's practice</p>
+        <p className={css.practice}>{day.practice}</p>
       </div>
       {day.link?.href.startsWith("/") ? (
-        <Link to={day.link.href} className="inline-flex w-fit items-center gap-1.5 text-sm font-semibold text-foreground underline decoration-border underline-offset-[3px] hover:decoration-foreground">
+        <Link to={day.link.href} className={cn(css.link, css.dayLink)}>
           {day.link.label}
         </Link>
       ) : day.link ? (
@@ -298,9 +298,9 @@ function DayBody({ day }: { day: JourneyDay }) {
           href={day.link.href}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex w-fit items-center gap-1.5 text-sm font-semibold text-foreground underline decoration-border underline-offset-[3px] hover:decoration-foreground"
+          className={cn(css.link, css.dayLink)}
         >
-          {day.link.label} <ExternalLink aria-hidden className="h-3.5 w-3.5" />
+          {day.link.label} <ExternalLink />
           <span className="sr-only"> (opens in a new tab)</span>
         </a>
       ) : null}
@@ -321,7 +321,7 @@ function JourneyList({
 }) {
   const [open, setOpen] = useState<number | null>(null);
   return (
-    <ol className="mt-3 grid max-h-[28rem] gap-1 overflow-y-auto pr-1">
+    <ol className={css.list}>
       {Array.from({ length: season.length }, (_, index) => {
         const day = journeyDay(season, index, calendar);
         const isToday = index === todayIndex;
@@ -332,18 +332,15 @@ function JourneyList({
               type="button"
               aria-expanded={expanded}
               onClick={() => setOpen(expanded ? null : index)}
-              className={cn(
-                "flex min-h-11 w-full items-center gap-3 rounded-md px-3 py-2 text-left text-sm transition-colors hover:bg-muted/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
-                isToday ? "bg-hover text-foreground" : "text-muted-foreground",
-              )}
+              className={cn(css.listDay, isToday && css.listDayToday)}
             >
-              <span className="w-16 shrink-0 text-xs tabular-nums">{format(addDays(season.start, index), "EEE d MMM")}</span>
-              <span className="min-w-0 flex-1 truncate">{day.title}</span>
-              {kept.includes(index) ? <Check aria-label="Kept" className="h-4 w-4 shrink-0 text-accent" /> : null}
-              <ChevronDown aria-hidden className={cn("h-4 w-4 shrink-0 transition-transform", expanded && "rotate-180")} />
+              <span className={css.listDate}>{format(addDays(season.start, index), "EEE d MMM")}</span>
+              <span className={css.listTitle}>{day.title}</span>
+              {kept.includes(index) ? <Check role="img" aria-hidden={false} aria-label="Kept" className={css.keptIcon} /> : null}
+              <ChevronDown className={cn(css.chevron, css.listChevron, expanded && css.chevronOpen)} />
             </button>
             {expanded ? (
-              <div className="px-3 pb-3 pt-2">
+              <div className={css.listBody}>
                 <DayBody day={day} />
               </div>
             ) : null}
@@ -377,10 +374,10 @@ export function SeasonJourneyCard({ today, calendar }: { today: Date; calendar: 
     }
 
     return (
-      <section className="px-1 py-7" aria-labelledby="season-journey-title">
-        <h2 id="season-journey-title" className="text-2xl sm:text-3xl">{day.title}</h2>
+      <section className={css.section} aria-labelledby="season-journey-title">
+        <h2 id="season-journey-title" className={css.title}>{day.title}</h2>
         {bodyOpen ? (
-          <div id="season-day-body" className="mt-4">
+          <div id="season-day-body" className={css.body}>
             <DayBody day={day} />
           </div>
         ) : (
@@ -390,26 +387,26 @@ export function SeasonJourneyCard({ today, calendar }: { today: Date; calendar: 
             aria-expanded={false}
             aria-controls="season-day-body"
             onClick={() => setBodyOpen(true)}
-            className="mt-2 inline-flex min-h-11 items-center gap-1 rounded-md text-sm font-semibold text-foreground underline decoration-border underline-offset-[3px] hover:decoration-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            className={cn(css.link, css.toggle, css.openBody)}
           >
-            Today&rsquo;s verse and practice <ChevronDown aria-hidden className="h-4 w-4" />
+            Today&rsquo;s verse and practice <ChevronDown className={css.chevron} />
           </button>
         )}
 
-        <div className="mt-5 flex flex-wrap items-center gap-3">
+        <div className={css.keptRow}>
           <Button
             type="button"
             variant="outline"
             aria-pressed={keptToday}
             onClick={toggleKept}
           >
-            <Check className="mr-2 h-4 w-4" /> {keptToday ? "Kept today" : "Mark today as kept"}
+            {keptToday ? "Kept today" : "Mark today as kept"}
           </Button>
-          {keptToday ? <span className="text-sm text-muted-foreground">Glory to God.</span> : null}
+          {keptToday ? <span className={css.meta}>Glory to God.</span> : null}
         </div>
 
-        <p className="mt-4 flex items-start gap-2 text-sm leading-relaxed text-foreground">
-          <Leaf className="mt-1 h-3.5 w-3.5 shrink-0" /> {season.fastingNote}
+        <p className={css.fastingNote}>
+          {season.fastingNote}
         </p>
 
         <KeepingTogether season={season} />
@@ -418,17 +415,17 @@ export function SeasonJourneyCard({ today, calendar }: { today: Date; calendar: 
           type="button"
           aria-expanded={showAll}
           onClick={() => setShowAll((open) => !open)}
-          className="mt-4 inline-flex min-h-11 items-center gap-1 rounded-md text-sm font-semibold text-foreground underline decoration-border underline-offset-[3px] hover:decoration-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          className={cn(css.link, css.toggle, css.seeAll)}
         >
-          See every day <ChevronDown className={cn("h-4 w-4 transition-transform", showAll && "rotate-180")} />
+          See every day <ChevronDown className={cn(css.chevron, showAll && css.chevronOpen)} />
         </button>
         {showAll ? (
           <>
-            <Link to={`/fasts/${season.id}`} className="mt-1 inline-flex min-h-11 items-center text-sm font-semibold text-foreground underline decoration-border underline-offset-[3px] hover:decoration-foreground">
+            <Link to={`/fasts/${season.id}`} className={cn(css.link, css.tapLink, css.about)}>
               About the {season.name}: dates and how it is kept
             </Link>
             <JourneyList season={season} calendar={calendar} todayIndex={index} kept={kept} />
-            <div className="mt-4 flex flex-wrap items-center gap-2 border-t pt-4">
+            <div className={css.shareRow}>
               <ShareSeasonButton season={season} />
               <FastRemindersButton today={today} calendar={calendar} />
             </div>
@@ -446,33 +443,33 @@ export function SeasonJourneyCard({ today, calendar }: { today: Date; calendar: 
     const { season, daysUntil } = upcoming;
     const firstDay = journeyDay(season, 0, calendar);
     return (
-      <Card className="py-5 sm:py-6" aria-labelledby="season-journey-title">
-        <h2 id="season-journey-title" className="text-2xl font-semibold tracking-tight">
+      <Card className={css.card} aria-labelledby="season-journey-title">
+        <h2 id="season-journey-title" className={cn(css.title, css.titleStrong)}>
           {season.name} begins {format(season.start, "EEEE, MMMM d")}
         </h2>
-        <p className="mt-1 text-sm text-muted-foreground">Coming up, {daysUntil === 1 ? "tomorrow" : `in ${daysUntil} days`}</p>
-        <p className="mt-2 text-sm leading-relaxed text-foreground">{season.summary}</p>
-        <div className="mt-3 flex flex-wrap items-center justify-between gap-3">
+        <p className={css.meta}>Coming up, {daysUntil === 1 ? "tomorrow" : `in ${daysUntil} days`}</p>
+        <p className={css.summary}>{season.summary}</p>
+        <div className={css.upcomingRow}>
           <button
             type="button"
             aria-expanded={showAll}
             onClick={() => setShowAll((open) => !open)}
-            className="inline-flex min-h-11 items-center gap-1 rounded-md text-sm font-semibold text-foreground underline decoration-border underline-offset-[3px] hover:decoration-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            className={cn(css.link, css.toggle)}
           >
-            Preview the days <ChevronDown className={cn("h-4 w-4 transition-transform", showAll && "rotate-180")} />
+            Preview the days <ChevronDown className={cn(css.chevron, showAll && css.chevronOpen)} />
           </button>
-          <div className="flex flex-wrap items-center gap-2">
+          <div className={css.upcomingActions}>
             <ShareSeasonButton season={season} />
             <FastRemindersButton today={today} calendar={calendar} />
           </div>
         </div>
         <KeepingTogether season={season} />
         {showAll ? (
-          <div className="mt-4 grid gap-4">
+          <div className={css.preview}>
             <div>
-              <h3 className="text-xl font-semibold">{firstDay.title}</h3>
-              <p className="mt-1 text-sm text-muted-foreground">Day 1</p>
-              <div className="mt-3">
+              <h3 className={css.firstDayTitle}>{firstDay.title}</h3>
+              <p className={css.meta}>Day 1</p>
+              <div className={css.firstDayBody}>
                 <DayBody day={firstDay} />
               </div>
             </div>

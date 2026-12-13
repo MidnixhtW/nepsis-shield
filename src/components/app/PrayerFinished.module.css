@@ -1,0 +1,128 @@
+.root {
+  display: flex;
+  min-height: 0;
+  flex: 1 1 0%;
+  flex-direction: column;
+}
+
+.scroll {
+  min-height: 0;
+  flex: 1 1 0%;
+  overflow-y: auto;
+}
+
+.body {
+  margin-inline: auto;
+  display: grid;
+  width: 100%;
+  max-width: 36rem;
+  justify-items: center;
+  padding: var(--space-6) var(--space-5);
+  text-align: center;
+}
+
+@media (min-width: 40rem) {
+  .body {
+    padding-block: 3.5rem;
+  }
+}
+
+.title {
+  font-size: var(--text-2xl);
+  line-height: 2.25rem;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+}
+
+.prayed {
+  margin-top: var(--space-3);
+  font-size: var(--text-base);
+  line-height: 1.65rem;
+  color: hsl(var(--muted-foreground));
+}
+
+.church {
+  margin-top: var(--space-6);
+  font-size: var(--text-lg);
+  line-height: var(--leading-body);
+}
+
+.word {
+  margin-top: 3.5rem;
+  width: 100%;
+}
+
+.wordLabel {
+  font-size: var(--text-sm);
+  line-height: 1.4rem;
+  font-weight: 600;
+  color: hsl(var(--foreground));
+}
+
+.saying {
+  margin-top: var(--space-3);
+  font-size: var(--text-base);
+  line-height: var(--leading-body);
+}
+
+.who {
+  margin-top: var(--space-2);
+  font-size: var(--text-sm);
+  line-height: 1.4rem;
+  color: hsl(var(--muted-foreground));
+}
+
+.saint {
+  margin-top: var(--space-6);
+  font-size: var(--text-sm);
+  line-height: 1.4rem;
+  color: hsl(var(--muted-foreground));
+}
+
+.saintName {
+  font-weight: 600;
+  color: hsl(var(--foreground));
+}
+
+.next {
+  margin-top: var(--space-3);
+  font-size: var(--text-sm);
+  line-height: 1.4rem;
+  color: hsl(var(--muted-foreground));
+}
+
+.footer {
+  flex-shrink: 0;
+  border-top: var(--hairline);
+  padding-top: var(--space-3);
+  padding-bottom: max(1rem, env(safe-area-inset-bottom));
+}
+
+.actions {
+  margin-inline: auto;
+  display: flex;
+  width: 100%;
+  max-width: 36rem;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding-inline: var(--space-5);
+}
+
+.readings {
+  height: 3rem;
+  border-color: hsl(var(--border));
+  padding-inline: var(--space-5);
+}
+
+.done {
+  height: 3rem;
+  flex: 1 1 0%;
+}
+
+@media (min-width: 40rem) {
+  .done {
+    flex: none;
+    padding-inline: var(--space-6);
+  }
+}

@@ -1,0 +1,212 @@
+.page {
+  min-height: 100dvh;
+  background: hsl(var(--background));
+  color: hsl(var(--foreground));
+}
+
+.header {
+  margin-inline: auto;
+  display: flex;
+  max-width: 72rem;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding-inline: var(--space-4);
+  padding-top: max(1rem, env(safe-area-inset-top));
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  border-radius: var(--radius);
+}
+
+.brandMark {
+  width: 2.25rem;
+  height: 2.25rem;
+  color: hsl(var(--foreground));
+}
+
+.brandName {
+  font-family: var(--font-heading);
+  letter-spacing: var(--heading-tracking);
+  font-size: var(--text-base);
+  line-height: 1.65rem;
+  font-weight: 600;
+}
+
+.startButton {
+  height: 3.5rem;
+  padding-inline: var(--space-6);
+  font-size: var(--text-base);
+  line-height: 1.65rem;
+  font-weight: 700;
+  color: hsl(var(--primary-foreground));
+}
+
+.hero {
+  margin-inline: auto;
+  max-width: 42rem;
+  padding-inline: var(--space-5);
+  padding-bottom: var(--space-6);
+  padding-top: var(--space-6);
+}
+
+.heroLive {
+  padding-top: var(--space-5);
+}
+
+.heroTitle {
+  text-wrap: balance;
+  font-size: var(--text-title);
+  line-height: 1.1;
+}
+
+.heroLead {
+  margin-top: var(--space-5);
+  font-size: var(--text-base);
+  line-height: var(--leading-body);
+  color: hsl(var(--foreground));
+}
+
+.readings {
+  margin-top: var(--space-4);
+  padding-inline: var(--space-1);
+  font-size: var(--text-base);
+  line-height: 1.65rem;
+  color: hsl(var(--foreground));
+}
+
+.about {
+  margin-inline: auto;
+  display: grid;
+  max-width: 72rem;
+  align-items: start;
+  column-gap: 4rem;
+  row-gap: var(--space-6);
+  padding: var(--space-6) var(--space-5);
+}
+
+.aboutTitle {
+  text-wrap: balance;
+  font-size: var(--text-xl);
+  line-height: var(--leading-tight);
+}
+
+.aboutText {
+  margin-top: var(--space-5);
+  font-size: var(--text-base);
+  line-height: 1.65rem;
+  color: hsl(var(--foreground));
+}
+
+.aboutText + .aboutText {
+  margin-top: var(--space-4);
+}
+
+.aboutAction {
+  margin-top: var(--space-6);
+}
+
+.excerpt {
+  border-top: 1px solid hsl(var(--border) / 0.6);
+  padding-top: var(--space-6);
+}
+
+.excerptLine {
+  margin-top: var(--space-3);
+  font-size: var(--text-lg);
+  line-height: 1.75rem;
+}
+
+.excerptRubric {
+  margin-top: var(--space-5);
+}
+
+.excerptPrayer {
+  margin-top: var(--space-2);
+  font-size: var(--text-base);
+  line-height: 1.65rem;
+  color: hsl(var(--foreground) / 0.9);
+}
+
+.footer {
+  border-top: 1px solid hsl(var(--border) / 0.5);
+}
+
+.footerNav {
+  margin-inline: auto;
+  display: flex;
+  max-width: 72rem;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: var(--space-5);
+  row-gap: var(--space-2);
+  padding: var(--space-6) var(--space-4);
+  font-size: var(--text-sm);
+  line-height: 1.4rem;
+  color: hsl(var(--muted-foreground));
+}
+
+@media (hover: hover) {
+  .footerLink:hover {
+    color: hsl(var(--foreground));
+  }
+}
+
+/* The dedication stands apart from the links, on its own line. */
+.dedication {
+  flex-basis: 100%;
+  margin-top: var(--space-6);
+  border-top: var(--hairline);
+  padding-top: var(--space-4);
+  text-align: center;
+  font-size: var(--text-xs);
+  line-height: 1.15rem;
+  letter-spacing: 0.08em;
+}
+
+@media (min-width: 40rem) {
+  .header {
+    padding-inline: var(--space-6);
+    padding-top: var(--space-5);
+  }
+
+  .hero {
+    padding-top: var(--space-6);
+  }
+
+  .heroLive {
+    padding-top: var(--space-6);
+  }
+
+  .about {
+    padding: 4rem var(--space-6);
+  }
+
+  .aboutTitle {
+    font-size: var(--text-2xl);
+  }
+
+  .excerptLine {
+    font-size: var(--text-lg);
+  }
+
+  .footerNav {
+    padding-inline: var(--space-6);
+  }
+}
+
+@media (min-width: 64rem) {
+  .about {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  .excerpt {
+    border-top: 0;
+    border-left: 1px solid hsl(var(--border) / 0.6);
+    padding-top: 0;
+    padding-left: 3rem;
+  }
+}
