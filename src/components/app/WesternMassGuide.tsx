@@ -26,7 +26,7 @@ export function WesternMassGuide() {
         href="https://www.orthodoxwest.com/"
         target="_blank"
         rel="noopener noreferrer"
-        className="inline-flex min-h-11 w-fit items-center gap-2 text-sm text-accent underline underline-offset-4"
+        className="inline-flex min-h-11 w-fit items-center gap-2 text-sm text-primary underline underline-offset-4 decoration-1 hover:decoration-2"
       >
         The Orthodox West, from the Antiochian Western Rite Vicariate <ExternalLink aria-hidden className="h-4 w-4" />
         <span className="sr-only"> (opens in a new tab)</span>

@@ -1,11 +1,10 @@
 import type { ReactNode } from "react";
 import { Link, NavLink } from "react-router";
 import { LOOK_AROUND_STATE } from "@/lib/appEvents";
-import { FileText } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { PageContainer } from "@/components/app/PageContainer";
-import { PremiumPageHeader } from "@/components/app/PremiumPageHeader";
+import { PageHead } from "@/components/app/PageHead";
 import { CONTACT_URL, OPERATOR_NAME, POLICIES_UPDATED, PUBLIC_SITE_URL } from "@/lib/publicSite";
 
 export type LegalDoc = "privacy" | "terms" | "cookies";
@@ -402,25 +401,22 @@ export default function Legal({ doc }: { doc: LegalDoc }) {
   const meta = DOCS[doc];
   return (
     <PageContainer width="compact">
-      <PremiumPageHeader
-        eyebrow={`Last updated ${POLICIES_UPDATED}`}
+      <PageHead
         title={meta.title}
-        description={meta.intro}
-        icon={<FileText className="h-5 w-5" />}
         actions={
-          <Button asChild variant="outline" className="premium-action">
+          <Button asChild variant="outline" size="sm">
             <Link to="/today" state={LOOK_AROUND_STATE}>Back to app</Link>
           </Button>
         }
       />
-      <nav aria-label="Policy pages" className="mx-1 mt-4 flex flex-wrap gap-2">
+      <nav aria-label="Policy pages" className="mx-1 flex flex-wrap gap-2">
         {(Object.keys(DOCS) as LegalDoc[]).map((key) => (
           <NavLink
             key={key}
             to={DOCS[key].path}
             className={({ isActive }) =>
               `rounded-full border px-3.5 py-1.5 text-sm font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
-                isActive ? "border-accent/60 bg-accent/10 text-foreground" : "border-border/60 text-muted-foreground hover:text-foreground"
+                isActive ? "border-foreground bg-hover text-foreground" : "border-border/60 text-muted-foreground hover:text-foreground"
               }`
             }
           >
@@ -428,14 +424,16 @@ export default function Legal({ doc }: { doc: LegalDoc }) {
           </NavLink>
         ))}
       </nav>
-      <Card className="mt-5 rounded-3xl border-border/60 bg-card p-5 shadow-sm sm:p-7">
+      <Card className="mt-5 py-5 sm:py-7">
         <div className="grid gap-7">
+          <p className="text-base leading-relaxed text-foreground">{meta.intro}</p>
           {CONTENT[doc].map((section) => (
             <section key={section.heading} className="grid gap-2.5 text-sm leading-relaxed text-muted-foreground">
               <h2 className="text-lg font-semibold tracking-tight text-foreground">{section.heading}</h2>
               {section.body}
             </section>
           ))}
+          <p className="text-sm text-muted-foreground">Last updated {POLICIES_UPDATED}.</p>
         </div>
       </Card>
     </PageContainer>

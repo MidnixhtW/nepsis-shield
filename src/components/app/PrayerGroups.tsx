@@ -34,7 +34,7 @@ import {
   type GroupView,
   type SavedGroup,
 } from "@/lib/prayerGroups";
-import { showError, showSuccess } from "@/utils/toast";
+import { toast } from "sonner";
 
 const MAX_REQUEST = 280;
 
@@ -61,9 +61,9 @@ async function shareInvite(group: { id: string; name: string }) {
       return;
     }
     await navigator.clipboard.writeText(`${text} ${url}`);
-    showSuccess("Invite link copied. Send it to the people you want to pray with.");
+    toast.success("Invite link copied. Send it to the people you want to pray with.");
   } catch (error) {
-    if ((error as Error)?.name !== "AbortError") showError("Couldn't share the invite right now.");
+    if ((error as Error)?.name !== "AbortError") toast.error("Couldn't share the invite right now.");
   }
 }
 
@@ -118,10 +118,8 @@ export function PrayerGroups() {
 
   return (
     <div className="grid gap-4">
-      <Card className="rounded-3xl border p-5 sm:p-6">
-        <p className="text-xs font-semibold text-accent">Prayer groups</p>
-        <h2 className="mt-1 text-2xl font-semibold tracking-tight">Carry one another's burdens.</h2>
-        <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+      <Card className="py-5 sm:py-6">
+        <p className="text-sm leading-relaxed text-muted-foreground">
           Make a small group for your family, parish, unit or friends. Share prayer requests, and see who has prayed today. There are no accounts and no feed.
         </p>
       </Card>
@@ -129,10 +127,10 @@ export function PrayerGroups() {
       {groups.length ? (
         <div className="grid gap-3 sm:grid-cols-2">
           {groups.map((group) => (
-            <Card key={group.id} className="flex flex-col rounded-3xl border p-5">
+            <Card key={group.id} className="flex flex-col py-5">
               <h3 className="text-lg font-semibold tracking-tight">{group.name}</h3>
               <p className="mt-1 text-sm text-muted-foreground">You pray here as {group.memberName}{group.adminKey ? ", you started this group" : ""}</p>
-              <Button type="button" variant="outline" className="mt-4 w-fit rounded-full" onClick={() => setParam("group", group.id)}>
+              <Button type="button" variant="outline" className="mt-4 w-fit" onClick={() => setParam("group", group.id)}>
                 <Users className="mr-2 h-4 w-4" /> Open {group.name}
               </Button>
             </Card>
@@ -158,17 +156,17 @@ function CreateGroup({ onCreated }: { onCreated: (group: SavedGroup) => void }) 
     setBusy(true);
     try {
       const group = await createGroup(name, memberName);
-      showSuccess("Group created. Share the invite link to bring others in.");
+      toast.success("Group created. Share the invite link to bring others in.");
       onCreated(group);
     } catch (error) {
-      showError(errorText(error));
+      toast.error(errorText(error));
     } finally {
       setBusy(false);
     }
   }
 
   return (
-    <Card className="rounded-3xl border p-5 sm:p-6">
+    <Card className="py-5 sm:py-6">
       <h3 className="text-lg font-semibold tracking-tight">Start a group</h3>
       <form className="mt-3 grid gap-3 sm:grid-cols-2" onSubmit={(event) => void submit(event)}>
         <div className="grid gap-1.5">
@@ -180,7 +178,7 @@ function CreateGroup({ onCreated }: { onCreated: (group: SavedGroup) => void }) 
           <Input id="group-member-name" value={memberName} maxLength={40} required autoComplete="given-name" onChange={(event) => setMemberName(event.target.value)} />
         </div>
         <ConsentCheck id="group-create-consent" checked={agreed} onChange={setAgreed} />
-        <Button type="submit" className="w-fit rounded-full" disabled={busy || !name.trim() || !memberName.trim() || !agreed}>
+        <Button type="submit" className="w-fit" disabled={busy || !name.trim() || !memberName.trim() || !agreed}>
           <Plus className="mr-2 h-4 w-4" /> Create group
         </Button>
       </form>
@@ -199,20 +197,19 @@ function JoinGroup({ id, onJoined, onCancel }: { id: string; onJoined: (id: stri
     setBusy(true);
     try {
       const group = await joinGroup(id, memberName);
-      showSuccess(`You joined ${group.name}.`);
+      toast.success(`You joined ${group.name}.`);
       onJoined(group.id);
     } catch (error) {
-      showError(errorText(error));
+      toast.error(errorText(error));
     } finally {
       setBusy(false);
     }
   }
 
   return (
-    <Card className="grid gap-4 rounded-3xl border p-5 sm:p-6">
+    <Card className="grid gap-4 py-5 sm:py-6">
       <div>
-        <p className="text-xs font-semibold text-accent">Invitation</p>
-        <h2 className="mt-1 text-2xl font-semibold tracking-tight">Join a prayer group</h2>
+        <h2 className="text-2xl font-semibold tracking-tight">Join a prayer group</h2>
         <p className="mt-2 text-sm leading-relaxed text-muted-foreground">Someone invited you to pray with them. Choose the first name the group will see.</p>
       </div>
       <form className="grid gap-3" onSubmit={(event) => void submit(event)}>
@@ -222,8 +219,8 @@ function JoinGroup({ id, onJoined, onCancel }: { id: string; onJoined: (id: stri
         </div>
         <ConsentCheck id="group-join-consent" checked={agreed} onChange={setAgreed} />
         <div className="flex flex-wrap gap-2">
-          <Button type="submit" className="rounded-full" disabled={busy || !memberName.trim() || !agreed}>Join group</Button>
-          <Button type="button" variant="ghost" className="rounded-full" onClick={onCancel}>Not now</Button>
+          <Button type="submit" disabled={busy || !memberName.trim() || !agreed}>Join group</Button>
+          <Button type="button" variant="ghost" onClick={onCancel}>Not now</Button>
         </div>
       </form>
       <PrivacyNote />
@@ -254,10 +251,10 @@ function GroupDetail({ group, onBack }: { group: SavedGroup; onBack: () => void 
     setBusy(true);
     try {
       await action();
-      if (success) showSuccess(success);
+      if (success) toast.success(success);
       await load();
     } catch (error) {
-      showError(errorText(error));
+      toast.error(errorText(error));
     } finally {
       setBusy(false);
     }
@@ -274,10 +271,10 @@ function GroupDetail({ group, onBack }: { group: SavedGroup; onBack: () => void 
     setBusy(true);
     try {
       await closeGroup(group);
-      showSuccess("Group closed.");
+      toast.success("Group closed.");
       onBack();
     } catch (error) {
-      showError(errorText(error));
+      toast.error(errorText(error));
       setBusy(false);
     }
   }
@@ -285,13 +282,12 @@ function GroupDetail({ group, onBack }: { group: SavedGroup; onBack: () => void 
   return (
     <article className="grid gap-4" aria-labelledby="group-title">
       <div>
-        <Button type="button" variant="ghost" size="sm" className="rounded-full" onClick={onBack}>
+        <Button type="button" variant="ghost" size="sm" onClick={onBack}>
           <ArrowLeft className="mr-2 h-4 w-4" /> All groups
         </Button>
       </div>
-      <Card className="rounded-3xl border p-5 sm:p-6">
-        <p className="text-xs font-semibold text-accent">Prayer group</p>
-        <h2 id="group-title" className="mt-1 text-2xl font-semibold tracking-tight">{view?.name ?? group.name}</h2>
+      <Card className="py-5 sm:py-6">
+        <h2 id="group-title" className="text-2xl font-semibold tracking-tight">{view?.name ?? group.name}</h2>
         <p className="mt-1 text-sm text-muted-foreground">You pray here as {group.memberName}.</p>
         {problem ? <p className="mt-3 text-sm text-destructive" role="alert">{problem}</p> : null}
         {view ? (
@@ -299,7 +295,7 @@ function GroupDetail({ group, onBack }: { group: SavedGroup; onBack: () => void 
             <div className="flex flex-wrap items-center gap-2">
               <Button
                 type="button"
-                className="rounded-full"
+               
                 disabled={busy || view.youPrayedToday}
                 aria-pressed={view.youPrayedToday}
                 onClick={() => void run(() => markPrayed(group), "Thank you. The group can see you prayed today.")}
@@ -307,7 +303,7 @@ function GroupDetail({ group, onBack }: { group: SavedGroup; onBack: () => void 
                 {view.youPrayedToday ? <Check className="mr-2 h-4 w-4" /> : <HandHeart className="mr-2 h-4 w-4" />}
                 {view.youPrayedToday ? "You prayed today" : "I prayed for the group today"}
               </Button>
-              <Button type="button" variant="outline" className="rounded-full" onClick={() => void shareInvite(view)}>
+              <Button type="button" variant="outline" onClick={() => void shareInvite(view)}>
                 <Share2 className="mr-2 h-4 w-4" /> Invite
               </Button>
             </div>
@@ -321,27 +317,27 @@ function GroupDetail({ group, onBack }: { group: SavedGroup; onBack: () => void 
       </Card>
 
       {view ? (
-        <Card className="rounded-3xl border p-5 sm:p-6">
+        <Card className="py-5 sm:py-6">
           <h3 className="text-lg font-semibold tracking-tight">Prayer requests</h3>
           <form className="mt-3 grid gap-2" onSubmit={(event) => void submit(event)}>
             <Label htmlFor="group-request">Ask the group to pray</Label>
             <Textarea id="group-request" value={text} maxLength={MAX_REQUEST} rows={3} placeholder="For my father, who is in the hospital" onChange={(event) => setText(event.target.value)} />
             <div className="flex items-center justify-between gap-2">
               <span className="text-xs text-muted-foreground">{text.length}/{MAX_REQUEST}</span>
-              <Button type="submit" size="sm" className="rounded-full" disabled={busy || !text.trim()}>Share request</Button>
+              <Button type="submit" size="sm" disabled={busy || !text.trim()}>Share request</Button>
             </div>
           </form>
           {view.intentions.length ? (
             <ul className="mt-4 grid gap-3">
               {view.intentions.map((item) => (
-                <li key={item.id} className="rounded-2xl border border-border/60 bg-background/45 p-4">
+                <li key={item.id} className="rounded-lg border border-border/60 bg-background/45 p-4">
                   <p className="scripture-text leading-relaxed">{item.text}</p>
                   <div className="mt-2 flex items-center justify-between gap-2">
                     <span className="text-xs font-semibold text-muted-foreground">
                       {item.by}, {new Date(item.created).toLocaleDateString(undefined, { month: "short", day: "numeric" })}
                     </span>
                     {item.mine || group.adminKey ? (
-                      <Button type="button" variant="ghost" size="sm" className="rounded-full" aria-label={`Remove the request from ${item.by}`} onClick={() => void run(() => removeRequest(group, item.id), "Request removed.")}>
+                      <Button type="button" variant="ghost" size="sm" aria-label={`Remove the request from ${item.by}`} onClick={() => void run(() => removeRequest(group, item.id), "Request removed.")}>
                         <Trash2 className="h-4 w-4" />
                       </Button>
                     ) : null}
@@ -356,13 +352,13 @@ function GroupDetail({ group, onBack }: { group: SavedGroup; onBack: () => void 
       ) : null}
 
       <div className="flex flex-wrap gap-2">
-        <Button type="button" variant="ghost" size="sm" className="rounded-full" onClick={() => { forgetGroup(group.id); onBack(); }}>
+        <Button type="button" variant="ghost" size="sm" onClick={() => { forgetGroup(group.id); onBack(); }}>
           Leave this group on this device
         </Button>
         {group.adminKey ? (
           <AlertDialog>
             <AlertDialogTrigger asChild>
-              <Button type="button" variant="ghost" size="sm" className="rounded-full text-destructive">Close the group for everyone</Button>
+              <Button type="button" variant="ghost" size="sm" className="text-destructive">Close the group for everyone</Button>
             </AlertDialogTrigger>
             <AlertDialogContent>
               <AlertDialogHeader>

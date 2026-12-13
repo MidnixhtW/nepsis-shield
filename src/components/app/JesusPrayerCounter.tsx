@@ -151,16 +151,16 @@ export function JesusPrayerCounter() {
 
   return (
     <div className="grid gap-4">
-      <Card className="rounded-3xl border-border/60 bg-card p-5 shadow-sm">
+      <Card className="py-5">
         {/* The page's own title is above (Jesus Prayer); here only the rule, then the rope, then the prayer itself. */}
         <div className="flex items-start justify-end gap-3">
           <Dialog open={ruleOpen} onOpenChange={setRuleOpen}>
             <DialogTrigger asChild>
-              <Button variant="outline" size="sm" className="rounded-2xl border-border/60">
+              <Button variant="outline" size="sm" className="border-border/60">
                 <Target className="mr-2 h-4 w-4" /> Rule
               </Button>
             </DialogTrigger>
-            <DialogContent className="rounded-3xl">
+            <DialogContent className="rounded-lg">
               <DialogHeader>
                 <DialogTitle>Your daily rule</DialogTitle>
                 <DialogDescription>
@@ -173,10 +173,10 @@ export function JesusPrayerCounter() {
                   value={goalDraft}
                   onChange={(e) => setGoalDraft(e.target.value)}
                   inputMode="numeric"
-                  className="h-11 rounded-2xl"
+                  className="h-11 rounded-lg"
                 />
                 <Button
-                  className="rounded-2xl"
+                 
                   onClick={() => {
                     const g = Math.max(1, Math.min(10000, Number(goalDraft) || 100));
                     setGoal(g);
@@ -227,14 +227,14 @@ export function JesusPrayerCounter() {
             <Button
               onClick={() => setCount((c) => Math.max(0, c - 1))}
               variant="outline"
-              className="h-12 rounded-2xl border-border/60"
+              className="h-12 rounded-lg border-border/60"
             >
               <Minus className="mr-2 h-4 w-4" /> -1
             </Button>
             <Button
               onClick={knot}
               disabled={waiting}
-              className="h-12 rounded-2xl bg-primary text-primary-foreground hover:bg-primary/90"
+              className="h-12 bg-primary text-primary-foreground hover:bg-primary/90"
             >
               <Plus className="mr-2 h-4 w-4" /> +1
             </Button>
@@ -244,7 +244,7 @@ export function JesusPrayerCounter() {
             <Button
               type="button"
               variant="outline"
-              className="h-12 rounded-2xl border-border/60"
+              className="h-12 border-border/60"
               onClick={() => setDark(true)}
             >
               <Moon aria-hidden className="mr-2 h-4 w-4" /> Pray in the dark
@@ -254,7 +254,7 @@ export function JesusPrayerCounter() {
                 <Button
                   type="button"
                   variant="ghost"
-                  className="h-12 rounded-2xl text-muted-foreground hover:text-foreground"
+                  className="h-12 text-muted-foreground hover:text-foreground"
                 >
                   <Settings2 aria-hidden className="mr-2 h-4 w-4" /> Rope settings
                 </Button>
@@ -287,7 +287,7 @@ export function JesusPrayerCounter() {
                         <ToggleGroupItem
                           key={option}
                           value={String(option)}
-                          className="h-8 rounded-full border border-border/60 px-3 text-xs data-[state=on]:border-primary/30 data-[state=on]:bg-primary/10"
+                          className="h-8 rounded-lg border border-border/60 px-3 text-xs data-[state=on]:border-foreground data-[state=on]:bg-hover"
                         >
                           {option}
                         </ToggleGroupItem>
@@ -349,7 +349,7 @@ export function JesusPrayerCounter() {
                         <Button
                           type="button"
                           variant="outline"
-                          className="rounded-2xl border-border/60"
+                          className="border-border/60"
                           onClick={() => {
                             clearStoredByPrefix("jesus_prayer_count:");
                             removeStoredItem(goalKey());
@@ -367,7 +367,7 @@ export function JesusPrayerCounter() {
                     <Button
                       onClick={() => setCount((c) => Math.max(0, c - 10))}
                       variant="outline"
-                      className="h-12 rounded-2xl border-border/60"
+                      className="h-12 rounded-lg border-border/60"
                     >
                       -10
                     </Button>
@@ -378,7 +378,7 @@ export function JesusPrayerCounter() {
                         setCount((c) => c + 10);
                       }}
                       variant="outline"
-                      className="h-12 rounded-2xl border-border/60"
+                      className="h-12 rounded-lg border-border/60"
                     >
                       +10
                     </Button>
@@ -386,7 +386,7 @@ export function JesusPrayerCounter() {
                   <Button
                     onClick={() => setCount(0)}
                     variant="ghost"
-                    className="h-11 rounded-2xl text-muted-foreground hover:text-foreground"
+                    className="h-11 rounded-lg text-muted-foreground hover:text-foreground"
                   >
                     <RotateCcw className="mr-2 h-4 w-4" /> Reset for today
                   </Button>
@@ -395,7 +395,7 @@ export function JesusPrayerCounter() {
                     href="https://www.oca.org/orthodoxy/the-orthodox-faith/spirituality/prayer-fasting-and-almsgiving/the-jesus-prayer"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex min-h-11 items-center text-sm text-accent underline underline-offset-4"
+                    className="inline-flex min-h-11 items-center text-sm text-primary underline underline-offset-4 decoration-1 hover:decoration-2"
                   >
                     About the Jesus Prayer<span className="sr-only"> (opens in a new tab)</span>
                   </a>

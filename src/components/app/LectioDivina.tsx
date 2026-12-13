@@ -17,7 +17,7 @@ const STEPS = [
   { name: "Read", latin: "Lectio", line: "Read the passage slowly, twice. Aloud if you can. Listen for the word or phrase that stops you." },
   { name: "Reflect", latin: "Meditatio", line: "Stay with that word. Say it over quietly. Why this word, today? What is God showing you through it?" },
   { name: "Pray", latin: "Oratio", line: "Answer Him. Thank, confess, or ask, in your own words, about what the word showed you." },
-  { name: "Rest", latin: "Contemplatio", line: "Stop speaking. Rest in God's presence for a minute or two. When thoughts come, return gently to the word." },
+  { name: "Rest", latin: "Contemplatio", line: "Stop speaking. Rest in God's presence for a minute or two. When thoughts come, return to the word." },
 ];
 
 const REST_SECONDS = 120;
@@ -65,7 +65,7 @@ export function LectioDivina() {
 
   return (
     <div className="grid gap-4">
-      <Card className="rounded-3xl border-primary/25 bg-gradient-to-br from-primary/10 via-card to-card p-5 shadow-sm">
+      <Card className="py-5">
         <div className="flex items-start gap-3">
           <Info aria-hidden className="mt-0.5 h-5 w-5 shrink-0 text-primary" />
           <p className="text-sm leading-relaxed text-muted-foreground">
@@ -76,7 +76,7 @@ export function LectioDivina() {
         </div>
       </Card>
 
-      <Card className="rounded-3xl p-5 sm:p-6">
+      <Card className="py-5 sm:py-6">
         <Progress value={((done ? STEPS.length : step + 1) / STEPS.length) * 100} aria-label={done ? "Lectio Divina complete" : `Step ${step + 1} of ${STEPS.length}`} className="h-1.5" />
 
         {done ? (
@@ -85,26 +85,26 @@ export function LectioDivina() {
             <p className="scripture-text mx-auto mt-4 max-w-md text-lg leading-relaxed">
               Take the word or phrase into the day. Return to it when you wait, drive, or stand watch.
             </p>
-            <Button type="button" variant="outline" className="mt-6 rounded-2xl" onClick={() => go(0)}>
+            <Button type="button" variant="outline" className="mt-6" onClick={() => go(0)}>
               <RotateCcw aria-hidden className="mr-2 h-4 w-4" /> Begin again
             </Button>
           </div>
         ) : (
           <div className="mt-5">
-            <p className="text-sm font-semibold text-muted-foreground">
+            <h2 ref={headingRef} tabIndex={-1} className="text-3xl focus:outline-none">{current.name}</h2>
+            <p className="mt-1 text-sm text-muted-foreground">
               Step {step + 1} of {STEPS.length}, <span lang="la">{current.latin}</span>
             </p>
-            <h2 ref={headingRef} tabIndex={-1} className="mt-1 text-3xl focus:outline-none">{current.name}</h2>
             <p className="mt-2 text-base leading-relaxed text-foreground/90">{current.line}</p>
 
-            <figure className="mt-5 rounded-2xl border border-border/60 bg-muted/20 p-4">
+            <figure className="mt-5 rounded-lg border border-border/60 bg-muted/20 p-4">
               <figcaption className="text-sm font-semibold text-muted-foreground">{reference}</figcaption>
               <blockquote className="scripture-text mt-2 max-h-[45vh] overflow-y-auto text-lg leading-relaxed">{text}</blockquote>
             </figure>
 
             {step === 3 ? (
               <div className="mt-5 flex flex-wrap items-center gap-3">
-                <Button type="button" variant="outline" className="rounded-2xl" onClick={() => setResting((value) => !value)}>
+                <Button type="button" variant="outline" onClick={() => setResting((value) => !value)}>
                   {resting ? "Pause" : left === REST_SECONDS ? "Start two minutes of rest" : "Continue resting"}
                 </Button>
                 <span role="timer" aria-live="off" className="text-lg font-semibold tabular-nums">{clock}</span>
@@ -115,10 +115,10 @@ export function LectioDivina() {
 
         {!done ? (
           <div className="mt-6 flex items-center justify-between gap-3">
-            <Button type="button" variant="outline" className="h-12 rounded-2xl px-5" disabled={step === 0} onClick={() => go(step - 1)}>
+            <Button type="button" variant="outline" className="h-12 px-5" disabled={step === 0} onClick={() => go(step - 1)}>
               <ChevronLeft aria-hidden className="mr-1 h-4 w-4" /> Back
             </Button>
-            <Button type="button" className="h-12 flex-1 rounded-2xl sm:flex-none sm:px-10" onClick={() => go(step + 1)}>
+            <Button type="button" className="h-12 flex-1 sm:flex-none sm:px-10" onClick={() => go(step + 1)}>
               {step === STEPS.length - 1 ? "Finish" : "Next"} <ChevronRight aria-hidden className="ml-1 h-4 w-4" />
             </Button>
           </div>

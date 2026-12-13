@@ -26,7 +26,7 @@ function defaultRule() {
 
 function RuleRow({ icon, label, body }: { icon: React.ReactNode; label: string; body: string }) {
   return (
-    <div className="rounded-3xl bg-background/45 p-4 shadow-[inset_0_1px_0_hsl(42_92%_58%/0.10)]">
+    <div className="rounded-lg bg-background/45 p-4">
       <div className="flex items-center gap-2 text-primary">
         {icon}
         <p className="text-xs font-semibold">{label}</p>
@@ -82,7 +82,7 @@ export function RuleOfVigilanceCard({
 
   if (compact && !expanded) {
     return (
-      <Card className="flex flex-wrap items-center gap-3 rounded-[1.5rem] border p-4 sm:p-5">
+      <Card className="flex flex-wrap items-center gap-3 py-4 sm:py-5">
         <Compass className="h-5 w-5 shrink-0 text-accent" />
         <p className="min-w-0 flex-1 text-sm">
           <span className="text-muted-foreground">Your prayer plan: </span>
@@ -90,7 +90,7 @@ export function RuleOfVigilanceCard({
           <span className="text-muted-foreground">, {rule.variantLabel}</span>
         </p>
         {/* Pray now above already begins the prayers, so this line only opens the rule. */}
-        <Button type="button" variant="outline" size="sm" className="rounded-full" aria-expanded={false} onClick={() => setExpanded(true)}>
+        <Button type="button" variant="outline" size="sm" aria-expanded={false} onClick={() => setExpanded(true)}>
           Show rule
         </Button>
       </Card>
@@ -98,18 +98,16 @@ export function RuleOfVigilanceCard({
   }
 
   return (
-    <Card className="candlelight-card rounded-[2rem] border p-5 sm:p-7">
+    <Card className="py-5 sm:py-7">
       <div className="grid gap-6 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:items-start">
         <div className="min-w-0">
-          <div className="inline-flex items-center rounded-full border border-primary/25 bg-primary/10 px-3 py-1 text-xs font-semibold text-primary">
-            <Compass className="mr-1.5 h-3.5 w-3.5" /> Daily prayer plan
-          </div>
-          <h2 className="mt-4 text-3xl font-semibold tracking-tight sm:text-4xl">{rule.title}</h2>
+          <h2 className="font-display text-3xl leading-tight">Daily prayer plan</h2>
+          <p className="mt-1 text-sm text-muted-foreground">{rule.title}</p>
           <button
             type="button"
             aria-expanded={choosingVersion}
             onClick={() => setChoosingVersion((open) => !open)}
-            className="mt-2 inline-flex items-center gap-1 rounded-md text-sm font-semibold text-accent hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            className="mt-2 inline-flex items-center gap-1 rounded-md text-sm font-semibold text-primary underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring decoration-1 hover:decoration-2"
           >
             Change version ({rule.variantLabel})
             <ChevronDown className={"h-4 w-4 transition-transform " + (choosingVersion ? "rotate-180" : "")} />
@@ -119,11 +117,11 @@ export function RuleOfVigilanceCard({
           ) : null}
           <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{rule.pastoralNote}</p>
           {onNavigate ? (
-            <Button type="button" className="mt-6 h-12 rounded-full px-6 font-bold text-primary-foreground" onClick={begin}>
+            <Button type="button" className="mt-6 h-12 px-6 font-bold text-primary-foreground" onClick={begin}>
               {rule.primaryAction}
             </Button>
           ) : (
-            <div className="mt-6 inline-flex min-h-12 items-center rounded-full border border-dashed border-border/70 bg-muted/30 px-6 text-sm font-semibold text-muted-foreground">
+            <div className="mt-6 inline-flex min-h-12 items-center rounded-lg border border-dashed border-border/70 bg-muted/30 px-6 text-sm font-semibold text-muted-foreground">
               {rule.primaryAction}
             </div>
           )}

@@ -2,7 +2,7 @@ import { expect, test } from "./fixtures";
 
 test("Services lists the Church's prayers and opens one to pray", async ({ page }) => {
   await page.goto("/pray?tab=services");
-  await expect(page.getByRole("heading", { name: "Pray with the whole Church." })).toBeVisible();
+  await expect(page.getByRole("heading", { level: 1, name: "Services" })).toBeVisible();
   for (const title of ["Small Compline", "The Hours", "Akathist to the Theotokos", "The Three Canons", "Panikhida", "Canon for the Fallen in Battle"]) {
     await expect(page.getByRole("heading", { name: title, exact: true })).toBeVisible();
   }

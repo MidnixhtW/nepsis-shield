@@ -59,7 +59,7 @@ const after: Array<{ title: string; lines: string[] }> = [
 
 function PrayerSection({ id, title, hint, prayers }: { id: string; title: string; hint: string; prayers: typeof before }) {
   return (
-    <Card className="rounded-3xl border-border/60 bg-card p-5 shadow-sm">
+    <Card className="py-5">
       <h3 className="text-lg font-semibold tracking-tight">{title}</h3>
       <p className="mt-1 text-sm text-muted-foreground">{hint}</p>
       <Accordion type="multiple" defaultValue={[`${id}-0`]} className="mt-3">
@@ -85,7 +85,7 @@ export function CommunionPrep() {
 
   return (
     <div className="grid gap-4 sm:gap-5">
-      <Card className="rounded-3xl border-border/60 bg-card p-5 shadow-sm">
+      <Card className="py-5">
         <h2 className="text-xl font-semibold tracking-tight">Preparing for Holy Communion</h2>
         <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
           We do not come because we are worthy, but because Christ calls us to be healed. Practice differs between parishes and jurisdictions, so follow your priest's guidance above anything here.
@@ -99,7 +99,7 @@ export function CommunionPrep() {
                   type="button"
                   aria-pressed={checked}
                   onClick={() => setDone((current) => (checked ? current.filter((value) => value !== index) : [...current, index]))}
-                  className="flex w-full items-start gap-3 rounded-2xl border border-border/60 bg-background/40 px-4 py-3 text-left text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                  className="flex w-full items-start gap-3 rounded-lg border border-border/60 bg-background/40 px-4 py-3 text-left text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                 >
                   <span
                     className={cn(

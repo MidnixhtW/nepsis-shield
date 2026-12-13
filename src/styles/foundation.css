@@ -1,13 +1,4 @@
-/* Foundation: page basics, resets, accessibility modes and the page-enter motion. */
-body {
-  background-color: #071008;
-  color: #dce8da;
-  font-family: 'Atkinson Hyperlegible Next Variable', ui-sans-serif, system-ui, sans-serif;
-  -webkit-tap-highlight-color: transparent;
-}
-
-/* The app reads like a prayer book: headings in Alegreya, controls in Atkinson Hyperlegible Next. Service roles (<html data-role>) keep
-   the field-manual voice, condensed Barlow, which suits the duty tools. */
+/* Foundation: page basics, resets, accessibility modes and the page-enter motion. Colours come from brand.css. */
 :root {
   --font-heading: "Alegreya Variable", Georgia, "Times New Roman", serif;
   --heading-weight: 600;
@@ -15,48 +6,35 @@ body {
   --font-ui: "Atkinson Hyperlegible Next Variable", ui-sans-serif, system-ui, sans-serif;
 }
 
-html[data-role] {
-  --font-heading: "Barlow Condensed", "Arial Narrow", ui-sans-serif, sans-serif;
-  --heading-weight: 700;
-  --heading-tracking: 0.015em;
-  --font-ui: "Barlow Condensed", "Arial Narrow", ui-sans-serif, sans-serif;
+body {
+  font-family: var(--font-ui);
+  line-height: 1.55;
+  letter-spacing: 0.006em;
+  -webkit-tap-highlight-color: transparent;
 }
 
-h1, h2, h3, .font-display {
+h1, h2, h3, h4, .font-display {
   font-family: var(--font-heading);
   font-weight: var(--heading-weight);
   letter-spacing: var(--heading-tracking);
 }
 
-/* The radar and scanlines belong to the field manual, so they show only in a service role. */
-html:not([data-role]) .tactical-radar-field {
-  display: none;
-}
-
-.candle-glow {
-  box-shadow: 0 0 40px -8px rgba(105, 235, 82, 0.16);
-}
-
-.orthodox-container {
-
-  border: 1px solid rgba(105, 235, 82, 0.34);
-  padding: 20px;
-  box-shadow: inset 3px 0 0 rgba(105, 235, 82, 0.42);
-  background-color: rgba(7, 16, 8, 0.92);
+:where(button, [role="button"], nav) {
+  font-family: var(--font-ui);
 }
 
 ::-webkit-scrollbar {
   width: 6px;
 }
 ::-webkit-scrollbar-track {
-  background: #050b06;
+  background: hsl(var(--background));
 }
 ::-webkit-scrollbar-thumb {
-  background: #28572b;
+  background: hsl(var(--border));
   border-radius: 2px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #397c3d;
+  background: hsl(var(--input));
 }
 
 @layer base {
@@ -71,8 +49,10 @@ html:not([data-role]) .tactical-radar-field {
     overflow-x: hidden;
   }
 
+  /* index.html paints the boot screen dark; the page colour must win once the styles load, or Day shows dark below short pages. */
   html {
     scroll-behavior: smooth;
+    background-color: hsl(var(--background));
   }
 
   #root {
@@ -103,31 +83,29 @@ html:not([data-role]) .tactical-radar-field {
 
   :where(a, button, input, textarea, select, [role="button"], [data-state]) {
     transition-property: color, background-color, border-color, opacity, box-shadow;
+    transition-duration: 120ms;
+    transition-timing-function: cubic-bezier(0.2, 0, 0, 1);
+  }
+
+  ::selection {
+    background: hsl(var(--primary) / 0.28);
+    color: hsl(var(--foreground));
   }
 
   body {
     @apply bg-background text-foreground;
-    background-attachment: fixed;
-
     text-rendering: optimizeLegibility;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
 
+  /* Any CSS beats the stroke-width attribute lucide writes, so icons sit with the serif; :where lets a stroke-* class still win. */
+  :where(svg.lucide) {
+    stroke-width: 1.5;
+  }
+
   html.a11y-large-text {
     font-size: 18px;
-  }
-
-  html.a11y-high-contrast:not(.dark):not(.red-dark) {
-    --background: 0 0% 100%;
-    --foreground: 0 0% 5%;
-    --card: 0 0% 100%;
-    --muted-foreground: 0 0% 22%;
-    --border: 0 0% 36%;
-  }
-
-  html.a11y-high-contrast body {
-    background-image: none !important;
   }
 
   html.a11y-high-contrast :focus-visible {

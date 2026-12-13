@@ -11,13 +11,13 @@ const Progress = React.forwardRef<
     ref={ref}
     value={value}
     className={cn(
-      "relative h-4 w-full overflow-hidden rounded-full bg-secondary",
+      "relative h-1 w-full overflow-hidden rounded-none bg-muted",
       className,
     )}
     {...props}
   >
     <ProgressPrimitive.Indicator
-      className="h-full w-full flex-1 bg-primary transition-transform"
+      className="h-full w-full flex-1 bg-foreground transition-transform motion-reduce:transition-none"
       style={{ transform: `translateX(-${100 - (value || 0)}%)` }}
     />
   </ProgressPrimitive.Root>

@@ -12,12 +12,13 @@ import {
   Landmark,
   ListChecks,
   MessageCircleQuestion,
-  Sparkles,
   UsersRound,
 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
+import { useSettings } from "@/hooks/useSettings";
+import { getTradition, isEasternCatholic } from "@/lib/tradition";
 import { Separator } from "@/components/ui/separator";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 
@@ -35,9 +36,9 @@ function FeatureCard({
   items: string[];
 }) {
   return (
-    <div className="rounded-2xl border border-border/60 bg-background/50 p-4">
+    <div className="rounded-lg border border-border/60 bg-background/50 p-4">
       <div className="flex items-start gap-3">
-        <span className="grid h-10 w-10 shrink-0 place-items-center rounded-2xl bg-primary/10 text-primary">
+        <span aria-hidden className="mt-0.5 shrink-0 text-muted-foreground">
           {icon}
         </span>
         <div>
@@ -67,7 +68,7 @@ function PathButton({
     <Button
       asChild
       variant={variant}
-      className="tap h-auto min-h-11 justify-start whitespace-normal rounded-2xl border-border/60 px-4 py-3 text-left leading-snug"
+      className="tap h-auto min-h-11 justify-start whitespace-normal border-border/60 px-4 py-3 text-left leading-snug"
     >
       <Link to={to}>
         <span className="min-w-0 break-words">{children}</span>
@@ -106,18 +107,16 @@ const calendarContent: Record<CalendarLens, { title: string; items: string[] }> 
 export function InclusiveChristianPath({ compact = false }: { compact?: boolean }) {
   const [lens, setLens] = useState<CalendarLens>("both");
   const selected = calendarContent[lens];
+  const { settings } = useSettings();
+  const easternCatholic = isEasternCatholic(getTradition(settings));
 
   return (
-    <Card className="overflow-hidden rounded-3xl border-border/60 bg-card shadow-sm">
+    <Card className="overflow-hidden">
       <div className="relative">
-        <div className="absolute inset-0 bg-gradient-to-br from-primary/10 via-transparent to-accent/10" />
-        <div className="relative p-5 sm:p-6">
+        <div className="relative">
           <div className="flex flex-wrap items-center gap-2">
-            <Badge className="rounded-full bg-primary/10 px-3 py-1 text-xs font-semibold text-primary">
-              <HeartHandshake className="mr-1 h-3.5 w-3.5" /> Welcome
-            </Badge>
-            <Badge className="rounded-full bg-muted/40 px-3 py-1 text-xs font-semibold text-muted-foreground">
-              Orthodox • Every Christian welcome
+            <Badge className="text-xs font-semibold text-muted-foreground">
+              Orthodox, and open to every Christian
             </Badge>
           </div>
 
@@ -130,7 +129,7 @@ export function InclusiveChristianPath({ compact = false }: { compact?: boolean 
                 Nepsis Shield is an Orthodox prayer companion. <em>Nepsis</em> means watchfulness: staying awake to God and guarding the heart. You do not need to be Orthodox to start. Begin with a short prayer, and learn the rest a little at a time.
               </p>
               <p className="mt-2 max-w-3xl text-sm leading-relaxed text-muted-foreground">
-                Eastern Catholics (Byzantine, Melkite, Ruthenian, Ukrainian) pray these same prayers. Your calendar and some commemorations may differ, so follow your parish. In Settings you can choose Melkite or Byzantine Catholic to get your own parish finder.
+                Byzantine Catholics (Melkite, Ruthenian, Ukrainian and others) pray these same prayers. Your calendar and some commemorations may differ, so follow your parish. In Settings you can choose Melkite or Byzantine Catholic to get your own parish finder.
               </p>
             </div>
 
@@ -140,7 +139,7 @@ export function InclusiveChristianPath({ compact = false }: { compact?: boolean 
                 <Hand className="mr-2 h-4 w-4" /> Start with prayer
               </PathButton>
               <PathButton to="/learn?tab=qa">
-                <MessageCircleQuestion className="mr-2 h-4 w-4" /> Learn Orthodoxy gently
+                <MessageCircleQuestion className="mr-2 h-4 w-4" /> Learn about Orthodoxy
               </PathButton>
 
             </div>
@@ -196,7 +195,7 @@ export function InclusiveChristianPath({ compact = false }: { compact?: boolean 
                 />
               </div>
 
-              <div className="mt-3 rounded-3xl border border-border/60 bg-background/50 p-4">
+              <div className="mt-3 rounded-lg border border-border/60 bg-background/50 p-4">
                 <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
                   <div>
                     <div className="flex items-center gap-2">
@@ -213,19 +212,19 @@ export function InclusiveChristianPath({ compact = false }: { compact?: boolean 
                     onValueChange={(value) => value && setLens(value as CalendarLens)}
                     className="flex flex-wrap justify-start gap-2 sm:justify-end"
                   >
-                    <ToggleGroupItem value="orthodox" className="rounded-2xl border border-border/60 px-3 text-xs font-semibold data-[state=on]:border-primary/30 data-[state=on]:bg-primary/10">
+                    <ToggleGroupItem value="orthodox" className="rounded-lg border border-border/60 px-3 text-xs font-semibold data-[state=on]:border-foreground data-[state=on]:bg-hover">
                       Orthodox
                     </ToggleGroupItem>
-                    <ToggleGroupItem value="shared" className="rounded-2xl border border-border/60 px-3 text-xs font-semibold data-[state=on]:border-primary/30 data-[state=on]:bg-primary/10">
+                    <ToggleGroupItem value="shared" className="rounded-lg border border-border/60 px-3 text-xs font-semibold data-[state=on]:border-foreground data-[state=on]:bg-hover">
                       Shared
                     </ToggleGroupItem>
-                    <ToggleGroupItem value="both" className="rounded-2xl border border-border/60 px-3 text-xs font-semibold data-[state=on]:border-primary/30 data-[state=on]:bg-primary/10">
+                    <ToggleGroupItem value="both" className="rounded-lg border border-border/60 px-3 text-xs font-semibold data-[state=on]:border-foreground data-[state=on]:bg-hover">
                       Both
                     </ToggleGroupItem>
                   </ToggleGroup>
                 </div>
 
-                <div className="mt-4 rounded-2xl border border-border/60 bg-muted/20 p-4">
+                <div className="mt-4 rounded-lg border border-border/60 bg-muted/20 p-4">
                   <h4 className="text-sm font-semibold">{selected.title}</h4>
                   <ul className="mt-2 list-disc space-y-1.5 pl-5 text-sm leading-relaxed text-muted-foreground">
                     {selected.items.map((item) => (
@@ -236,21 +235,23 @@ export function InclusiveChristianPath({ compact = false }: { compact?: boolean 
               </div>
 
               <div className="mt-3 grid gap-3 lg:grid-cols-3">
-                <div className="rounded-2xl border border-border/60 bg-muted/20 p-4">
+                {easternCatholic ? null : (
+                <div className="rounded-lg border border-border/60 bg-muted/20 p-4">
                   <Compass className="h-5 w-5 text-primary" />
                   <h3 className="mt-2 text-sm font-semibold">Respectful tone</h3>
                   <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
                     Teach Orthodox Christianity as an invitation into the fullness of the early Church, not as an attack on other Christians.
                   </p>
                 </div>
-                <div className="rounded-2xl border border-border/60 bg-muted/20 p-4">
+                )}
+                <div className="rounded-lg border border-border/60 bg-muted/20 p-4">
                   <Landmark className="h-5 w-5 text-primary" />
                   <h3 className="mt-2 text-sm font-semibold">Early Church roots</h3>
                   <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
                     Keep Scripture, the Fathers, Liturgy, icons, sacraments, repentance, and the Resurrection connected as one way of life.
                   </p>
                 </div>
-                <div className="rounded-2xl border border-border/60 bg-muted/20 p-4">
+                <div className="rounded-lg border border-border/60 bg-muted/20 p-4">
                   <Info className="h-5 w-5 text-primary" />
                   <h3 className="mt-2 text-sm font-semibold">Pastoral humility</h3>
                   <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
@@ -264,7 +265,7 @@ export function InclusiveChristianPath({ compact = false }: { compact?: boolean 
                   <BookOpen className="mr-2 h-4 w-4" /> Reading plans
                 </PathButton>
                 <PathButton to="/pray?tab=counter">
-                  <Sparkles className="mr-2 h-4 w-4" /> Jesus Prayer
+                  Jesus Prayer
                 </PathButton>
                 <PathButton to="/pray?tab=journal">
                   <Heart className="mr-2 h-4 w-4" /> Reflection

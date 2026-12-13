@@ -3,7 +3,9 @@
 // which both calendars share; fixed-date fasts shift by 13 days for Old Calendar users (1900-2099).
 // Kept free of app imports so it can be tested directly.
 
-export type ChurchCalendar = "gregorian" | "julian";
+/** "western" keeps New Calendar fixed feasts with the Gregorian (Western) Pascha, as most Melkite and Ruthenian
+ *  parishes in the Americas do. */
+export type ChurchCalendar = "gregorian" | "julian" | "western";
 
 export type SeasonId = "great-lent" | "holy-week" | "paschal" | "apostles-fast" | "dormition-fast" | "nativity-fast";
 
@@ -61,6 +63,35 @@ export function orthodoxPascha(year: number) {
   return addDays(new Date(year, month - 1, day), OLD_CALENDAR_OFFSET);
 }
 
+/** Western (Gregorian) Easter, via the anonymous Gregorian computus. */
+export function westernPascha(year: number) {
+  const a = year % 19;
+  const b = Math.floor(year / 100);
+  const c = year % 100;
+  const d = Math.floor(b / 4);
+  const e = b % 4;
+  const f = Math.floor((b + 8) / 25);
+  const g = Math.floor((b - f + 1) / 3);
+  const h = (19 * a + b - d - g + 15) % 30;
+  const i = Math.floor(c / 4);
+  const k = c % 4;
+  const l = (32 + 2 * e + 2 * i - h - k) % 7;
+  const m = Math.floor((a + 11 * h + 22 * l) / 451);
+  const month = Math.floor((h + l - 7 * m + 114) / 31);
+  const day = ((h + l - 7 * m + 114) % 31) + 1;
+  return new Date(year, month - 1, day);
+}
+
+/** Pascha for the chosen reckoning. */
+export function paschaFor(year: number, calendar: ChurchCalendar) {
+  return calendar === "western" ? westernPascha(year) : orthodoxPascha(year);
+}
+
+/** The orthocal.info calendar to read: it only knows the Orthodox New and Old Calendars. */
+export function orthocalCalendar(calendar: ChurchCalendar): "gregorian" | "julian" {
+  return calendar === "julian" ? "julian" : "gregorian";
+}
+
 /** A fixed church date (e.g. Nov 15) as a civil date under the chosen calendar. */
 export function fixedDate(year: number, month: number, day: number, calendar: ChurchCalendar) {
   const date = new Date(year, month - 1, day);
@@ -90,7 +121,7 @@ const seasonText: Record<SeasonId, { name: string; summary: string; fastingNote:
   },
   "apostles-fast": {
     name: "Apostles' Fast",
-    summary: "A gentler fast that leads to the feast of the Holy Apostles Peter and Paul.",
+    summary: "A lighter fast that leads to the feast of the Holy Apostles Peter and Paul.",
     fastingNote: "A lighter fast; on many days fish is allowed. Ask your priest how your parish keeps it.",
   },
   "dormition-fast": {
@@ -118,7 +149,7 @@ function instance(id: SeasonId, start: Date, end: Date): SeasonInstance {
 
 /** All seasons that start in a given civil year (the Old Calendar Nativity Fast may end in the next year). */
 export function seasonsForYear(year: number, calendar: ChurchCalendar): SeasonInstance[] {
-  const pascha = orthodoxPascha(year);
+  const pascha = paschaFor(year, calendar);
   const seasons = [
     instance("great-lent", addDays(pascha, -48), addDays(pascha, -9)),
     instance("holy-week", addDays(pascha, -8), addDays(pascha, -1)),
@@ -279,7 +310,7 @@ function greatLentDay(index: number, civil: Date, calendar: ChurchCalendar): Jou
     31: {
       title: "Thursday of the Great Canon",
       theme: "The whole Great Canon of St. Andrew of Crete is read: a long, honest lament that ends in hope.",
-      practice: "If you can, attend the service tonight. If not, read a portion of the Canon slowly at home.",
+      practice: "Last night or this week, read a portion of the Canon slowly.",
     },
     33: {
       title: "Saturday of the Akathist",
@@ -295,7 +326,7 @@ function greatLentDay(index: number, civil: Date, calendar: ChurchCalendar): Jou
     },
     39: {
       title: "The forty days are completed",
-      theme: "The forty days end today. Tomorrow, Lazarus Saturday, begins the journey into Holy Week.",
+      theme: "The forty days end today. Tomorrow is Lazarus Saturday, and then Holy Week.",
       practice: "Give thanks for whatever you kept, and ask forgiveness for what you did not. Prepare to follow Christ to Jerusalem.",
     },
   };
@@ -337,7 +368,6 @@ function greatLentDay(index: number, civil: Date, calendar: ChurchCalendar): Jou
 
 function holyWeekDay(index: number, civil: Date, calendar: ChurchCalendar): JourneyDay {
   const church = churchDate(civil, calendar);
-  if (church.getMonth() === 2 && church.getDate() === 25) return annunciation();
   const days: JourneyDay[] = [
     {
       title: "Lazarus Saturday",
@@ -385,7 +415,16 @@ function holyWeekDay(index: number, civil: Date, calendar: ChurchCalendar): Jour
       practice: "Prepare your home and your heart for Pascha. Come to the midnight service tonight if you can.",
     },
   ];
-  return days[Math.min(index, days.length - 1)];
+  const day = days[Math.min(index, days.length - 1)];
+  // Holy Week outranks the Annunciation, so the feast is noted on the day instead of replacing it.
+  // Great Friday and Saturday stay on wine and oil at most; earlier in the week fish is allowed.
+  if (church.getMonth() === 2 && church.getDate() === 25) {
+    const fast = index >= 6
+      ? "The fast is kept with wine and oil at most; ask your priest."
+      : "Fish is traditionally allowed today.";
+    return { ...day, theme: `${day.theme} The Annunciation falls today as well.`, practice: `${day.practice} ${fast}` };
+  }
+  return day;
 }
 
 function paschalDay(index: number): JourneyDay {
@@ -418,7 +457,7 @@ function paschalDay(index: number): JourneyDay {
     28: {
       title: "Sunday of the Samaritan Woman",
       theme: "At the well, Christ offers living water to a woman others overlooked, and she runs to tell her town.",
-      practice: "Share something of your faith gently with one person this week.",
+      practice: "Share something of your faith with one person this week.",
     },
     35: {
       title: "Sunday of the Blind Man",
@@ -542,7 +581,7 @@ function nativityDay(index: number, civil: Date, calendar: ChurchCalendar): Jour
     return {
       title: "The Nativity Fast begins",
       theme: "Forty days to prepare for the birth of Christ. Also called St. Philip's Fast, it begins after his feast.",
-      practice: "Choose one simple, steady practice for these forty days: a prayer, a reading, or a gift.",
+      practice: "Choose one simple practice to keep for these forty days: a prayer, a reading, or a gift.",
       prayer: ISAIAH,
     };
   }
@@ -611,7 +650,7 @@ function nativityDay(index: number, civil: Date, calendar: ChurchCalendar): Jour
     };
   }
   const weekThemes = [
-    "Set a steady rhythm. A small rule kept every day is the best preparation.",
+    "Keep a daily rhythm. A small rule kept every day is the best preparation.",
     "Watch: guard your mind from the noise of the season so there is room for Christ.",
     "Give: the fast frees up time and money for those in need.",
     "Make peace with someone before the feast, if you can.",

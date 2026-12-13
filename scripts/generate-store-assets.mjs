@@ -13,8 +13,10 @@ const outDir = path.join(rootDir, "marketing");
 const base = process.argv[2] || "http://127.0.0.1:4173";
 
 const fontData = async (pkg, file) =>
-  `data:font/woff2;base64,${(await readFile(path.join(rootDir, "node_modules", "@fontsource", pkg, "files", file))).toString("base64")}`;
-const emblem = `data:image/svg+xml;base64,${(await readFile(path.join(rootDir, "public", "military-orthodox-cross.svg"))).toString("base64")}`;
+  `data:font/woff2;base64,${(await readFile(path.join(rootDir, "node_modules", pkg, "files", file))).toString("base64")}`;
+// The full mark in brass, for the olive ground.
+const markSvg = (await readFile(path.join(rootDir, "public", "brand-mark.svg"), "utf8")).replaceAll("#1E1915", "#C7A560");
+const emblem = `data:image/svg+xml;base64,${Buffer.from(markSvg).toString("base64")}`;
 
 const browser = await chromium.launch({ channel: process.env.PLAYWRIGHT_CHANNEL || undefined });
 await mkdir(path.join(outDir, "play-store"), { recursive: true });
@@ -111,18 +113,17 @@ for (const shot of shots) {
 }
 
 const fonts = `
-  @font-face{font-family:"Barlow Condensed";font-weight:700;src:url("${await fontData("barlow-condensed", "barlow-condensed-latin-700-normal.woff2")}")}
-  @font-face{font-family:"Barlow";font-weight:500;src:url("${await fontData("barlow", "barlow-latin-500-normal.woff2")}")}
-  @font-face{font-family:"Literata";font-weight:400;src:url("${await fontData("literata", "literata-latin-400-normal.woff2")}")}`;
+  @font-face{font-family:"Alegreya";font-weight:400 900;src:url("${await fontData("@fontsource-variable/alegreya", "alegreya-latin-wght-normal.woff2")}")}
+  @font-face{font-family:"Atkinson";font-weight:200 800;src:url("${await fontData("@fontsource-variable/atkinson-hyperlegible-next", "atkinson-hyperlegible-next-latin-wght-normal.woff2")}")}`;
 
 async function render(name, width, height, html) {
   const page = await browser.newPage({ viewport: { width, height } });
   await page.setContent(`<!doctype html><style>${fonts}
     html,body{margin:0;width:${width}px;height:${height}px}
-    body{box-sizing:border-box;background:radial-gradient(circle at 20% 45%,#3a4428 0,#1b2113 62%);color:#f1e8c8;font-family:"Barlow",sans-serif}
-    .k{font:700 24px "Barlow Condensed";letter-spacing:.2em;text-transform:uppercase;color:#d0b063}
-    h1{font:700 88px/0.95 "Barlow Condensed";text-transform:uppercase;margin:10px 0 16px}
-    p{margin:0;color:#d9d2b4}
+    body{box-sizing:border-box;background:#262A1D;color:#E4DED3;font-family:"Atkinson",sans-serif}
+    h1{font:600 84px/1 "Alegreya",serif;letter-spacing:0.005em;margin:0 0 16px}
+    h1 .n{color:#E07767}
+    p{margin:0;color:#B0ABA0}
   </style>${html}`);
   await page.evaluate(() => document.fonts.ready);
   await page.screenshot({ path: path.join(outDir, name) });
@@ -135,9 +136,9 @@ await render(
   1024,
   500,
   `<div style="display:flex;align-items:center;gap:48px;height:100%;padding:0 64px;box-sizing:border-box">
-     <img src="${emblem}" style="width:240px;height:240px;filter:drop-shadow(0 16px 36px rgba(0,0,0,.45))">
-     <div><div class="k">Orthodox watchfulness</div><h1>Nepsis Shield</h1>
-     <p style="font-size:28px;line-height:1.3;max-width:560px">Prayer, Scripture, the saints, and the fasts, for everyday life and for those who serve.</p></div>
+     <img src="${emblem}" style="width:240px;height:240px">
+     <div><h1><span class="n">N</span>epsis Shield</h1>
+     <p style="font-size:28px;line-height:1.3;max-width:560px">Prayer, Scripture, the saints and the fasts, for every day and for those who serve.</p></div>
    </div>`,
 );
 
@@ -147,10 +148,10 @@ await render(
   1080,
   `<div style="display:grid;place-items:center;align-content:center;gap:28px;height:100%;padding:90px;box-sizing:border-box;text-align:center">
      <img src="${emblem}" style="width:180px;height:180px">
-     <div class="k" style="font-size:30px">Begins November 15</div>
-     <h1 style="font-size:120px;margin:0">The Nativity Fast</h1>
-     <p style="font-family:Literata,serif;font-size:36px;line-height:1.45;max-width:820px">Forty days of preparation for the birth of Christ: a short prayer and practice each day, with the saints along the way.</p>
-     <p style="font:700 30px 'Barlow Condensed';letter-spacing:.14em;color:#d0b063">FREE · NO ACCOUNT · NEPSISSHIELD.COM</p>
+     <h1 style="font-size:108px;margin:0">The Nativity Fast</h1>
+     <p style="font-size:34px;color:#E4DED3">Begins November 15</p>
+     <p style="font-family:Alegreya,serif;font-size:36px;line-height:1.45;max-width:820px">Forty days of preparation for the birth of Christ: a short prayer and practice each day, with the saints along the way.</p>
+     <p style="font-size:28px;color:#C7A560">Free, with no account. nepsisshield.com</p>
    </div>`,
 );
 

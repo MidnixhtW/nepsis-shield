@@ -18,7 +18,7 @@ function WithRepeatMarks({ text }: { text: string }) {
     <>
       {text.split(REPEAT).map((part, index) =>
         index % 2 === 1 ? (
-          <span key={index} className="text-cinnabar">
+          <span key={index} className="text-rubric">
             {part}
           </span>
         ) : (

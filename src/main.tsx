@@ -43,6 +43,15 @@ if ("serviceWorker" in navigator && import.meta.env.PROD) {
         // Twice, so the tabs fetched on idle after the first screen are kept too.
         setTimeout(send, 6000);
         setTimeout(send, 20000);
+        // Then the rest of the build (about 2 MB once), so screens never opened still open with no signal.
+        setTimeout(() => {
+          fetch("/asset-list.json", { cache: "no-cache" })
+            .then((response) => (response.ok ? response.json() : []))
+            .then((urls: unknown) => {
+              if (Array.isArray(urls)) ready.active?.postMessage({ type: "cache-urls", urls });
+            })
+            .catch(() => {});
+        }, 30000);
         // The icons on Pray and Learn too, so those rows show pictures with no signal even if they were never opened.
         setTimeout(() => ready.active?.postMessage({ type: "cache-urls", urls: TILE_ART }), 25000);
       }).catch(() => {});

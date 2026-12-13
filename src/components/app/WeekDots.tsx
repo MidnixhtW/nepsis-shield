@@ -7,7 +7,7 @@ export function WeekDots() {
   const { week, weekActiveDays } = useDailyRhythm();
 
   return (
-    <Card className="rounded-3xl border p-5">
+    <Card className="py-5">
       <div className="flex items-baseline justify-between gap-3">
         <h3 className="text-xs font-semibold text-muted-foreground">This week</h3>
       </div>

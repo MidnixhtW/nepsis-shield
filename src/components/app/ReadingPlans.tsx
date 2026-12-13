@@ -127,7 +127,7 @@ export function ReadingPlans() {
 
   return (
     <div className="grid gap-4">
-      <Card className="rounded-3xl border-border/60 bg-card p-5 shadow-sm">
+      <Card className="py-5">
         <div className="flex items-start justify-between gap-3">
           <div>
             <h2 className="text-xl font-semibold tracking-tight">Reading plans</h2>
@@ -142,13 +142,13 @@ export function ReadingPlans() {
         <Separator className="my-4" />
 
         <div className="grid gap-3">
-          <div className="rounded-2xl border border-border/60 bg-muted/20 p-4">
+          <div className="rounded-lg border border-border/60 bg-muted/20 p-4">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="flex flex-wrap items-center gap-2">
-                <Badge className="rounded-full bg-primary/10 px-3 py-1 text-xs font-semibold text-primary">
+                <Badge className="text-xs font-semibold text-primary">
                   {format(today, "MMMM d")}
                 </Badge>
-                <Badge className="rounded-full bg-muted/40 px-3 py-1 text-xs font-semibold text-muted-foreground">
+                <Badge className="text-xs font-semibold text-muted-foreground">
                   Tap "Open" to read
                 </Badge>
               </div>
@@ -164,14 +164,14 @@ export function ReadingPlans() {
             return (
               <div
                 key={p.id}
-                className="rounded-3xl border border-border/60 bg-background/50 p-4"
+                className="rounded-lg border border-border/60 bg-background/50 p-4"
               >
                 <div className="flex items-start justify-between gap-3">
                   <div>
                     <div className="flex flex-wrap items-center gap-2">
                       <p className="text-sm font-semibold tracking-tight">{p.title}</p>
                       {done ? (
-                        <Badge className="rounded-full bg-success/[0.14] px-3 py-1 text-xs font-semibold text-success dark:text-success">
+                        <Badge className="text-xs font-semibold text-success dark:text-success">
                           Done
                         </Badge>
                       ) : null}
@@ -185,7 +185,7 @@ export function ReadingPlans() {
                   <div className="flex flex-col items-end gap-2">
                     <Button
                       type="button"
-                      className="h-10 rounded-2xl"
+                      className="h-10"
                       aria-label={`Open ${p.todayLabel}`}
                       onClick={() => openRef(p.refToOpen, p.id)}
                     >
@@ -208,7 +208,7 @@ export function ReadingPlans() {
         </div>
       </Card>
 
-      <Card className="rounded-3xl border-border/60 bg-card p-5 shadow-sm">
+      <Card className="py-5">
         <div className="flex items-start justify-between gap-3">
           <div>
             <h3 className="text-base font-semibold tracking-tight">Gospel plan start date</h3>
@@ -225,7 +225,7 @@ export function ReadingPlans() {
           <p className="text-sm">
             {gospelStart ? (
               <>
-                Started: <span className="font-semibold">{gospelStart}</span> • Day {gospelDayIndex + 1}
+                Started <span className="font-semibold">{gospelStart}</span>, day {gospelDayIndex + 1}
               </>
             ) : (
               <span className="text-muted-foreground">Not started yet.</span>
@@ -235,7 +235,7 @@ export function ReadingPlans() {
           <div className="flex flex-wrap gap-2">
             <Button
               type="button"
-              className="rounded-2xl"
+             
               onClick={() => {
                 setStoredItem(gospelStartKey(), todayIso, { ttlMs: 1000 * 60 * 60 * 24 * 365 });
                 setGospelStart(todayIso);
@@ -246,7 +246,7 @@ export function ReadingPlans() {
             <Button
               type="button"
               variant="outline"
-              className="rounded-2xl border-border/60"
+              className="border-border/60"
               onClick={() => {
                 removeStoredItem(gospelStartKey());
                 setGospelStart(null);

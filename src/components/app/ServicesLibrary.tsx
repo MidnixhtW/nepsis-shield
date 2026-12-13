@@ -34,23 +34,21 @@ export function ServicesLibrary() {
 
   return (
     <div className="grid gap-4">
-      <Card className="rounded-3xl border p-5 sm:p-6">
-        <p className="text-xs font-semibold text-accent">Services</p>
-        <h2 className="mt-1 text-2xl font-semibold tracking-tight">Pray with the whole Church.</h2>
-        <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+      <Card className="py-5 sm:py-6">
+        <p className="text-sm leading-relaxed text-muted-foreground">
           The services below are the Church's own prayer, said in monasteries and parishes every day. At home, read the parts marked for the Reader and the Choir, and leave out the priest's blessings. Your parish may use a different translation.
         </p>
       </Card>
       <div className="grid gap-3 sm:grid-cols-2">
         {SERVICES.map((service) => (
-          <Card key={service.id} className="flex flex-col rounded-3xl border p-5">
+          <Card key={service.id} className="flex flex-col py-5">
             <h3 className="text-lg font-semibold tracking-tight">{service.title}</h3>
             <p className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-semibold text-accent">
               <span>{service.when}</span>
               <span className="inline-flex items-center gap-1 text-muted-foreground"><Clock aria-hidden className="h-3.5 w-3.5" /> {service.minutes}</span>
             </p>
             <p className="mt-2 flex-1 text-sm leading-relaxed text-muted-foreground">{service.summary}</p>
-            <Button type="button" variant="outline" className="mt-4 w-fit rounded-full" onClick={() => open(service.id)} aria-label={`Pray ${service.title}`}>
+            <Button type="button" variant="outline" className="mt-4 w-fit" onClick={() => open(service.id)} aria-label={`Pray ${service.title}`}>
               <BookOpen className="mr-2 h-4 w-4" /> Pray
             </Button>
           </Card>
@@ -119,16 +117,16 @@ function ServiceReader({ service, onBack }: { service: ServiceInfo; onBack: () =
   return (
     <article className="grid gap-4" aria-labelledby="service-title">
       <div>
-        <Button type="button" variant="ghost" size="sm" className="rounded-full" onClick={onBack}>
+        <Button type="button" variant="ghost" size="sm" onClick={onBack}>
           <ArrowLeft className="mr-2 h-4 w-4" /> All services
         </Button>
       </div>
-      <Card className="rounded-3xl border p-5 sm:p-6">
-        <p className="text-xs font-semibold text-accent">{service.when}</p>
-        <div className="mt-1 flex items-start justify-between gap-2">
+      <Card className="py-5 sm:py-6">
+        <div className="flex items-start justify-between gap-2">
           <h2 id="service-title" className="text-2xl font-semibold tracking-tight">{service.title}</h2>
           <FavoriteStar to={`/pray?tab=services&service=${service.id}`} label={service.title} />
         </div>
+        <p className="text-sm text-muted-foreground">{service.when}</p>
         <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{service.summary}</p>
         <div className="mt-4 grid gap-3 sm:grid-cols-[1fr_minmax(0,14rem)] sm:items-end">
           {sections.length > 1 ? (
@@ -152,14 +150,14 @@ function ServiceReader({ service, onBack }: { service: ServiceInfo; onBack: () =
           </div>
         </div>
         {canSpeak && blocks ? (
-          <Button type="button" variant="outline" size="sm" className="mt-4 rounded-full" aria-pressed={speaking} onClick={() => toggleSpeech()}>
+          <Button type="button" variant="outline" size="sm" className="mt-4" aria-pressed={speaking} onClick={() => toggleSpeech()}>
             {speaking ? <Square className="mr-2 h-4 w-4" /> : <Volume2 className="mr-2 h-4 w-4" />}
             {speaking ? "Stop reading" : "Read aloud"}
           </Button>
         ) : null}
       </Card>
 
-      <Card className="rounded-3xl border p-5 sm:p-8">
+      <Card className="py-5 sm:py-8">
         {failed ? (
           <p className="text-sm text-muted-foreground">This service could not be opened. Check your connection and try again.</p>
         ) : !blocks ? (

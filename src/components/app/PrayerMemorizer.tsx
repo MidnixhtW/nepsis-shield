@@ -115,7 +115,7 @@ function TapInOrder({ text, onDone }: { text: string; onDone: (slips: number) =>
 
   return (
     <div className="grid gap-4">
-      <p className="min-h-24 rounded-2xl border border-border/60 bg-background/45 p-4 font-serif text-lg leading-8 sm:text-xl sm:leading-9" aria-label="Your answer so far">
+      <p className="min-h-24 rounded-lg border border-border/60 bg-background/45 p-4 font-serif text-lg leading-8 sm:text-xl sm:leading-9" aria-label="Your answer so far">
         {placed ? pieces.slice(0, placed).join(" ") : <span className="text-muted-foreground">Tap the first words…</span>}
       </p>
       <p role="status" className="min-h-5 text-sm text-muted-foreground">
@@ -129,7 +129,7 @@ function TapInOrder({ text, onDone }: { text: string; onDone: (slips: number) =>
               type="button"
               onClick={() => tap(id, piece)}
               className={cn(
-                "min-h-11 rounded-xl border bg-card px-3 py-2 text-left font-serif text-base transition-colors hover:border-primary/60 hover:bg-primary/10",
+                "min-h-11 rounded-xl border bg-card px-3 py-2 text-left font-serif text-base transition-colors hover:border-input hover:bg-hover",
                 wrong === id && "border-destructive bg-destructive/10",
               )}
             >
@@ -222,7 +222,7 @@ function SectionPractice({ prayer, section, onNext }: { prayer: PrayerToLearn; s
                 ? "Say the whole section aloud, filling in the missing words."
                 : "Only the first letter of each word is left. Say the whole section aloud."}
           </p>
-          <p className="min-h-24 rounded-2xl border border-border/60 bg-background/45 p-4 font-serif text-lg leading-8 sm:text-xl sm:leading-9">
+          <p className="min-h-24 rounded-lg border border-border/60 bg-background/45 p-4 font-serif text-lg leading-8 sm:text-xl sm:leading-9">
             {level === 0 || peek ? text : level === 1 ? faded(text) : firstLetters(text)}
           </p>
           <div className="flex flex-wrap gap-2">
@@ -258,14 +258,13 @@ function PrayerPractice({ prayer }: { prayer: PrayerToLearn }) {
       <Link to={LIST_URL} className="inline-flex w-fit items-center gap-1 text-sm font-semibold text-primary">
         <ChevronLeft className="h-4 w-4" />All prayers
       </Link>
-      <Card className="rounded-3xl border p-5 sm:p-6">
+      <Card className="py-5 sm:py-6">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div className="min-w-0">
-            <p className="text-xs font-semibold text-primary">Learn by heart</p>
-            <h2 className="mt-1 text-2xl font-semibold tracking-tight">{prayer.title}</h2>
+            <h2 className="text-2xl font-semibold tracking-tight">{prayer.title}</h2>
             <p className="mt-1 text-sm text-muted-foreground">{prayer.hint}</p>
           </div>
-          <p className="rounded-2xl border border-primary/20 bg-primary/5 px-4 py-2 text-right">
+          <p className="rounded-lg border border-border px-4 py-2 text-right">
             <span className="block text-xs font-semibold text-muted-foreground">Known</span>
             <span className="text-xl font-semibold text-primary">{known} / {total}</span>
           </p>
@@ -273,7 +272,7 @@ function PrayerPractice({ prayer }: { prayer: PrayerToLearn }) {
         <Progress value={(known / total) * 100} className="mt-4 h-2" aria-label={`${known} of ${total} sections known`} />
       </Card>
 
-      <Card className="rounded-3xl border p-5 sm:p-6">
+      <Card className="py-5 sm:py-6">
         <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
           <p className="text-xs font-semibold text-primary">Section {section + 1} of {total}</p>
           {total > 1 ? (
@@ -299,7 +298,7 @@ function PrayerPractice({ prayer }: { prayer: PrayerToLearn }) {
         <AlertDialogTrigger asChild>
           <Button variant="ghost" size="sm" className="w-fit"><RotateCcw className="mr-2 h-4 w-4" />Start this prayer over</Button>
         </AlertDialogTrigger>
-        <AlertDialogContent className="w-[calc(100%_-_2rem)] rounded-2xl sm:max-w-md">
+        <AlertDialogContent className="w-[calc(100%_-_2rem)] rounded-lg sm:max-w-md">
           <AlertDialogHeader>
             <AlertDialogTitle>Start {prayer.title} over?</AlertDialogTitle>
             <AlertDialogDescription>This clears every section you know of this prayer, and its reviews, from this device.</AlertDialogDescription>
@@ -324,7 +323,7 @@ function ReviewSession() {
 
   if (!current) {
     return (
-      <Card className="grid gap-3 rounded-3xl border p-5 sm:p-6">
+      <Card className="grid gap-3 py-5 sm:py-6">
         <h2 className="text-xl font-semibold">{queue.length ? "Review done." : "Nothing to review today."}</h2>
         <p className="text-sm text-muted-foreground">Each section comes back a little later every time you remember it.</p>
         <Button asChild className="w-fit"><Link to={LIST_URL}>All prayers</Link></Button>
@@ -337,13 +336,13 @@ function ReviewSession() {
       <Link to={LIST_URL} className="inline-flex w-fit items-center gap-1 text-sm font-semibold text-primary">
         <ChevronLeft className="h-4 w-4" />All prayers
       </Link>
-      <Card className="grid gap-4 rounded-3xl border p-5 sm:p-6">
+      <Card className="grid gap-4 py-5 sm:py-6">
         <div>
-          <p className="text-xs font-semibold text-primary">Review {index + 1} of {queue.length}</p>
-          <h2 className="mt-1 text-xl font-semibold">
+          <h2 className="text-xl font-semibold">
             {current.prayer.title}
             {current.prayer.sections.length > 1 ? <span className="text-muted-foreground">, section {current.section + 1}</span> : null}
           </h2>
+          <p className="mt-1 text-sm text-muted-foreground tabular-nums">Review {index + 1} of {queue.length}</p>
         </div>
         {outcome === null ? (
           <TapInOrder
@@ -379,16 +378,16 @@ function PrayerList() {
 
   return (
     <div className="grid min-w-0 gap-4">
-      <Card className="rounded-3xl border p-5 sm:p-6">
+      <Card className="py-5 sm:py-6">
         <h2 className="text-2xl font-semibold tracking-tight">Learn by heart.</h2>
         <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
           One short section at a time: read it, then say it as the words fade, then from first letters, then tap it in order.
           Learned sections come back for a quick review after 1, 3, 7, 14 and 30 days.
         </p>
         {due.length ? (
-          <div className="mt-4 flex flex-wrap items-center gap-3 rounded-2xl border border-primary/30 bg-primary/5 p-4">
+          <div className="mt-4 flex flex-wrap items-center gap-3 rounded-lg border border-border p-4">
             <p className="min-w-0 flex-1 text-sm font-semibold">{due.length} section{due.length === 1 ? "" : "s"} to review today</p>
-            <Button asChild className="rounded-full"><Link to={`${LIST_URL}&review=1`}>Start review</Link></Button>
+            <Button asChild><Link to={`${LIST_URL}&review=1`}>Start review</Link></Button>
           </div>
         ) : null}
       </Card>
@@ -404,7 +403,7 @@ function PrayerList() {
                 <li key={prayer.id}>
                   <Link
                     to={`${LIST_URL}&prayer=${prayer.id}`}
-                    className="grid h-full gap-1 rounded-2xl border bg-card p-4 transition-colors hover:border-primary/50 hover:bg-primary/5"
+                    className="grid h-full gap-1 rounded-lg border bg-card p-4 transition-colors hover:border-input hover:bg-hover"
                   >
                     <span className="flex items-center justify-between gap-2">
                       <span className="font-semibold">{prayer.title}</span>

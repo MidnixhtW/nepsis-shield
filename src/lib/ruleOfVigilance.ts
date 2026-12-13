@@ -58,7 +58,7 @@ export type RuleOfVigilance = {
 
 export const needTitles: Record<VigilanceNeed, string> = {
   peace: "Rule for Peace of Heart",
-  discipline: "Rule for Steady Prayer",
+  discipline: "Rule for Daily Prayer",
   anger: "Rule for Meek Strength",
   sleep: "Rule for Night Stillness",
   scripture: "Rule for Scripture Habit",
@@ -83,10 +83,10 @@ export const ruleVariants: Record<VigilanceNeed, RuleVariant[]> = {
   peace: [
     {
       id: "gentle",
-      label: "Gentle return",
+      label: "Simple return",
       description: "Short prayers whenever the heart grows restless.",
-      pastoralNote: "Begin gently, and return to Christ one breath at a time.",
-      practice: "When restless: 12 slow Jesus Prayers, breathing out on “have mercy on me.”",
+      pastoralNote: "Begin small, and return to Christ one breath at a time.",
+      practice: "When restless, pray the Jesus Prayer slowly, attending to the words. Leave any method of breathing to your spiritual father.",
       primaryAction: "Begin with one quiet prayer",
       target: { section: "pray", tab: "daily" },
     },
@@ -171,7 +171,7 @@ export const ruleVariants: Record<VigilanceNeed, RuleVariant[]> = {
     {
       id: "descent",
       label: "Quiet descent",
-      description: "Put the day down gently before sleep.",
+      description: "Put the day down before sleep.",
       pastoralNote: "Let the day end without argument. Place unfinished things before God and rest as one held by mercy.",
       practice: "Phone down 30 minutes before bed; end with the Prayer of St. Symeon.",
       primaryAction: "Begin evening stillness",
@@ -190,7 +190,7 @@ export const ruleVariants: Record<VigilanceNeed, RuleVariant[]> = {
       id: "compline",
       label: "Compline rule",
       description: "The Church’s prayer at the close of day.",
-      pastoralNote: "Small Compline gathers the day into the Church’s evening prayer. Keep it gently, even on tired nights.",
+      pastoralNote: "Small Compline gathers the day into the Church’s evening prayer. Keep it even on tired nights, if only in part.",
       practice: "Pray Small Compline, or a portion of it, before bed.",
       primaryAction: "Begin evening prayer",
       target: { section: "pray", tab: "prayers" },
@@ -218,8 +218,8 @@ export const ruleVariants: Record<VigilanceNeed, RuleVariant[]> = {
     {
       id: "plan",
       label: "Reading plan",
-      description: "Steady reading through a book of Scripture.",
-      pastoralNote: "Steady reading through a book of Scripture builds understanding over time.",
+      description: "Reading through one book of Scripture.",
+      pastoralNote: "Reading one book through, a little each day, builds understanding over time.",
       practice: "Follow a reading plan, one chapter a day, with a short prayer before and after.",
       primaryAction: "Open reading plans",
       target: { section: "read", read: "plans" },
@@ -232,7 +232,7 @@ export const ruleVariants: Record<VigilanceNeed, RuleVariant[]> = {
       description: "A short, hopeful look back at each day.",
       pastoralNote: "Preparation is not self-accusation without hope. It is returning to the Physician with truth and trust.",
       practice: "Each evening, name one thing to thank God for and one thing to bring to confession.",
-      primaryAction: "Begin gentle examen",
+      primaryAction: "Begin examen",
       target: { section: "pray", tab: "prep" },
     },
     {
@@ -240,7 +240,7 @@ export const ruleVariants: Record<VigilanceNeed, RuleVariant[]> = {
       label: "Preparing for confession",
       description: "For the days before you go.",
       pastoralNote: "In the days before confession, look honestly at your life and trust in God’s mercy more than in your own effort.",
-      practice: "This week: pray Psalm 50, go through an examen, and write down what you want to bring to your priest.",
+      practice: "This week: pray Psalm 50, go through an examination of conscience, and write down what you want to bring to your priest.",
       primaryAction: "Open confession preparation",
       target: { section: "pray", tab: "prep" },
     },
@@ -259,7 +259,7 @@ export const ruleVariants: Record<VigilanceNeed, RuleVariant[]> = {
       id: "today",
       label: "Today’s guidance",
       description: "Follow the Church calendar day by day.",
-      pastoralNote: "Keep the fast without pride and break it without despair. Let the body learn peace with the soul.",
+      pastoralNote: "Keep the fast without pride; if you break it, begin again. Let the body learn peace with the soul.",
       practice: "Keep today’s fast as your priest blesses, with mercy for yourself and others.",
       primaryAction: "Read today’s guidance",
       target: { section: "today" },
@@ -275,7 +275,7 @@ export const ruleVariants: Record<VigilanceNeed, RuleVariant[]> = {
     },
     {
       id: "gentle",
-      label: "Gentle fasting",
+      label: "Light fasting",
       description: "When health, duty, or family limit the fast.",
       pastoralNote: "If health, duty, or family needs limit your fast, keep what you can with your priest’s blessing, and keep it in peace.",
       practice: "Choose one small, blessed abstinence and keep it faithfully without comparing yourself to others.",

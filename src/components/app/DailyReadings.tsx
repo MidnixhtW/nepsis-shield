@@ -13,7 +13,6 @@ import { Card } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
 import { Skeleton } from "@/components/ui/skeleton";
 import { readingText } from "@/lib/orthocal";
-import { hallowCardClass, hallowGlowClass } from "@/components/app/hallowCard";
 
 import { useNavigate } from "react-router";
 import { canReadAloud, startReadAloud, stopReadAloud, useReadAloud } from "@/lib/readAloud";
@@ -28,7 +27,7 @@ function ReadingsSkeleton() {
   return (
     <div className="grid gap-3" aria-label="Loading readings">
       {Array.from({ length: 2 }).map((_, index) => (
-        <div key={index} className="rounded-2xl border border-border/60 bg-muted/20 p-4">
+        <div key={index} className="rounded-lg border border-border/60 bg-muted/20 p-4">
           <div className="flex items-center justify-between gap-3">
             <div className="grid flex-1 gap-2">
               <Skeleton className="h-3 w-16 rounded-full" />
@@ -44,9 +43,9 @@ function ReadingsSkeleton() {
           </div>
         </div>
       ))}
-      <div className="flex items-center justify-between gap-3 rounded-2xl border border-border/60 bg-background/50 p-3">
+      <div className="flex items-center justify-between gap-3 rounded-lg border border-border/60 bg-background/50 p-3">
         <Skeleton className="h-3 w-44 rounded-full" />
-        <Skeleton className="h-9 w-28 rounded-2xl" />
+        <Skeleton className="h-9 w-28 rounded-lg" />
       </div>
     </div>
   );
@@ -88,14 +87,14 @@ function ReadingCard({
   const textRef = useRef<HTMLParagraphElement>(null);
   // On phones the reading sits straight on the outer card (a rule above it, no inner box) so lines get the full width.
   return (
-    <div className="border-t border-border/60 pt-4 sm:rounded-2xl sm:border sm:border-border/60 sm:bg-muted/20 sm:p-4">
+    <div className="border-t border-border/60 pt-4 sm:rounded-lg sm:border sm:border-border/60 sm:bg-muted/20 sm:p-4">
       <div className="flex items-center justify-between gap-3">
         <div className="min-w-0">
-          <p className="text-xs font-semibold tracking-wide text-muted-foreground">{label}</p>
-          <p className="mt-1 text-sm font-semibold leading-snug">{display || ""}</p>
+          <h3 className="font-display text-lg leading-snug">{label}</h3>
+          {display ? <p className="text-sm text-muted-foreground">{display}</p> : null}
         </div>
         <div className="flex items-center gap-1">
-          {text ? <ShareSelectionButton container={textRef} attribution={display || label} eyebrow={label} /> : null}
+          {text ? <ShareSelectionButton container={textRef} attribution={display || label} context={label} /> : null}
         </div>
       </div>
 
@@ -112,7 +111,7 @@ function ReadingCard({
             <Button
               type="button"
               variant="outline"
-              className="w-fit rounded-2xl border-border/60"
+              className="w-fit border-border/60"
               onClick={onReadInApp}
             >
               Read in app
@@ -163,26 +162,25 @@ export function DailyReadings() {
 
   return (
     <div className="grid gap-4">
-      <Card className={hallowCardClass + " max-sm:px-4"}>
-        <div className={hallowGlowClass} />
+      <Card className="relative overflow-hidden py-5 sm:py-6">
 
         <div className="flex items-start justify-between gap-4">
           <div>
             <h2 className="text-xl font-semibold tracking-tight">Epistle & Gospel</h2>
             <div className="mt-1 flex flex-wrap items-center gap-1 text-sm text-muted-foreground">
               <span>{offset === 0 ? "Today" : format(today, "EEEE, MMMM d")}</span>
-              <Button type="button" variant="ghost" size="sm" className="h-9 rounded-full px-2" disabled={offset <= -7} onClick={() => setOffset((value) => value - 1)}>
+              <Button type="button" variant="ghost" size="sm" className="h-9 px-2" disabled={offset <= -7} onClick={() => setOffset((value) => value - 1)}>
                 Previous day
               </Button>
               {offset < 0 ? (
-                <Button type="button" variant="ghost" size="sm" className="h-9 rounded-full px-2" onClick={() => setOffset(0)}>
+                <Button type="button" variant="ghost" size="sm" className="h-9 px-2" onClick={() => setOffset(0)}>
                   Back to today
                 </Button>
               ) : null}
             </div>
           </div>
           {canReadAloud() && q.data ? (
-            <Button type="button" variant="outline" size="sm" className="shrink-0 rounded-full" aria-pressed={listening} onClick={listen}>
+            <Button type="button" variant="outline" size="sm" className="shrink-0" aria-pressed={listening} onClick={listen}>
               {listening ? <Square className="mr-2 h-4 w-4" /> : <Volume2 className="mr-2 h-4 w-4" />}
               {listening ? "Stop" : "Listen"}
             </Button>
@@ -201,10 +199,10 @@ export function DailyReadings() {
             ) : null}
             <div role="group" aria-label="Text size" className="mt-4 flex items-center gap-1 text-muted-foreground">
               <span className="mr-1 text-sm">Text size</span>
-              <Button type="button" variant="ghost" size="icon" className="h-11 w-11 rounded-full font-display text-sm" aria-label="Smaller text" disabled={size <= MIN_SIZE} onClick={() => change(-1)}>
+              <Button type="button" variant="ghost" size="icon" className="h-11 w-11 font-display text-sm" aria-label="Smaller text" disabled={size <= MIN_SIZE} onClick={() => change(-1)}>
                 A
               </Button>
-              <Button type="button" variant="ghost" size="icon" className="h-11 w-11 rounded-full font-display text-xl" aria-label="Larger text" disabled={size >= MAX_SIZE} onClick={() => change(1)}>
+              <Button type="button" variant="ghost" size="icon" className="h-11 w-11 font-display text-xl" aria-label="Larger text" disabled={size >= MAX_SIZE} onClick={() => change(1)}>
                 A
               </Button>
             </div>
@@ -258,7 +256,7 @@ export function DailyReadings() {
             {q.data.readings.others.length ? (
               <Accordion type="single" collapsible className="w-full">
                 <AccordionItem value="others" className="border-none">
-                  <AccordionTrigger className="rounded-2xl border border-border/60 bg-muted/20 px-4 text-left hover:no-underline">
+                  <AccordionTrigger className="rounded-lg border border-border/60 bg-muted/20 px-4 text-left hover:no-underline">
                     Other readings ({q.data.readings.others.length})
                   </AccordionTrigger>
                   <AccordionContent className="pt-3">
@@ -269,7 +267,7 @@ export function DailyReadings() {
                         return (
                           <div
                             key={idx}
-                            className="rounded-2xl border border-border/60 bg-background p-4"
+                            className="rounded-lg border border-border/60 bg-background p-4"
                           >
                             <p className="text-sm font-semibold leading-snug">
                               {disp ?? "Reading"}
@@ -285,7 +283,7 @@ export function DailyReadings() {
                                 type="button"
                                 variant="outline"
                                 size="sm"
-                                className="mt-2 w-fit rounded-2xl border-border/60"
+                                className="mt-2 w-fit border-border/60"
                                 onClick={() => openRef(disp)}
                               >
                                 Read in app

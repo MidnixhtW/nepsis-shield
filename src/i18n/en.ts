@@ -19,12 +19,9 @@ export const en = {
   "header.help.aria": "Need help now",
   "header.reset.aria": "60-second reset",
   "header.menu": "Open menu",
-  "header.hourTitle": "The hour of prayer: {hour}",
 
   "pray.title": "Pray",
-  "pray.lead": "For this hour",
   "learn.title": "Learn",
-  "learn.lead": "Continue",
   "me.title": "Your prayer life",
   "read.title": "Read",
 } as const;

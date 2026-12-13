@@ -1,7 +1,7 @@
 // Memorial days for the departed, counted the way the Church does: the day of repose is the
 // first day, so the 3rd, 9th, and 40th days fall 2, 8, and 39 days after it. Also the general
 // Saturdays of Souls, which move with Pascha. Kept free of app imports so it can be tested directly.
-import { addDays, dateOnly, daysBetween, orthodoxPascha } from "./fastingSeasons";
+import { addDays, dateOnly, daysBetween, paschaFor, type ChurchCalendar } from "./fastingSeasons";
 
 export type Memorial = { date: Date; label: string; name?: string };
 
@@ -39,12 +39,12 @@ export function memorialsFor(name: string, reposed: string | undefined, from: Da
 }
 
 /** The general Saturdays of Souls between `from` and `from + withinDays`. */
-export function soulSaturdays(from: Date, withinDays: number): Memorial[] {
+export function soulSaturdays(from: Date, withinDays: number, calendar: ChurchCalendar = "gregorian"): Memorial[] {
   const start = dateOnly(from);
   const end = addDays(start, withinDays);
   const result: Memorial[] = [];
   for (let year = start.getFullYear() - 1; year <= end.getFullYear() + 1; year++) {
-    const pascha = orthodoxPascha(year);
+    const pascha = paschaFor(year, calendar);
     const days: Array<[number, string]> = [
       [-57, "Meatfare Saturday of Souls"],
       [-36, "Second Saturday of Lent: Saturday of Souls"],

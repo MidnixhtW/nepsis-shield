@@ -48,7 +48,7 @@ export function SlidingToggle<T extends string>({
       ref={row}
       role="radiogroup"
       aria-label={label}
-      className={cn("relative inline-flex max-w-full flex-wrap gap-y-1 rounded-[1.4rem] border border-border/60 bg-background/40 p-1", className)}
+      className={cn("relative inline-flex max-w-full flex-wrap gap-y-1 rounded-lg border border-border/60 bg-background/40 p-1", className)}
       onKeyDown={(event) => {
         if (event.key === "ArrowRight" || event.key === "ArrowDown") {
           event.preventDefault();
@@ -63,7 +63,7 @@ export function SlidingToggle<T extends string>({
       {box ? (
         <span
           aria-hidden
-          className="absolute left-0 top-0 rounded-full bg-accent/15 ring-1 ring-accent/50 transition-transform duration-300 motion-reduce:transition-none"
+          className="absolute left-0 top-0 rounded-full bg-hover ring-1 ring-foreground/30 transition-transform duration-300 motion-reduce:transition-none"
           style={{
             width: box.width,
             height: box.height,
@@ -83,7 +83,7 @@ export function SlidingToggle<T extends string>({
             tabIndex={checked || (!options.some((item) => item.id === value) && option === options[0]) ? 0 : -1}
             onClick={() => onChange(option.id)}
             className={cn(
-              "relative z-10 h-11 whitespace-nowrap rounded-full px-3.5 text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+              "relative z-10 h-11 whitespace-nowrap rounded-lg px-3.5 text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
               checked ? "font-semibold text-foreground" : "text-muted-foreground hover:text-foreground",
             )}
           >

@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState, type FormEvent } from "react";
 import { format } from "date-fns";
 import { Link } from "react-router";
-import { BellRing, CalendarDays, Check, ChevronDown, ExternalLink, Leaf, Share2, Users } from "lucide-react";
+import { BellRing, Check, ChevronDown, ExternalLink, Leaf, Share2, Users } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { getStoredItem, setStoredItem } from "@/lib/deviceStorage";
@@ -25,7 +25,7 @@ import { startsOpenOnWideScreen } from "@/lib/wideScreen";
 import { COUNTED_FASTS, getFastCount, keepFastTogether, keptOnThisDevice, type FastCounts } from "@/lib/fastCount";
 import { PARISH_CHANGED_EVENT, getParish, newParishCode, parishLink, setParish, type Parish } from "@/lib/parish";
 import { Input } from "@/components/ui/input";
-import { showError, showSuccess } from "@/utils/toast";
+import { toast } from "sonner";
 
 const STORE_KEY = "fasting-journeys:v1";
 /** True once native fast reminders are on, so they can be rolled forward each time the app opens. */
@@ -43,22 +43,22 @@ function fastReminders(today: Date, calendar: ChurchCalendar) {
 function ShareSeasonButton({ season }: { season: SeasonInstance }) {
   async function share() {
     const url = `${PUBLIC_SITE_URL}/today`;
-    const text = `I'm keeping the ${season.name} with Nepsis Shield, a free Orthodox companion: a short prayer and practice for each day, the saints, and a quiet record. No account needed.`;
+    const text = `A free Orthodox companion for the ${season.name}: a short prayer and practice for each day.`;
     try {
       if (navigator.share) {
         await navigator.share({ title: `${season.name} with Nepsis Shield`, text, url });
         return;
       }
       await navigator.clipboard.writeText(`${text} ${url}`);
-      showSuccess("Invitation copied. Paste it anywhere to share.");
+      toast.success("Invitation copied. Paste it anywhere to share.");
     } catch (error) {
       // Closing the share sheet is not an error worth reporting.
-      if ((error as Error)?.name !== "AbortError") showError("Couldn't share right now.");
+      if ((error as Error)?.name !== "AbortError") toast.error("Couldn't share right now.");
     }
   }
 
   return (
-    <Button type="button" variant="ghost" size="sm" className="rounded-full" onClick={() => void share()}>
+    <Button type="button" variant="ghost" size="sm" onClick={() => void share()}>
       <Share2 className="mr-2 h-4 w-4" /> Invite someone
     </Button>
   );
@@ -81,7 +81,7 @@ function FastRemindersButton({ today, calendar }: { today: Date; calendar: Churc
       if (result.ok) {
         setStoredItem(FAST_REMINDERS_KEY, true);
         setNativeOn(true);
-        showSuccess(`You'll be reminded the evening before each fast (${reminders.length} in the next year).`);
+        toast.success(`You'll be reminded the evening before each fast (${reminders.length} in the next year).`);
         return;
       }
       if (isNativeReminderUnavailable(result)) {
@@ -94,10 +94,10 @@ function FastRemindersButton({ today, calendar }: { today: Date; calendar: Churc
           })),
         );
         downloadTextFile("orthodox-fasts.ics", ics, "text/calendar");
-        showSuccess("Calendar file downloaded. Open it to add the fasts, with an alert the evening before each.");
+        toast.success("Calendar file downloaded. Open it to add the fasts, with an alert the evening before each.");
         return;
       }
-      showError(
+      toast.error(
         "reason" in result && result.reason === "permission-denied"
           ? "Notifications are turned off for Nepsis Shield. Allow them in your phone's settings."
           : "Couldn't set fast reminders.",
@@ -115,7 +115,7 @@ function FastRemindersButton({ today, calendar }: { today: Date; calendar: Churc
     );
   }
   return (
-    <Button type="button" variant="outline" size="sm" className="rounded-full" disabled={busy} onClick={() => void enable()}>
+    <Button type="button" variant="outline" size="sm" disabled={busy} onClick={() => void enable()}>
       <BellRing className="mr-2 h-4 w-4" /> Remind me when fasts begin
     </Button>
   );
@@ -161,7 +161,7 @@ function KeepingTogether({ season }: { season: SeasonInstance }) {
     const next = await keepFastTogether(season);
     setBusy(false);
     if (next === null) {
-      showError("Couldn't add you right now. Please try again.");
+      toast.error("Couldn't add you right now. Please try again.");
       return;
     }
     setCounts(next);
@@ -177,9 +177,9 @@ function KeepingTogether({ season }: { season: SeasonInstance }) {
         return;
       }
       await navigator.clipboard.writeText(`${text} ${url}`);
-      showSuccess("Parish link copied. Send it to your parish group.");
+      toast.success("Parish link copied. Send it to your parish group.");
     } catch (error) {
-      if ((error as Error)?.name !== "AbortError") showError("Couldn't share right now.");
+      if ((error as Error)?.name !== "AbortError") toast.error("Couldn't share right now.");
     }
   }
 
@@ -213,18 +213,18 @@ function KeepingTogether({ season }: { season: SeasonInstance }) {
         : `Be the first to keep the ${season.name} together.`;
 
   return (
-    <div className="mt-3 rounded-2xl border border-accent/25 bg-accent/5 px-3.5 py-2.5">
+    <div className="mt-3 border-t border-border pt-3">
       <div className="flex flex-wrap items-center gap-2">
         <Users aria-hidden className="h-4 w-4 shrink-0 text-accent" />
         <p role="status" className="min-w-0 flex-1 text-sm">{line}</p>
         {kept ? null : (
-          <Button type="button" size="sm" variant="outline" className="rounded-full" disabled={busy} onClick={() => void join()}>
+          <Button type="button" size="sm" variant="outline" disabled={busy} onClick={() => void join()}>
             I'm keeping it
           </Button>
         )}
       </div>
       {parish ? (
-        <Button type="button" variant="link" size="sm" className="h-auto min-h-11 px-0 text-accent" onClick={() => void shareParish(parish)}>
+        <Button type="button" variant="link" size="sm" className="h-auto min-h-11 px-0" onClick={() => void shareParish(parish)}>
           Share the {parish.name} link
         </Button>
       ) : naming ? (
@@ -237,12 +237,12 @@ function KeepingTogether({ season }: { season: SeasonInstance }) {
             maxLength={60}
             className="min-w-0 flex-1"
           />
-          <Button type="submit" size="sm" className="rounded-full" disabled={!parishName.trim()}>
+          <Button type="submit" size="sm" disabled={!parishName.trim()}>
             Make the link
           </Button>
         </form>
       ) : (
-        <Button type="button" variant="link" size="sm" className="h-auto min-h-11 px-0 text-accent" onClick={() => setNaming(true)}>
+        <Button type="button" variant="link" size="sm" className="h-auto min-h-11 px-0" onClick={() => setNaming(true)}>
           Keep the fasts with your parish
         </Button>
       )}
@@ -255,7 +255,7 @@ function KeepingTogether({ season }: { season: SeasonInstance }) {
 // ("Christ is born!") is on the feast-greeting card, so it is not repeated here.
 function FastEnding({ season, kept }: { season: SeasonInstance; kept: number[] }) {
   return (
-    <Card className="candlelight-card rounded-[2rem] border p-5 text-center sm:p-7" aria-labelledby="season-ending-title">
+    <Card className="py-5 text-center sm:py-7" aria-labelledby="season-ending-title">
       <h2 id="season-ending-title" className="text-3xl">
         {FEAST_AFTER_FAST[season.id] ?? season.name}
       </h2>
@@ -281,7 +281,7 @@ function DayBody({ day }: { day: JourneyDay }) {
     <div className="grid gap-4">
       <p className="text-sm leading-relaxed text-muted-foreground">{day.theme}</p>
       {day.prayer ? (
-        <figure className="rounded-2xl border border-border/60 bg-background/45 p-4">
+        <figure className="rounded-lg border border-border/60 bg-background/45 p-4">
           <blockquote className="scripture-text text-[1.05rem] text-foreground/95">{day.prayer.text}</blockquote>
           <figcaption className="mt-2 text-xs font-semibold text-accent">{day.prayer.source}</figcaption>
         </figure>
@@ -291,7 +291,7 @@ function DayBody({ day }: { day: JourneyDay }) {
         <p className="mt-1 text-sm leading-relaxed text-foreground/90">{day.practice}</p>
       </div>
       {day.link?.href.startsWith("/") ? (
-        <Link to={day.link.href} className="inline-flex w-fit items-center gap-1.5 text-sm font-semibold text-accent underline-offset-2 hover:underline">
+        <Link to={day.link.href} className="inline-flex w-fit items-center gap-1.5 text-sm font-semibold text-primary underline-offset-2 underline decoration-1 hover:decoration-2">
           {day.link.label}
         </Link>
       ) : day.link ? (
@@ -299,7 +299,7 @@ function DayBody({ day }: { day: JourneyDay }) {
           href={day.link.href}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex w-fit items-center gap-1.5 text-sm font-semibold text-accent underline-offset-2 hover:underline"
+          className="inline-flex w-fit items-center gap-1.5 text-sm font-semibold text-primary underline-offset-2 underline decoration-1 hover:decoration-2"
         >
           {day.link.label} <ExternalLink aria-hidden className="h-3.5 w-3.5" />
           <span className="sr-only"> (opens in a new tab)</span>
@@ -335,7 +335,7 @@ function JourneyList({
               onClick={() => setOpen(expanded ? null : index)}
               className={cn(
                 "flex min-h-11 w-full items-center gap-3 rounded-xl px-3 py-2 text-left text-sm transition-colors hover:bg-muted/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
-                isToday ? "bg-accent/10 text-foreground" : "text-muted-foreground",
+                isToday ? "bg-hover text-foreground" : "text-muted-foreground",
               )}
             >
               <span className="w-16 shrink-0 text-xs tabular-nums">{format(addDays(season.start, index), "EEE d MMM")}</span>
@@ -379,8 +379,7 @@ export function SeasonJourneyCard({ today, calendar }: { today: Date; calendar: 
 
     return (
       <section className="border-t border-border/60 px-1 py-7" aria-labelledby="season-journey-title">
-        <p className="text-sm font-semibold text-muted-foreground">The fast</p>
-        <h2 id="season-journey-title" className="mt-1 text-2xl sm:text-3xl">{day.title}</h2>
+        <h2 id="season-journey-title" className="text-2xl sm:text-3xl">{day.title}</h2>
         {bodyOpen ? (
           <div id="season-day-body" className="mt-4">
             <DayBody day={day} />
@@ -392,7 +391,7 @@ export function SeasonJourneyCard({ today, calendar }: { today: Date; calendar: 
             aria-expanded={false}
             aria-controls="season-day-body"
             onClick={() => setBodyOpen(true)}
-            className="mt-2 inline-flex min-h-11 items-center gap-1 rounded-md text-sm font-semibold text-accent hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            className="mt-2 inline-flex min-h-11 items-center gap-1 rounded-md text-sm font-semibold text-primary underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring decoration-1 hover:decoration-2"
           >
             Today&rsquo;s verse and practice <ChevronDown aria-hidden className="h-4 w-4" />
           </button>
@@ -403,7 +402,7 @@ export function SeasonJourneyCard({ today, calendar }: { today: Date; calendar: 
             type="button"
             variant="outline"
             aria-pressed={keptToday}
-            className="rounded-full"
+           
             onClick={toggleKept}
           >
             <Check className="mr-2 h-4 w-4" /> {keptToday ? "Kept today" : "Mark today as kept"}
@@ -421,13 +420,13 @@ export function SeasonJourneyCard({ today, calendar }: { today: Date; calendar: 
           type="button"
           aria-expanded={showAll}
           onClick={() => setShowAll((open) => !open)}
-          className="mt-4 inline-flex min-h-11 items-center gap-1 rounded-md text-sm font-semibold text-accent hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          className="mt-4 inline-flex min-h-11 items-center gap-1 rounded-md text-sm font-semibold text-primary underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring decoration-1 hover:decoration-2"
         >
-          See the whole journey <ChevronDown className={cn("h-4 w-4 transition-transform", showAll && "rotate-180")} />
+          See every day <ChevronDown className={cn("h-4 w-4 transition-transform", showAll && "rotate-180")} />
         </button>
         {showAll ? (
           <>
-            <Link to={`/fasts/${season.id}`} className="mt-1 inline-flex min-h-11 items-center text-sm font-semibold text-accent underline-offset-2 hover:underline">
+            <Link to={`/fasts/${season.id}`} className="mt-1 inline-flex min-h-11 items-center text-sm font-semibold text-primary underline-offset-2 underline decoration-1 hover:decoration-2">
               About the {season.name}: dates and how it is kept
             </Link>
             <JourneyList season={season} calendar={calendar} todayIndex={index} kept={kept} />
@@ -449,22 +448,20 @@ export function SeasonJourneyCard({ today, calendar }: { today: Date; calendar: 
     const { season, daysUntil } = upcoming;
     const firstDay = journeyDay(season, 0, calendar);
     return (
-      <Card className="rounded-[2rem] border p-5 sm:p-6" aria-labelledby="season-journey-title">
-        <p className="inline-flex items-center gap-1.5 text-xs font-semibold text-accent">
-          <CalendarDays className="h-3.5 w-3.5" /> Coming up, {daysUntil === 1 ? "tomorrow" : `in ${daysUntil} days`}
-        </p>
-        <h2 id="season-journey-title" className="mt-2 text-2xl font-semibold tracking-tight">
+      <Card className="py-5 sm:py-6" aria-labelledby="season-journey-title">
+        <h2 id="season-journey-title" className="text-2xl font-semibold tracking-tight">
           {season.name} begins {format(season.start, "EEEE, MMMM d")}
         </h2>
+        <p className="mt-1 text-sm text-muted-foreground">Coming up, {daysUntil === 1 ? "tomorrow" : `in ${daysUntil} days`}</p>
         <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{season.summary}</p>
         <div className="mt-3 flex flex-wrap items-center justify-between gap-3">
           <button
             type="button"
             aria-expanded={showAll}
             onClick={() => setShowAll((open) => !open)}
-            className="inline-flex items-center gap-1 rounded-md text-sm font-semibold text-accent hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            className="inline-flex items-center gap-1 rounded-md text-sm font-semibold text-primary underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring decoration-1 hover:decoration-2"
           >
-            Preview the journey <ChevronDown className={cn("h-4 w-4 transition-transform", showAll && "rotate-180")} />
+            Preview the days <ChevronDown className={cn("h-4 w-4 transition-transform", showAll && "rotate-180")} />
           </button>
           <div className="flex flex-wrap items-center gap-2">
             <ShareSeasonButton season={season} />
@@ -475,8 +472,8 @@ export function SeasonJourneyCard({ today, calendar }: { today: Date; calendar: 
         {showAll ? (
           <div className="mt-4 grid gap-4">
             <div>
-              <p className="text-xs font-semibold text-muted-foreground">Day 1</p>
-              <h3 className="mt-1 text-xl font-semibold">{firstDay.title}</h3>
+              <h3 className="text-xl font-semibold">{firstDay.title}</h3>
+              <p className="mt-1 text-sm text-muted-foreground">Day 1</p>
               <div className="mt-3">
                 <DayBody day={firstDay} />
               </div>

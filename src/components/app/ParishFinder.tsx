@@ -153,7 +153,7 @@ function LocatorButtons({ items }: { items: Locator[] }) {
           key={l.url}
           asChild
           variant="outline"
-          className="btn-wrap h-11 justify-between rounded-2xl border-border/60 bg-background/50 hover:bg-background/70"
+          className="btn-wrap h-11 justify-between border-border/60 bg-background/50 hover:bg-background/70"
         >
           <a href={l.url} target="_blank" rel="noopener noreferrer">
             <span className="min-w-0">
@@ -177,10 +177,9 @@ export function ParishFinder() {
 
   return (
     <div className="grid gap-4">
-      <Card className="rounded-3xl border-border/60 bg-card p-5 shadow-sm">
+      <Card className="py-5">
         <div className="flex items-start justify-between gap-3">
           <div>
-            <p className="text-xs font-semibold tracking-wide text-muted-foreground">Parish</p>
             <h2 className="text-xl font-semibold tracking-tight">Parish finder</h2>
             <p className="mt-1 text-sm text-muted-foreground">
               Official directories (based on your preferred jurisdiction in Settings), plus more.
@@ -193,16 +192,16 @@ export function ParishFinder() {
 
         <div className="grid gap-4">
           <div>
-            <p className="text-xs font-semibold tracking-wide text-muted-foreground">
+            <h3 className="text-base font-semibold text-foreground">
               Recommended
-            </p>
+            </h3>
             <div className="mt-2">
               <LocatorButtons items={primary} />
             </div>
           </div>
 
           <div>
-            <p className="text-xs font-semibold tracking-wide text-muted-foreground">
+            <p className="text-sm font-medium text-foreground">
               More jurisdictions
             </p>
             <p className="mt-1 text-sm text-muted-foreground">
@@ -214,7 +213,7 @@ export function ParishFinder() {
           </div>
         </div>
 
-        <div className="mt-4 rounded-2xl border border-border/60 bg-muted/20 p-4">
+        <div className="mt-4 rounded-lg border border-border/60 bg-muted/20 p-4">
           <div className="flex items-start gap-3">
             <Church className="mt-0.5 h-4 w-4 text-muted-foreground" />
             <p className="text-sm text-muted-foreground">

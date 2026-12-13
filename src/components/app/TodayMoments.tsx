@@ -47,7 +47,7 @@ export function TodayMoments({ moments }: { moments: TodayMoment[] }) {
           type="button"
           aria-expanded={open}
           onClick={() => setOpen((value) => !value)}
-          className="flex w-full items-center justify-between gap-3 rounded-2xl border border-border/60 bg-card/60 px-4 py-3 text-left text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          className="flex w-full items-center justify-between gap-3 rounded-lg border border-border/60 bg-card/60 px-4 py-3 text-left text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
         >
           <span className="min-w-0">
             <span className="font-semibold">{open ? "Show less" : "Also today"}</span>

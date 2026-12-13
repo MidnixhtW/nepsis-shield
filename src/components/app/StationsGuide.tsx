@@ -36,7 +36,7 @@ export function StationsGuide() {
 
   return (
     <div className="grid gap-4">
-      <Card className="rounded-3xl border-primary/25 bg-gradient-to-br from-primary/10 via-card to-card p-5 shadow-sm">
+      <Card className="py-5">
         <div className="flex items-start gap-3">
           <Info aria-hidden className="mt-0.5 h-5 w-5 shrink-0 text-primary" />
           <p className="text-sm leading-relaxed text-muted-foreground">
@@ -47,7 +47,7 @@ export function StationsGuide() {
         </div>
       </Card>
 
-      <Card className="rounded-3xl p-5 sm:p-6">
+      <Card className="py-5 sm:py-6">
         <Progress
           value={((done ? STATIONS.length : index + 1) / STATIONS.length) * 100}
           aria-label={done ? "Way of the Cross complete" : `Station ${index + 1} of ${STATIONS.length}`}
@@ -62,23 +62,22 @@ export function StationsGuide() {
             <p className="scripture-text mx-auto mt-4 max-w-md text-lg leading-relaxed">
               Glory to Thy long-suffering, O Lord, glory to Thee. Keep vigil with us until the third day.
             </p>
-            <Button type="button" variant="outline" className="mt-6 rounded-2xl" onClick={() => go(0)}>
+            <Button type="button" variant="outline" className="mt-6" onClick={() => go(0)}>
               <RotateCcw aria-hidden className="mr-2 h-4 w-4" /> Begin again
             </Button>
           </div>
         ) : (
           <div className="mt-5">
-            <p className="text-sm font-semibold text-muted-foreground tabular-nums">Station {index + 1} of {STATIONS.length}</p>
-            <h2 ref={headingRef} tabIndex={-1} className="mt-1 text-2xl focus:outline-none sm:text-3xl">
+            <h2 ref={headingRef} tabIndex={-1} className="text-2xl focus:outline-none sm:text-3xl">
               {station.title}
             </h2>
-            <p className="mt-1 text-sm text-muted-foreground">{station.source}</p>
+            <p className="mt-1 text-sm text-muted-foreground"><span className="tabular-nums">Station {index + 1} of {STATIONS.length}</span> · {station.source}</p>
 
             <div className="scripture-text mt-5 space-y-3 text-lg leading-relaxed">
               <p>
-                <span className="font-semibold text-cinnabar">V.</span> {STATIONS_VERSICLE}
+                <span className="font-semibold text-rubric">V.</span> {STATIONS_VERSICLE}
                 <br />
-                <span className="font-semibold text-cinnabar">R.</span> {STATIONS_RESPONSE}
+                <span className="font-semibold text-rubric">R.</span> {STATIONS_RESPONSE}
               </p>
               <p>{station.meditation}</p>
               <p className="text-foreground/85">{STATIONS_CLOSE}</p>
@@ -88,10 +87,10 @@ export function StationsGuide() {
 
         {!done ? (
           <div className="mt-6 flex items-center justify-between gap-3">
-            <Button type="button" variant="outline" className="h-12 rounded-2xl px-5" disabled={index === 0} onClick={() => go(index - 1)}>
+            <Button type="button" variant="outline" className="h-12 px-5" disabled={index === 0} onClick={() => go(index - 1)}>
               <ChevronLeft aria-hidden className="mr-1 h-4 w-4" /> Back
             </Button>
-            <Button type="button" className="h-12 flex-1 rounded-2xl sm:flex-none sm:px-10" onClick={() => go(index + 1)}>
+            <Button type="button" className="h-12 flex-1 sm:flex-none sm:px-10" onClick={() => go(index + 1)}>
               {index === STATIONS.length - 1 ? "Finish" : "Next station"} <ChevronRight aria-hidden className="ml-1 h-4 w-4" />
             </Button>
           </div>

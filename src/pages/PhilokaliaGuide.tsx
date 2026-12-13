@@ -16,7 +16,6 @@ import {
   Search,
   Send,
   ShieldCheck,
-  Sparkles,
   Sprout,
 } from "lucide-react";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
@@ -30,9 +29,9 @@ import { Separator } from "@/components/ui/separator";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Textarea } from "@/components/ui/textarea";
 import { lockPhilokaliaGuide } from "@/lib/philokaliaUnlock";
-import { showError, showSuccess } from "@/utils/toast";
+import { toast } from "sonner";
 import { PageContainer } from "@/components/app/PageContainer";
-import { PremiumPageHeader } from "@/components/app/PremiumPageHeader";
+import { PageHead } from "@/components/app/PageHead";
 
 type Message = {
 
@@ -169,11 +168,11 @@ function guideResponse(input: string) {
   }
 
   if (includesAny(q, ["confession", "confess", "shame", "guilt", "repent"])) {
-    return `Prepare for confession simply: pray Psalm 50/51, ask God for truth without despair, and write a short plain list of sins without long explanations or self-defense.\n\nRepentance is not self-hatred. It is returning to Christ with honesty, humility, and hope. If you feel crushed by shame, keep the preparation shorter and more concrete: what happened, what pattern you see, and what mercy you need.\n\nStart with ${sourcesToCheck} for trustworthy Orthodox background on repentance, confession, and parish life.\n\n${priestReminder}`;
+    return `Prepare for confession simply: pray Psalm 50/51, ask God to show you the truth and do not despair, and write a short plain list of sins without long explanations or self-defense.\n\nRepentance is not self-hatred. It is returning to Christ with honesty, humility, and hope. If you feel crushed by shame, keep the preparation shorter and more concrete: what happened, what pattern you see, and what mercy you need.\n\nStart with ${sourcesToCheck} for trustworthy Orthodox background on repentance, confession, and parish life.\n\n${priestReminder}`;
   }
 
   if (includesAny(q, ["pray", "prayer", "rule", "jesus prayer", "distracted", "failing"])) {
-    return `Begin smaller than your ambition. A humble rule might be: the Trisagion prayers, the Lord’s Prayer, one short Psalm or Gospel reading, and a few minutes of the Jesus Prayer. Keep it steady.\n\nWhen distracted, return gently. Do not judge prayer by emotion, length, novelty, or intensity. What matters is faithfulness before God.\n\nFor grounding, start with ${sourcesToCheck}, especially the Church’s public prayers and basic catechesis.\n\n${priestReminder}`;
+    return `Begin smaller than your ambition. A humble rule might be: the Trisagion prayers, the Lord’s Prayer, one short Psalm or Gospel reading, and a few minutes of the Jesus Prayer. Keep it every day.\n\nWhen distracted, return to the prayer. Do not judge prayer by emotion, length, novelty, or intensity. What matters is faithfulness before God.\n\nFor grounding, start with ${sourcesToCheck}, especially the Church’s public prayers and basic catechesis.\n\n${priestReminder}`;
   }
 
   if (includesAny(q, ["fast", "fasting", "food", "lent", "wednesday", "friday"])) {
@@ -197,9 +196,9 @@ function guideResponse(input: string) {
 
 function SectionCard({ title, children, icon }: { title: string; children: React.ReactNode; icon: React.ReactNode }) {
   return (
-    <Card className="rounded-3xl border-border/60 bg-card/90 p-5 text-card-foreground shadow-sm backdrop-blur-xl">
+    <Card className="py-5 text-card-foreground">
       <div className="flex items-center gap-2">
-        <span className="grid h-9 w-9 place-items-center rounded-2xl bg-primary/10 text-primary">{icon}</span>
+        <span aria-hidden className="text-muted-foreground">{icon}</span>
         <h2 className="text-lg font-semibold tracking-tight">{title}</h2>
       </div>
       <Separator className="my-4" />
@@ -210,7 +209,7 @@ function SectionCard({ title, children, icon }: { title: string; children: React
 
 function CalmNote({ title, body }: { title: string; body: string }) {
   return (
-    <div className="rounded-2xl border border-border/60 bg-background/55 p-4">
+    <div className="rounded-lg border border-border/60 bg-background/55 p-4">
       <p className="font-semibold text-foreground">{title}</p>
       <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{body}</p>
     </div>
@@ -228,12 +227,12 @@ function PatronDetail({ patron, today }: { patron: MyPatron; today: Date }) {
   return (
     <div className="grid gap-3 text-sm leading-relaxed">
       <p className="text-muted-foreground">{patron.life}</p>
-      <blockquote className="rounded-2xl border border-primary/20 bg-primary/5 p-4">
+      <blockquote className="rounded-lg border border-border p-4">
         <p className="font-serif text-base italic">"{patron.line}"</p>
         <p className="mt-1 text-sm text-muted-foreground">{patron.lineSource}</p>
       </blockquote>
       <p><span className="font-semibold">Today: </span>{patron.practice}</p>
-      <p className="rounded-2xl border border-border/60 bg-background/55 p-4">{patron.prayer}</p>
+      <p className="rounded-lg border border-border/60 bg-background/55 p-4">{patron.prayer}</p>
       <a
         href={ocaLivesUrl(nextFeast(patron, today))}
         target="_blank"
@@ -251,7 +250,7 @@ function PatronShelf() {
   const { patron, isFeast } = patronForDay(today);
   return (
     <div className="grid gap-4">
-      <SectionCard title={isFeast ? "Feast of your patron" : "Today's patron"} icon={<Sparkles className="h-4 w-4" />}>
+      <SectionCard title={isFeast ? "Feast of your patron" : "Today's patron"} icon={<Church className="h-4 w-4" />}>
         <p className="text-base font-semibold">{patron.name}</p>
         <p className="text-sm text-muted-foreground">{patron.title}, {feastLine(patron, today)}</p>
         <div className="mt-4">
@@ -329,7 +328,7 @@ export default function PhilokaliaGuide() {
     storeGuideCode(next);
     setCode(next);
     setCodeDraft("");
-    showSuccess("Guide connected on this device.");
+    toast.success("Guide connected on this device.");
   }
 
   function forgetCode() {
@@ -343,7 +342,7 @@ export default function PhilokaliaGuide() {
       (window as unknown as { SpeechRecognition?: new () => SpeechRecognitionLike; webkitSpeechRecognition?: new () => SpeechRecognitionLike }).webkitSpeechRecognition;
 
     if (!SpeechRecognitionCtor) {
-      showError("Voice dictation is not available in this browser.");
+      toast.error("Voice dictation is not available in this browser.");
       return;
     }
 
@@ -369,33 +368,30 @@ export default function PhilokaliaGuide() {
 
   function hideGuide() {
     lockPhilokaliaGuide();
-    showSuccess("Philokalia Guide hidden again.");
+    toast.success("Philokalia Guide hidden again.");
     navigate("/today");
   }
 
   return (
     <PageContainer width="wide">
-      <PremiumPageHeader
-        eyebrow="Hidden guide"
+      <PageHead
         title="Philokalia Guide"
-        description="A restrained Orthodox watchfulness guide with built-in source notes from OCA catechesis and canonical Orthodox resources."
-        icon={<Sprout className="h-5 w-5" />}
         actions={
           <>
-            <Button asChild variant="outline" className="premium-action"><Link to="/today"><Home className="mr-2 h-4 w-4" /> Today</Link></Button>
-            <Button type="button" variant="outline" className="premium-action" onClick={hideGuide}><Lock className="mr-2 h-4 w-4" /> Hide again</Button>
+            <Button asChild variant="outline" size="sm"><Link to="/today"><Home className="h-4 w-4" /> Today</Link></Button>
+            <Button type="button" variant="outline" size="sm" onClick={hideGuide}><Lock className="h-4 w-4" /> Hide again</Button>
           </>
         }
       />
 
-      <div className="mt-5 grid min-w-0 gap-4 lg:grid-cols-[minmax(0,1.45fr)_minmax(18rem,0.55fr)]">
+      <div className="grid min-w-0 gap-4 lg:grid-cols-[minmax(0,1.45fr)_minmax(18rem,0.55fr)]">
 
           <Tabs defaultValue="ask" className="min-w-0 w-full">
-            <TabsList className="premium-tabs flex h-auto w-full gap-1 p-1.5 sm:gap-1.5">
-              <TabsTrigger value="ask" className="premium-tab min-h-10 touch:min-h-11 flex-1 px-3 py-2 text-xs font-medium sm:px-4 sm:text-sm">Ask</TabsTrigger>
-              <TabsTrigger value="patrons" className="premium-tab min-h-10 touch:min-h-11 flex-1 px-3 py-2 text-xs font-medium sm:px-4 sm:text-sm">Patrons</TabsTrigger>
-              <TabsTrigger value="sources" className="premium-tab min-h-10 touch:min-h-11 flex-1 px-3 py-2 text-xs font-medium sm:px-4 sm:text-sm">Sources</TabsTrigger>
-              <TabsTrigger value="rule" className="premium-tab min-h-10 touch:min-h-11 flex-1 px-3 py-2 text-xs font-medium sm:px-4 sm:text-sm">Rule</TabsTrigger>
+            <TabsList className="w-full">
+              <TabsTrigger value="ask" className="flex-1">Ask</TabsTrigger>
+              <TabsTrigger value="patrons" className="flex-1">Patrons</TabsTrigger>
+              <TabsTrigger value="sources" className="flex-1">Sources</TabsTrigger>
+              <TabsTrigger value="rule" className="flex-1">Rule</TabsTrigger>
             </TabsList>
 
             <TabsContent value="ask" className="mt-4 min-w-0">
@@ -405,7 +401,7 @@ export default function PhilokaliaGuide() {
                     {messages.map((message, index) => (
                       <div
                         key={`${message.role}-${index}`}
-                        className={message.role === "guide" ? "rounded-2xl border border-border/60 bg-muted/25 p-4" : "rounded-2xl border border-primary/20 bg-primary/10 p-4"}
+                        className={message.role === "guide" ? "rounded-lg border border-border/60 bg-muted/25 p-4" : "rounded-lg border border-border p-4"}
                       >
                         <p className="text-xs font-semibold text-muted-foreground">
                           {message.role === "guide" ? "Philokalia Guide" : "You"}
@@ -425,13 +421,13 @@ export default function PhilokaliaGuide() {
                       value={input}
                       onChange={(event) => setInput(event.target.value)}
                       placeholder="Ask about prayer, catechism, OCA sources, fasting, confession, parish life, or mercy..."
-                      className="min-h-28 rounded-2xl border-border/60 bg-background/70 text-foreground placeholder:text-muted-foreground"
+                      className="min-h-28 rounded-lg border-border/60 bg-background/70 text-foreground placeholder:text-muted-foreground"
                     />
                     <div className="flex flex-wrap gap-2">
-                      <Button type="button" className="rounded-2xl" onClick={() => void askGuide()} disabled={thinking}>
+                      <Button type="button" onClick={() => void askGuide()} disabled={thinking}>
                         <Send className="mr-2 h-4 w-4" /> Ask
                       </Button>
-                      <Button type="button" variant="outline" className="rounded-2xl border-border/60" onClick={listening ? stopVoice : startVoice}>
+                      <Button type="button" variant="outline" className="border-border/60" onClick={listening ? stopVoice : startVoice}>
                         {listening ? <MicOff className="mr-2 h-4 w-4" /> : <Mic className="mr-2 h-4 w-4" />}
                         {listening ? "Stop" : "Dictate"}
                       </Button>
@@ -443,7 +439,7 @@ export default function PhilokaliaGuide() {
                   {code ? (
                     <div className="flex flex-wrap items-center justify-between gap-3 text-sm text-muted-foreground">
                       <p>Questions go to Claude through your site. The access code is kept on this device only.</p>
-                      <Button type="button" variant="outline" size="sm" className="rounded-full" onClick={forgetCode}>Forget code</Button>
+                      <Button type="button" variant="outline" size="sm" onClick={forgetCode}>Forget code</Button>
                     </div>
                   ) : (
                     <form
@@ -462,9 +458,9 @@ export default function PhilokaliaGuide() {
                           onChange={(event) => setCodeDraft(event.target.value)}
                           placeholder="Access code"
                           aria-label="Guide access code"
-                          className="rounded-2xl"
+                          className="rounded-lg"
                         />
-                        <Button type="submit" className="rounded-2xl">Connect</Button>
+                        <Button type="submit">Connect</Button>
                       </div>
                     </form>
                   )}
@@ -477,7 +473,7 @@ export default function PhilokaliaGuide() {
                         key={card.title}
                         type="button"
                         onClick={() => void askGuide(card.body)}
-                        className="rounded-2xl border border-border/60 bg-background/55 p-4 text-left transition-colors hover:border-primary/30 hover:bg-primary/5"
+                        className="rounded-lg border border-border/60 bg-background/55 p-4 text-left transition-colors hover:border-input hover:bg-hover"
                       >
                         <span className="flex items-center gap-2 text-sm font-semibold">{card.icon}{card.title}</span>
                         <span className="mt-1 block text-xs leading-relaxed text-muted-foreground">{card.body}</span>
@@ -504,7 +500,7 @@ export default function PhilokaliaGuide() {
                       href={source.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="rounded-2xl border border-border/60 bg-background/55 p-4 transition-colors hover:border-primary/30 hover:bg-primary/5"
+                      className="rounded-lg border border-border/60 bg-background/55 p-4 transition-colors hover:border-input hover:bg-hover"
                     >
                       <span className="flex items-center justify-between gap-3 text-sm font-semibold">
                         {source.title}
@@ -538,7 +534,7 @@ export default function PhilokaliaGuide() {
                     href={source.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="rounded-2xl border border-border/60 bg-background/55 p-3 text-sm transition-colors hover:border-primary/30 hover:bg-primary/5"
+                    className="rounded-lg border border-border/60 bg-background/55 p-3 text-sm transition-colors hover:border-input hover:bg-hover"
                   >
                     <span className="font-semibold">{source.title}</span>
                     <span className="mt-1 block text-xs leading-relaxed text-muted-foreground">{source.note}</span>

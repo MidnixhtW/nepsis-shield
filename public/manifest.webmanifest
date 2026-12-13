@@ -11,8 +11,8 @@
     "minimal-ui",
     "browser"
   ],
-  "background_color": "#1b2113",
-  "theme_color": "#2f3a1f",
+  "background_color": "#10110E",
+  "theme_color": "#10110E",
   "orientation": "any",
   "categories": [
     "lifestyle",
@@ -21,7 +21,7 @@
   ],
   "icons": [
     {
-      "src": "/military-orthodox-cross.svg",
+      "src": "/app-icon.svg",
       "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "any"
@@ -43,6 +43,12 @@
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
+    },
+    {
+      "src": "/icons/icon-monochrome-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "monochrome"
     }
   ],
   "shortcuts": [
@@ -53,7 +59,7 @@
       "url": "/pray?tab=daily&begin=morning",
       "icons": [
         {
-          "src": "/military-orthodox-cross.svg",
+          "src": "/favicon.svg",
           "sizes": "any",
           "type": "image/svg+xml"
         }
@@ -66,7 +72,7 @@
       "url": "/pray?tab=daily&begin=night",
       "icons": [
         {
-          "src": "/military-orthodox-cross.svg",
+          "src": "/favicon.svg",
           "sizes": "any",
           "type": "image/svg+xml"
         }
@@ -79,7 +85,7 @@
       "url": "/pray?tab=counter",
       "icons": [
         {
-          "src": "/military-orthodox-cross.svg",
+          "src": "/favicon.svg",
           "sizes": "any",
           "type": "image/svg+xml"
         }
@@ -88,11 +94,11 @@
     {
       "name": "60-second reset",
       "short_name": "Reset",
-      "description": "Breathe, orient, pray, act.",
+      "description": "A one-minute reset.",
       "url": "/today#ground",
       "icons": [
         {
-          "src": "/military-orthodox-cross.svg",
+          "src": "/favicon.svg",
           "sizes": "any",
           "type": "image/svg+xml"
         }

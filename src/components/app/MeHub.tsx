@@ -1,4 +1,4 @@
-import type { ComponentType, ReactNode } from "react";
+import type { ReactNode } from "react";
 import { Link } from "react-router";
 import { ChevronRight } from "lucide-react";
 import { FavoriteStar } from "@/components/app/FavoriteStar";
@@ -9,6 +9,7 @@ import { useFavorites } from "@/lib/favorites";
 import { useRecentPlaces } from "@/lib/recentPlaces";
 import { CURRENT_VERSION } from "@/lib/releaseInfo";
 import { PolicyLinks } from "@/components/app/PolicyLinks";
+import { PageHead } from "@/components/app/PageHead";
 import { t } from "@/i18n";
 
 // One row style and one heading style for the whole screen, the same as the lists on Learn: a title in the book face,
@@ -18,7 +19,7 @@ function Row({ to, label, hint, trailing }: { to: string; label: string; hint?: 
     <li className="relative border-b border-border/80">
       <Link
         to={to}
-        className="flex min-h-14 items-center gap-3 px-1 py-3 transition-colors hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
+        className="flex min-h-14 items-center gap-3 px-1 py-3 transition-colors hover:bg-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
       >
         <span className="min-w-0 flex-1">
           <span className="block truncate font-display text-lg leading-tight">{label}</span>
@@ -58,9 +59,7 @@ export function MeHub() {
   return (
     <div className="mx-auto grid w-full max-w-3xl gap-8">
       {/* Settings has one home, the App list below; the header menu covers search and themes on every screen. */}
-      <div className="px-1">
-        <h1 className="text-3xl sm:text-4xl">{t("me.title")}</h1>
-      </div>
+      <PageHead title={t("me.title")} className="mb-0 sm:mb-0" />
 
       <PatronOpening />
 

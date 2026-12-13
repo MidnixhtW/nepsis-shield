@@ -5,7 +5,7 @@ import { Separator } from "@/components/ui/separator";
 import { Switch } from "@/components/ui/switch";
 import { APP_REMINDER_OPTIONS, getAppReminderPrefs, setAppReminder, type AppReminderKey } from "@/lib/appReminders";
 import { nativeRemindersAvailable } from "@/lib/systemPrayerReminders";
-import { showError } from "@/utils/toast";
+import { toast } from "sonner";
 
 // Settings: the reminders beyond the prayer times. Each is off until turned on; at most one of them comes in a day.
 export function OtherReminders() {
@@ -21,7 +21,7 @@ export function OtherReminders() {
     if (!result.ok && on) {
       setPrefs((current) => ({ ...current, [key]: false }));
       await setAppReminder(key, false);
-      showError(
+      toast.error(
         result.reason === "permission-denied"
           ? "Notifications are turned off for Nepsis Shield. Allow them in your phone's settings."
           : "Couldn't set that reminder.",
@@ -30,7 +30,7 @@ export function OtherReminders() {
   }
 
   return (
-    <Card id="other-reminders" className="scroll-mt-24 rounded-3xl border-border/60 bg-card p-5 shadow-sm">
+    <Card id="other-reminders" className="scroll-mt-24 py-5">
       <h2 className="text-xl">Other reminders</h2>
       <p className="mt-1 text-sm text-muted-foreground">
         For days that matter in the Church. At most one of these comes in a day, besides your prayer reminders.

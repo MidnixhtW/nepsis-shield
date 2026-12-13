@@ -39,9 +39,9 @@ function preloadTabs() {
 function SectionPlaceholder() {
   return (
     <div role="status" aria-label="Loading" className="mx-auto grid w-full max-w-4xl gap-5">
-      <Skeleton className="h-56 rounded-3xl" />
-      <Skeleton className="h-36 rounded-3xl" />
-      <Skeleton className="h-24 rounded-3xl" />
+      <Skeleton className="h-56 rounded-lg" />
+      <Skeleton className="h-36 rounded-lg" />
+      <Skeleton className="h-24 rounded-lg" />
     </div>
   );
 }

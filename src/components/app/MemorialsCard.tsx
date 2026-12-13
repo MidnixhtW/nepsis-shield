@@ -10,7 +10,7 @@ import { addDays } from "@/lib/fastingSeasons";
 import { createAllDayEventsIcs, downloadTextFile } from "@/lib/ics";
 import { daysUntil, memorialsFor, soulSaturdays, type Memorial } from "@/lib/memorials";
 import { isNativeReminderUnavailable, scheduleSeasonReminders } from "@/lib/systemPrayerReminders";
-import { showError, showSuccess } from "@/utils/toast";
+import { toast } from "sonner";
 
 /** Show the card when a memorial is this close. */
 const SOON_DAYS = 7;
@@ -71,7 +71,7 @@ export function MemorialsCard({ today }: { today: Date }) {
     if (result.ok) {
       setStoredItem(NATIVE_KEY, true);
       setNativeOn(true);
-      showSuccess("You'll be reminded the evening before each memorial day.");
+      toast.success("You'll be reminded the evening before each memorial day.");
       return;
     }
     if (isNativeReminderUnavailable(result)) {
@@ -84,14 +84,14 @@ export function MemorialsCard({ today }: { today: Date }) {
         })),
       );
       downloadTextFile("memorial-days.ics", ics, "text/calendar");
-      showSuccess("Calendar file downloaded. Open it to add the memorial days.");
+      toast.success("Calendar file downloaded. Open it to add the memorial days.");
       return;
     }
-    showError("Couldn't set memorial reminders.");
+    toast.error("Couldn't set memorial reminders.");
   }
 
   return (
-    <Card className="rounded-[1.5rem] border p-5" role="region" aria-label="Remembering the departed">
+    <Card className="py-5" role="region" aria-label="Remembering the departed">
       <p className="inline-flex items-center gap-1.5 text-xs font-semibold text-accent">
         <Flame aria-hidden className="h-3.5 w-3.5" /> Remembering the departed
       </p>
@@ -107,10 +107,10 @@ export function MemorialsCard({ today }: { today: Date }) {
         Pray for them by name: “Give rest, O Lord, to the soul of Thy servant.” Ask your priest about a memorial service, and bring kolyva if your parish keeps the custom.
       </p>
       <div className="mt-4 flex flex-wrap gap-2">
-        <Button asChild variant="outline" size="sm" className="rounded-full">
+        <Button asChild variant="outline" size="sm">
           <Link to="/pray?tab=services&service=panikhida">Pray the Panikhida</Link>
         </Button>
-        <Button asChild variant="ghost" size="sm" className="rounded-full">
+        <Button asChild variant="ghost" size="sm">
           <Link to="/pray?tab=names">Open names</Link>
         </Button>
         {nativeOn ? (
@@ -118,7 +118,7 @@ export function MemorialsCard({ today }: { today: Date }) {
             <BellRing className="h-3.5 w-3.5 text-accent" /> Memorial reminders are on
           </span>
         ) : (
-          <Button type="button" variant="ghost" size="sm" className="rounded-full" onClick={() => void remind()}>
+          <Button type="button" variant="ghost" size="sm" onClick={() => void remind()}>
             <BellRing className="mr-2 h-4 w-4" /> Remind me of memorial days
           </Button>
         )}

@@ -11,7 +11,7 @@ export function BackupReminderCard() {
   if (!due) return null;
 
   return (
-    <Card className="flex flex-wrap items-start gap-3 rounded-[1.5rem] border p-4 sm:items-center sm:p-5" role="region" aria-label="Backup reminder">
+    <Card className="flex flex-wrap items-start gap-3 py-4 sm:items-center sm:py-5" role="region" aria-label="Backup reminder">
       <HardDriveDownload className="mt-0.5 h-5 w-5 shrink-0 text-accent sm:mt-0" />
       <div className="min-w-0 flex-1">
         <p className="text-sm font-semibold">Back up your prayer data</p>
@@ -24,7 +24,7 @@ export function BackupReminderCard() {
           type="button"
           variant="ghost"
           size="sm"
-          className="rounded-full"
+         
           onClick={() => {
             snoozeBackupReminder();
             setDue(false);
@@ -32,7 +32,7 @@ export function BackupReminderCard() {
         >
           Remind me later
         </Button>
-        <Button asChild size="sm" className="rounded-full">
+        <Button asChild size="sm">
           <Link to="/privacy#backup">Back up now</Link>
         </Button>
       </div>

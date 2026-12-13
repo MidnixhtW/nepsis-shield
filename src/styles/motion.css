@@ -1,0 +1,48 @@
+/* The only ambient motion left: the vigil lamp's flicker and the breathing ring. Both carry meaning. */
+@layer base {
+  /* The bright flame reads on dark pages but is about 1.6:1 on Day's paper, so light pages get a deeper amber (3.8:1). */
+  .lamp-lit {
+    color: hsl(32 90% 38%);
+    animation: lamp-flicker 3.2s ease-in-out infinite;
+  }
+
+  html:is(.dark, .seasonal, .midnight, .lenten, .red-dark) .lamp-lit {
+    color: hsl(40 92% 62%);
+  }
+
+  /* Night watch keeps every colour red, the flame included, so the eyes stay adjusted to the dark. */
+  html.night-watch .lamp-lit {
+    color: hsl(var(--foreground));
+  }
+
+  @keyframes lamp-flicker {
+    0%, 100% { opacity: 1; }
+    45% { opacity: 0.86; }
+    60% { opacity: 0.96; }
+  }
+
+  /* The reset's breath: in 4s (grow), hold 2s, out 6s (shrink); 12 seconds a breath. */
+  .breath-ring {
+    animation: breath 12s linear infinite;
+    transform-origin: center;
+    will-change: transform;
+  }
+
+  @keyframes breath {
+    0% { transform: scale(0.62); animation-timing-function: ease-in-out; }
+    33.33% { transform: scale(1); }
+    50% { transform: scale(1); animation-timing-function: ease-in-out; }
+    100% { transform: scale(0.62); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .breath-ring {
+      animation: none;
+      transform: scale(0.85);
+    }
+
+    .lamp-lit {
+      animation: none;
+    }
+  }
+}

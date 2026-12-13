@@ -35,17 +35,17 @@ export function SetupRuleCard() {
   }
 
   return (
-    <Card className="flex flex-wrap items-center gap-3 rounded-[1.5rem] border border-border/80 p-4 sm:p-5" role="region" aria-label="Set up your daily rule">
+    <Card className="flex flex-wrap items-center gap-3 py-4 sm:py-5" role="region" aria-label="Set up your daily rule">
       <Compass aria-hidden className="h-5 w-5 shrink-0 text-accent" />
       <div className="min-w-0 flex-1">
         <p className="text-sm font-semibold">Set up your daily rule</p>
         <p className="mt-0.5 text-sm leading-relaxed text-muted-foreground">Three short questions shape a small rule of prayer you can keep.</p>
       </div>
       <div className="flex basis-full justify-end gap-2 sm:basis-auto">
-        <Button type="button" variant="ghost" size="sm" className="rounded-full" onClick={hide}>
+        <Button type="button" variant="ghost" size="sm" onClick={hide}>
           Not now
         </Button>
-        <Button type="button" variant="outline" size="sm" className="rounded-full" onClick={() => window.dispatchEvent(new Event(START_TUTORIAL_EVENT))}>
+        <Button type="button" variant="outline" size="sm" onClick={() => window.dispatchEvent(new Event(START_TUTORIAL_EVENT))}>
           Set up <ChevronRight aria-hidden className="ml-1 h-4 w-4" />
         </Button>
       </div>

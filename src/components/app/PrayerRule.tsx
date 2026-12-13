@@ -128,7 +128,7 @@ export function PrayerRule() {
 
     const extras = [] as Array<{ id: string; label: string }>;
 
-    if (prefs.includePsalm50) extras.push({ id: "psalm50", label: "Psalm 50" });
+    if (prefs.includePsalm50) extras.push({ id: "psalm50", label: "Psalm 50 (51)" });
     if (prefs.includeCreed) extras.push({ id: "creed", label: "The Nicene Creed" });
     if (prefs.includeMeals) {
       extras.push({ id: "before_meals", label: "Before meals" });
@@ -151,18 +151,18 @@ export function PrayerRule() {
   }
 
   return (
-    <Card className="rounded-3xl border-border/60 bg-card p-5 shadow-sm">
+    <Card className="py-5">
       <div className="flex items-start justify-between gap-4">
 
         <div>
           <div className="flex items-center gap-2">
             <h2 className="text-base font-semibold tracking-tight">My prayer rule</h2>
-            <Badge className="rounded-full bg-primary/10 px-3 py-1 text-xs font-semibold text-primary">
+            <Badge className="text-xs font-semibold text-primary">
               {doneCount}/{steps.length}
             </Badge>
           </div>
           <p className="mt-1 text-sm text-muted-foreground">
-            A sufficient daily anchor: prayer, Scripture, repentance, work, intercession, and mercy.
+            Enough for each day: prayer, Scripture, repentance, work, intercession and mercy.
           </p>
         </div>
         <ListChecks className="h-5 w-5 text-muted-foreground" />
@@ -171,7 +171,7 @@ export function PrayerRule() {
       <Separator className="my-4" />
 
       <div className="grid gap-4">
-        <div className="rounded-2xl border border-border/60 bg-background/45 p-4">
+        <div className="rounded-lg border border-border/60 bg-background/45 p-4">
           <p className="text-sm font-semibold">Rule mode</p>
           <p className="mt-1 text-sm text-muted-foreground">
             Standard suits most people. Keep it with humility, and ask your priest before increasing it.
@@ -182,13 +182,13 @@ export function PrayerRule() {
             onValueChange={(value) => value && setPrefs((p) => ({ ...p, mode: value as RuleMode }))}
             className="mt-3 flex flex-wrap justify-start gap-2"
           >
-            <ToggleGroupItem value="short" className="rounded-2xl border border-border/60 px-3 data-[state=on]:border-primary/40 data-[state=on]:bg-primary/10">
+            <ToggleGroupItem value="short" className="rounded-lg border border-border/60 px-3 data-[state=on]:border-foreground data-[state=on]:bg-hover">
               Short
             </ToggleGroupItem>
-            <ToggleGroupItem value="standard" className="rounded-2xl border border-border/60 px-3 data-[state=on]:border-primary/40 data-[state=on]:bg-primary/10">
+            <ToggleGroupItem value="standard" className="rounded-lg border border-border/60 px-3 data-[state=on]:border-foreground data-[state=on]:bg-hover">
               Standard
             </ToggleGroupItem>
-            <ToggleGroupItem value="long" className="rounded-2xl border border-border/60 px-3 data-[state=on]:border-primary/40 data-[state=on]:bg-primary/10">
+            <ToggleGroupItem value="long" className="rounded-lg border border-border/60 px-3 data-[state=on]:border-foreground data-[state=on]:bg-hover">
               Longer
             </ToggleGroupItem>
           </ToggleGroup>
@@ -198,7 +198,7 @@ export function PrayerRule() {
           {steps.map((s) => (
             <label
               key={s.id}
-              className="flex items-center justify-between gap-3 rounded-2xl border border-border/60 bg-muted/20 px-4 py-3"
+              className="flex items-center justify-between gap-3 rounded-lg border border-border/60 bg-muted/20 px-4 py-3"
             >
               <span className="min-w-0 break-words text-sm font-medium leading-snug">{s.label}</span>
               <Checkbox
@@ -220,7 +220,7 @@ export function PrayerRule() {
         <div className="flex flex-wrap gap-2">
           <Button
             variant="outline"
-            className="rounded-2xl border-border/60"
+            className="border-border/60"
             onClick={() => setProgress({})}
           >
             <RotateCcw className="mr-2 h-4 w-4" /> Reset today
@@ -229,14 +229,14 @@ export function PrayerRule() {
 
         <Accordion type="multiple" className="w-full">
           <AccordionItem value="customize" className="border-none">
-            <AccordionTrigger className="rounded-2xl border border-border/60 bg-muted/20 px-4 text-left hover:no-underline">
+            <AccordionTrigger className="rounded-lg border border-border/60 bg-muted/20 px-4 text-left hover:no-underline">
               <span className="inline-flex items-center gap-2">
                 <SlidersHorizontal className="h-4 w-4 text-primary" /> Customize
               </span>
             </AccordionTrigger>
             <AccordionContent className="pt-3">
-              <div className="grid gap-3 rounded-2xl border border-border/60 bg-background p-4">
-                <div className="grid gap-2 rounded-2xl border border-border/60 bg-muted/20 p-3">
+              <div className="grid gap-3 rounded-lg border border-border/60 bg-background p-4">
+                <div className="grid gap-2 rounded-lg border border-border/60 bg-muted/20 p-3">
                   <p className="text-sm font-medium">Custom steps</p>
                   <div className="flex gap-2">
                     <Input
@@ -246,22 +246,22 @@ export function PrayerRule() {
                         if (event.key === "Enter") addCustomStep();
                       }}
                       placeholder="Add a prayer, psalm, or intention"
-                      className="rounded-2xl"
+                      className="rounded-lg"
                     />
-                    <Button type="button" className="rounded-2xl" onClick={addCustomStep}>
+                    <Button type="button" onClick={addCustomStep}>
                       Add
                     </Button>
                   </div>
                   {rhythm.customRuleSteps.length ? (
                     <div className="grid gap-2">
                       {rhythm.customRuleSteps.map((step) => (
-                        <div key={step.id} className="flex items-center justify-between gap-2 rounded-2xl border border-border/60 bg-background/70 px-3 py-2">
+                        <div key={step.id} className="flex items-center justify-between gap-2 rounded-lg border border-border/60 bg-background/70 px-3 py-2">
                           <span className="min-w-0 text-sm">{step.label}</span>
                           <Button
                             type="button"
                             variant="ghost"
                             size="icon"
-                            className="h-8 w-8 shrink-0 rounded-2xl text-muted-foreground hover:text-destructive"
+                            className="h-8 w-8 shrink-0 text-muted-foreground hover:text-destructive"
                             onClick={() => removeCustomRuleStep(step.id)}
                           >
                             <Trash2 className="h-4 w-4" />
@@ -289,7 +289,7 @@ export function PrayerRule() {
 
                 <div className="flex items-center justify-between gap-3">
                   <div>
-                    <p className="text-sm font-medium">Include Psalm 50</p>
+                    <p className="text-sm font-medium">Include Psalm 50 (51)</p>
                     <p className="text-sm text-muted-foreground">Optional</p>
                   </div>
                   <Switch
@@ -317,7 +317,7 @@ export function PrayerRule() {
                   <Button
                     type="button"
                     variant="outline"
-                    className="btn-wrap rounded-2xl border-border/60"
+                    className="btn-wrap border-border/60"
                     onClick={() => {
                       const now = new Date();
                       const start = new Date(
@@ -342,20 +342,20 @@ export function PrayerRule() {
                       );
                       const ics = createSimpleIcs({
                         title: "Morning prayer (Nepsis Shield)",
-                        description: "A daily anchor: prayer, Scripture, repentance, work, intercession, and mercy.",
+                        description: "Prayer, Scripture, repentance, work, intercession and mercy.",
                         start,
                         end,
                       });
                       downloadTextFile("morning-prayer.ics", ics, "text/calendar");
                     }}
                   >
-                    <CalendarPlus className="mr-2 h-4 w-4" /> Add morning anchor
+                    <CalendarPlus className="mr-2 h-4 w-4" /> Add morning prayer to calendar
                   </Button>
 
                   <Button
                     asChild
                     variant="outline"
-                    className="btn-wrap rounded-2xl border-border/60"
+                    className="btn-wrap border-border/60"
                   >
                     <a
                       href="https://www.oca.org/orthodoxy/prayers"
@@ -371,18 +371,18 @@ export function PrayerRule() {
           </AccordionItem>
 
           <AccordionItem value="privacy" className="mt-3 border-none">
-            <AccordionTrigger className="rounded-2xl border border-border/60 bg-muted/20 px-4 text-left hover:no-underline">
+            <AccordionTrigger className="rounded-lg border border-border/60 bg-muted/20 px-4 text-left hover:no-underline">
               <span className="inline-flex items-center gap-2">
                 <ShieldAlert className="h-4 w-4 text-primary" /> Privacy & saving
               </span>
             </AccordionTrigger>
             <AccordionContent className="pt-3">
-              <div className="rounded-2xl border border-border/60 bg-muted/20 p-4">
+              <div className="rounded-lg border border-border/60 bg-muted/20 p-4">
                 <p className="text-sm text-muted-foreground">
                   If enabled, checkmarks/preferences are stored locally. Progress auto-expires after 14 days.
                 </p>
 
-                <div className="mt-3 flex items-center justify-between gap-3 rounded-2xl border border-border/60 bg-background px-4 py-3">
+                <div className="mt-3 flex items-center justify-between gap-3 rounded-lg border border-border/60 bg-background px-4 py-3">
                   <div>
                     <p className="text-sm font-medium">Remember on this device</p>
                     <p className="text-sm text-muted-foreground">On by default</p>
@@ -395,7 +395,7 @@ export function PrayerRule() {
                     <Button
                       type="button"
                       variant="outline"
-                      className="rounded-2xl border-border/60"
+                      className="border-border/60"
                       onClick={() => {
                         removeStoredItem(prefsKey());
                         cleanupStoredByPrefix("prayer_rule:progress:", 0);

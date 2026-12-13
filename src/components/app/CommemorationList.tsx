@@ -8,6 +8,8 @@ import { nextMemorial, parseDay } from "@/lib/memorials";
 import { LampButton } from "@/components/app/LampButton";
 import { useLitLamps } from "@/lib/vigilLamps";
 import { cn } from "@/lib/utils";
+import { useSettings } from "@/hooks/useSettings";
+import { getTradition, traditionWord } from "@/lib/tradition";
 import {
   getCommemorations,
   setCommemorations,
@@ -80,7 +82,7 @@ function NameList({
   }
 
   return (
-    <Card className="rounded-3xl border-border/60 bg-card p-5 shadow-sm">
+    <Card className="py-5">
       <h3 className="text-lg font-semibold tracking-tight">{config.title}</h3>
       <p className="mt-1 text-sm text-muted-foreground">{config.hint}</p>
 
@@ -97,7 +99,7 @@ function NameList({
             title="Date of repose (optional): adds the 3rd, 9th, and 40th days and anniversaries"
           />
         ) : null}
-        <Button type="submit" className="rounded-xl" disabled={!name.trim()}>
+        <Button type="submit" disabled={!name.trim()}>
           <Plus className="mr-1.5 h-4 w-4" /> Add
         </Button>
       </form>
@@ -105,14 +107,14 @@ function NameList({
       {entries.length ? (
         <ul className="mt-4 grid gap-2">
           {entries.map((entry) => (
-            <li key={entry.id} className="flex items-center gap-2 rounded-2xl border border-border/60 bg-background/40 py-1.5 pl-1.5 pr-3">
+            <li key={entry.id} className="flex items-center gap-2 rounded-lg border border-border/60 bg-background/40 py-1.5 pl-1.5 pr-3">
               <LampButton id={entry.id} name={entry.name} lit={lit.has(entry.id)} />
               <span className="min-w-0 flex-1">
                 <span className="scripture-text block text-base">{entry.name}</span>
                 {entry.note ? <span className="block text-xs text-muted-foreground">{entry.note}</span> : null}
                 {departed && entry.reposed ? <MemorialLine name={entry.name} reposed={entry.reposed} today={today} /> : null}
               </span>
-              <Button type="button" variant="ghost" size="icon" className="h-9 w-9 shrink-0 rounded-full" aria-label={`Remove ${entry.name}`} onClick={() => onRemove(entry.id)}>
+              <Button type="button" variant="ghost" size="icon" className="h-9 w-9 shrink-0" aria-label={`Remove ${entry.name}`} onClick={() => onRemove(entry.id)}>
                 <Trash2 className="h-4 w-4" />
               </Button>
             </li>
@@ -128,6 +130,7 @@ function NameList({
 // Names of the living and departed, prayed in the daily flow and printable for church.
 export function CommemorationList() {
   const [list, setList] = useState<Commemorations>(getCommemorations);
+  const { settings } = useSettings();
 
   function update(next: Commemorations) {
     setCommemorations(next);
@@ -138,13 +141,13 @@ export function CommemorationList() {
 
   return (
     <div className="grid gap-4 sm:gap-5">
-      <Card className="rounded-3xl border-border/60 bg-card p-5 shadow-sm">
+      <Card className="py-5">
         <h2 className="text-xl font-semibold tracking-tight">Names to remember</h2>
         <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
-          Orthodox Christians pray by name for the living and the departed, and bring these names to the priest to be remembered at the Liturgy. Names you add here are prayed in the daily prayers. Light a lamp beside a name when you pray for them; it burns until morning. The list stays only on this device.
+          {traditionWord(getTradition(settings))} Christians pray by name for the living and the departed, and bring these names to the priest to be remembered at the Liturgy. Names you add here are prayed in the daily prayers. Light a lamp beside a name when you pray for them; it burns until morning. The list stays only on this device.
         </p>
         <div className="mt-4">
-          <Button type="button" variant="outline" className="rounded-xl" disabled={!hasNames} onClick={() => window.print()}>
+          <Button type="button" variant="outline" disabled={!hasNames} onClick={() => window.print()}>
             <Printer className="mr-2 h-4 w-4" /> Print for church
           </Button>
         </div>

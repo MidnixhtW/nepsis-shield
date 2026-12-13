@@ -49,7 +49,7 @@ Everything here is ready to copy and upload. Regenerate the images after UI chan
 > • The hour of prayer shown beside the date
 >
 > PRIVATE BY DESIGN
-> No account, no ads, and no tracking in the app. Your prayers, names, notes, and progress stay on your phone, with an optional encrypted backup.
+> No account, no ads, and no tracking in the app. Your prayers, names, notes, and progress stay on your phone, with an optional encrypted backup. Prayer groups, if you join one, keep the requests you share on the app's server.
 >
 > Nepsis Shield supports prayer and learning; it does not replace your priest, chaplain, or counselor.
 
@@ -84,7 +84,7 @@ Image: `nativity-fast-share.png` (1080 × 1080). Post a few days before the fast
 >
 > I've been building Nepsis Shield, a free Orthodox prayer app, and just added day-by-day journeys for the fasting seasons. For the Nativity Fast, each day has a short theme, a traditional prayer, and one practice, with the feasts along the way (the Entrance of the Theotokos, St. Nicholas, the Sunday of the Forefathers). It follows the New or Old Calendar.
 >
-> There's also a list of names for health and repose that it prays with you and prints for church, St. Seraphim's short rule for busy days, and a "Help" button for hard moments. No account, no ads; everything stays on your phone.
+> There's also a list of names for health and repose that it prays with you and prints for church, St. Seraphim's short rule for busy days, and a "Help" button for hard moments. No account, no ads. Your names, notes and prayer rule stay on your phone; only optional features you turn on, such as prayer groups and web reminders, send anything to the server.
 >
 > https://www.nepsisshield.com — I'd be grateful for corrections from anyone who knows the services better than I do.
 
@@ -92,7 +92,7 @@ Image: `nativity-fast-share.png` (1080 × 1080). Post a few days before the fast
 > The Nativity Fast begins November 15. Forty days to prepare for the birth of Christ: a short prayer and practice each day, with the saints along the way. Free, no account, works offline. nepsisshield.com
 
 **Parish bulletin**
-> **A companion for the Nativity Fast.** Nepsis Shield is a free Orthodox prayer app with a day-by-day guide to the fast: a short prayer and practice for each day, the day's readings and saints, and a list for the names of the living and departed that you can print and bring to church. No account is needed, and nothing you enter leaves your phone. Visit nepsisshield.com on your phone, or ask for the QR code at the candle stand.
+> **A companion for the Nativity Fast.** Nepsis Shield is a free Orthodox prayer app with a day-by-day guide to the fast: a short prayer and practice for each day, the day's readings and saints, and a list for the names of the living and departed that you can print and bring to church. No account is needed. The names list, notes and prayer rule stay on your phone; only optional features such as prayer groups send anything to the app's server. Visit nepsisshield.com on your phone, or ask for the QR code at the candle stand.
 
 **Text message**
 > I'm keeping the Nativity Fast with Nepsis Shield, a free Orthodox app with a short prayer and practice each day. No account needed: https://www.nepsisshield.com/today

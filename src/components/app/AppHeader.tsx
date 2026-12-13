@@ -1,5 +1,4 @@
 import { type ReactNode, useEffect, useRef, useState } from "react";
-import { format } from "date-fns";
 import {
   ArrowRight,
   HelpCircle,
@@ -23,17 +22,19 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/
 import { GroundMeNow } from "@/components/app/GroundMeNow";
 import { NeedHelpNow } from "@/components/app/NeedHelpNow";
 import { ProtectionPsalm } from "@/components/app/ProtectionPsalm";
-import { OrthodoxCrossIcon } from "@/components/app/OrthodoxCrossIcon";
+import { BrandMark } from "@/components/app/BrandMark";
 import { START_TUTORIAL_EVENT } from "@/components/app/QuickStartDialog";
 import { ThemeToggle } from "@/components/app/ThemeToggle";
 
 import { unlockPhilokaliaGuide } from "@/lib/philokaliaUnlock";
-import { prayerHourName, useNow, usesTwentyFourHourTime } from "@/lib/prayerHours";
 import { OPEN_HELP_EVENT, OPEN_MENU_EVENT } from "@/lib/appEvents";
 import { searchDestinations } from "@/lib/destinations";
 import { CURRENT_VERSION } from "@/lib/releaseInfo";
-import { useResponderMode } from "@/lib/responderMode";
-import { showSuccess } from "@/utils/toast";
+import { useSettings } from "@/hooks/useSettings";
+import { currentSeason } from "@/lib/fastingSeasons";
+import { liturgicalSeason, SEASON_LABELS } from "@/lib/liturgicalSeason";
+import { SeasonRibbon } from "@/components/app/SeasonRibbon";
+import { toast } from "sonner";
 import { t } from "@/i18n";
 
 function startTutorial() {
@@ -58,7 +59,7 @@ function MenuLink({
         to={to}
         className="group flex min-w-0 items-center gap-3 rounded-lg border border-transparent px-3 py-2.5 text-sm hover:border-border hover:bg-muted/55 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
       >
-        <span className="grid h-9 w-9 shrink-0 place-items-center rounded-lg border border-[hsl(var(--icon-gold)/0.35)] bg-secondary/35 text-primary group-hover:border-[hsl(var(--icon-gold)/0.62)]">
+        <span aria-hidden className="grid h-9 w-9 shrink-0 place-items-center text-muted-foreground">
           {icon}
         </span>
         <span className="min-w-0 flex-1">
@@ -79,6 +80,22 @@ function MenuSection({ title, children }: { title: string; children: ReactNode }
       </h3>
       <div className="grid gap-1">{children}</div>
     </section>
+  );
+}
+
+// Where the Church year stands, behind the season's ribbon: "Nativity Fast, day 29 of 40".
+function SeasonLine() {
+  const { settings } = useSettings();
+  const today = new Date();
+  const active = currentSeason(today, settings.calendarMode);
+  const line = active
+    ? `${active.season.name}, day ${active.index + 1} of ${active.season.length}`
+    : SEASON_LABELS[liturgicalSeason(today, settings.calendarMode)];
+  return (
+    <p className="flex items-center gap-2.5 px-3 text-sm text-foreground">
+      <SeasonRibbon />
+      <span className="tabular-nums">{line}</span>
+    </p>
   );
 }
 
@@ -114,6 +131,10 @@ function MenuLinks() {
       ) : (
         <>
           {/* Everything else has one home in the tabs: prayer in Pray, your own lists and Settings in Me. */}
+          <MenuSection title="Church year">
+            <SeasonLine />
+          </MenuSection>
+
           <MenuSection title="Appearance">
             <div className="px-1">
               <ThemeToggle variant="row" />
@@ -178,7 +199,7 @@ function HelpNowButton({ compact = false }: { compact?: boolean }) {
         </SheetHeader>
         <div className="grid min-h-0 flex-1 content-start gap-3 overflow-y-auto p-3 pt-[max(3.25rem,env(safe-area-inset-top))] sm:p-4 sm:pt-14">
           <NeedHelpNow onChoose={() => setOpen(false)} />
-          <Accordion type="single" collapsible className="rounded-3xl border bg-card px-5">
+          <Accordion type="single" collapsible className="rounded-lg border bg-card px-5">
             <AccordionItem value="ground">
               <AccordionTrigger className="text-left">Ground me now, guided reset</AccordionTrigger>
               <AccordionContent><GroundMeNow /></AccordionContent>
@@ -198,18 +219,12 @@ function HelpNowButton({ compact = false }: { compact?: boolean }) {
 export function AppHeader({ compact = false }: { compact?: boolean }) {
   const navigate = useNavigate();
   const secretTaps = useRef<number[]>([]);
-  const now = useNow();
-  const [role] = useResponderMode();
   const [menuOpen, setMenuOpen] = useState(false);
   useEffect(() => {
     const show = () => setMenuOpen(true);
     window.addEventListener(OPEN_MENU_EVENT, show);
     return () => window.removeEventListener(OPEN_MENU_EVENT, show);
   }, []);
-  const hourName = prayerHourName(now);
-  // Service roles read the clock as 0600; everyone else sees the date with the hour of prayer.
-  // On phones the hour name drops out so the date never gets cut off; it returns from the sm breakpoint up.
-  const clockDate = usesTwentyFourHourTime(role) ? `${format(now, "HHmm")}, ${format(now, "MMM d")}` : format(now, "EEE, MMM d");
 
   function handleSecretTap() {
     const now = Date.now();
@@ -218,7 +233,7 @@ export function AppHeader({ compact = false }: { compact?: boolean }) {
     if (secretTaps.current.length >= 7) {
       secretTaps.current = [];
       unlockPhilokaliaGuide();
-      showSuccess("Philokalia Guide unlocked.");
+      toast.success("Philokalia Guide opened.");
       navigate("/philokalia");
     }
   }
@@ -226,20 +241,10 @@ export function AppHeader({ compact = false }: { compact?: boolean }) {
   return (
     <header className="flex min-w-0 items-center justify-between gap-3">
       <Link to="/today" className="group flex min-h-11 min-w-0 items-center gap-3 rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
-        <div className={"premium-icon-mark transition-transform group-hover:scale-[1.04] " + (compact ? "h-9 w-9" : "h-10 w-10")}>
-          <OrthodoxCrossIcon className="h-5 w-5" />
-        </div>
+        {/* The mark and the wordmark on one line, with nothing under the name. The date is on Today. */}
+        <BrandMark detail="simple" className="h-9 w-9 text-foreground" />
         <span className="sr-only">{compact ? "Nepsis Shield, go to Today" : ""}</span>
-        <div className={compact ? "hidden" : "min-w-0"}>
-          <p className="truncate font-display text-base font-semibold tracking-[-0.02em] text-foreground">Nepsis Shield</p>
-          <p
-            className="truncate text-xs font-bold text-muted-foreground tabular-nums max-[340px]:hidden"
-            title={t("header.hourTitle", { hour: hourName })}
-          >
-            {clockDate}
-            <span className="hidden sm:inline">, {hourName}</span>
-          </p>
-        </div>
+        <span className={compact ? "hidden" : "truncate font-display text-base font-semibold text-foreground"}>Nepsis Shield</span>
       </Link>
 
       <div className="ml-auto flex shrink-0 items-center gap-2">
@@ -248,7 +253,7 @@ export function AppHeader({ compact = false }: { compact?: boolean }) {
         <HelpNowButton compact={compact} />
         <Sheet open={menuOpen} onOpenChange={setMenuOpen}>
           <SheetTrigger asChild>
-            <Button aria-label={t("header.menu")} size="icon" variant="ghost" className="h-10 w-10 rounded-full text-foreground hover:bg-muted/60 hover:text-foreground">
+            <Button aria-label={t("header.menu")} size="icon" variant="ghost" className="h-10 w-10 text-foreground hover:bg-muted/60 hover:text-foreground">
               <Menu className="h-[18px] w-[18px]" />
 
               <span className="sr-only">{t("header.menu")}</span>
@@ -256,7 +261,7 @@ export function AppHeader({ compact = false }: { compact?: boolean }) {
 
           </SheetTrigger>
 
-        <SheetContent side="right" className="flex h-dvh w-[min(23rem,94vw)] flex-col gap-0 overflow-hidden border-l-border bg-background p-0 backdrop-blur-xl">
+        <SheetContent side="right" className="flex h-dvh w-[min(23rem,94vw)] flex-col gap-0 overflow-hidden border-l-border bg-background p-0">
           <SheetHeader className="orthodox-drawer-header shrink-0 border-b border-border px-5 pb-5 pt-7 text-left">
             <SheetTitle>
 
@@ -265,13 +270,12 @@ export function AppHeader({ compact = false }: { compact?: boolean }) {
                 className="inline-flex items-center gap-3 rounded-lg text-left text-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring"
                 onClick={handleSecretTap}
               >
-                <span className="premium-icon-mark h-9 w-9"><OrthodoxCrossIcon className="h-4 w-4" /></span>
+                <BrandMark detail="simple" className="h-9 w-9 text-foreground" />
                 <span>Nepsis Shield</span>
               </button>
             </SheetTitle>
-            <SheetDescription className="max-w-[17rem] text-xs leading-relaxed">
-              Prayer, Scripture, the saints, and a quiet Orthodox rhythm for every day.
-            </SheetDescription>
+            {/* Radix wants a description; the tagline that was here is gone. */}
+            <SheetDescription className="sr-only">Menu</SheetDescription>
           </SheetHeader>
 
             <div className="min-h-0 flex-1 overflow-y-auto px-3 py-4">

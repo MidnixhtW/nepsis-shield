@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { Flower2, Home, Moon, MoonStar, Sun, Sunset } from "lucide-react";
 import { useSettings } from "@/hooks/useSettings";
+import { getTradition, isEasternCatholic } from "@/lib/tradition";
 import { CenserIcon, ChaliceIcon, GospelBookIcon, PrayerRopeIcon, ThreeBarCrossIcon } from "@/components/app/OrthodoxMotifs";
 import { DailyPrayerFlow } from "@/components/app/DailyPrayerFlow";
 import { PrayerRule } from "@/components/app/PrayerRule";
@@ -177,8 +178,10 @@ export function PrayerHub({ tab }: { tab: PrayerTab | null }) {
     // A Western Rite user prays the Western office first: it fills Pray now and leads for the hour, with the Rosary,
     // Stations and Novenas beside the services. The Byzantine daily prayers stay one tap away, as a plain list.
     const western = settings.westernRite && settings.jurisdiction !== "melkite" && settings.jurisdiction !== "ruthenian";
+    // An Eastern Catholic who turns these on knows them as the Latin Church's devotions, not the Western Rite's.
+    const rosaryTile = isEasternCatholic(getTradition(settings)) ? { ...ROSARY_TILE, hint: "Latin devotions" } : ROSARY_TILE;
     const withWestern = (group: LauncherGroup) =>
-      group.title === "With the Church" ? { ...group, tiles: [...group.tiles, ROSARY_TILE, STATIONS_TILE, NOVENA_TILE] } : group;
+      group.title === "With the Church" ? { ...group, tiles: [...group.tiles, rosaryTile, STATIONS_TILE, NOVENA_TILE] } : group;
     const groups: LauncherGroup[] = western
       ? [
           { ...launcher[0], tiles: [...WESTERN_OFFICE.tiles, ...launcher[0].tiles.slice(3)] },
@@ -186,18 +189,17 @@ export function PrayerHub({ tab }: { tab: PrayerTab | null }) {
           ...launcher.slice(1).map(withWestern),
         ]
       : settings.westernRite
-        ? launcher.map((group) => (group.title === "With the Church" ? { ...group, tiles: [...group.tiles, ROSARY_TILE, STATIONS_TILE, COMPLINE_WEST_TILE, NOVENA_TILE] } : group))
+        ? launcher.map((group) => (group.title === "With the Church" ? { ...group, tiles: [...group.tiles, rosaryTile, STATIONS_TILE, COMPLINE_WEST_TILE, NOVENA_TILE] } : group))
         : launcher;
     const now = new Date();
     const feast = feastTile(now, settings.calendarMode);
     const lead = feast ?? withoutTodaysIcon(prayerForHour(now, western ? WESTERN_OFFICE.tiles : undefined), now, settings.calendarMode);
-    const eyebrow = feast ? "Today's feast" : t("pray.lead");
     return (
       <div className="grid min-w-0 gap-5">
         <LauncherIntro title={t("pray.title")} />
         <SectionLauncher
           groups={withDurations(groups.map((group) => ({ ...group, tiles: group.tiles.filter((tile) => tile.to !== lead.to) })))}
-          lead={{ eyebrow, tile: withDurations([{ title: "", tiles: [lead] }])[0].tiles[0] }}
+          lead={withDurations([{ title: "", tiles: [lead] }])[0].tiles[0]}
         />
       </div>
     );

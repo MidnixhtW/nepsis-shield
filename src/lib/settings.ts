@@ -1,6 +1,6 @@
 import { getStoredItem, setStoredItem } from "@/lib/deviceStorage";
 
-export type CalendarMode = "gregorian" | "julian";
+export type CalendarMode = "gregorian" | "julian" | "western";
 export type Jurisdiction = "oca" | "goarch" | "antiochian" | "rocor" | "melkite" | "ruthenian";
 export type LanguagePref = "en" | "el" | "ru" | "ar";
 

@@ -50,7 +50,10 @@ test("Annunciation is recognised inside Lent on both calendars", () => {
   // Old Calendar keeps March 25 on civil April 7, which is Great Tuesday in 2026.
   const oc = currentSeason(d("2026-04-07"), "julian")!;
   expect(oc.season.id).toBe("holy-week");
-  expect(journeyDay(oc.season, oc.index, "julian").title).toBe("The Annunciation");
+  // Holy Week outranks the feast: the day keeps its own page and notes the Annunciation.
+  const holyTuesday = journeyDay(oc.season, oc.index, "julian");
+  expect(holyTuesday.title).toBe("Great and Holy Tuesday");
+  expect(holyTuesday.theme).toContain("Annunciation");
 });
 
 test("Paschal season keeps its feasts in order", () => {

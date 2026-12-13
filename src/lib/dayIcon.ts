@@ -1,7 +1,7 @@
 // The icon shown across the top of Today: the feast when there is one, otherwise the season's icon.
 // Every image is a public-domain icon from Wikimedia Commons, copied into public/icons/days so loading one
 // sends nothing to another site (Commons sets tracking cookies on image requests). The source link stays for credit.
-import { churchDate, daysBetween, orthodoxPascha, type ChurchCalendar } from "./fastingSeasons";
+import { churchDate, daysBetween, paschaFor, type ChurchCalendar } from "./fastingSeasons";
 import { liturgicalSeason, SEASON_LABELS } from "./liturgicalSeason";
 
 export type DayIcon = {
@@ -66,7 +66,7 @@ const FIXED: Record<string, { title: string; icon: keyof typeof ICONS }> = {
 };
 
 export function dayIcon(day: Date, calendar: ChurchCalendar): DayIcon {
-  const fromPascha = daysBetween(orthodoxPascha(day.getFullYear()), day);
+  const fromPascha = daysBetween(paschaFor(day.getFullYear(), calendar), day);
   if (fromPascha === 0) return { title: "Pascha: Christ is risen!", ...ICONS.anastasis };
   if (fromPascha === -2 || fromPascha === -1) return { title: fromPascha === -2 ? "Holy Friday" : "Holy Saturday", ...ICONS.lamentation };
   if (fromPascha === 49) return { title: "Pentecost", ...ICONS.pentecost };

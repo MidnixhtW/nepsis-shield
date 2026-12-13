@@ -186,7 +186,7 @@ export const LEARN_ID_BY_STEP_TITLE: Record<string, string> = {
   "O Heavenly King": "heavenly-king",
   "Trisagion prayers": "trisagion",
   "The Creed": "creed",
-  "Psalm 50 excerpts": "psalm-50",
+  "Psalm 50 (51) excerpts": "psalm-50",
 };
 
 export function findPrayerToLearn(id: string | null | undefined) {

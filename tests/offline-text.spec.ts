@@ -65,7 +65,7 @@ test("the built privacy page has its own canonical link and text before any scri
   const response = await page.request.get("/privacy.html");
   const html = await response.text();
   expect(html).toContain('<link rel="canonical" href="https://www.nepsisshield.com/privacy" />');
-  expect(html).toContain("Your data stays in your hands");
+  expect(html).toContain("Privacy and your data");
   expect(html).not.toContain("Loading…");
   await context.close();
 });

@@ -33,7 +33,7 @@ export default function About() {
   return (
     <div className="min-h-dvh bg-background text-foreground">
       <header className="mx-auto flex max-w-2xl items-center px-3 pt-[max(0.75rem,env(safe-area-inset-top))]">
-        <Button asChild variant="ghost" className="rounded-full px-3">
+        <Button asChild variant="ghost" className="px-3">
           <Link to="/today" state={LOOK_AROUND_STATE}>
             <ArrowLeft aria-hidden className="h-4 w-4" /> Today
           </Link>
@@ -41,15 +41,14 @@ export default function About() {
       </header>
 
       <main id="main-content" className="mx-auto grid max-w-2xl gap-12 px-5 pb-20 pt-8 sm:pt-12">
-        <div>
-          <h1 className="text-balance text-4xl leading-tight sm:text-5xl">About Nepsis Shield</h1>
-          <p className="scripture-text mt-4 text-lg text-muted-foreground">
+        {/* The page's name alone; what the app is and what the word means open the first section. */}
+        <h1 className="border-t-2 border-foreground pt-3 text-balance font-display text-3xl leading-[1.1]">About Nepsis Shield</h1>
+
+        <Section id="what-it-is" title="What it is">
+          <p>
             An Orthodox prayer companion for keeping watch. <em>Nepsis</em> is the Church&rsquo;s word for watchfulness: staying awake to
             God and guarding the heart.
           </p>
-        </div>
-
-        <Section id="what-it-is" title="What it is">
           <p>
             Everyone keeps watch over something, whether a family, a household, their own heart, or a post. The app gives daily prayer,
             Scripture, the saints and the fasts to all of them, under the protection of St Michael the Archangel.
@@ -60,8 +59,8 @@ export default function About() {
             to see that support first.
           </p>
           <p>
-            The prayers and calendar follow the Orthodox Church, and every Christian is welcome to pray with it. Eastern Catholics
-            (Byzantine, Melkite, Ruthenian, Ukrainian) pray these same prayers, though the calendar and some commemorations may differ,
+            The prayers and calendar follow the Orthodox Church, and every Christian is welcome to pray with it. Byzantine Catholics
+            (Melkite, Ruthenian, Ukrainian and others) pray these same prayers, though the calendar and some commemorations may differ,
             so follow your parish; in Settings you can choose Melkite or Byzantine Catholic. For Western Rite Orthodox parishes the app
             includes the Rosary and the Angelus, which Catholics can pray too.
           </p>

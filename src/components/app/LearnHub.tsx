@@ -44,7 +44,7 @@ function buildLauncher(serving: boolean, philokalia: boolean, tradition: Traditi
     {
       title: "Start",
       tiles: [
-        { to: "/learn?tab=path", label: "Your next step", hint: "A path for you, and small challenges", icon: Route },
+        { to: "/learn?tab=path", label: "Your next step", hint: "A path for you, and short guided paths", icon: Route },
         ...(easternCatholic
           ? [{ to: "/learn?tab=liturgy", label: "Byzantine prayer life", hint: "The Divine Liturgy, step by step", icon: ChurchDomeIcon }]
           : [{ ...BECOMING_ORTHODOX, art: undefined }]),
@@ -88,7 +88,7 @@ function buildLauncher(serving: boolean, philokalia: boolean, tradition: Traditi
 const NEXT_STEP_VIEWS: Array<{ tab: LearnTab; label: string }> = [
   { tab: "path", label: "Your path" },
   { tab: "welcome", label: "Becoming Orthodox" },
-  { tab: "challenges", label: "Challenges" },
+  { tab: "challenges", label: "Guided paths" },
 ];
 
 // One page for the three ways in: a path chosen for you, the road into the Church, and short challenges.
@@ -111,7 +111,7 @@ function NextStep({ tab }: { tab: LearnTab }) {
             aria-current={view.tab === tab ? "page" : undefined}
             className={cn(
               "-mb-px inline-flex min-h-11 items-center border-b-2 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
-              view.tab === tab ? "border-accent text-foreground" : "border-transparent text-muted-foreground hover:text-foreground",
+              view.tab === tab ? "border-primary text-foreground" : "border-transparent text-muted-foreground hover:text-foreground",
             )}
           >
             {view.label}
@@ -185,7 +185,7 @@ export function LearnHub({ tab }: { tab: LearnTab | null }) {
     return (
       <div className="grid min-w-0 gap-5">
         <LauncherIntro title={t("learn.title")} />
-        <SectionLauncher groups={groups} lead={lead ? { eyebrow: t("learn.lead"), tile: lead } : null} />
+        <SectionLauncher groups={groups} lead={lead ?? null} />
       </div>
     );
   }

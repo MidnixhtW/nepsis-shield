@@ -5,7 +5,7 @@ import { Card } from "@/components/ui/card";
 import { getStoredItem, setStoredItem } from "@/lib/deviceStorage";
 import { turnOnPrayerReminder } from "@/lib/prayerReminderPrefs";
 import { getScheduledPrayerReminders, nativeRemindersAvailable } from "@/lib/systemPrayerReminders";
-import { showError, showSuccess } from "@/utils/toast";
+import { toast } from "sonner";
 
 const DISMISSED_KEY = "reminder-offer:dismissed";
 
@@ -41,11 +41,11 @@ export function ReminderOffer() {
     const result = await turnOnPrayerReminder("morning", time);
     setBusy(false);
     if (result.ok) {
-      showSuccess(`Morning prayer reminder set for ${time}.`);
+      toast.success(`Morning prayer reminder set for ${time}.`);
       putAway();
       return;
     }
-    showError(
+    toast.error(
       "reason" in result && result.reason === "permission-denied"
         ? "Notifications are turned off for Nepsis Shield. Allow them in your phone's settings."
         : "Couldn't set the reminder.",
@@ -53,7 +53,7 @@ export function ReminderOffer() {
   }
 
   return (
-    <Card className="rounded-[1.5rem] border p-4 sm:p-5" role="region" aria-label="Morning prayer reminder">
+    <Card className="py-4 sm:py-5" role="region" aria-label="Morning prayer reminder">
       <div className="flex items-start gap-3">
         <Bell aria-hidden className="mt-0.5 h-5 w-5 shrink-0 text-accent" />
         <div className="min-w-0 flex-1">
@@ -69,10 +69,10 @@ export function ReminderOffer() {
           onChange={(event) => setTime(event.target.value || time)}
           className="h-10 rounded-xl border border-input bg-background px-3 text-sm"
         />
-        <Button type="button" variant="ghost" size="sm" className="rounded-full" onClick={putAway}>
+        <Button type="button" variant="ghost" size="sm" onClick={putAway}>
           No thanks
         </Button>
-        <Button type="button" size="sm" className="rounded-full" disabled={busy} onClick={() => void turnOn()}>
+        <Button type="button" size="sm" disabled={busy} onClick={() => void turnOn()}>
           Turn on
         </Button>
       </div>

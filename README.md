@@ -1,24 +1,39 @@
 # Nepsis Shield
 
-An Orthodox Watchfulness & Prayer React/Vite app for military, first responders, public safety, medical teams, chaplains, dispatchers, security, and the wider service-and-protection community. It is configured for Android packaging with Capacitor.
+An Orthodox Christian prayer app: the daily prayers, Scripture readings, the saints, the fasts and a prayer rope, for
+everyday life, with added prayers and guides for military, first responders, medical teams, dispatchers, chaplains and
+others who serve. It is a React and Vite progressive web app, packaged for Android with Capacitor.
 
-## Field Manual
+## Local setup
 
-The app includes a dedicated `/field-manual` page with service-focused Orthodox cross branding, short field prayers, practical battle-rhythm prompts, and pastoral/safety notes for duty, stress, travel, grief, courage, the wounded/sick, the departed, and thanksgiving after danger.
+Node 22 or later and pnpm.
 
-## Offline field mode
+```sh
+pnpm install
+pnpm dev     # Vite dev server
+pnpm build   # production build into dist/, then prerendered pages
+pnpm test    # Playwright tests; builds and serves the app on port 4173 first
+```
 
-The app includes a production service worker and web app manifest:
+## Life and Service Guide
 
-- `public/sw.js` caches the core app shell, Field Manual, Download page, Release Notes, About, Privacy, and key app routes.
-- `public/offline.html` gives users a field-mode offline fallback.
-- `public/manifest.webmanifest` adds installable app metadata and shortcuts for Field Manual and Prayer.
+`/field-manual` holds short prayers, checklists and pastoral and safety notes for duty, stress, travel, grief,
+courage, the wounded and sick, the departed and thanksgiving after danger, with a brief for each role.
 
-External data such as daily readings, saints, and source websites still requires connectivity.
+## Offline use
+
+The app ships a service worker and a web app manifest:
+
+- `public/sw.js` caches the app shell, the guide, the Download page, Release Notes, About, Privacy and the main routes.
+- `public/offline.html` is the fallback page when a route has not been cached.
+- `public/manifest.webmanifest` makes the app installable and adds shortcuts for morning and night prayers, the Jesus
+  Prayer and the one-minute reset.
+
+Daily readings, saints and links to other sites still need a connection.
 
 ## Android APK download
 
-This project now includes GitHub Actions workflows for Android APK builds and releases.
+GitHub Actions workflows build and release the Android APK.
 
 Workflow files:
 
@@ -83,11 +98,11 @@ Capacitor is configured with:
 
 ## App icon assets
 
-Military Orthodox cross source assets are included for web and Android preparation:
+The mark is a round shield with a Greek cross and IC XC NI KA. Its sources:
 
-- `public/military-orthodox-cross.svg` for favicon/PWA use.
-- `resources/android/icon-foreground.svg` for Android adaptive icon foreground artwork.
-- `resources/android/icon-background.svg` for Android adaptive icon background artwork.
+- `public/brand-mark.svg`, `public/app-icon.svg` and `public/favicon.svg` for the web, PWA and store icons.
+  `node scripts/generate-web-icons.mjs` renders the PNG icons, `favicon.ico` and `og-image.png` from them.
+- `resources/android/icon-foreground.svg` and `resources/android/icon-background.svg` for the Android adaptive icon.
 
 The automated APK workflow:
 

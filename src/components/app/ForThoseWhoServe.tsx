@@ -14,12 +14,12 @@ const links = [
 
 export function ForThoseWhoServe() {
   return (
-    <Card className="rounded-3xl border-border/60 bg-card p-5 shadow-sm">
+    <Card className="py-5">
       <div className="flex items-start justify-between gap-3">
         <div>
           <h2 className="text-xl font-semibold tracking-tight">For those who keep watch over others</h2>
           <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-            Every Christian keeps watch over something. Some do it for a living: military, police, fire, EMS, dispatch, corrections and chaplains. St Michael the Archangel, the app's patron, stands with them. These pages add prayer and steady guidance for that work.
+            Every Christian keeps watch over something. Some do it for a living: military, police, fire, EMS, dispatch, corrections and chaplains. St Michael the Archangel, the app's patron, stands with them. These pages add prayers and guidance for that work.
           </p>
         </div>
         <Shield className="h-5 w-5 shrink-0 text-primary" />
@@ -30,9 +30,9 @@ export function ForThoseWhoServe() {
           <li key={to}>
             <Link
               to={to}
-              className="tap flex items-center gap-3 rounded-2xl border border-border/60 bg-background/50 px-4 py-3 hover:bg-background/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              className="tap flex items-center gap-3 rounded-lg border border-border/60 bg-background/50 px-4 py-3 hover:bg-background/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
-              <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-primary/10 text-primary">
+              <span aria-hidden className="shrink-0 text-muted-foreground">
                 <Icon className="h-4 w-4" />
               </span>
               <span className="min-w-0 flex-1">

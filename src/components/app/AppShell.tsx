@@ -1,6 +1,6 @@
 import { type ComponentType, type ReactNode, useMemo } from "react";
 import { UserRound } from "lucide-react";
-import { OrthodoxCrossIcon } from "@/components/app/OrthodoxCrossIcon";
+import { BrandSeal } from "@/components/app/BrandMark";
 import { CenserIcon, ChurchDomeIcon, GospelBookIcon } from "@/components/app/OrthodoxMotifs";
 import { cn } from "@/lib/utils";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
@@ -16,7 +16,7 @@ type SectionItem = [
 ];
 
 const sectionMeta: Record<AppSection, SectionItem[1]> = {
-  today: { label: "nav.today", icon: OrthodoxCrossIcon, aria: "nav.today.aria" },
+  today: { label: "nav.today", icon: BrandSeal, aria: "nav.today.aria" },
   pray: { label: "nav.pray", icon: CenserIcon, aria: "nav.pray.aria" },
   read: { label: "nav.read", icon: GospelBookIcon, aria: "nav.read.aria" },
   learn: { label: "nav.learn", icon: ChurchDomeIcon, aria: "nav.learn.aria" },
@@ -98,7 +98,7 @@ export function AppShell({
   );
 
   return (
-    <div className="youth-app-shell relative min-h-dvh min-w-0 bg-background text-foreground">
+    <div className="app-shell relative min-h-dvh min-w-0 bg-background text-foreground">
       {/* Safari does not move focus to the target of an in-page link, so focus main ourselves. */}
       <a
         href="#main-content"
@@ -114,14 +114,7 @@ export function AppShell({
         Skip to content
       </a>
 
-      <div aria-hidden className="tactical-radar-field pointer-events-none fixed inset-0 z-0 overflow-hidden">
-        <div className="radar-scope radar-scope-primary" />
-        <div className="radar-scope radar-scope-secondary" />
-        <div className="tactical-scanlines absolute inset-0" />
-        <div className="absolute inset-x-0 top-0 h-px bg-primary/35" />
-      </div>
-
-      <div className="sticky top-0 z-30 border-b border-primary/25 bg-background/85 backdrop-blur-xl">
+      <div className="sticky top-0 z-30 border-b border-border bg-background">
         {/* Today carries the name and date; the other tabs get a slimmer bar so their own heading leads. */}
         <div className={"mx-auto flex w-full max-w-6xl items-center gap-6 pl-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))] sm:pl-[max(1.5rem,env(safe-area-inset-left))] sm:pr-[max(1.5rem,env(safe-area-inset-right))] lg:px-8 " + (section === "today" ? "pb-3.5 pt-[max(0.875rem,env(safe-area-inset-top))]" : "pb-2 pt-[max(0.5rem,env(safe-area-inset-top))]")}>
           <div className="min-w-0 flex-1">{header}</div>
@@ -143,7 +136,7 @@ export function AppShell({
         <ReadAloudBar />
       </div>
 
-      <div className="pointer-events-none fixed inset-x-0 bottom-0 z-40 border-t border-border/80 bg-background/95 pb-[calc(0.35rem+env(safe-area-inset-bottom))] pl-[max(0.75rem,env(safe-area-inset-left))] pr-[max(0.75rem,env(safe-area-inset-right))] pt-2 backdrop-blur-xl min-[1120px]:hidden">
+      <div className="pointer-events-none fixed inset-x-0 bottom-0 z-40 border-t border-border/80 bg-background pb-[calc(0.35rem+env(safe-area-inset-bottom))] pl-[max(0.75rem,env(safe-area-inset-left))] pr-[max(0.75rem,env(safe-area-inset-right))] pt-2 min-[1120px]:hidden">
         <div className="pointer-events-auto mx-auto grid w-full max-w-[29rem] gap-2">
           <ReadAloudBar />
           <ShellNavigation section={section} items={items} onSectionChange={onSectionChange} />

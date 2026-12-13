@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { format } from "date-fns";
-import { Copy, ExternalLink, Search } from "lucide-react";
+import { Copy, ExternalLink } from "lucide-react";
 import { useDailyCalendar } from "@/hooks/useDailyCalendar";
 import { DailyContentStatus } from "@/components/app/DailyContentStatus";
 import { Button } from "@/components/ui/button";
@@ -9,9 +9,9 @@ import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
 import { searchLocalSaintLibrary, upsertDailySaints } from "@/lib/localSaintSearch";
 import { ocaSaintSearchUrl, patronNeeds } from "@/lib/patronSaints";
-import { showError, showSuccess } from "@/utils/toast";
+import { toast } from "sonner";
 import { PageContainer } from "@/components/app/PageContainer";
-import { PremiumPageHeader } from "@/components/app/PremiumPageHeader";
+import { PageHead } from "@/components/app/PageHead";
 import { WesternSaintsCard } from "@/components/app/WesternSaintsCard";
 import { Link } from "react-router";
 
@@ -19,9 +19,9 @@ async function copyPrayer(label: string, prayer: string) {
 
   try {
     await navigator.clipboard.writeText(prayer);
-    showSuccess(`${label} prayer copied.`);
+    toast.success(`${label} prayer copied.`);
   } catch {
-    showError("Couldn't copy prayer.");
+    toast.error("Couldn't copy prayer.");
   }
 }
 
@@ -59,26 +59,20 @@ export default function Saints() {
 
   return (
     <PageContainer width="compact">
-      <PremiumPageHeader
-        eyebrow="Saints"
+      <PageHead
         title="Lives of the Saints"
-        description="Search by saint, need, or prayer, and keep the Church’s living witness close."
-        icon={<Search className="h-5 w-5" />}
         actions={
-          <Button asChild variant="outline" size="sm" className="premium-action">
+          <Button asChild variant="outline" size="sm">
             <a href="https://www.oca.org/saints/lives" target="_blank" rel="noopener noreferrer"><span className="sr-only"> (opens in a new tab) </span>OCA Lives <ExternalLink className="ml-2 h-4 w-4" /></a>
           </Button>
         }
       />
 
-      <div className="premium-card-stack mt-5">
+      <div className="grid gap-4">
         <DailyContentStatus date={today} data={q.data} failed={q.isError} refreshing={q.isFetching} onRetry={retry} />
 
-        <Card className="rounded-2xl border-primary/15 bg-card/90 p-4 shadow-sm sm:p-5">
+        <Card className="py-4 sm:py-5">
           <div className="flex items-start gap-3">
-            <div className="hidden h-10 w-10 shrink-0 place-items-center rounded-xl bg-primary/10 text-primary sm:grid">
-              <Search className="h-5 w-5" />
-            </div>
             <div className="min-w-0 flex-1">
               <h2 className="text-lg font-semibold tracking-tight">Search saints, patrons, and prayers</h2>
               <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
@@ -89,11 +83,11 @@ export default function Saints() {
                   aria-label="Search saints by need, name, or prayer"
                   value={search}
                   onChange={(event) => setSearch(event.target.value)}
-                  placeholder="Search by need, name, or prayer…"
+                  placeholder="Search by saint, need or prayer"
                   className="h-11 rounded-xl bg-background/70"
                 />
                 {saintSearch ? (
-                  <Button asChild className="rounded-xl">
+                  <Button asChild>
                     <a href={ocaSaintSearchUrl(ocaSearchQuery)} target="_blank" rel="noopener noreferrer"><span className="sr-only"> (opens in a new tab) </span>
                       Search OCA lives <ExternalLink className="ml-2 h-4 w-4" />
                     </a>
@@ -113,13 +107,13 @@ export default function Saints() {
         </Card>
 
         {saintSearch ? (
-          <Card className="rounded-2xl border-border/50 bg-card/80 p-4 shadow-sm sm:p-5">
+          <Card className="py-4 sm:py-5">
             <div className="flex flex-wrap items-end justify-between gap-2">
               <div>
                 <h2 className="text-lg font-semibold tracking-tight">Saint name matches</h2>
                 <p className="mt-1 text-sm text-muted-foreground">From today, saved daily updates, and the patron guide.</p>
               </div>
-              <Badge variant="outline" className="rounded-full border-border/60 bg-background/50">
+              <Badge variant="outline" className="border-border/60">
                 {matchingSaintNames.length} found
               </Badge>
             </div>
@@ -131,7 +125,7 @@ export default function Saints() {
                     key={`${item.source}:${item.dateKey ?? "patron"}:${item.name}`}
                     asChild
                     variant="outline"
-                    className="btn-wrap h-auto min-h-12 justify-between rounded-xl border-border/60 bg-background/45 py-3"
+                    className="btn-wrap h-auto min-h-12 justify-between border-border/60 bg-background/45 py-3"
                   >
                     <a href={ocaSaintSearchUrl(item.name)} target="_blank" rel="noopener noreferrer"><span className="sr-only"> (opens in a new tab) </span>
                       <span className="min-w-0 text-left">
@@ -157,19 +151,19 @@ export default function Saints() {
           </Card>
         ) : null}
 
-        <Card className="rounded-2xl border-border/50 bg-card/85 p-4 shadow-sm sm:p-5">
+        <Card className="py-4 sm:py-5">
           <div className="flex flex-wrap items-end justify-between gap-2">
             <div>
               <h2 className="text-lg font-semibold tracking-tight">Patron saints and prayers</h2>
               <p className="mt-1 max-w-2xl text-sm leading-relaxed text-muted-foreground">
                 Compact guidance for common needs. Open a card to read and copy the prayer, or see{" "}
-                <Link to="/saint-prayers" className="inline-flex min-h-11 items-center font-semibold text-accent underline-offset-2 hover:underline">
+                <Link to="/saint-prayers" className="inline-flex min-h-11 items-center font-semibold text-primary underline-offset-2 underline decoration-1 hover:decoration-2">
                   every saint&rsquo;s prayer on its own page
                 </Link>
                 .
               </p>
             </div>
-            <Badge variant="outline" className="rounded-full border-border/60 bg-background/50">
+            <Badge variant="outline" className="border-border/60">
               {matchingPatronNeeds.length} entries
             </Badge>
           </div>
@@ -200,10 +194,10 @@ export default function Saints() {
                   <div className="mt-3 border-t border-border/50 pt-3">
                     <p className="text-sm leading-relaxed text-foreground/90">{item.prayer}</p>
                     <div className="mt-3 flex flex-wrap gap-2">
-                      <Button type="button" variant="outline" size="sm" className="rounded-xl border-border/60" onClick={() => void copyPrayer(item.need, item.prayer)}>
+                      <Button type="button" variant="outline" size="sm" className="border-border/60" onClick={() => void copyPrayer(item.need, item.prayer)}>
                         <Copy className="mr-2 h-4 w-4" /> Copy prayer
                       </Button>
-                      <Button asChild variant="ghost" size="sm" className="rounded-xl">
+                      <Button asChild variant="ghost" size="sm">
                         <a href={ocaSaintSearchUrl(item.search)} target="_blank" rel="noopener noreferrer"><span className="sr-only"> (opens in a new tab) </span>
                           Read life <ExternalLink className="ml-2 h-4 w-4" />
                         </a>
@@ -217,7 +211,7 @@ export default function Saints() {
 
           {hiddenPatronCount ? (
             <div className="mt-4 flex justify-center">
-              <Button type="button" variant="outline" className="rounded-xl border-border/60" onClick={() => setShowAllPatrons(true)}>
+              <Button type="button" variant="outline" className="border-border/60" onClick={() => setShowAllPatrons(true)}>
                 Show {hiddenPatronCount} more saints
               </Button>
             </div>
@@ -230,7 +224,7 @@ export default function Saints() {
 
         <WesternSaintsCard />
 
-        <Card className="rounded-2xl border-border/50 bg-card/70 p-4 shadow-sm sm:p-5">
+        <Card className="py-4 sm:py-5">
           <details>
             <summary className="cursor-pointer list-none">
               <div className="flex flex-wrap items-center justify-between gap-2">
@@ -255,7 +249,7 @@ export default function Saints() {
                     key={s}
                     asChild
                     variant="ghost"
-                    className="btn-wrap h-auto min-h-11 justify-between rounded-xl px-3 py-2"
+                    className="btn-wrap h-auto min-h-11 justify-between px-3 py-2"
                   >
                     <a href={ocaSaintSearchUrl(s)} target="_blank" rel="noopener noreferrer"><span className="sr-only"> (opens in a new tab) </span>
                       <span className="font-medium">{s}</span>

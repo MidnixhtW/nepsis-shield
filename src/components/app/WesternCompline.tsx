@@ -82,11 +82,11 @@ function WesternOffice({ steps, intro, endTitle, endLine, label }: OfficeProps) 
         <p className="min-w-0 flex-1 text-sm leading-relaxed text-muted-foreground">{intro}</p>
         {canPlayItems(narration) ? (
           reading.title === label ? (
-            <Button type="button" variant="outline" size="sm" className="rounded-full" onClick={stopReadAloud}>
+            <Button type="button" variant="outline" size="sm" onClick={stopReadAloud}>
               <Square aria-hidden className="mr-1.5 h-4 w-4" /> Stop
             </Button>
           ) : (
-            <Button type="button" variant="outline" size="sm" className="rounded-full" onClick={() => startNarration(label, narration)}>
+            <Button type="button" variant="outline" size="sm" onClick={() => startNarration(label, narration)}>
               <Volume2 aria-hidden className="mr-1.5 h-4 w-4" /> Read it to me
             </Button>
           )
@@ -94,7 +94,7 @@ function WesternOffice({ steps, intro, endTitle, endLine, label }: OfficeProps) 
       </div>
 
 
-      <Card className="rounded-3xl p-5 sm:p-6">
+      <Card className="py-5 sm:py-6">
         <Progress value={((done ? steps.length : step + 1) / steps.length) * 100} aria-label={done ? `${label} complete` : `Part ${step + 1} of ${steps.length}`} className="h-1.5" />
         {done ? (
           <div className="py-8 text-center">
@@ -102,14 +102,14 @@ function WesternOffice({ steps, intro, endTitle, endLine, label }: OfficeProps) 
             <p className="scripture-text mx-auto mt-4 max-w-md text-lg leading-relaxed">
               {endLine}
             </p>
-            <Button type="button" variant="outline" className="mt-6 rounded-2xl" onClick={() => go(0)}>
+            <Button type="button" variant="outline" className="mt-6" onClick={() => go(0)}>
               <RotateCcw aria-hidden className="mr-2 h-4 w-4" /> Begin again
             </Button>
           </div>
         ) : (
           <div className="mt-5">
-            <p className="text-sm font-semibold text-muted-foreground tabular-nums">Part {step + 1} of {steps.length}</p>
-            <h2 ref={headingRef} tabIndex={-1} className="mt-1 text-2xl focus:outline-none sm:text-3xl">{part.title}</h2>
+            <h2 ref={headingRef} tabIndex={-1} className="text-2xl focus:outline-none sm:text-3xl">{part.title}</h2>
+            <p className="mt-1 text-sm text-muted-foreground tabular-nums">Part {step + 1} of {steps.length}</p>
             <div className="scripture-text mt-4 space-y-3 text-lg leading-relaxed">
               {part.lines.map((line, index) => (
                 <p key={index}>{line}</p>
@@ -119,10 +119,10 @@ function WesternOffice({ steps, intro, endTitle, endLine, label }: OfficeProps) 
         )}
         {!done ? (
           <div className="mt-6 flex items-center justify-between gap-3">
-            <Button type="button" variant="outline" className="h-12 rounded-2xl px-5" disabled={step === 0} onClick={() => go(step - 1)}>
+            <Button type="button" variant="outline" className="h-12 px-5" disabled={step === 0} onClick={() => go(step - 1)}>
               <ChevronLeft aria-hidden className="mr-1 h-4 w-4" /> Back
             </Button>
-            <Button type="button" className="h-12 flex-1 rounded-2xl sm:flex-none sm:px-10" onClick={() => go(step + 1)}>
+            <Button type="button" className="h-12 flex-1 sm:flex-none sm:px-10" onClick={() => go(step + 1)}>
               {step === steps.length - 1 ? "Finish" : "Next"} <ChevronRight aria-hidden className="ml-1 h-4 w-4" />
             </Button>
           </div>

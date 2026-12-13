@@ -188,5 +188,5 @@ export const GLOSSARY: Array<[string, string]> = [
   ["Theosis", "Becoming by grace what God is by nature: union with God."],
   ["Theotokos", "\"God-bearer,\" the Virgin Mary, Mother of God."],
   ["Troparion", "A short hymn for a feast or saint."],
-  ["Vespers", "The evening service, often Saturday night; a gentle first visit."],
+  ["Vespers", "The evening service, often Saturday night; an easy first visit."],
 ];

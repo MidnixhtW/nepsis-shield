@@ -15,13 +15,13 @@
     font-weight: 600;
   }
 
-  /* Rubrics, as in the Church's service books: titles, directions and repeat marks in cinnabar red. */
+  /* Rubrics, as in the Church's service books: titles, directions and repeat marks in rubric red. */
   .rubric {
     font-family: "Alegreya Variable", Georgia, "Times New Roman", serif;
     font-size: 0.95rem;
     font-style: italic;
     line-height: 1.5;
-    color: hsl(var(--cinnabar));
+    color: hsl(var(--rubric));
   }
 
   /* The red initial that opens a prayer: put on the paragraph, it styles the first letter. */
@@ -32,7 +32,7 @@
     font-size: 3.1em;
     font-weight: 600;
     line-height: 0.82;
-    color: hsl(var(--cinnabar));
+    color: hsl(var(--rubric));
   }
 }
 

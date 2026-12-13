@@ -69,14 +69,11 @@ export type DailyRhythm = {
   globalResume?: GlobalResume;
   favoritePrayerIds: string[];
   customRuleSteps: CustomRuleStep[];
-  streak: number;
   weekActiveDays: number;
   /** The last seven days, oldest first, for a quiet row of dots (no streak to protect). */
   week: Array<{ key: string; weekday: string; active: boolean; isToday: boolean }>;
   /** The Watchfulness Log: the last twelve weeks, Monday-first columns, true where a prayer rule was kept. */
   log: Array<Array<{ key: string; kept: boolean; future: boolean }>>;
-  /** Days in a row the rule was kept, counting today only once it is kept (so the day is never "broken" before evening). */
-  ruleDays: number;
   completedToday: number;
 };
 
@@ -154,22 +151,6 @@ function keptRule(record: DailyRecord | undefined) {
   return !!record && Object.values(record.prayers).some(Boolean);
 }
 
-/** Days a prayer rule was kept between two dates (from inclusive, to exclusive), and how often each prayer was prayed. */
-export function prayerDaysBetween(from: Date, to: Date) {
-  const store = getStore();
-  const fromKey = dayKey(from);
-  const toKey = dayKey(to);
-  const totals = { days: 0, morning: 0, evening: 0, night: 0 };
-  for (const [key, record] of Object.entries(store.records)) {
-    if (key < fromKey || key >= toKey || !keptRule(record)) continue;
-    totals.days += 1;
-    if (record.prayers.morning) totals.morning += 1;
-    if (record.prayers.evening) totals.evening += 1;
-    if (record.prayers.night) totals.night += 1;
-  }
-  return totals;
-}
-
 const LOG_WEEKS = 12;
 
 function buildLog(store: HabitStore) {
@@ -185,16 +166,6 @@ function buildLog(store: HabitStore) {
   );
 }
 
-function countRuleDays(store: HabitStore) {
-  let count = 0;
-  const startOffset = keptRule(store.records[dayKey()]) ? 0 : 1;
-  for (let offset = startOffset; offset < 3650; offset += 1) {
-    if (!keptRule(store.records[dayKey(addDays(new Date(), -offset))])) break;
-    count += 1;
-  }
-  return count;
-}
-
 function getTodayRecord(store: HabitStore) {
   const today = dayKey();
   return store.records[today] ?? emptyRecord(today);
@@ -204,13 +175,6 @@ function buildRhythm(): DailyRhythm {
   const store = getStore();
   const today = dayKey();
   const todayRecord = getTodayRecord(store);
-
-  let streak = 0;
-  for (let offset = 0; offset < 365; offset += 1) {
-    const key = dayKey(addDays(new Date(), -offset));
-    if (!activeRecord(store.records[key])) break;
-    streak += 1;
-  }
 
   const week = Array.from({ length: 7 }, (_, i) => {
     const date = addDays(new Date(), i - 6);
@@ -232,11 +196,9 @@ function buildRhythm(): DailyRhythm {
     globalResume: store.globalResume,
     favoritePrayerIds: store.favoritePrayerIds,
     customRuleSteps: store.customRuleSteps,
-    streak,
     weekActiveDays,
     week,
     log: buildLog(store),
-    ruleDays: countRuleDays(store),
     completedToday: Object.values(todayRecord.habits).filter(Boolean).length,
   };
 }
@@ -342,14 +304,6 @@ export function addIntention(text: string) {
   });
 
   return true;
-}
-
-export function toggleIntention(id: string) {
-  mutateStore((store) => {
-    store.intentions = store.intentions.map((item) =>
-      item.id === id ? { ...item, answered: !item.answered } : item,
-    );
-  });
 }
 
 export function removeIntention(id: string) {

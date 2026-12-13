@@ -2,13 +2,15 @@ import { useState } from "react";
 import { format } from "date-fns";
 import { currentSeason, type ChurchCalendar } from "@/lib/fastingSeasons";
 import { dayIcon } from "@/lib/dayIcon";
+import { SeasonRibbon } from "@/components/app/SeasonRibbon";
 import { ShareCardButton } from "@/components/app/ShareCardButton";
 import type { DailyData } from "@/lib/orthocal";
+import { clockDate, prayerHourName, useNow, usesTwentyFourHourTime } from "@/lib/prayerHours";
+import { useResponderMode } from "@/lib/responderMode";
 
 // The top of Today: the day's icon across the full width, framed like a panel on an iconostasis. Nothing is written on
-// the icon itself, so no word covers a holy face. Under it, left aligned, the feast or season in red, as feasts are
-// printed in the Church's calendar, one sentence for the day, the fast and the tone, then the credit and Share.
-// The date itself is in the header.
+// the icon itself, so no word covers a holy face. Under it, left aligned, the feast or season in ink behind the season's
+// ribbon, one line of facts for the day, the fast and the tone, then the credit and Share.
 export function DayIconBanner({
   today,
   calendar,
@@ -37,23 +39,36 @@ export function DayIconBanner({
 
   const active = currentSeason(today, calendar);
   const fast = fasting ? fastBadge(fasting) : null;
+  // One line of facts under the heading: the date (moved here from the app header), the season's day, and the saint
+  // when the heading is a feast. When the heading is already the date, it is not said twice.
+  const now = useNow();
+  const [role] = useResponderMode();
+  const headingIsDate = ordinary && !firstSaint;
   const line = [
+    headingIsDate ? (usesTwentyFourHourTime(role) ? format(now, "HHmm") : "") : clockDate(now, role, today),
     westernSeason ?? "",
     active
       ? icon.title === active.season.name
-        ? `Day ${active.index + 1} of ${active.season.length}`
+        ? `day ${active.index + 1} of ${active.season.length}`
         : `${active.season.name}, day ${active.index + 1} of ${active.season.length}`
       : "",
     !ordinary && firstSaint ? `We remember ${firstSaint}` : "",
   ]
     .filter(Boolean)
-    .map((part) => `${part}.`)
-    .join(" ");
+    .join(" · ");
 
   const words = (
     <>
-      <Heading className={"text-balance text-3xl leading-tight shortphone:text-2xl sm:text-4xl " + (ordinary ? "" : "text-cinnabar")}>{heading}</Heading>
-      {line ? <p className="scripture-text mt-1 text-balance text-base text-foreground/90">{line}</p> : null}
+      {/* The ribbon marks where the year stands, in the season's colour; the name itself is ink, as red means "do". */}
+      <Heading className="flex items-start gap-2.5 text-balance text-3xl leading-tight shortphone:text-2xl sm:text-4xl">
+        <SeasonRibbon className="mt-[0.3em] h-[0.8em] w-[0.32em] shrink-0 text-season" />
+        <span className="min-w-0">{heading}</span>
+      </Heading>
+      {/* The hour of prayer follows the facts on wider screens, as the header used to show it. */}
+      <p className={"mt-1 text-balance text-base text-muted-foreground tabular-nums" + (line ? "" : " hidden sm:block")}>
+        {line}
+        <span className="hidden sm:inline">{line ? " · " : ""}{prayerHourName(now)}</span>
+      </p>
       {fast || tone ? (
         <ul aria-label="At a glance" className="mt-2 flex flex-wrap items-center gap-x-5 gap-y-1 text-foreground/75">
           {fast ? (
@@ -90,7 +105,7 @@ export function DayIconBanner({
         </a>
         <ShareCardButton
           card={{
-            eyebrow: format(today, "EEEE, MMMM d"),
+            context: format(today, "EEEE, MMMM d"),
             text: ordinary && firstSaint ? `Today we remember ${firstSaint}` : icon.title,
             imageUrl: icon.imageUrl,
           }}
@@ -104,7 +119,7 @@ export function DayIconBanner({
 // The day's fast in a word, the way the printed Church calendars mark it: crimson for a strict fast, gold when the
 // fast is relaxed (wine and oil, fish), green when there is no fast. The label also says it, so the colour is a help only.
 type FastKind = "strict" | "relaxed" | "free";
-const FAST_DOT: Record<FastKind, string> = { strict: "bg-[#B23A4A]", relaxed: "bg-[#C5A059]", free: "bg-[#3F8F78]" };
+const FAST_DOT: Record<FastKind, string> = { strict: "bg-destructive", relaxed: "bg-brass", free: "bg-success" };
 
 export function fastBadge(fasting: DailyData["fasting"]): { label: string; kind: FastKind } {
   if (!fasting.level) return { label: "No fast today", kind: "free" };

@@ -1,6 +1,7 @@
+import type { CalendarMode } from "@/lib/settings";
 import { useEffect, useMemo, useState, type FormEvent } from "react";
 import { format } from "date-fns";
-import { BellRing, ExternalLink, Sparkles } from "lucide-react";
+import { BellRing, ExternalLink } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -12,14 +13,14 @@ import { createAllDayEventsIcs, downloadTextFile } from "@/lib/ics";
 import { nameDayStatus, nextNameDay, type PatronSaint } from "@/lib/nameDay";
 import { PATRON_SAINT_CHANGED_EVENT, getPatronSaint, setPatronSaint } from "@/lib/patronSaint";
 import { isNativeReminderUnavailable, scheduleSeasonReminders } from "@/lib/systemPrayerReminders";
-import { showError, showSuccess } from "@/utils/toast";
+import { toast } from "sonner";
 import { searchNameDaySaints, type NameDaySaint } from "@/content/nameDaySaints";
 import { WESTERN_SAINTS } from "@/content/westernSaints";
 
 /** True once native name-day reminders are on, so Today can roll them forward each year. */
 const NATIVE_KEY = "nameday:native-reminders";
 
-function nameDayReminder(patron: PatronSaint, calendar: "gregorian" | "julian") {
+function nameDayReminder(patron: PatronSaint, calendar: CalendarMode) {
   const date = nextNameDay(patron, new Date(), calendar);
   const at = addDays(date, -1);
   at.setHours(19, 0, 0, 0);
@@ -59,7 +60,7 @@ export function PatronSaintSettings() {
     setDay(saint.day);
     setPicked(true);
     setPatronSaint({ name: saint.name.slice(0, 60), month: saint.month, day: saint.day });
-    showSuccess(`${saint.name} saved as your patron saint.`);
+    toast.success(`${saint.name} saved as your patron saint.`);
   }
 
   function save(event: FormEvent) {
@@ -67,7 +68,7 @@ export function PatronSaintSettings() {
     const trimmed = name.trim().slice(0, 60);
     if (!trimmed) return;
     setPatronSaint({ name: trimmed, month, day: Math.min(Math.max(day, 1), 31) });
-    showSuccess(`${trimmed} saved as your patron saint.`);
+    toast.success(`${trimmed} saved as your patron saint.`);
   }
 
   async function remind() {
@@ -76,7 +77,7 @@ export function PatronSaintSettings() {
     const result = await scheduleSeasonReminders([reminder], "nameday");
     if (result.ok) {
       setStoredItem(NATIVE_KEY, true);
-      showSuccess("You'll be reminded the evening before your name day.");
+      toast.success("You'll be reminded the evening before your name day.");
       return;
     }
     if (isNativeReminderUnavailable(result)) {
@@ -85,14 +86,14 @@ export function PatronSaintSettings() {
         createAllDayEventsIcs([{ uid: "name-day", title: `Name day: ${patron.name}`, description: `Holy ${patron.name}, pray to God for me.`, date, yearly: true }]),
         "text/calendar",
       );
-      showSuccess("Calendar file downloaded. Open it to add your name day every year.");
+      toast.success("Calendar file downloaded. Open it to add your name day every year.");
       return;
     }
-    showError("Couldn't set the name-day reminder.");
+    toast.error("Couldn't set the name-day reminder.");
   }
 
   return (
-    <Card id="patron-saint" className="scroll-mt-24 rounded-3xl border-border/60 bg-card p-5 shadow-sm">
+    <Card id="patron-saint" className="scroll-mt-24 py-5">
       <h2 className="text-base font-semibold tracking-tight">Your patron saint</h2>
       <p className="mt-1 text-sm text-muted-foreground">
         The saint whose name you bear. On your name day, Today greets you and asks their prayers. Type a name and pick your saint, or enter the feast date yourself. The app adjusts it for the Old Calendar.
@@ -146,21 +147,21 @@ export function PatronSaintSettings() {
           <Label htmlFor="patron-day">Day</Label>
           <Input id="patron-day" type="number" min={1} max={31} value={day} onChange={(event) => setDay(Number(event.target.value))} />
         </div>
-        <Button type="submit" className="rounded-xl" disabled={!name.trim()}>Save</Button>
+        <Button type="submit" disabled={!name.trim()}>Save</Button>
       </form>
       {patron ? (
         <div className="mt-4 flex flex-wrap items-center gap-2 text-sm">
           <span className="text-muted-foreground">
             Next name day: <span className="font-semibold text-foreground">{format(nextNameDay(patron, new Date(), settings.calendarMode), "EEEE, MMMM d, yyyy")}</span>
           </span>
-          <Button type="button" variant="ghost" size="sm" className="rounded-full" onClick={() => void remind()}>
+          <Button type="button" variant="ghost" size="sm" onClick={() => void remind()}>
             <BellRing className="mr-2 h-4 w-4" /> Remind me
           </Button>
           <Button
             type="button"
             variant="ghost"
             size="sm"
-            className="rounded-full text-muted-foreground"
+            className="text-muted-foreground"
             onClick={() => {
               setPatronSaint(null);
               setName("");
@@ -189,18 +190,16 @@ export function NameDayCard({ today }: { today: Date }) {
   if (!patron || !status) return null;
 
   return (
-    <Card className="candlelight-card rounded-[1.5rem] border p-5" role="region" aria-label="Your name day">
-      <p className="inline-flex items-center gap-1.5 text-xs font-semibold text-accent">
-        <Sparkles aria-hidden className="h-3.5 w-3.5" /> {status === "today" ? "Your name day" : "Tomorrow is your name day"}
-      </p>
-      <h2 className="mt-2 text-2xl font-semibold tracking-tight">{patron.name}</h2>
+    <Card className="py-5" role="region" aria-label="Your name day">
+      <h2 className="font-display text-2xl leading-tight">{status === "today" ? "Your name day" : "Your name day is tomorrow"}</h2>
+      <p className="mt-1 text-sm text-muted-foreground">{patron.name}</p>
       <p className="scripture-text mt-2 text-[1.05rem]">Holy {patron.name.replace(/^St\.?\s+/i, "")}, pray to God for me.</p>
       <p className="mt-2 text-sm text-muted-foreground">
         {status === "today"
           ? "Many years! A good day to go to the Divine Liturgy or Vespers, and to read the life of your patron."
           : "Prepare to keep the feast: read the life of your patron and plan to attend the services."}
       </p>
-      <Button asChild variant="outline" size="sm" className="mt-3 rounded-full">
+      <Button asChild variant="outline" size="sm" className="mt-3">
         <a href={livesLink(patron.name)} target="_blank" rel="noopener noreferrer">
           Read their life <ExternalLink aria-hidden className="ml-2 h-3.5 w-3.5" />
           <span className="sr-only"> (opens in a new tab)</span>

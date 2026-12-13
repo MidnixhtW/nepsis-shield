@@ -1,12 +1,12 @@
 // The Twelve Great Feasts and Pascha, by civil date on either calendar.
 // Kept free of app imports so it can be tested directly.
-import { addDays, dateOnly, fixedDate, orthodoxPascha, type ChurchCalendar } from "./fastingSeasons";
+import { addDays, dateOnly, fixedDate, paschaFor, type ChurchCalendar } from "./fastingSeasons";
 
 /** The Twelve Great Feasts and Pascha that fall on this civil day, or null. */
 export function greatFeast(day: Date, calendar: ChurchCalendar): string | null {
   const today = dateOnly(day);
   const year = today.getFullYear();
-  const pascha = orthodoxPascha(year);
+  const pascha = paschaFor(year, calendar);
   const moveable: Array<[Date, string]> = [
     [addDays(pascha, -7), "The Entry of the Lord into Jerusalem"],
     [pascha, "Pascha, the Resurrection of Christ"],

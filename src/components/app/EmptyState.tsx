@@ -13,11 +13,11 @@ export function EmptyState({
   action?: ReactNode;
 }) {
   return (
-    <Card className="candlelight-card rounded-[2rem] border p-8 text-center sm:p-10">
-      <div className="mx-auto grid h-14 w-14 place-items-center rounded-2xl border border-primary/20 bg-primary/10 text-primary">
+    <Card className="py-8 text-center sm:py-10">
+      <div aria-hidden className="mx-auto grid place-items-center text-muted-foreground">
         {icon}
       </div>
-      <h3 className="mt-5 text-lg font-semibold tracking-tight">{title}</h3>
+      <h3 className="mt-3 font-display text-xl">{title}</h3>
       <p className="mx-auto mt-3 max-w-md text-sm leading-relaxed text-muted-foreground">
         {description}
       </p>

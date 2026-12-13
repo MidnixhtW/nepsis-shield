@@ -16,12 +16,12 @@ export function PassphraseMeter({
     const on = s.score >= i + 1;
     const color =
       s.score <= 1
-        ? "bg-cinnabar/[0.14]"
+        ? "bg-destructive"
         : s.score === 2
-          ? "bg-secondary/[0.58]"
+          ? "bg-brass"
           : s.score === 3
-            ? "bg-accent/[0.14]"
-            : "bg-success/[0.14]";
+            ? "bg-accent"
+            : "bg-success";
 
     return (
       <div

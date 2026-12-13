@@ -9,12 +9,7 @@ export type UiLanguage = "en";
 
 const CATALOGS: Record<UiLanguage, Messages> = { en };
 
-let current: UiLanguage = "en";
-
-export function setUiLanguage(language: UiLanguage) {
-  current = language;
-  if (typeof document !== "undefined") document.documentElement.lang = language;
-}
+const current: UiLanguage = "en";
 
 /** The interface text for a key, with {name} placeholders filled from `vars`. */
 export function t(key: MessageKey, vars?: Record<string, string | number>): string {

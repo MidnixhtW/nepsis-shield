@@ -1,23 +1,12 @@
 /*
  * App styles, in cascade order. Tailwind gathers every @layer block into its base, components and
  * utilities sections, so within a layer the later file wins; keep this order when adding files.
- * Each theme's colors live in styles/themes/; Olive & Brass is the default.
+ * Every theme's colours live in styles/brand.css, which comes last so its tokens win.
  */
 @import "./styles/tailwind.css";
 @import "./styles/foundation.css";
-@import "./styles/surfaces.css";
-@import "./styles/presentation.css";
-@import "./styles/refinements.css";
-@import "./styles/field-interface.css";
-@import "./styles/themes/red-dark.css";
-@import "./styles/themes/blue-cream.css";
-@import "./styles/themes/olive-brass.css";
-@import "./styles/themes/dark-variants.css";
-@import "./styles/themes/seasonal.css";
-@import "./styles/themes/obsidian.css";
 @import "./styles/typography.css";
-@import "./styles/hour-light.css";
+@import "./styles/motion.css";
 @import "./styles/print.css";
-@import "./styles/themes/parchment.css";
-@import "./styles/themes/paschal.css";
-@import "./styles/themes/seasonal-light.css";
+@import "./styles/components.css";
+@import "./styles/brand.css";

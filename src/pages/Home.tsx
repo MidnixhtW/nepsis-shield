@@ -4,7 +4,7 @@ import { DayIconBanner } from "@/components/app/DayIconBanner";
 import { useDailyCalendar } from "@/hooks/useDailyCalendar";
 import { Capacitor } from "@capacitor/core";
 import { Button } from "@/components/ui/button";
-import { OrthodoxCrossIcon } from "@/components/app/OrthodoxCrossIcon";
+import { BrandMark } from "@/components/app/BrandMark";
 import { ONBOARDING_KEY } from "@/components/app/QuickStartDialog";
 import { LOOK_AROUND_STATE } from "@/lib/appEvents";
 import { getStoredItem } from "@/lib/deviceStorage";
@@ -24,7 +24,7 @@ function shouldSkipHome() {
 
 function StartButton() {
   return (
-    <Button asChild className="h-14 rounded-full px-8 text-base font-bold text-primary-foreground">
+    <Button asChild className="h-14 px-8 text-base font-bold text-primary-foreground">
       <Link to="/today">Start now, it&rsquo;s free</Link>
     </Button>
   );
@@ -44,7 +44,7 @@ function HeroStatement() {
   return (
     <div className="mx-auto max-w-2xl px-5 pb-12 pt-12 text-center sm:pt-20">
       <h1 className="text-balance text-4xl leading-[1.1] sm:text-6xl">Orthodox prayer for every day</h1>
-      <p className="scripture-text mx-auto mt-5 text-lg text-muted-foreground">
+      <p className="mx-auto mt-5 text-base leading-relaxed text-foreground">
         Morning, evening and night prayers, the day&rsquo;s readings and saints, and the fasts of the Church year.
       </p>
     </div>
@@ -80,12 +80,10 @@ export default function Home() {
     <div className="min-h-dvh bg-background text-foreground">
       <header className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 pt-[max(1rem,env(safe-area-inset-top))] sm:px-8 sm:pt-6">
         <Link to="/" className="flex items-center gap-3 rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
-          <span className="premium-icon-mark h-10 w-10">
-            <OrthodoxCrossIcon className="h-5 w-5" />
-          </span>
-          <span className="font-display text-base font-semibold tracking-[-0.02em]">Nepsis Shield</span>
+          <BrandMark detail="simple" className="h-9 w-9 text-foreground" />
+          <span className="font-display text-base font-semibold">Nepsis Shield</span>
         </Link>
-        <Button asChild variant="ghost" className="rounded-full">
+        <Button asChild variant="ghost">
           <Link to="/today" state={LOOK_AROUND_STATE}>Open the app</Link>
         </Button>
       </header>

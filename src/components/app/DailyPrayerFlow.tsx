@@ -33,7 +33,7 @@ import {
   savePrayerResume,
   useDailyRhythm,
 } from "@/lib/dailyHabits";
-import { showSuccess } from "@/utils/toast";
+import { toast } from "sonner";
 import { canPlayItems, startNarration, stopReadAloud } from "@/lib/readAloud";
 import { READERS, clipUrl, useReader } from "@/lib/narration";
 import { AudioRing } from "@/components/app/AudioRing";
@@ -43,7 +43,6 @@ import { lightLamp } from "@/lib/vigilLamps";
 import { softHaptic } from "@/lib/haptics";
 import { setIsonEnabled, useIsonEnabled } from "@/lib/ison";
 import { PrayerFinished } from "@/components/app/PrayerFinished";
-import { SKY_GRADIENT, skyPhase } from "@/lib/dayInTheChurch";
 import { spokenText } from "@/lib/narrationText";
 import { LEARN_ID_BY_STEP_TITLE } from "@/content/prayersToLearn";
 import { buildFlow, knownPrayerMode, recommendedTime, savedFlowExtras, type PrayerTime, type PrayerMode, type ReaderPrefs } from "@/content/dailyPrayerSteps";
@@ -115,7 +114,7 @@ function IntentionPicker({
               size="sm"
               variant={intention?.id === entry.id ? "default" : "outline"}
               aria-pressed={intention?.id === entry.id}
-              className="h-10 rounded-full"
+              className="h-10"
               onClick={() => setIntention(intention?.id === entry.id ? null : { id: entry.id, label: entry.name })}
             >
               {entry.name}
@@ -139,7 +138,7 @@ function IntentionPicker({
           maxLength={80}
           className="h-11 min-w-0 flex-1 rounded-xl border border-input bg-background/70 px-3 text-sm"
         />
-        <Button type="submit" variant="outline" className="h-11 rounded-xl" disabled={!text.trim()}>
+        <Button type="submit" variant="outline" className="h-11" disabled={!text.trim()}>
           Offer
         </Button>
       </form>
@@ -209,11 +208,11 @@ export function DailyPrayerFlow() {
   }, []);
   // Names from the Names tab are prayed just before the closing prayer.
   const steps = useMemo(() => {
-    const built = buildFlow(time, mode, { humility });
+    const built = buildFlow(time, mode, { humility, day: today, calendar: settings.calendarMode });
     const flow = mode === "standard" || mode === "long" ? withSilence(built) : built;
     const remember = commemorationStep(names);
     return remember ? [...flow.slice(0, -1), remember, flow[flow.length - 1]] : flow;
-  }, [time, mode, names, humility]);
+  }, [time, mode, names, humility, today, settings.calendarMode]);
   const progressKey = `${format(today, "yyyy-MM-dd")}:${time}:${mode}${humility && time === "morning" ? ":humility" : ""}`;
   // An intention for this prayer: a name from the prayer list (whose lamp is lit at the end) or a few words.
   const [intention, setIntention] = useState<Intention>(null);
@@ -319,7 +318,7 @@ export function DailyPrayerFlow() {
       setIntention(null);
       setReadingAloud(false);
       if (immersive) setFinished(true);
-      else showSuccess("Prayer marked complete for today.");
+      else toast.success("Prayer marked complete for today.");
       return;
     }
     // Beginning the prayer opens the distraction-free view.
@@ -337,7 +336,7 @@ export function DailyPrayerFlow() {
 
   return (
     <div className="grid gap-4">
-      <Card className="rounded-3xl border-border/60 bg-card p-5 shadow-sm">
+      <Card className="py-5">
         <div className="grid gap-3 md:grid-cols-3">
           {(Object.keys(prayerMeta) as PrayerTime[]).map((key) => (
             <button
@@ -345,9 +344,9 @@ export function DailyPrayerFlow() {
               type="button"
               aria-pressed={time === key}
               className={
-                "tap rounded-2xl border p-3 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring " +
+                "tap rounded-lg border p-3 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring " +
                 (time === key
-                  ? "border-primary/40 bg-primary/10"
+                  ? "border-border"
                   : "border-border/60 bg-background/50 hover:bg-background/80")
               }
               onClick={() => start(key)}
@@ -358,7 +357,7 @@ export function DailyPrayerFlow() {
                   src={tileArt(artFor(key))}
                   alt=""
                   loading="lazy"
-                  className="h-[72px] w-[54px] shrink-0 rounded-sm border border-[hsl(var(--icon-gold)/0.4)] object-cover object-top"
+                  className="h-[72px] w-[54px] shrink-0 icon-panel object-cover object-top"
                 />
                 <span className="min-w-0">
                   <span className="flex items-center gap-2 font-display text-lg">
@@ -377,7 +376,7 @@ export function DailyPrayerFlow() {
         <h2 className="sr-only">Prayer options</h2>
         <Accordion type="single" collapsible className="mt-3">
           <AccordionItem value="options" className="border-0">
-            <AccordionTrigger className="rounded-2xl px-1 py-2 text-left text-sm hover:no-underline">
+            <AccordionTrigger className="rounded-lg px-1 py-2 text-left text-sm hover:no-underline">
               <span>
                 Length and reading options
                 <span className="ml-2 font-normal text-muted-foreground">
@@ -386,7 +385,7 @@ export function DailyPrayerFlow() {
               </span>
             </AccordionTrigger>
             <AccordionContent>
-        <div className="grid gap-4 rounded-2xl border border-border/60 bg-background/45 p-4">
+        <div className="grid gap-4 rounded-lg border border-border/60 bg-background/45 p-4">
           <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
             <div>
               <p className="text-sm font-semibold">Prayer rule length</p>
@@ -412,7 +411,7 @@ export function DailyPrayerFlow() {
           </div>
 
           <div className="grid gap-2 sm:grid-cols-3">
-            <label className="flex items-center justify-between gap-3 rounded-2xl border border-border/60 bg-muted/20 px-3 py-2">
+            <label className="flex items-center justify-between gap-3 rounded-lg border border-border/60 bg-muted/20 px-3 py-2">
 
               <span className="inline-flex items-center gap-2 text-sm font-medium">
                 <Eye className="h-4 w-4 text-primary" /> Focus
@@ -423,7 +422,7 @@ export function DailyPrayerFlow() {
                 onCheckedChange={(checked) => setReaderPrefs((p) => ({ ...p, focus: checked }))}
               />
             </label>
-            <label className="flex items-center justify-between gap-3 rounded-2xl border border-border/60 bg-muted/20 px-3 py-2">
+            <label className="flex items-center justify-between gap-3 rounded-lg border border-border/60 bg-muted/20 px-3 py-2">
               <span className="inline-flex items-center gap-2 text-sm font-medium">
                 <Type className="h-4 w-4 text-primary" /> Large text
               </span>
@@ -433,7 +432,7 @@ export function DailyPrayerFlow() {
                 onCheckedChange={(checked) => setReaderPrefs((p) => ({ ...p, largeText: checked }))}
               />
             </label>
-            <label className="flex items-center justify-between gap-3 rounded-2xl border border-border/60 bg-muted/20 px-3 py-2">
+            <label className="flex items-center justify-between gap-3 rounded-lg border border-border/60 bg-muted/20 px-3 py-2">
               <span className="inline-flex items-center gap-2 text-sm font-medium">
                 <Moon className="h-4 w-4 text-primary" /> Night
               </span>
@@ -444,7 +443,7 @@ export function DailyPrayerFlow() {
               />
             </label>
           </div>
-          <label className="mt-2 flex items-center justify-between gap-3 rounded-2xl border border-border/60 bg-muted/20 px-3 py-2">
+          <label className="mt-2 flex items-center justify-between gap-3 rounded-lg border border-border/60 bg-muted/20 px-3 py-2">
             <span className="min-w-0">
               <span className="block text-sm font-medium">Litany of Humility</span>
               <span className="block text-xs text-muted-foreground">Add it to morning prayers, before the close.</span>
@@ -458,7 +457,7 @@ export function DailyPrayerFlow() {
       </Card>
 
       {stepIndex === 0 && !done ? (
-        <Card className="rounded-3xl border-border/60 bg-card p-5 shadow-sm">
+        <Card className="py-5">
           <h3 className="text-lg">Offer this prayer for</h3>
           <IntentionPicker names={names} intention={intention} setIntention={setIntention} text={intentionText} setText={setIntentionText} />
           {intention ? (
@@ -472,32 +471,30 @@ export function DailyPrayerFlow() {
 
       <Card
         className={
-          "rounded-3xl border-border/60 p-5 shadow-sm transition-colors " +
+          "py-5 transition-colors " +
           (readerPrefs.night
-            ? "bg-card text-foreground"
+            ? "text-foreground"
             : readerPrefs.focus
-              ? "bg-background"
-              : "bg-card")
+              ? ""
+              : "")
         }
       >
         <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
           <div>
-            <p className="text-xs font-semibold text-muted-foreground">
-              Step {stepIndex + 1} of {steps.length}
-            </p>
             <h3 ref={headingRef} tabIndex={-1} aria-label={`${done ? "Prayer complete. " : ""}Step ${stepIndex + 1} of ${steps.length}: ${current.title}`} className="mt-1 rounded text-2xl focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2">{current.title}</h3>
+            <p className="mt-1 text-sm text-muted-foreground tabular-nums">Step {stepIndex + 1} of {steps.length}</p>
           </div>
           <div className="flex flex-wrap items-center gap-2">
             {done ? (
-              <Badge className="w-fit rounded-full bg-success/[0.14] px-3 py-1 text-xs font-semibold text-success dark:text-success">
+              <Badge className="w-fit text-xs font-semibold text-success dark:text-success">
                 <Check className="mr-1 h-3.5 w-3.5" /> Complete
               </Badge>
             ) : null}
-            <Button type="button" variant="outline" size="sm" className="rounded-2xl border-border/60" onClick={() => setImmersive(true)}>
+            <Button type="button" variant="outline" size="sm" className="border-border/60" onClick={() => setImmersive(true)}>
               <Maximize2 className="mr-2 h-4 w-4" /> Full screen
             </Button>
             {LEARN_ID_BY_STEP_TITLE[current.title] ? (
-              <Button asChild variant="ghost" size="sm" className="rounded-2xl">
+              <Button asChild variant="ghost" size="sm">
                 <Link to={`/learn?tab=byheart&prayer=${LEARN_ID_BY_STEP_TITLE[current.title]}`}>Learn by heart</Link>
               </Button>
             ) : null}
@@ -510,7 +507,7 @@ export function DailyPrayerFlow() {
 
         <div
           className={
-            "rounded-2xl border p-4 " +
+            "rounded-lg border p-4 " +
             (readerPrefs.night
               ? "border-border/[0.72] bg-card"
               : readerPrefs.focus
@@ -533,18 +530,18 @@ export function DailyPrayerFlow() {
             <Button
               type="button"
               variant="outline"
-              className="rounded-2xl border-border/60"
+              className="border-border/60"
               onClick={goBack}
               disabled={stepIndex === 0}
             >
               <ChevronLeft className="mr-2 h-4 w-4" /> Back
             </Button>
-            <Button type="button" className="rounded-2xl" onClick={goNext} disabled={nextDisabled}>
+            <Button type="button" onClick={goNext} disabled={nextDisabled}>
               {nextLabel}
               {nextIcon}
             </Button>
             {nextDisabled ? (
-              <Button type="button" variant="ghost" className="rounded-2xl" onClick={() => setSilenceLeft(0)}>
+              <Button type="button" variant="ghost" onClick={() => setSilenceLeft(0)}>
                 Skip the silence
               </Button>
             ) : null}
@@ -552,7 +549,7 @@ export function DailyPrayerFlow() {
           <Button
             type="button"
             variant="ghost"
-            className="rounded-2xl"
+           
             onClick={() => {
               setStepIndex(0);
               setCompleted((prev) => ({ ...prev, [progressKey]: false }));
@@ -567,7 +564,7 @@ export function DailyPrayerFlow() {
 
       <Link
         to="/settings#prayer-reminders"
-        className="flex items-center gap-3 rounded-2xl border border-border/60 bg-card px-4 py-3 text-sm text-muted-foreground hover:border-accent/40 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+        className="flex items-center gap-3 rounded-lg border border-border/60 bg-card px-4 py-3 text-sm text-muted-foreground hover:bg-hover hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
       >
         <Bell className="h-4 w-4 shrink-0 text-accent" />
         <span className="min-w-0 flex-1">Prayer reminders are in Settings.</span>
@@ -595,8 +592,6 @@ export function DailyPrayerFlow() {
               (readerPrefs.night ? "bg-card text-foreground" : "bg-background")
             }
           >
-            {/* The light of this hour, behind the prayer. */}
-            <div aria-hidden className="pointer-events-none absolute inset-0 -z-10" style={{ backgroundImage: SKY_GRADIENT[skyPhase(new Date())] }} />
             {finished ? (
               <PrayerFinished
                 time={time}
@@ -611,7 +606,7 @@ export function DailyPrayerFlow() {
             {/* Only what the prayer needs: a way out, how far along, and the sound choices folded behind one button. */}
             <header className="mx-auto flex w-full max-w-2xl shrink-0 items-center justify-between gap-3 px-5 pt-[max(1rem,env(safe-area-inset-top))] sm:px-8">
               <Dialog.Close asChild>
-                <Button type="button" variant="ghost" size="icon" className="-ml-2 rounded-full">
+                <Button type="button" variant="ghost" size="icon" className="-ml-2">
                   <X className="h-5 w-5" />
                   <span className="sr-only">Close full-screen prayer</span>
                 </Button>
@@ -626,7 +621,7 @@ export function DailyPrayerFlow() {
                 size="sm"
                 aria-expanded={soundOpen}
                 aria-controls="reader-sound"
-                className="-mr-2 h-11 rounded-full px-3 text-sm font-medium text-muted-foreground"
+                className="-mr-2 h-11 px-3 text-sm font-medium text-muted-foreground"
                 onClick={() => setSoundOpen((open) => !open)}
               >
                 Sound
@@ -640,7 +635,7 @@ export function DailyPrayerFlow() {
                   variant="ghost"
                   size="sm"
                   aria-pressed={ison}
-                  className={"h-11 rounded-full px-2 text-sm font-medium " + (ison ? "text-accent" : "text-muted-foreground")}
+                  className={"h-11 rounded-lg px-2 text-sm font-medium " + (ison ? "text-accent" : "text-muted-foreground")}
                   onClick={() => {
                     setIsonEnabled(!ison);
                     setDroneHintSeen(true);
@@ -668,7 +663,7 @@ export function DailyPrayerFlow() {
                         variant="ghost"
                         size="sm"
                         aria-pressed={sleepMinutes === minutes}
-                        className={"h-11 rounded-full px-3 text-sm " + (sleepMinutes === minutes ? "text-accent" : "text-muted-foreground")}
+                        className={"h-11 rounded-lg px-3 text-sm " + (sleepMinutes === minutes ? "text-accent" : "text-muted-foreground")}
                         onClick={() => setSleepMinutes(sleepMinutes === minutes ? 0 : minutes)}
                       >
                         {minutes} min
@@ -680,14 +675,13 @@ export function DailyPrayerFlow() {
             ) : null}
 
             <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain">
-              {/* The hour's icon at the head of the prayer, fading into the page, the way a listening app leads with art. */}
-              <div aria-hidden className="relative mx-auto mt-4 h-[min(22vh,170px)] w-[min(42rem,calc(100%-2.5rem))] overflow-hidden rounded-sm border border-[hsl(var(--icon-gold)/0.35)]">
+              {/* The hour's icon at the head of the prayer, uncovered, with a keyline. */}
+              <div aria-hidden className="relative mx-auto mt-4 h-[min(22vh,170px)] w-[min(42rem,calc(100%-2.5rem))] icon-panel overflow-hidden">
                 <img src={tileArt(artFor(time))} alt="" className="h-full w-full object-cover object-[50%_28%]" />
-                <div className={"absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-b from-transparent " + (readerPrefs.night ? "to-card/80" : "to-background/80")} />
               </div>
               <div className="mx-auto w-full max-w-2xl px-5 py-6 sm:px-8 sm:py-10">
                 {intention ? <p className="rubric mb-2">For {intention.label}</p> : null}
-                <Dialog.Title ref={sessionTitleRef} tabIndex={-1} className="text-3xl text-cinnabar focus:outline-none sm:text-4xl">{current.title}</Dialog.Title>
+                <Dialog.Title ref={sessionTitleRef} tabIndex={-1} className="text-3xl text-rubric focus:outline-none sm:text-4xl">{current.title}</Dialog.Title>
                 {stepIndex === 0 && !intention ? (
                   <IntentionPicker compact names={names} intention={intention} setIntention={setIntention} text={intentionText} setText={setIntentionText} />
                 ) : null}
@@ -704,7 +698,7 @@ export function DailyPrayerFlow() {
             <footer className="shrink-0 border-t border-border/50 pb-[max(1rem,env(safe-area-inset-bottom))] pt-3">
               {/* Listening leads: the play button sits in the middle, large, with Back and Next on either side. */}
               <div className="mx-auto grid w-full max-w-2xl grid-cols-[1fr_auto_1fr] items-center gap-3 px-5 sm:px-8">
-                <Button type="button" variant="ghost" size="icon" className="h-12 w-12 justify-self-start rounded-full" onClick={goBack} disabled={stepIndex === 0}>
+                <Button type="button" variant="ghost" size="icon" className="h-12 w-12 justify-self-start" onClick={goBack} disabled={stepIndex === 0}>
                   <ChevronLeft className="h-6 w-6" />
                   <span className="sr-only">Back</span>
                 </Button>
@@ -716,7 +710,7 @@ export function DailyPrayerFlow() {
                 <Button
                   type="button"
                   variant="outline"
-                  className="h-12 justify-self-end rounded-full border-border/70 px-5"
+                  className="h-12 justify-self-end border-border/70 px-5"
                   onClick={() => (nextDisabled ? setSilenceLeft(0) : goNext())}
                 >
                   {nextDisabled ? `Skip (${silenceLeft})` : sessionNextLabel}

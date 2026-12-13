@@ -46,7 +46,7 @@ import {
   removeStoredItem,
   setStoredItem,
 } from "@/lib/deviceStorage";
-import { showError, showSuccess } from "@/utils/toast";
+import { toast } from "sonner";
 import { fetchJsonCached } from "@/lib/privacyFetch";
 import { fetchBollsChapter, resolveBollsBookId } from "@/lib/bible/bolls";
 import { cn } from "@/lib/utils";
@@ -345,9 +345,9 @@ export function OrthodoxBible() {
   async function copyText(text: string) {
     try {
       await navigator.clipboard.writeText(text);
-      showSuccess("Copied to clipboard.");
+      toast.success("Copied to clipboard.");
     } catch {
-      showError("Couldn't copy.");
+      toast.error("Couldn't copy.");
     }
   }
 
@@ -380,15 +380,15 @@ export function OrthodoxBible() {
       url.pathname = "/read";
       url.searchParams.set("read", "bible");
       await navigator.clipboard.writeText(url.toString());
-      showSuccess("Link copied.");
+      toast.success("Link copied.");
     } catch {
-      showError("Couldn't copy link.");
+      toast.error("Couldn't copy link.");
     }
   }
 
   return (
     <div className="grid gap-4">
-      <Card className="rounded-3xl border-border/60 bg-card p-5 shadow-sm">
+      <Card className="py-5">
         <div className="flex items-start justify-between gap-4">
           <div>
             <h2 className="text-xl font-semibold tracking-tight">Bible</h2>
@@ -416,31 +416,31 @@ export function OrthodoxBible() {
               >
                 <ToggleGroupItem
                   value="orthodox"
-                  className="h-9 rounded-2xl border border-border/60 px-3 data-[state=on]:border-primary/30 data-[state=on]:bg-primary/10"
+                  className="h-9 rounded-lg border border-border/60 px-3 data-[state=on]:border-foreground data-[state=on]:bg-hover"
                 >
                   LXX + NKJV
                 </ToggleGroupItem>
                 <ToggleGroupItem
                   value="nkjv"
-                  className="h-9 rounded-2xl border border-border/60 px-3 data-[state=on]:border-primary/30 data-[state=on]:bg-primary/10"
+                  className="h-9 rounded-lg border border-border/60 px-3 data-[state=on]:border-foreground data-[state=on]:bg-hover"
                 >
                   NKJV
                 </ToggleGroupItem>
                 <ToggleGroupItem
                   value="lxx"
-                  className="h-9 rounded-2xl border border-border/60 px-3 data-[state=on]:border-primary/30 data-[state=on]:bg-primary/10"
+                  className="h-9 rounded-lg border border-border/60 px-3 data-[state=on]:border-foreground data-[state=on]:bg-hover"
                 >
                   LXX
                 </ToggleGroupItem>
                 <ToggleGroupItem
                   value="web"
-                  className="h-9 rounded-2xl border border-border/60 px-3 data-[state=on]:border-primary/30 data-[state=on]:bg-primary/10"
+                  className="h-9 rounded-lg border border-border/60 px-3 data-[state=on]:border-foreground data-[state=on]:bg-hover"
                 >
                   WEB
                 </ToggleGroupItem>
                 <ToggleGroupItem
                   value="kjv"
-                  className="h-9 rounded-2xl border border-border/60 px-3 data-[state=on]:border-primary/30 data-[state=on]:bg-primary/10"
+                  className="h-9 rounded-lg border border-border/60 px-3 data-[state=on]:border-foreground data-[state=on]:bg-hover"
                 >
                   KJV
                 </ToggleGroupItem>
@@ -451,7 +451,7 @@ export function OrthodoxBible() {
               <Button
                 type="button"
                 variant="outline"
-                className="h-10 rounded-2xl border-border/60"
+                className="h-10 border-border/60"
                 onClick={copyLinkToHere}
               >
                 <Link2 className="mr-2 h-4 w-4" /> Copy link
@@ -460,7 +460,7 @@ export function OrthodoxBible() {
               <Button
                 asChild
                 variant="outline"
-                className="btn-wrap h-10 rounded-2xl border-border/60"
+                className="btn-wrap h-10 border-border/60"
               >
                 <a
                   href="https://www.oca.org/questions/scripture/canon-of-scripture"
@@ -473,14 +473,14 @@ export function OrthodoxBible() {
             </div>
           </div>
 
-          <div className="rounded-2xl border border-border/60 bg-muted/20 p-4">
+          <div className="rounded-lg border border-border/60 bg-muted/20 p-4">
             <div className="flex flex-wrap items-center justify-between gap-3">
-              <p className="text-xs font-semibold tracking-wide text-muted-foreground">
+              <h3 className="text-base font-semibold text-foreground">
                 Reading appearance
-              </p>
+              </h3>
               <div className="flex items-center gap-2 text-xs text-muted-foreground">
                 <Type className="h-4 w-4" /> {prefs.fontSize}px
-                <span className="mx-1">•</span>
+                <span aria-hidden className="mx-1">·</span>
                 <WrapText className="h-4 w-4" /> {prefs.lineWidth === "wide" ? "Wide" : "Comfort"}
               </div>
             </div>
@@ -508,13 +508,13 @@ export function OrthodoxBible() {
                 >
                   <ToggleGroupItem
                     value="normal"
-                    className="h-9 rounded-2xl border border-border/60 px-3 text-xs font-semibold data-[state=on]:border-primary/30 data-[state=on]:bg-primary/10"
+                    className="h-9 rounded-lg border border-border/60 px-3 text-xs font-semibold data-[state=on]:border-foreground data-[state=on]:bg-hover"
                   >
                     Comfort
                   </ToggleGroupItem>
                   <ToggleGroupItem
                     value="wide"
-                    className="h-9 rounded-2xl border border-border/60 px-3 text-xs font-semibold data-[state=on]:border-primary/30 data-[state=on]:bg-primary/10"
+                    className="h-9 rounded-lg border border-border/60 px-3 text-xs font-semibold data-[state=on]:border-foreground data-[state=on]:bg-hover"
                   >
                     Wide
                   </ToggleGroupItem>
@@ -529,7 +529,7 @@ export function OrthodoxBible() {
         </div>
       </Card>
 
-      <Card className="rounded-3xl border-border/60 bg-card p-5 shadow-sm">
+      <Card className="py-5">
         <div className="flex items-start justify-between gap-3">
           <div>
             <h3 className="text-base font-semibold tracking-tight">Privacy</h3>
@@ -541,7 +541,7 @@ export function OrthodoxBible() {
         </div>
         <Separator className="my-4" />
 
-        <div className="rounded-2xl border border-border/60 bg-muted/20 px-4 py-3">
+        <div className="rounded-lg border border-border/60 bg-muted/20 px-4 py-3">
           <div className="flex items-center justify-between gap-3">
             <div>
               <p className="text-sm font-medium">Remember on this device</p>
@@ -550,7 +550,7 @@ export function OrthodoxBible() {
             <Switch aria-label="Remember Bible reading on this device" checked={saveEnabled} onCheckedChange={setSaveEnabled} />
           </div>
 
-          <div className="mt-3 flex items-center justify-between gap-3 rounded-2xl border border-border/60 bg-background px-4 py-3">
+          <div className="mt-3 flex items-center justify-between gap-3 rounded-lg border border-border/60 bg-background px-4 py-3">
             <div>
               <p className="text-sm font-medium">Memorize mode</p>
               <p className="text-sm text-muted-foreground">Hide verse numbers to focus.</p>
@@ -563,7 +563,7 @@ export function OrthodoxBible() {
               <Button
                 type="button"
                 variant="outline"
-                className="rounded-2xl border-border/60"
+                className="border-border/60"
                 onClick={() => {
                   removeStoredItem(lastReadKey());
                   removeStoredItem(bookmarksKey());
@@ -578,7 +578,7 @@ export function OrthodoxBible() {
       </Card>
 
       <Tabs value={tab} onValueChange={(v) => setTab(v as typeof tab)} className="w-full">
-        <TabsList className="grid h-auto w-full grid-cols-2 gap-1 rounded-2xl bg-muted/30 p-1 sm:grid-cols-3">
+        <TabsList className="grid w-full grid-cols-2 sm:grid-cols-3">
           <TabsTrigger
             value="browse"
             className="min-h-10 flex-col gap-1 whitespace-normal rounded-xl px-2 py-2 text-xs leading-tight sm:flex-row sm:gap-2 sm:px-3 sm:text-sm"
@@ -601,15 +601,15 @@ export function OrthodoxBible() {
 
         <TabsContent value="browse" className="mt-4">
           <div className="grid gap-4">
-            <Card className="rounded-3xl border-border/60 bg-card p-5 shadow-sm">
+            <Card className="py-5">
               <div className="grid gap-3 sm:grid-cols-[1fr_auto] sm:items-end">
                 <div className="grid gap-2 sm:grid-cols-2">
                   <div className="grid gap-2">
-                    <p className="text-xs font-semibold tracking-wide text-muted-foreground">
+                    <p className="text-sm font-medium text-foreground">
                       Book
                     </p>
                     <Select value={bookName} onValueChange={setBookName}>
-                      <SelectTrigger aria-label="Bible book" className="h-11 rounded-2xl">
+                      <SelectTrigger aria-label="Bible book" className="h-11 rounded-lg">
                         <SelectValue placeholder="Choose a book" />
                       </SelectTrigger>
                       <SelectContent className="max-h-[60vh]">
@@ -634,14 +634,14 @@ export function OrthodoxBible() {
                   </div>
 
                   <div className="grid gap-2">
-                    <p className="text-xs font-semibold tracking-wide text-muted-foreground">
+                    <p className="text-sm font-medium text-foreground">
                       Chapter
                     </p>
                     <div className="flex gap-2">
                       <Button
                         type="button"
                         variant="outline"
-                        className="h-11 w-11 shrink-0 rounded-2xl border-border/60 p-0"
+                        className="h-11 w-11 shrink-0 border-border/60 p-0"
                         aria-label="Previous Bible chapter"
                         disabled={chapter === 1}
                         onClick={() => setChapter((c) => Math.max(1, c - 1))}
@@ -657,12 +657,12 @@ export function OrthodoxBible() {
                           setChapter(Math.max(1, Math.floor(n)));
                         }}
                         inputMode="numeric"
-                        className="h-11 rounded-2xl text-center"
+                        className="h-11 rounded-lg text-center"
                       />
                       <Button
                         type="button"
                         variant="outline"
-                        className="h-11 w-11 shrink-0 rounded-2xl border-border/60 p-0"
+                        className="h-11 w-11 shrink-0 border-border/60 p-0"
                         aria-label="Next Bible chapter"
                         onClick={() => setChapter((c) => c + 1)}
                       >
@@ -678,7 +678,7 @@ export function OrthodoxBible() {
                   {saveEnabled ? (
                     <Button
                       variant={isBookmarked ? "secondary" : "outline"}
-                      className="h-11 rounded-2xl border-border/60"
+                      className="h-11 border-border/60"
                       onClick={() => {
                         const ref = `${bookName} ${chapter}`;
                         if (isBookmarked) removeBookmark(ref);
@@ -689,7 +689,7 @@ export function OrthodoxBible() {
                       {isBookmarked ? "Bookmarked" : "Bookmark"}
                     </Button>
                   ) : (
-                    <div className="inline-flex h-11 items-center rounded-2xl border border-dashed border-border/70 bg-muted/30 px-4 text-sm font-semibold text-muted-foreground">
+                    <div className="inline-flex h-11 items-center rounded-lg border border-dashed border-border/70 bg-muted/30 px-4 text-sm font-semibold text-muted-foreground">
                       <Bookmark className="mr-2 h-4 w-4" /> Bookmark off
                     </div>
                   )}
@@ -698,7 +698,7 @@ export function OrthodoxBible() {
                     type="button"
                     variant="outline"
 
-                    className="h-11 rounded-2xl border-border/60"
+                    className="h-11 border-border/60"
                     onClick={() => {
                       const text = [
                         browseTitle,
@@ -717,7 +717,7 @@ export function OrthodoxBible() {
                   </Button>
 
                   {browseSource === "bible-api" ? (
-                    <Button asChild variant="outline" className="h-11 rounded-2xl border-border/60">
+                    <Button asChild variant="outline" className="h-11 border-border/60">
                       <a href={browseUrl} target="_blank" rel="noopener noreferrer"><span className="sr-only"> (opens in a new tab) </span>
                         Open JSON <ExternalLink className="ml-2 h-4 w-4" />
                       </a>
@@ -727,23 +727,23 @@ export function OrthodoxBible() {
               </div>
             </Card>
 
-            <Card className="rounded-3xl border-border/60 bg-card p-5 shadow-sm">
+            <Card className="py-5">
               <div className="flex items-start justify-between gap-3">
                 <div>
                   <div className="flex flex-wrap items-center gap-2">
                     <h3 className="text-base font-semibold tracking-tight">{browseTitle}</h3>
                     <Badge
                       className={
-                        "rounded-full px-3 py-1 text-xs font-semibold " +
+                        "text-xs font-semibold " +
                         (browseSource === "bolls"
-                          ? "bg-accent/[0.14] text-accent dark:text-accent"
-                          : "bg-success/[0.14] text-success dark:text-success")
+                          ? "text-accent dark:text-accent"
+                          : "text-success dark:text-success")
                       }
                     >
                       {browseSource === "bolls" ? "Source: bolls.life" : "Source: bible-api.com"}
                     </Badge>
                     {book?.deuterocanon ? (
-                      <Badge className="rounded-full bg-primary/10 px-3 py-1 text-xs font-semibold text-primary">
+                      <Badge className="text-xs font-semibold text-primary">
                         Orthodox book
                       </Badge>
                     ) : null}
@@ -761,12 +761,12 @@ export function OrthodoxBible() {
                   <p className="text-sm text-destructive">
                     Couldn't load {bookName} {chapter} from the current public text sources.
                   </p>
-                  <Button variant="outline" className="rounded-xl" disabled={browseQuery.isFetching} onClick={() => void browseQuery.refetch()}>{browseQuery.isFetching ? "Retrying…" : "Retry chapter"}</Button>
+                  <Button variant="outline" disabled={browseQuery.isFetching} onClick={() => void browseQuery.refetch()}>{browseQuery.isFetching ? "Retrying…" : "Retry chapter"}</Button>
                   <p className="text-sm text-muted-foreground">
                     If this is an Orthodox-only book, it may not be available in the dataset.
                     You can verify the Orthodox canon here:
                   </p>
-                  <Button asChild variant="outline" className="rounded-2xl border-border/60">
+                  <Button asChild variant="outline" className="border-border/60">
                     <a
                       href="https://www.oca.org/questions/scripture/canon-of-scripture"
                       target="_blank"
@@ -811,10 +811,10 @@ export function OrthodoxBible() {
 
         <TabsContent value="reference" className="mt-4">
           <div className="grid gap-4">
-            <Card className="rounded-3xl border-border/60 bg-card p-5 shadow-sm">
+            <Card className="py-5">
               <div className="grid gap-3 sm:grid-cols-[1fr_auto] sm:items-end">
                 <div className="grid gap-2">
-                  <p className="text-xs font-semibold tracking-wide text-muted-foreground">
+                  <p className="text-sm font-medium text-foreground">
                     Reference
                   </p>
                   <div className="relative">
@@ -824,7 +824,7 @@ export function OrthodoxBible() {
                       value={refInput}
                       onChange={(e) => setRefInput(e.target.value)}
                       placeholder="Try: John 1:1-5, Psalm 50, Tobit 1"
-                      className="h-11 rounded-2xl pl-10"
+                      className="h-11 rounded-lg pl-10"
                       onKeyDown={(e) => {
                         if (e.key === "Enter") setRefSubmitted(refInput);
                       }}
@@ -834,13 +834,13 @@ export function OrthodoxBible() {
                     The default, LXX + NKJV, reads the Old Testament in the Septuagint (Brenton) and the New Testament in the NKJV, the pattern of the Orthodox Study Bible. Some Orthodox books may not be in every public text.
                   </p>
                 </div>
-                <Button className="h-11 rounded-2xl" onClick={() => setRefSubmitted(refInput)}>
+                <Button className="h-11" onClick={() => setRefSubmitted(refInput)}>
                   Read
                 </Button>
               </div>
             </Card>
 
-            <Card className="rounded-3xl border-border/60 bg-card p-5 shadow-sm">
+            <Card className="py-5">
               <div className="flex flex-wrap items-start justify-between gap-3">
                 <div>
                   <div className="flex flex-wrap items-center gap-2">
@@ -849,10 +849,10 @@ export function OrthodoxBible() {
                     </h3>
                     <Badge
                       className={
-                        "rounded-full px-3 py-1 text-xs font-semibold " +
+                        "text-xs font-semibold " +
                         (refSource === "bolls"
-                          ? "bg-accent/[0.14] text-accent dark:text-accent"
-                          : "bg-success/[0.14] text-success dark:text-success")
+                          ? "text-accent dark:text-accent"
+                          : "text-success dark:text-success")
                       }
                     >
                       {refSource === "bolls" ? "Source: bolls.life" : "Source: bible-api.com"}
@@ -867,7 +867,7 @@ export function OrthodoxBible() {
                   <Button
                     type="button"
                     variant="outline"
-                    className="rounded-2xl border-border/60"
+                    className="border-border/60"
                     onClick={() => {
                       const title = refQuery.data?.reference || refSubmitted;
                       const verses = refQuery.data?.verses ?? [];
@@ -887,7 +887,7 @@ export function OrthodoxBible() {
                     <Copy className="mr-2 h-4 w-4" /> Copy
                   </Button>
                   {refSource === "bible-api" ? (
-                    <Button asChild variant="outline" className="rounded-2xl border-border/60">
+                    <Button asChild variant="outline" className="border-border/60">
                       <a href={refUrl} target="_blank" rel="noopener noreferrer"><span className="sr-only"> (opens in a new tab) </span>
                         Open JSON <ExternalLink className="ml-2 h-4 w-4" />
                       </a>
@@ -903,7 +903,7 @@ export function OrthodoxBible() {
                   <p role="status" className="text-sm text-destructive">
                     Couldn't load that reference. Check your connection, try another translation, or use Browse.
                   </p>
-                  <Button variant="outline" className="w-fit rounded-xl" disabled={refQuery.isFetching} onClick={() => void refQuery.refetch()}>{refQuery.isFetching ? "Retrying…" : "Retry passage"}</Button>
+                  <Button variant="outline" className="w-fit" disabled={refQuery.isFetching} onClick={() => void refQuery.refetch()}>{refQuery.isFetching ? "Retrying…" : "Retry passage"}</Button>
                 </div>
               ) : refQuery.isLoading ? (
                 <p className="text-sm text-muted-foreground">Fetching passage…</p>
@@ -962,14 +962,14 @@ export function OrthodoxBible() {
         </TabsContent>
       </Tabs>
 
-      <Card className="rounded-3xl border-border/60 bg-card p-5 shadow-sm">
+      <Card className="py-5">
         <h3 className="text-base font-semibold tracking-tight">Orthodox note</h3>
         <p className="mt-2 text-sm text-muted-foreground">
           The OSB uses a Septuagint-based Old Testament and the NKJV for the New Testament.
           This in-app reader matches the OSB book list and uses public text sources.
         </p>
         <div className="mt-4">
-          <Button asChild className="btn-wrap rounded-2xl">
+          <Button asChild className="btn-wrap">
             <a
               href="https://www.oca.org/questions/scripture/canon-of-scripture"
               target="_blank"

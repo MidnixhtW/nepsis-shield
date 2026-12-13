@@ -3,7 +3,7 @@ import { Link, useLocation } from "react-router";
 import { format } from "date-fns";
 import { ExternalLink } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { OrthodoxCrossIcon } from "@/components/app/OrthodoxCrossIcon";
+import { BrandMark } from "@/components/app/BrandMark";
 import { GREAT_FEASTS } from "@/content/greatFeasts";
 import {
   GUIDE_FASTS,
@@ -46,12 +46,10 @@ function Shell({ children }: { children: ReactNode }) {
     <div className="min-h-dvh bg-background text-foreground">
       <header className="mx-auto flex max-w-4xl items-center justify-between gap-4 px-5 pt-[max(1rem,env(safe-area-inset-top))] sm:px-8 sm:pt-6">
         <Link to="/" className="flex items-center gap-3 rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
-          <span className="premium-icon-mark h-10 w-10">
-            <OrthodoxCrossIcon className="h-5 w-5" />
-          </span>
+          <BrandMark detail="simple" className="h-9 w-9 text-foreground" />
           <span className="font-display text-base font-semibold">Nepsis Shield</span>
         </Link>
-        <Button asChild variant="ghost" className="rounded-full">
+        <Button asChild variant="ghost">
           <Link to="/today" state={LOOK_AROUND_STATE}>
             Open the app
           </Link>
@@ -86,10 +84,10 @@ function KeepItInTheApp({ line }: { line: string }) {
     <section className="border-t border-border/60 py-8 text-center">
       <p className="scripture-text mx-auto max-w-lg text-lg">{line}</p>
       <div className="mt-5 flex flex-wrap justify-center gap-3">
-        <Button asChild className="h-12 rounded-full px-7 text-base font-semibold">
+        <Button asChild className="h-12 px-7 text-base font-semibold">
           <Link to="/today">Open Nepsis Shield, free</Link>
         </Button>
-        <Button asChild variant="outline" className="h-12 rounded-full px-6">
+        <Button asChild variant="outline" className="h-12 px-6">
           <Link to="/download">Install on your phone</Link>
         </Button>
       </div>
@@ -100,7 +98,7 @@ function KeepItInTheApp({ line }: { line: string }) {
 
 function Breadcrumb({ to, label }: { to: string; label: string }) {
   return (
-    <Link to={to} className="text-sm font-semibold text-accent underline-offset-2 hover:underline">
+    <Link to={to} className="text-sm font-semibold text-primary underline-offset-2 underline decoration-1 hover:decoration-2">
       {label}
     </Link>
   );
@@ -117,7 +115,7 @@ function FeastPage({ slug }: { slug: string }) {
   return (
     <article>
       <Breadcrumb to="/feasts" label="Feasts and fasts" />
-      <h1 className="mt-3 text-balance text-4xl text-cinnabar sm:text-5xl">{feast.name}</h1>
+      <h1 className="mt-3 text-balance text-4xl text-rubric sm:text-5xl">{feast.name}</h1>
       <p className="scripture-text mt-3 text-lg text-foreground/85">
         {feast.fixed
           ? `Next kept on ${format(next, LONG)} on the New Calendar, and ${format(nextOld, LONG)} on the Old Calendar.`
@@ -125,8 +123,8 @@ function FeastPage({ slug }: { slug: string }) {
       </p>
       {feast.greeting ? (
         <p className="mt-4 text-lg">
-          The greeting: <span className="text-cinnabar">{feast.greeting.greeting}</span> And the answer:{" "}
-          <span className="text-cinnabar">{feast.greeting.response}</span>
+          The greeting: <span className="text-rubric">{feast.greeting.greeting}</span> And the answer:{" "}
+          <span className="text-rubric">{feast.greeting.response}</span>
         </p>
       ) : null}
       <div className="h-6" />
@@ -144,7 +142,7 @@ function FeastPage({ slug }: { slug: string }) {
       </Section>
       <Section title="The services and hymns">
         <p>The day&rsquo;s readings, hymns and lives of the saints are on the Orthodox Church in America&rsquo;s calendar.</p>
-        <a href={ocaLivesUrl(next)} target="_blank" rel="noopener noreferrer" className="inline-flex w-fit items-center gap-1.5 font-semibold text-accent underline-offset-2 hover:underline">
+        <a href={ocaLivesUrl(next)} target="_blank" rel="noopener noreferrer" className="inline-flex w-fit items-center gap-1.5 font-semibold text-primary underline-offset-2 underline decoration-1 hover:decoration-2">
           The feast on the OCA calendar <ExternalLink aria-hidden className="h-4 w-4" />
           <span className="sr-only"> (opens in a new tab)</span>
         </a>
@@ -165,7 +163,7 @@ function FastPage({ id }: { id: SeasonId }) {
   return (
     <article>
       <Breadcrumb to="/feasts" label="Feasts and fasts" />
-      <h1 className="mt-3 text-balance text-4xl text-cinnabar sm:text-5xl">
+      <h1 className="mt-3 text-balance text-4xl text-rubric sm:text-5xl">
         The {season.name} {season.start.getFullYear()}
       </h1>
       <p className="scripture-text mt-3 text-lg text-foreground/85">
@@ -211,7 +209,7 @@ function SaintPage({ slug }: { slug: string }) {
   return (
     <article>
       <Breadcrumb to="/saint-prayers" label="Prayers to the saints" />
-      <h1 className="mt-3 text-balance text-4xl text-cinnabar sm:text-5xl">Prayer to {saint.name.replace(/^Holy /, "the Holy ")}</h1>
+      <h1 className="mt-3 text-balance text-4xl text-rubric sm:text-5xl">Prayer to {saint.name.replace(/^Holy /, "the Holy ")}</h1>
       <p className="scripture-text mt-3 text-lg text-foreground/85">
         Asked for help {saint.needs.map((item) => item.note.replace(/\.$/, "").replace(/^For /, "for ")).join("; ")}.
       </p>
@@ -228,7 +226,7 @@ function SaintPage({ slug }: { slug: string }) {
         </Section>
       ) : null}
       <Section title="The life">
-        <a href={ocaSaintSearchUrl(saint.search)} target="_blank" rel="noopener noreferrer" className="inline-flex w-fit items-center gap-1.5 font-semibold text-accent underline-offset-2 hover:underline">
+        <a href={ocaSaintSearchUrl(saint.search)} target="_blank" rel="noopener noreferrer" className="inline-flex w-fit items-center gap-1.5 font-semibold text-primary underline-offset-2 underline decoration-1 hover:decoration-2">
           Read the life on the OCA website <ExternalLink aria-hidden className="h-4 w-4" />
           <span className="sr-only"> (opens in a new tab)</span>
         </a>

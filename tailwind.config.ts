@@ -19,12 +19,39 @@ export default {
         "2xl": "1400px",
       },
     },
+    // Replaced, not extended: every rounded-* and shadow-* already in the markup takes the brand value. One radius
+    // for controls and sheets, and one shadow, only for things that float above the page.
+    borderRadius: {
+      none: "0",
+      sm: "calc(var(--radius) / 2)",
+      DEFAULT: "var(--radius)",
+      md: "var(--radius)",
+      lg: "var(--radius)",
+      xl: "var(--radius)",
+      "2xl": "var(--radius)",
+      "3xl": "var(--radius)",
+      "4xl": "var(--radius)",
+      full: "9999px",
+    },
+    boxShadow: {
+      none: "none",
+      sm: "none",
+      DEFAULT: "none",
+      md: "var(--shadow-pop)",
+      lg: "var(--shadow-pop)",
+      xl: "var(--shadow-pop)",
+      "2xl": "var(--shadow-pop)",
+      inner: "none",
+    },
+    // No glass: sticky bars and floating panels are opaque, so backdrop-blur-* generates nothing.
+    backdropBlur: { none: "0" },
     extend: {
       // The fonts the app actually loads (see styles/foundation.css and styles/typography.css).
-      // Five steps and no more, the way a prayer book is set: small labels 12, controls 15, reading 17, section heads 20,
-      // titles 30 (36 and 48 only for the landing page on wide screens). Sizes in between snap to the nearest step.
+      // Five steps and no more, the way a prayer book is set: small labels 13 (for reading outdoors), controls 15,
+      // reading 17, section heads 20, titles 30 (36 and 48 only for the landing page on wide screens). Sizes in
+      // between snap to the nearest step.
       fontSize: {
-        xs: ["0.75rem", { lineHeight: "1rem" }],
+        xs: ["0.8125rem", { lineHeight: "1.15rem" }],
         sm: ["0.9375rem", { lineHeight: "1.4rem" }],
         base: ["1.0625rem", { lineHeight: "1.65rem" }],
         lg: ["1.0625rem", { lineHeight: "1.65rem" }],
@@ -37,18 +64,22 @@ export default {
       },
       fontFamily: {
         sans: ["Atkinson Hyperlegible Next Variable", "ui-sans-serif", "system-ui", "sans-serif"],
-        // Alegreya, or condensed Barlow in a service role (see styles/foundation.css).
+        // Alegreya, through --font-heading (see styles/foundation.css).
         display: ["var(--font-heading)"],
         serif: ["Alegreya Variable", "Georgia", "Times New Roman", "serif"],
+        // Designations and numerals only (section numbers, timers, counts), never words.
+        numeral: ["Barlow Condensed", "Arial Narrow", "sans-serif"],
       },
-      // Every color comes from the active theme's variables (styles/themes/). Use these instead of Tailwind's
+      transitionTimingFunction: { brand: "cubic-bezier(0.2, 0, 0, 1)" },
+      // Every color comes from the active theme's variables (styles/brand.css). Use these instead of Tailwind's
       // stock palette (red-500, lime-700, ...), which would ignore the theme.
       colors: {
         success: "hsl(var(--success))",
-        cinnabar: "hsl(var(--cinnabar))",
-        "icon-gold": "hsl(var(--icon-gold))",
-        "liturgical-warm": "hsl(var(--liturgical-warm))",
-        "byzantine-blue": "hsl(var(--byzantine-blue))",
+        hover: "hsl(var(--hover))",
+        rubric: "hsl(var(--rubric))",
+        brass: "hsl(var(--brass))",
+        field: "hsl(var(--field))",
+        season: "hsl(var(--season))",
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",
         ring: "hsl(var(--ring))",
@@ -93,13 +124,6 @@ export default {
           ring: "hsl(var(--sidebar-ring))",
         },
       },
-      borderRadius: {
-        "3xl": "1.75rem",
-        "4xl": "2.2rem",
-        lg: "var(--radius)",
-        md: "calc(var(--radius) - 2px)",
-        sm: "calc(var(--radius) - 4px)",
-      },
       keyframes: {
         // Open and close with opacity and a small slide only (both run on the GPU). The panel takes its height at
         // once, so nothing below has to re-lay out on every frame.
@@ -111,16 +135,10 @@ export default {
           from: { opacity: "1", transform: "translateY(0)" },
           to: { opacity: "0", transform: "translateY(-4px)" },
         },
-        // A slow candle-like drift for the homepage glow.
-        drift: {
-          "0%, 100%": { transform: "translate3d(-50%, 0, 0) scale(1)", opacity: "0.55" },
-          "50%": { transform: "translate3d(-46%, 1.5rem, 0) scale(1.12)", opacity: "0.85" },
-        },
       },
       animation: {
         "accordion-down": "accordion-down 0.2s ease-out",
         "accordion-up": "accordion-up 0.2s ease-out",
-        drift: "drift 14s ease-in-out infinite",
       },
     },
   },

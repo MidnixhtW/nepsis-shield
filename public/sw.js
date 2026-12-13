@@ -1,4 +1,4 @@
-const CACHE_NAME = "nepsis-shield-pwa-v16";
+const CACHE_NAME = "nepsis-shield-pwa-v17";
 const APP_SHELL = [
   "/",
   "/today",
@@ -17,7 +17,7 @@ const APP_SHELL = [
   "/about",
   "/privacy",
   "/manifest.webmanifest",
-  "/military-orthodox-cross.svg",
+  "/favicon.svg",
   "/icons/icon-192.png",
   "/icons/apple-touch-icon.png",
   "/favicon.ico",
@@ -69,8 +69,11 @@ self.addEventListener("fetch", (event) => {
     event.respondWith(
       fetch(request)
         .then((response) => {
-          const copy = response.clone();
-          caches.open(CACHE_NAME).then((cache) => cache.put(request, copy));
+          // An error page must never replace a good copy that would be served offline.
+          if (response.ok) {
+            const copy = response.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put(request, copy));
+          }
           return response;
         })
         .catch(async () => {
@@ -141,7 +144,7 @@ async function refillOfflineDays() {
     const existing = await idb(db, "days", "readonly", (s) => s.get(key));
     if (existing && Date.now() - existing.savedAt < REFRESH_AFTER_MS) continue;
     try {
-      const url = `https://orthocal.info/api/${mode}/${date.getFullYear()}/${date.getMonth() + 1}/${date.getDate()}/`;
+      const url = `https://orthocal.info/api/${mode === "julian" ? "julian" : "gregorian"}/${date.getFullYear()}/${date.getMonth() + 1}/${date.getDate()}/`;
       const response = await fetch(url, { referrerPolicy: "no-referrer" });
       if (!response.ok) continue;
       const day = await response.json();

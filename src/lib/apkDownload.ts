@@ -75,7 +75,6 @@ export const APK_GITHUB_REPOSITORY = normalizeGitHubRepository(
 
 // "release" once a signed APK has been published (set VITE_APK_CHANNEL=release on the host); "testing" until then.
 export const APK_CHANNEL: "release" | "testing" = import.meta.env.VITE_APK_CHANNEL === "release" ? "release" : "testing";
-export const APK_CHANNEL_LABEL = APK_CHANNEL === "release" ? "Signed release" : "Public beta";
 
 const latestDebugApkUrl =
   APK_CHANNEL === "release" ? buildLatestReleaseApkUrl(APK_GITHUB_REPOSITORY) : buildLatestDebugApkUrl(APK_GITHUB_REPOSITORY);
@@ -103,15 +102,6 @@ export const APK_VERSION = import.meta.env.VITE_APK_VERSION || "web-preview";
 export const APK_DOWNLOAD_URL = customApkDownloadUrl || latestDebugApkUrl || "/download";
 
 export const APK_DOWNLOAD_IS_DIRECT = Boolean(customApkDownloadUrl || latestDebugApkUrl);
-
-export const APK_ARTIFACTS_URL =
-  customApkArtifactsUrl ||
-  buildReleaseArtifactsUrl(APK_GITHUB_REPOSITORY, APK_VERSION) ||
-  buildApkArtifactsUrl(APK_GITHUB_REPOSITORY);
-
-export const APK_RELEASE_DATE =
-  import.meta.env.VITE_APK_RELEASE_DATE ||
-  (APK_DOWNLOAD_IS_DIRECT ? "Always the newest build" : "Coming soon");
 
 export const APK_DOWNLOAD_HOST = APK_DOWNLOAD_URL.startsWith("https://")
   ? new URL(APK_DOWNLOAD_URL).hostname

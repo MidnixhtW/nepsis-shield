@@ -11,10 +11,11 @@ function vibrate(pattern: number | number[]) {
 /** The lightest touch, for turning a page of the prayers or lighting a lamp. */
 export function softHaptic() {
   if (Capacitor.isNativePlatform()) {
-    Haptics.impact({ style: ImpactStyle.Light }).catch(() => vibrate(5));
+    Haptics.impact({ style: ImpactStyle.Light }).catch(() => vibrate(20));
     return;
   }
-  vibrate(5);
+  // Shorter than about 20 ms and most motors never spin up.
+  vibrate(20);
 }
 
 /** A firm, silent bump for a choice that changes the app, like picking your church. */
@@ -56,4 +57,14 @@ export function ruleDoneHaptic() {
     return;
   }
   vibrate([80, 80, 80, 80, 160]);
+}
+
+/** The end of a timed silence: a clear signal, with a sound for phones that cannot vibrate (iPhone Safari). */
+export function timerDoneHaptic() {
+  ruleDoneClick();
+  if (Capacitor.isNativePlatform()) {
+    Haptics.notification({ type: NotificationType.Success }).catch(() => vibrate(200));
+    return;
+  }
+  vibrate(200);
 }

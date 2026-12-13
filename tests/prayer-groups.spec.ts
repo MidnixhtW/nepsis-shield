@@ -33,7 +33,7 @@ async function fakeGroupService(page: Page) {
 test("create a group, share a request, and mark prayer", async ({ page }) => {
   await fakeGroupService(page);
   await page.goto("/pray?tab=groups");
-  await expect(page.getByRole("heading", { name: "Carry one another's burdens." })).toBeVisible();
+  await expect(page.getByRole("heading", { level: 1, name: "Prayer groups" })).toBeVisible();
   await page.getByLabel("Group name").fill("Our family");
   await page.getByLabel("Your first name").fill("Anna");
   await expect(page.getByRole("button", { name: "Create group" })).toBeDisabled();

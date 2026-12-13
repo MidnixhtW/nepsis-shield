@@ -405,7 +405,7 @@ export const jesus = ["Lord Jesus Christ, Son of God, have mercy on me, a sinner
 export const sharedPrayerBasics = [
   "THE LORD'S PRAYER:",
   "Our Father, Who art in heaven, hallowed be Thy Name. Thy kingdom come. Thy will be done on earth as it is in heaven. Give us this day our daily bread; and forgive us our trespasses, as we forgive those who trespass against us; and lead us not into temptation, but deliver us from evil.",
-  "JESUS PRAYER: Lord Jesus Christ, Son of God, have mercy on me, a sinner",
+  "JESUS PRAYER:",
   jesus[0],
   "BEFORE READING THE HOLY SCRIPTURE:",
   "Illumine our hearts, O Master Who lovest mankind, with the pure light of Thy divine knowledge. Open the eyes of our mind to the understanding of Thy gospel teachings. Implant also in us the fear of Thy blessed commandments, that trampling down all carnal desires, we may enter upon a spiritual manner of living, both thinking and doing such things as are well-pleasing unto Thee. For Thou art the illumination of our souls and bodies, O Christ our God, and unto Thee we ascribe glory, together with Thy Father, Who is from everlasting, and Thine all-holy, good, and life-creating Spirit, now and ever and unto ages of ages. Amen.",

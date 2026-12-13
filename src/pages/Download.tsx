@@ -7,7 +7,7 @@ import { clearInstallPrompt, isStandalone, subscribeToInstallPrompt, type Before
 import { LOOK_AROUND_STATE } from "@/lib/appEvents";
 import { APK_DOWNLOAD_IS_DIRECT, APK_DOWNLOAD_URL } from "@/lib/apkDownload";
 import { INSTALL_PAGE_URL } from "@/lib/publicSite";
-import { showSuccess } from "@/utils/toast";
+import { toast } from "sonner";
 
 type Device = "iphone" | "android" | "desktop";
 
@@ -56,7 +56,7 @@ export default function Download() {
     await prompt.prompt();
     const choice = await prompt.userChoice;
     clearInstallPrompt();
-    if (choice.outcome === "accepted") showSuccess("Installing Nepsis Shield.");
+    if (choice.outcome === "accepted") toast.success("Installing Nepsis Shield.");
   }
 
   const actionLabel = prompt ? "Install Nepsis Shield" : device === "desktop" ? "Install on this computer" : "Add to Home Screen";
@@ -69,7 +69,7 @@ export default function Download() {
         return;
       }
       await navigator.clipboard.writeText(INSTALL_PAGE_URL);
-      showSuccess("Link copied.");
+      toast.success("Link copied.");
     } catch {
       // Closing the share sheet is not an error.
     }
@@ -78,7 +78,7 @@ export default function Download() {
   return (
     <div className="min-h-dvh bg-background text-foreground">
       <header className="mx-auto flex max-w-2xl items-center px-3 pt-[max(0.75rem,env(safe-area-inset-top))]">
-        <Button asChild variant="ghost" className="rounded-full px-3">
+        <Button asChild variant="ghost" className="px-3">
           <Link to="/today" state={LOOK_AROUND_STATE}>
             <ArrowLeft aria-hidden className="h-4 w-4" /> Today
           </Link>
@@ -88,20 +88,20 @@ export default function Download() {
       <main id="main-content" className="mx-auto max-w-2xl px-5 pb-20">
         <section className="pt-10 text-center sm:pt-16">
           <h1 className="text-balance text-4xl leading-tight sm:text-5xl">Keep Nepsis Shield on your phone</h1>
-          <p className="scripture-text mx-auto mt-4 text-lg text-muted-foreground">
+          <p className="mx-auto mt-4 text-base leading-relaxed text-foreground">
             It opens from your home screen like any app, and the prayers and the next two weeks of the calendar are there with no signal.
           </p>
 
           <div className="mt-9 flex flex-col items-center gap-2">
             {installed ? (
               <>
-                <Button asChild className="h-14 rounded-full px-9 text-base font-semibold">
+                <Button asChild className="h-14 px-9 text-base font-semibold">
                   <Link to="/today">Open today&rsquo;s prayers</Link>
                 </Button>
                 <p className="text-sm text-muted-foreground">It is already on this device.</p>
               </>
             ) : (
-              <Button type="button" onClick={() => void install()} className="h-14 rounded-full px-9 text-base font-semibold">
+              <Button type="button" onClick={() => void install()} className="h-14 rounded-lg px-9 text-base font-semibold">
                 {actionLabel}
               </Button>
             )}
@@ -120,7 +120,7 @@ export default function Download() {
           </p>
           <div className="mt-6 grid items-center gap-6 sm:grid-cols-[1fr_auto]">
             <div className="flex flex-col items-start gap-2">
-              <Button type="button" variant="outline" onClick={() => void share()} className="h-12 rounded-full px-6">
+              <Button type="button" variant="outline" onClick={() => void share()} className="h-12 rounded-lg px-6">
                 Share the link
               </Button>
               <a href="/install-qr.svg" download="nepsis-shield-install-qr.svg" className="inline-flex min-h-11 items-center text-sm text-muted-foreground underline-offset-4 hover:text-foreground hover:underline">
@@ -153,7 +153,7 @@ export default function Download() {
               </li>
             ))}
           </ol>
-          <Button type="button" variant="outline" className="mt-2 h-12 rounded-full" onClick={() => setStepsOpen(false)}>
+          <Button type="button" variant="outline" className="mt-2 h-12" onClick={() => setStepsOpen(false)}>
             Done
           </Button>
         </DialogContent>

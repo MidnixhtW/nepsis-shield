@@ -1,4 +1,4 @@
-import { BookOpen, Church, ExternalLink, Hand, Info, ListChecks, Music, Sparkles } from "lucide-react";
+import { BookOpen, Church, ExternalLink, Hand, Info, ListChecks, Music } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -87,17 +87,13 @@ export function DivineLiturgyCompanion() {
 
   return (
     <div className="grid gap-4">
-      <Card className="overflow-hidden rounded-3xl border-border/60 bg-card shadow-sm">
-        <div className="relative p-5 sm:p-6">
-          <div className="absolute inset-0 bg-gradient-to-br from-primary/10 via-transparent to-icon-gold/10" />
+      <Card className="overflow-hidden">
+        <div className="relative">
 
           <div className="relative">
             <div className="flex flex-wrap items-center gap-2">
-              <Badge className="rounded-full bg-primary/10 px-3 py-1 text-xs font-semibold text-primary">
-                <Church className="mr-1 h-3.5 w-3.5" /> Liturgy mode
-              </Badge>
-              <Badge variant="secondary" className="rounded-full px-3 py-1 text-xs font-semibold">
-                Follow along • Learn responses • Stay prayerful
+              <Badge variant="secondary" className="text-xs font-semibold">
+                The Liturgy, with the people's responses.
               </Badge>
             </div>
 
@@ -109,12 +105,12 @@ export function DivineLiturgyCompanion() {
                 </p>
               </div>
               <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-1">
-                <Button asChild className="btn-wrap rounded-2xl">
+                <Button asChild className="btn-wrap">
                   <a href="https://www.oca.org/orthodoxy/the-orthodox-faith/worship/the-divine-liturgy" target="_blank" rel="noopener noreferrer">
                     Read full guide <ExternalLink className="ml-2 h-4 w-4" />
                   </a>
                 </Button>
-                <Button type="button" variant="outline" className="btn-wrap rounded-2xl border-border/60 bg-background/55 hover:border-primary/35 hover:bg-background/75" onClick={() => playTrack(getSanctuaryTrack("afr-music"))}>
+                <Button type="button" variant="outline" className="btn-wrap border-border/60 bg-background/55 hover:border-input hover:bg-background/75" onClick={() => playTrack(getSanctuaryTrack("afr-music"))}>
                   Live chant radio <Music className="ml-2 h-4 w-4" />
                 </Button>
               </div>
@@ -125,7 +121,7 @@ export function DivineLiturgyCompanion() {
 
       <div className="grid gap-4 lg:grid-cols-[minmax(0,1.25fr)_minmax(280px,0.75fr)]">
 
-        <Card className="rounded-3xl border-border/60 bg-card p-5 shadow-sm">
+        <Card className="py-5">
           <div className="flex items-start justify-between gap-3">
             <div>
               <h3 className="text-lg font-semibold tracking-tight">Service flow</h3>
@@ -140,9 +136,9 @@ export function DivineLiturgyCompanion() {
 
           <div className="grid gap-3">
             {liturgyFlow.map((step, index) => (
-              <div key={step.title} className="rounded-2xl border border-border/60 bg-background/50 p-4">
+              <div key={step.title} className="rounded-lg border border-border/60 bg-background/50 p-4">
                 <div className="flex items-start gap-3">
-                  <span className="grid h-8 w-8 shrink-0 place-items-center rounded-xl bg-primary/10 text-xs font-bold text-primary">
+                  <span className="numeral w-5 shrink-0 text-right text-base text-muted-foreground">
                     {index + 1}
                   </span>
                   <div>
@@ -159,7 +155,7 @@ export function DivineLiturgyCompanion() {
         </Card>
 
         <div className="grid gap-4 content-start">
-          <Card className="rounded-3xl border-border/60 bg-card p-5 shadow-sm">
+          <Card className="py-5">
             <div className="flex items-start gap-3">
               <Hand className="mt-0.5 h-5 w-5 text-primary" />
               <div>
@@ -173,9 +169,9 @@ export function DivineLiturgyCompanion() {
             </div>
           </Card>
 
-          <Card className="rounded-3xl border-border/60 bg-card p-5 shadow-sm">
+          <Card className="py-5">
             <div className="flex items-start gap-3">
-              <Sparkles className="mt-0.5 h-5 w-5 text-primary" />
+              <ListChecks className="mt-0.5 h-5 w-5 text-primary" />
               <div>
                 <h3 className="text-base font-semibold tracking-tight">Communion preparation</h3>
                 <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
@@ -185,14 +181,14 @@ export function DivineLiturgyCompanion() {
             </div>
           </Card>
 
-          <Card className="rounded-3xl border-border/60 bg-card p-5 shadow-sm">
+          <Card className="py-5">
             <div className="flex items-start gap-3">
               <BookOpen className="mt-0.5 h-5 w-5 text-primary" />
               <div className="min-w-0 flex-1">
                 <h3 className="text-base font-semibold tracking-tight">Trusted sources</h3>
                 <div className="mt-3 grid gap-2">
                   {sourceLinks.map((link) => (
-                    <Button key={link.href} asChild variant="outline" className="btn-wrap justify-between rounded-2xl border-border/60">
+                    <Button key={link.href} asChild variant="outline" className="btn-wrap justify-between border-border/60">
                       <a href={link.href} target="_blank" rel="noopener noreferrer">
                         {link.label} <ExternalLink className="h-4 w-4" />
                       </a>
@@ -203,7 +199,7 @@ export function DivineLiturgyCompanion() {
             </div>
           </Card>
 
-          <Card className="rounded-3xl border-border/60 bg-muted/20 p-5 shadow-sm">
+          <Card className="py-5">
             <div className="flex items-start gap-3">
               <Info className="mt-0.5 h-5 w-5 text-muted-foreground" />
               <p className="text-sm leading-relaxed text-muted-foreground">

@@ -4,6 +4,7 @@
 // browser allows it (an installed app in Chrome or Edge). The service worker shares this database: see public/sw.js.
 import { format } from "date-fns";
 import type { CalendarMode } from "@/lib/settings";
+import { orthocalCalendar } from "@/lib/fastingSeasons";
 
 export const OFFLINE_DAYS = 14;
 const DB_NAME = "nepsis-offline";
@@ -20,7 +21,7 @@ export function offlineDayKey(mode: CalendarMode, date: Date) {
 }
 
 export function orthocalDayUrl(mode: CalendarMode, date: Date) {
-  return `https://orthocal.info/api/${mode}/${date.getFullYear()}/${date.getMonth() + 1}/${date.getDate()}/`;
+  return `https://orthocal.info/api/${orthocalCalendar(mode)}/${date.getFullYear()}/${date.getMonth() + 1}/${date.getDate()}/`;
 }
 
 let dbPromise: Promise<IDBDatabase> | null = null;

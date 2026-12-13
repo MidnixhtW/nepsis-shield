@@ -116,10 +116,10 @@ export function TodayOverview({ onNavigate, onOpenRoute }: {
             ) : (
               <p className="mt-2 text-sm text-foreground/75">Daily details are unavailable. Open the readings or the trusted calendar source.</p>
             )}
-            <Button variant="outline" className="mt-4 rounded-full" onClick={() => onNavigate?.({ section: "read", read: "daily" })}>
+            <Button variant="outline" className="mt-4" onClick={() => onNavigate?.({ section: "read", read: "daily" })}>
               <BookOpen className="mr-2 h-4 w-4" /> Open readings
             </Button>
-            <Button variant="ghost" className="mt-4 rounded-full" onClick={() => onOpenRoute?.("/pray?tab=lectio")}>
+            <Button variant="ghost" className="mt-4" onClick={() => onOpenRoute?.("/pray?tab=lectio")}>
               Pray with this Gospel
             </Button>
           </section>
@@ -135,7 +135,7 @@ export function TodayOverview({ onNavigate, onOpenRoute }: {
                     <li key={saint}>
                       {saint}
                       {isWarriorSaint(saint) ? (
-                        <span className="mt-1 flex w-fit items-center gap-1 rounded-full border border-accent/40 bg-accent/10 px-2 py-0.5 text-xs font-semibold text-accent">
+                        <span className="mt-1 flex w-fit items-center gap-1 text-xs font-semibold text-accent">
                           <Shield aria-hidden className="h-3 w-3" /> Patron of those who serve
                         </span>
                       ) : null}
@@ -146,8 +146,8 @@ export function TodayOverview({ onNavigate, onOpenRoute }: {
                   <div className="grid gap-2">
                     <p className="text-sm font-semibold text-muted-foreground">Lives of today&rsquo;s saints</p>
                     {q.data.lives.map((life) => (
-                      <details key={life.title} className="group rounded-2xl border border-border/60 bg-muted/20">
-                        <summary className="flex min-h-11 cursor-pointer items-center justify-between gap-3 rounded-2xl px-4 py-2 text-base font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
+                      <details key={life.title} className="group rounded-lg border border-border/60 bg-muted/20">
+                        <summary className="flex min-h-11 cursor-pointer items-center justify-between gap-3 rounded-lg px-4 py-2 text-base font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
                           {life.title}
                           <ChevronDown aria-hidden className="h-4 w-4 shrink-0 text-accent transition-transform group-open:rotate-180" />
                         </summary>
@@ -172,8 +172,8 @@ export function TodayOverview({ onNavigate, onOpenRoute }: {
               <p className="mt-2 text-sm text-foreground/75">Check today&rsquo;s calendar at the trusted source.</p>
             )}
             <div className="mt-4 flex flex-wrap gap-2">
-              <Button variant="outline" size="sm" className="rounded-full" onClick={() => onOpenRoute?.("/saints")}>All saints</Button>
-              <Button asChild variant="ghost" size="sm" className="rounded-full">
+              <Button variant="outline" size="sm" onClick={() => onOpenRoute?.("/saints")}>All saints</Button>
+              <Button asChild variant="ghost" size="sm">
                 <a href={sourceUrl} target="_blank" rel="noopener noreferrer"><span className="sr-only"> (opens in a new tab) </span>Daily source <ExternalLink className="ml-2 h-3.5 w-3.5" /></a>
               </Button>
             </div>
@@ -205,14 +205,14 @@ export function TodayOverview({ onNavigate, onOpenRoute }: {
           </div>
           <div className="grid min-w-0 gap-5">
             {/* Help is in the top bar on every screen, so Today keeps only a short pointer and the reset. */}
-            <section aria-label="Help now" className="rounded-3xl border bg-card px-5">
+            <section aria-label="Help now" className="rounded-lg border bg-card px-5">
               <div id="ground" className="flex flex-wrap items-center gap-3 py-4">
                 <HeartPulse aria-hidden className="h-5 w-5 shrink-0 text-accent" />
                 <div className="min-w-0 flex-1">
                   <p className="text-sm font-semibold">Under pressure?</p>
-                  <p className="text-sm text-foreground/75">Breathe, orient, pray, act. Four steps, about a minute.</p>
+                  <p className="text-sm text-foreground/75">A one-minute reset, in four steps.</p>
                 </div>
-                <GroundResetButton variant="outline" size="sm" className="rounded-full" defaultOpen={groundOnLoad}>
+                <GroundResetButton variant="outline" size="sm" defaultOpen={groundOnLoad}>
                   Start reset
                 </GroundResetButton>
               </div>

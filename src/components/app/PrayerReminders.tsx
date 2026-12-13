@@ -12,7 +12,7 @@ import {
   nativeRemindersAvailable,
   scheduleSystemPrayerReminder,
 } from "@/lib/systemPrayerReminders";
-import { showError, showSuccess } from "@/utils/toast";
+import { toast } from "sonner";
 import { REMINDER_PREFS_KEY } from "@/lib/prayerReminderPrefs";
 import { useSettings } from "@/hooks/useSettings";
 import { syncWebPush, webPushActive, webPushSupported, type PushReminders, type PushResult } from "@/lib/webPush";
@@ -125,14 +125,14 @@ export function PrayerReminders() {
     if (result.ok) {
       savePref(key, { enabled: true, time });
       await reminderStatus.refresh();
-      if (!quiet) showSuccess(`${label} reminder set for ${displayTime(time)} every day.`);
+      if (!quiet) toast.success(`${label} reminder set for ${displayTime(time)} every day.`);
       return;
     }
     if ("reason" in result && result.reason === "permission-denied") {
-      showError("Notifications are turned off for Nepsis Shield. Turn them on in your phone's settings, then try again.");
+      toast.error("Notifications are turned off for Nepsis Shield. Turn them on in your phone's settings, then try again.");
       return;
     }
-    showError("Couldn't set the reminder. Please try again.");
+    toast.error("Couldn't set the reminder. Please try again.");
   }
 
   // In a browser that can take notifications, every change goes to the server so it can send them on time.
@@ -142,11 +142,11 @@ export function PrayerReminders() {
       const result = await syncWebPush(enabledTimes(next), ask);
       if ("reason" in result) {
         setPushOn(false);
-        if (ask) showError(PUSH_PROBLEM[result.reason]);
+        if (ask) toast.error(PUSH_PROBLEM[result.reason]);
         return;
       }
       setPushOn(Object.values(next).some((item) => item.enabled));
-      if (ask && next[key].enabled) showSuccess(`${prayerLabels[key]}: a notification every day at ${displayTime(next[key].time)}.`);
+      if (ask && next[key].enabled) toast.success(`${prayerLabels[key]}: a notification every day at ${displayTime(next[key].time)}.`);
     } finally {
       setBusy(null);
     }
@@ -166,14 +166,14 @@ export function PrayerReminders() {
       } else {
         const result = await cancelSystemPrayerReminder(key);
         if (!result.ok) {
-          showError("Couldn't turn the reminder off. Please try again.");
+          toast.error("Couldn't turn the reminder off. Please try again.");
           return;
         }
         savePref(key, { enabled: false });
         await reminderStatus.refresh();
       }
     } catch {
-      showError("Couldn't change the reminder. Please try again.");
+      toast.error("Couldn't change the reminder. Please try again.");
     } finally {
       setBusy(null);
     }
@@ -191,7 +191,7 @@ export function PrayerReminders() {
       try {
         await schedule(key, time, true);
       } catch {
-        showError("Couldn't move the reminder to the new time.");
+        toast.error("Couldn't move the reminder to the new time.");
       }
     }
   }
@@ -224,13 +224,13 @@ export function PrayerReminders() {
   }
 
   return (
-    <Card id="prayer-reminders" className="scroll-mt-24 rounded-3xl border-border/60 bg-card p-5 shadow-sm">
+    <Card id="prayer-reminders" className="scroll-mt-24 py-5">
       <div className="flex items-start justify-between gap-3">
         <div>
           <h2 className="text-lg font-semibold tracking-tight">Prayer reminders</h2>
           <p className="mt-1 text-sm text-muted-foreground">
             {native || push
-              ? "A gentle notification at the time you choose, every day."
+              ? "A reminder at the time you choose, every day."
               : "In a browser, reminders go in your calendar app. Turn one on, then add it to your calendar. The Android app sends them as notifications."}
             {push ? " On iPhone, add the app to your Home Screen first." : ""}
           </p>
@@ -240,7 +240,7 @@ export function PrayerReminders() {
       <Separator className="my-4" />
       <div className="grid gap-3">
         {(Object.keys(prayerLabels) as PrayerTime[]).filter((key) => key !== "angelus" || settings.westernRite).map((key) => (
-          <div key={key} className="grid gap-3 rounded-2xl border border-border/60 bg-muted/20 p-4 sm:grid-cols-[1fr_auto] sm:items-center">
+          <div key={key} className="grid gap-3 rounded-lg border border-border/60 bg-muted/20 p-4 sm:grid-cols-[1fr_auto] sm:items-center">
             <div className="flex items-center gap-3">
               <Switch
                 aria-label={`${prayerLabels[key]} reminder`}
@@ -260,14 +260,14 @@ export function PrayerReminders() {
                 value={reminders[key].time}
                 disabled={busy !== null}
                 onChange={(event) => void changeTime(key, event.target.value)}
-                className="h-10 touch:min-h-11 rounded-2xl border border-input bg-background px-3 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+                className="h-10 touch:min-h-11 rounded-lg border border-input bg-background px-3 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
                 aria-label={`${prayerLabels[key]} reminder time`}
               />
               {!native && reminders[key].enabled && !(push && pushOn) ? (
                 <Button
                   type="button"
                   variant="outline"
-                  className="rounded-2xl border-border/60"
+                  className="border-border/60"
                   onClick={() => addToCalendar(key)}
                 >
                   <CalendarPlus className="mr-2 h-4 w-4" /> Add to calendar

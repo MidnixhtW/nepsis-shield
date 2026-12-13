@@ -60,7 +60,7 @@ export function NovenaTracker() {
 
   return (
     <div className="grid gap-4">
-      <Card className="rounded-3xl border-primary/25 bg-gradient-to-br from-primary/10 via-card to-card p-5 shadow-sm">
+      <Card className="py-5">
         <div className="flex items-start gap-3">
           <Info aria-hidden className="mt-0.5 h-5 w-5 shrink-0 text-primary" />
           <p className="text-sm leading-relaxed text-muted-foreground">
@@ -76,11 +76,11 @@ export function NovenaTracker() {
         const complete = count >= DAYS;
         const prayedToday = novena.days.includes(todayKey());
         return (
-          <Card key={novena.id} className="rounded-3xl p-5">
-            <p className="text-sm font-semibold text-muted-foreground">
+          <Card key={novena.id} className="py-5">
+            <h2 className="text-xl">{novena.intention}</h2>
+            <p className="mt-1 text-sm text-muted-foreground tabular-nums">
               {complete ? "Completed" : `Day ${Math.min(count + (prayedToday ? 0 : 1), DAYS)} of ${DAYS}`}, begun {format(new Date(`${novena.startedAt}T12:00:00`), "MMM d")}
             </p>
-            <h2 className="mt-1 text-xl">{novena.intention}</h2>
             {novena.prayer ? <p className="mt-1 text-sm text-muted-foreground">Praying: {novena.prayer}</p> : null}
             <ol className="mt-4 flex gap-1.5" aria-label={`${count} of ${DAYS} days prayed`}>
               {Array.from({ length: DAYS }, (_, index) => (
@@ -89,13 +89,13 @@ export function NovenaTracker() {
             </ol>
             <div className="mt-4 flex flex-wrap items-center gap-2">
               {!complete ? (
-                <Button type="button" className="rounded-2xl" disabled={prayedToday} onClick={() => pray(novena.id)}>
+                <Button type="button" disabled={prayedToday} onClick={() => pray(novena.id)}>
                   <Check aria-hidden className="mr-2 h-4 w-4" /> {prayedToday ? "Prayed today" : "I prayed today"}
                 </Button>
               ) : (
                 <p className="scripture-text text-base">Nine days kept. Thanks be to God.</p>
               )}
-              <Button type="button" variant="ghost" className="rounded-2xl" aria-label={`Remove novena: ${novena.intention}`} onClick={() => remove(novena.id)}>
+              <Button type="button" variant="ghost" aria-label={`Remove novena: ${novena.intention}`} onClick={() => remove(novena.id)}>
                 <Trash2 aria-hidden className="h-4 w-4" />
               </Button>
             </div>
@@ -104,7 +104,7 @@ export function NovenaTracker() {
       })}
 
       {novenas.length < MAX ? (
-        <Card className="rounded-3xl p-5">
+        <Card className="py-5">
           <h2 className="text-xl">Begin a novena</h2>
           <form
             className="mt-3 grid gap-3"
@@ -121,7 +121,7 @@ export function NovenaTracker() {
               <Label htmlFor="novena-prayer">Prayer (optional)</Label>
               <Input id="novena-prayer" value={prayer} maxLength={80} placeholder="Troparion to St. George" onChange={(event) => setPrayer(event.target.value)} />
             </div>
-            <Button type="submit" className="h-12 rounded-2xl" disabled={!intention.trim()}>
+            <Button type="submit" className="h-12" disabled={!intention.trim()}>
               Begin nine days
             </Button>
           </form>

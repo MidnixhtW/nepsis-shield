@@ -1,3 +1,4 @@
+import { timerDoneHaptic } from "@/lib/haptics";
 import { useEffect, useRef, useState } from "react";
 import { AlarmClock, Pause, Play, RotateCcw } from "lucide-react";
 import { Card } from "@/components/ui/card";
@@ -5,7 +6,7 @@ import { Separator } from "@/components/ui/separator";
 import { Button } from "@/components/ui/button";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { Progress } from "@/components/ui/progress";
-import { showSuccess } from "@/utils/toast";
+import { toast } from "sonner";
 
 const PRESETS = [1, 3, 5, 10, 15, 20, 30] as const;
 
@@ -35,8 +36,8 @@ export function StillnessTimer() {
       if (next === 0) {
         window.clearInterval(id);
         setRunning(false);
-        if (navigator.vibrate) navigator.vibrate(200);
-        showSuccess("Time is up. Glory to God for all things.");
+        timerDoneHaptic();
+        toast.success("Time is up. Glory to God for all things.");
       }
     }, 250);
 
@@ -53,7 +54,7 @@ export function StillnessTimer() {
   }
 
   return (
-    <Card className="rounded-3xl border-border/60 bg-card p-5 shadow-sm">
+    <Card className="py-5">
       <div className="flex items-start justify-between gap-3">
         <div>
           <h2 className="text-base font-semibold tracking-tight">Stillness timer</h2>
@@ -68,7 +69,7 @@ export function StillnessTimer() {
 
       <div className="grid gap-4">
         <div>
-          <p className="text-xs font-semibold tracking-wide text-muted-foreground">
+          <p className="text-sm font-medium text-foreground">
             Duration
           </p>
           <ToggleGroup
@@ -84,7 +85,7 @@ export function StillnessTimer() {
               <ToggleGroupItem
                 key={m}
                 value={String(m)}
-                className="h-9 rounded-2xl border border-border/60 px-3 data-[state=on]:border-primary/30 data-[state=on]:bg-primary/10"
+                className="h-9 rounded-lg border border-border/60 px-3 data-[state=on]:border-foreground data-[state=on]:bg-hover"
               >
                 {m} min
               </ToggleGroupItem>
@@ -92,14 +93,14 @@ export function StillnessTimer() {
           </ToggleGroup>
         </div>
 
-        <div className="rounded-2xl border border-border/60 bg-muted/20 p-4">
+        <div className="rounded-lg border border-border/60 bg-muted/20 p-4">
           <div className="flex items-center justify-between">
             <p className="text-2xl font-semibold tabular-nums">{fmt(remaining)}</p>
             <div className="flex gap-2">
               <Button
                 type="button"
                 variant={running ? "secondary" : "default"}
-                className="rounded-2xl"
+               
                 onClick={() => setRunning((r) => !r)}
               >
                 {running ? (
@@ -112,7 +113,7 @@ export function StillnessTimer() {
               <Button
                 type="button"
                 variant="outline"
-                className="rounded-2xl border-border/60"
+                className="border-border/60"
                 onClick={() => {
                   setRunning(false);
                   setRemaining(minutes * 60);

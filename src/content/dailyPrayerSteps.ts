@@ -1,5 +1,6 @@
 // The daily prayer offices: each time of day and rule length as a list of steps.
 import { litanyOfHumility } from "@/content/litanyOfHumility";
+import { daysBetween, paschaFor, type ChurchCalendar } from "@/lib/fastingSeasons";
 
 export type PrayerTime = "morning" | "evening" | "night";
 
@@ -176,12 +177,6 @@ export const standardExtras: Record<PrayerTime, PrayerStep[]> = {
         "O Holy Angel, keeping guard over my wretched soul and my passionate life, do not forsake me, a sinner, nor depart from me because of my incontinence. Do not give the evil enemy room to overcome me by force of this mortal body. Strengthen my weak and feeble hand, and set me on the way of salvation. Yea, O Holy Angel of God, guardian and protector of my wretched soul and body, forgive me everything by which I have offended you all the days of my life, and even what I have done this past night; protect me during this day, and guard me from every temptation of the enemy, that I may not anger God by any sin. Pray to the Lord for me, that He may confirm me in His fear and prove me a worthy servant of His goodness. Amen.",
       ],
     },
-    {
-      title: "App patron: St Michael the Archangel",
-      body: [
-        "Holy Archangel Michael, defend us in battle, guard this work, and pray to God for us.",
-      ],
-    },
   ],
   evening: [
     commonOpening[1],
@@ -224,7 +219,7 @@ export const standardExtras: Record<PrayerTime, PrayerStep[]> = {
 export const longExtras: Record<PrayerTime, PrayerStep[]> = {
   morning: [
     {
-      title: "Psalm 50 excerpts",
+      title: "Psalm 50 (51) excerpts",
       body: [
         "Have mercy on me, O God, according to Thy great mercy; and according to the multitude of Thy compassions blot out my transgression.",
         "Wash me thoroughly from mine iniquity, and cleanse me from my sin. For I know mine iniquity, and my sin is ever before me.",
@@ -313,7 +308,12 @@ export function knownPrayerMode(mode: unknown): PrayerMode | undefined {
   return mode === "short" || mode === "standard" || mode === "long" || mode === "seraphim" || mode === "watch" ? mode : undefined;
 }
 
-export type FlowExtras = { humility?: boolean };
+export type FlowExtras = {
+  humility?: boolean;
+  /** The day being prayed and its calendar, so the Paschal season can change the opening. */
+  day?: Date;
+  calendar?: ChurchCalendar;
+};
 
 /** Read the saved extras (set in the prayer's options), so every screen that sizes a prayer agrees with the reader. */
 export function savedFlowExtras(saved: { humility?: unknown } | undefined): FlowExtras {
@@ -330,8 +330,23 @@ function baseFlow(time: PrayerTime, mode: PrayerMode) {
   return [shortFlows[time][0], ...standardExtras[time], ...longExtras[time], ...shortFlows[time].slice(1)];
 }
 
+const paschalTroparion: PrayerStep = {
+  title: "Christ is risen",
+  body: ["Christ is risen from the dead, trampling down death by death, and upon those in the tombs bestowing life. (3x)"],
+};
+
+/** From Pascha to its Leave-taking the troparion of Pascha is said in place of "O Heavenly King"; from the Ascension
+ *  until Pentecost "O Heavenly King" is left out. */
+function forTheSeason(flow: PrayerStep[], day: Date | undefined, calendar: ChurchCalendar | undefined) {
+  if (!day || !calendar) return flow;
+  const fromPascha = daysBetween(paschaFor(day.getFullYear(), calendar), day);
+  if (fromPascha < 0 || fromPascha > 48) return flow;
+  const swap = fromPascha <= 38 ? paschalTroparion : null;
+  return flow.flatMap((step) => (step.title === "O Heavenly King" ? (swap ? [swap] : []) : [step]));
+}
+
 export function buildFlow(time: PrayerTime, mode: PrayerMode, extras: FlowExtras = {}) {
-  const flow = baseFlow(time, mode);
+  const flow = forTheSeason(baseFlow(time, mode), extras.day, extras.calendar);
   // The Litany of Humility, when chosen, comes in morning prayers just before the closing prayers. The two short
   // rules (St. Seraphim's and the Watch) stay as they were given.
   if (!extras.humility || time !== "morning" || mode === "seraphim" || mode === "watch") return flow;

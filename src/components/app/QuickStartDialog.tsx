@@ -13,7 +13,6 @@ import {
   LifeBuoy,
   MoonStar,
   ShieldCheck,
-  Sparkles,
   Sun,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -40,8 +39,8 @@ import { RuleVariantPicker } from "@/components/app/RuleVariantPicker";
 import { Switch } from "@/components/ui/switch";
 import { nativeRemindersAvailable } from "@/lib/systemPrayerReminders";
 import { turnOnPrayerReminder } from "@/lib/prayerReminderPrefs";
-import { showSuccess } from "@/utils/toast";
-import { OrthodoxCrossIcon } from "@/components/app/OrthodoxCrossIcon";
+import { toast } from "sonner";
+import { BrandMark } from "@/components/app/BrandMark";
 import { useSettings } from "@/hooks/useSettings";
 import type { CalendarMode } from "@/lib/settings";
 import { TraditionPicker } from "@/components/app/TraditionPicker";
@@ -102,6 +101,13 @@ const calendarOptions: Array<{ id: CalendarMode; title: string; description: str
   },
 ];
 
+// Offered only to Eastern Catholics: Orthodox parishes all keep the Orthodox Pascha.
+const westernCalendarOption: { id: CalendarMode; title: string; description: string } = {
+  id: "western",
+  title: "New Calendar, Pascha with Rome",
+  description: "Nativity on December 25 and Pascha on the Western date.",
+};
+
 const needOptions: NeedOption[] = [
   {
     id: "peace",
@@ -112,7 +118,7 @@ const needOptions: NeedOption[] = [
   {
     id: "discipline",
     title: "Discipline in prayer",
-    description: "A steady rhythm that is small enough to keep and strong enough to shape the day.",
+    description: "A daily rule small enough to keep.",
     icon: <ShieldCheck className="h-5 w-5" />,
   },
   {
@@ -136,8 +142,8 @@ const needOptions: NeedOption[] = [
   {
     id: "confession",
     title: "Confession preparation",
-    description: "A hopeful examen that leads to truth without despair.",
-    icon: <Sparkles className="h-5 w-5" />,
+    description: "Questions to bring to confession.",
+    icon: <Heart className="h-5 w-5" />,
   },
   {
     id: "fasting",
@@ -148,7 +154,7 @@ const needOptions: NeedOption[] = [
   {
     id: "exploring",
     title: "Just exploring",
-    description: "A gentle first step into prayer, reading, and watchfulness (nepsis).",
+    description: "A first step into prayer, reading and watchfulness (nepsis).",
     icon: <Sun className="h-5 w-5" />,
   },
 ];
@@ -156,7 +162,7 @@ const needOptions: NeedOption[] = [
 const rhythmOptions: RhythmOption[] = [
   {
     id: "morning",
-    title: "Morning anchor",
+    title: "Morning prayer",
     description: "Begin before the noise gathers.",
     icon: <Sun className="h-5 w-5" />,
   },
@@ -168,7 +174,7 @@ const rhythmOptions: RhythmOption[] = [
   },
   {
     id: "evening",
-    title: "Evening sanctuary",
+    title: "Evening prayer",
     description: "Let the day settle into prayer before sleep.",
     icon: <MoonStar className="h-5 w-5" />,
   },
@@ -188,7 +194,7 @@ function StepDots({ index }: { index: number }) {
           key={step}
           className={cn(
             "h-1.5 rounded-full transition",
-            i <= index ? "w-7 bg-primary" : "w-2.5 bg-primary/20",
+            i <= index ? "w-7 bg-primary" : "w-2.5",
           )}
         />
       ))}
@@ -220,19 +226,19 @@ function SelectionCard({
       onClick={onClick}
       aria-pressed={multiple ? selected : undefined}
       className={cn(
-        "group relative min-h-32 rounded-[1.75rem] border p-4 text-left transition duration-200",
-        "bg-card/60 hover:border-primary/45 hover:bg-card/80",
-        selected ? "border-primary/60 ring-1 ring-primary/45" : "border-primary/15",
+        "group relative min-h-32 rounded-lg border p-4 text-left transition duration-200",
+        "bg-card/60 hover:border-input hover:bg-card/80",
+        selected ? "border-primary/60 ring-1 ring-primary/45" : "border-border",
       )}
     >
       <span className="relative flex items-start justify-between gap-3">
-        <span className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl border border-primary/20 bg-primary/10 text-primary">
+        <span aria-hidden className="mt-0.5 shrink-0 text-muted-foreground">
           {icon}
         </span>
         <span
           className={cn(
             "grid h-7 w-7 shrink-0 place-items-center rounded-full border transition",
-            selected ? "bg-primary border-primary/50 text-primary-foreground" : "border-primary/20 bg-background/70 text-transparent",
+            selected ? "bg-primary border-primary/50 text-primary-foreground" : "border-border bg-background/70 text-transparent",
           )}
         >
           {order ? <span className="text-sm font-bold">{order}</span> : <Check className="h-4 w-4" />}
@@ -260,15 +266,15 @@ function RulePreview({ rule, onVariantChange }: { rule: RuleOfVigilance; onVaria
   ];
 
   return (
-    <div className="candlelight-card rounded-[2rem] border p-5 sm:p-6">
-      <p className="text-xs font-semibold text-primary">Your daily prayer plan</p>
-      <h2 id="onboarding-title" className="mt-2 text-3xl font-semibold tracking-tight sm:text-4xl">{rule.title}</h2>
+    <div className="rounded-lg border border-border bg-card p-5 sm:p-6">
+      <h2 id="onboarding-title" className="font-display text-3xl leading-tight sm:text-4xl">Your daily prayer plan</h2>
+      <p className="mt-1 text-sm text-muted-foreground">{rule.title}</p>
       <p className="mt-3 max-w-2xl text-sm leading-relaxed text-muted-foreground">{rule.pastoralNote}</p>
-      <p className="mt-5 text-xs font-semibold text-muted-foreground">Choose a version</p>
+      <p className="mt-5 text-sm font-medium text-foreground">Choose a version</p>
       <RuleVariantPicker need={rule.need} value={rule.variant} onChange={onVariantChange} className="mt-2" />
       <div className="mt-6 grid gap-3">
         {rows.map(([label, body]) => (
-          <div key={label} className="rounded-3xl bg-background/45 p-4 shadow-[inset_0_1px_0_hsl(42_92%_58%/0.10)]">
+          <div key={label} className="rounded-lg bg-background/45 p-4">
             <p className="text-xs font-semibold text-primary">{label}</p>
             <p className="mt-1 text-sm leading-relaxed text-foreground/90">{body}</p>
           </div>
@@ -286,12 +292,12 @@ function RuleSoFar({ rule }: { rule: RuleOfVigilance }) {
     ["Under pressure", withoutLabel(rule.underPressure)],
   ];
   return (
-    <aside aria-label="Your rule so far" aria-live="polite" className="rounded-[1.75rem] border border-primary/20 bg-card/50 p-4 sm:p-5">
+    <aside aria-label="Your rule so far" aria-live="polite" className="rounded-lg border border-border bg-card/50 p-4 sm:p-5">
       <p className="text-xs font-semibold text-primary">Your rule so far</p>
       <p className="mt-1 text-lg font-semibold tracking-tight">{rule.title}</p>
       <dl className="mt-3 grid gap-2 sm:grid-cols-3">
         {rows.map(([label, body]) => (
-          <div key={label} className="rounded-2xl bg-background/45 p-3">
+          <div key={label} className="rounded-lg bg-background/45 p-3">
             <dt className="text-xs font-semibold text-muted-foreground">{label}</dt>
             <dd className="mt-1 text-sm leading-snug text-foreground/90">{body}</dd>
           </div>
@@ -398,7 +404,7 @@ export function QuickStartDialog({ children }: { children: ReactNode }) {
     if (canRemind && remind) {
       const time = remindAt[reminderKey];
       void turnOnPrayerReminder(reminderKey, time).then((result) => {
-        if (result.ok) showSuccess(`${reminderKey === "night" ? "Night" : "Morning"} prayer reminder set for ${time}.`);
+        if (result.ok) toast.success(`${reminderKey === "night" ? "Night" : "Morning"} prayer reminder set for ${time}.`);
       });
     }
     setOpen(false);
@@ -454,7 +460,7 @@ export function QuickStartDialog({ children }: { children: ReactNode }) {
                 type="button"
                 variant="ghost"
                 size="icon"
-                className="rounded-full"
+               
                 onClick={() => setStepIndex((current) => current - 1)}
               >
                 <ArrowLeft className="h-5 w-5" />
@@ -466,11 +472,11 @@ export function QuickStartDialog({ children }: { children: ReactNode }) {
           <div className="flex items-center gap-1">
             {/* One way out per screen: on the welcome screen it is "Look around first"; once questions start, "Begin later". */}
             {stepIndex === 0 ? (
-              <Button type="button" variant="ghost" className="rounded-full text-muted-foreground" onClick={lookAround}>
+              <Button type="button" variant="ghost" className="text-muted-foreground" onClick={lookAround}>
                 Look around first
               </Button>
             ) : (
-              <Button type="button" variant="ghost" className="rounded-full text-muted-foreground" onClick={skip}>
+              <Button type="button" variant="ghost" className="text-muted-foreground" onClick={skip}>
                 Begin later
               </Button>
             )}
@@ -482,11 +488,8 @@ export function QuickStartDialog({ children }: { children: ReactNode }) {
           {step === "welcome" ? (
             <section className="mx-auto max-w-3xl text-center">
               {/* The same mark as the header, drawn in the active theme's colors, so it never clashes with the palette. */}
-              <div className="premium-icon-mark mx-auto !h-24 !w-24">
-                <OrthodoxCrossIcon className="h-12 w-12" strokeWidth={1.4} />
-              </div>
-              <p className="mt-8 text-xs font-semibold text-primary">Nepsis Shield</p>
-              <h1 id="onboarding-title" className="mt-3 text-4xl font-semibold tracking-tight sm:text-6xl">
+              <BrandMark detail="full" title="Nepsis Shield" className="mx-auto h-24 w-24 text-foreground" />
+              <h1 id="onboarding-title" className="mt-8 text-4xl font-semibold tracking-tight sm:text-6xl">
                 A small rule of prayer you can keep
               </h1>
               <p className="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">
@@ -496,7 +499,7 @@ export function QuickStartDialog({ children }: { children: ReactNode }) {
               <button
                 type="button"
                 onClick={helpNow}
-                className="tap mx-auto mt-8 flex w-full max-w-md items-center gap-3 rounded-2xl border border-accent/45 bg-card/80 px-4 py-3 text-left shadow-sm transition-colors hover:border-accent/70 hover:bg-accent/10"
+                className="tap mx-auto mt-8 flex w-full max-w-md items-center gap-3 rounded-lg border border-border bg-card/80 px-4 py-3 text-left shadow-sm transition-colors hover:bg-hover"
               >
                 <LifeBuoy className="h-5 w-5 shrink-0 text-accent" />
                 <span className="min-w-0 flex-1">
@@ -511,8 +514,7 @@ export function QuickStartDialog({ children }: { children: ReactNode }) {
           {step === "church" ? (
             <section>
               <div className="max-w-2xl">
-                <p className="text-xs font-semibold text-primary">Your church</p>
-                <h1 id="onboarding-title" className="mt-3 text-3xl font-semibold tracking-tight sm:text-5xl">
+                <h1 id="onboarding-title" className="text-3xl font-semibold tracking-tight sm:text-5xl">
                   How do you pray?
                 </h1>
                 <p className="mt-4 text-sm leading-relaxed text-muted-foreground sm:text-base">
@@ -528,8 +530,7 @@ export function QuickStartDialog({ children }: { children: ReactNode }) {
           {step === "about" ? (
             <section>
               <div className="max-w-2xl">
-                <p className="text-xs font-semibold text-primary">About you</p>
-                <h1 id="onboarding-title" className="mt-3 text-3xl font-semibold tracking-tight sm:text-5xl">
+                <h1 id="onboarding-title" className="text-3xl font-semibold tracking-tight sm:text-5xl">
                   Is there a calling the app should keep in mind?
                 </h1>
                 <p className="mt-4 text-sm leading-relaxed text-muted-foreground sm:text-base">
@@ -552,14 +553,15 @@ export function QuickStartDialog({ children }: { children: ReactNode }) {
                 })}
               </div>
 
-              {/* Melkite and Byzantine Catholic parishes in the U.S. keep the New Calendar, and choosing them set it already. */}
-              {easternCatholic ? null : (<>
+              {/* Eastern Catholics also see the New Calendar with Pascha on the Western date, which choosing their church set already. */}
               <h2 className="mt-10 text-xl font-semibold tracking-tight sm:text-2xl">Which calendar does your parish keep?</h2>
               <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted-foreground">
-                Fasts, feasts, and readings follow it. Nativity on December 25 is New Calendar; on January 7, Old Calendar. Not sure? Keep New Calendar.
+                {easternCatholic
+                  ? "Most Melkite and Ruthenian parishes in the Americas keep the New Calendar with Pascha on the Western date. Ask your parish."
+                  : "Fasts, feasts, and readings follow it. Nativity on December 25 is New Calendar; on January 7, Old Calendar. Not sure? Keep New Calendar."}
               </p>
               <div className="mt-4 grid gap-3 sm:grid-cols-2">
-                {calendarOptions.map((option) => (
+                {(easternCatholic ? [westernCalendarOption, ...calendarOptions] : calendarOptions).map((option) => (
                   <SelectionCard
                     key={option.id}
                     selected={settings.calendarMode === option.id}
@@ -570,15 +572,13 @@ export function QuickStartDialog({ children }: { children: ReactNode }) {
                   />
                 ))}
               </div>
-              </>)}
             </section>
           ) : null}
 
           {step === "need" ? (
             <section>
               <div className="max-w-2xl">
-                <p className="text-xs font-semibold text-primary">What are you seeking?</p>
-                <h1 id="onboarding-title" className="mt-3 text-3xl font-semibold tracking-tight sm:text-5xl">
+                <h1 id="onboarding-title" className="text-3xl font-semibold tracking-tight sm:text-5xl">
                   Choose where you most need watchfulness.
                 </h1>
                 <p className="mt-4 text-sm leading-relaxed text-muted-foreground sm:text-base">
@@ -612,8 +612,7 @@ export function QuickStartDialog({ children }: { children: ReactNode }) {
           {step === "rhythm" ? (
             <section>
               <div className="max-w-2xl">
-                <p className="text-xs font-semibold text-primary">Daily rhythm</p>
-                <h1 id="onboarding-title" className="mt-3 text-3xl font-semibold tracking-tight sm:text-5xl">
+                <h1 id="onboarding-title" className="text-3xl font-semibold tracking-tight sm:text-5xl">
                   When can prayer realistically take root?
                 </h1>
                 <p className="mt-4 text-sm leading-relaxed text-muted-foreground sm:text-base">
@@ -633,7 +632,7 @@ export function QuickStartDialog({ children }: { children: ReactNode }) {
                 ))}
               </div>
               {canRemind ? (
-                <div className="mt-6 flex flex-wrap items-center gap-3 rounded-2xl border border-border/60 bg-card/70 px-4 py-3">
+                <div className="mt-6 flex flex-wrap items-center gap-3 rounded-lg border border-border/60 bg-card/70 px-4 py-3">
                   <Switch id="setup-remind" checked={remind} onCheckedChange={setRemind} />
                   <label htmlFor="setup-remind" className="text-sm font-semibold">
                     Remind me for {reminderKey === "night" ? "night prayers" : "morning prayers"} at
@@ -661,7 +660,7 @@ export function QuickStartDialog({ children }: { children: ReactNode }) {
         </div>
       </div>
 
-      <div className="relative z-[71] shrink-0 border-t border-primary/15 bg-background p-4 pb-[max(1rem,env(safe-area-inset-bottom))] sm:p-5">
+      <div className="relative z-[71] shrink-0 border-t border-border bg-background p-4 pb-[max(1rem,env(safe-area-inset-bottom))] sm:p-5">
         <div className="mx-auto flex max-w-5xl items-center gap-3">
           <div className="hidden min-w-0 flex-1 sm:block">
             <p className="truncate text-sm text-muted-foreground">
@@ -670,7 +669,7 @@ export function QuickStartDialog({ children }: { children: ReactNode }) {
           </div>
           <Button
             type="button"
-            className="h-14 flex-1 rounded-full text-base font-bold text-primary-foreground disabled:opacity-50 sm:max-w-sm"
+            className="h-14 flex-1 text-base font-bold text-primary-foreground disabled:opacity-50 sm:max-w-sm"
             onClick={next}
             disabled={step === "need" && selectedNeeds.length === 0}
           >

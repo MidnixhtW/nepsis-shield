@@ -37,7 +37,7 @@ export function PrayerFinished({ time, prayerName, onDone }: { time: PrayerTime;
           <p className="mt-3 text-base text-muted-foreground">You have prayed the {prayerName}.</p>
           <p className="scripture-text mt-8 text-xl leading-relaxed">{CHURCH_LINE[time]}</p>
           <figure className="mt-10 w-full border-t border-border/50 pt-8">
-            <p className="text-sm font-semibold text-cinnabar">A word for the road</p>
+            <p className="text-sm font-semibold text-rubric">A word for the road</p>
             <blockquote className="scripture-text mt-3 text-lg leading-relaxed">{spark.text}</blockquote>
             <figcaption className="mt-2 text-sm text-muted-foreground">{spark.who}</figcaption>
           </figure>
@@ -51,12 +51,12 @@ export function PrayerFinished({ time, prayerName, onDone }: { time: PrayerTime;
       </div>
       <footer className="shrink-0 border-t border-border/50 pb-[max(1rem,env(safe-area-inset-bottom))] pt-3">
         <div className="mx-auto flex w-full max-w-xl items-center justify-between gap-3 px-5">
-          <Button asChild variant="outline" className="h-12 rounded-2xl border-border/60 px-5">
+          <Button asChild variant="outline" className="h-12 border-border/60 px-5">
             <Link to="/read?read=daily" onClick={onDone}>
               <BookOpen className="mr-2 h-4 w-4" /> Today's readings
             </Link>
           </Button>
-          <Button type="button" className="h-12 flex-1 rounded-2xl sm:flex-none sm:px-10" onClick={onDone}>
+          <Button type="button" className="h-12 flex-1 sm:flex-none sm:px-10" onClick={onDone}>
             Done
           </Button>
         </div>

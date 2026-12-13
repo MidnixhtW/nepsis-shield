@@ -46,7 +46,7 @@ export function GospelFathers({ reading }: { reading?: OrthocalReading }) {
   const shown = showAll ? quotes : quotes.slice(0, FIRST_SHOWN);
 
   return (
-    <section className="rounded-2xl border border-border/60 bg-card/60">
+    <section className="rounded-lg border border-border/60 bg-card/60">
       <button
         type="button"
         aria-expanded={open}
@@ -79,7 +79,7 @@ export function GospelFathers({ reading }: { reading?: OrthocalReading }) {
             <button
               type="button"
               onClick={() => setShowAll((value) => !value)}
-              className="min-h-11 justify-self-start rounded-full px-1 text-sm font-semibold text-accent hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              className="min-h-11 justify-self-start rounded-lg px-1 text-sm font-semibold text-primary underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring decoration-1 hover:decoration-2"
             >
               {showAll ? "Show fewer" : `Show all ${quotes.length}`}
             </button>

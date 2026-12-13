@@ -33,7 +33,7 @@ export function SaintStoriesFeed() {
       <p className="px-1 text-sm text-muted-foreground">One saint per screen, about a minute each. Swipe up for the next; the nearest feast comes first.</p>
       <ol
         aria-label="Saint stories"
-        className="grid h-[calc(100dvh-15rem)] min-h-[26rem] snap-y snap-mandatory auto-rows-[100%] gap-3 overflow-y-auto overscroll-contain rounded-3xl"
+        className="grid h-[calc(100dvh-15rem)] min-h-[26rem] snap-y snap-mandatory auto-rows-[100%] gap-3 overflow-y-auto overscroll-contain rounded-lg"
       >
         {stories.map((story, index) => {
           const playing = reading.title === story.title;
@@ -42,12 +42,12 @@ export function SaintStoriesFeed() {
             <li key={story.saint} className="snap-start">
               <article
                 aria-label={`${story.saint}: ${story.title}`}
-                className="relative flex h-full flex-col overflow-hidden rounded-3xl border border-accent/25 bg-gradient-to-b from-primary/15 via-card to-card p-5 sm:p-7"
+                className="relative flex h-full flex-col overflow-hidden rounded-lg border border-border bg-card p-5 sm:p-7"
               >
-                <p className="text-xs font-semibold text-accent">
+                <h2 className="text-2xl font-semibold leading-tight tracking-tight sm:text-3xl">{story.title}</h2>
+                <p className="mt-1 text-sm text-muted-foreground">
                   {story.saint}, {story.day}
                 </p>
-                <h2 className="mt-2 text-2xl font-semibold leading-tight tracking-tight sm:text-3xl">{story.title}</h2>
                 <div tabIndex={0} role="region" aria-label={`${story.title}, full story`} className="mt-4 grid flex-1 content-start gap-3 overflow-y-auto pr-1 scripture-text text-[1.02rem] leading-relaxed">
                   {story.story.map((paragraph) => (
                     <p key={paragraph.slice(0, 32)}>{paragraph}</p>
@@ -58,7 +58,7 @@ export function SaintStoriesFeed() {
                   {canPlayItems([item]) ? (
                     <Button
                       type="button"
-                      className="rounded-full"
+                     
                       aria-pressed={playing}
                       onClick={() => (playing ? stopReadAloud() : startNarration(story.title, [item]))}
                     >
@@ -66,7 +66,7 @@ export function SaintStoriesFeed() {
                       {playing ? "Stop" : "Listen"}
                     </Button>
                   ) : null}
-                  <ShareCardButton card={{ eyebrow: `${story.saint}, ${story.day}`, text: story.lesson, attribution: story.title }} fileName="saint-story.png" />
+                  <ShareCardButton card={{ context: `${story.saint}, ${story.day}`, text: story.lesson, attribution: story.title }} fileName="saint-story.png" />
                   <span className="ml-auto text-xs text-muted-foreground">{index + 1} / {stories.length}</span>
                 </div>
               </article>

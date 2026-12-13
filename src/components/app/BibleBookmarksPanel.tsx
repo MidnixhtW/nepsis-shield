@@ -27,7 +27,7 @@ export function BibleBookmarksPanel({
   onRemove: (bookmark: BookmarkItem) => void;
 }) {
   return (
-    <Card className="rounded-3xl border-border/60 bg-card p-5 shadow-sm">
+    <Card className="py-5">
       <div className="flex items-start justify-between gap-4">
         <div>
           <h3 className="text-base font-semibold tracking-tight">Bookmarks</h3>
@@ -42,18 +42,18 @@ export function BibleBookmarksPanel({
 
       <div className="grid gap-3 sm:grid-cols-2 sm:items-end">
         <div className="grid gap-2">
-          <p className="text-xs font-semibold tracking-wide text-muted-foreground">Search</p>
+          <p className="text-sm font-medium text-foreground">Search</p>
           <Input
             aria-label="Search Bible bookmarks"
             value={query}
             onChange={(e) => onQueryChange(e.target.value)}
             placeholder="Filter bookmarks (e.g., John, Psalm, Tobit)"
-            className="h-11 rounded-2xl"
+            className="h-11 rounded-lg"
           />
         </div>
 
         <div className="grid gap-2">
-          <p className="text-xs font-semibold tracking-wide text-muted-foreground">Sort</p>
+          <p className="text-sm font-medium text-foreground">Sort</p>
           <ToggleGroup
             type="single"
             aria-label="Bible bookmark sort order"
@@ -63,15 +63,15 @@ export function BibleBookmarksPanel({
           >
             <ToggleGroupItem
               value="recent"
-              className="h-11 rounded-2xl border border-border/60 px-3 text-xs font-semibold data-[state=on]:border-primary/30 data-[state=on]:bg-primary/10"
+              className="h-11 rounded-lg border border-border/60 px-3 text-xs font-semibold data-[state=on]:border-foreground data-[state=on]:bg-hover"
             >
               Recent
             </ToggleGroupItem>
             <ToggleGroupItem
               value="alpha"
-              className="h-11 rounded-2xl border border-border/60 px-3 text-xs font-semibold data-[state=on]:border-primary/30 data-[state=on]:bg-primary/10"
+              className="h-11 rounded-lg border border-border/60 px-3 text-xs font-semibold data-[state=on]:border-foreground data-[state=on]:bg-hover"
             >
-              A–Z
+              A to Z
             </ToggleGroupItem>
           </ToggleGroup>
         </div>
@@ -84,19 +84,19 @@ export function BibleBookmarksPanel({
           {bookmarks.map((b) => (
             <div
               key={`${b.base}:${b.ref}:${b.createdAt}`}
-              className="flex flex-col justify-between gap-2 rounded-2xl border border-border/60 bg-muted/20 p-4 sm:flex-row sm:items-center"
+              className="flex flex-col justify-between gap-2 rounded-lg border border-border/60 bg-muted/20 p-4 sm:flex-row sm:items-center"
             >
               <div>
                 <p className="text-sm font-semibold">{b.ref}</p>
                 <p className="mt-1 text-sm text-muted-foreground">
-                  Base: {b.base.toUpperCase()} • {new Date(b.createdAt).toLocaleDateString()}
+                  {b.base.toUpperCase()}, saved {new Date(b.createdAt).toLocaleDateString()}
                 </p>
               </div>
               <div className="flex gap-2">
                 <Button
                   variant="outline"
                   aria-label={`Open bookmark ${b.ref}`}
-                  className="rounded-2xl border-border/60"
+                  className="border-border/60"
                   onClick={() => onOpen(b)}
                 >
                   Open
@@ -104,7 +104,7 @@ export function BibleBookmarksPanel({
                 <Button
                   variant="ghost"
                   aria-label={`Remove bookmark ${b.ref}`}
-                  className="rounded-2xl text-muted-foreground hover:text-foreground"
+                  className="text-muted-foreground hover:text-foreground"
                   onClick={() => onRemove(b)}
                 >
                   Remove
