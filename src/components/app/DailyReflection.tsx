@@ -226,23 +226,23 @@ export function DailyReflection() {
 
             {/* Collapsible privacy/settings to reduce visual clutter */}
             <Accordion type="single" collapsible className="w-full">
-              <AccordionItem value="privacy" className="border-none">
-                <AccordionTrigger className="rounded-lg border border-icon-gold/[0.58] bg-secondary/[0.58] px-4 text-left text-liturgical-warm hover:no-underline">
+              <AccordionItem value="privacy">
+                <AccordionTrigger className="text-left hover:no-underline">
                   <span className="inline-flex items-center gap-2">
-                    <ShieldAlert className="h-4 w-4 text-liturgical-warm" /> Privacy & saving
+                    <ShieldAlert aria-hidden className="h-4 w-4 text-muted-foreground" /> Privacy and saving
                   </span>
                 </AccordionTrigger>
                 <AccordionContent className="pt-3">
-                  <div className="rounded-lg border border-icon-gold/[0.58] bg-secondary/[0.58] p-4 text-liturgical-warm">
-                    <p className="text-sm leading-relaxed text-liturgical-warm">
+                  <div>
+                    <p className="text-sm leading-relaxed">
                       Journal notes are highly sensitive. If you enable saving, notes are always encrypted and stored on this device. Your passphrase is required to read them and is never stored.
                     </p>
 
                     <div className="mt-3 grid gap-2">
-                      <div className="flex items-center justify-between gap-3 rounded-lg border border-icon-gold/[0.58] bg-white/60 px-4 py-3">
+                      <div className="flex items-center justify-between gap-3 rounded-lg border border-border bg-card px-4 py-3">
                         <div>
                           <p className="text-sm font-medium">Save on this device (encrypted)</p>
-                          <p className="text-sm text-liturgical-warm">Off by default. Always encrypted when enabled.</p>
+                          <p className="text-sm text-muted-foreground">Off by default. Always encrypted when enabled.</p>
                         </div>
                         <Switch aria-label="Save reflection encrypted on this device" checked={saveEnabled} onCheckedChange={setSaveEnabled} />
                       </div>
@@ -250,8 +250,7 @@ export function DailyReflection() {
                       <div className="flex flex-wrap items-center gap-2">
                         <Button
                           type="button"
-                          variant="outline"
-                          className="border-icon-gold/[0.58] bg-white/70 text-liturgical-warm hover:bg-white"
+                          variant="destructive"
                           onClick={() => {
                             clearStoredByPrefix("reflection:");
                             setNote("");
@@ -262,12 +261,12 @@ export function DailyReflection() {
                         >
                           <Trash2 className="mr-2 h-4 w-4" /> Delete saved notes
                         </Button>
-                        <p className="text-sm text-liturgical-warm">Notes auto-expire after 30 days.</p>
+                        <p className="text-sm text-muted-foreground">Notes auto-expire after 30 days.</p>
                       </div>
                     </div>
 
                     {saveEnabled ? (
-                      <div className="mt-3 rounded-lg border border-icon-gold/[0.58] bg-white/60 p-4">
+                      <div className="mt-3 rounded-lg border border-border bg-card p-4">
                         {legacyPlaintextNote !== null ? (
                           <div className="mb-3 rounded-lg border border-destructive/30 bg-destructive/10 p-3 text-xs leading-relaxed text-destructive">
                             A legacy plaintext journal note was found. It will stay hidden until you enter a passphrase and encrypt it.
@@ -278,14 +277,14 @@ export function DailyReflection() {
                         </p>
                         <div className="mt-2 flex flex-col gap-2 sm:flex-row sm:items-center">
                           <div className="relative flex-1">
-                            <KeyRound className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-liturgical-warm" />
+                            <KeyRound className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
                             <Input
                               type="password"
                               aria-label="Reflection encryption passphrase"
                               value={passphrase}
                               onChange={(e) => setPassphrase(e.target.value)}
                               placeholder="Enter a strong passphrase"
-                              className="h-11 rounded-lg border-icon-gold/[0.58] bg-white/70 pl-10"
+                              className="h-11 pl-10"
                             />
 
                           </div>
@@ -299,7 +298,7 @@ export function DailyReflection() {
                           </Button>
                         </div>
                         <PassphraseMeter passphrase={passphrase} className="mt-3" />
-                        <p className="mt-2 text-sm text-liturgical-warm">
+                        <p className="mt-2 text-sm text-muted-foreground">
                           Use a strong 12+ character passphrase. Short or common passphrases are vulnerable if someone gets your device storage or an export.
                         </p>
 

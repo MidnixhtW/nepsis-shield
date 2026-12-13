@@ -115,7 +115,7 @@ function FeastPage({ slug }: { slug: string }) {
   return (
     <article>
       <Breadcrumb to="/feasts" label="Feasts and fasts" />
-      <h1 className="mt-3 text-balance text-4xl text-cinnabar sm:text-5xl">{feast.name}</h1>
+      <h1 className="mt-3 text-balance text-4xl text-rubric sm:text-5xl">{feast.name}</h1>
       <p className="scripture-text mt-3 text-lg text-foreground/85">
         {feast.fixed
           ? `Next kept on ${format(next, LONG)} on the New Calendar, and ${format(nextOld, LONG)} on the Old Calendar.`
@@ -123,8 +123,8 @@ function FeastPage({ slug }: { slug: string }) {
       </p>
       {feast.greeting ? (
         <p className="mt-4 text-lg">
-          The greeting: <span className="text-cinnabar">{feast.greeting.greeting}</span> And the answer:{" "}
-          <span className="text-cinnabar">{feast.greeting.response}</span>
+          The greeting: <span className="text-rubric">{feast.greeting.greeting}</span> And the answer:{" "}
+          <span className="text-rubric">{feast.greeting.response}</span>
         </p>
       ) : null}
       <div className="h-6" />
@@ -163,7 +163,7 @@ function FastPage({ id }: { id: SeasonId }) {
   return (
     <article>
       <Breadcrumb to="/feasts" label="Feasts and fasts" />
-      <h1 className="mt-3 text-balance text-4xl text-cinnabar sm:text-5xl">
+      <h1 className="mt-3 text-balance text-4xl text-rubric sm:text-5xl">
         The {season.name} {season.start.getFullYear()}
       </h1>
       <p className="scripture-text mt-3 text-lg text-foreground/85">
@@ -209,7 +209,7 @@ function SaintPage({ slug }: { slug: string }) {
   return (
     <article>
       <Breadcrumb to="/saint-prayers" label="Prayers to the saints" />
-      <h1 className="mt-3 text-balance text-4xl text-cinnabar sm:text-5xl">Prayer to {saint.name.replace(/^Holy /, "the Holy ")}</h1>
+      <h1 className="mt-3 text-balance text-4xl text-rubric sm:text-5xl">Prayer to {saint.name.replace(/^Holy /, "the Holy ")}</h1>
       <p className="scripture-text mt-3 text-lg text-foreground/85">
         Asked for help {saint.needs.map((item) => item.note.replace(/\.$/, "").replace(/^For /, "for ")).join("; ")}.
       </p>

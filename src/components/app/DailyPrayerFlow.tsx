@@ -357,7 +357,7 @@ export function DailyPrayerFlow() {
                   src={tileArt(artFor(key))}
                   alt=""
                   loading="lazy"
-                  className="h-[72px] w-[54px] shrink-0 rounded-sm border border-[hsl(var(--icon-gold)/0.4)] object-cover object-top"
+                  className="h-[72px] w-[54px] shrink-0 icon-panel object-cover object-top"
                 />
                 <span className="min-w-0">
                   <span className="flex items-center gap-2 font-display text-lg">
@@ -681,7 +681,7 @@ export function DailyPrayerFlow() {
               </div>
               <div className="mx-auto w-full max-w-2xl px-5 py-6 sm:px-8 sm:py-10">
                 {intention ? <p className="rubric mb-2">For {intention.label}</p> : null}
-                <Dialog.Title ref={sessionTitleRef} tabIndex={-1} className="text-3xl text-cinnabar focus:outline-none sm:text-4xl">{current.title}</Dialog.Title>
+                <Dialog.Title ref={sessionTitleRef} tabIndex={-1} className="text-3xl text-rubric focus:outline-none sm:text-4xl">{current.title}</Dialog.Title>
                 {stepIndex === 0 && !intention ? (
                   <IntentionPicker compact names={names} intention={intention} setIntention={setIntention} text={intentionText} setText={setIntentionText} />
                 ) : null}

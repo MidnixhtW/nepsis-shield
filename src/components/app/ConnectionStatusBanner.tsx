@@ -49,7 +49,7 @@ export function ConnectionStatusBanner() {
         className={
           "pointer-events-auto flex max-w-md items-center gap-3 rounded-lg border px-4 py-3 text-sm font-medium shadow-lg " +
           (isOffline
-            ? "border-icon-gold/[0.58] bg-secondary text-accent"
+            ? "border-border bg-secondary text-accent"
             : "border-success/40 bg-card text-success")
         }
       >

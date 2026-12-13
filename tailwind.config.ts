@@ -80,10 +80,6 @@ export default {
         brass: "hsl(var(--brass))",
         field: "hsl(var(--field))",
         season: "hsl(var(--season))",
-        cinnabar: "hsl(var(--cinnabar))",
-        "icon-gold": "hsl(var(--icon-gold))",
-        "liturgical-warm": "hsl(var(--liturgical-warm))",
-        "byzantine-blue": "hsl(var(--byzantine-blue))",
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",
         ring: "hsl(var(--ring))",
@@ -139,16 +135,10 @@ export default {
           from: { opacity: "1", transform: "translateY(0)" },
           to: { opacity: "0", transform: "translateY(-4px)" },
         },
-        // A slow candle-like drift for the homepage glow.
-        drift: {
-          "0%, 100%": { transform: "translate3d(-50%, 0, 0) scale(1)", opacity: "0.55" },
-          "50%": { transform: "translate3d(-46%, 1.5rem, 0) scale(1.12)", opacity: "0.85" },
-        },
       },
       animation: {
         "accordion-down": "accordion-down 0.2s ease-out",
         "accordion-up": "accordion-up 0.2s ease-out",
-        drift: "drift 14s ease-in-out infinite",
       },
     },
   },

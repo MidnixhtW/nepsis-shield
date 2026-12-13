@@ -75,9 +75,9 @@ export function StationsGuide() {
 
             <div className="scripture-text mt-5 space-y-3 text-lg leading-relaxed">
               <p>
-                <span className="font-semibold text-cinnabar">V.</span> {STATIONS_VERSICLE}
+                <span className="font-semibold text-rubric">V.</span> {STATIONS_VERSICLE}
                 <br />
-                <span className="font-semibold text-cinnabar">R.</span> {STATIONS_RESPONSE}
+                <span className="font-semibold text-rubric">R.</span> {STATIONS_RESPONSE}
               </p>
               <p>{station.meditation}</p>
               <p className="text-foreground/85">{STATIONS_CLOSE}</p>

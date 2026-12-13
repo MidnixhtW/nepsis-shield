@@ -43,15 +43,6 @@
     --sidebar-accent-foreground: var(--foreground);
     --sidebar-border: var(--border);
     --sidebar-ring: var(--ring);
-
-    /* Legacy names read by existing classes (text-cinnabar, text-icon-gold, ...). Removed in step 7. */
-    --cinnabar: var(--rubric);
-    --icon-gold: var(--brass);
-    --liturgical-warm: var(--brass);
-    --byzantine-blue: var(--ring);
-    --season-solid: var(--primary);
-    --season-solid-foreground: var(--primary-foreground);
-    --season-glow: var(--season);
   }
 
   /* Night. .dark is added to every dark theme by ThemeClassSync after hydration; the explicit ids cover first paint.

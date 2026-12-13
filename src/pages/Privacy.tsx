@@ -494,7 +494,7 @@ export default function Privacy() {
             </AlertDescription>
           </Alert>
 
-          <Alert className="mt-3 rounded-lg border-icon-gold/[0.58] bg-secondary/[0.58] dark:bg-secondary/[0.58]">
+          <Alert className="mt-3">
             <Shield className="h-4 w-4" />
             <AlertTitle className="text-sm font-semibold">Backup reminder</AlertTitle>
             <AlertDescription className="mt-1 text-xs text-muted-foreground">

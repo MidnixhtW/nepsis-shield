@@ -1,5 +1,5 @@
 // Where today stands in the Church year and in the day itself, for the Pray now card and full-screen prayer.
-// The season colors match the Church Year theme (src/styles/themes/seasonal.css) but are used in every theme.
+// The season colors match the Church Year theme but are used in every theme.
 import { format } from "date-fns";
 import { currentSeason, type ChurchCalendar } from "@/lib/fastingSeasons";
 import { liturgicalSeason, type LiturgicalSeason } from "@/lib/liturgicalSeason";

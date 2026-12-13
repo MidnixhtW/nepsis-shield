@@ -113,7 +113,7 @@ export function RopeTrack({
     >
       {/* The cord, and the gold line a knot crosses to count. */}
       <div aria-hidden className="absolute inset-y-0 left-1/2 w-[3px] -translate-x-1/2 rounded-full bg-neutral-950" />
-      <div aria-hidden className="absolute inset-x-6 top-1/2 h-px bg-icon-gold/60" />
+      <div aria-hidden className="absolute inset-x-6 top-1/2 h-px bg-brass/60" />
       <div
         className="absolute inset-0"
         style={{
@@ -179,7 +179,7 @@ export function HoldToContinue({ onDone }: { onDone: () => void }) {
             cy="36"
             r="30"
             fill="none"
-            stroke="hsl(var(--icon-gold))"
+            stroke="hsl(var(--brass))"
             strokeWidth="3"
             strokeLinecap="round"
             strokeDasharray={circumference}
@@ -189,7 +189,7 @@ export function HoldToContinue({ onDone }: { onDone: () => void }) {
             }}
           />
         </svg>
-        <svg viewBox="0 0 24 24" className="h-8 w-8 text-icon-gold" fill="none" aria-hidden>
+        <svg viewBox="0 0 24 24" className="h-8 w-8 text-brass" fill="none" aria-hidden>
           <path d="M12 3v18M9 6h6M7 10h10M9 16l6 2" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
         </svg>
       </button>
