@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { ChevronLeft, ChevronRight, RotateCcw, Square, Volume2 } from "lucide-react";
+import { ChevronLeft, RotateCcw, Square, Volume2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Progress } from "@/components/ui/progress";
@@ -123,7 +123,7 @@ function WesternOffice({ steps, intro, endTitle, endLine, label }: OfficeProps) 
               <ChevronLeft aria-hidden className="mr-1 h-4 w-4" /> Back
             </Button>
             <Button type="button" className="h-12 flex-1 sm:flex-none sm:px-10" onClick={() => go(step + 1)}>
-              {step === steps.length - 1 ? "Finish" : "Next"} <ChevronRight aria-hidden className="ml-1 h-4 w-4" />
+              {step === steps.length - 1 ? "Finish" : "Next"}
             </Button>
           </div>
         ) : null}
