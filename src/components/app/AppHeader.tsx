@@ -233,7 +233,7 @@ export function AppHeader({ compact = false }: { compact?: boolean }) {
     if (secretTaps.current.length >= 7) {
       secretTaps.current = [];
       unlockPhilokaliaGuide();
-      toast.success("Philokalia Guide unlocked.");
+      toast.success("Philokalia Guide opened.");
       navigate("/philokalia");
     }
   }

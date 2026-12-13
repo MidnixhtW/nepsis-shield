@@ -121,7 +121,7 @@ const seasonText: Record<SeasonId, { name: string; summary: string; fastingNote:
   },
   "apostles-fast": {
     name: "Apostles' Fast",
-    summary: "A gentler fast that leads to the feast of the Holy Apostles Peter and Paul.",
+    summary: "A lighter fast that leads to the feast of the Holy Apostles Peter and Paul.",
     fastingNote: "A lighter fast; on many days fish is allowed. Ask your priest how your parish keeps it.",
   },
   "dormition-fast": {
