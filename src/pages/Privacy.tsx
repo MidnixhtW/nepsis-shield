@@ -26,7 +26,7 @@ import { downloadTextFile } from "@/lib/ics";
 import { toast } from "sonner";
 import { PassphraseMeter } from "@/components/app/PassphraseMeter";
 import { PageContainer } from "@/components/app/PageContainer";
-import { PremiumPageHeader } from "@/components/app/PremiumPageHeader";
+import { PageHead } from "@/components/app/PageHead";
 import { isStrongPassphrase, strongPassphraseMessage } from "@/lib/passphraseStrength";
 
 // Safe localStorage helpers
@@ -368,14 +368,11 @@ export default function Privacy() {
 
   return (
     <PageContainer>
-      <PremiumPageHeader
-        eyebrow="Privacy"
-        title="Your data stays in your hands"
-        description="Control what the app stores on this device, and move your local data with encrypted export and import."
-        icon={<Shield className="h-5 w-5" />}
-        actions={<Button asChild variant="outline" className="premium-action"><Link to="/today" state={LOOK_AROUND_STATE}>Back to app</Link></Button>}
+      <PageHead
+        title="Privacy and your data"
+        actions={<Button asChild variant="outline" size="sm"><Link to="/today" state={LOOK_AROUND_STATE}>Back to app</Link></Button>}
       />
-      <p className="mx-1 mt-3 text-sm leading-relaxed text-muted-foreground">
+      <p className="mx-1 text-sm leading-relaxed text-muted-foreground">
         <span className="font-semibold text-foreground">Independent project:</span> Nepsis Shield is not an official app of the Orthodox Church in America.
       </p>
 

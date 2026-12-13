@@ -11,7 +11,7 @@ import { searchLocalSaintLibrary, upsertDailySaints } from "@/lib/localSaintSear
 import { ocaSaintSearchUrl, patronNeeds } from "@/lib/patronSaints";
 import { toast } from "sonner";
 import { PageContainer } from "@/components/app/PageContainer";
-import { PremiumPageHeader } from "@/components/app/PremiumPageHeader";
+import { PageHead } from "@/components/app/PageHead";
 import { WesternSaintsCard } from "@/components/app/WesternSaintsCard";
 import { Link } from "react-router";
 
@@ -59,19 +59,16 @@ export default function Saints() {
 
   return (
     <PageContainer width="compact">
-      <PremiumPageHeader
-        eyebrow="Saints"
+      <PageHead
         title="Lives of the Saints"
-        description="Search by saint, need, or prayer, and keep the Church’s living witness close."
-        icon={<Search className="h-5 w-5" />}
         actions={
-          <Button asChild variant="outline" size="sm" className="premium-action">
+          <Button asChild variant="outline" size="sm">
             <a href="https://www.oca.org/saints/lives" target="_blank" rel="noopener noreferrer"><span className="sr-only"> (opens in a new tab) </span>OCA Lives <ExternalLink className="ml-2 h-4 w-4" /></a>
           </Button>
         }
       />
 
-      <div className="premium-card-stack mt-5">
+      <div className="premium-card-stack">
         <DailyContentStatus date={today} data={q.data} failed={q.isError} refreshing={q.isFetching} onRetry={retry} />
 
         <Card className="rounded-2xl border-primary/15 bg-card/90 p-4 shadow-sm sm:p-5">
@@ -89,7 +86,7 @@ export default function Saints() {
                   aria-label="Search saints by need, name, or prayer"
                   value={search}
                   onChange={(event) => setSearch(event.target.value)}
-                  placeholder="Search by need, name, or prayer…"
+                  placeholder="Search by saint, need or prayer"
                   className="h-11 rounded-xl bg-background/70"
                 />
                 {saintSearch ? (

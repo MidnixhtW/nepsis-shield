@@ -1,8 +1,9 @@
-import type { ComponentType, ReactNode } from "react";
+import type { ComponentType } from "react";
 import { ArrowLeft, ChevronRight } from "lucide-react";
 import { Link } from "react-router";
 import { Button } from "@/components/ui/button";
 import { FavoriteStar } from "@/components/app/FavoriteStar";
+import { PageHead } from "@/components/app/PageHead";
 
 export type LauncherTile = {
   /** In-app link the tile opens, such as /pray?tab=services. */
@@ -158,11 +159,6 @@ export function SectionBackBar({ backTo, backLabel, title, favoriteTo }: { backT
 }
 
 // A section's plain name at the top of its starting screen, the same word as its tab.
-export function LauncherIntro({ title, children }: { title: string; children?: ReactNode }) {
-  return (
-    <div className="px-1">
-      <h1 className="text-3xl sm:text-4xl">{title}</h1>
-      {children}
-    </div>
-  );
+export function LauncherIntro({ title }: { title: string }) {
+  return <PageHead title={title} className="mb-0 sm:mb-0" />;
 }

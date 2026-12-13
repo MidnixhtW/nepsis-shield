@@ -31,7 +31,8 @@ import { PrayerReminders } from "@/components/app/PrayerReminders";
 import { OtherReminders } from "@/components/app/OtherReminders";
 import { PatronSaintSettings } from "@/components/app/NameDay";
 import { ReaderVoiceSettings } from "@/components/app/ReaderVoiceSettings";
-import { PremiumPageHeader } from "@/components/app/PremiumPageHeader";
+import { PageHead } from "@/components/app/PageHead";
+import { ThemeToggle } from "@/components/app/ThemeToggle";
 import { TraditionPicker } from "@/components/app/TraditionPicker";
 import { getTradition, isEasternCatholic } from "@/lib/tradition";
 import type { CalendarMode, Jurisdiction, LanguagePref } from "@/lib/settings";
@@ -131,17 +132,9 @@ export default function Settings() {
 
   return (
     <PageContainer>
-      <PremiumPageHeader
-        eyebrow="Settings"
-        title="Shape your daily rhythm"
-        description="Your choices stay on this device."
-        icon={<SlidersHorizontal className="h-5 w-5" />}
-        actions={
-          <>
-            <Button asChild variant="outline" className="premium-action"><Link to="/today">Back to app</Link></Button>
-            <Button type="button" variant="outline" className="premium-action" onClick={reset}><RotateCcw className="mr-2 h-4 w-4" /> Reset</Button>
-          </>
-        }
+      <PageHead
+        title="Settings"
+        actions={<Button asChild variant="outline" size="sm"><Link to="/today">Back to app</Link></Button>}
       />
 
       <div className="premium-card-stack mt-5 lg:grid-cols-2">
@@ -242,6 +235,8 @@ export default function Settings() {
           </div>
           <Separator className="my-4" />
           <div className="grid gap-3">
+            {/* The theme picker used to sit in every page header; it lives here and in the menu. */}
+            <ThemeToggle variant="row" />
             <div className="flex items-center justify-between gap-3 rounded-2xl border border-border/60 bg-muted/20 px-4 py-3">
               <div>
                 <Label htmlFor="large-text" className="text-sm font-medium">Larger text</Label>
@@ -383,6 +378,11 @@ export default function Settings() {
             </AccordionContent>
           </AccordionItem>
         </Accordion>
+      </div>
+
+      <div className="mt-8 flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-border pt-5">
+        <Button type="button" variant="outline" onClick={reset}><RotateCcw className="h-4 w-4" /> Reset</Button>
+        <p className="text-sm text-muted-foreground">Settings are kept on this phone only.</p>
       </div>
     </PageContainer>
   );

@@ -9,6 +9,7 @@ import { useFavorites } from "@/lib/favorites";
 import { useRecentPlaces } from "@/lib/recentPlaces";
 import { CURRENT_VERSION } from "@/lib/releaseInfo";
 import { PolicyLinks } from "@/components/app/PolicyLinks";
+import { PageHead } from "@/components/app/PageHead";
 import { t } from "@/i18n";
 
 // One row style and one heading style for the whole screen, the same as the lists on Learn: a title in the book face,
@@ -58,9 +59,7 @@ export function MeHub() {
   return (
     <div className="mx-auto grid w-full max-w-3xl gap-8">
       {/* Settings has one home, the App list below; the header menu covers search and themes on every screen. */}
-      <div className="px-1">
-        <h1 className="text-3xl sm:text-4xl">{t("me.title")}</h1>
-      </div>
+      <PageHead title={t("me.title")} className="mb-0 sm:mb-0" />
 
       <PatronOpening />
 

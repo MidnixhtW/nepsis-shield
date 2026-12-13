@@ -37,7 +37,7 @@ import { cn } from "@/lib/utils";
 import { responderModeAccentClasses, responderModeLabels, useResponderMode, type ResponderMode } from "@/lib/responderMode";
 import { toast } from "sonner";
 import { PageContainer } from "@/components/app/PageContainer";
-import { PremiumPageHeader } from "@/components/app/PremiumPageHeader";
+import { PageHead } from "@/components/app/PageHead";
 
 type ManualEntry = {
   id: string;
@@ -217,20 +217,22 @@ export default function FieldManual() {
 
   return (
     <PageContainer width="wide">
-      <PremiumPageHeader
-        eyebrow="Life & service guide"
-        title="Orthodox Life & Service Guide"
-        description="Short prayers and checklists for ordinary life, families, military, first responders, public safety, medical teams and chaplains."
-        icon={<Crosshair className="h-5 w-5" />}
+      <PageHead
+        title="Life and Service Guide"
         actions={
           <>
-            <Button asChild variant="outline" className="premium-action"><Link to="/today" state={LOOK_AROUND_STATE}>Back to app</Link></Button>
-            <Button asChild className="rounded-2xl"><Link to="/pray?tab=prayers">Open prayer book</Link></Button>
+            <Button asChild variant="outline" size="sm"><Link to="/today" state={LOOK_AROUND_STATE}>Back to app</Link></Button>
+            <Button asChild variant="outline" size="sm"><Link to="/pray?tab=prayers">Open prayer book</Link></Button>
           </>
         }
       />
 
-      <div className="premium-card-stack mt-5">
+      <p className="mb-5 max-w-prose px-1 text-base leading-relaxed">
+        Short prayers and checklists for ordinary life, families, military, first responders, public safety, medical
+        teams and chaplains.
+      </p>
+
+      <div className="premium-card-stack">
         {/* Search first: someone under pressure should reach their card in two taps, not by scrolling. */}
         <Card className="ornate-card p-4 sm:p-5">
           <label htmlFor="manual-search" className="text-base font-semibold">What do you need right now?</label>

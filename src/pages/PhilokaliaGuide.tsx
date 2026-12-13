@@ -32,7 +32,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { lockPhilokaliaGuide } from "@/lib/philokaliaUnlock";
 import { toast } from "sonner";
 import { PageContainer } from "@/components/app/PageContainer";
-import { PremiumPageHeader } from "@/components/app/PremiumPageHeader";
+import { PageHead } from "@/components/app/PageHead";
 
 type Message = {
 
@@ -375,20 +375,17 @@ export default function PhilokaliaGuide() {
 
   return (
     <PageContainer width="wide">
-      <PremiumPageHeader
-        eyebrow="Hidden guide"
+      <PageHead
         title="Philokalia Guide"
-        description="A restrained Orthodox watchfulness guide with built-in source notes from OCA catechesis and canonical Orthodox resources."
-        icon={<Sprout className="h-5 w-5" />}
         actions={
           <>
-            <Button asChild variant="outline" className="premium-action"><Link to="/today"><Home className="mr-2 h-4 w-4" /> Today</Link></Button>
-            <Button type="button" variant="outline" className="premium-action" onClick={hideGuide}><Lock className="mr-2 h-4 w-4" /> Hide again</Button>
+            <Button asChild variant="outline" size="sm"><Link to="/today"><Home className="h-4 w-4" /> Today</Link></Button>
+            <Button type="button" variant="outline" size="sm" onClick={hideGuide}><Lock className="h-4 w-4" /> Hide again</Button>
           </>
         }
       />
 
-      <div className="mt-5 grid min-w-0 gap-4 lg:grid-cols-[minmax(0,1.45fr)_minmax(18rem,0.55fr)]">
+      <div className="grid min-w-0 gap-4 lg:grid-cols-[minmax(0,1.45fr)_minmax(18rem,0.55fr)]">
 
           <Tabs defaultValue="ask" className="min-w-0 w-full">
             <TabsList className="premium-tabs w-full">
