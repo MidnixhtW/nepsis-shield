@@ -57,7 +57,7 @@ export function BecomingOrthodox() {
     <div className="grid gap-4">
       <Card className="py-5 sm:py-6">
         <h2 className="text-2xl font-semibold tracking-tight">Where are you on the way?</h2>
-        <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+        <p className="mt-2 text-sm leading-relaxed text-foreground">
           Pick the step you are on. Parishes do things a little differently, so where your priest says something different, follow your priest. What you mark here stays on this device.
         </p>
         <ol className="mt-4 grid grid-cols-3 gap-2 sm:grid-cols-6" aria-label="Steps into the Church">
@@ -167,7 +167,7 @@ export function BecomingOrthodox() {
                 {GLOSSARY.map(([term, meaning]) => (
                   <div key={term}>
                     <dt className="text-sm font-semibold">{term}</dt>
-                    <dd className="text-sm leading-relaxed text-muted-foreground">{meaning}</dd>
+                    <dd className="text-sm leading-relaxed text-foreground">{meaning}</dd>
                   </div>
                 ))}
               </dl>

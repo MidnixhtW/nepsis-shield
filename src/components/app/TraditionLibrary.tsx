@@ -10,9 +10,9 @@ export function TraditionLibrary() {
   return (
     <div className="grid gap-4 px-1">
       <p className="text-base text-muted-foreground">{library.intro}</p>
-      <ul className="border-t border-border/80">
+      <ul className="divide-y divide-border/80">
         {library.links.map((link) => (
-          <li key={link.url} className="border-b border-border/80">
+          <li key={link.url}>
             <a href={link.url} target="_blank" rel="noopener noreferrer" className="flex min-h-14 items-center gap-3 py-3">
               <span className="min-w-0 flex-1">
                 <span className="block font-display text-lg">{link.label}</span>

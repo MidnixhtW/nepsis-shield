@@ -534,7 +534,7 @@ export function OrthodoxBible() {
           <div>
             <h3 className="text-base font-semibold tracking-tight">Privacy</h3>
             <p className="mt-1 text-sm text-muted-foreground">
-              If enabled, bookmarks and "last read" are stored locally.
+              If enabled, bookmarks and “last read” are stored locally.
             </p>
           </div>
           <ShieldAlert className="h-5 w-5 text-muted-foreground" />
@@ -743,13 +743,13 @@ export function OrthodoxBible() {
                       {browseSource === "bolls" ? "Source: bolls.life" : "Source: bible-api.com"}
                     </Badge>
                     {book?.deuterocanon ? (
-                      <Badge className="text-xs font-semibold text-primary">
+                      <Badge className="text-xs font-semibold text-foreground">
                         Orthodox book
                       </Badge>
                     ) : null}
                   </div>
                   <p className="mt-1 text-sm text-muted-foreground">
-                    Translation: "{browseQuery.data?.translation_id || translation}"
+                    Translation: “{browseQuery.data?.translation_id || translation}”
                   </p>
                 </div>
               </div>
@@ -859,7 +859,7 @@ export function OrthodoxBible() {
                     </Badge>
                   </div>
                   <p className="mt-1 text-sm text-muted-foreground">
-                    Text source translation: "{refQuery.data?.translation_id || base}"
+                    Text source translation: “{refQuery.data?.translation_id || base}”
                   </p>
                 </div>
 
@@ -980,7 +980,7 @@ export function OrthodoxBible() {
           </Button>
         </div>
         <p className="mt-3 text-sm text-muted-foreground">
-          Source: "https://www.oca.org/questions/scripture/canon-of-scripture"
+          Source: “https://www.oca.org/questions/scripture/canon-of-scripture”
         </p>
       </Card>
     </div>

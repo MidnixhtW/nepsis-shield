@@ -2,8 +2,9 @@ import * as React from "react";
 
 import { cn } from "@/lib/utils";
 
-// Reading content sits on the open page, set off by one rule above it, like a section in a printed book. Only a
-// `surface` card (something you operate) keeps a box. Never put a surface inside a surface.
+// Reading content sits on the open page, set off by space and type size, not by a rule. Hairlines belong only
+// between tappable rows in a list (`divide-y`). Only a `surface` card (something you operate) keeps a box.
+// Never put a surface inside a surface.
 const Card = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivElement> & { surface?: boolean }>(
   ({ className, surface = false, ...props }, ref) => (
     <div
@@ -12,7 +13,7 @@ const Card = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivElemen
       className={cn(
         surface
           ? "rounded-lg border border-border bg-card p-4 text-card-foreground sm:p-5"
-          : "border-t border-border pt-5 text-foreground",
+          : "pt-2 text-foreground",
         className,
       )}
       {...props}

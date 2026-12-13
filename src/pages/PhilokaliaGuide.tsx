@@ -211,7 +211,7 @@ function CalmNote({ title, body }: { title: string; body: string }) {
   return (
     <div className="rounded-lg border border-border/60 bg-background/55 p-4">
       <p className="font-semibold text-foreground">{title}</p>
-      <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{body}</p>
+      <p className="mt-1 text-sm leading-relaxed text-foreground">{body}</p>
     </div>
   );
 }
@@ -237,7 +237,7 @@ function PatronDetail({ patron, today }: { patron: MyPatron; today: Date }) {
         href={ocaLivesUrl(nextFeast(patron, today))}
         target="_blank"
         rel="noopener noreferrer"
-        className="inline-flex w-fit items-center gap-1.5 text-xs font-semibold text-primary underline-offset-2 hover:underline"
+        className="inline-flex w-fit items-center gap-1.5 text-xs font-semibold text-foreground underline decoration-border underline-offset-[3px] hover:decoration-foreground"
       >
         His life and hymns on his feast (OCA) <ExternalLink className="h-3.5 w-3.5" />
       </a>
@@ -420,7 +420,7 @@ export default function PhilokaliaGuide() {
                     <Textarea
                       value={input}
                       onChange={(event) => setInput(event.target.value)}
-                      placeholder="Ask about prayer, catechism, OCA sources, fasting, confession, parish life, or mercy..."
+                      placeholder="Ask about prayer, catechism, OCA sources, fasting, confession, parish life, or mercy…"
                       className="min-h-28 rounded-lg border-border/60 bg-background/70 text-foreground placeholder:text-muted-foreground"
                     />
                     <div className="flex flex-wrap gap-2">
@@ -491,7 +491,7 @@ export default function PhilokaliaGuide() {
             <TabsContent value="sources" className="mt-4">
               <SectionCard title="Source-based Orthodox learning" icon={<BookOpen className="h-4 w-4" />}>
                 <div className="grid gap-3">
-                  <p className="text-sm leading-relaxed text-muted-foreground">
+                  <p className="text-sm leading-relaxed text-foreground">
                     Start with OCA catechesis, OCA Questions & Answers, OCA Prayers, and OCA Daily Readings. Compare introductory resources from canonical Orthodox jurisdictions, and bring important questions to your priest.
                   </p>
                   {sources.map((source) => (
@@ -544,7 +544,7 @@ export default function PhilokaliaGuide() {
             </SectionCard>
 
             <SectionCard title="Pastoral guardrail" icon={<HeartHandshake className="h-4 w-4" />}>
-              <p className="text-sm leading-relaxed text-muted-foreground">
+              <p className="text-sm leading-relaxed text-foreground">
                 This page is a study and watchfulness aid. It does not replace confession, parish life, pastoral counsel, emergency help, or clinical care.
               </p>
             </SectionCard>

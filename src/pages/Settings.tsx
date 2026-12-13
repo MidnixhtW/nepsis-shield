@@ -14,7 +14,6 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Label } from "@/components/ui/label";
-import { Separator } from "@/components/ui/separator";
 import {
   Select,
   SelectContent,
@@ -133,13 +132,14 @@ export default function Settings() {
         actions={<Button asChild variant="outline" size="sm"><Link to="/today">Back to app</Link></Button>}
       />
 
-      <div className="grid gap-4 mt-5 lg:grid-cols-2">
+      {/* Sections are told apart by space and their headings, not by rules. */}
+      <div className="mt-5 grid gap-x-8 gap-y-10 lg:grid-cols-2">
 
         <PrayerReminders />
         <OtherReminders />
 
         <Card id="role" className="scroll-mt-24 py-5">
-          <div className="flex items-start justify-between gap-3">
+          <div className="mb-4 flex items-start justify-between gap-3">
             <div className="min-w-0 break-words">
               <h2 className="text-base font-semibold tracking-tight">Your role</h2>
               <p id="role-help" className="mt-1 text-sm text-muted-foreground">
@@ -149,7 +149,6 @@ export default function Settings() {
             </div>
             <SlidersHorizontal className="h-5 w-5 shrink-0 text-muted-foreground" />
           </div>
-          <Separator className="my-4" />
           <div className="grid gap-2">
             <Label htmlFor="responder-mode" className="text-sm font-medium text-foreground">
               Default role
@@ -168,7 +167,7 @@ export default function Settings() {
         </Card>
 
         <Card className="py-5">
-          <div className="flex items-start justify-between gap-3">
+          <div className="mb-4 flex items-start justify-between gap-3">
             <div>
               <h2 className="text-base font-semibold tracking-tight">How you pray</h2>
               <p className="mt-1 text-sm text-muted-foreground">Sets the prayers, fasting notes and church links. Your exact jurisdiction is under Advanced.</p>
@@ -181,14 +180,13 @@ export default function Settings() {
         </Card>
 
         <Card className="py-5">
-          <div className="flex items-start justify-between gap-3">
+          <div className="mb-4 flex items-start justify-between gap-3">
             <div>
               <h2 className="text-base font-semibold tracking-tight">Calendar</h2>
               <p id="calendar-mode-help" className="mt-1 text-sm text-muted-foreground">Keep the calendar your parish keeps. If you are not sure, ask.</p>
             </div>
             <CalendarDays className="h-5 w-5 text-muted-foreground" />
           </div>
-          <Separator className="my-4" />
           <div className="grid gap-2">
             <Label htmlFor="calendar-mode" className="text-sm font-medium text-foreground">Mode</Label>
             <Select value={settings.calendarMode} onValueChange={saveCalendarMode}>
@@ -220,47 +218,48 @@ export default function Settings() {
         <ReaderVoiceSettings />
 
         <Card className="py-5">
-          <div className="flex items-start justify-between gap-3">
+          <div className="mb-4 flex items-start justify-between gap-3">
             <div>
               <h2 className="text-base font-semibold tracking-tight">Accessibility</h2>
             </div>
             <Eye className="h-5 w-5 text-muted-foreground" />
           </div>
-          <Separator className="my-4" />
           <div className="grid gap-3">
             {/* The theme picker used to sit in every page header; it lives here and in the menu. */}
             <ThemeToggle variant="row" />
-            <div className="flex items-center justify-between gap-3 rounded-lg border border-border/60 bg-muted/20 px-4 py-3">
-              <div>
-                <Label htmlFor="large-text" className="text-sm font-medium">Larger text</Label>
-                <p className="text-sm text-muted-foreground">Increases the base reading size.</p>
-              </div>
-              <Switch id="large-text" checked={settings.accessibility.largeText} onCheckedChange={(checked) => updateSettings({ accessibility: { largeText: checked } })} />
-            </div>
-            <div className="flex items-center justify-between gap-3 rounded-lg border border-border/60 bg-muted/20 px-4 py-3">
-              <div>
-                <Label htmlFor="high-contrast" className="text-sm font-medium">High contrast</Label>
-                <p className="text-sm text-muted-foreground">Strengthens text and border contrast.</p>
-              </div>
-              <Switch id="high-contrast" checked={settings.accessibility.highContrast} onCheckedChange={(checked) => updateSettings({ accessibility: { highContrast: checked } })} />
-            </div>
-            <div className="flex items-center justify-between gap-3 rounded-lg border border-border/60 bg-muted/20 px-4 py-3">
-              <div>
-                <Label htmlFor="reduce-motion" className="text-sm font-medium">Reduce motion</Label>
-                <p className="text-sm text-muted-foreground">Minimizes animations and transitions.</p>
-              </div>
-              <Switch id="reduce-motion" checked={settings.accessibility.reduceMotion} onCheckedChange={(checked) => updateSettings({ accessibility: { reduceMotion: checked } })} />
-            </div>
+            {/* Switch rows are a grouped list: a hairline between rows, none around them. */}
+            <ul className="divide-y divide-border">
+              <li className="flex min-h-11 items-center justify-between gap-3 px-1 py-3">
+                <div>
+                  <Label htmlFor="large-text" className="text-sm font-medium">Larger text</Label>
+                  <p className="text-sm text-muted-foreground">Increases the base reading size.</p>
+                </div>
+                <Switch id="large-text" checked={settings.accessibility.largeText} onCheckedChange={(checked) => updateSettings({ accessibility: { largeText: checked } })} />
+              </li>
+              <li className="flex min-h-11 items-center justify-between gap-3 px-1 py-3">
+                <div>
+                  <Label htmlFor="high-contrast" className="text-sm font-medium">High contrast</Label>
+                  <p className="text-sm text-muted-foreground">Strengthens text and border contrast.</p>
+                </div>
+                <Switch id="high-contrast" checked={settings.accessibility.highContrast} onCheckedChange={(checked) => updateSettings({ accessibility: { highContrast: checked } })} />
+              </li>
+              <li className="flex min-h-11 items-center justify-between gap-3 px-1 py-3">
+                <div>
+                  <Label htmlFor="reduce-motion" className="text-sm font-medium">Reduce motion</Label>
+                  <p className="text-sm text-muted-foreground">Minimizes animations and transitions.</p>
+                </div>
+                <Switch id="reduce-motion" checked={settings.accessibility.reduceMotion} onCheckedChange={(checked) => updateSettings({ accessibility: { reduceMotion: checked } })} />
+              </li>
+            </ul>
           </div>
         </Card>
 
         <Card className="py-5">
-          <div className="flex items-start justify-between gap-3">
+          <div className="mb-4 flex items-start justify-between gap-3">
             <div>
               <h2 className="text-base font-semibold tracking-tight">Today screen</h2>
             </div>
           </div>
-          <Separator className="my-4" />
           <div className="rounded-lg border border-border/60 bg-muted/20 px-4 py-3">
             <div className="flex items-center justify-between gap-3">
               <div>
@@ -285,7 +284,7 @@ export default function Settings() {
             <AccordionContent>
               <div className="grid gap-4 pb-2 lg:grid-cols-2">
               <Card className="py-5">
-                <div className="flex items-start justify-between gap-3">
+                <div className="mb-4 flex items-start justify-between gap-3">
                   <div>
                     <h2 className="text-base font-semibold tracking-tight">Works with no signal</h2>
                     <p id="offline-help" className="mt-1 text-sm text-muted-foreground">
@@ -294,10 +293,9 @@ export default function Settings() {
                   </div>
                   <MonitorSmartphone className="h-5 w-5 text-muted-foreground" />
                 </div>
-                <Separator className="my-4" />
                 <div className="rounded-lg border border-border/60 bg-muted/20 px-4 py-3">
                   <div className="flex items-start gap-3">
-                    <CheckCircle2 className={cn("mt-0.5 h-4 w-4", offlineReady ? "text-primary" : "text-muted-foreground")} />
+                    <CheckCircle2 className={cn("mt-0.5 h-4 w-4", offlineReady ? "text-foreground" : "text-muted-foreground")} />
                     <div>
                       <p className="text-sm font-medium">{offlineReady ? "Ready offline" : "Not ready offline yet"}</p>
                       <p className="mt-1 text-sm text-muted-foreground">
@@ -312,14 +310,13 @@ export default function Settings() {
               </Card>
 
               <Card className="py-5">
-                <div className="flex items-start justify-between gap-3">
+                <div className="mb-4 flex items-start justify-between gap-3">
                   <div>
                     <h2 className="text-base font-semibold tracking-tight">Jurisdiction</h2>
                     <p id="jurisdiction-help" className="mt-1 text-sm text-muted-foreground">Changes which church websites and parish finders the app links to. Melkite and most Byzantine Catholic parishes in the U.S. keep the New Calendar, so leave the calendar above on New unless your parish says otherwise.</p>
                   </div>
                   <Church className="h-5 w-5 text-muted-foreground" />
                 </div>
-                <Separator className="my-4" />
                 <div className="grid gap-2">
                   <Label htmlFor="jurisdiction" className="text-sm font-medium text-foreground">Preferred</Label>
                   <Select value={settings.jurisdiction} onValueChange={saveJurisdiction}>
@@ -339,14 +336,13 @@ export default function Settings() {
               </Card>
 
               <Card className="py-5">
-                <div className="flex items-start justify-between gap-3">
+                <div className="mb-4 flex items-start justify-between gap-3">
                   <div>
                     <h2 className="text-base font-semibold tracking-tight">Preferred content language</h2>
                     <p id="language-help" className="mt-1 text-sm text-muted-foreground">Links to outside content in this language when it exists. The app itself stays in English.</p>
                   </div>
                   <Globe className="h-5 w-5 text-muted-foreground" />
                 </div>
-                <Separator className="my-4" />
                 <div className="grid gap-2">
                   <Label htmlFor="language" className="text-sm font-medium text-foreground">Preferred</Label>
                   <Select value={settings.language} onValueChange={saveLanguage}>

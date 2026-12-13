@@ -65,7 +65,7 @@ export function GroundResetPanel({ onExit, inDialog = false }: { onExit: () => v
             60-second reset, step {stepIndex + 1} of {steps.length}
           </p>
         </div>
-        <Description className="pt-3 text-sm leading-relaxed text-muted-foreground">
+        <Description className="pt-3 text-sm leading-relaxed text-foreground">
           If you are in immediate danger, follow emergency procedures first. This reset is for regaining calm when you are safe enough to pause.
         </Description>
       </div>
@@ -152,7 +152,7 @@ export function GroundMeNow() {
       <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
         <div className="min-w-0 break-words">
           <h2 className="font-display text-xl">Ground me now</h2>
-          <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
+          <p className="mt-1 text-sm leading-relaxed text-foreground">
             {groundingLines[mode]}
           </p>
         </div>

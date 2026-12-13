@@ -19,7 +19,7 @@ export function VerseFathers({ book, chapter, verse }: { book?: string; chapter?
         aria-expanded={open}
         aria-controls={panelId}
         onClick={() => setOpen((value) => !value)}
-        className="ml-1 inline-flex min-h-11 items-center gap-1 rounded-lg px-2 align-middle font-sans text-xs font-semibold text-primary underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring decoration-1 hover:decoration-2"
+        className="ml-1 inline-flex min-h-11 items-center gap-1 rounded-lg px-2 align-middle font-sans text-xs font-semibold text-foreground underline decoration-border underline-offset-[3px] hover:decoration-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
       >
         <ScrollText aria-hidden className="h-3.5 w-3.5" />
         Fathers ({quotes.length})

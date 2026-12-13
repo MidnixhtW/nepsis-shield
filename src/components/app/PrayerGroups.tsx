@@ -69,7 +69,7 @@ async function shareInvite(group: { id: string; name: string }) {
 
 function PrivacyNote() {
   return (
-    <p className="flex items-start gap-2 text-sm leading-relaxed text-muted-foreground">
+    <p className="flex items-start gap-2 text-sm leading-relaxed text-foreground">
       <Lock aria-hidden className="mt-0.5 h-3.5 w-3.5 shrink-0" />
       <span>
         Anyone with a group's link can join it and read it. Our server keeps the group's name, the requests you add, and the days you mark prayer, each with the first name you choose. Requests are deleted after 30 days, and a group left unused for 90 days is deleted.{" "}
@@ -84,7 +84,7 @@ function ConsentCheck({ id, checked, onChange }: { id: string; checked: boolean;
   return (
     <div className="flex items-start gap-3 sm:col-span-2">
       <Checkbox id={id} checked={checked} onCheckedChange={(value) => onChange(value === true)} className="mt-0.5 h-5 w-5" required />
-      <Label htmlFor={id} className="text-sm font-normal leading-relaxed text-muted-foreground">
+      <Label htmlFor={id} className="text-sm font-normal leading-relaxed text-foreground">
         I agree that the group's name, my first name, and the requests and prayer marks I add are kept on the Nepsis Shield server and shown to
         anyone with the group's link, as the{" "}
         <Link to="/privacy-policy" className="font-semibold text-foreground underline underline-offset-2">Privacy Policy</Link> explains. I am 13 or
@@ -119,7 +119,7 @@ export function PrayerGroups() {
   return (
     <div className="grid gap-4">
       <Card className="py-5 sm:py-6">
-        <p className="text-sm leading-relaxed text-muted-foreground">
+        <p className="text-sm leading-relaxed text-foreground">
           Make a small group for your family, parish, unit or friends. Share prayer requests, and see who has prayed today. There are no accounts and no feed.
         </p>
       </Card>
@@ -210,7 +210,7 @@ function JoinGroup({ id, onJoined, onCancel }: { id: string; onJoined: (id: stri
     <Card className="grid gap-4 py-5 sm:py-6">
       <div>
         <h2 className="text-2xl font-semibold tracking-tight">Join a prayer group</h2>
-        <p className="mt-2 text-sm leading-relaxed text-muted-foreground">Someone invited you to pray with them. Choose the first name the group will see.</p>
+        <p className="mt-2 text-sm leading-relaxed text-foreground">Someone invited you to pray with them. Choose the first name the group will see.</p>
       </div>
       <form className="grid gap-3" onSubmit={(event) => void submit(event)}>
         <div className="grid gap-1.5">
@@ -312,7 +312,7 @@ function GroupDetail({ group, onBack }: { group: SavedGroup; onBack: () => void 
             </p>
           </div>
         ) : !problem ? (
-          <p className="mt-3 text-sm text-muted-foreground" role="status">Opening the group...</p>
+          <p className="mt-3 text-sm text-muted-foreground" role="status">Opening the group…</p>
         ) : null}
       </Card>
 

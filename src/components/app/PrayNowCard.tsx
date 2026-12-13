@@ -70,7 +70,7 @@ export function PrayNowCard() {
           ) : western ? null : (
             <p className="mt-1 text-sm text-muted-foreground">
               {MODE_NAMES[mode]}, {lengthFor(time, mode).replace(/^About/, "about").replace(/\.$/, "")}.{" "}
-              <Link to="/pray?tab=daily" className="inline-flex min-h-11 items-center font-semibold text-primary underline-offset-2 underline decoration-1 hover:decoration-2">
+              <Link to="/pray?tab=daily" className="inline-flex min-h-11 items-center font-semibold text-foreground underline decoration-border underline-offset-[3px] hover:decoration-foreground">
                 Change length
               </Link>
             </p>
@@ -85,7 +85,7 @@ export function PrayNowCard() {
       </div>
       <DayTimeline />
       {favorites.length ? (
-        <nav aria-label="Favorites" className="mt-4 flex flex-wrap gap-2 border-t border-border/50 pt-4">
+        <nav aria-label="Favorites" className="mt-6 flex flex-wrap gap-2">
           {favorites.slice(0, 6).map((favorite) => (
             <Link
               key={favorite.to}

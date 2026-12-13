@@ -186,7 +186,7 @@ export function DutyModeCard({ onOpenFieldManual }: { onOpenFieldManual?: () => 
       <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,22rem),1fr))] items-start gap-6">
         <div>
           <h2 className="font-display text-2xl">Life and service modes</h2>
-          <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+          <p className="mt-2 text-sm leading-relaxed text-foreground">
             Prayer, focus and reset language for ordinary life, public safety and service work.
           </p>
 

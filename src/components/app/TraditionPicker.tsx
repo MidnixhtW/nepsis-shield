@@ -13,11 +13,11 @@ export function TraditionPicker({ onChosen, quiet = false }: { onChosen?: (tradi
   const { settings, updateSettings } = useSettings();
   const current = traditionChosen(settings) ? getTradition(settings) : null;
   return (
-    <div role="radiogroup" aria-label="How do you pray?" className="border-t border-border/80">
+    <div role="radiogroup" aria-label="How do you pray?" className="divide-y divide-border/80">
       {TRADITION_OPTIONS.map((option) => {
         const selected = current === option.id;
         return (
-          <div key={option.id} className="border-b border-border/80">
+          <div key={option.id}>
             <button
               type="button"
               role="radio"

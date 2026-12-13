@@ -62,8 +62,8 @@ export function NovenaTracker() {
     <div className="grid gap-4">
       <Card className="py-5">
         <div className="flex items-start gap-3">
-          <Info aria-hidden className="mt-0.5 h-5 w-5 shrink-0 text-primary" />
-          <p className="text-sm leading-relaxed text-muted-foreground">
+          <Info aria-hidden className="mt-0.5 h-5 w-5 shrink-0 text-muted-foreground" />
+          <p className="text-sm leading-relaxed text-foreground">
             <span className="font-semibold text-foreground">A novena</span> is nine days of prayer for one intention, a
             Western custom after the nine days the apostles prayed before Pentecost. Pray any prayer you choose: a saint&rsquo;s
             troparion, an akathist, the Rosary. Missed a day? It just waits for you. Kept only on this device.

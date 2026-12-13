@@ -213,7 +213,7 @@ function KeepingTogether({ season }: { season: SeasonInstance }) {
         : `Be the first to keep the ${season.name} together.`;
 
   return (
-    <div className="mt-3 border-t border-border pt-3">
+    <div className="mt-4">
       <div className="flex flex-wrap items-center gap-2">
         <Users aria-hidden className="h-4 w-4 shrink-0 text-accent" />
         <p role="status" className="min-w-0 flex-1 text-sm">{line}</p>
@@ -279,7 +279,7 @@ function readStore(): JourneyStore {
 function DayBody({ day }: { day: JourneyDay }) {
   return (
     <div className="grid gap-4">
-      <p className="text-sm leading-relaxed text-muted-foreground">{day.theme}</p>
+      <p className="text-sm leading-relaxed text-foreground">{day.theme}</p>
       {day.prayer ? (
         <figure className="rounded-lg border border-border/60 bg-background/45 p-4">
           <blockquote className="scripture-text text-[1.05rem] text-foreground/95">{day.prayer.text}</blockquote>
@@ -291,7 +291,7 @@ function DayBody({ day }: { day: JourneyDay }) {
         <p className="mt-1 text-sm leading-relaxed text-foreground/90">{day.practice}</p>
       </div>
       {day.link?.href.startsWith("/") ? (
-        <Link to={day.link.href} className="inline-flex w-fit items-center gap-1.5 text-sm font-semibold text-primary underline-offset-2 underline decoration-1 hover:decoration-2">
+        <Link to={day.link.href} className="inline-flex w-fit items-center gap-1.5 text-sm font-semibold text-foreground underline decoration-border underline-offset-[3px] hover:decoration-foreground">
           {day.link.label}
         </Link>
       ) : day.link ? (
@@ -299,7 +299,7 @@ function DayBody({ day }: { day: JourneyDay }) {
           href={day.link.href}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex w-fit items-center gap-1.5 text-sm font-semibold text-primary underline-offset-2 underline decoration-1 hover:decoration-2"
+          className="inline-flex w-fit items-center gap-1.5 text-sm font-semibold text-foreground underline decoration-border underline-offset-[3px] hover:decoration-foreground"
         >
           {day.link.label} <ExternalLink aria-hidden className="h-3.5 w-3.5" />
           <span className="sr-only"> (opens in a new tab)</span>
@@ -378,7 +378,7 @@ export function SeasonJourneyCard({ today, calendar }: { today: Date; calendar: 
     }
 
     return (
-      <section className="border-t border-border/60 px-1 py-7" aria-labelledby="season-journey-title">
+      <section className="px-1 py-7" aria-labelledby="season-journey-title">
         <h2 id="season-journey-title" className="text-2xl sm:text-3xl">{day.title}</h2>
         {bodyOpen ? (
           <div id="season-day-body" className="mt-4">
@@ -391,7 +391,7 @@ export function SeasonJourneyCard({ today, calendar }: { today: Date; calendar: 
             aria-expanded={false}
             aria-controls="season-day-body"
             onClick={() => setBodyOpen(true)}
-            className="mt-2 inline-flex min-h-11 items-center gap-1 rounded-md text-sm font-semibold text-primary underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring decoration-1 hover:decoration-2"
+            className="mt-2 inline-flex min-h-11 items-center gap-1 rounded-md text-sm font-semibold text-foreground underline decoration-border underline-offset-[3px] hover:decoration-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           >
             Today&rsquo;s verse and practice <ChevronDown aria-hidden className="h-4 w-4" />
           </button>
@@ -410,7 +410,7 @@ export function SeasonJourneyCard({ today, calendar }: { today: Date; calendar: 
           {keptToday ? <span className="text-sm text-muted-foreground">Glory to God.</span> : null}
         </div>
 
-        <p className="mt-4 flex items-start gap-2 text-sm leading-relaxed text-muted-foreground">
+        <p className="mt-4 flex items-start gap-2 text-sm leading-relaxed text-foreground">
           <Leaf className="mt-1 h-3.5 w-3.5 shrink-0" /> {season.fastingNote}
         </p>
 
@@ -420,13 +420,13 @@ export function SeasonJourneyCard({ today, calendar }: { today: Date; calendar: 
           type="button"
           aria-expanded={showAll}
           onClick={() => setShowAll((open) => !open)}
-          className="mt-4 inline-flex min-h-11 items-center gap-1 rounded-md text-sm font-semibold text-primary underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring decoration-1 hover:decoration-2"
+          className="mt-4 inline-flex min-h-11 items-center gap-1 rounded-md text-sm font-semibold text-foreground underline decoration-border underline-offset-[3px] hover:decoration-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
         >
           See every day <ChevronDown className={cn("h-4 w-4 transition-transform", showAll && "rotate-180")} />
         </button>
         {showAll ? (
           <>
-            <Link to={`/fasts/${season.id}`} className="mt-1 inline-flex min-h-11 items-center text-sm font-semibold text-primary underline-offset-2 underline decoration-1 hover:decoration-2">
+            <Link to={`/fasts/${season.id}`} className="mt-1 inline-flex min-h-11 items-center text-sm font-semibold text-foreground underline decoration-border underline-offset-[3px] hover:decoration-foreground">
               About the {season.name}: dates and how it is kept
             </Link>
             <JourneyList season={season} calendar={calendar} todayIndex={index} kept={kept} />
@@ -453,13 +453,13 @@ export function SeasonJourneyCard({ today, calendar }: { today: Date; calendar: 
           {season.name} begins {format(season.start, "EEEE, MMMM d")}
         </h2>
         <p className="mt-1 text-sm text-muted-foreground">Coming up, {daysUntil === 1 ? "tomorrow" : `in ${daysUntil} days`}</p>
-        <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{season.summary}</p>
+        <p className="mt-2 text-sm leading-relaxed text-foreground">{season.summary}</p>
         <div className="mt-3 flex flex-wrap items-center justify-between gap-3">
           <button
             type="button"
             aria-expanded={showAll}
             onClick={() => setShowAll((open) => !open)}
-            className="inline-flex items-center gap-1 rounded-md text-sm font-semibold text-primary underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring decoration-1 hover:decoration-2"
+            className="inline-flex items-center gap-1 rounded-md text-sm font-semibold text-foreground underline decoration-border underline-offset-[3px] hover:decoration-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           >
             Preview the days <ChevronDown className={cn("h-4 w-4 transition-transform", showAll && "rotate-180")} />
           </button>

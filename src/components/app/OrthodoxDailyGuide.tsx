@@ -137,7 +137,7 @@ export function OrthodoxDailyGuide() {
           </div>
           <div className="rounded-lg border border-border/60 bg-muted/20 p-4">
             <h3 className="text-base font-semibold text-foreground">Day</h3>
-            <p className="mt-1 text-sm">Keep attention: "Lord Jesus Christ, Son of God, have mercy on me, a sinner," small mercy.</p>
+            <p className="mt-1 text-sm">Keep attention: “Lord Jesus Christ, Son of God, have mercy on me, a sinner,” small mercy.</p>
           </div>
           <div className="rounded-lg border border-border/60 bg-muted/20 p-4">
             <h3 className="text-base font-semibold text-foreground">Meals</h3>
@@ -170,7 +170,7 @@ export function OrthodoxDailyGuide() {
               <AccordionItem key={t.key} value={t.key} className="border-none">
                 <AccordionTrigger className="rounded-lg border border-border/60 bg-muted/20 px-4 text-left hover:no-underline">
                   <span className="inline-flex items-center gap-2">
-                    <Icon className="h-4 w-4 text-primary" /> {t.title}
+                    <Icon className="h-4 w-4 text-muted-foreground" /> {t.title}
                   </span>
                 </AccordionTrigger>
                 <AccordionContent className="pt-3">
@@ -191,7 +191,7 @@ export function OrthodoxDailyGuide() {
                       </a>
                     </Button>
                     <p className="break-words text-sm text-muted-foreground">
-                      Source: "{t.sourceUrl}"
+                      Source: “{t.sourceUrl}”
                     </p>
                   </div>
                 </AccordionContent>
@@ -202,7 +202,7 @@ export function OrthodoxDailyGuide() {
           <AccordionItem value="catechism" className="mt-3 border-none">
             <AccordionTrigger className="rounded-lg border border-border/60 bg-muted/20 px-4 text-left hover:no-underline">
               <span className="inline-flex items-center gap-2">
-                <ScrollText className="h-4 w-4 text-primary" /> Catechism (PDF)
+                <ScrollText className="h-4 w-4 text-muted-foreground" /> Catechism (PDF)
               </span>
             </AccordionTrigger>
             <AccordionContent className="pt-3">
@@ -220,7 +220,7 @@ export function OrthodoxDailyGuide() {
                   </a>
                 </Button>
                 <p className="break-words text-sm text-muted-foreground">
-                  Source: "https://www.oca.org/cdn/PDFs/2023-0609-EOCB.pdf"
+                  Source: “https://www.oca.org/cdn/PDFs/2023-0609-EOCB.pdf”
                 </p>
               </div>
             </AccordionContent>

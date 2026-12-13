@@ -115,7 +115,7 @@ export function OrthodoxAudioLibrary() {
           <div className="mt-5 grid gap-5 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end">
             <div>
               <h2 className="text-3xl font-semibold tracking-tight sm:text-4xl">Orthodox audio for the whole day</h2>
-              <p className="mt-3 max-w-3xl text-sm leading-relaxed text-muted-foreground">
+              <p className="mt-3 max-w-3xl text-sm leading-relaxed text-foreground">
                 Listen to the morning, evening and night prayers read aloud, with the words on screen, or to Ancient Faith Radio live: chant and hymns day and night, or talks. Add a quiet ambient sound and a sleep timer.
               </p>
             </div>
@@ -142,7 +142,7 @@ export function OrthodoxAudioLibrary() {
 
               <div>
                 <h3 className="text-base font-semibold tracking-tight">{shelf.title}</h3>
-                <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{shelf.description}</p>
+                <p className="mt-1 text-sm leading-relaxed text-foreground">{shelf.description}</p>
               </div>
             </div>
 
@@ -186,7 +186,7 @@ export function OrthodoxAudioLibrary() {
       <Card className="py-5">
         <div className="flex items-start gap-3">
           <Moon className="mt-0.5 h-5 w-5 text-muted-foreground" />
-          <p className="text-sm leading-relaxed text-muted-foreground">
+          <p className="text-sm leading-relaxed text-foreground">
             Sleep practice: play one quiet hymn or Psalm, then stop audio and pray the Jesus Prayer slowly until sleep comes.
           </p>
         </div>

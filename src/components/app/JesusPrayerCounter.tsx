@@ -395,7 +395,7 @@ export function JesusPrayerCounter() {
                     href="https://www.oca.org/orthodoxy/the-orthodox-faith/spirituality/prayer-fasting-and-almsgiving/the-jesus-prayer"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex min-h-11 items-center text-sm text-primary underline underline-offset-4 decoration-1 hover:decoration-2"
+                    className="inline-flex min-h-11 items-center text-sm text-foreground underline decoration-border underline-offset-[3px] hover:decoration-foreground"
                   >
                     About the Jesus Prayer<span className="sr-only"> (opens in a new tab)</span>
                   </a>

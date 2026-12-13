@@ -29,7 +29,7 @@ export function PatronOpening() {
 
   if (!patron) {
     return (
-      <p className="scripture-text px-1 text-lg text-muted-foreground">
+      <p className="scripture-text px-1 text-lg text-foreground">
         Glory to God for all things.{" "}
         <Link to="/settings" className="inline-flex min-h-11 items-center text-foreground underline underline-offset-4">
           Choose your patron saint

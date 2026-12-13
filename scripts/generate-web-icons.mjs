@@ -78,7 +78,8 @@ pngs.forEach((png, i) => {
 await writeFile(path.join(publicDir, "favicon.ico"), Buffer.concat([header, ...pngs]));
 console.log("favicon.ico");
 
-// Link preview: olive ground, brass mark on the left, the wordmark on the right with its N rubricated.
+// Link preview: olive ground, brass mark on the left, the wordmark on the right in one colour (no rubricated N:
+// a red initial belongs at the start of a prayer, not in a logo).
 await page.setViewportSize({ width: 1200, height: 630 });
 await page.setContent(`<!doctype html>
   <style>
@@ -88,12 +89,11 @@ await page.setContent(`<!doctype html>
     body{display:flex;align-items:center;gap:72px;padding:0 96px;box-sizing:border-box;background:#262A1D;color:#E4DED3}
     img{width:320px;height:320px;flex:none}
     h1{margin:0 0 20px;font:600 96px/1 "Alegreya",serif;letter-spacing:0.005em}
-    h1 span{color:#E07767}
     p{margin:0;max-width:600px;font:400 32px/1.35 "Atkinson",sans-serif;color:#B0ABA0}
   </style>
   <img src="${dataUri(brassMark)}">
   <div>
-    <h1><span>N</span>epsis Shield</h1>
+    <h1>Nepsis Shield</h1>
     <p>Orthodox prayer, Scripture and the saints, for every day and for those who serve.</p>
   </div>`);
 await page.evaluate(() => document.fonts.ready);

@@ -21,7 +21,7 @@ export function WesternSaintsCard() {
           <div className="flex flex-wrap items-end justify-between gap-2">
             <div>
               <h2 className="text-lg font-semibold tracking-tight">Saints of the West</h2>
-              <p className="mt-1 max-w-2xl text-sm leading-relaxed text-muted-foreground">
+              <p className="mt-1 max-w-2xl text-sm leading-relaxed text-foreground">
                 Orthodox saints of Britain, Ireland, Gaul and Rome from before 1054, honoured East and West. Dear to Western Rite parishes, and to anyone with one of their names.
               </p>
             </div>
@@ -33,11 +33,11 @@ export function WesternSaintsCard() {
         <ul className="mt-4 grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
           {WESTERN_SAINTS.map((saint) => (
             <li key={saint.name} className="rounded-xl border border-border/50 bg-background/45 p-3 shadow-sm sm:p-4">
-              <h3 className="text-sm font-semibold tracking-tight text-primary">{saint.name}</h3>
+              <h3 className="text-sm font-semibold tracking-tight text-foreground">{saint.name}</h3>
               <p className="text-xs text-muted-foreground">
                 {MONTH_NAMES[saint.month - 1]} {saint.day}, {saint.region}
               </p>
-              <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">{saint.line}</p>
+              <p className="mt-1.5 text-sm leading-relaxed text-foreground">{saint.line}</p>
               <div className="mt-3 flex flex-wrap gap-2">
                 <Button type="button" variant="outline" size="sm" className="border-border/60" onClick={() => choose(saint)} aria-label={`Make ${saint.name} my patron saint`}>
                   <Star className="mr-1.5 h-4 w-4" /> My patron

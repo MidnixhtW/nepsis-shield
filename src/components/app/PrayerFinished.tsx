@@ -36,8 +36,8 @@ export function PrayerFinished({ time, prayerName, onDone }: { time: PrayerTime;
           <Dialog.Title className="mt-6 text-4xl font-semibold tracking-tight">Glory to God</Dialog.Title>
           <p className="mt-3 text-base text-muted-foreground">You have prayed the {prayerName}.</p>
           <p className="scripture-text mt-8 text-xl leading-relaxed">{CHURCH_LINE[time]}</p>
-          <figure className="mt-10 w-full border-t border-border/50 pt-8">
-            <p className="text-sm font-semibold text-rubric">A word for the road</p>
+          <figure className="mt-14 w-full">
+            <p className="text-sm font-semibold text-foreground">A word for the road</p>
             <blockquote className="scripture-text mt-3 text-lg leading-relaxed">{spark.text}</blockquote>
             <figcaption className="mt-2 text-sm text-muted-foreground">{spark.who}</figcaption>
           </figure>

@@ -159,7 +159,7 @@ export function MonasticAudioPlayer() {
             <h1 className="mx-auto max-w-xl text-3xl font-semibold tracking-tight sm:text-4xl">{currentTrack.title}</h1>
             <p className="mt-2 text-base text-muted-foreground">{currentTrack.subtitle}</p>
             {live ? (
-              <p className="mt-2 inline-flex items-center gap-2 rounded-lg border border-border px-3 py-1 text-sm font-bold text-primary">
+              <p className="mt-2 inline-flex items-center gap-2 rounded-lg border border-border px-3 py-1 text-sm font-bold text-foreground">
                 <span aria-hidden className={cn("h-2 w-2 rounded-full bg-primary", isPlaying && !connecting && "motion-safe:animate-pulse")} /> Live
               </p>
             ) : null}
@@ -237,7 +237,7 @@ export function MonasticAudioPlayer() {
                         aria-pressed={active}
                         className={cn(
                           "min-h-11 rounded-lg border px-3 py-2 text-sm font-semibold transition-colors",
-                          active ? "border-primary/50 text-primary" : "border-border text-muted-foreground hover:border-input hover:text-primary",
+                          active ? "border-foreground text-foreground" : "border-border text-muted-foreground hover:border-input hover:text-foreground",
                         )}
                         onClick={() => setAmbientTrack(active ? null : option)}
                       >
@@ -247,7 +247,7 @@ export function MonasticAudioPlayer() {
                   })}
                 </div>
                 <div className="mt-4 flex items-center gap-3">
-                  <Volume2 aria-hidden className="h-4 w-4 text-primary" />
+                  <Volume2 aria-hidden className="h-4 w-4 text-muted-foreground" />
                   <input
                     type="range"
                     aria-label="Ambient volume"
@@ -265,7 +265,7 @@ export function MonasticAudioPlayer() {
 
             {!live && showText && segment ? (
               <div className="mt-5 rounded-lg bg-background/45 p-5 text-left">
-                <p className="text-sm font-semibold text-primary">{segment.title}</p>
+                <p className="text-sm font-semibold text-foreground">{segment.title}</p>
                 <div className="scripture-text mt-3 max-h-72 space-y-3 overflow-y-auto text-lg leading-relaxed text-foreground/90">
                   {segment.lines.map((line, index) => (
                     <p key={index}>{line}</p>
@@ -277,11 +277,11 @@ export function MonasticAudioPlayer() {
 
           <section aria-labelledby="sanctuary-choices" className="w-full">
             <h2 id="sanctuary-choices" className="px-1 text-sm font-semibold text-muted-foreground">Listen to</h2>
-            <ul className="mt-2 grid overflow-hidden rounded-lg border border-border/60 bg-card/70">
+            <ul className="mt-2 grid divide-y divide-border/40 overflow-hidden rounded-lg border border-border/60 bg-card/70">
               {tracks.map((track) => {
                 const active = track.id === currentTrack.id;
                 return (
-                  <li key={track.id} className="border-b border-border/40 last:border-b-0">
+                  <li key={track.id}>
                     <button
                       type="button"
                       aria-current={active ? "true" : undefined}
@@ -293,7 +293,7 @@ export function MonasticAudioPlayer() {
                         <span className="block font-semibold leading-tight">{track.title}</span>
                         <span className="block text-sm text-muted-foreground">{track.subtitle}</span>
                       </span>
-                      {active && isPlaying ? <Pause aria-hidden className="h-4 w-4 text-primary" /> : <Play aria-hidden className="h-4 w-4 text-muted-foreground" />}
+                      {active && isPlaying ? <Pause aria-hidden className="h-4 w-4 text-foreground" /> : <Play aria-hidden className="h-4 w-4 text-muted-foreground" />}
                     </button>
                   </li>
                 );
@@ -318,7 +318,7 @@ function ToolButton({ active, icon, label, onClick }: { active: boolean; icon: R
       onClick={onClick}
       className={cn(
         "flex min-h-12 items-center justify-center gap-2 rounded-lg border px-2 text-sm font-semibold transition-colors",
-        active ? "border-primary/50 text-primary" : "border-border bg-background/35 text-muted-foreground hover:border-input hover:text-primary",
+        active ? "border-foreground text-foreground" : "border-border bg-background/35 text-muted-foreground hover:border-input hover:text-foreground",
       )}
     >
       {icon}

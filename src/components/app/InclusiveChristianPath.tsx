@@ -43,10 +43,10 @@ function FeatureCard({
         </span>
         <div>
           <h3 className="text-sm font-semibold tracking-tight">{title}</h3>
-          <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{description}</p>
+          <p className="mt-1 text-sm leading-relaxed text-foreground">{description}</p>
         </div>
       </div>
-      <ul className="mt-3 list-disc space-y-1.5 pl-5 text-sm leading-relaxed text-muted-foreground">
+      <ul className="mt-3 list-disc space-y-1.5 pl-5 text-sm leading-relaxed text-foreground">
         {items.map((item) => (
           <li key={item}>{item}</li>
         ))}
@@ -125,10 +125,10 @@ export function InclusiveChristianPath({ compact = false }: { compact?: boolean 
               <h2 className="text-2xl font-semibold tracking-tight">
                 Keep watch in prayer.
               </h2>
-              <p className="mt-2 max-w-3xl text-sm leading-relaxed text-muted-foreground">
+              <p className="mt-2 max-w-3xl text-sm leading-relaxed text-foreground">
                 Nepsis Shield is an Orthodox prayer companion. <em>Nepsis</em> means watchfulness: staying awake to God and guarding the heart. You do not need to be Orthodox to start. Begin with a short prayer, and learn the rest a little at a time.
               </p>
-              <p className="mt-2 max-w-3xl text-sm leading-relaxed text-muted-foreground">
+              <p className="mt-2 max-w-3xl text-sm leading-relaxed text-foreground">
                 Byzantine Catholics (Melkite, Ruthenian, Ukrainian and others) pray these same prayers. Your calendar and some commemorations may differ, so follow your parish. In Settings you can choose Melkite or Byzantine Catholic to get your own parish finder.
               </p>
             </div>
@@ -163,7 +163,7 @@ export function InclusiveChristianPath({ compact = false }: { compact?: boolean 
               description="Rooted in the Church's prayer without becoming combative."
               icon={<Church className="h-5 w-5" />}
               items={[
-                "Morning and evening prayers, the Jesus Prayer (\"Lord Jesus Christ, Son of God, have mercy on me, a sinner\"), prayer rope practice, icons, feasts, fasting, saints, hymns, and propers.",
+                "Morning and evening prayers, the Jesus Prayer (“Lord Jesus Christ, Son of God, have mercy on me, a sinner”), prayer rope practice, icons, feasts, fasting, saints, hymns, and propers.",
                 "Beginner explanations for Theotokos, icons, Divine Liturgy, sacraments/mysteries, and Holy Tradition.",
                 "Official Orthodox source links when a topic needs more than a short summary.",
               ]}
@@ -188,7 +188,7 @@ export function InclusiveChristianPath({ compact = false }: { compact?: boolean 
                   description="Small habits that help real people continue."
                   icon={<ListChecks className="h-5 w-5" />}
                   items={[
-                    "Prayer rule, Jesus Prayer (\"Lord Jesus Christ, Son of God, have mercy on me, a sinner\") counter, stillness timer, private encrypted reflection, confession prep, and reading plans.",
+                    "Prayer rule, Jesus Prayer (“Lord Jesus Christ, Son of God, have mercy on me, a sinner”) counter, stillness timer, private encrypted reflection, confession prep, and reading plans.",
                     "Gratitude, repentance, mercy, and attention prompts for everyday discipleship.",
                     "Pastoral reminders: this app supports church life; it does not replace a priest, pastor, parish, or spiritual father.",
                   ]}
@@ -199,10 +199,10 @@ export function InclusiveChristianPath({ compact = false }: { compact?: boolean 
                 <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
                   <div>
                     <div className="flex items-center gap-2">
-                      <CalendarDays className="h-5 w-5 text-primary" />
+                      <CalendarDays className="h-5 w-5 text-muted-foreground" />
                       <h3 className="text-base font-semibold tracking-tight">Calendar lens</h3>
                     </div>
-                    <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
+                    <p className="mt-1 text-sm leading-relaxed text-foreground">
                       Let people see the Christian center, the Orthodox calendar, or both together.
                     </p>
                   </div>
@@ -226,7 +226,7 @@ export function InclusiveChristianPath({ compact = false }: { compact?: boolean 
 
                 <div className="mt-4 rounded-lg border border-border/60 bg-muted/20 p-4">
                   <h4 className="text-sm font-semibold">{selected.title}</h4>
-                  <ul className="mt-2 list-disc space-y-1.5 pl-5 text-sm leading-relaxed text-muted-foreground">
+                  <ul className="mt-2 list-disc space-y-1.5 pl-5 text-sm leading-relaxed text-foreground">
                     {selected.items.map((item) => (
                       <li key={item}>{item}</li>
                     ))}
@@ -237,24 +237,24 @@ export function InclusiveChristianPath({ compact = false }: { compact?: boolean 
               <div className="mt-3 grid gap-3 lg:grid-cols-3">
                 {easternCatholic ? null : (
                 <div className="rounded-lg border border-border/60 bg-muted/20 p-4">
-                  <Compass className="h-5 w-5 text-primary" />
+                  <Compass className="h-5 w-5 text-muted-foreground" />
                   <h3 className="mt-2 text-sm font-semibold">Respectful tone</h3>
-                  <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
+                  <p className="mt-1 text-sm leading-relaxed text-foreground">
                     Teach Orthodox Christianity as an invitation into the fullness of the early Church, not as an attack on other Christians.
                   </p>
                 </div>
                 )}
                 <div className="rounded-lg border border-border/60 bg-muted/20 p-4">
-                  <Landmark className="h-5 w-5 text-primary" />
+                  <Landmark className="h-5 w-5 text-muted-foreground" />
                   <h3 className="mt-2 text-sm font-semibold">Early Church roots</h3>
-                  <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
+                  <p className="mt-1 text-sm leading-relaxed text-foreground">
                     Keep Scripture, the Fathers, Liturgy, icons, sacraments, repentance, and the Resurrection connected as one way of life.
                   </p>
                 </div>
                 <div className="rounded-lg border border-border/60 bg-muted/20 p-4">
-                  <Info className="h-5 w-5 text-primary" />
+                  <Info className="h-5 w-5 text-muted-foreground" />
                   <h3 className="mt-2 text-sm font-semibold">Pastoral humility</h3>
-                  <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
+                  <p className="mt-1 text-sm leading-relaxed text-foreground">
                     Fasting, confession, Communion preparation, and reception into Orthodoxy require guidance from a priest or pastor.
                   </p>
                 </div>

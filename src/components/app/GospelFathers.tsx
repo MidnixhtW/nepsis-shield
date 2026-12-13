@@ -79,7 +79,7 @@ export function GospelFathers({ reading }: { reading?: OrthocalReading }) {
             <button
               type="button"
               onClick={() => setShowAll((value) => !value)}
-              className="min-h-11 justify-self-start rounded-lg px-1 text-sm font-semibold text-primary underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring decoration-1 hover:decoration-2"
+              className="min-h-11 justify-self-start rounded-lg px-1 text-sm font-semibold text-foreground underline decoration-border underline-offset-[3px] hover:decoration-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
               {showAll ? "Show fewer" : `Show all ${quotes.length}`}
             </button>

@@ -87,7 +87,7 @@ export function CommunionPrep() {
     <div className="grid gap-4 sm:gap-5">
       <Card className="py-5">
         <h2 className="text-xl font-semibold tracking-tight">Preparing for Holy Communion</h2>
-        <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
+        <p className="mt-1 text-sm leading-relaxed text-foreground">
           We do not come because we are worthy, but because Christ calls us to be healed. Practice differs between parishes and jurisdictions, so follow your priest's guidance above anything here.
         </p>
         <ul className="mt-4 grid gap-2">

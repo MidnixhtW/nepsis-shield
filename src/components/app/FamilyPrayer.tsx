@@ -26,7 +26,7 @@ export function FamilyPrayer() {
   return (
     <div className="grid gap-4">
       <Card className="py-5 sm:py-6">
-        <p className="text-sm leading-relaxed text-muted-foreground">
+        <p className="text-sm leading-relaxed text-foreground">
           The home is a little church. A few minutes before the icons each evening, with simple prayers your children can say with you, is how faith is passed on.
         </p>
         <div role="group" aria-label="Family sections" className="mt-4 flex flex-wrap gap-2">
@@ -68,13 +68,13 @@ function TonightPrayer() {
             <div>
               <p className="font-semibold">{step.title}</p>
               <p className="text-xs font-semibold text-muted-foreground">{step.who}</p>
-              {step.note ? <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{step.note}</p> : null}
+              {step.note ? <p className="mt-1 text-sm leading-relaxed text-foreground">{step.note}</p> : null}
               {step.say ? <p className="scripture-text mt-2 whitespace-pre-line text-[1.08rem] leading-relaxed">{step.say}</p> : null}
             </div>
           </li>
         ))}
       </ol>
-      <p className="mt-5 text-sm leading-relaxed text-muted-foreground">
+      <p className="mt-5 text-sm leading-relaxed text-foreground">
         The prayer for the family is from {ST_TIKHON}; the blessing is Numbers 6:24–26.
       </p>
     </Card>
@@ -87,7 +87,7 @@ function PrayersToLearn() {
       <h3 className="text-lg font-semibold tracking-tight">Short prayers children can learn</h3>
       <p className="mt-1 text-sm text-muted-foreground">
         Learn one at a time. Say it together until your child can say it alone. Older children can practice the longer ones, and the Creed and Our Father, in{" "}
-        <Link to="/learn?tab=byheart" className="font-semibold text-primary underline-offset-4 hover:underline">Learn by heart</Link>.
+        <Link to="/learn?tab=byheart" className="font-semibold text-foreground underline decoration-border underline-offset-[3px] hover:decoration-foreground">Learn by heart</Link>.
       </p>
       <ul className="mt-4 grid gap-3">
         {CHILD_PRAYERS.map((prayer) => (
@@ -96,7 +96,7 @@ function PrayersToLearn() {
             <p className="mt-1 text-sm text-muted-foreground">{prayer.when}</p>
             {prayer.source ? <p className="mt-1 text-sm text-muted-foreground">From {prayer.source}</p> : null}
             {prayer.learnId ? (
-              <Link to={`/learn?tab=byheart&prayer=${prayer.learnId}`} className="mt-2 inline-block text-sm font-semibold text-primary underline-offset-4 hover:underline">
+              <Link to={`/learn?tab=byheart&prayer=${prayer.learnId}`} className="mt-2 inline-block text-sm font-semibold text-foreground underline decoration-border underline-offset-[3px] hover:decoration-foreground">
                 Practice it by heart
               </Link>
             ) : null}

@@ -335,7 +335,7 @@ export function ConfessionPrep() {
         <AccordionItem value="privacy" className="border-none">
           <AccordionTrigger className="rounded-lg border border-border/60 bg-muted/20 px-4 text-left hover:no-underline">
             <span className="inline-flex items-center gap-2">
-              <ShieldAlert className="h-4 w-4 text-primary" /> Privacy & saving
+              <ShieldAlert className="h-4 w-4 text-muted-foreground" /> Privacy & saving
             </span>
           </AccordionTrigger>
           <AccordionContent className="pt-3">

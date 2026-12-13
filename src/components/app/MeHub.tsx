@@ -13,10 +13,10 @@ import { PageHead } from "@/components/app/PageHead";
 import { t } from "@/i18n";
 
 // One row style and one heading style for the whole screen, the same as the lists on Learn: a title in the book face,
-// a plain line under it, a rule between rows.
+// a plain line under it, a rule between rows (the list's divide-y), none around the list.
 function Row({ to, label, hint, trailing }: { to: string; label: string; hint?: string; trailing?: ReactNode }) {
   return (
-    <li className="relative border-b border-border/80">
+    <li className="relative">
       <Link
         to={to}
         className="flex min-h-14 items-center gap-3 px-1 py-3 transition-colors hover:bg-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
@@ -31,6 +31,11 @@ function Row({ to, label, hint, trailing }: { to: string; label: string; hint?: 
     </li>
   );
 }
+
+// One column: a rule between rows. Two columns: a rule above every row after the first line, so the two columns
+// stay level.
+const TWO_COLUMN_ROWS =
+  "grid sm:grid-cols-2 sm:gap-x-6 [&>li]:border-border/80 [&>li+li]:border-t sm:[&>li+li]:border-t-0 sm:[&>li:nth-child(n+3)]:border-t";
 
 function Section({ title, children }: { title: string; children: ReactNode }) {
   return (
@@ -69,13 +74,13 @@ export function MeHub() {
 
       <Section title="Favorites">
         {favorites.length ? (
-          <ul className="grid border-t border-border/80">
+          <ul className="grid divide-y divide-border/80">
             {favorites.map((favorite) => (
               <Row key={favorite.to} to={favorite.to} label={favorite.label} hint={favorite.area} trailing={<FavoriteStar to={favorite.to} label={favorite.label} />} />
             ))}
           </ul>
         ) : (
-          <p className="border-y border-border/80 px-1 py-3 text-sm leading-relaxed text-muted-foreground">
+          <p className="px-1 py-3 text-sm leading-relaxed text-foreground">
             Tap the star on any prayer, service or topic to add it to Favorites, here and on Today.
           </p>
         )}
@@ -83,7 +88,7 @@ export function MeHub() {
 
       {recent.length ? (
         <Section title="Recently opened">
-          <ul className="grid border-t border-border/80">
+          <ul className="grid divide-y divide-border/80">
             {recent.map((place) => (
               <Row key={place.to} to={place.to} label={place.label} hint={`${place.area}, ${timeAgo(place.at).toLowerCase()}`} />
             ))}
@@ -92,7 +97,7 @@ export function MeHub() {
       ) : null}
 
       <Section title="Yours">
-        <ul className="grid border-t border-border/80 sm:grid-cols-2 sm:gap-x-6">
+        <ul className={TWO_COLUMN_ROWS}>
           <Row to="/pray?tab=rule" label="My prayer plan" hint="Your rule of prayer: length and steps" />
           <Row to="/pray?tab=names" label="Prayer list" hint="Names of the living and the departed" />
           <Row to="/pray?tab=journal" label="Journal" hint="Reflections and the day's examen" />
@@ -102,7 +107,7 @@ export function MeHub() {
       </Section>
 
       <Section title="App">
-        <ul className="grid border-t border-border/80 sm:grid-cols-2 sm:gap-x-6">
+        <ul className={TWO_COLUMN_ROWS}>
           <Row to="/settings" label="Settings" hint="Reminders, calendar, text size" />
           <Row to="/privacy" label="Your data and backup" hint="Your data stays on this device" />
           <Row to="/download" label="Install / share" hint="Android app, home screen, QR code" />

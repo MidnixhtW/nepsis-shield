@@ -11,6 +11,7 @@
     "build": "vite build && node scripts/prerender.mjs",
     "build:dev": "vite build --mode development",
     "lint": "eslint .",
+    "lint:tells": "node scripts/check-ai-tells.mjs",
     "typecheck": "tsc -b",
     "preview": "vite preview",
     "test:e2e": "playwright test",

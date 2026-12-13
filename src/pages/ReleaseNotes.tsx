@@ -37,10 +37,10 @@ export default function ReleaseNotes() {
 
             <div className="rounded-lg border border-border/60 bg-muted/20 p-4">
               <div className="flex items-center gap-2">
-                <ListChecks className="h-4 w-4 text-primary" />
+                <ListChecks className="h-4 w-4 text-muted-foreground" />
                 <p className="text-sm font-semibold">What changed</p>
               </div>
-              <ul className="mt-3 list-disc space-y-2 pl-5 text-sm leading-relaxed text-muted-foreground">
+              <ul className="mt-3 list-disc space-y-2 pl-5 text-sm leading-relaxed text-foreground">
                 {release.changes.map((change) => (
                   <li key={change}>{change}</li>
                 ))}
