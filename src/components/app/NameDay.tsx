@@ -15,7 +15,7 @@ import { isNativeReminderUnavailable, scheduleSeasonReminders } from "@/lib/syst
 import { toast } from "sonner";
 import { searchNameDaySaints, type NameDaySaint } from "@/content/nameDaySaints";
 import { WESTERN_SAINTS } from "@/content/westernSaints";
-import { cn } from "@/lib/utils";
+import { classes } from "@/lib/classes";
 import css from "./NameDay.module.css";
 import { ExternalLink } from "@/components/icons";
 
@@ -195,7 +195,7 @@ export function NameDayCard({ today }: { today: Date }) {
     <Card className={css.card} role="region" aria-label="Your name day">
       <h2 className={css.cardTitle}>{status === "today" ? "Your name day" : "Your name day is tomorrow"}</h2>
       <p className={css.cardSaint}>{patron.name}</p>
-      <p className={cn("scripture-text", css.cardPrayer)}>Holy {patron.name.replace(/^St\.?\s+/i, "")}, pray to God for me.</p>
+      <p className={classes("scripture-text", css.cardPrayer)}>Holy {patron.name.replace(/^St\.?\s+/i, "")}, pray to God for me.</p>
       <p className={css.cardNote}>
         {status === "today"
           ? "Many years! A good day to go to the Divine Liturgy or Vespers, and to read the life of your patron."

@@ -1,6 +1,6 @@
 import { useMemo } from "react";
 import type { RosaryBeadKind } from "@/lib/rosaryBeads";
-import { cn } from "@/lib/utils";
+import { classes } from "@/lib/classes";
 import { ILLUSTRATION } from "@/lib/illustrations";
 import { alongCurve, type Placed as OnCurve } from "@/lib/curvePlace";
 import css from "./RosaryBeads.module.css";
@@ -75,7 +75,7 @@ export function RosaryBeads({
       onClick={onTap}
       disabled={finished}
       aria-label={finished ? "Rosary complete" : `Rosary beads, ${current + 1} of ${units.length}. Tap to move to the next bead.`}
-      className={cn("tap", css.beads, className)}
+      className={classes("tap", css.beads, className)}
       style={{ WebkitTapHighlightColor: "transparent" }}
     >
       <svg viewBox={`0 0 ${WIDTH} ${HEIGHT}`} className={css.drawing} aria-hidden="true">

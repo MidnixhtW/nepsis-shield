@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button";
 import type { PrayerTime } from "@/content/dailyPrayerSteps";
 import { useDailyCalendar } from "@/hooks/useDailyCalendar";
 import { sayingAfterPrayer } from "@/content/fathersSayings";
-import { cn } from "@/lib/utils";
+import { classes } from "@/lib/classes";
 import css from "./PrayerFinished.module.css";
 
 const NEXT_LINE: Record<PrayerTime, string> = {
@@ -33,10 +33,10 @@ export function PrayerFinished({ time, prayerName, onDone }: { time: PrayerTime;
         <div className={css.body}>
           <Dialog.Title className={css.title}>Glory to God</Dialog.Title>
           <p className={css.prayed}>You have prayed the {prayerName}.</p>
-          <p className={cn("scripture-text", css.church)}>{CHURCH_LINE[time]}</p>
+          <p className={classes("scripture-text", css.church)}>{CHURCH_LINE[time]}</p>
           <figure className={css.word}>
             <p className={css.wordLabel}>A word for the road</p>
-            <blockquote className={cn("scripture-text", css.saying)}>{spark.text}</blockquote>
+            <blockquote className={classes("scripture-text", css.saying)}>{spark.text}</blockquote>
             <figcaption className={css.who}>{spark.who}</figcaption>
           </figure>
           {saint ? (

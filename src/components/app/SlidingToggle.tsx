@@ -1,5 +1,5 @@
 import { useLayoutEffect, useRef, useState } from "react";
-import { cn } from "@/lib/utils";
+import { classes } from "@/lib/classes";
 import css from "./SlidingToggle.module.css";
 
 // A row of choices where the highlight glides to the one chosen, so the change is seen rather than just happening.
@@ -49,7 +49,7 @@ export function SlidingToggle<T extends string>({
       ref={row}
       role="radiogroup"
       aria-label={label}
-      className={cn(css.group, className)}
+      className={classes(css.group, className)}
       onKeyDown={(event) => {
         if (event.key === "ArrowRight" || event.key === "ArrowDown") {
           event.preventDefault();

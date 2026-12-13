@@ -1,4 +1,4 @@
-import { cn } from "@/lib/utils";
+import { classes } from "@/lib/classes";
 import css from "./skeleton.module.css";
 
 function Skeleton({
@@ -7,7 +7,7 @@ function Skeleton({
 }: React.HTMLAttributes<HTMLDivElement>) {
   return (
     <div
-      className={cn(css.skeleton, className)}
+      className={classes(css.skeleton, className)}
       {...props}
     />
   );

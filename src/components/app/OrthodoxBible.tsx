@@ -33,7 +33,7 @@ import {
 import { toast } from "sonner";
 import { fetchJsonCached } from "@/lib/privacyFetch";
 import { fetchBollsChapter, resolveBollsBookId } from "@/lib/bible/bolls";
-import { cn } from "@/lib/utils";
+import { classes } from "@/lib/classes";
 import { BibleBookmarksPanel } from "@/components/app/BibleBookmarksPanel";
 import { bibleApiUrl, bookmarksKey, lastReadKey, saveEnabledKey, LAST_READ_TTL_MS, BOOKMARKS_TTL_MS, splitBookChapter, isInteractiveTarget, prefsKey, normalizeRefForBolls, bollsSlugForBase, sortBookmarks, type BibleApiVerse, type BibleApiResponse, type BookmarkItem, type BookmarkSort, type FallbackSource, type ReadPrefs } from "@/lib/bible/reader";
 import css from "./OrthodoxBible.module.css";
@@ -350,7 +350,7 @@ export function OrthodoxBible() {
     return sortBookmarks(filtered, bookmarkSort);
   }, [bookmarks, bookmarkQuery, bookmarkSort]);
 
-  const readerClass = cn("scripture-text", css.reader, prefs.lineWidth === "wide" && css.readerWide, memorizeMode && css.readerMemorize);
+  const readerClass = classes("scripture-text", css.reader, prefs.lineWidth === "wide" && css.readerWide, memorizeMode && css.readerMemorize);
 
   const readerStyle = useMemo(
     () => ({ fontSize: `${prefs.fontSize}px`, lineHeight: 1.75 } as React.CSSProperties),
@@ -442,7 +442,7 @@ export function OrthodoxBible() {
               <Button
                 asChild
                 variant="outline"
-                className={cn("btn-wrap", css.linkButton)}
+                className={classes("btn-wrap", css.linkButton)}
               >
                 <a
                   href="https://www.oca.org/questions/scripture/canon-of-scripture"
@@ -597,7 +597,7 @@ export function OrthodoxBible() {
                             {b.name}{b.deuterocanon ? " (Orthodox)" : ""}
                           </SelectItem>
                         ))}
-                        <div className={cn(css.bookGroup, css.bookGroupLater)}>
+                        <div className={classes(css.bookGroup, css.bookGroupLater)}>
                           New Testament
                         </div>
                         {nt.map((b) => (
@@ -742,7 +742,7 @@ export function OrthodoxBible() {
               ) : browseQuery.isLoading ? (
                 <p className={css.muted}>Fetching chapter…</p>
               ) : browseVerses.length ? (
-                <div data-bible-reader tabIndex={0} aria-label={`${browseTitle} reading text; J for previous chapter, K for next chapter`} className={cn(readerClass, css.readerFocusable)} style={readerStyle}>
+                <div data-bible-reader tabIndex={0} aria-label={`${browseTitle} reading text; J for previous chapter, K for next chapter`} className={classes(readerClass, css.readerFocusable)} style={readerStyle}>
                   {browseVerses.map((v, idx) => (
                     <div key={idx} className={css.verse}>
                       {memorizeMode ? (
@@ -801,7 +801,7 @@ export function OrthodoxBible() {
             </Card>
 
             <Card className={css.card}>
-              <div className={cn(css.header, css.headerWrap)}>
+              <div className={classes(css.header, css.headerWrap)}>
                 <div>
                   <div className={css.titleRow}>
                     <h3 className={css.subtitle}>

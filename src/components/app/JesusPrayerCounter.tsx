@@ -26,7 +26,7 @@ import {
   removeStoredItem,
   setStoredItem,
 } from "@/lib/deviceStorage";
-import { cn } from "@/lib/utils";
+import { classes } from "@/lib/classes";
 import css from "./JesusPrayerCounter.module.css";
 
 function storageKeyForDay(dayKey: string) {
@@ -225,14 +225,14 @@ export function JesusPrayerCounter() {
             <Button
               onClick={() => setCount((c) => Math.max(0, c - 1))}
               variant="outline"
-              className={cn(css.big, css.outlined)}
+              className={classes(css.big, css.outlined)}
             >
               -1
             </Button>
             <Button
               onClick={knot}
               disabled={waiting}
-              className={cn(css.big, css.add)}
+              className={classes(css.big, css.add)}
             >
               +1
             </Button>
@@ -242,7 +242,7 @@ export function JesusPrayerCounter() {
             <Button
               type="button"
               variant="outline"
-              className={cn(css.big, css.outlined)}
+              className={classes(css.big, css.outlined)}
               onClick={() => setDark(true)}
             >
               Pray in the dark
@@ -252,7 +252,7 @@ export function JesusPrayerCounter() {
                 <Button
                   type="button"
                   variant="ghost"
-                  className={cn(css.big, css.quiet)}
+                  className={classes(css.big, css.quiet)}
                 >
                   Rope settings
                 </Button>
@@ -266,7 +266,7 @@ export function JesusPrayerCounter() {
                   </DialogDescription>
                 </DialogHeader>
                 <div className={css.settingsList}>
-                  <div className={cn(css.setting, css.pulseRow)}>
+                  <div className={classes(css.setting, css.pulseRow)}>
                     <span id="pulse-label" className={css.settingName}>
                       Marker every
                     </span>
@@ -292,10 +292,10 @@ export function JesusPrayerCounter() {
                       ))}
                     </ToggleGroup>
                   </div>
-                  <label className={cn(css.setting, css.switchRow)}>
+                  <label className={classes(css.setting, css.switchRow)}>
                     <span className={css.settingText}>
                       <span className={css.settingLabel}>Pause at each marker</span>
-                      <span className={cn(css.settingHelp, css.settingHelpSmall)}>
+                      <span className={classes(css.settingHelp, css.settingHelpSmall)}>
                         At every marker bead, hold the cross for one breath before the count goes on.
                       </span>
                     </span>
@@ -309,10 +309,10 @@ export function JesusPrayerCounter() {
                     />
                   </label>
 
-                  <label className={cn(css.setting, css.switchRow)}>
+                  <label className={classes(css.setting, css.switchRow)}>
                     <span className={css.settingText}>
                       <span className={css.settingLabel}>Click for each knot</span>
-                      <span className={cn(css.settingHelp, css.settingHelpBody)}>
+                      <span className={classes(css.settingHelp, css.settingHelpBody)}>
                         A soft wooden click with each knot and a deeper one at each marker. For phones that cannot
                         vibrate here, like iPhone. Keep the sound low.
                       </span>
@@ -361,11 +361,11 @@ export function JesusPrayerCounter() {
                       </div>
                     ) : null}
                   </div>
-                  <div className={cn(css.pair, css.tens)}>
+                  <div className={classes(css.pair, css.tens)}>
                     <Button
                       onClick={() => setCount((c) => Math.max(0, c - 10))}
                       variant="outline"
-                      className={cn(css.big, css.outlined)}
+                      className={classes(css.big, css.outlined)}
                     >
                       -10
                     </Button>
@@ -376,7 +376,7 @@ export function JesusPrayerCounter() {
                         setCount((c) => c + 10);
                       }}
                       variant="outline"
-                      className={cn(css.big, css.outlined)}
+                      className={classes(css.big, css.outlined)}
                     >
                       +10
                     </Button>
@@ -384,7 +384,7 @@ export function JesusPrayerCounter() {
                   <Button
                     onClick={() => setCount(0)}
                     variant="ghost"
-                    className={cn(css.reset, css.quiet)}
+                    className={classes(css.reset, css.quiet)}
                   >
                     Reset for today
                   </Button>

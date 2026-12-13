@@ -16,7 +16,7 @@ import { manualEntries as entries, roleSections } from "@/content/fieldManual";
 import { toast } from "sonner";
 import { PageContainer } from "@/components/app/PageContainer";
 import { PageHead } from "@/components/app/PageHead";
-import { cn } from "@/lib/utils";
+import { classes } from "@/lib/classes";
 import css from "./FieldManual.module.css";
 
 async function copyText(label: string, text: string) {
@@ -102,11 +102,11 @@ export default function FieldManual() {
                     <div className={css.entry}>
                       <div>
                         <p className={css.subtitle}>{entry.subtitle}</p>
-                        <p className={cn("scripture-text", css.prayer)}>{entry.prayer}</p>
+                        <p className={classes("scripture-text", css.prayer)}>{entry.prayer}</p>
                       </div>
                       <div>
                         <h3 className={css.subheading}>Practice</h3>
-                        <ol className={cn(css.steps, css.practice)}>
+                        <ol className={classes(css.steps, css.practice)}>
                           {entry.practice.map((item) => <li key={item}>{item}</li>)}
                         </ol>
                       </div>
@@ -137,8 +137,8 @@ export default function FieldManual() {
                       <div>
                         <h3 className={css.briefTitle}>{section.title}</h3>
                         <p className={css.focus}>{section.focus}</p>
-                        <blockquote className={cn("scripture-text", css.briefPrayer)}>{section.prayer}</blockquote>
-                        <ul className={cn(css.steps, css.checklist)}>
+                        <blockquote className={classes("scripture-text", css.briefPrayer)}>{section.prayer}</blockquote>
+                        <ul className={classes(css.steps, css.checklist)}>
                           {section.checklist.map((item) => <li key={item}>{item}</li>)}
                         </ul>
                         <Button type="button" size="sm" variant="outline" className={css.copyBrief} onClick={() => copyText(section.title, copy)}>

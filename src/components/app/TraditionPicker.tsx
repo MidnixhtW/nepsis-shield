@@ -2,7 +2,7 @@ import { Check } from "@/components/icons";
 import { toast } from "sonner";
 import { useSettings } from "@/hooks/useSettings";
 import { choiceHaptic } from "@/lib/haptics";
-import { cn } from "@/lib/utils";
+import { classes } from "@/lib/classes";
 import css from "./TraditionPicker.module.css";
 import { getTradition, markTraditionChosen, traditionChosen, traditionPatch, TRADITION_OPTIONS, type Tradition } from "@/lib/tradition";
 
@@ -33,10 +33,10 @@ export function TraditionPicker({ onChosen, quiet = false }: { onChosen?: (tradi
               className={css.option}
             >
               <span className={css.optionText}>
-                <span className={cn(css.title, selected && css.titleSelected)}>{option.title}</span>
+                <span className={classes(css.title, selected && css.titleSelected)}>{option.title}</span>
                 <span className={css.description}>{option.description}</span>
               </span>
-              <Check aria-hidden className={cn(css.check, selected && css.checkSelected)} />
+              <Check aria-hidden className={classes(css.check, selected && css.checkSelected)} />
             </button>
           </div>
         );

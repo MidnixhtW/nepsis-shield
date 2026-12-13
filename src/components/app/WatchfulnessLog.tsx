@@ -1,5 +1,5 @@
 import { useDailyRhythm } from "@/lib/dailyHabits";
-import { cn } from "@/lib/utils";
+import { classes } from "@/lib/classes";
 import css from "./WatchfulnessLog.module.css";
 
 // A private, quiet line about this week: how many days a rule was prayed. No grid, no run of days, nothing to chase.
@@ -17,7 +17,7 @@ export function WatchfulnessLog() {
   return (
     <section aria-labelledby="watchfulness-log-title">
       <h2 id="watchfulness-log-title" className={css.title}>This week</h2>
-      <p className={cn("scripture-text", css.line)}>{line}</p>
+      <p className={classes("scripture-text", css.line)}>{line}</p>
     </section>
   );
 }

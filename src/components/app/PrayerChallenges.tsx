@@ -6,7 +6,7 @@ import { Separator } from "@/components/ui/separator";
 import { getStoredItem, setStoredItem } from "@/lib/deviceStorage";
 import { markHabitComplete } from "@/lib/dailyHabits";
 import { toast } from "sonner";
-import { cn } from "@/lib/utils";
+import { classes } from "@/lib/classes";
 import css from "./PrayerChallenges.module.css";
 
 const STORE_KEY = "prayer-challenges:v1";
@@ -185,7 +185,7 @@ export function PrayerChallenges() {
           </div>
 
           {/* Where you are on the path, with no percent and no bar: a missed day just waits. */}
-          <p className={cn("meta-label", css.progress)}>
+          <p className={classes("meta-label", css.progress)}>
             {completedCount >= selected.days.length ? "The path is finished. Begin again whenever you wish." : `Day ${completedCount + 1} of ${selected.days.length}`}
           </p>
 
@@ -208,7 +208,7 @@ export function PrayerChallenges() {
                 <button
                   key={dayNumber}
                   type="button"
-                  className={cn("tap", css.day)}
+                  className={classes("tap", css.day)}
                   onClick={() => toggleDay(dayNumber)}
                 >
                   <Check className={css.dayCheck} data-done={done || undefined} />

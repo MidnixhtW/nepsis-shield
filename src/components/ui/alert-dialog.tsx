@@ -1,7 +1,7 @@
 import * as React from "react";
 import * as AlertDialogPrimitive from "@radix-ui/react-alert-dialog";
 
-import { cn } from "@/lib/utils";
+import { classes } from "@/lib/classes";
 import { buttonVariants } from "@/components/ui/button";
 import css from "./alert-dialog.module.css";
 
@@ -16,7 +16,7 @@ const AlertDialogOverlay = React.forwardRef<
   React.ComponentPropsWithoutRef<typeof AlertDialogPrimitive.Overlay>
 >(({ className, ...props }, ref) => (
   <AlertDialogPrimitive.Overlay
-    className={cn(css.overlay, className)}
+    className={classes(css.overlay, className)}
     {...props}
     ref={ref}
   />
@@ -31,7 +31,7 @@ const AlertDialogContent = React.forwardRef<
     <AlertDialogOverlay />
     <AlertDialogPrimitive.Content
       ref={ref}
-      className={cn(css.content, className)}
+      className={classes(css.content, className)}
       {...props}
     />
   </AlertDialogPortal>
@@ -43,7 +43,7 @@ const AlertDialogHeader = ({
   ...props
 }: React.HTMLAttributes<HTMLDivElement>) => (
   <div
-    className={cn(css.header, className)}
+    className={classes(css.header, className)}
     {...props}
   />
 );
@@ -54,7 +54,7 @@ const AlertDialogFooter = ({
   ...props
 }: React.HTMLAttributes<HTMLDivElement>) => (
   <div
-    className={cn(css.footer, className)}
+    className={classes(css.footer, className)}
     {...props}
   />
 );
@@ -66,7 +66,7 @@ const AlertDialogTitle = React.forwardRef<
 >(({ className, ...props }, ref) => (
   <AlertDialogPrimitive.Title
     ref={ref}
-    className={cn(css.title, className)}
+    className={classes(css.title, className)}
     {...props}
   />
 ));
@@ -78,7 +78,7 @@ const AlertDialogDescription = React.forwardRef<
 >(({ className, ...props }, ref) => (
   <AlertDialogPrimitive.Description
     ref={ref}
-    className={cn(css.description, className)}
+    className={classes(css.description, className)}
     {...props}
   />
 ));
@@ -91,7 +91,7 @@ const AlertDialogAction = React.forwardRef<
 >(({ className, ...props }, ref) => (
   <AlertDialogPrimitive.Action
     ref={ref}
-    className={cn(buttonVariants(), className)}
+    className={classes(buttonVariants(), className)}
     {...props}
   />
 ));
@@ -103,7 +103,7 @@ const AlertDialogCancel = React.forwardRef<
 >(({ className, ...props }, ref) => (
   <AlertDialogPrimitive.Cancel
     ref={ref}
-    className={cn(
+    className={classes(
       buttonVariants({ variant: "outline" }),
       className,
     )}

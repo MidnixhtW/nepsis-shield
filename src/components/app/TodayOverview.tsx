@@ -34,7 +34,7 @@ import { nameDaySaints } from "@/content/nameDaySaints";
 import { buildOcaDailyUrl, readingText } from "@/lib/orthocal";
 import { isWarriorSaint } from "@/lib/warriorSaints";
 import { saveWidgetSnapshot } from "@/lib/widgetSnapshot";
-import { cn } from "@/lib/utils";
+import { classes } from "@/lib/classes";
 import css from "./TodayOverview.module.css";
 
 export function TodayOverview({ onNavigate, onOpenRoute }: {
@@ -155,7 +155,7 @@ export function TodayOverview({ onNavigate, onOpenRoute }: {
                     .map((reading) => reading?.display ?? reading?.short_display ?? reading?.description)
                     .join(" and ")}
                 </p>
-                {gospel ? <p className={cn("scripture-text", css.gospel)}>{gospel}</p> : null}
+                {gospel ? <p className={classes("scripture-text", css.gospel)}>{gospel}</p> : null}
               </>
             ) : (
               <p className={css.unavailable}>Daily details are unavailable. Open the readings or the trusted calendar source.</p>
@@ -168,7 +168,7 @@ export function TodayOverview({ onNavigate, onOpenRoute }: {
             </Button>
           </section>
 
-          <section id="saints-fast" aria-labelledby="saints-fast-title" className={cn(css.section, css.saintsFast)}>
+          <section id="saints-fast" aria-labelledby="saints-fast-title" className={classes(css.section, css.saintsFast)}>
             <h3 id="saints-fast-title" className={css.sectionTitle}>Saints and fast</h3>
             {q.isLoading ? (
               showSkeleton ? <TextSkeleton lines={4} className={css.skeleton} /> : null
@@ -195,7 +195,7 @@ export function TodayOverview({ onNavigate, onOpenRoute }: {
                           {life.title}
                           <ChevronDown className={css.lifeChevron} />
                         </summary>
-                        <div className={cn("scripture-text", css.lifeBody)}>
+                        <div className={classes("scripture-text", css.lifeBody)}>
                           {life.paragraphs.map((paragraph, index) => (
                             <p key={index}>{paragraph}</p>
                           ))}

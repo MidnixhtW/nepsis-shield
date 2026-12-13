@@ -1,7 +1,7 @@
 import { ExternalLink } from "@/components/icons";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
-import { cn } from "@/lib/utils";
+import { classes } from "@/lib/classes";
 import css from "./DivineLiturgyCompanion.module.css";
 import { useAudio } from "@/components/app/AudioProvider";
 import { getSanctuaryTrack } from "@/lib/audioTracks";
@@ -110,7 +110,7 @@ export function DivineLiturgyCompanion() {
           <ol className={css.parts}>
             {liturgyFlow.map((step, index) => (
               <li key={step.title} className={css.part}>
-                <span className={cn("numeral", css.partNumber)}>{index + 1}</span>
+                <span className={classes("numeral", css.partNumber)}>{index + 1}</span>
                 <div>
                   <h4 className={css.partTitle}>{step.title}</h4>
                   <p className={css.partCue}>{step.cue}</p>

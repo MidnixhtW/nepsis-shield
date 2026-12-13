@@ -6,7 +6,7 @@ import { Progress } from "@/components/ui/progress";
 import { WESTERN_COMPLINE, type ComplineStep } from "@/content/westernCompline";
 import { WESTERN_EVENING, WESTERN_MORNING } from "@/content/westernOffice";
 import { softHaptic } from "@/lib/haptics";
-import { cn } from "@/lib/utils";
+import { classes } from "@/lib/classes";
 import css from "./WesternCompline.module.css";
 import { westernOfficeNarration } from "@/content/westernOffice";
 import { clipUrl, useReader } from "@/lib/narration";
@@ -111,7 +111,7 @@ function WesternOffice({ steps, intro, endTitle, endLine, label }: OfficeProps) 
         ) : (
           <div className={css.stepBody}>
             <h2 ref={headingRef} tabIndex={-1} className={css.stepTitle}>{part.title}</h2>
-            <p className={cn(css.stepMeta, css.count)}>Part {step + 1} of {steps.length}</p>
+            <p className={classes(css.stepMeta, css.count)}>Part {step + 1} of {steps.length}</p>
             <div className={`scripture-text ${css.reading}`}>
               {part.lines.map((line, index) => (
                 <p key={index}>{line}</p>

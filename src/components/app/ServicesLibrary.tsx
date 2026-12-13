@@ -6,7 +6,7 @@ import { ReaderFontSizeSlider } from "@/components/app/ReaderFontSizeSlider";
 import { SERVICES, isServiceId, type ServiceInfo } from "@/content/services";
 import type { ServiceBlock } from "@/content/services/types";
 import { getStoredItem, setStoredItem } from "@/lib/deviceStorage";
-import { cn } from "@/lib/utils";
+import { classes } from "@/lib/classes";
 import { canPlayItems, startNarration, stopReadAloud, useReadAloud } from "@/lib/readAloud";
 import { serviceNarration } from "@/content/services/narration";
 import { clipUrl, useReader } from "@/lib/narration";
@@ -189,18 +189,18 @@ function ServiceBlockView({ block, index }: { block: ServiceBlock; index: number
     case "rubric":
       return <p className={css.rubric}>{block.text}</p>;
     case "refrain":
-      return <p className={cn("scripture-text", css.refrain)}>{block.text}</p>;
+      return <p className={classes("scripture-text", css.refrain)}>{block.text}</p>;
     case "verse":
       return (
-        <p className={cn("scripture-text", css.prayer)}>
+        <p className={classes("scripture-text", css.prayer)}>
           {block.text.split("\n").map((line, i) => (
-            <span key={i} className={cn(css.line, i > 0 && !line.startsWith("  ") && css.lineSpaced, line.startsWith("  ") && css.lineIndented)}>{line.trim()}</span>
+            <span key={i} className={classes(css.line, i > 0 && !line.startsWith("  ") && css.lineSpaced, line.startsWith("  ") && css.lineIndented)}>{line.trim()}</span>
           ))}
         </p>
       );
     default:
       return (
-        <p className={cn("scripture-text", css.prayer)}>
+        <p className={classes("scripture-text", css.prayer)}>
           {block.who ? <span className={css.who}>{block.who}</span> : null}
           {block.text}
         </p>

@@ -45,7 +45,7 @@ import {
   useResponderMode,
   type ResponderMode,
 } from "@/lib/responderMode";
-import { cn } from "@/lib/utils";
+import { classes } from "@/lib/classes";
 
 const calendarModes = ["gregorian", "julian", "western"] as const;
 const jurisdictions = ["oca", "goarch", "antiochian", "rocor", "melkite", "ruthenian"] as const;
@@ -138,7 +138,7 @@ export default function Settings() {
         <PrayerReminders />
         <OtherReminders />
 
-        <Card id="role" className={cn(css.card, css.anchored)}>
+        <Card id="role" className={classes(css.card, css.anchored)}>
           <div className={css.cardHead}>
             <div className={css.cardHeadText}>
               <h2 className={css.cardTitle}>Your role</h2>
@@ -152,7 +152,7 @@ export default function Settings() {
               Default role
             </Label>
             <Select value={responderMode} onValueChange={saveResponderMode}>
-              <SelectTrigger id="responder-mode" aria-describedby="role-help" className={cn(css.select, css.selectSoft)}>
+              <SelectTrigger id="responder-mode" aria-describedby="role-help" className={classes(css.select, css.selectSoft)}>
                 <SelectValue placeholder="Choose role" />
               </SelectTrigger>
               <SelectContent>
@@ -202,7 +202,7 @@ export default function Settings() {
           {/* Western Rite Orthodox is a choice in "How you pray". A Melkite or Byzantine Catholic who also keeps Latin
               devotions turns them on here, without leaving the Byzantine rhythm. */}
           {isEasternCatholic(getTradition(settings)) ? (
-            <div className={cn(css.toggleRow, css.toggleRowSplit)}>
+            <div className={classes(css.toggleRow, css.toggleRowSplit)}>
               <div>
                 <Label htmlFor="western-rite" className={css.optionLabel}>Western devotions too</Label>
                 <p className={css.note}>Adds the Rosary, the Way of the Cross, Novenas and the Angelus to Pray.</p>
@@ -217,32 +217,32 @@ export default function Settings() {
         <ReaderVoiceSettings />
 
         <Card className={css.card}>
-          <h2 className={cn(css.cardTitle, css.cardTitleSpaced)}>Accessibility</h2>
+          <h2 className={classes(css.cardTitle, css.cardTitleSpaced)}>Accessibility</h2>
           <div className={css.stack}>
             <ThemeToggle variant="row" />
             <ul className={css.toggleList}>
-              <li className={cn(css.toggleRow, css.toggleListItem)}>
+              <li className={classes(css.toggleRow, css.toggleListItem)}>
                 <div>
                   <Label htmlFor="large-text" className={css.optionLabel}>Larger text</Label>
                   <p className={css.note}>Increases the base reading size.</p>
                 </div>
                 <Switch id="large-text" checked={settings.accessibility.largeText} onCheckedChange={(checked) => updateSettings({ accessibility: { largeText: checked } })} />
               </li>
-              <li className={cn(css.toggleRow, css.toggleListItem)}>
+              <li className={classes(css.toggleRow, css.toggleListItem)}>
                 <div>
                   <Label htmlFor="high-contrast" className={css.optionLabel}>High contrast</Label>
                   <p className={css.note}>Strengthens text and border contrast.</p>
                 </div>
                 <Switch id="high-contrast" checked={settings.accessibility.highContrast} onCheckedChange={(checked) => updateSettings({ accessibility: { highContrast: checked } })} />
               </li>
-              <li className={cn(css.toggleRow, css.toggleListItem)}>
+              <li className={classes(css.toggleRow, css.toggleListItem)}>
                 <div>
                   <Label htmlFor="reduce-motion" className={css.optionLabel}>Reduce motion</Label>
                   <p className={css.note}>Turns off animations.</p>
                 </div>
                 <Switch id="reduce-motion" checked={settings.accessibility.reduceMotion} onCheckedChange={(checked) => updateSettings({ accessibility: { reduceMotion: checked } })} />
               </li>
-              <li className={cn(css.toggleRow, css.toggleListItem)}>
+              <li className={classes(css.toggleRow, css.toggleListItem)}>
                 <div>
                   <Label htmlFor="silent" className={css.optionLabel}>Silent</Label>
                   <p className={css.note}>No vibration and no clicks or chimes anywhere in the app. Read-aloud still plays when you start it.</p>
@@ -261,7 +261,7 @@ export default function Settings() {
         </Card>
 
         <Card className={css.card}>
-          <h2 className={cn(css.cardTitle, css.cardTitleSpaced)}>Today screen</h2>
+          <h2 className={classes(css.cardTitle, css.cardTitleSpaced)}>Today screen</h2>
           <div className={css.inset}>
             <div className={css.toggleRow}>
               <div>

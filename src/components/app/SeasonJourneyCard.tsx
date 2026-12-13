@@ -20,7 +20,7 @@ import {
 import { createAllDayEventsIcs, downloadTextFile } from "@/lib/ics";
 import { PUBLIC_SITE_URL } from "@/lib/publicSite";
 import { isNativeReminderUnavailable, scheduleSeasonReminders } from "@/lib/systemPrayerReminders";
-import { cn } from "@/lib/utils";
+import { classes } from "@/lib/classes";
 import { startsOpenOnWideScreen } from "@/lib/wideScreen";
 import { COUNTED_FASTS, getFastCount, keepFastTogether, keptOnThisDevice, type FastCounts } from "@/lib/fastCount";
 import { PARISH_CHANGED_EVENT, getParish, newParishCode, parishLink, setParish, type Parish } from "@/lib/parish";
@@ -253,7 +253,7 @@ function KeepingTogether({ season }: { season: SeasonInstance }) {
 // ("Christ is born!") is on the feast-greeting card, so it is not repeated here.
 function FastEnding({ season }: { season: SeasonInstance }) {
   return (
-    <Card className={cn(css.card, css.cardRoomy)} aria-labelledby="season-ending-title">
+    <Card className={classes(css.card, css.cardRoomy)} aria-labelledby="season-ending-title">
       <h2 id="season-ending-title" className={css.title}>
         {FEAST_AFTER_FAST[season.id] ?? season.name}
       </h2>
@@ -274,8 +274,8 @@ function DayBody({ day }: { day: JourneyDay }) {
       <p className={css.text}>{day.theme}</p>
       {day.prayer ? (
         <figure className={css.prayer}>
-          <blockquote className={cn("scripture-text", css.prayerText)}>{day.prayer.text}</blockquote>
-          <figcaption className={cn(css.accentLabel, css.prayerSource)}>{day.prayer.source}</figcaption>
+          <blockquote className={classes("scripture-text", css.prayerText)}>{day.prayer.text}</blockquote>
+          <figcaption className={classes(css.accentLabel, css.prayerSource)}>{day.prayer.source}</figcaption>
         </figure>
       ) : null}
       <div>
@@ -283,7 +283,7 @@ function DayBody({ day }: { day: JourneyDay }) {
         <p className={css.practice}>{day.practice}</p>
       </div>
       {day.link?.href.startsWith("/") ? (
-        <Link to={day.link.href} className={cn(css.link, css.dayLink)}>
+        <Link to={day.link.href} className={classes(css.link, css.dayLink)}>
           {day.link.label}
         </Link>
       ) : day.link ? (
@@ -291,7 +291,7 @@ function DayBody({ day }: { day: JourneyDay }) {
           href={day.link.href}
           target="_blank"
           rel="noopener noreferrer"
-          className={cn(css.link, css.dayLink)}
+          className={classes(css.link, css.dayLink)}
         >
           {day.link.label} <ExternalLink />
           <span className="sr-only"> (opens in a new tab)</span>
@@ -323,11 +323,11 @@ function JourneyList({
               type="button"
               aria-expanded={expanded}
               onClick={() => setOpen(expanded ? null : index)}
-              className={cn(css.listDay, isToday && css.listDayToday)}
+              className={classes(css.listDay, isToday && css.listDayToday)}
             >
               <span className={css.listDate}>{format(addDays(season.start, index), "EEE d MMM")}</span>
               <span className={css.listTitle}>{day.title}</span>
-              <ChevronDown className={cn(css.chevron, css.listChevron, expanded && css.chevronOpen)} />
+              <ChevronDown className={classes(css.chevron, css.listChevron, expanded && css.chevronOpen)} />
             </button>
             {expanded ? (
               <div className={css.listBody}>
@@ -368,7 +368,7 @@ export function SeasonJourneyCard({ today, calendar }: { today: Date; calendar: 
             aria-expanded={false}
             aria-controls="season-day-body"
             onClick={() => setBodyOpen(true)}
-            className={cn(css.link, css.toggle, css.openBody)}
+            className={classes(css.link, css.toggle, css.openBody)}
           >
             Today&rsquo;s verse and practice <ChevronDown className={css.chevron} />
           </button>
@@ -385,13 +385,13 @@ export function SeasonJourneyCard({ today, calendar }: { today: Date; calendar: 
           type="button"
           aria-expanded={showAll}
           onClick={() => setShowAll((open) => !open)}
-          className={cn(css.link, css.toggle, css.seeAll)}
+          className={classes(css.link, css.toggle, css.seeAll)}
         >
-          See every day <ChevronDown className={cn(css.chevron, showAll && css.chevronOpen)} />
+          See every day <ChevronDown className={classes(css.chevron, showAll && css.chevronOpen)} />
         </button>
         {showAll ? (
           <>
-            <Link to={`/fasts/${season.id}`} className={cn(css.link, css.tapLink, css.about)}>
+            <Link to={`/fasts/${season.id}`} className={classes(css.link, css.tapLink, css.about)}>
               About the {season.name}: dates and how it is kept
             </Link>
             <JourneyList season={season} calendar={calendar} todayIndex={index} />
@@ -414,7 +414,7 @@ export function SeasonJourneyCard({ today, calendar }: { today: Date; calendar: 
     const firstDay = journeyDay(season, 0, calendar);
     return (
       <Card className={css.card} aria-labelledby="season-journey-title">
-        <h2 id="season-journey-title" className={cn(css.title, css.titleStrong)}>
+        <h2 id="season-journey-title" className={classes(css.title, css.titleStrong)}>
           {season.name} begins {format(season.start, "EEEE, MMMM d")}
         </h2>
         <p className={css.meta}>Coming up, {daysUntil === 1 ? "tomorrow" : `in ${daysUntil} days`}</p>
@@ -424,9 +424,9 @@ export function SeasonJourneyCard({ today, calendar }: { today: Date; calendar: 
             type="button"
             aria-expanded={showAll}
             onClick={() => setShowAll((open) => !open)}
-            className={cn(css.link, css.toggle)}
+            className={classes(css.link, css.toggle)}
           >
-            Preview the days <ChevronDown className={cn(css.chevron, showAll && css.chevronOpen)} />
+            Preview the days <ChevronDown className={classes(css.chevron, showAll && css.chevronOpen)} />
           </button>
           <div className={css.upcomingActions}>
             <ShareSeasonButton season={season} />

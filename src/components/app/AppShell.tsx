@@ -1,7 +1,7 @@
 import { type ComponentType, type ReactNode, useMemo } from "react";
 import { BrandSeal } from "@/components/app/BrandMark";
 import { CenserIcon, ChurchDomeIcon, GospelBookIcon, VigilLampIcon } from "@/components/app/OrthodoxMotifs";
-import { cn } from "@/lib/utils";
+import { classes } from "@/lib/classes";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { ReadAloudBar } from "@/components/app/ReadAloudBar";
 import { useReadAloud } from "@/lib/readAloud";
@@ -38,7 +38,7 @@ function ShellNavigation({
   return (
     <nav
       aria-label={desktop ? t("nav.primary") : t("nav.primaryMobile")}
-      className={cn(css.nav, desktop && css.navDesktop)}
+      className={classes(css.nav, desktop && css.navDesktop)}
     >
       <ToggleGroup
         type="single"
@@ -106,7 +106,7 @@ export function AppShell({
 
       <div className={css.topBar}>
         {/* Today carries the name and date; the other tabs get a slimmer bar so their own heading leads. */}
-        <div className={cn(css.topBarInner, section === "today" && css.topBarToday)}>
+        <div className={classes(css.topBarInner, section === "today" && css.topBarToday)}>
           <div className={css.topBarHeader}>{header}</div>
           <div className={css.topBarNav}>
             <ShellNavigation section={section} items={items} onSectionChange={onSectionChange} desktop />
@@ -118,7 +118,7 @@ export function AppShell({
       <main
         id="main-content"
         tabIndex={-1}
-        className={cn(css.main, reading && css.mainReading)}
+        className={classes(css.main, reading && css.mainReading)}
       >
         {children}
       </main>

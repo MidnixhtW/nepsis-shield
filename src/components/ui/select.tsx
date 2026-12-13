@@ -2,7 +2,7 @@ import * as React from "react";
 import * as SelectPrimitive from "@radix-ui/react-select";
 import { Check, ChevronDown, ChevronUp } from "@/components/icons";
 
-import { cn } from "@/lib/utils";
+import { classes } from "@/lib/classes";
 import css from "./select.module.css";
 
 const Select = SelectPrimitive.Root;
@@ -15,7 +15,7 @@ const SelectTrigger = React.forwardRef<
 >(({ className, children, ...props }, ref) => (
   <SelectPrimitive.Trigger
     ref={ref}
-    className={cn(css.trigger, className)}
+    className={classes(css.trigger, className)}
     {...props}
   >
     {children}
@@ -32,7 +32,7 @@ const SelectScrollUpButton = React.forwardRef<
 >(({ className, ...props }, ref) => (
   <SelectPrimitive.ScrollUpButton
     ref={ref}
-    className={cn(css.scrollButton, className)}
+    className={classes(css.scrollButton, className)}
     {...props}
   >
     <ChevronUp className={css.icon} />
@@ -46,7 +46,7 @@ const SelectScrollDownButton = React.forwardRef<
 >(({ className, ...props }, ref) => (
   <SelectPrimitive.ScrollDownButton
     ref={ref}
-    className={cn(css.scrollButton, className)}
+    className={classes(css.scrollButton, className)}
     {...props}
   >
     <ChevronDown className={css.icon} />
@@ -62,13 +62,13 @@ const SelectContent = React.forwardRef<
   <SelectPrimitive.Portal>
     <SelectPrimitive.Content
       ref={ref}
-      className={cn(css.content, position === "popper" && css.popper, className)}
+      className={classes(css.content, position === "popper" && css.popper, className)}
       position={position}
       {...props}
     >
       <SelectScrollUpButton />
       <SelectPrimitive.Viewport
-        className={cn(css.viewport, position === "popper" && css.viewportPopper)}
+        className={classes(css.viewport, position === "popper" && css.viewportPopper)}
       >
         {children}
       </SelectPrimitive.Viewport>
@@ -84,7 +84,7 @@ const SelectItem = React.forwardRef<
 >(({ className, children, ...props }, ref) => (
   <SelectPrimitive.Item
     ref={ref}
-    className={cn(css.item, className)}
+    className={classes(css.item, className)}
     {...props}
   >
     <span className={css.indicator}>

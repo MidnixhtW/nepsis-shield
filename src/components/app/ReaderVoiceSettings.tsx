@@ -7,7 +7,7 @@ import { READERS, clipUrl, useReader, type ReaderId } from "@/lib/narration";
 import { spokenText } from "@/lib/narrationText";
 import { canReadAloud, startNarration } from "@/lib/readAloud";
 import { onOfflineAudioChange, readerClipUrls, removeReaderOffline, saveReaderOffline, savedClipCount } from "@/lib/offlineAudio";
-import { cn } from "@/lib/utils";
+import { classes } from "@/lib/classes";
 import { Switch } from "@/components/ui/switch";
 import { setIsonEnabled, useIsonEnabled } from "@/lib/ison";
 import css from "./ReaderVoiceSettings.module.css";
@@ -100,7 +100,7 @@ export function ReaderVoiceSettings() {
           return (
             <div
               key={item.id}
-              className={cn(css.reader, selected && css.readerSelected)}
+              className={classes(css.reader, selected && css.readerSelected)}
             >
               <button
                 type="button"
@@ -109,7 +109,7 @@ export function ReaderVoiceSettings() {
                 onClick={() => setReader(item.id)}
                 className={css.readerButton}
               >
-                <span aria-hidden className={cn(css.radio, selected && css.radioSelected)}>
+                <span aria-hidden className={classes(css.radio, selected && css.radioSelected)}>
                   {selected ? <span className={css.radioDot} /> : null}
                 </span>
                 <span className={css.readerText}>

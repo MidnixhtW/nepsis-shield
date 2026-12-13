@@ -1,7 +1,7 @@
 import { Link } from "react-router";
 import { ChevronRight } from "@/components/icons";
 import { Card } from "@/components/ui/card";
-import { cn } from "@/lib/utils";
+import { classes } from "@/lib/classes";
 import css from "./ForThoseWhoServe.module.css";
 
 // Learn > For those who serve: the support the app adds for people who keep watch over others for a living.
@@ -24,7 +24,7 @@ export function ForThoseWhoServe() {
           <li key={to}>
             <Link
               to={to}
-              className={cn("tap", css.link)}
+              className={classes("tap", css.link)}
             >
               <span className={css.text}>
                 <span className={css.label}>{label}</span>

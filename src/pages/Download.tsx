@@ -8,7 +8,7 @@ import { LOOK_AROUND_STATE } from "@/lib/appEvents";
 import { APK_DOWNLOAD_IS_DIRECT, APK_DOWNLOAD_URL } from "@/lib/apkDownload";
 import { INSTALL_PAGE_URL } from "@/lib/publicSite";
 import { toast } from "sonner";
-import { cn } from "@/lib/utils";
+import { classes } from "@/lib/classes";
 import css from "./Download.module.css";
 
 type Device = "iphone" | "android" | "desktop";
@@ -117,7 +117,7 @@ export default function Download() {
 
         <section aria-labelledby="share-title" className={css.share}>
           <h2 id="share-title" className={css.shareTitle}>Give it to someone</h2>
-          <p className={cn("scripture-text", css.shareText)}>
+          <p className={classes("scripture-text", css.shareText)}>
             Send the link, or let them scan the code from your screen. It opens this page on their phone.
           </p>
           <div className={css.shareBody}>
@@ -151,7 +151,7 @@ export default function Download() {
             {STEPS[device].map((step, index) => (
               <li key={step} className={css.step}>
                 <span className={css.stepNumber}>{index + 1}</span>
-                <span className={cn("scripture-text", css.stepText)}>{step}</span>
+                <span className={classes("scripture-text", css.stepText)}>{step}</span>
               </li>
             ))}
           </ol>

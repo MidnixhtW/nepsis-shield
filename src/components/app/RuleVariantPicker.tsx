@@ -1,4 +1,4 @@
-import { cn } from "@/lib/utils";
+import { classes } from "@/lib/classes";
 import { ruleVariants, type VigilanceNeed } from "@/lib/ruleOfVigilance";
 import css from "./RuleVariantPicker.module.css";
 
@@ -18,7 +18,7 @@ export function RuleVariantPicker({
   const active = variants.find((variant) => variant.id === value)?.id ?? variants[0].id;
 
   return (
-    <div role="radiogroup" aria-label="Version of this rule" className={cn(css.picker, className)}>
+    <div role="radiogroup" aria-label="Version of this rule" className={classes(css.picker, className)}>
       {variants.map((variant) => {
         const selected = variant.id === active;
         return (

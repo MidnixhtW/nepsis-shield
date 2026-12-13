@@ -1,6 +1,6 @@
 import { Star } from "@/components/icons";
 import { favoriteFor, toggleFavorite, useFavorites } from "@/lib/favorites";
-import { cn } from "@/lib/utils";
+import { classes } from "@/lib/classes";
 import css from "./FavoriteStar.module.css";
 
 // A star that adds a place to Favorites (shown on Me and Today). `to` is the in-app link.
@@ -21,7 +21,7 @@ export function FavoriteStar({ to, label, className }: { to: string; label?: str
         event.stopPropagation();
         toggleFavorite({ ...item, label: name });
       }}
-      className={cn(css.star, className)}
+      className={classes(css.star, className)}
     >
       <Star aria-hidden className={css.icon} fill={active ? "currentColor" : "none"} />
     </button>

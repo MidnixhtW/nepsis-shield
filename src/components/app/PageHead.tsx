@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { cn } from "@/lib/utils";
+import { classes } from "@/lib/classes";
 import css from "./PageHead.module.css";
 
 /** The page's name and its few actions on one line. No eyebrow or subtitle: facts belong in the page body. */
@@ -18,7 +18,7 @@ export function PageHead({
   className?: string;
 }) {
   return (
-    <header className={cn(css.head, className)}>
+    <header className={classes(css.head, className)}>
       <div className={css.bar}>
         <div className={css.lead}>
           {back}

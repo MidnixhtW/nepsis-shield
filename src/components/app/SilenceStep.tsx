@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { VigilLampIcon } from "@/components/app/OrthodoxMotifs";
-import { cn } from "@/lib/utils";
+import { classes } from "@/lib/classes";
 import css from "./SilenceStep.module.css";
 
 export const SILENCE_TITLE = "Be still";
@@ -41,8 +41,8 @@ export function SilenceStep({ onRemaining }: { onRemaining: (seconds: number) =>
 
   return (
     <div className={css.root}>
-      <VigilLampIcon aria-hidden className={cn("lamp-lit", css.lamp)} />
-      <p className={cn("scripture-text", css.verse)}>Be still, and know that I am God.</p>
+      <VigilLampIcon aria-hidden className={classes("lamp-lit", css.lamp)} />
+      <p className={classes("scripture-text", css.verse)}>Be still, and know that I am God.</p>
       <p className="rubric">Psalm 45:11. Sit in silence and let the words settle.</p>
       <p aria-live="polite" className={css.count}>
         {left > 0 ? `${left} seconds` : "Continue when you are ready."}

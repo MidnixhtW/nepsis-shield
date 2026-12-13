@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { cn } from "@/lib/utils";
+import { classes } from "@/lib/classes";
 import css from "./BreathingRing.module.css";
 
 // The reset's own pattern: in for 4, hold for 2, out for 6. The ring grows, rests and shrinks with it (transform only,
@@ -22,7 +22,7 @@ export function BreathingRing() {
   return (
     <div className={css.root} aria-hidden>
       <div className={css.rings}>
-        <span className={cn("breath-ring", css.outer)} />
+        <span className={classes("breath-ring", css.outer)} />
         <span className={css.inner} />
       </div>
       <p className={css.word}>{PHASES[phase].word}</p>

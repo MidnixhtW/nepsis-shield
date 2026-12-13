@@ -1,7 +1,7 @@
 import * as React from "react";
 import * as LabelPrimitive from "@radix-ui/react-label";
 
-import { cn } from "@/lib/utils";
+import { classes } from "@/lib/classes";
 import css from "./label.module.css";
 
 const Label = React.forwardRef<
@@ -10,7 +10,7 @@ const Label = React.forwardRef<
 >(({ className, ...props }, ref) => (
   <LabelPrimitive.Root
     ref={ref}
-    className={cn(css.label, className)}
+    className={classes(css.label, className)}
     {...props}
   />
 ));

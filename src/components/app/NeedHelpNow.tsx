@@ -5,7 +5,7 @@ import { CrisisResources } from "@/components/app/CrisisResources";
 import { GroundResetButton, groundingLine } from "@/components/app/GroundMeNow";
 import { useResponderMode } from "@/lib/responderMode";
 import { helpItems, rememberHelpChoice, targetPath, type HelpTarget } from "@/lib/shieldTriggers";
-import { cn } from "@/lib/utils";
+import { classes } from "@/lib/classes";
 import css from "./NeedHelpNow.module.css";
 
 export function NeedHelpNow({
@@ -23,7 +23,7 @@ export function NeedHelpNow({
     <div className={css.root}>
       <div className={css.header}>
         <h2 className={css.title}>Take sixty seconds</h2>
-        <p className={cn("scripture-text", css.lead)}>Breathe, pray, then choose what is happening.</p>
+        <p className={classes("scripture-text", css.lead)}>Breathe, pray, then choose what is happening.</p>
       </div>
       <CrisisResources />
       <GroundResetButton className={css.reset}>Start the 60-second reset</GroundResetButton>

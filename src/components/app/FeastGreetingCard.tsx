@@ -4,7 +4,7 @@ import { feastGreeting } from "@/lib/feastGreetings";
 import type { ChurchCalendar } from "@/lib/fastingSeasons";
 import { PUBLIC_SITE_URL } from "@/lib/publicSite";
 import { toast } from "sonner";
-import { cn } from "@/lib/utils";
+import { classes } from "@/lib/classes";
 import css from "./FeastGreetingCard.module.css";
 
 // The feast's greeting on Today, with a button to send it to someone.
@@ -29,7 +29,7 @@ export function FeastGreetingCard({ today, calendar }: { today: Date; calendar: 
   return (
     <Card className={css.card} role="region" aria-label="Feast greeting">
       <p className={css.greeting}>{greeting.greeting}</p>
-      <p className={cn("scripture-text", css.response)}>{greeting.response}</p>
+      <p className={classes("scripture-text", css.response)}>{greeting.response}</p>
       <p className={css.feast}>{greeting.feast}</p>
       <Button type="button" variant="outline" size="sm" className={css.share} onClick={() => void share()}>
         Send the greeting

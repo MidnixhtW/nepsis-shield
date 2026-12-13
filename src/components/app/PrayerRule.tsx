@@ -23,7 +23,7 @@ import {
 } from "@/lib/deviceStorage";
 import { addCustomRuleStep, removeCustomRuleStep, useDailyRhythm } from "@/lib/dailyHabits";
 import { createSimpleIcs, downloadTextFile } from "@/lib/ics";
-import { cn } from "@/lib/utils";
+import { classes } from "@/lib/classes";
 import css from "./PrayerRule.module.css";
 
 type RuleMode = "short" | "standard" | "long";
@@ -306,7 +306,7 @@ export function PrayerRule() {
                   <Button
                     type="button"
                     variant="outline"
-                    className={cn("btn-wrap", css.outlined)}
+                    className={classes("btn-wrap", css.outlined)}
                     onClick={() => {
                       const now = new Date();
                       const start = new Date(
@@ -344,7 +344,7 @@ export function PrayerRule() {
                   <Button
                     asChild
                     variant="outline"
-                    className={cn("btn-wrap", css.outlined)}
+                    className={classes("btn-wrap", css.outlined)}
                   >
                     <a
                       href="https://www.oca.org/orthodoxy/prayers"
@@ -359,7 +359,7 @@ export function PrayerRule() {
             </AccordionContent>
           </AccordionItem>
 
-          <AccordionItem value="privacy" className={cn(css.accordionItem, css.privacyItem)}>
+          <AccordionItem value="privacy" className={classes(css.accordionItem, css.privacyItem)}>
             <AccordionTrigger className={css.privacyTrigger}>Privacy and saving</AccordionTrigger>
             <AccordionContent className={css.panelBody}>
               <div className={css.privacyBox}>

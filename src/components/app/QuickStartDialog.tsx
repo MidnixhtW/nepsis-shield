@@ -3,7 +3,7 @@ import * as Dialog from "@radix-ui/react-dialog";
 import { useLocation, useNavigate } from "react-router";
 import { ArrowLeft, Check, ChevronRight } from "@/components/icons";
 import { Button } from "@/components/ui/button";
-import { cn } from "@/lib/utils";
+import { classes } from "@/lib/classes";
 import { openHelpPanel } from "@/lib/appEvents";
 import { getStoredItem, setStoredItem } from "@/lib/deviceStorage";
 import {
@@ -437,11 +437,11 @@ export function QuickStartDialog({ children }: { children: ReactNode }) {
         </header>
 
         <div ref={scrollArea} className={css.scroll}>
-          <div className={cn(css.steps, step === "welcome" && css.stepsCentered)}>
+          <div className={classes(css.steps, step === "welcome" && css.stepsCentered)}>
           {step === "welcome" ? (
             <section className={css.narrow}>
               <BrandMark detail="full" title="Nepsis Shield" className={css.brand} />
-              <h1 id="onboarding-title" className={cn(css.pageTitle, css.welcomeTitle)}>
+              <h1 id="onboarding-title" className={classes(css.pageTitle, css.welcomeTitle)}>
                 A small rule of prayer you can keep
               </h1>
               <p className={css.welcomeLead}>
@@ -451,7 +451,7 @@ export function QuickStartDialog({ children }: { children: ReactNode }) {
               <button
                 type="button"
                 onClick={helpNow}
-                className={cn("tap", css.helpNow)}
+                className={classes("tap", css.helpNow)}
               >
                                 <span className={css.helpText}>
                   <span className={css.helpTitle}>Need a moment of quiet right now?</span>
@@ -537,7 +537,7 @@ export function QuickStartDialog({ children }: { children: ReactNode }) {
                   {selectedNeeds.length ? `${selectedNeeds.length} of ${MAX_VIGILANCE_NEEDS} chosen` : "Choose at least one"}
                 </p>
               </div>
-              <div className={cn(css.choices, css.choicesNear)}>
+              <div className={classes(css.choices, css.choicesNear)}>
                 {needOptions.map((option) => {
                   const position = selectedNeeds.indexOf(option.id);
                   return (

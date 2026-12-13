@@ -26,7 +26,7 @@ import { decryptJson, decryptString, encryptJson } from "@/lib/cryptoVault";
 import { isStrongPassphrase, strongPassphraseMessage } from "@/lib/passphraseStrength";
 import { toast } from "sonner";
 import { PassphraseMeter } from "@/components/app/PassphraseMeter";
-import { cn } from "@/lib/utils";
+import { classes } from "@/lib/classes";
 import css from "./ConfessionPrep.module.css";
 
 type MapBool = Record<string, boolean>;
@@ -248,7 +248,7 @@ export function ConfessionPrep() {
           <h3 className={css.title}>Confession preparation</h3>
           <p className={css.lead}>A short examination each week, with private notes.</p>
         </div>
-        <p className={cn(css.status, saveStatusClass)}>{saveStatus}</p>
+        <p className={classes(css.status, saveStatusClass)}>{saveStatus}</p>
       </div>
 
       <div className={css.prompts}>

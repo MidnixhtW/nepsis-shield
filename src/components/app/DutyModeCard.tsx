@@ -1,6 +1,6 @@
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
-import { cn } from "@/lib/utils";
+import { classes } from "@/lib/classes";
 import { responderModeOrder, useResponderMode, type ResponderMode } from "@/lib/responderMode";
 import { toast } from "sonner";
 import css from "./DutyModeCard.module.css";
@@ -189,12 +189,12 @@ export function DutyModeCard({ onOpenFieldManual }: { onOpenFieldManual?: () => 
 
           <p className={css.focus}>{active.focus}</p>
 
-          <blockquote className={cn("scripture-text", css.prayer)}>{active.prayer}</blockquote>
+          <blockquote className={classes("scripture-text", css.prayer)}>{active.prayer}</blockquote>
 
           <ol className={css.steps}>
             {active.steps.map((step, index) => (
               <li key={step} className={css.step}>
-                <span className={cn("numeral", css.stepNumber)}>{index + 1}</span>
+                <span className={classes("numeral", css.stepNumber)}>{index + 1}</span>
                 <span>{step}</span>
               </li>
             ))}

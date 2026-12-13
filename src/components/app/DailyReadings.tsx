@@ -23,7 +23,7 @@ import { getStoredItem, setStoredItem } from "@/lib/deviceStorage";
 import { prefsKey, type ReadPrefs } from "@/lib/bible/reader";
 import { markHabitComplete } from "@/lib/dailyHabits";
 import { GospelFathers } from "@/components/app/GospelFathers";
-import { cn } from "@/lib/utils";
+import { classes } from "@/lib/classes";
 import css from "./DailyReadings.module.css";
 
 // Shaped like the two readings that replace it: a name, the reference, then lines of text. Shown only after a delay.
@@ -87,7 +87,7 @@ function ReadingCard({
       </div>
 
       {text ? (
-        <p ref={textRef} className={cn("scripture-text", css.text)} style={{ fontSize: `${size}px` }}>
+        <p ref={textRef} className={classes("scripture-text", css.text)} style={{ fontSize: `${size}px` }}>
           {text}
         </p>
       ) : (
@@ -180,8 +180,8 @@ export function DailyReadings() {
           {/* The Gospel's first line opens the page, to carry through the day. */}
           {gospelLine ? (
             <figure className={css.gospelLine}>
-              <blockquote className={cn("scripture-text", css.gospelQuote)}>&ldquo;{gospelLine}&rdquo;</blockquote>
-              <figcaption className={cn("meta-label", css.gospelRef)}>{gospel?.short_display ?? gospel?.display}</figcaption>
+              <blockquote className={classes("scripture-text", css.gospelQuote)}>&ldquo;{gospelLine}&rdquo;</blockquote>
+              <figcaption className={classes("meta-label", css.gospelRef)}>{gospel?.short_display ?? gospel?.display}</figcaption>
             </figure>
           ) : null}
           <div role="group" aria-label="Text size" className={css.size}>

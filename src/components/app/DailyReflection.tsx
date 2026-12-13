@@ -27,7 +27,7 @@ import { decryptString, encryptString } from "@/lib/cryptoVault";
 import { isStrongPassphrase, strongPassphraseMessage } from "@/lib/passphraseStrength";
 import { toast } from "sonner";
 import { PassphraseMeter } from "@/components/app/PassphraseMeter";
-import { cn } from "@/lib/utils";
+import { classes } from "@/lib/classes";
 import css from "./DailyReflection.module.css";
 
 function keyForDay(dayKey: string) {
@@ -181,12 +181,12 @@ export function DailyReflection() {
       <div className={css.top}>
         <div>
           <h2 className={css.title}>Reflection</h2>
-          <p className={cn(css.muted, css.intro)}>
+          <p className={classes(css.muted, css.intro)}>
             One question for the day and a few honest sentences. Journal date: {dayKey}.
             {dayKey !== format(today, "yyyy-MM-dd") ? " Your open note stays on this date; reopen Reflection to start today’s note." : ""}
           </p>
         </div>
-        <p className={cn(css.status, saveStatusClass)}>{saveStatus}</p>
+        <p className={classes(css.status, saveStatusClass)}>{saveStatus}</p>
       </div>
 
       <Separator className={css.separator} />
@@ -238,7 +238,7 @@ export function DailyReflection() {
                       </Button>
                     </div>
                     <PassphraseMeter passphrase={passphrase} className={css.meter} />
-                    <p className={cn(css.muted, css.spaced)}>
+                    <p className={classes(css.muted, css.spaced)}>
                       Use at least 12 characters. A short or common passphrase can be guessed by anyone who gets this phone&rsquo;s storage or a backup.
                     </p>
                   </div>
@@ -274,7 +274,7 @@ export function DailyReflection() {
               className={css.journal}
               disabled={saveEnabled && locked}
             />
-            <p className={cn(css.muted, css.spaced)}>
+            <p className={classes(css.muted, css.spaced)}>
               {!saveEnabled
                 ? "Not saved. This text is lost if you leave or refresh."
                 : locked

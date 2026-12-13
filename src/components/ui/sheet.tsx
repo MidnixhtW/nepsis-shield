@@ -2,7 +2,7 @@ import * as SheetPrimitive from "@radix-ui/react-dialog";
 import { Close } from "@/components/icons";
 import * as React from "react";
 
-import { cn } from "@/lib/utils";
+import { classes } from "@/lib/classes";
 import css from "./sheet.module.css";
 
 const Sheet = SheetPrimitive.Root;
@@ -16,7 +16,7 @@ const SheetOverlay = React.forwardRef<
   React.ComponentPropsWithoutRef<typeof SheetPrimitive.Overlay>
 >(({ className, ...props }, ref) => (
   <SheetPrimitive.Overlay
-    className={cn(css.overlay, className)}
+    className={classes(css.overlay, className)}
     {...props}
     ref={ref}
   />
@@ -34,7 +34,7 @@ const SheetContent = React.forwardRef<React.ElementRef<typeof SheetPrimitive.Con
       <SheetOverlay />
       <SheetPrimitive.Content
         ref={ref}
-        className={cn(css.content, className)}
+        className={classes(css.content, className)}
         {...props}
       >
         {children}
@@ -49,7 +49,7 @@ const SheetContent = React.forwardRef<React.ElementRef<typeof SheetPrimitive.Con
 SheetContent.displayName = SheetPrimitive.Content.displayName;
 
 const SheetHeader = ({ className, ...props }: React.HTMLAttributes<HTMLDivElement>) => (
-  <div className={cn(css.header, className)} {...props} />
+  <div className={classes(css.header, className)} {...props} />
 );
 SheetHeader.displayName = "SheetHeader";
 
@@ -57,7 +57,7 @@ const SheetTitle = React.forwardRef<
   React.ElementRef<typeof SheetPrimitive.Title>,
   React.ComponentPropsWithoutRef<typeof SheetPrimitive.Title>
 >(({ className, ...props }, ref) => (
-  <SheetPrimitive.Title ref={ref} className={cn(css.title, className)} {...props} />
+  <SheetPrimitive.Title ref={ref} className={classes(css.title, className)} {...props} />
 ));
 SheetTitle.displayName = SheetPrimitive.Title.displayName;
 
@@ -65,7 +65,7 @@ const SheetDescription = React.forwardRef<
   React.ElementRef<typeof SheetPrimitive.Description>,
   React.ComponentPropsWithoutRef<typeof SheetPrimitive.Description>
 >(({ className, ...props }, ref) => (
-  <SheetPrimitive.Description ref={ref} className={cn(css.description, className)} {...props} />
+  <SheetPrimitive.Description ref={ref} className={classes(css.description, className)} {...props} />
 ));
 SheetDescription.displayName = SheetPrimitive.Description.displayName;
 

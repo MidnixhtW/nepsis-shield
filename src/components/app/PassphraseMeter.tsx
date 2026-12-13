@@ -1,5 +1,5 @@
 import { passphraseStrength } from "@/lib/passphraseStrength";
-import { cn } from "@/lib/utils";
+import { classes } from "@/lib/classes";
 import css from "./PassphraseMeter.module.css";
 
 export function PassphraseMeter({
@@ -21,7 +21,7 @@ export function PassphraseMeter({
   });
 
   return (
-    <div className={cn(css.meter, className)}>
+    <div className={classes(css.meter, className)}>
       <div className={css.row}>
         <div className={css.bars}>{bars}</div>
         <span className={css.label}>

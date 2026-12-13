@@ -15,7 +15,7 @@ import { lockPhilokaliaGuide } from "@/lib/philokaliaUnlock";
 import { toast } from "sonner";
 import { PageContainer } from "@/components/app/PageContainer";
 import { PageHead } from "@/components/app/PageHead";
-import { cn } from "@/lib/utils";
+import { classes } from "@/lib/classes";
 import css from "./PhilokaliaGuide.module.css";
 
 type Message = {
@@ -185,7 +185,7 @@ function CalmNote({ title, body }: { title: string; body: string }) {
   return (
     <div>
       <p className={css.noteTitle}>{title}</p>
-      <p className={cn(css.text, css.noteText)}>{body}</p>
+      <p className={classes(css.text, css.noteText)}>{body}</p>
     </div>
   );
 }
@@ -203,10 +203,10 @@ function PatronDetail({ patron, today }: { patron: MyPatron; today: Date }) {
       <p className={css.patronLife}>{patron.life}</p>
       <blockquote className={css.quote}>
         <p className={css.quoteLine}>"{patron.line}"</p>
-        <p className={cn(css.quiet, css.quoteSource)}>{patron.lineSource}</p>
+        <p className={classes(css.quiet, css.quoteSource)}>{patron.lineSource}</p>
       </blockquote>
       <p><span className={css.strong}>Today: </span>{patron.practice}</p>
-      <p className={cn("scripture-text", css.patronPrayer)}>{patron.prayer}</p>
+      <p className={classes("scripture-text", css.patronPrayer)}>{patron.prayer}</p>
       <a
         href={ocaLivesUrl(nextFeast(patron, today))}
         target="_blank"
@@ -375,7 +375,7 @@ export default function PhilokaliaGuide() {
                     {messages.map((message, index) => (
                       <div
                         key={`${message.role}-${index}`}
-                        className={cn(css.message, message.role !== "guide" && css.messageMine)}
+                        className={classes(css.message, message.role !== "guide" && css.messageMine)}
                       >
                         <p className={css.speaker}>
                           {message.role === "guide" ? "Philokalia Guide" : "You"}
@@ -384,7 +384,7 @@ export default function PhilokaliaGuide() {
                       </div>
                     ))}
                     {thinking ? (
-                      <p role="status" className={cn(css.quiet, css.thinking)}>
+                      <p role="status" className={classes(css.quiet, css.thinking)}>
                         <Spinner className={css.spinner} /> The guide is answering…
                       </p>
                     ) : null}
@@ -446,7 +446,7 @@ export default function PhilokaliaGuide() {
                         key={card.title}
                         type="button"
                         onClick={() => void askGuide(card.body)}
-                        className={cn(css.linkRow, css.prompt)}
+                        className={classes(css.linkRow, css.prompt)}
                       >
                         <span className={css.linkTitle}>{card.title}</span>
                         <span className={css.linkNote}>{card.body}</span>
@@ -466,7 +466,7 @@ export default function PhilokaliaGuide() {
                 <p className={css.text}>
                   Start with OCA catechesis, OCA Questions & Answers, OCA Prayers, and OCA Daily Readings. Compare introductory resources from canonical Orthodox jurisdictions, and bring important questions to your priest.
                 </p>
-                <div className={cn(css.links, css.linksSpaced)}>
+                <div className={classes(css.links, css.linksSpaced)}>
                   {sources.map((source) => (
                     <a
                       key={source.url}
@@ -475,7 +475,7 @@ export default function PhilokaliaGuide() {
                       rel="noopener noreferrer"
                       className={css.linkRow}
                     >
-                      <span className={cn(css.linkTitle, css.linkTitleRow)}>
+                      <span className={classes(css.linkTitle, css.linkTitleRow)}>
                         {source.title}
                         <ExternalLink className={css.iconQuiet} />
                       </span>
@@ -507,7 +507,7 @@ export default function PhilokaliaGuide() {
                     href={source.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className={cn(css.linkRow, css.suggestion)}
+                    className={classes(css.linkRow, css.suggestion)}
                   >
                     <span className={css.strong}>{source.title}</span>
                     <span className={css.linkNote}>{source.note}</span>

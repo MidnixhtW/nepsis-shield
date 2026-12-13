@@ -7,7 +7,7 @@ import { Input } from "@/components/ui/input";
 import { nextMemorial, parseDay } from "@/lib/memorials";
 import { LampButton } from "@/components/app/LampButton";
 import { useLitLamps } from "@/lib/vigilLamps";
-import { cn } from "@/lib/utils";
+import { classes } from "@/lib/classes";
 import css from "./CommemorationList.module.css";
 import { useSettings } from "@/hooks/useSettings";
 import { getTradition, traditionWord } from "@/lib/tradition";
@@ -87,7 +87,7 @@ function NameList({
       <h3 className={css.listTitle}>{config.title}</h3>
       <p className={css.hint}>{config.hint}</p>
 
-      <form onSubmit={submit} className={cn(css.form, departed && css.formDeparted)}>
+      <form onSubmit={submit} className={classes(css.form, departed && css.formDeparted)}>
         <Input value={name} onChange={(event) => setName(event.target.value)} placeholder={config.placeholder} aria-label={`Add a name: ${config.title}`} maxLength={60} />
         <Input value={note} onChange={(event) => setNote(event.target.value)} placeholder="Note (optional), e.g. illness" aria-label="Optional note" maxLength={80} />
         {departed ? (
@@ -111,7 +111,7 @@ function NameList({
             <li key={entry.id} className={css.name}>
               <LampButton id={entry.id} name={entry.name} lit={lit.has(entry.id)} />
               <span className={css.nameText}>
-                <span className={cn("scripture-text", css.nameLabel)}>{entry.name}</span>
+                <span className={classes("scripture-text", css.nameLabel)}>{entry.name}</span>
                 {entry.note ? <span className={css.note}>{entry.note}</span> : null}
                 {departed && entry.reposed ? <MemorialLine name={entry.name} reposed={entry.reposed} today={today} /> : null}
               </span>

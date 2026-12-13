@@ -1,6 +1,6 @@
 import { Card } from "@/components/ui/card";
 import { useDailyRhythm } from "@/lib/dailyHabits";
-import { cn } from "@/lib/utils";
+import { classes } from "@/lib/classes";
 import css from "./WeekDots.module.css";
 
 // A quiet record of the last seven days. No streak number to protect: a missed day is simply an empty dot.
@@ -22,7 +22,7 @@ export function WeekDots() {
               data-active={day.active || undefined}
               data-today={day.isToday || undefined}
             />
-            <span className={cn(css.weekday, day.isToday && css.weekdayToday)}>{day.weekday.slice(0, 2)}</span>
+            <span className={classes(css.weekday, day.isToday && css.weekdayToday)}>{day.weekday.slice(0, 2)}</span>
           </li>
         ))}
       </ol>

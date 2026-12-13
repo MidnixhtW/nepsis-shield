@@ -35,7 +35,7 @@ import {
   type SavedGroup,
 } from "@/lib/prayerGroups";
 import { toast } from "sonner";
-import { cn } from "@/lib/utils";
+import { classes } from "@/lib/classes";
 import css from "./PrayerGroups.module.css";
 
 const MAX_REQUEST = 280;
@@ -208,7 +208,7 @@ function JoinGroup({ id, onJoined, onCancel }: { id: string; onJoined: (id: stri
   }
 
   return (
-    <Card className={cn(css.card, css.join)}>
+    <Card className={classes(css.card, css.join)}>
       <div>
         <h2 className={css.viewTitle}>Join a prayer group</h2>
         <p className={css.joinIntro}>Someone invited you to pray with them. Choose the first name the group will see.</p>
@@ -331,7 +331,7 @@ function GroupDetail({ group, onBack }: { group: SavedGroup; onBack: () => void 
             <ul className={css.requests}>
               {view.intentions.map((item) => (
                 <li key={item.id} className={css.request}>
-                  <p className={cn("scripture-text", css.requestText)}>{item.text}</p>
+                  <p className={classes("scripture-text", css.requestText)}>{item.text}</p>
                   <div className={css.requestMeta}>
                     <span className={css.requestBy}>
                       {item.by}, {new Date(item.created).toLocaleDateString(undefined, { month: "short", day: "numeric" })}

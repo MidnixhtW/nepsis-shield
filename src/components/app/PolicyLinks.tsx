@@ -1,5 +1,5 @@
 import { Link } from "react-router";
-import { cn } from "@/lib/utils";
+import { classes } from "@/lib/classes";
 import { OPERATOR_NAME } from "@/lib/publicSite";
 import css from "./PolicyLinks.module.css";
 
@@ -12,7 +12,7 @@ const LINKS = [
 /** The policies and who runs the app, at the foot of every standalone page and on Me. */
 export function PolicyLinks({ className }: { className?: string }) {
   return (
-    <nav aria-label="Policies" className={cn(css.nav, className)}>
+    <nav aria-label="Policies" className={classes(css.nav, className)}>
       {LINKS.map((link) => (
         <Link
           key={link.to}

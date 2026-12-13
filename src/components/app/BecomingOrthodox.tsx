@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { BACKGROUNDS, GLOSSARY, JOURNEY_STAGES } from "@/content/becomingOrthodox";
 import { getStoredItem, setStoredItem } from "@/lib/deviceStorage";
-import { cn } from "@/lib/utils";
+import { classes } from "@/lib/classes";
 import css from "./BecomingOrthodox.module.css";
 import { toast } from "sonner";
 
@@ -71,9 +71,9 @@ export function BecomingOrthodox() {
                   type="button"
                   aria-current={active ? "step" : undefined}
                   onClick={() => save({ ...store, stage: item.id })}
-                  className={cn(css.stage, active && css.stageActive)}
+                  className={classes(css.stage, active && css.stageActive)}
                 >
-                  <span className={cn(css.stageNumber, (active || past) && css.stageNumberReached)}>
+                  <span className={classes(css.stageNumber, (active || past) && css.stageNumberReached)}>
                     {past ? <Check aria-hidden className={css.tick} /> : itemIndex + 1}
                   </span>
                   <span className={css.stageTitle}>{item.title}</span>
@@ -109,10 +109,10 @@ export function BecomingOrthodox() {
                   onClick={() => toggleStep(step)}
                   className={css.step}
                 >
-                  <span className={cn(css.box, checked && css.boxChecked)}>
+                  <span className={classes(css.box, checked && css.boxChecked)}>
                     {checked ? <Check aria-hidden className={css.tick} /> : null}
                   </span>
-                  <span className={cn(checked && css.stepDone)}>{step}</span>
+                  <span className={classes(checked && css.stepDone)}>{step}</span>
                 </button>
               </li>
             );

@@ -1,6 +1,6 @@
 import * as React from "react";
 
-import { cn } from "@/lib/utils";
+import { classes } from "@/lib/classes";
 import css from "./card.module.css";
 
 // Reading content sits on the open page, set off by space and type size, not by a rule. Hairlines belong only
@@ -11,7 +11,7 @@ const Card = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivElemen
     <div
       ref={ref}
       data-section={surface ? undefined : ""}
-      className={cn(
+      className={classes(
         surface ? css.surface : css.section,
         className,
       )}

@@ -1,7 +1,7 @@
 import { format } from "date-fns";
 import { Card } from "@/components/ui/card";
 import { ADVENT_WEEKS, adventStart, adventWeek } from "@/content/westernAdvent";
-import { cn } from "@/lib/utils";
+import { classes } from "@/lib/classes";
 import css from "./WesternAdventCard.module.css";
 
 // The Advent wreath, for Western Rite users: shown on Today from the first Sunday of Advent until Christmas Eve, with
@@ -41,8 +41,8 @@ export function WesternAdventCard({ today }: { today: Date }) {
         <Wreath lit={week} />
         <div className={css.heading}>
           <h2 className={css.theme}>{current.theme}</h2>
-          <p className={cn(css.meta, css.week)}>Western Advent, week {week} of 4</p>
-          <p className={cn(css.meta, css.instruction)}>
+          <p className={classes(css.meta, css.week)}>Western Advent, week {week} of 4</p>
+          <p className={classes(css.meta, css.instruction)}>
             Light {week === 1 ? "the first candle" : `${week} candles`}{current.candle === "rose" ? ", now with the rose candle for Gaudete" : ""} at evening prayer.
           </p>
         </div>

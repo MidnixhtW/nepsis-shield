@@ -2,7 +2,7 @@ import { ExternalLink } from "@/components/icons";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
-import { cn } from "@/lib/utils";
+import { classes } from "@/lib/classes";
 import css from "./ParishFinder.module.css";
 import { useSettings } from "@/hooks/useSettings";
 
@@ -155,7 +155,7 @@ function LocatorButtons({ items }: { items: Locator[] }) {
           key={l.url}
           asChild
           variant="outline"
-          className={cn("btn-wrap", css.locator)}
+          className={classes("btn-wrap", css.locator)}
         >
           <a href={l.url} target="_blank" rel="noopener noreferrer">
             <span className={css.locatorText}>
