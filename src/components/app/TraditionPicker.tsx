@@ -1,6 +1,5 @@
 import { Check } from "@/components/icons";
 import { useSettings } from "@/hooks/useSettings";
-import { choiceHaptic } from "@/lib/haptics";
 import { classes } from "@/lib/classes";
 import css from "./TraditionPicker.module.css";
 import { getTradition, markTraditionChosen, traditionChosen, traditionPatch, TRADITION_OPTIONS, type Tradition } from "@/lib/tradition";
@@ -22,7 +21,6 @@ export function TraditionPicker({ onChosen }: { onChosen?: (tradition: Tradition
               role="radio"
               aria-checked={selected}
               onClick={() => {
-                choiceHaptic();
                 updateSettings(traditionPatch(option.id, settings));
                 markTraditionChosen();
                 onChosen?.(option.id);

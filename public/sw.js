@@ -1,4 +1,4 @@
-const CACHE_NAME = "nepsis-shield-pwa-v24";
+const CACHE_NAME = "nepsis-shield-pwa-v25";
 const NAVIGATION_TIMEOUT_MS = 4000;
 const APP_SHELL = [
   "/",

@@ -283,8 +283,8 @@ export function DailyPrayerFlow() {
 
   function goNext() {
     focusNextStep.current = true;
-    softHaptic();
     if (stepIndex >= steps.length - 1) {
+      softHaptic();
       setCompleted((prev) => ({ ...prev, [progressKey]: true }));
       markPrayerComplete(time, mode);
       // The prayer was offered for someone: light their lamp, or keep the words among the intentions.
@@ -633,7 +633,7 @@ export function DailyPrayerFlow() {
                   <span className="sr-only">Back</span>
                 </Button>
                 {canListen ? (
-                  <AudioRing large on={readingAloud} onToggle={() => { softHaptic(); setReadingAloud((on) => !on); }} />
+                  <AudioRing large on={readingAloud} onToggle={() => setReadingAloud((on) => !on)} />
                 ) : (
                   <span aria-hidden />
                 )}

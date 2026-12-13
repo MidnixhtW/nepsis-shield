@@ -6,7 +6,7 @@ import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { getStoredItem, setStoredItem } from "@/lib/deviceStorage";
-import { softHaptic, markerHaptic } from "@/lib/haptics";
+import { markerHaptic } from "@/lib/haptics";
 import { classes } from "@/lib/classes";
 import css from "./NovenaTracker.module.css";
 
@@ -34,7 +34,6 @@ export function NovenaTracker() {
   function start() {
     const text = intention.trim();
     if (!text || novenas.length >= MAX) return;
-    softHaptic();
     setNovenas((list) => [
       ...list,
       { id: crypto.randomUUID(), intention: text.slice(0, 140), prayer: prayer.trim().slice(0, 80), days: [], startedAt: todayKey() },
@@ -50,7 +49,6 @@ export function NovenaTracker() {
         if (novena.id !== id || novena.days.includes(today) || novena.days.length >= DAYS) return novena;
         const days = [...novena.days, today];
         if (days.length === DAYS) markerHaptic();
-        else softHaptic();
         return { ...novena, days };
       }),
     );

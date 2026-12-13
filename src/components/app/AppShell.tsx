@@ -2,6 +2,7 @@ import { type ComponentType, type ReactNode, useMemo } from "react";
 import { BrandSeal } from "@/components/app/BrandMark";
 import { CenserIcon, ChurchDomeIcon, GospelBookIcon, VigilLampIcon } from "@/components/app/OrthodoxMotifs";
 import { classes } from "@/lib/classes";
+import { enterTab, leaveTab } from "@/lib/tabScroll";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { ReadAloudBar } from "@/components/app/ReadAloudBar";
 import { useReadAloud } from "@/lib/readAloud";
@@ -43,7 +44,16 @@ function ShellNavigation({
       <ToggleGroup
         type="single"
         value={section}
-        onValueChange={(value) => value && onSectionChange(value as AppSection)}
+        onValueChange={(value) => {
+          // Tapping the tab already open returns to its top, the way native tab bars behave.
+          if (!value || value === section) {
+            window.scrollTo({ top: 0, left: 0, behavior: "auto" });
+            return;
+          }
+          leaveTab(section);
+          enterTab(value);
+          onSectionChange(value as AppSection);
+        }}
         className={css.tabGroup}
       >
         {items.map(([key, meta]) => {

@@ -53,7 +53,6 @@ export function LectioDivina() {
 
   function go(next: number) {
     moved.current = true;
-    softHaptic();
     setResting(false);
     setLeft(REST_SECONDS);
     setStep(next);

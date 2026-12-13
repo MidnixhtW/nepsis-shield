@@ -4,7 +4,6 @@ import { Card } from "@/components/ui/card";
 import { Progress } from "@/components/ui/progress";
 import { STATIONS, STATIONS_CLOSE, STATIONS_RESPONSE, STATIONS_VERSICLE } from "@/content/stations";
 import { getStoredItem, setStoredItem } from "@/lib/deviceStorage";
-import { softHaptic } from "@/lib/haptics";
 import css from "./StationsGuide.module.css";
 
 const PLACE_KEY = "stations:place";
@@ -27,7 +26,6 @@ export function StationsGuide() {
 
   function go(next: number) {
     moved.current = true;
-    softHaptic();
     setIndex(next);
   }
 
