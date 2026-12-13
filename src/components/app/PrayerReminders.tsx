@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Bell, CalendarPlus } from "lucide-react";
+import { CalendarPlus } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
@@ -235,12 +235,11 @@ export function PrayerReminders() {
             {push ? " On iPhone, add the app to your Home Screen first." : ""}
           </p>
         </div>
-        <Bell className="h-5 w-5 text-muted-foreground" />
       </div>
       <Separator className="my-4" />
       <div className="grid gap-3">
         {(Object.keys(prayerLabels) as PrayerTime[]).filter((key) => key !== "angelus" || settings.westernRite).map((key) => (
-          <div key={key} className="grid gap-3 rounded-lg border border-border/60 bg-muted/20 p-4 sm:grid-cols-[1fr_auto] sm:items-center">
+          <div key={key} className="grid gap-3 rounded-lg border border-border bg-muted/20 p-4 sm:grid-cols-[1fr_auto] sm:items-center">
             <div className="flex items-center gap-3">
               <Switch
                 aria-label={`${prayerLabels[key]} reminder`}
@@ -267,7 +266,7 @@ export function PrayerReminders() {
                 <Button
                   type="button"
                   variant="outline"
-                  className="border-border/60"
+                  className="border-border"
                   onClick={() => addToCalendar(key)}
                 >
                   <CalendarPlus className="mr-2 h-4 w-4" /> Add to calendar

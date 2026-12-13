@@ -1,5 +1,5 @@
 import { useId, useState } from "react";
-import { ChevronDown, ScrollText } from "lucide-react";
+import { ChevronDown } from "lucide-react";
 import { hasCommentary, useChapterCommentary, type FatherQuote } from "@/lib/commentary";
 import type { OrthocalReading } from "@/lib/orthocal";
 import { cn } from "@/lib/utils";
@@ -46,15 +46,14 @@ export function GospelFathers({ reading }: { reading?: OrthocalReading }) {
   const shown = showAll ? quotes : quotes.slice(0, FIRST_SHOWN);
 
   return (
-    <section className="rounded-lg border border-border/60 bg-card/60">
+    <section className="border-y border-border/60">
       <button
         type="button"
         aria-expanded={open}
         aria-controls={panelId}
         onClick={() => setOpen((value) => !value)}
-        className="flex min-h-14 w-full items-center gap-3 px-4 py-3 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+        className="flex min-h-14 w-full items-center gap-3 px-1 py-3 text-left hover:bg-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
       >
-        <ScrollText aria-hidden className="h-5 w-5 shrink-0 text-accent" />
         <span className="min-w-0 flex-1">
           <span className="block font-display text-lg">The Fathers on this Gospel</span>
           <span className="block text-sm text-muted-foreground">
@@ -64,14 +63,14 @@ export function GospelFathers({ reading }: { reading?: OrthocalReading }) {
         <ChevronDown aria-hidden className={cn("h-5 w-5 shrink-0 text-muted-foreground transition-transform", open && "rotate-180")} />
       </button>
       {open ? (
-        <div id={panelId} className="grid gap-4 border-t border-border/60 px-4 py-4">
+        <div id={panelId} className="grid gap-4 border-t border-border/60 px-1 py-4">
           {shown.map((quote, index) => (
             <figure key={index}>
               <figcaption className="text-sm font-semibold">
                 {quote.father}
                 <span className="font-normal text-muted-foreground">, on {quote.range ? `${book} ${quote.range}` : quote.where}</span>
               </figcaption>
-              <blockquote className="scripture-text mt-1 text-lg leading-relaxed text-foreground/90">{quote.text}</blockquote>
+              <blockquote className="scripture-text mt-1 text-lg leading-relaxed text-foreground">{quote.text}</blockquote>
               <p className="mt-1 text-xs text-muted-foreground">{quote.source}</p>
             </figure>
           ))}

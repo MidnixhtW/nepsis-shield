@@ -35,10 +35,7 @@
     line-height: 0.82;
     color: hsl(var(--rubric));
   }
-}
 
-/* Small metadata, as a printed calendar sets it: the feast's rank, the fasting rule, a date. Sans, tracked, upper case. */
-@layer components {
   /* Small quiet text for the fast, the tone and lengths: sentence case, read the way it is said. */
   .meta-label {
     font-family: var(--font-ui);
@@ -46,5 +43,12 @@
     font-weight: 500;
     letter-spacing: 0.01em;
     line-height: 1.4;
+  }
+
+  /* Step numbers and counts, set in the condensed face loaded for the duty tools. */
+  .numeral {
+    font-family: "Barlow Condensed", "Arial Narrow", sans-serif;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums lining-nums;
   }
 }

@@ -23,8 +23,8 @@ export const tileArt = (key: string) => `/icons/tiles/${key}.webp`;
 
 export type LauncherGroup = { title: string; tiles: LauncherTile[] };
 
-// The starting screen of Pray and Learn. One lead card (what fits now, or where you left off), then every practice as a
-// compact list in a few groups. Stars live on each practice's own screen, so the list stays quiet.
+// The starting screen of Pray and Learn: one lead card (what fits now, or where you left off), then every practice in
+// a few groups.
 export function SectionLauncher({ groups, lead }: { groups: LauncherGroup[]; lead?: LauncherTile | null }) {
   return (
     <div className="grid gap-9">
@@ -36,8 +36,7 @@ export function SectionLauncher({ groups, lead }: { groups: LauncherGroup[]; lea
   );
 }
 
-// A row of icons you swipe through, the way a prayer book opens on a picture: the icon, its name, and how long it
-// takes. No line of explanation under each one; the picture and the name carry it.
+// A swipeable row of icons, each with its name and how long it takes.
 function ArtShelf({ group }: { group: LauncherGroup }) {
   return (
     <section aria-labelledby={groupId(group.title)}>
@@ -57,9 +56,9 @@ function ArtShelf({ group }: { group: LauncherGroup }) {
                   alt=""
                   loading="lazy"
                   decoding="async"
-                  className="h-full w-full object-cover transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-active:scale-[0.985] motion-reduce:transition-none"
+                  className="h-full w-full object-cover transition-transform duration-500 ease-brand group-active:scale-[0.985] motion-reduce:transition-none"
                 />
-                </span>
+              </span>
               <span className="mt-2.5 block px-0.5 font-display text-base leading-snug">{tile.label}</span>
               {tile.duration ? <span className="meta-label mt-0.5 block px-0.5 text-muted-foreground">{tile.duration}</span> : null}
             </Link>
@@ -99,13 +98,11 @@ function groupId(title: string) {
   return `launcher-${title.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`;
 }
 
-// The prayer for this hour (or where you left off), large: its icon, uncovered, with its name and one way in under
-// it, like the caption on a printed icon card. The only line under the name is how long it takes.
+// The prayer for this hour, or where you left off: its icon uncropped, with the name and one button as the caption.
 function LeadCard({ tile }: { tile: LauncherTile }) {
   const meta = tile.duration;
   return (
     <Link to={tile.to} className="group block focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring">
-      {/* The icon whole, at its own proportions, never cropped; the name under it is its caption. */}
       <figure>
         {tile.art ? (
           <div className="flex justify-center bg-muted/60 px-4 py-4">

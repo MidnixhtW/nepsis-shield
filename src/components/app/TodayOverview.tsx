@@ -48,7 +48,6 @@ export function TodayOverview({ onNavigate, onOpenRoute }: {
     ? `https://www.goarch.org/chapel?date=${encodeURIComponent(format(today, "M/d/yyyy"))}`
     : q.data?.sources.ocaDailyUrl ?? buildOcaDailyUrl(today);
 
-
   // Keep the Android home-screen widget current: two weeks of days, with today's fast once it has loaded.
   const fastToday = q.data ? [q.data.fasting.description, q.data.fasting.exception].filter(Boolean).join(", ") : undefined;
   useEffect(() => {
@@ -58,8 +57,6 @@ export function TodayOverview({ onNavigate, onOpenRoute }: {
   // The "Ground Me Now" app shortcut links to /today#ground, so open the reset straight away when that is the target.
   const groundOnLoad = typeof window !== "undefined" && window.location.hash === "#ground";
 
-  // Today is one page of the day. Left (first on phones): the icon, the day in a sentence, and one Begin. Right: the
-  // day set like a book, a red heading for each section and a rule between them. Last: your own things, together.
   const gospel = q.data ? readingText(q.data.readings.gospel, 220) : "";
   // The rule in plain words ("Fish, wine and oil allowed"), the same as under the day's feast at the top.
   const fastRule = q.data ? (q.data.fasting.exception ? fastBadge(q.data.fasting).label : q.data.fasting.description) : "";
@@ -212,8 +209,8 @@ export function TodayOverview({ onNavigate, onOpenRoute }: {
               <div id="ground" className="flex flex-wrap items-center gap-3 py-4">
                 <HeartPulse aria-hidden className="h-5 w-5 shrink-0 text-accent" />
                 <div className="min-w-0 flex-1">
-                  <p className="text-sm font-semibold">Under pressure?</p>
-                  <p className="text-sm text-foreground/75">A one-minute reset, in four steps.</p>
+                  <p className="text-sm font-semibold">A minute to steady yourself</p>
+                  <p className="text-sm text-foreground/75">Four steps of breath and prayer.</p>
                 </div>
                 <GroundResetButton variant="outline" size="sm" defaultOpen={groundOnLoad}>
                   Start reset

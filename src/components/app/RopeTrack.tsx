@@ -107,7 +107,7 @@ export function RopeTrack({
       onPointerCancel={up}
       onKeyDown={key}
       className={cn(
-        "relative h-72 w-full touch-none select-none overflow-hidden rounded-lg border border-border/60 bg-background/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+        "relative h-72 w-full touch-none select-none overflow-hidden rounded-lg border border-border focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
         locked ? "cursor-default" : "cursor-grab active:cursor-grabbing",
       )}
     >

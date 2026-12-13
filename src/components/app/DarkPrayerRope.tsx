@@ -109,7 +109,7 @@ export function DarkPrayerRope({
       </div>
       <button
         type="button"
-        className="absolute right-3 top-[max(0.75rem,env(safe-area-inset-top))] rounded-lg px-3 py-2 text-xs text-neutral-800"
+        className="absolute right-3 top-[max(0.75rem,env(safe-area-inset-top))] min-h-11 rounded-lg px-3 text-xs text-neutral-800"
         onPointerDown={(event) => event.stopPropagation()}
         onPointerUp={(event) => {
           event.stopPropagation();

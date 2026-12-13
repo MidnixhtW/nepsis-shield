@@ -56,7 +56,7 @@ export function BecomingOrthodox() {
   return (
     <div className="grid gap-4">
       <Card className="py-5 sm:py-6">
-        <h2 className="text-2xl font-semibold tracking-tight">Where are you on the way?</h2>
+        <h2 className="text-2xl font-semibold tracking-tight">Where you are on the way</h2>
         <p className="mt-2 text-sm leading-relaxed text-foreground">
           Pick the step you are on. Parishes do things a little differently, so where your priest says something different, follow your priest. What you mark here stays on this device.
         </p>
@@ -91,18 +91,15 @@ export function BecomingOrthodox() {
         <p className="mt-1 text-sm text-muted-foreground">Step {index + 1} of {JOURNEY_STAGES.length}, {stage.short}</p>
         <p className="mt-2 text-sm leading-relaxed text-foreground/90">{stage.about}</p>
 
-        <h4 className="mt-5 text-xs font-semibold text-muted-foreground">What to expect</h4>
-        <ul className="mt-2 grid gap-2">
+        <h4 className="mt-5 text-sm font-semibold">What to expect</h4>
+        <ul className="mt-2 list-disc space-y-2 pl-5 text-sm leading-relaxed marker:text-muted-foreground">
           {stage.expect.map((line) => (
-            <li key={line} className="flex gap-2.5 text-sm leading-relaxed">
-              <span aria-hidden className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" />
-              <span>{line}</span>
-            </li>
+            <li key={line}>{line}</li>
           ))}
         </ul>
 
-        <h4 className="mt-5 text-xs font-semibold text-muted-foreground">Next steps</h4>
-        <ul className="mt-2 grid gap-2">
+        <h4 className="mt-5 text-sm font-semibold">Next steps</h4>
+        <ul className="mt-1 divide-y divide-border">
           {stage.steps.map((step) => {
             const checked = store.done.includes(`${stage.id}:${step}`);
             return (
@@ -112,7 +109,7 @@ export function BecomingOrthodox() {
                   role="checkbox"
                   aria-checked={checked}
                   onClick={() => toggleStep(step)}
-                  className="flex w-full items-start gap-3 rounded-lg border border-border/60 px-3.5 py-3 text-left text-sm hover:bg-muted/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                  className="flex min-h-11 w-full items-start gap-3 px-1 py-3 text-left text-sm hover:bg-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
                 >
                   <span className={cn("mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-md border", checked ? "border-accent bg-accent text-accent-foreground" : "border-border")}>
                     {checked ? <Check aria-hidden className="h-3.5 w-3.5" /> : null}
@@ -141,17 +138,14 @@ export function BecomingOrthodox() {
           <AccordionItem value="from">
             <AccordionTrigger className="text-base font-semibold">Where you're coming from</AccordionTrigger>
             <AccordionContent>
-              <Accordion type="single" collapsible className="rounded-lg border px-4">
+              <Accordion type="single" collapsible>
                 {BACKGROUNDS.map((background) => (
                   <AccordionItem key={background.id} value={background.id} className="last:border-b-0">
                     <AccordionTrigger className="text-sm font-semibold">{background.label}</AccordionTrigger>
                     <AccordionContent>
-                      <ul className="grid gap-2">
+                      <ul className="list-disc space-y-2 pl-5 text-sm leading-relaxed marker:text-muted-foreground">
                         {background.notes.map((note) => (
-                          <li key={note} className="flex gap-2.5 text-sm leading-relaxed">
-                            <span aria-hidden className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" />
-                            <span>{note}</span>
-                          </li>
+                          <li key={note}>{note}</li>
                         ))}
                       </ul>
                     </AccordionContent>

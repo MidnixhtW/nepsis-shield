@@ -2,10 +2,9 @@ import { useEffect, useMemo, useState } from "react";
 import { useCurrentDay } from "@/hooks/useCurrentDay";
 import { format } from "date-fns";
 import { useNavigate } from "react-router";
-import { BookOpen, CalendarDays, CheckCircle2, Play, RotateCcw } from "lucide-react";
+import { Play, RotateCcw } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
-import { Separator } from "@/components/ui/separator";
 import { Badge } from "@/components/ui/badge";
 import { Checkbox } from "@/components/ui/checkbox";
 import { getStoredItem, removeStoredItem, setStoredItem } from "@/lib/deviceStorage";
@@ -128,50 +127,20 @@ export function ReadingPlans() {
   return (
     <div className="grid gap-4">
       <Card className="py-5">
-        <div className="flex items-start justify-between gap-3">
-          <div>
-            <h2 className="text-xl font-semibold tracking-tight">Reading plans</h2>
-            <p className="mt-1 text-sm text-muted-foreground">
-              Small, consistent Scripture, built for real life.
-            </p>
+        <h2 className="text-xl font-semibold tracking-tight">Reading plans</h2>
+        <p className="mt-1 text-sm text-muted-foreground">A short passage each day. Readings for {format(today, "MMMM d")}.</p>
 
-          </div>
-          <BookOpen className="h-5 w-5 text-muted-foreground" />
-        </div>
-
-        <Separator className="my-4" />
-
-        <div className="grid gap-3">
-          <div className="rounded-lg border border-border/60 bg-muted/20 p-4">
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <div className="flex flex-wrap items-center gap-2">
-                <Badge className="text-xs font-semibold text-foreground">
-                  {format(today, "MMMM d")}
-                </Badge>
-                <Badge className="text-xs font-semibold text-muted-foreground">
-                  Tap “Open” to read
-                </Badge>
-              </div>
-              <div className="flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
-                <CalendarDays className="h-4 w-4" />
-                Today
-              </div>
-            </div>
-          </div>
-
+        <ul className="mt-4 divide-y divide-border border-y border-border">
           {plans.map((p) => {
             const done = completion[p.id] ?? false;
             return (
-              <div
-                key={p.id}
-                className="rounded-lg border border-border/60 bg-background/50 p-4"
-              >
+              <li key={p.id} className="py-4">
                 <div className="flex items-start justify-between gap-3">
                   <div>
                     <div className="flex flex-wrap items-center gap-2">
                       <p className="text-sm font-semibold tracking-tight">{p.title}</p>
                       {done ? (
-                        <Badge className="text-xs font-semibold text-success dark:text-success">
+                        <Badge className="text-success">
                           Done
                         </Badge>
                       ) : null}
@@ -185,14 +154,14 @@ export function ReadingPlans() {
                   <div className="flex flex-col items-end gap-2">
                     <Button
                       type="button"
-                      className="h-10"
+                      className="h-11"
                       aria-label={`Open ${p.todayLabel}`}
                       onClick={() => openRef(p.refToOpen, p.id)}
                     >
                       <Play className="mr-2 h-4 w-4" /> Open
                     </Button>
 
-                    <label className="flex items-center gap-2 text-xs text-muted-foreground">
+                    <label className="flex min-h-11 items-center gap-2 text-sm text-muted-foreground">
                       <Checkbox
                         aria-label={`Mark ${p.title} done for today`}
                         checked={done}
@@ -202,26 +171,17 @@ export function ReadingPlans() {
                     </label>
                   </div>
                 </div>
-              </div>
+              </li>
             );
           })}
-        </div>
+        </ul>
       </Card>
 
       <Card className="py-5">
-        <div className="flex items-start justify-between gap-3">
-          <div>
-            <h3 className="text-base font-semibold tracking-tight">Gospel plan start date</h3>
-            <p className="mt-1 text-sm text-muted-foreground">
-              Start today (recommended), or reset anytime.
-            </p>
-          </div>
-          <CheckCircle2 className="h-5 w-5 text-muted-foreground" />
-        </div>
+        <h3 className="text-base font-semibold tracking-tight">Gospel plan start date</h3>
+        <p className="mt-1 text-sm text-muted-foreground">Start the Gospel plan today. You can reset it at any time.</p>
 
-        <Separator className="my-4" />
-
-        <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-4 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
           <p className="text-sm">
             {gospelStart ? (
               <>
@@ -235,7 +195,6 @@ export function ReadingPlans() {
           <div className="flex flex-wrap gap-2">
             <Button
               type="button"
-             
               onClick={() => {
                 setStoredItem(gospelStartKey(), todayIso, { ttlMs: 1000 * 60 * 60 * 24 * 365 });
                 setGospelStart(todayIso);
@@ -246,7 +205,7 @@ export function ReadingPlans() {
             <Button
               type="button"
               variant="outline"
-              className="border-border/60"
+              className="border-border"
               onClick={() => {
                 removeStoredItem(gospelStartKey());
                 setGospelStart(null);
@@ -258,7 +217,7 @@ export function ReadingPlans() {
         </div>
 
         <p className="mt-3 text-sm text-muted-foreground">
-          Note: reading plans are devotional helpers; adapt with your priest/spiritual father.
+          Reading plans are a help to prayer. Ask your priest or spiritual father how to adapt them.
         </p>
       </Card>
     </div>

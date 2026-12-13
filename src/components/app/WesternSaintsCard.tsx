@@ -1,5 +1,4 @@
 import { ExternalLink, Star } from "lucide-react";
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { MONTH_NAMES, WESTERN_SAINTS, type WesternSaint } from "@/content/westernSaints";
@@ -18,22 +17,15 @@ export function WesternSaintsCard() {
     <Card id="west" className="scroll-mt-24 py-4 sm:py-5">
       <details>
         <summary className="cursor-pointer list-none rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
-          <div className="flex flex-wrap items-end justify-between gap-2">
-            <div>
-              <h2 className="text-lg font-semibold tracking-tight">Saints of the West</h2>
-              <p className="mt-1 max-w-2xl text-sm leading-relaxed text-foreground">
-                Orthodox saints of Britain, Ireland, Gaul and Rome from before 1054, honoured East and West. Dear to Western Rite parishes, and to anyone with one of their names.
-              </p>
-            </div>
-            <Badge variant="outline" className="border-border/60">
-              {WESTERN_SAINTS.length} saints
-            </Badge>
-          </div>
+          <h2 className="text-lg font-semibold">Saints of the West</h2>
+          <p className="mt-1 max-w-2xl text-sm leading-relaxed text-foreground">
+            Orthodox saints of Britain, Ireland, Gaul and Rome from before 1054, honoured East and West. Dear to Western Rite parishes, and to anyone with one of their names.
+          </p>
         </summary>
-        <ul className="mt-4 grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
+        <ul className="mt-4 divide-y divide-border/60 border-y border-border/60">
           {WESTERN_SAINTS.map((saint) => (
-            <li key={saint.name} className="rounded-xl border border-border/50 bg-background/45 p-3 shadow-sm sm:p-4">
-              <h3 className="text-sm font-semibold tracking-tight text-foreground">{saint.name}</h3>
+            <li key={saint.name} className="py-3">
+              <h3 className="text-sm font-semibold text-foreground">{saint.name}</h3>
               <p className="text-xs text-muted-foreground">
                 {MONTH_NAMES[saint.month - 1]} {saint.day}, {saint.region}
               </p>

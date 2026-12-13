@@ -1,6 +1,6 @@
-# Nepsis Shield launch kit
+# Store listing and launch posts
 
-Everything here is ready to copy and upload. Regenerate the images after UI changes with
+Text for the Play Store listing and for announcing the app. Regenerate the images after UI changes with
 `node scripts/generate-store-assets.mjs` (with a local build running on port 4173).
 
 ---
@@ -14,8 +14,6 @@ Everything here is ready to copy and upload. Regenerate the images after UI chan
 > Orthodox prayer, Scripture, saints & fasts. Free, private, and works offline.
 
 **Category:** Lifestyle · **Tags:** Prayer, Bible, Spirituality
-
-**Privacy policy URL:** https://www.nepsisshield.com/privacy
 
 **Full description** (4000 characters max)
 
@@ -48,14 +46,14 @@ Everything here is ready to copy and upload. Regenerate the images after UI chan
 > • A simple personal Rule of Vigilance built from what you need most
 > • The hour of prayer shown beside the date
 >
-> PRIVATE BY DESIGN
+> PRIVACY
 > No account, no ads, and no tracking in the app. Your prayers, names, notes, and progress stay on your phone, with an optional encrypted backup. Prayer groups, if you join one, keep the requests you share on the app's server.
 >
 > Nepsis Shield supports prayer and learning; it does not replace your priest, chaplain, or counselor.
 
 **Privacy policy URL:** https://www.nepsisshield.com/privacy-policy (Terms: `/terms`, Cookie Policy: `/cookies`).
 
-**Data safety answers (Android app)** — check these against the current build before submitting. Prayer groups and the fast count are optional features that send data to the app's server, so "None" is not accurate:
+**Data safety answers (Android app).** Check these against the current build before submitting. Prayer groups and the fast count are optional features that send data to the app's server, so "None" is not accurate:
 - Data collected (all optional, all for **App functionality**, encrypted in transit):
   - **Personal info → Name**: the first name a person chooses in a prayer group.
   - **App activity → Other user-generated content**: prayer requests and daily prayer marks in a group.
@@ -69,7 +67,7 @@ Everything here is ready to copy and upload. Regenerate the images after UI chan
 - The website's cookie-free visit counts (Vercel Web Analytics) are not part of the Android app.
 
 **Graphics** (in `play-store/`)
-- `feature-graphic.png` — 1024 × 500, required
+- `feature-graphic.png`: 1024 × 500, required
 - Phone screenshots, 1080 × 2160: `1-today-journey.png`, `2-full-screen-prayer.png`, `3-help-now.png`, `4-names.png`, `5-scripture.png`, `6-learn-by-heart.png`
 - App icon: `public/icons/icon-512.png`
 
@@ -79,14 +77,16 @@ Everything here is ready to copy and upload. Regenerate the images after UI chan
 
 Image: `nativity-fast-share.png` (1080 × 1080). Post a few days before the fast begins.
 
-**Reddit** (r/OrthodoxChristianity — read the subreddit's self-promotion rules first, and ask the moderators if unsure)
+**Reddit** (r/OrthodoxChristianity: read the subreddit's self-promotion rules first, and ask the moderators if unsure)
 > **Title:** I made a free Nativity Fast companion app (no account, works offline)
 >
 > I've been building Nepsis Shield, a free Orthodox prayer app, and just added day-by-day journeys for the fasting seasons. For the Nativity Fast, each day has a short theme, a traditional prayer, and one practice, with the feasts along the way (the Entrance of the Theotokos, St. Nicholas, the Sunday of the Forefathers). It follows the New or Old Calendar.
 >
 > There's also a list of names for health and repose that it prays with you and prints for church, St. Seraphim's short rule for busy days, and a "Help" button for hard moments. No account, no ads. Your names, notes and prayer rule stay on your phone; only optional features you turn on, such as prayer groups and web reminders, send anything to the server.
 >
-> https://www.nepsisshield.com — I'd be grateful for corrections from anyone who knows the services better than I do.
+> https://www.nepsisshield.com
+>
+> I'd be grateful for corrections from anyone who knows the services better than I do.
 
 **Facebook / Instagram**
 > The Nativity Fast begins November 15. Forty days to prepare for the birth of Christ: a short prayer and practice each day, with the saints along the way. Free, no account, works offline. nepsisshield.com

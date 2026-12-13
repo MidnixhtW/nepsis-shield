@@ -47,20 +47,14 @@ export function ConnectionStatusBanner() {
         role="status"
         aria-live="polite"
         className={
-          "pointer-events-auto flex max-w-md items-center gap-3 rounded-lg border px-4 py-3 text-sm font-medium shadow-lg " +
+          "pointer-events-auto flex max-w-md items-center gap-3 rounded-lg border px-4 py-3 text-sm font-medium shadow-sm " +
           (isOffline
             ? "border-border bg-secondary text-accent"
             : "border-success/40 bg-card text-success")
         }
       >
-        <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-white/10">
-          {isOffline ? <WifiOff className="h-4 w-4" /> : <Wifi className="h-4 w-4" />}
-        </span>
-        <span>
-          {isOffline
-            ? "You are currently using the app offline. Saved and local features still work."
-            : "Now connected."}
-        </span>
+        {isOffline ? <WifiOff aria-hidden className="h-4 w-4 shrink-0" /> : <Wifi aria-hidden className="h-4 w-4 shrink-0" />}
+        <span>{isOffline ? "Offline. Everything saved on this phone still works." : "Back online."}</span>
       </div>
     </div>
   );

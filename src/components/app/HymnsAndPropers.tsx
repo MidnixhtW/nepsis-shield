@@ -1,7 +1,7 @@
 import { useMemo, useState } from "react";
 import { useCurrentDay } from "@/hooks/useCurrentDay";
 import { format } from "date-fns";
-import { ExternalLink, Music, PlayCircle } from "lucide-react";
+import { ExternalLink, PlayCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
@@ -53,7 +53,6 @@ export function HymnsAndPropers() {
           <div>
             <h2 className="text-xl font-semibold tracking-tight">Hymns & propers</h2>
           </div>
-          <Music className="h-5 w-5 text-muted-foreground" />
         </div>
 
         <Separator className="my-4" />
@@ -89,7 +88,7 @@ export function HymnsAndPropers() {
             <Button
               asChild
               variant="outline"
-              className="btn-wrap h-11 justify-between border-border/60 bg-background/50 hover:bg-background/70"
+              className="btn-wrap h-11 justify-between border-border hover:bg-hover"
             >
               <a
                 href="https://www.oca.org/saints/troparia"
@@ -103,7 +102,7 @@ export function HymnsAndPropers() {
             <Button
               type="button"
               variant="outline"
-              className="btn-wrap h-11 justify-between border-border/60 bg-background/50 hover:border-input hover:bg-background/70"
+              className="btn-wrap h-11 justify-between border-border hover:border-input hover:bg-hover"
               onClick={() => playTrack(getSanctuaryTrack("afr-music"))}
             >
               Play live chant radio <PlayCircle className="h-4 w-4" />
@@ -111,12 +110,10 @@ export function HymnsAndPropers() {
           </div>
 
           <p className="break-words text-sm text-muted-foreground">
-            Sources: {buildOcaDailyUrl(today)}, {formatGoarchChapelUrl(today)},
-            https://www.oca.org/saints/troparia and https://dcs.goarch.org/goa/dcs/dcs.html
+            Hymns are taken from the OCA, the Greek Orthodox Archdiocese and the AGES Digital Chant Stand.
           </p>
         </div>
       </Card>
-
     </div>
   );
 }

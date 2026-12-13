@@ -2,25 +2,17 @@ import { useEffect, useMemo, useState } from "react";
 import { useDailyCalendar } from "@/hooks/useDailyCalendar";
 import { DailyContentStatus } from "@/components/app/DailyContentStatus";
 import { format } from "date-fns";
-import {
-  ExternalLink,
-  KeyRound,
-  PenLine,
-  ShieldAlert,
-  Trash2,
-} from "lucide-react";
+import { ExternalLink, KeyRound, PenLine, Trash2 } from "lucide-react";
 import {
   Accordion,
   AccordionContent,
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Separator } from "@/components/ui/separator";
-
 import { Switch } from "@/components/ui/switch";
 import { Textarea } from "@/components/ui/textarea";
 import {
@@ -55,10 +47,8 @@ export function DailyReflection() {
 
   const [note, setNote] = useState("");
   const [saveEnabled, setSaveEnabled] = useState(false);
-
-  // passphrase is never persisted; it's session-only.
+  // Held in memory only, never written to storage.
   const [passphrase, setPassphrase] = useState("");
-
   const [locked, setLocked] = useState(false);
   const [legacyPlaintextNote, setLegacyPlaintextNote] = useState<string | null>(null);
 
@@ -71,12 +61,10 @@ export function DailyReflection() {
 
   useEffect(() => {
     setStoredItem(saveEnabledKey(), saveEnabled);
-    // When saving is enabled, lock until passphrase is provided
     if (saveEnabled) setLocked(true);
   }, [saveEnabled]);
 
   useEffect(() => {
-    // Load saved note when enabled.
     if (!saveEnabled) return;
 
     const legacy = getLegacyPlaintextSensitiveNote(keyForDay(dayKey));
@@ -88,11 +76,7 @@ export function DailyReflection() {
     }
 
     setLegacyPlaintextNote(null);
-    const stored = getStoredItem<StoredNote>(keyForDay(dayKey));
-    if (!stored) return;
-
-    // Encrypted note
-    setLocked(true);
+    if (getStoredItem<StoredNote>(keyForDay(dayKey))) setLocked(true);
   }, [dayKey, saveEnabled]);
 
   async function migrateLegacyPlaintextNote() {
@@ -114,9 +98,9 @@ export function DailyReflection() {
       setNote(legacyPlaintextNote);
       setLegacyPlaintextNote(null);
       setLocked(false);
-      toast.success("Legacy plaintext journal note encrypted.");
+      toast.success("Older note encrypted.");
     } catch {
-      toast.error("Couldn't migrate legacy note.");
+      toast.error("Couldn't encrypt the older note.");
     }
   }
 
@@ -151,14 +135,13 @@ export function DailyReflection() {
   }
 
   useEffect(() => {
-    // Persist note (if enabled). Always encrypted for security.
     if (!saveEnabled) return;
 
     (async () => {
       try {
-        if (locked) return; // don't overwrite ciphertext while locked
-        if (!passphrase) return; // need passphrase to encrypt
-        if (!isStrongPassphrase(passphrase)) return;
+        // While locked, the stored note is ciphertext this session cannot read, so leave it alone.
+        if (locked) return;
+        if (!passphrase || !isStrongPassphrase(passphrase)) return;
 
         const blob = await encryptString(note, passphrase);
 
@@ -181,7 +164,6 @@ export function DailyReflection() {
       : "text-success";
 
   const prompt = useMemo(() => {
-
     if (!q.data) return "";
 
     const isFast = !q.data.fasting.description.toLowerCase().includes("no fast");
@@ -193,169 +175,136 @@ export function DailyReflection() {
   }, [q.data]);
 
   return (
-    <div className="grid gap-4">
-      <Card className="py-5">
-        <div className="flex items-start justify-between gap-4">
+    <Card className="py-5">
+      <div className="flex items-start justify-between gap-4">
+        <div>
+          <h2 className="text-xl font-semibold tracking-tight">Reflection</h2>
+          <p className="mt-1 text-sm text-muted-foreground">
+            One question for the day and a few honest sentences. Journal date: {dayKey}.
+            {dayKey !== format(today, "yyyy-MM-dd") ? " Your open note stays on this date; reopen Reflection to start today’s note." : ""}
+          </p>
+        </div>
+        <p className={`shrink-0 text-sm font-medium ${saveStatusClass}`}>{saveStatus}</p>
+      </div>
+
+      <Separator className="my-4" />
+      <DailyContentStatus date={today} data={q.data} failed={q.isError} refreshing={q.isFetching} onRetry={retry} />
+
+      {q.isLoading ? (
+        <p className="text-sm text-muted-foreground">Loading today…</p>
+      ) : q.data ? (
+        <div className="grid gap-4">
+          <p className="text-base leading-relaxed">{prompt}</p>
+
+          <Accordion type="single" collapsible className="w-full">
+            <AccordionItem value="privacy">
+              <AccordionTrigger className="text-left">Privacy and saving</AccordionTrigger>
+              <AccordionContent>
+                <p className="text-sm leading-relaxed">
+                  Journal notes are private. If you turn saving on, notes are encrypted and kept on this device. Your passphrase is needed to read them and is never stored.
+                </p>
+
+                <div className="mt-3 flex min-h-11 items-center justify-between gap-3 border-y border-border py-3">
+                  <div>
+                    <p className="text-sm font-medium">Save on this device (encrypted)</p>
+                    <p className="text-sm text-muted-foreground">Off unless you turn it on.</p>
+                  </div>
+                  <Switch aria-label="Save reflection encrypted on this device" checked={saveEnabled} onCheckedChange={setSaveEnabled} />
+                </div>
+
+                {saveEnabled ? (
+                  <div className="mt-4">
+                    {legacyPlaintextNote !== null ? (
+                      <p className="mb-3 text-sm leading-relaxed text-destructive">
+                        A note from an older version of the app was found unencrypted. It stays hidden until you enter a passphrase and encrypt it.
+                      </p>
+                    ) : null}
+                    <p className="text-sm font-medium text-foreground">Passphrase, kept only while the app is open</p>
+                    <div className="mt-2 flex flex-col gap-2 sm:flex-row sm:items-center">
+                      <div className="relative flex-1">
+                        <KeyRound aria-hidden className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+                        <Input
+                          type="password"
+                          aria-label="Reflection encryption passphrase"
+                          value={passphrase}
+                          onChange={(e) => setPassphrase(e.target.value)}
+                          placeholder="Enter a strong passphrase"
+                          className="h-11 pl-10"
+                        />
+                      </div>
+                      <Button type="button" className="h-11" onClick={unlockAndLoad} disabled={!passphrase}>
+                        {legacyPlaintextNote !== null ? "Encrypt older note" : "Unlock"}
+                      </Button>
+                    </div>
+                    <PassphraseMeter passphrase={passphrase} className="mt-3" />
+                    <p className="mt-2 text-sm text-muted-foreground">
+                      Use at least 12 characters. A short or common passphrase can be guessed by anyone who gets this phone&rsquo;s storage or a backup.
+                    </p>
+                  </div>
+                ) : null}
+
+                <div className="mt-4 flex flex-wrap items-center gap-3">
+                  <Button
+                    type="button"
+                    variant="destructive"
+                    onClick={() => {
+                      clearStoredByPrefix("reflection:");
+                      setNote("");
+                      setLegacyPlaintextNote(null);
+                      setLocked(false);
+                      toast.success("Saved reflections deleted.");
+                    }}
+                  >
+                    <Trash2 className="h-4 w-4" /> Delete saved notes
+                  </Button>
+                  <p className="text-sm text-muted-foreground">Notes are deleted after 30 days.</p>
+                </div>
+              </AccordionContent>
+            </AccordionItem>
+          </Accordion>
+
           <div>
-            <h2 className="text-xl font-semibold tracking-tight">Reflection</h2>
-            <p className="mt-1 text-sm text-muted-foreground">
-              One prompt + a few honest sentences. Journal date: {dayKey}.
-              {dayKey !== format(today, "yyyy-MM-dd") ? " Your open note stays on this date; reopen Reflection to start today’s note." : ""}
+            <p className="text-sm font-medium text-foreground">Journal</p>
+            <Textarea
+              aria-label={`Reflection journal for ${dayKey}`}
+              value={note}
+              onChange={(e) => setNote(e.target.value)}
+              placeholder="Two or three honest sentences is enough."
+              className="mt-2 min-h-32"
+              disabled={saveEnabled && locked}
+            />
+            <p className="mt-2 text-sm text-muted-foreground">
+              {!saveEnabled
+                ? "Not saved. This text is lost if you leave or refresh."
+                : locked
+                  ? "Locked. Enter your passphrase to view or edit saved notes."
+                  : "Saved, encrypted, on this device."}
             </p>
           </div>
-          <div className="flex shrink-0 items-center gap-2">
-            <Badge variant="secondary" className={`text-xs font-medium ${saveStatusClass}`}>
-              {saveStatus}
-            </Badge>
+
+          <div className="flex flex-wrap gap-2">
+            <Button
+              type="button"
+              onClick={() => {
+                if (legacyPlaintextNote !== null) {
+                  toast.error("Encrypt the older note before writing.");
+                  return;
+                }
+                setNote((n) => (n ? n : `${prompt}\n\n` + "• "));
+                if (saveEnabled) setLocked(false);
+              }}
+            >
+              <PenLine className="h-4 w-4" /> Start writing
+            </Button>
+            <Button asChild variant="outline">
+              <a href={q.data.sources.ocaDailyUrl} target="_blank" rel="noopener noreferrer">
+                The day on oca.org <ExternalLink aria-hidden className="h-4 w-4" />
+                <span className="sr-only"> (opens in a new tab)</span>
+              </a>
+            </Button>
           </div>
         </div>
-
-        <Separator className="my-4" />
-        <DailyContentStatus date={today} data={q.data} failed={q.isError} refreshing={q.isFetching} onRetry={retry} />
-
-        {q.isLoading ? (
-          <div className="text-sm text-muted-foreground">Loading today…</div>
-        ) : q.data ? (
-          <div className="grid gap-4">
-            <div className="rounded-lg border border-border/60 bg-muted/20 p-4">
-              <h3 className="text-base font-semibold text-foreground">
-                Prompt
-              </h3>
-              <p className="mt-2 text-sm leading-relaxed">{prompt}</p>
-            </div>
-
-            {/* Collapsible privacy/settings to reduce visual clutter */}
-            <Accordion type="single" collapsible className="w-full">
-              <AccordionItem value="privacy">
-                <AccordionTrigger className="text-left hover:no-underline">
-                  <span className="inline-flex items-center gap-2">
-                    <ShieldAlert aria-hidden className="h-4 w-4 text-muted-foreground" /> Privacy and saving
-                  </span>
-                </AccordionTrigger>
-                <AccordionContent className="pt-3">
-                  <div>
-                    <p className="text-sm leading-relaxed">
-                      Journal notes are highly sensitive. If you enable saving, notes are always encrypted and stored on this device. Your passphrase is required to read them and is never stored.
-                    </p>
-
-                    <div className="mt-3 grid gap-2">
-                      <div className="flex items-center justify-between gap-3 rounded-lg border border-border bg-card px-4 py-3">
-                        <div>
-                          <p className="text-sm font-medium">Save on this device (encrypted)</p>
-                          <p className="text-sm text-muted-foreground">Off by default. Always encrypted when enabled.</p>
-                        </div>
-                        <Switch aria-label="Save reflection encrypted on this device" checked={saveEnabled} onCheckedChange={setSaveEnabled} />
-                      </div>
-
-                      <div className="flex flex-wrap items-center gap-2">
-                        <Button
-                          type="button"
-                          variant="destructive"
-                          onClick={() => {
-                            clearStoredByPrefix("reflection:");
-                            setNote("");
-                            setLegacyPlaintextNote(null);
-                            setLocked(false);
-                            toast.success("Saved reflections deleted.");
-                          }}
-                        >
-                          <Trash2 className="mr-2 h-4 w-4" /> Delete saved notes
-                        </Button>
-                        <p className="text-sm text-muted-foreground">Notes auto-expire after 30 days.</p>
-                      </div>
-                    </div>
-
-                    {saveEnabled ? (
-                      <div className="mt-3 rounded-lg border border-border bg-card p-4">
-                        {legacyPlaintextNote !== null ? (
-                          <div className="mb-3 rounded-lg border border-destructive/30 bg-destructive/10 p-3 text-xs leading-relaxed text-destructive">
-                            A legacy plaintext journal note was found. It will stay hidden until you enter a passphrase and encrypt it.
-                          </div>
-                        ) : null}
-                        <p className="text-sm font-medium text-foreground">
-                          Passphrase (session-only)
-                        </p>
-                        <div className="mt-2 flex flex-col gap-2 sm:flex-row sm:items-center">
-                          <div className="relative flex-1">
-                            <KeyRound className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
-                            <Input
-                              type="password"
-                              aria-label="Reflection encryption passphrase"
-                              value={passphrase}
-                              onChange={(e) => setPassphrase(e.target.value)}
-                              placeholder="Enter a strong passphrase"
-                              className="h-11 pl-10"
-                            />
-
-                          </div>
-                          <Button
-                            type="button"
-                            className="h-11"
-                            onClick={unlockAndLoad}
-                            disabled={!passphrase}
-                          >
-                            {legacyPlaintextNote !== null ? "Encrypt legacy note" : "Unlock"}
-                          </Button>
-                        </div>
-                        <PassphraseMeter passphrase={passphrase} className="mt-3" />
-                        <p className="mt-2 text-sm text-muted-foreground">
-                          Use a strong 12+ character passphrase. Short or common passphrases are vulnerable if someone gets your device storage or an export.
-                        </p>
-
-                      </div>
-                    ) : null}
-                  </div>
-                </AccordionContent>
-              </AccordionItem>
-            </Accordion>
-
-            <div>
-              <p className="text-sm font-medium text-foreground">
-                Journal
-              </p>
-              <Textarea
-                aria-label={`Reflection journal for ${dayKey}`}
-                value={note}
-                onChange={(e) => setNote(e.target.value)}
-                placeholder="Two or three honest sentences is enough."
-                className="mt-2 min-h-32 rounded-lg"
-                disabled={saveEnabled && locked}
-              />
-              <p className="mt-2 text-sm text-muted-foreground">
-                {!saveEnabled
-                  ? "Not saved locally. This text will be lost if you refresh."
-                  : locked
-                    ? "Locked. Enter your passphrase to view or edit saved notes."
-                    : "Saved (encrypted) on this device."}
-              </p>
-            </div>
-
-            <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
-              <div className="text-xs text-muted-foreground">Source: OCA daily page.</div>
-              <div className="flex gap-2">
-                <Button asChild variant="outline" className="border-border/60">
-                  <a href={q.data.sources.ocaDailyUrl} target="_blank" rel="noopener noreferrer"><span className="sr-only"> (opens in a new tab) </span>
-                    Open on OCA <ExternalLink className="ml-2 h-4 w-4" />
-                  </a>
-                </Button>
-                <Button
-                 
-                  onClick={() => {
-                    if (legacyPlaintextNote !== null) {
-                      toast.error("Encrypt the legacy plaintext note before editing.");
-                      return;
-                    }
-                    setNote((n) => (n ? n : `${prompt}\n\n` + "• "));
-                    if (saveEnabled) setLocked(false);
-                  }}
-                >
-                  <PenLine className="mr-2 h-4 w-4" /> Start writing
-                </Button>
-              </div>
-            </div>
-          </div>
-        ) : null}
-      </Card>
-    </div>
+      ) : null}
+    </Card>
   );
 }

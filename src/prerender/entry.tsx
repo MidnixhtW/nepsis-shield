@@ -4,7 +4,6 @@ import type { ReactNode } from "react";
 import { renderToString } from "react-dom/server";
 import { StaticRouter } from "react-router";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { TooltipProvider } from "@/components/ui/tooltip";
 import About from "@/pages/About";
 import Download from "@/pages/Download";
 import FieldManual from "@/pages/FieldManual";
@@ -41,9 +40,7 @@ export function render(path: string): string {
   if (!page) throw new Error(`No prerendered page for ${path}`);
   return renderToString(
     <QueryClientProvider client={new QueryClient()}>
-      <TooltipProvider>
-        <StaticRouter location={path}>{page()}</StaticRouter>
-      </TooltipProvider>
+      <StaticRouter location={path}>{page()}</StaticRouter>
     </QueryClientProvider>,
   );
 }

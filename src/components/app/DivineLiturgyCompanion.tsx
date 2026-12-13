@@ -1,8 +1,6 @@
-import { BookOpen, Church, ExternalLink, Hand, Info, ListChecks, Music } from "lucide-react";
-import { Badge } from "@/components/ui/badge";
+import { ExternalLink, Music } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
-import { Separator } from "@/components/ui/separator";
 import { useAudio } from "@/components/app/AudioProvider";
 import { getSanctuaryTrack } from "@/lib/audioTracks";
 
@@ -15,7 +13,6 @@ const liturgyFlow = [
   {
     title: "The Little Entrance",
     cue: "The Gospel is carried in procession: Christ comes among His people through His Word.",
-
     response: "Stand attentively. Make the sign of the Cross when your parish custom does.",
   },
   {
@@ -86,127 +83,85 @@ export function DivineLiturgyCompanion() {
   const { playTrack } = useAudio();
 
   return (
-    <div className="grid gap-4">
-      <Card className="overflow-hidden">
-        <div className="relative">
-
-          <div className="relative">
-            <div className="flex flex-wrap items-center gap-2">
-              <Badge variant="secondary" className="text-xs font-semibold">
-                The Liturgy, with the people's responses.
-              </Badge>
-            </div>
-
-            <div className="mt-4 grid gap-4 lg:grid-cols-[1.1fr_0.9fr] lg:items-end">
-              <div>
-                <h2 className="text-2xl font-semibold tracking-tight">Divine Liturgy companion</h2>
-                <p className="mt-2 text-sm leading-relaxed text-foreground">
-                  A reverent guide for newcomers, catechumens, and lifelong faithful who want to follow the service with more attention.
-                </p>
-              </div>
-              <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-1">
-                <Button asChild className="btn-wrap">
-                  <a href="https://www.oca.org/orthodoxy/the-orthodox-faith/worship/the-divine-liturgy" target="_blank" rel="noopener noreferrer">
-                    Read full guide <ExternalLink className="ml-2 h-4 w-4" />
-                  </a>
-                </Button>
-                <Button type="button" variant="outline" className="btn-wrap border-border/60 bg-background/55 hover:border-input hover:bg-background/75" onClick={() => playTrack(getSanctuaryTrack("afr-music"))}>
-                  Live chant radio <Music className="ml-2 h-4 w-4" />
-                </Button>
-              </div>
-            </div>
-          </div>
+    <div className="grid gap-6">
+      <Card>
+        <h2 className="text-2xl font-semibold tracking-tight">Divine Liturgy companion</h2>
+        <p className="mt-2 max-w-prose text-sm leading-relaxed text-foreground">
+          What happens at each part of the service, and what the people do.
+        </p>
+        <div className="mt-4 flex flex-wrap gap-2">
+          <Button asChild className="btn-wrap">
+            <a href="https://www.oca.org/orthodoxy/the-orthodox-faith/worship/the-divine-liturgy" target="_blank" rel="noopener noreferrer">
+              Read the OCA guide <ExternalLink aria-hidden className="h-4 w-4" />
+              <span className="sr-only"> (opens in a new tab)</span>
+            </a>
+          </Button>
+          <Button type="button" variant="outline" className="btn-wrap" onClick={() => playTrack(getSanctuaryTrack("afr-music"))}>
+            <Music aria-hidden className="h-4 w-4" /> Live chant radio
+          </Button>
         </div>
       </Card>
 
-      <div className="grid gap-4 lg:grid-cols-[minmax(0,1.25fr)_minmax(280px,0.75fr)]">
-
+      <div className="grid gap-6 lg:grid-cols-[minmax(0,1.25fr)_minmax(280px,0.75fr)]">
         <Card className="py-5">
-          <div className="flex items-start justify-between gap-3">
-            <div>
-              <h3 className="text-lg font-semibold tracking-tight">Service flow</h3>
-              <p className="mt-1 text-sm text-muted-foreground">
-                What is happening and what to do prayerfully.
-              </p>
-            </div>
-            <ListChecks className="h-5 w-5 text-muted-foreground" />
-          </div>
-
-          <Separator className="my-4" />
-
-          <div className="grid gap-3">
+          <h3 className="text-lg font-semibold tracking-tight">The service, part by part</h3>
+          <ol className="mt-3 divide-y divide-border">
             {liturgyFlow.map((step, index) => (
-              <div key={step.title} className="rounded-lg border border-border/60 bg-background/50 p-4">
-                <div className="flex items-start gap-3">
-                  <span className="numeral w-5 shrink-0 text-right text-base text-muted-foreground">
-                    {index + 1}
-                  </span>
-                  <div>
-                    <h4 className="text-sm font-semibold tracking-tight">{step.title}</h4>
-                    <p className="mt-1 text-sm leading-relaxed text-foreground">{step.cue}</p>
-                    <p className="mt-2 rounded-xl bg-muted/35 px-3 py-2 text-sm leading-relaxed">
-                      <span className="font-semibold">Practice: </span>{step.response}
-                    </p>
-                  </div>
+              <li key={step.title} className="flex items-start gap-3 py-4">
+                <span className="numeral w-5 shrink-0 text-right text-base text-muted-foreground">{index + 1}</span>
+                <div>
+                  <h4 className="text-sm font-semibold tracking-tight">{step.title}</h4>
+                  <p className="mt-1 text-sm leading-relaxed text-foreground">{step.cue}</p>
+                  <p className="mt-2 text-sm leading-relaxed">
+                    <span className="font-semibold">Practice: </span>
+                    {step.response}
+                  </p>
                 </div>
-              </div>
+              </li>
             ))}
-          </div>
+          </ol>
         </Card>
 
-        <div className="grid gap-4 content-start">
+        <div className="grid content-start gap-6">
           <Card className="py-5">
-            <div className="flex items-start gap-3">
-              <Hand className="mt-0.5 h-5 w-5 text-muted-foreground" />
-              <div>
-                <h3 className="text-base font-semibold tracking-tight">Newcomer cues</h3>
-                <ul className="mt-3 list-disc space-y-2 pl-5 text-sm leading-relaxed text-foreground">
-                  {beginnerCues.map((cue) => (
-                    <li key={cue}>{cue}</li>
-                  ))}
-                </ul>
-              </div>
-            </div>
+            <h3 className="text-base font-semibold tracking-tight">If you are new</h3>
+            <ul className="mt-3 list-disc space-y-2 pl-5 text-sm leading-relaxed text-foreground marker:text-muted-foreground">
+              {beginnerCues.map((cue) => (
+                <li key={cue}>{cue}</li>
+              ))}
+            </ul>
           </Card>
 
           <Card className="py-5">
-            <div className="flex items-start gap-3">
-              <ListChecks className="mt-0.5 h-5 w-5 text-muted-foreground" />
-              <div>
-                <h3 className="text-base font-semibold tracking-tight">Communion preparation</h3>
-                <p className="mt-2 text-sm leading-relaxed text-foreground">
-                  Preparation normally includes prayer, fasting, reconciliation, confession as needed, and blessing from your priest according to parish practice.
-                </p>
-              </div>
-            </div>
+            <h3 className="text-base font-semibold tracking-tight">Communion preparation</h3>
+            <p className="mt-2 text-sm leading-relaxed text-foreground">
+              Preparation normally includes prayer, fasting, reconciliation, confession as needed, and blessing from your priest according to parish practice.
+            </p>
           </Card>
 
           <Card className="py-5">
-            <div className="flex items-start gap-3">
-              <BookOpen className="mt-0.5 h-5 w-5 text-muted-foreground" />
-              <div className="min-w-0 flex-1">
-                <h3 className="text-base font-semibold tracking-tight">Trusted sources</h3>
-                <div className="mt-3 grid gap-2">
-                  {sourceLinks.map((link) => (
-                    <Button key={link.href} asChild variant="outline" className="btn-wrap justify-between border-border/60">
-                      <a href={link.href} target="_blank" rel="noopener noreferrer">
-                        {link.label} <ExternalLink className="h-4 w-4" />
-                      </a>
-                    </Button>
-                  ))}
-                </div>
-              </div>
-            </div>
+            <h3 className="text-base font-semibold tracking-tight">Service texts and guides</h3>
+            <ul className="mt-2 divide-y divide-border">
+              {sourceLinks.map((link) => (
+                <li key={link.href}>
+                  <a
+                    href={link.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex min-h-11 items-center justify-between gap-3 px-1 py-2.5 text-sm font-medium hover:bg-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
+                  >
+                    {link.label}
+                    <ExternalLink aria-hidden className="h-4 w-4 shrink-0 text-muted-foreground" />
+                    <span className="sr-only"> (opens in a new tab)</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
           </Card>
 
-          <Card className="py-5">
-            <div className="flex items-start gap-3">
-              <Info className="mt-0.5 h-5 w-5 text-muted-foreground" />
-              <p className="text-sm leading-relaxed text-foreground">
-                This guide supports participation; it does not replace your parish’s service book, priest, choir director, or local customs.
-              </p>
-            </div>
-          </Card>
+          <p className="text-sm leading-relaxed text-muted-foreground">
+            This guide helps you take part; it does not replace your parish’s service book, priest, choir director, or local customs.
+          </p>
         </div>
       </div>
     </div>

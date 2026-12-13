@@ -41,7 +41,6 @@ export default function About() {
       </header>
 
       <main id="main-content" className="mx-auto grid max-w-2xl gap-12 px-5 pb-20 pt-8 sm:pt-12">
-        {/* The page's name alone; what the app is and what the word means open the first section. */}
         <h1 className="pt-1 text-balance font-display text-3xl leading-[1.1]">About Nepsis Shield</h1>
 
         <Section id="what-it-is" title="What it is">
@@ -102,23 +101,21 @@ export default function About() {
 
         <Section id="how-it-is-made" title="How this app is made">
           <p>
-            Prayers, Scripture and titles are set in Alegreya, a book face with Greek and Cyrillic letters, so Greek and Church
-            Slavonic words appear in the same type as the English around them. Buttons, labels and settings are set in Atkinson
-            Hyperlegible Next, a face drawn for readers with low vision, which also helps in bright sun or when you are tired. Section
-            numbers and timers use the numerals of Barlow Condensed.
+            Prayers and Scripture are set in Alegreya, which has Greek and Cyrillic letters, so Greek and Slavonic words sit in the
+            same type as the English. Buttons and settings are set in Atkinson Hyperlegible Next, a face drawn for readers with low
+            vision. Timers use Barlow Condensed.
           </p>
           <p>
             The icons are public-domain works from{" "}
             <a href="https://commons.wikimedia.org" target="_blank" rel="noopener noreferrer" className="font-semibold underline underline-offset-4">
               Wikimedia Commons<span className="sr-only"> (opens in a new tab)</span>
             </a>
-            . Copies are kept on this site, so loading one sends nothing to another site. The icon on Today is shown whole, with no
-            words over it, and its caption links to its Commons page.
+            . Copies are kept on this site, and each caption links to the icon&rsquo;s Commons page.
           </p>
           <p>
-            The mark is the round shield that soldier-saints such as George, Demetrius and Theodore carry in their icons. On it are an
-            equal-armed Greek cross and the letters IC XC NIKA, &ldquo;Jesus Christ conquers&rdquo;, the inscription stamped on the
-            prosphora seal in every Byzantine-rite church. The shield, the small line icons on the tabs and the knots and beads of the prayer rope and rosary were made with ElevenLabs image generation for this app.
+            The mark is the round shield the soldier saints George, Demetrius and Theodore carry in their icons, with a Greek cross
+            and IC XC NIKA, &ldquo;Jesus Christ conquers&rdquo;, as on the prosphora seal. The shield, the tab icons and the prayer
+            rope drawings were made with ElevenLabs image generation.
           </p>
         </Section>
 

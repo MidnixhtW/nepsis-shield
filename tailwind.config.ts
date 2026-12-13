@@ -4,21 +4,10 @@ import plugin from "tailwindcss/plugin";
 
 export default {
   darkMode: ["class"],
-  content: [
-    "./pages/**/*.{ts,tsx}",
-    "./components/**/*.{ts,tsx}",
-    "./app/**/*.{ts,tsx}",
-    "./src/**/*.{ts,tsx}",
-  ],
-  prefix: "",
+  content: ["./index.html", "./src/**/*.{ts,tsx}"],
+  // Pages set their own widths; nothing uses .container.
+  corePlugins: { container: false },
   theme: {
-    container: {
-      center: true,
-      padding: "2rem",
-      screens: {
-        "2xl": "1400px",
-      },
-    },
     // Replaced, not extended: every rounded-* and shadow-* already in the markup takes the brand value. One radius
     // for controls and sheets, and one shadow, only for things that float above the page.
     borderRadius: {
@@ -67,8 +56,6 @@ export default {
         // Alegreya, through --font-heading (see styles/foundation.css).
         display: ["var(--font-heading)"],
         serif: ["Alegreya Variable", "Georgia", "Times New Roman", "serif"],
-        // Designations and numerals only (section numbers, timers, counts), never words.
-        numeral: ["Barlow Condensed", "Arial Narrow", "sans-serif"],
       },
       transitionTimingFunction: { brand: "cubic-bezier(0.2, 0, 0, 1)" },
       // Every color comes from the active theme's variables (styles/brand.css). Use these instead of Tailwind's
@@ -113,32 +100,15 @@ export default {
           DEFAULT: "hsl(var(--card))",
           foreground: "hsl(var(--card-foreground))",
         },
-        sidebar: {
-          DEFAULT: "hsl(var(--sidebar-background))",
-          foreground: "hsl(var(--sidebar-foreground))",
-          primary: "hsl(var(--sidebar-primary))",
-          "primary-foreground": "hsl(var(--sidebar-primary-foreground))",
-          accent: "hsl(var(--sidebar-accent))",
-          "accent-foreground": "hsl(var(--sidebar-accent-foreground))",
-          border: "hsl(var(--sidebar-border))",
-          ring: "hsl(var(--sidebar-ring))",
-        },
       },
       keyframes: {
-        // Open and close with opacity and a small slide only (both run on the GPU). The panel takes its height at
-        // once, so nothing below has to re-lay out on every frame.
-        "accordion-down": {
-          from: { opacity: "0", transform: "translateY(-4px)" },
-          to: { opacity: "1", transform: "translateY(0)" },
-        },
-        "accordion-up": {
-          from: { opacity: "1", transform: "translateY(0)" },
-          to: { opacity: "0", transform: "translateY(-4px)" },
-        },
+        // The panel takes its full height at once and fades in, so nothing below re-lays out frame by frame.
+        "accordion-down": { from: { opacity: "0" }, to: { opacity: "1" } },
+        "accordion-up": { from: { opacity: "1" }, to: { opacity: "0" } },
       },
       animation: {
-        "accordion-down": "accordion-down 0.2s ease-out",
-        "accordion-up": "accordion-up 0.2s ease-out",
+        "accordion-down": "accordion-down 150ms cubic-bezier(0.2, 0, 0, 1)",
+        "accordion-up": "accordion-up 120ms cubic-bezier(0.2, 0, 0, 1)",
       },
     },
   },

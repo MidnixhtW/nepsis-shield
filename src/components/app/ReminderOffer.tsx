@@ -67,7 +67,7 @@ export function ReminderOffer() {
           value={time}
           aria-label="Reminder time"
           onChange={(event) => setTime(event.target.value || time)}
-          className="h-10 rounded-xl border border-input bg-background px-3 text-sm"
+          className="h-11 rounded-md border border-input bg-background px-3 text-sm"
         />
         <Button type="button" variant="ghost" size="sm" onClick={putAway}>
           No thanks

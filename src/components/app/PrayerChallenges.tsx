@@ -164,7 +164,7 @@ export function PrayerChallenges() {
                 key={challenge.id}
                 type="button"
                 variant={active ? "secondary" : "outline"}
-                className="h-auto justify-start border-border/60 p-4 text-left"
+                className="h-auto justify-start border-border p-4 text-left"
                 onClick={() => startChallenge(challenge)}
               >
                 <ChallengeIcon className="mr-3 h-5 w-5 shrink-0 text-muted-foreground" />
@@ -219,7 +219,7 @@ export function PrayerChallenges() {
                 <button
                   key={dayNumber}
                   type="button"
-                  className="tap flex gap-3 rounded-lg border border-border/60 bg-background/50 p-3 text-left hover:border-input"
+                  className="tap flex gap-3 rounded-lg border border-border p-3 text-left hover:border-input"
                   onClick={() => toggleDay(dayNumber)}
                 >
                   <CheckCircle2 className={done ? "mt-0.5 h-5 w-5 shrink-0 text-foreground" : "mt-0.5 h-5 w-5 shrink-0 text-muted-foreground/40"} />

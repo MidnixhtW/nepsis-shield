@@ -3,9 +3,7 @@ import { format } from "date-fns";
 import {
   CalendarPlus,
   ExternalLink,
-  ListChecks,
   RotateCcw,
-  ShieldAlert,
   SlidersHorizontal,
   Trash2,
 } from "lucide-react";
@@ -153,7 +151,6 @@ export function PrayerRule() {
   return (
     <Card className="py-5">
       <div className="flex items-start justify-between gap-4">
-
         <div>
           <div className="flex items-center gap-2">
             <h2 className="text-base font-semibold tracking-tight">My prayer rule</h2>
@@ -165,13 +162,12 @@ export function PrayerRule() {
             Enough for each day: prayer, Scripture, repentance, work, intercession and mercy.
           </p>
         </div>
-        <ListChecks className="h-5 w-5 text-muted-foreground" />
       </div>
 
       <Separator className="my-4" />
 
       <div className="grid gap-4">
-        <div className="rounded-lg border border-border/60 bg-background/45 p-4">
+        <div className="rounded-lg border border-border p-4">
           <p className="text-sm font-semibold">Rule mode</p>
           <p className="mt-1 text-sm text-muted-foreground">
             Standard suits most people. Keep it with humility, and ask your priest before increasing it.
@@ -182,13 +178,13 @@ export function PrayerRule() {
             onValueChange={(value) => value && setPrefs((p) => ({ ...p, mode: value as RuleMode }))}
             className="mt-3 flex flex-wrap justify-start gap-2"
           >
-            <ToggleGroupItem value="short" className="rounded-lg border border-border/60 px-3 data-[state=on]:border-foreground data-[state=on]:bg-hover">
+            <ToggleGroupItem value="short" className="rounded-lg border border-border px-3 data-[state=on]:border-foreground data-[state=on]:bg-hover">
               Short
             </ToggleGroupItem>
-            <ToggleGroupItem value="standard" className="rounded-lg border border-border/60 px-3 data-[state=on]:border-foreground data-[state=on]:bg-hover">
+            <ToggleGroupItem value="standard" className="rounded-lg border border-border px-3 data-[state=on]:border-foreground data-[state=on]:bg-hover">
               Standard
             </ToggleGroupItem>
-            <ToggleGroupItem value="long" className="rounded-lg border border-border/60 px-3 data-[state=on]:border-foreground data-[state=on]:bg-hover">
+            <ToggleGroupItem value="long" className="rounded-lg border border-border px-3 data-[state=on]:border-foreground data-[state=on]:bg-hover">
               Longer
             </ToggleGroupItem>
           </ToggleGroup>
@@ -198,7 +194,7 @@ export function PrayerRule() {
           {steps.map((s) => (
             <label
               key={s.id}
-              className="flex items-center justify-between gap-3 rounded-lg border border-border/60 bg-muted/20 px-4 py-3"
+              className="flex items-center justify-between gap-3 rounded-lg border border-border bg-muted/20 px-4 py-3"
             >
               <span className="min-w-0 break-words text-sm font-medium leading-snug">{s.label}</span>
               <Checkbox
@@ -211,8 +207,7 @@ export function PrayerRule() {
           ))}
           {!saveEnabled ? (
             <p className="text-sm text-muted-foreground">
-              Saving is off. Checkmarks won't persist.
-
+              Saving is off, so your ticks are not kept.
             </p>
           ) : null}
         </div>
@@ -220,7 +215,7 @@ export function PrayerRule() {
         <div className="flex flex-wrap gap-2">
           <Button
             variant="outline"
-            className="border-border/60"
+            className="border-border"
             onClick={() => setProgress({})}
           >
             <RotateCcw className="mr-2 h-4 w-4" /> Reset today
@@ -229,14 +224,14 @@ export function PrayerRule() {
 
         <Accordion type="multiple" className="w-full">
           <AccordionItem value="customize" className="border-none">
-            <AccordionTrigger className="rounded-lg border border-border/60 bg-muted/20 px-4 text-left hover:no-underline">
+            <AccordionTrigger className="rounded-lg border border-border bg-muted/20 px-4 text-left hover:no-underline">
               <span className="inline-flex items-center gap-2">
                 <SlidersHorizontal className="h-4 w-4 text-muted-foreground" /> Customize
               </span>
             </AccordionTrigger>
             <AccordionContent className="pt-3">
-              <div className="grid gap-3 rounded-lg border border-border/60 bg-background p-4">
-                <div className="grid gap-2 rounded-lg border border-border/60 bg-muted/20 p-3">
+              <div className="grid gap-3 rounded-lg border border-border bg-background p-4">
+                <div className="grid gap-2 rounded-lg border border-border bg-muted/20 p-3">
                   <p className="text-sm font-medium">Custom steps</p>
                   <div className="flex gap-2">
                     <Input
@@ -255,7 +250,7 @@ export function PrayerRule() {
                   {rhythm.customRuleSteps.length ? (
                     <div className="grid gap-2">
                       {rhythm.customRuleSteps.map((step) => (
-                        <div key={step.id} className="flex items-center justify-between gap-2 rounded-lg border border-border/60 bg-background/70 px-3 py-2">
+                        <div key={step.id} className="flex items-center justify-between gap-2 rounded-lg border border-border px-3 py-2">
                           <span className="min-w-0 text-sm">{step.label}</span>
                           <Button
                             type="button"
@@ -317,7 +312,7 @@ export function PrayerRule() {
                   <Button
                     type="button"
                     variant="outline"
-                    className="btn-wrap border-border/60"
+                    className="btn-wrap border-border"
                     onClick={() => {
                       const now = new Date();
                       const start = new Date(
@@ -355,7 +350,7 @@ export function PrayerRule() {
                   <Button
                     asChild
                     variant="outline"
-                    className="btn-wrap border-border/60"
+                    className="btn-wrap border-border"
                   >
                     <a
                       href="https://www.oca.org/orthodoxy/prayers"
@@ -371,18 +366,14 @@ export function PrayerRule() {
           </AccordionItem>
 
           <AccordionItem value="privacy" className="mt-3 border-none">
-            <AccordionTrigger className="rounded-lg border border-border/60 bg-muted/20 px-4 text-left hover:no-underline">
-              <span className="inline-flex items-center gap-2">
-                <ShieldAlert className="h-4 w-4 text-muted-foreground" /> Privacy & saving
-              </span>
-            </AccordionTrigger>
+            <AccordionTrigger className="text-left">Privacy and saving</AccordionTrigger>
             <AccordionContent className="pt-3">
-              <div className="rounded-lg border border-border/60 bg-muted/20 p-4">
+              <div className="rounded-lg border border-border bg-muted/20 p-4">
                 <p className="text-sm text-muted-foreground">
-                  If enabled, checkmarks/preferences are stored locally. Progress auto-expires after 14 days.
+                  When this is on, your ticks and choices are kept on this device for 14 days.
                 </p>
 
-                <div className="mt-3 flex items-center justify-between gap-3 rounded-lg border border-border/60 bg-background px-4 py-3">
+                <div className="mt-3 flex items-center justify-between gap-3 rounded-lg border border-border bg-background px-4 py-3">
                   <div>
                     <p className="text-sm font-medium">Remember on this device</p>
                     <p className="text-sm text-muted-foreground">On by default</p>
@@ -395,7 +386,7 @@ export function PrayerRule() {
                     <Button
                       type="button"
                       variant="outline"
-                      className="border-border/60"
+                      className="border-border"
                       onClick={() => {
                         removeStoredItem(prefsKey());
                         cleanupStoredByPrefix("prayer_rule:progress:", 0);
@@ -413,7 +404,7 @@ export function PrayerRule() {
         </Accordion>
 
         <p className="text-sm text-muted-foreground">
-          Tip: consult your priest/spiritual father for a larger rule.
+          Ask your priest or spiritual father before taking on a larger rule.
         </p>
       </div>
     </Card>

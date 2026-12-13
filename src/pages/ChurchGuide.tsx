@@ -59,7 +59,7 @@ function Shell({ children }: { children: ReactNode }) {
         {children}
       </main>
       <footer className="border-t border-border/50">
-        <nav aria-label="Site" className="mx-auto flex max-w-4xl flex-wrap items-center justify-center gap-x-6 gap-y-2 px-5 py-8 text-sm text-foreground/75 sm:px-8">
+        <nav aria-label="Site" className="mx-auto flex max-w-4xl flex-wrap items-center gap-x-6 gap-y-2 px-5 py-8 text-sm text-foreground/75 sm:px-8">
           <Link to="/feasts" className="hover:text-foreground">Feasts and fasts</Link>
           <Link to="/saint-prayers" className="hover:text-foreground">Prayers to the saints</Link>
           <Link to="/about" className="hover:text-foreground">About</Link>
@@ -81,17 +81,17 @@ function Section({ title, children }: { title: string; children: ReactNode }) {
 
 function KeepItInTheApp({ line }: { line: string }) {
   return (
-    <section className="py-8 text-center">
-      <p className="scripture-text mx-auto max-w-lg text-lg">{line}</p>
-      <div className="mt-5 flex flex-wrap justify-center gap-3">
+    <section className="py-8">
+      <p className="scripture-text max-w-lg text-lg">{line}</p>
+      <div className="mt-5 flex flex-wrap gap-3">
         <Button asChild className="h-12 px-7 text-base font-semibold">
-          <Link to="/today">Open Nepsis Shield, free</Link>
+          <Link to="/today">Open Nepsis Shield</Link>
         </Button>
         <Button asChild variant="outline" className="h-12 px-6">
           <Link to="/download">Install on your phone</Link>
         </Button>
       </div>
-      <p className="mt-3 text-sm text-foreground/75">No account. It works with no signal.</p>
+      <p className="mt-3 text-sm text-foreground/75">Free, with no account. It works with no signal.</p>
     </section>
   );
 }
@@ -104,7 +104,7 @@ function Breadcrumb({ to, label }: { to: string; label: string }) {
   );
 }
 
-// ---- Feast --------------------------------------------------------------------------------------------------------
+// Feast
 
 function FeastPage({ slug }: { slug: string }) {
   const feast = GREAT_FEASTS.find((item) => item.slug === slug)!;
@@ -152,7 +152,7 @@ function FeastPage({ slug }: { slug: string }) {
   );
 }
 
-// ---- Fast ---------------------------------------------------------------------------------------------------------
+// Fast
 
 function FastPage({ id }: { id: SeasonId }) {
   const now = new Date();
@@ -200,7 +200,7 @@ function FastPage({ id }: { id: SeasonId }) {
   );
 }
 
-// ---- Saint --------------------------------------------------------------------------------------------------------
+// Saint
 
 function SaintPage({ slug }: { slug: string }) {
   const saint = GUIDE_SAINTS.find((item) => item.slug === slug)!;
@@ -236,7 +236,7 @@ function SaintPage({ slug }: { slug: string }) {
   );
 }
 
-// ---- Indexes ------------------------------------------------------------------------------------------------------
+// Indexes
 
 function FeastsIndex() {
   const now = new Date();
@@ -279,7 +279,7 @@ function SaintsIndex() {
       <h1 className="text-balance text-4xl sm:text-5xl">Prayers to the saints</h1>
       <p className="scripture-text mt-3 text-lg text-foreground/85">Short prayers to the saints Orthodox Christians ask for help, each with what they are asked for.</p>
       <div className="h-6" />
-      <Section title={`${saints.length} saints`}>
+      <Section title="Saints by name">
         <ul className="grid gap-3">
           {saints.map((saint) => (
             <li key={saint.slug}>

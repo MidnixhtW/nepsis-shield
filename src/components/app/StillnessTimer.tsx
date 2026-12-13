@@ -1,8 +1,7 @@
 import { timerDoneHaptic } from "@/lib/haptics";
 import { useEffect, useRef, useState } from "react";
-import { AlarmClock, Check, Pause, Play, RotateCcw } from "lucide-react";
+import { Check, Pause, Play, RotateCcw } from "lucide-react";
 import { Card } from "@/components/ui/card";
-import { Separator } from "@/components/ui/separator";
 import { Button } from "@/components/ui/button";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { Progress } from "@/components/ui/progress";
@@ -72,19 +71,10 @@ export function StillnessTimer() {
 
   return (
     <Card className="py-5">
-      <div className="flex items-start justify-between gap-3">
-        <div>
-          <h2 className="text-base font-semibold tracking-tight">Stillness timer</h2>
-          <p className="mt-1 text-sm text-muted-foreground">
-            A few quiet minutes for prayer or Scripture.
-          </p>
-        </div>
-        <AlarmClock className="h-5 w-5 text-muted-foreground" />
-      </div>
+      <h2 className="text-base font-semibold tracking-tight">Stillness timer</h2>
+      <p className="mt-1 text-sm text-muted-foreground">A few quiet minutes for prayer or Scripture.</p>
 
-      <Separator className="my-4" />
-
-      <div className="grid gap-4">
+      <div className="mt-4 grid gap-4">
         <div>
           <p className="text-sm font-medium text-foreground">
             Duration
@@ -103,7 +93,7 @@ export function StillnessTimer() {
               <ToggleGroupItem
                 key={m}
                 value={String(m)}
-                className="h-9 rounded-lg border border-border/60 px-3 data-[state=on]:border-foreground data-[state=on]:bg-hover"
+                className="h-11 rounded-lg border border-border/60 px-3 data-[state=on]:border-foreground data-[state=on]:bg-hover"
               >
                 {m} min
               </ToggleGroupItem>
@@ -111,7 +101,7 @@ export function StillnessTimer() {
           </ToggleGroup>
         </div>
 
-        <div className="rounded-lg border border-border/60 bg-muted/20 p-4">
+        <div className="border-t border-border/60 pt-4">
           {endedAt !== null ? (
             // The end, in place: the words, the bell already rung, and the time since the end still counting.
             <div role="status">

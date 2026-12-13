@@ -1,11 +1,11 @@
 import { Link } from "react-router";
-import { ChevronRight, Crosshair, Flame, Shield, SlidersHorizontal } from "lucide-react";
+import { ChevronRight, Crosshair, Flame, SlidersHorizontal } from "lucide-react";
 import { Card } from "@/components/ui/card";
 import { SaintHaloIcon } from "@/components/app/OrthodoxMotifs";
 
 // Learn > For those who serve: the support the app adds for people who keep watch over others for a living.
 const links = [
-  { to: "/field-manual", label: "Life & Service Guide", hint: "Stress, grief, duty and travel, role by role", icon: Crosshair },
+  { to: "/field-manual", label: "Life and service guide", hint: "Stress, grief, duty and travel, role by role", icon: Crosshair },
   { to: "/saints", label: "Saints", hint: "Warrior saints and patrons of those who serve", icon: SaintHaloIcon },
   { to: "/pray?tab=services&service=fallen-warriors", label: "Canon for the Fallen in Battle", hint: "The Church's prayer for those who gave their lives", icon: Flame },
   { to: "/settings#role", label: "Choose your service role", hint: "Show this support first across the app", icon: SlidersHorizontal },
@@ -14,15 +14,10 @@ const links = [
 export function ForThoseWhoServe() {
   return (
     <Card className="py-5">
-      <div className="flex items-start justify-between gap-3">
-        <div>
-          <h2 className="text-xl font-semibold tracking-tight">For those who keep watch over others</h2>
-          <p className="mt-2 text-sm leading-relaxed text-foreground">
-            Every Christian keeps watch over something. Some do it for a living: military, police, fire, EMS, dispatch, corrections and chaplains. St Michael the Archangel, the app's patron, stands with them. These pages add prayers and guidance for that work.
-          </p>
-        </div>
-        <Shield className="h-5 w-5 shrink-0 text-muted-foreground" />
-      </div>
+      <h2 className="text-xl font-semibold tracking-tight">For those who keep watch over others</h2>
+      <p className="mt-2 text-sm leading-relaxed text-foreground">
+        Every Christian keeps watch over something. Some do it for a living: military, police, fire, EMS, dispatch, corrections and chaplains. St Michael the Archangel, the app's patron, stands with them. These pages add prayers and guidance for that work.
+      </p>
       <ul className="mt-4 grid divide-y divide-border/60">
         {links.map(({ to, label, hint, icon: Icon }) => (
           <li key={to}>

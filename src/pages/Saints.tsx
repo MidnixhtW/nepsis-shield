@@ -5,10 +5,9 @@ import { useDailyCalendar } from "@/hooks/useDailyCalendar";
 import { DailyContentStatus } from "@/components/app/DailyContentStatus";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
 import { searchLocalSaintLibrary, upsertDailySaints } from "@/lib/localSaintSearch";
-import { ocaSaintSearchUrl, patronNeeds } from "@/lib/patronSaints";
+import { ocaSaintSearchUrl } from "@/lib/patronSaints";
 import { toast } from "sonner";
 import { PageContainer } from "@/components/app/PageContainer";
 import { PageHead } from "@/components/app/PageHead";
@@ -16,7 +15,6 @@ import { WesternSaintsCard } from "@/components/app/WesternSaintsCard";
 import { Link } from "react-router";
 
 async function copyPrayer(label: string, prayer: string) {
-
   try {
     await navigator.clipboard.writeText(prayer);
     toast.success(`${label} prayer copied.`);
@@ -74,9 +72,9 @@ export default function Saints() {
         <Card className="py-4 sm:py-5">
           <div className="flex items-start gap-3">
             <div className="min-w-0 flex-1">
-              <h2 className="text-lg font-semibold tracking-tight">Search saints, patrons, and prayers</h2>
+              <h2 className="text-lg font-semibold">Search the saints</h2>
               <p className="mt-1 text-sm leading-relaxed text-foreground">
-                Try a saint name or a need like grief, travel, illness, anger, or depression.
+                Type a saint&rsquo;s name, or a need such as grief, travel or illness.
               </p>
               <div className="mt-4 grid gap-2 sm:grid-cols-[1fr_auto]">
                 <Input
@@ -84,7 +82,7 @@ export default function Saints() {
                   value={search}
                   onChange={(event) => setSearch(event.target.value)}
                   placeholder="Search by saint, need or prayer"
-                  className="h-11 rounded-xl bg-background/70"
+                  className="h-11"
                 />
                 {saintSearch ? (
                   <Button asChild>
@@ -92,31 +90,16 @@ export default function Saints() {
                       Search OCA lives <ExternalLink className="ml-2 h-4 w-4" />
                     </a>
                   </Button>
-                ) : (
-                  <div className="rounded-xl border border-dashed border-border/70 bg-muted/30 px-4 py-2 text-sm font-semibold text-muted-foreground">
-                    Enter a saint name to search OCA lives
-                  </div>
-                )}
+                ) : null}
               </div>
-              <p className="mt-3 text-sm text-muted-foreground">
-
-                {patronNeeds.length} patron entries, local search updates daily
-              </p>
             </div>
           </div>
         </Card>
 
         {saintSearch ? (
           <Card className="py-4 sm:py-5">
-            <div className="flex flex-wrap items-end justify-between gap-2">
-              <div>
-                <h2 className="text-lg font-semibold tracking-tight">Saint name matches</h2>
-                <p className="mt-1 text-sm text-muted-foreground">From today, saved daily updates, and the patron guide.</p>
-              </div>
-              <Badge variant="outline" className="border-border/60">
-                {matchingSaintNames.length} found
-              </Badge>
-            </div>
+            <h2 className="text-lg font-semibold">Saints by name</h2>
+            <p className="mt-1 text-sm text-muted-foreground">From today&rsquo;s calendar, days saved on this device and the patron list.</p>
 
             {matchingSaintNames.length ? (
               <div className="mt-4 grid divide-y divide-border/60">
@@ -134,8 +117,8 @@ export default function Saints() {
                           {item.source === "today"
                             ? "Today’s commemoration"
                             : item.source === "patron"
-                              ? "Patron guide name"
-                              : `${item.dateKey}, saved update`}
+                              ? "Patron list"
+                              : `Commemorated ${item.dateKey}`}
                         </span>
                       </span>
                       <ExternalLink className="h-4 w-4" />
@@ -145,45 +128,35 @@ export default function Saints() {
               </div>
             ) : (
               <p className="mt-4 text-sm text-muted-foreground">
-                No local saint-name matches yet. The index grows as daily commemorations are loaded on this device.
+                No saint by that name yet. Each day&rsquo;s saints are added here as the calendar loads on this device.
               </p>
             )}
           </Card>
         ) : null}
 
         <Card className="py-4 sm:py-5">
-          <div className="flex flex-wrap items-end justify-between gap-2">
-            <div>
-              <h2 className="text-lg font-semibold tracking-tight">Patron saints and prayers</h2>
-              <p className="mt-1 max-w-2xl text-sm leading-relaxed text-foreground">
-                Compact guidance for common needs. Open a card to read and copy the prayer, or see{" "}
-                <Link to="/saint-prayers" className="inline-flex min-h-11 items-center font-semibold text-foreground underline decoration-border underline-offset-[3px] hover:decoration-foreground">
-                  every saint&rsquo;s prayer on its own page
-                </Link>
-                .
-              </p>
-            </div>
-            <Badge variant="outline" className="border-border/60">
-              {matchingPatronNeeds.length} entries
-            </Badge>
-          </div>
+          <h2 className="text-lg font-semibold">Patron saints and prayers</h2>
+          <p className="mt-1 max-w-2xl text-sm leading-relaxed text-foreground">
+            Saints the Church asks in particular needs. Open one to read and copy the prayer, or see{" "}
+            <Link to="/saint-prayers" className="font-semibold text-foreground underline decoration-border underline-offset-[3px] hover:decoration-foreground">every saint&rsquo;s prayer on its own page</Link>.
+          </p>
 
           {saintSearch ? (
             <p className="mt-4 text-sm text-muted-foreground">
               {matchingPatronNeeds.length
-                ? `Showing patron and prayer matches for “${saintSearch}”.`
-                : `No patron/prayer matches found for “${saintSearch}”. Try anxiety, illness, grief, family, work, travel, confession, or anger.`}
+                ? `Saints and prayers for “${saintSearch}”.`
+                : `Nothing for “${saintSearch}”. Try grief, illness, family, work or travel.`}
             </p>
           ) : null}
 
           {matchingPatronNeeds.length ? (
-            <div className="mt-4 grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
+            <div className="mt-4 divide-y divide-border/60 border-y border-border/60">
               {visiblePatronNeeds.map((item) => (
-                <details key={item.need} className="group rounded-xl border border-border/50 bg-background/45 p-3 shadow-sm sm:p-4">
-                  <summary className="cursor-pointer list-none rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2">
+                <details key={item.need} className="group py-3">
+                  <summary className="min-h-11 cursor-pointer list-none rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2">
                     <div className="flex items-start justify-between gap-3">
                       <div>
-                        <p className="text-sm font-semibold tracking-tight text-foreground">{item.need}</p>
+                        <p className="text-sm font-semibold text-foreground">{item.need}</p>
                         <h3 className="mt-1 text-sm font-medium text-foreground">{item.saints}</h3>
                       </div>
                       <span className="mt-0.5 shrink-0 text-xs font-medium text-muted-foreground group-open:hidden">Prayer</span>
@@ -191,8 +164,8 @@ export default function Saints() {
                     <p className="mt-2 text-sm leading-relaxed text-foreground">{item.note}</p>
                   </summary>
 
-                  <div className="mt-3 border-t border-border/50 pt-3">
-                    <p className="text-sm leading-relaxed text-foreground/90">{item.prayer}</p>
+                  <div className="mt-3">
+                    <p className="scripture-text text-base text-foreground">{item.prayer}</p>
                     <div className="mt-3 flex flex-wrap gap-2">
                       <Button type="button" variant="outline" size="sm" className="border-border/60" onClick={() => void copyPrayer(item.need, item.prayer)}>
                         <Copy className="mr-2 h-4 w-4" /> Copy prayer
@@ -210,14 +183,12 @@ export default function Saints() {
           ) : null}
 
           {hiddenPatronCount ? (
-            <div className="mt-4 flex justify-center">
-              <Button type="button" variant="outline" className="border-border/60" onClick={() => setShowAllPatrons(true)}>
-                Show {hiddenPatronCount} more saints
-              </Button>
-            </div>
+            <Button type="button" variant="outline" className="mt-4 border-border/60" onClick={() => setShowAllPatrons(true)}>
+              Show {hiddenPatronCount} more saints
+            </Button>
           ) : null}
 
-          <p className="mt-4 rounded-xl border border-border/50 bg-background/45 p-3 text-sm leading-relaxed text-foreground">
+          <p className="mt-4 text-sm leading-relaxed text-foreground">
             If you may harm yourself or someone else, seek immediate help from emergency services, a trusted person, clergy, or a qualified clinician. Prayer and treatment are not enemies.
           </p>
         </Card>
@@ -229,9 +200,9 @@ export default function Saints() {
             <summary className="cursor-pointer list-none">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div>
-                  <h2 className="text-lg font-semibold tracking-tight">Today’s commemorations</h2>
+                  <h2 className="text-lg font-semibold">Today’s commemorations</h2>
                   <p className="mt-1 text-sm text-muted-foreground">
-                    {format(today, "MMMM d")}, {settings.calendarMode === "julian" ? "Old" : "New"} Calendar, Auto-saved
+                    {format(today, "MMMM d")}, {settings.calendarMode === "julian" ? "Old" : "New"} Calendar
                   </p>
                 </div>
                 <span className="text-xs font-medium text-muted-foreground">Open list</span>
@@ -264,8 +235,8 @@ export default function Saints() {
           </details>
         </Card>
 
-        <p className="px-1 text-center text-sm leading-relaxed text-foreground">
-          Simple practice: “Holy [Name], pray to God for me.”
+        <p className="px-1 text-sm leading-relaxed text-foreground">
+          To any saint: “Holy [Name], pray to God for me.”
         </p>
       </div>
     </PageContainer>

@@ -73,7 +73,6 @@ function ShellNavigation({
           );
         })}
       </ToggleGroup>
-
     </nav>
   );
 }

@@ -13,7 +13,6 @@ import {
   type RuleOfVigilance,
   type RuleTarget,
 } from "@/lib/ruleOfVigilance";
-
 import type { AppSection } from "@/components/app/AppShell";
 
 function defaultRule() {
@@ -26,12 +25,12 @@ function defaultRule() {
 
 function RuleRow({ icon, label, body }: { icon: React.ReactNode; label: string; body: string }) {
   return (
-    <div className="rounded-lg bg-background/45 p-4">
-      <div className="flex items-center gap-2 text-foreground">
+    <div className="py-3">
+      <dt className="flex items-center gap-2 text-sm font-semibold text-foreground">
         {icon}
-        <p className="text-xs font-semibold">{label}</p>
-      </div>
-      <p className="mt-2 text-sm leading-relaxed text-foreground/90">{body}</p>
+        {label}
+      </dt>
+      <dd className="mt-1 text-sm leading-relaxed text-foreground">{body}</dd>
     </div>
   );
 }
@@ -121,14 +120,13 @@ export function RuleOfVigilanceCard({
               {rule.primaryAction}
             </Button>
           ) : (
-            <div className="mt-6 inline-flex min-h-12 items-center rounded-lg border border-dashed border-border/70 bg-muted/30 px-6 text-sm font-semibold text-muted-foreground">
+            <div className="mt-6 inline-flex min-h-12 items-center rounded-lg border border-dashed border-border bg-muted/30 px-6 text-sm font-semibold text-muted-foreground">
               {rule.primaryAction}
             </div>
           )}
         </div>
 
-        <div className="grid gap-3 sm:grid-cols-2">
-
+        <dl className="divide-y divide-border border-y border-border">
           <RuleRow icon={<Sun className="h-4 w-4" />} label="Morning" body={rule.morning} />
           <RuleRow icon={<Clock3 className="h-4 w-4" />} label="Midday" body={rule.midday} />
           <RuleRow icon={<MoonStar className="h-4 w-4" />} label="Evening" body={rule.evening} />
@@ -137,7 +135,7 @@ export function RuleOfVigilanceCard({
           {(rule.also ?? []).map((item) => (
             <RuleRow key={item.need} icon={<Plus className="h-4 w-4" />} label={`Also: ${item.label}`} body={item.body} />
           ))}
-        </div>
+        </dl>
       </div>
     </Card>
   );

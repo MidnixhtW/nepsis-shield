@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link } from "react-router";
-import { Baby, BookHeart, Flame, Lightbulb, Square, Users, Volume2 } from "lucide-react";
+import { Square, Users, Volume2 } from "lucide-react";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -12,11 +12,11 @@ import { spokenText } from "@/lib/narrationText";
 
 type Part = "tonight" | "learn" | "stories" | "parents";
 
-const PARTS: { id: Part; label: string; icon: typeof Flame }[] = [
-  { id: "tonight", label: "Pray tonight", icon: Flame },
-  { id: "learn", label: "Prayers to learn", icon: Baby },
-  { id: "stories", label: "Saint stories", icon: BookHeart },
-  { id: "parents", label: "For parents", icon: Lightbulb },
+const PARTS: { id: Part; label: string }[] = [
+  { id: "tonight", label: "Pray tonight" },
+  { id: "learn", label: "Prayers to learn" },
+  { id: "stories", label: "Saint stories" },
+  { id: "parents", label: "For parents" },
 ];
 
 // Prayer for the whole family: a short evening prayer, prayers children can learn, saint stories, notes for parents.
@@ -30,18 +30,18 @@ export function FamilyPrayer() {
           The home is a little church. A few minutes before the icons each evening, with simple prayers your children can say with you, is how faith is passed on.
         </p>
         <div role="group" aria-label="Family sections" className="mt-4 flex flex-wrap gap-2">
-          {PARTS.map(({ id, label, icon: Icon }) => (
+          {PARTS.map(({ id, label }) => (
             <button
               key={id}
               type="button"
               aria-pressed={part === id}
               onClick={() => setPart(id)}
               className={cn(
-                "inline-flex items-center gap-1.5 rounded-lg border px-3.5 py-1.5 text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
-                part === id ? "border-foreground bg-hover text-foreground" : "border-border/60 text-muted-foreground hover:text-foreground",
+                "inline-flex min-h-11 items-center rounded-lg border px-3.5 text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+                part === id ? "border-foreground bg-hover text-foreground" : "border-border text-muted-foreground hover:text-foreground",
               )}
             >
-              <Icon aria-hidden className="h-4 w-4" /> {label}
+              {label}
             </button>
           ))}
         </div>
@@ -61,8 +61,8 @@ function TonightPrayer() {
       <h3 className="text-lg font-semibold tracking-tight">Evening prayer together, about 5 minutes</h3>
       <ol className="mt-4 grid gap-4">
         {EVENING_PRAYER.map((step, index) => (
-          <li key={step.title} className="grid grid-cols-[2rem_1fr] gap-3">
-            <span aria-hidden className="flex h-8 w-8 items-center justify-center rounded-full border border-border text-sm font-semibold text-accent">
+          <li key={step.title} className="flex items-start gap-3">
+            <span aria-hidden className="numeral w-5 shrink-0 text-right text-base text-muted-foreground">
               {index + 1}
             </span>
             <div>
@@ -89,9 +89,9 @@ function PrayersToLearn() {
         Learn one at a time. Say it together until your child can say it alone. Older children can practice the longer ones, and the Creed and Our Father, in{" "}
         <Link to="/learn?tab=byheart" className="font-semibold text-foreground underline decoration-border underline-offset-[3px] hover:decoration-foreground">Learn by heart</Link>.
       </p>
-      <ul className="mt-4 grid gap-3">
+      <ul className="mt-3 divide-y divide-border">
         {CHILD_PRAYERS.map((prayer) => (
-          <li key={prayer.text} className="rounded-lg border border-border/60 bg-background/45 p-4">
+          <li key={prayer.text} className="py-4">
             <p className="scripture-text text-[1.08rem] leading-relaxed">{prayer.text}</p>
             <p className="mt-1 text-sm text-muted-foreground">{prayer.when}</p>
             {prayer.source ? <p className="mt-1 text-sm text-muted-foreground">From {prayer.source}</p> : null}
@@ -160,19 +160,16 @@ function ParentNotes() {
   return (
     <Card className="py-5 sm:py-6">
       <h3 className="text-lg font-semibold tracking-tight">For parents</h3>
-      <ul className="mt-3 grid gap-2">
+      <ul className="mt-3 list-disc space-y-2 pl-5 text-sm leading-relaxed marker:text-muted-foreground">
         {PARENT_NOTES.map((note) => (
-          <li key={note} className="flex gap-2 text-sm leading-relaxed">
-            <span aria-hidden className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" />
-            <span>{note}</span>
-          </li>
+          <li key={note}>{note}</li>
         ))}
       </ul>
-      <div className="mt-5 rounded-lg border border-border/60 bg-background/45 p-4">
-        <p className="text-sm font-semibold">Pray for each other during the day</p>
+      <div className="mt-6">
+        <h4 className="text-sm font-semibold">Pray for each other during the day</h4>
         <p className="mt-1 text-sm text-muted-foreground">A family prayer group lets everyone share requests and see who has prayed, even when you are apart.</p>
         <Button asChild variant="outline" size="sm" className="mt-3">
-          <Link to="/pray?tab=groups"><Users className="mr-2 h-4 w-4" /> Start a family group</Link>
+          <Link to="/pray?tab=groups"><Users aria-hidden className="h-4 w-4" /> Start a family group</Link>
         </Button>
       </div>
     </Card>

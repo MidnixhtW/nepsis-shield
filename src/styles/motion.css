@@ -1,4 +1,4 @@
-/* The only ambient motion left: the vigil lamp's flicker and the breathing ring. Both carry meaning. */
+/* Ambient motion is limited to the vigil lamp, the breathing ring and the prayer rope's tug. */
 @layer base {
   /* The bright flame reads on dark pages but is about 1.6:1 on Day's paper, so light pages get a deeper amber (3.8:1). */
   .lamp-lit {
@@ -15,11 +15,8 @@
     color: hsl(var(--foreground));
   }
 
-  /* Night watch turns pictures (the day's icon, the tile icons) into dim red, so one glance at the gold leaf does not
-     undo the eyes' dark adaptation. How it stays red only: grayscale gives each pixel one grey value L; brightness
-     scales it down so no later step clips; sepia and the hue turn make it a warm tone with green and blue a little
-     under its luminance; saturate(16) then pushes green and blue below zero (clamped to 0) while red stays in
-     proportion to L. The result is (about 0.47 L, 0, 0): the icon reads as a dim red print of itself. */
+  /* Night watch prints every picture in dim red, so the gold leaf of an icon does not undo dark adaptation.
+     saturate(16) pushes green and blue below zero, leaving roughly (0.47 L, 0, 0). */
   html.night-watch img {
     filter: grayscale(1) brightness(0.078) sepia(1) hue-rotate(-48deg) saturate(16);
   }
@@ -53,5 +50,12 @@
     .lamp-lit {
       animation: none;
     }
+  }
+
+  /* One small tug down for each knot counted (PrayerRopeLoop). */
+  @keyframes rope-tug {
+    0% { transform: translateY(0); }
+    35% { transform: translateY(3px); }
+    100% { transform: translateY(0); }
   }
 }

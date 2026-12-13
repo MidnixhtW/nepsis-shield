@@ -97,7 +97,7 @@ export function LectioDivina() {
             </p>
             <p className="mt-2 text-base leading-relaxed text-foreground/90">{current.line}</p>
 
-            <figure className="mt-5 rounded-lg border border-border/60 bg-muted/20 p-4">
+            <figure className="mt-5 rounded-lg border border-border bg-muted/20 p-4">
               <figcaption className="text-sm font-semibold text-muted-foreground">{reference}</figcaption>
               <blockquote className="scripture-text mt-2 max-h-[45vh] overflow-y-auto text-lg leading-relaxed">{text}</blockquote>
             </figure>

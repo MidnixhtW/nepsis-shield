@@ -85,14 +85,14 @@ export function DayIconBanner({
   );
 
   const share = (
-        <ShareCardButton
-          card={{
-            context: format(today, "EEEE, MMMM d"),
-            text: ordinary && firstSaint ? `Today we remember ${firstSaint}` : icon.title,
-            imageUrl: icon.imageUrl,
-          }}
-          fileName="today.png"
-        />
+    <ShareCardButton
+      card={{
+        context: format(today, "EEEE, MMMM d"),
+        text: ordinary && firstSaint ? `Today we remember ${firstSaint}` : icon.title,
+        imageUrl: icon.imageUrl,
+      }}
+      fileName="today.png"
+    />
   );
 
   return (

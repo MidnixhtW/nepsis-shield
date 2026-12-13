@@ -86,13 +86,13 @@ export default function Download() {
       </header>
 
       <main id="main-content" className="mx-auto max-w-2xl px-5 pb-20">
-        <section className="pt-10 text-center sm:pt-16">
+        <section className="pt-8 sm:pt-12">
           <h1 className="text-balance text-4xl leading-tight sm:text-5xl">Keep Nepsis Shield on your phone</h1>
-          <p className="mx-auto mt-4 text-base leading-relaxed text-foreground">
+          <p className="mt-4 text-base leading-relaxed text-foreground">
             It opens from your home screen like any app, and the prayers and the next two weeks of the calendar are there with no signal.
           </p>
 
-          <div className="mt-9 flex flex-col items-center gap-2">
+          <div className="mt-8 flex flex-col items-start gap-2">
             {installed ? (
               <>
                 <Button asChild className="h-14 px-9 text-base font-semibold">
@@ -101,7 +101,7 @@ export default function Download() {
                 <p className="text-sm text-muted-foreground">It is already on this device.</p>
               </>
             ) : (
-              <Button type="button" onClick={() => void install()} className="h-14 rounded-lg px-9 text-base font-semibold">
+              <Button type="button" onClick={() => void install()} className="h-14 px-9 text-base font-semibold">
                 {actionLabel}
               </Button>
             )}
@@ -113,21 +113,21 @@ export default function Download() {
           </div>
         </section>
 
-        <section aria-labelledby="share-title" className="mt-16 pt-10">
+        <section aria-labelledby="share-title" className="mt-14">
           <h2 id="share-title" className="text-2xl">Give it to someone</h2>
           <p className="scripture-text mt-2 text-base text-foreground">
             Send the link, or let them scan the code from your screen. It opens this page on their phone.
           </p>
           <div className="mt-6 grid items-center gap-6 sm:grid-cols-[1fr_auto]">
             <div className="flex flex-col items-start gap-2">
-              <Button type="button" variant="outline" onClick={() => void share()} className="h-12 rounded-lg px-6">
+              <Button type="button" variant="outline" onClick={() => void share()} className="h-12 px-6">
                 Share the link
               </Button>
               <a href="/install-qr.svg" download="nepsis-shield-install-qr.svg" className="inline-flex min-h-11 items-center text-sm text-muted-foreground underline-offset-4 hover:text-foreground hover:underline">
                 Save the code to print
               </a>
             </div>
-            <img src="/install-qr.svg" alt="Code that opens the Nepsis Shield install page" className="h-36 w-36 rounded-xl bg-white p-2" />
+            <img src="/install-qr.svg" alt="QR code that opens the Nepsis Shield install page" className="h-36 w-36 rounded-md bg-white p-2" />
           </div>
         </section>
 
@@ -143,7 +143,7 @@ export default function Download() {
         <DialogContent className="sm:max-w-md">
           <DialogHeader>
             <DialogTitle className="text-2xl">{device === "desktop" ? "Install on this computer" : "Add to Home Screen"}</DialogTitle>
-            <DialogDescription>Three taps, once.</DialogDescription>
+            <DialogDescription>You only need to do this once.</DialogDescription>
           </DialogHeader>
           <ol className="grid gap-4">
             {STEPS[device].map((step, index) => (

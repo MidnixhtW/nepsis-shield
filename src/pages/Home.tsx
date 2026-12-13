@@ -42,7 +42,7 @@ function TodayHero() {
 
 function HeroStatement() {
   return (
-    <div className="mx-auto max-w-2xl px-5 pb-12 pt-12 sm:pt-20">
+    <div className="mx-auto max-w-2xl px-5 pb-10 pt-8 sm:pt-12">
       <h1 className="text-balance text-4xl leading-[1.1] sm:text-6xl">Orthodox prayer for every day</h1>
       <p className="mt-5 text-base leading-relaxed text-foreground">
         Morning, evening and night prayers, the day&rsquo;s readings and saints, and the fasts of the Church year.
@@ -60,7 +60,7 @@ function TodayHeroLive() {
         .join(" and ")
     : "";
   return (
-    <section aria-label="Today" className="mx-auto max-w-2xl px-5 pb-14 pt-6 sm:pt-10">
+    <section aria-label="Today" className="mx-auto max-w-2xl px-5 pb-10 pt-6 sm:pt-8">
       <DayIconBanner
         today={today}
         calendar={settings.calendarMode}
@@ -91,9 +91,8 @@ export default function Home() {
       <main id="main-content">
         <TodayHero />
 
-        {/* Then what the app is, in a sentence, one way in, and a page of the prayer book itself. */}
         <section aria-labelledby="what-it-is">
-          <div className="mx-auto grid max-w-6xl items-start gap-x-16 gap-y-10 px-5 py-16 sm:px-8 sm:py-20 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
+          <div className="mx-auto grid max-w-6xl items-start gap-x-16 gap-y-10 px-5 py-12 sm:px-8 sm:py-16 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
             <div>
               <h2 id="what-it-is" className="text-balance text-3xl leading-tight sm:text-5xl">A prayer book for those who serve</h2>
               <p className="scripture-text mt-5 text-lg text-foreground">
@@ -125,7 +124,7 @@ export default function Home() {
       </main>
 
       <footer className="border-t border-border/50">
-        <nav aria-label="Site" className="mx-auto flex max-w-6xl flex-wrap items-center justify-center gap-x-6 gap-y-2 px-4 py-8 text-sm text-muted-foreground sm:px-8">
+        <nav aria-label="Site" className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-6 gap-y-2 px-4 py-8 text-sm text-muted-foreground sm:px-8">
           <Link to="/feasts" className="hover:text-foreground">Feasts and fasts</Link>
           <Link to="/saint-prayers" className="hover:text-foreground">Prayers to the saints</Link>
           <Link to="/about" className="hover:text-foreground">About</Link>

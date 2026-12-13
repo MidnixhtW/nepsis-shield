@@ -114,7 +114,7 @@ export function PatronSaintSettings() {
             aria-controls={suggestions.length ? "patron-suggestions" : undefined}
           />
           {suggestions.length ? (
-            <ul id="patron-suggestions" aria-label="Matching saints" className="grid gap-1 rounded-xl border border-border/60 bg-background p-1">
+            <ul id="patron-suggestions" aria-label="Matching saints" className="grid gap-1 rounded-lg border border-border bg-background p-1">
               {suggestions.map((saint) => (
                 <li key={`${saint.name}-${saint.month}-${saint.day}`}>
                   <button

@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { CheckCircle2, MoonStar, Pause, Play, RotateCcw, Volume2 } from "lucide-react";
+import { CheckCircle2, MoonStar, Pause, Play, RotateCcw } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Progress } from "@/components/ui/progress";
@@ -116,7 +116,7 @@ export function SleepMode() {
       : [today, ...store.completedDates].slice(0, 60);
     updateStore({ ...store, completedDates: nextDates, preferredMinutes: minutes });
     markHabitComplete("prayer", true);
-    toast.success("Sleep mode completed. Rest in peace.");
+    toast.success("Sleep mode has ended. Good night.");
   }
 
   function resetTimer() {
@@ -147,14 +147,9 @@ export function SleepMode() {
       <Separator className={dimmed ? "my-5 bg-card" : "my-5"} />
 
       <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_18rem]">
-        <div className={dimmed ? "rounded-lg border border-border/[0.72] bg-card p-5" : "rounded-lg border border-border/60 bg-muted/20 p-5"}>
-          <div className="flex items-start justify-between gap-3">
-            <div>
-              <h3 className="text-xl font-semibold tracking-tight">{step.title}</h3>
-              <p className="mt-1 text-sm text-muted-foreground tabular-nums">Step {stepIndex + 1} of {steps.length}</p>
-            </div>
-            <Volume2 className={dimmed ? "h-5 w-5 text-foreground" : "h-5 w-5 text-muted-foreground"} />
-          </div>
+        <div>
+          <h3 className="text-xl font-semibold tracking-tight">{step.title}</h3>
+          <p className="mt-1 text-sm text-muted-foreground tabular-nums">Step {stepIndex + 1} of {steps.length}</p>
           <p className={dimmed ? "mt-4 text-lg leading-relaxed text-foreground" : "mt-4 text-lg leading-relaxed"}>{step.body}</p>
           <div className="mt-5 flex flex-wrap gap-2">
             <Button type="button" variant="outline" className="min-h-14 px-5" disabled={stepIndex === 0} onClick={() => setStepIndex((i) => i - 1)}>
@@ -188,7 +183,7 @@ export function SleepMode() {
             </ToggleGroup>
           </div>
 
-          <div className={dimmed ? "rounded-lg border border-border/[0.72] bg-card p-4" : "rounded-lg border border-border/60 bg-background/50 p-4"}>
+          <div className="border-t border-border/60 pt-4">
             <p className="text-4xl font-semibold tabular-nums">{formatTime(remaining)}</p>
             <Progress value={progress} aria-label="Sleep timer time passed" className="mt-3 h-2" />
             <div className="mt-4 flex gap-2">
@@ -202,9 +197,9 @@ export function SleepMode() {
             </div>
           </div>
 
-          <div className={dimmed ? "rounded-lg border border-border/[0.72] bg-card p-4 text-sm text-foreground" : "rounded-lg border border-border/60 bg-muted/20 p-4 text-sm text-muted-foreground"}>
-            Completed {recentCount} night{recentCount === 1 ? "" : "s"} recently. If you fall asleep, that is okay.
-          </div>
+          <p className={dimmed ? "text-sm text-foreground" : "text-sm text-muted-foreground"}>
+            Kept on {recentCount} night{recentCount === 1 ? "" : "s"} recently. If you fall asleep before the end, that is all right.
+          </p>
         </div>
       </div>
     </Card>

@@ -11,7 +11,6 @@ const badgeVariants = cva(
       variant: {
         default: "text-foreground",
         secondary: "text-muted-foreground",
-        destructive: "border-destructive text-destructive",
         outline: "text-muted-foreground",
       },
     },
@@ -29,4 +28,4 @@ function Badge({ className, variant, ...props }: BadgeProps) {
   return <div className={cn(badgeVariants({ variant }), className)} {...props} />;
 }
 
-export { Badge, badgeVariants };
+export { Badge };

@@ -6,7 +6,7 @@ import { cn } from "@/lib/utils";
 
 const variants = cva(
   "inline-flex min-h-11 items-center justify-center gap-2 whitespace-nowrap rounded-md border border-transparent text-sm font-semibold " +
-    "transition-colors duration-[120ms] ease-brand motion-reduce:transition-none " +
+    "transition-colors [transition-duration:120ms] ease-brand motion-reduce:transition-none " +
     "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring " +
     "disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-[1.125rem] [&_svg]:shrink-0",
   {

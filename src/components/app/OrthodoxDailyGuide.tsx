@@ -122,28 +122,27 @@ export function OrthodoxDailyGuide() {
           <div>
             <h2 className="text-xl font-semibold tracking-tight">Daily {church} life</h2>
             <p className="mt-1 text-sm text-muted-foreground">
-              A simple rhythm, with official OCA sources.
+              A simple daily rhythm, drawn from the OCA.
             </p>
           </div>
-          <HeartHandshake className="h-5 w-5 text-muted-foreground" />
         </div>
 
         <Separator className="my-4" />
 
         <div className="grid gap-3 sm:grid-cols-2">
-          <div className="rounded-lg border border-border/60 bg-muted/20 p-4">
+          <div className="rounded-lg border border-border bg-muted/20 p-4">
             <h3 className="text-base font-semibold text-foreground">Morning</h3>
             <p className="mt-1 text-sm">Pray briefly, then read the day's Scripture.</p>
           </div>
-          <div className="rounded-lg border border-border/60 bg-muted/20 p-4">
+          <div className="rounded-lg border border-border bg-muted/20 p-4">
             <h3 className="text-base font-semibold text-foreground">Day</h3>
             <p className="mt-1 text-sm">Keep attention: “Lord Jesus Christ, Son of God, have mercy on me, a sinner,” small mercy.</p>
           </div>
-          <div className="rounded-lg border border-border/60 bg-muted/20 p-4">
+          <div className="rounded-lg border border-border bg-muted/20 p-4">
             <h3 className="text-base font-semibold text-foreground">Meals</h3>
             <p className="mt-1 text-sm">Give thanks; follow the fast as you're able.</p>
           </div>
-          <div className="rounded-lg border border-border/60 bg-muted/20 p-4">
+          <div className="rounded-lg border border-border bg-muted/20 p-4">
             <h3 className="text-base font-semibold text-foreground">Evening</h3>
             <p className="mt-1 text-sm">Thank God, repent simply, forgive.</p>
           </div>
@@ -155,10 +154,9 @@ export function OrthodoxDailyGuide() {
           <div>
             <h3 className="text-base font-semibold tracking-tight">Topics</h3>
             <p className="mt-1 text-sm text-muted-foreground">
-              Tap a section to expand.
+              Open a section to read it.
             </p>
           </div>
-          <ScrollText className="h-5 w-5 text-muted-foreground" />
         </div>
 
         <Separator className="my-4" />
@@ -168,13 +166,13 @@ export function OrthodoxDailyGuide() {
             const Icon = t.icon;
             return (
               <AccordionItem key={t.key} value={t.key} className="border-none">
-                <AccordionTrigger className="rounded-lg border border-border/60 bg-muted/20 px-4 text-left hover:no-underline">
+                <AccordionTrigger className="rounded-lg border border-border bg-muted/20 px-4 text-left hover:no-underline">
                   <span className="inline-flex items-center gap-2">
                     <Icon className="h-4 w-4 text-muted-foreground" /> {t.title}
                   </span>
                 </AccordionTrigger>
                 <AccordionContent className="pt-3">
-                  <div className="grid gap-3 rounded-lg border border-border/60 bg-background p-4">
+                  <div className="grid gap-3 rounded-lg border border-border bg-background p-4">
                     <p className="text-sm text-muted-foreground">{t.description}</p>
                     <ul className="list-disc space-y-2 pl-5 text-sm leading-relaxed">
                       {t.bullets.map((b) => (
@@ -184,15 +182,12 @@ export function OrthodoxDailyGuide() {
                     <Button
                       asChild
                       variant="outline"
-                      className="btn-wrap border-border/60"
+                      className="btn-wrap border-border"
                     >
                       <a href={t.sourceUrl} target="_blank" rel="noopener noreferrer">
                         {t.sourceLabel} <ExternalLink className="ml-2 h-4 w-4" />
                       </a>
                     </Button>
-                    <p className="break-words text-sm text-muted-foreground">
-                      Source: “{t.sourceUrl}”
-                    </p>
                   </div>
                 </AccordionContent>
               </AccordionItem>
@@ -200,15 +195,15 @@ export function OrthodoxDailyGuide() {
           })}
 
           <AccordionItem value="catechism" className="mt-3 border-none">
-            <AccordionTrigger className="rounded-lg border border-border/60 bg-muted/20 px-4 text-left hover:no-underline">
+            <AccordionTrigger className="rounded-lg border border-border bg-muted/20 px-4 text-left hover:no-underline">
               <span className="inline-flex items-center gap-2">
                 <ScrollText className="h-4 w-4 text-muted-foreground" /> Catechism (PDF)
               </span>
             </AccordionTrigger>
             <AccordionContent className="pt-3">
-              <div className="grid gap-3 rounded-lg border border-border/60 bg-background p-4">
+              <div className="grid gap-3 rounded-lg border border-border bg-background p-4">
                 <p className="text-sm text-muted-foreground">
-                  A longer-format manual for adult instruction (OCA PDF).
+                  A longer catechism for adults, published by the OCA as a PDF.
                 </p>
                 <Button asChild className="btn-wrap">
                   <a
@@ -219,9 +214,6 @@ export function OrthodoxDailyGuide() {
                     Open catechism PDF <ExternalLink className="ml-2 h-4 w-4" />
                   </a>
                 </Button>
-                <p className="break-words text-sm text-muted-foreground">
-                  Source: “https://www.oca.org/cdn/PDFs/2023-0609-EOCB.pdf”
-                </p>
               </div>
             </AccordionContent>
           </AccordionItem>

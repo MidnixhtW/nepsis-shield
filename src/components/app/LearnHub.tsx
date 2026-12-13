@@ -28,13 +28,10 @@ import { useResponderMode } from "@/lib/responderMode";
 import { cn } from "@/lib/utils";
 import { t } from "@/i18n";
 
-export type LearnTab = "welcome" | "path" | "challenges" | "creed" | "byheart" |"guide" | "qa" | "liturgy" | "audio" | "library" | "hymns" | "parish" | "serve" | "stories" | "mass";
+export type LearnTab = "welcome" | "path" | "challenges" | "creed" | "byheart" | "guide" | "qa" | "liturgy" | "audio" | "library" | "hymns" | "parish" | "serve" | "stories" | "mass";
 
-// The starting screen: topics as tiles, the same way Pray is laid out. Each topic keeps its own URL (?tab=...).
-// Older addresses still work: welcome, path and challenges are the three parts of "Your next step",
-// and guide and serve both open the one page for faith at work and on duty.
-// For a Melkite or Byzantine Catholic (chosen in Settings), the path into Orthodoxy is not their next step, so Start
-// leads with their own path and the Orthodox road moves to the Library, kept for anyone who wants to read it.
+// welcome, path and challenges are the three parts of "Your next step"; guide and serve are old names for one page.
+// Eastern Catholics see the Orthodox road under More, for reference, rather than as their next step.
 const BECOMING_ORTHODOX = { to: "/learn?tab=welcome", art: "theophany", label: "Becoming Orthodox", hint: "From a first visit to baptism", icon: ThreeBarCrossIcon };
 const ORTHODOX_FOR_REFERENCE = { to: "/learn?tab=welcome", art: "theophany", label: "How people become Orthodox", hint: "The Orthodox road, for reference", icon: ThreeBarCrossIcon };
 
@@ -91,10 +88,7 @@ const NEXT_STEP_VIEWS: Array<{ tab: LearnTab; label: string }> = [
   { tab: "challenges", label: "Guided paths" },
 ];
 
-// One page for the three ways in: a path chosen for you, the road into the Church, and short challenges.
 function NextStep({ tab }: { tab: LearnTab }) {
-  // A Melkite or Byzantine Catholic is not on the road into Orthodoxy, so that view is not offered as their next
-  // step; it stays reachable from the Library ("How people become Orthodox").
   const { settings } = useSettings();
   const easternCatholic = settings.jurisdiction === "melkite" || settings.jurisdiction === "ruthenian";
   const views = NEXT_STEP_VIEWS.filter((view) => !(easternCatholic && view.tab === "welcome" && tab !== "welcome")).map((view) =>
@@ -102,7 +96,7 @@ function NextStep({ tab }: { tab: LearnTab }) {
   );
   return (
     <div className="grid gap-4">
-      <nav aria-label="Your next step" className="flex flex-wrap gap-x-6 border-b border-border/80">
+      <nav aria-label="Your next step" className="flex flex-wrap gap-x-6 border-b border-border">
         {views.map((view) => (
           <Link
             key={view.tab}
@@ -140,7 +134,6 @@ const onDuty = (
   </div>
 );
 
-
 const content: Record<LearnTab, ReactNode> = {
   welcome: <NextStep tab="welcome" />,
   path: <NextStep tab="path" />,
@@ -160,7 +153,7 @@ const content: Record<LearnTab, ReactNode> = {
   stories: <SaintStoriesFeed />,
 };
 
-// Learn by heart, with the short prayers in Arabic first for Melkite users and anyone who chose Arabic.
+// Arabic prayers first for Melkites and anyone who chose Arabic.
 function ByHeart() {
   const { settings } = useSettings();
   const arabic = settings.jurisdiction === "melkite" || settings.language === "ar";

@@ -24,7 +24,6 @@ export function BackupReminderCard() {
           type="button"
           variant="ghost"
           size="sm"
-         
           onClick={() => {
             snoozeBackupReminder();
             setDue(false);

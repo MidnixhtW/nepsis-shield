@@ -1,4 +1,4 @@
-import { MapPin, ExternalLink, Church } from "lucide-react";
+import { ExternalLink, Church } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
@@ -153,7 +153,7 @@ function LocatorButtons({ items }: { items: Locator[] }) {
           key={l.url}
           asChild
           variant="outline"
-          className="btn-wrap h-11 justify-between border-border/60 bg-background/50 hover:bg-background/70"
+          className="btn-wrap h-11 justify-between border-border hover:bg-hover"
         >
           <a href={l.url} target="_blank" rel="noopener noreferrer">
             <span className="min-w-0">
@@ -182,10 +182,9 @@ export function ParishFinder() {
           <div>
             <h2 className="text-xl font-semibold tracking-tight">Parish finder</h2>
             <p className="mt-1 text-sm text-muted-foreground">
-              Official directories (based on your preferred jurisdiction in Settings), plus more.
+              Directories for the church chosen in Settings come first.
             </p>
           </div>
-          <MapPin className="h-5 w-5 text-muted-foreground" />
         </div>
 
         <Separator className="my-4" />
@@ -205,7 +204,7 @@ export function ParishFinder() {
               More jurisdictions
             </p>
             <p className="mt-1 text-sm text-muted-foreground">
-              If your parish isn't in the list above, the Assembly directory is usually the fastest.
+              If your parish is not listed above, try the Assembly of Bishops directory.
             </p>
             <div className="mt-2">
               <LocatorButtons items={more} />
@@ -213,12 +212,11 @@ export function ParishFinder() {
           </div>
         </div>
 
-        <div className="mt-4 rounded-lg border border-border/60 bg-muted/20 p-4">
+        <div className="mt-4 rounded-lg border border-border bg-muted/20 p-4">
           <div className="flex items-start gap-3">
             <Church className="mt-0.5 h-4 w-4 text-muted-foreground" />
             <p className="text-sm text-muted-foreground">
-              Tip: if you're visiting, check the parish website for service times (they can differ by
-              season).
+              When visiting, check the parish website for service times. They often change with the season.
             </p>
           </div>
         </div>

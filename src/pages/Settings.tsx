@@ -1,15 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router";
-import {
-  CalendarDays,
-  CheckCircle2,
-  Church,
-  Eye,
-  Globe,
-  MonitorSmartphone,
-  RotateCcw,
-  SlidersHorizontal,
-} from "lucide-react";
+import { CheckCircle2, RotateCcw } from "lucide-react";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -132,22 +123,19 @@ export default function Settings() {
         actions={<Button asChild variant="outline" size="sm"><Link to="/today">Back to app</Link></Button>}
       />
 
-      {/* Sections are told apart by space and their headings, not by rules. */}
       <div className="mt-5 grid gap-x-8 gap-y-10 lg:grid-cols-2">
 
         <PrayerReminders />
         <OtherReminders />
 
         <Card id="role" className="scroll-mt-24 py-5">
-          <div className="mb-4 flex items-start justify-between gap-3">
+          <div className="mb-4">
             <div className="min-w-0 break-words">
               <h2 className="text-base font-semibold tracking-tight">Your role</h2>
               <p id="role-help" className="mt-1 text-sm text-muted-foreground">
                 What you do day to day. It shapes Today, the guide and Ground Me Now.
               </p>
-
             </div>
-            <SlidersHorizontal className="h-5 w-5 shrink-0 text-muted-foreground" />
           </div>
           <div className="grid gap-2">
             <Label htmlFor="responder-mode" className="text-sm font-medium text-foreground">
@@ -167,12 +155,11 @@ export default function Settings() {
         </Card>
 
         <Card className="py-5">
-          <div className="mb-4 flex items-start justify-between gap-3">
+          <div className="mb-4">
             <div>
               <h2 className="text-base font-semibold tracking-tight">How you pray</h2>
               <p className="mt-1 text-sm text-muted-foreground">Sets the prayers, fasting notes and church links. Your exact jurisdiction is under Advanced.</p>
             </div>
-            <Church className="h-5 w-5 text-muted-foreground" />
           </div>
           <div className="mt-4">
             <TraditionPicker />
@@ -180,12 +167,11 @@ export default function Settings() {
         </Card>
 
         <Card className="py-5">
-          <div className="mb-4 flex items-start justify-between gap-3">
+          <div className="mb-4">
             <div>
               <h2 className="text-base font-semibold tracking-tight">Calendar</h2>
               <p id="calendar-mode-help" className="mt-1 text-sm text-muted-foreground">Keep the calendar your parish keeps. If you are not sure, ask.</p>
             </div>
-            <CalendarDays className="h-5 w-5 text-muted-foreground" />
           </div>
           <div className="grid gap-2">
             <Label htmlFor="calendar-mode" className="text-sm font-medium text-foreground">Mode</Label>
@@ -203,7 +189,7 @@ export default function Settings() {
           {/* Western Rite Orthodox is a choice in "How you pray". A Melkite or Byzantine Catholic who also keeps Latin
               devotions turns them on here, without leaving the Byzantine rhythm. */}
           {isEasternCatholic(getTradition(settings)) ? (
-            <div className="mt-3 flex items-center justify-between gap-3 rounded-lg border border-border/60 bg-muted/20 px-4 py-3">
+            <div className="mt-4 flex min-h-11 items-center justify-between gap-3 border-t border-border/60 px-1 pt-3">
               <div>
                 <Label htmlFor="western-rite" className="text-sm font-medium">Western devotions too</Label>
                 <p className="text-sm text-muted-foreground">Adds the Rosary, the Way of the Cross, Novenas and the Angelus to Pray.</p>
@@ -218,16 +204,9 @@ export default function Settings() {
         <ReaderVoiceSettings />
 
         <Card className="py-5">
-          <div className="mb-4 flex items-start justify-between gap-3">
-            <div>
-              <h2 className="text-base font-semibold tracking-tight">Accessibility</h2>
-            </div>
-            <Eye className="h-5 w-5 text-muted-foreground" />
-          </div>
+          <h2 className="mb-4 text-base font-semibold tracking-tight">Accessibility</h2>
           <div className="grid gap-3">
-            {/* The theme picker used to sit in every page header; it lives here and in the menu. */}
             <ThemeToggle variant="row" />
-            {/* Switch rows are a grouped list: a hairline between rows, none around them. */}
             <ul className="divide-y divide-border">
               <li className="flex min-h-11 items-center justify-between gap-3 px-1 py-3">
                 <div>
@@ -255,16 +234,12 @@ export default function Settings() {
         </Card>
 
         <Card className="py-5">
-          <div className="mb-4 flex items-start justify-between gap-3">
-            <div>
-              <h2 className="text-base font-semibold tracking-tight">Today screen</h2>
-            </div>
-          </div>
-          <div className="rounded-lg border border-border/60 bg-muted/20 px-4 py-3">
-            <div className="flex items-center justify-between gap-3">
+          <h2 className="mb-4 text-base font-semibold tracking-tight">Today screen</h2>
+          <div className="px-1">
+            <div className="flex min-h-11 items-center justify-between gap-3">
               <div>
                 <Label htmlFor="show-grounding" className="text-sm font-medium">Show Ground Me Now on Today</Label>
-                <p className="text-sm text-muted-foreground">Keep the emergency reset visible on the dashboard.</p>
+                <p className="text-sm text-muted-foreground">Keeps the reset in reach on the first screen.</p>
               </div>
               <Switch
                 id="show-grounding"
@@ -278,22 +253,21 @@ export default function Settings() {
           </Button>
         </Card>
 
-        <Accordion type="single" collapsible className="rounded-lg border border-border/60 bg-card px-5 shadow-sm lg:col-span-2">
+        <Accordion type="single" collapsible className="border-t border-border lg:col-span-2">
           <AccordionItem value="advanced" className="border-b-0">
             <AccordionTrigger className="text-base font-semibold tracking-tight">Advanced: offline, jurisdiction, language</AccordionTrigger>
             <AccordionContent>
               <div className="grid gap-4 pb-2 lg:grid-cols-2">
               <Card className="py-5">
-                <div className="mb-4 flex items-start justify-between gap-3">
+                <div className="mb-4">
                   <div>
                     <h2 className="text-base font-semibold tracking-tight">Works with no signal</h2>
                     <p id="offline-help" className="mt-1 text-sm text-muted-foreground">
                       Prayers and core pages can open on a flight or in the field.
                     </p>
                   </div>
-                  <MonitorSmartphone className="h-5 w-5 text-muted-foreground" />
                 </div>
-                <div className="rounded-lg border border-border/60 bg-muted/20 px-4 py-3">
+                <div className="px-1">
                   <div className="flex items-start gap-3">
                     <CheckCircle2 className={cn("mt-0.5 h-4 w-4", offlineReady ? "text-foreground" : "text-muted-foreground")} />
                     <div>
@@ -310,12 +284,11 @@ export default function Settings() {
               </Card>
 
               <Card className="py-5">
-                <div className="mb-4 flex items-start justify-between gap-3">
+                <div className="mb-4">
                   <div>
                     <h2 className="text-base font-semibold tracking-tight">Jurisdiction</h2>
                     <p id="jurisdiction-help" className="mt-1 text-sm text-muted-foreground">Changes which church websites and parish finders the app links to. Melkite and most Byzantine Catholic parishes in the U.S. keep the New Calendar, so leave the calendar above on New unless your parish says otherwise.</p>
                   </div>
-                  <Church className="h-5 w-5 text-muted-foreground" />
                 </div>
                 <div className="grid gap-2">
                   <Label htmlFor="jurisdiction" className="text-sm font-medium text-foreground">Preferred</Label>
@@ -336,12 +309,11 @@ export default function Settings() {
               </Card>
 
               <Card className="py-5">
-                <div className="mb-4 flex items-start justify-between gap-3">
+                <div className="mb-4">
                   <div>
                     <h2 className="text-base font-semibold tracking-tight">Preferred content language</h2>
                     <p id="language-help" className="mt-1 text-sm text-muted-foreground">Links to outside content in this language when it exists. The app itself stays in English.</p>
                   </div>
-                  <Globe className="h-5 w-5 text-muted-foreground" />
                 </div>
                 <div className="grid gap-2">
                   <Label htmlFor="language" className="text-sm font-medium text-foreground">Preferred</Label>

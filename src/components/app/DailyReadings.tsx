@@ -1,7 +1,7 @@
 import { useDailyCalendar } from "@/hooks/useDailyCalendar";
 import { format } from "date-fns";
 import { DailyContentStatus } from "@/components/app/DailyContentStatus";
-import { BookOpen, ExternalLink, Square, Volume2 } from "lucide-react";
+import { ExternalLink, Square, Volume2 } from "lucide-react";
 import {
   Accordion,
   AccordionContent,
@@ -15,7 +15,6 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { TextSkeleton } from "@/components/app/TextSkeleton";
 import { useDelayed } from "@/hooks/useDelayed";
 import { readingText } from "@/lib/orthocal";
-
 import { useNavigate } from "react-router";
 import { canReadAloud, startReadAloud, stopReadAloud, useReadAloud } from "@/lib/readAloud";
 import { useEffect, useRef, useState } from "react";
@@ -31,7 +30,7 @@ function ReadingsSkeleton() {
     <div role="status" className="grid gap-3">
       <span className="sr-only">Loading readings</span>
       {Array.from({ length: 2 }).map((_, index) => (
-        <div key={index} className="border-t border-border/60 pt-4 sm:rounded-lg sm:border sm:border-border/60 sm:p-4">
+        <div key={index} className="border-t border-border/60 pt-4">
           <Skeleton className="h-5 w-24 rounded-sm border-0" />
           <Skeleton className="mt-1.5 h-3.5 w-32 rounded-sm border-0" />
           <TextSkeleton lines={4} className="mt-4" />
@@ -75,21 +74,18 @@ function ReadingCard({
   size: number;
 }) {
   const textRef = useRef<HTMLParagraphElement>(null);
-  // On phones the reading sits straight on the outer card (a rule above it, no inner box) so lines get the full width.
   return (
-    <div className="border-t border-border/60 pt-4 sm:rounded-lg sm:border sm:border-border/60 sm:bg-muted/20 sm:p-4">
+    <div className="border-t border-border/60 pt-4">
       <div className="flex items-center justify-between gap-3">
         <div className="min-w-0">
           <h3 className="font-display text-lg leading-snug">{label}</h3>
           {display ? <p className="text-sm text-muted-foreground">{display}</p> : null}
         </div>
-        <div className="flex items-center gap-1">
-          {text ? <ShareSelectionButton container={textRef} attribution={display || label} context={label} /> : null}
-        </div>
+        {text ? <ShareSelectionButton container={textRef} attribution={display || label} context={label} /> : null}
       </div>
 
       {text ? (
-        <p ref={textRef} className="scripture-text mt-3 whitespace-pre-wrap text-foreground/90" style={{ fontSize: `${size}px` }}>
+        <p ref={textRef} className="scripture-text mt-3 whitespace-pre-wrap text-foreground" style={{ fontSize: `${size}px` }}>
           {text}
         </p>
       ) : (
@@ -98,12 +94,7 @@ function ReadingCard({
             Text was not included in the calendar feed for this reading.
           </p>
           {onReadInApp ? (
-            <Button
-              type="button"
-              variant="outline"
-              className="w-fit border-border/60"
-              onClick={onReadInApp}
-            >
+            <Button type="button" variant="outline" className="w-fit" onClick={onReadInApp}>
               Read in app
             </Button>
           ) : null}
@@ -152,160 +143,122 @@ export function DailyReadings() {
   // The Gospel's first sentence, for the line at the top of the page.
   const gospelLine = q.data ? (readingText(q.data.readings.gospel, 400).match(/^.*?[.;:!?](\s|$)/)?.[0] ?? readingText(q.data.readings.gospel, 140)).trim() : "";
 
+  const epistle = q.data?.readings.epistle;
+  const gospel = q.data?.readings.gospel;
+  const others = q.data?.readings.others ?? [];
+  const epistleRef = epistle?.display ?? epistle?.short_display;
+  const gospelRef = gospel?.display ?? gospel?.short_display;
+
   return (
-    <div className="grid gap-4">
-      <Card className="relative overflow-hidden py-5 sm:py-6">
-
-        <div className="flex items-start justify-between gap-4">
-          <div>
-            <h2 className="text-xl font-semibold tracking-tight">Epistle & Gospel</h2>
-            <div className="mt-1 flex flex-wrap items-center gap-1 text-sm text-muted-foreground">
-              <span>{offset === 0 ? "Today" : format(today, "EEEE, MMMM d")}</span>
-              <Button type="button" variant="ghost" size="sm" className="h-9 px-2" disabled={offset <= -7} onClick={() => setOffset((value) => value - 1)}>
-                Previous day
-              </Button>
-              {offset < 0 ? (
-                <Button type="button" variant="ghost" size="sm" className="h-9 px-2" onClick={() => setOffset(0)}>
-                  Back to today
-                </Button>
-              ) : null}
-            </div>
-          </div>
-          {canReadAloud() && q.data ? (
-            <Button type="button" variant="outline" size="sm" className="shrink-0" aria-pressed={listening} onClick={listen}>
-              {listening ? <Square className="mr-2 h-4 w-4" /> : <Volume2 className="mr-2 h-4 w-4" />}
-              {listening ? "Stop" : "Listen"}
+    <Card className="py-5 sm:py-6">
+      <div className="flex items-start justify-between gap-4">
+        <div>
+          <h2 className="text-xl font-semibold tracking-tight">Epistle & Gospel</h2>
+          <div className="mt-1 flex flex-wrap items-center gap-1 text-sm text-muted-foreground">
+            <span>{offset === 0 ? "Today" : format(today, "EEEE, MMMM d")}</span>
+            <Button type="button" variant="ghost" size="sm" className="px-2" disabled={offset <= -7} onClick={() => setOffset((value) => value - 1)}>
+              Previous day
             </Button>
-          ) : (
-            <BookOpen className="h-5 w-5 text-muted-foreground" />
-          )}
-        </div>
-        {q.data ? (
-          <>
-            {/* The day's Gospel opens the page: its first line, large, to carry through the day. */}
-            {gospelLine ? (
-              <figure className="mt-6">
-                <blockquote className="scripture-text text-2xl leading-snug">&ldquo;{gospelLine}&rdquo;</blockquote>
-                <figcaption className="meta-label mt-2 text-muted-foreground">{q.data.readings.gospel?.short_display ?? q.data.readings.gospel?.display}</figcaption>
-              </figure>
-            ) : null}
-            <div role="group" aria-label="Text size" className="mt-4 flex items-center gap-1 text-muted-foreground">
-              <span className="mr-1 text-sm">Text size</span>
-              <Button type="button" variant="ghost" size="icon" className="h-11 w-11 font-display text-sm" aria-label="Smaller text" disabled={size <= MIN_SIZE} onClick={() => change(-1)}>
-                A
+            {offset < 0 ? (
+              <Button type="button" variant="ghost" size="sm" className="px-2" onClick={() => setOffset(0)}>
+                Back to today
               </Button>
-              <Button type="button" variant="ghost" size="icon" className="h-11 w-11 font-display text-xl" aria-label="Larger text" disabled={size >= MAX_SIZE} onClick={() => change(1)}>
-                A
-              </Button>
-            </div>
-          </>
-        ) : null}
-
-        <Separator className="my-4" />
-        <DailyContentStatus date={today} data={q.data} failed={q.isError} refreshing={q.isFetching} onRetry={retry} />
-
-        {q.isLoading ? (
-          showSkeleton ? <ReadingsSkeleton /> : null
-        ) : q.data ? (
-
-          <div className="grid gap-3">
-            {(() => {
-              const full = readingText(q.data.readings.epistle, Number.POSITIVE_INFINITY);
-              return (
-                <ReadingCard
-                  label="Epistle"
-                  display={q.data.readings.epistle?.display ?? q.data.readings.epistle?.short_display}
-                  text={full}
-                  size={size}
-                  onReadInApp={() =>
-                    openRef(
-                      q.data.readings.epistle?.display ?? q.data.readings.epistle?.short_display,
-                    )
-                  }
-                />
-              );
-            })()}
-
-            {(() => {
-              const full = readingText(q.data.readings.gospel, Number.POSITIVE_INFINITY);
-              return (
-                <ReadingCard
-                  label="Gospel"
-                  display={q.data.readings.gospel?.display ?? q.data.readings.gospel?.short_display}
-                  text={full}
-                  size={size}
-                  onReadInApp={() =>
-                    openRef(
-                      q.data.readings.gospel?.display ?? q.data.readings.gospel?.short_display,
-                    )
-                  }
-                />
-              );
-            })()}
-
-            <GospelFathers reading={q.data.readings.gospel} />
-
-            {q.data.readings.others.length ? (
-              <Accordion type="single" collapsible className="w-full">
-                <AccordionItem value="others" className="border-none">
-                  <AccordionTrigger className="rounded-lg border border-border/60 bg-muted/20 px-4 text-left hover:no-underline">
-                    Other readings ({q.data.readings.others.length})
-                  </AccordionTrigger>
-                  <AccordionContent className="pt-3">
-                    <div className="grid gap-3">
-                      {q.data.readings.others.map((r, idx) => {
-                        const disp = r.display ?? r.short_display ?? r.description;
-                        const t = readingText(r, Number.POSITIVE_INFINITY);
-                        return (
-                          <div
-                            key={idx}
-                            className="rounded-lg border border-border/60 bg-background p-4"
-                          >
-                            <p className="text-sm font-semibold leading-snug">
-                              {disp ?? "Reading"}
-                            </p>
-                            {t ? (
-                              <div className="mt-2">
-                                <p className="whitespace-pre-wrap text-sm text-muted-foreground">
-                                  {t}
-                                </p>
-                              </div>
-                            ) : disp ? (
-                              <Button
-                                type="button"
-                                variant="outline"
-                                size="sm"
-                                className="mt-2 w-fit border-border/60"
-                                onClick={() => openRef(disp)}
-                              >
-                                Read in app
-                              </Button>
-                            ) : (
-                              <p className="mt-2 text-sm text-muted-foreground">
-                                Open the OCA page for the full reading.
-                              </p>
-                            )}
-                          </div>
-                        );
-                      })}
-                    </div>
-                  </AccordionContent>
-                </AccordionItem>
-              </Accordion>
             ) : null}
-
-            <a
-              href={q.data.sources.ocaDailyUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex min-h-11 items-center gap-1.5 self-start text-sm text-muted-foreground underline-offset-4 hover:text-foreground hover:underline"
-            >
-              The full readings on oca.org <ExternalLink aria-hidden className="h-3.5 w-3.5" />
-              <span className="sr-only"> (opens in a new tab)</span>
-            </a>
           </div>
+        </div>
+        {canReadAloud() && q.data ? (
+          <Button type="button" variant="outline" size="sm" className="shrink-0" aria-pressed={listening} onClick={listen}>
+            {listening ? <Square className="h-4 w-4" /> : <Volume2 className="h-4 w-4" />}
+            {listening ? "Stop" : "Listen"}
+          </Button>
         ) : null}
-      </Card>
-    </div>
+      </div>
+      {q.data ? (
+        <>
+          {/* The Gospel's first line opens the page, to carry through the day. */}
+          {gospelLine ? (
+            <figure className="mt-6">
+              <blockquote className="scripture-text text-2xl leading-snug">&ldquo;{gospelLine}&rdquo;</blockquote>
+              <figcaption className="meta-label mt-2 text-muted-foreground">{gospel?.short_display ?? gospel?.display}</figcaption>
+            </figure>
+          ) : null}
+          <div role="group" aria-label="Text size" className="mt-4 flex items-center gap-1 text-muted-foreground">
+            <span className="mr-1 text-sm">Text size</span>
+            <Button type="button" variant="ghost" size="icon" className="font-display text-sm" aria-label="Smaller text" disabled={size <= MIN_SIZE} onClick={() => change(-1)}>
+              A
+            </Button>
+            <Button type="button" variant="ghost" size="icon" className="font-display text-xl" aria-label="Larger text" disabled={size >= MAX_SIZE} onClick={() => change(1)}>
+              A
+            </Button>
+          </div>
+        </>
+      ) : null}
+
+      <Separator className="my-4" />
+      <DailyContentStatus date={today} data={q.data} failed={q.isError} refreshing={q.isFetching} onRetry={retry} />
+
+      {q.isLoading ? (
+        showSkeleton ? <ReadingsSkeleton /> : null
+      ) : q.data ? (
+        <div className="grid gap-3">
+          <ReadingCard
+            label="Epistle"
+            display={epistleRef}
+            text={readingText(epistle, Number.POSITIVE_INFINITY)}
+            size={size}
+            onReadInApp={() => openRef(epistleRef)}
+          />
+          <ReadingCard
+            label="Gospel"
+            display={gospelRef}
+            text={readingText(gospel, Number.POSITIVE_INFINITY)}
+            size={size}
+            onReadInApp={() => openRef(gospelRef)}
+          />
+
+          <GospelFathers reading={gospel} />
+
+          {others.length ? (
+            <Accordion type="single" collapsible className="w-full">
+              <AccordionItem value="others">
+                <AccordionTrigger className="text-left">Other readings ({others.length})</AccordionTrigger>
+                <AccordionContent>
+                  <div className="divide-y divide-border">
+                    {others.map((r, idx) => {
+                      const disp = r.display ?? r.short_display ?? r.description;
+                      const t = readingText(r, Number.POSITIVE_INFINITY);
+                      return (
+                        <div key={idx} className="py-3 first:pt-0">
+                          <p className="text-sm font-semibold leading-snug">{disp ?? "Reading"}</p>
+                          {t ? (
+                            <p className="mt-2 whitespace-pre-wrap text-sm text-foreground">{t}</p>
+                          ) : disp ? (
+                            <Button type="button" variant="outline" size="sm" className="mt-2 w-fit" onClick={() => openRef(disp)}>
+                              Read in app
+                            </Button>
+                          ) : (
+                            <p className="mt-2 text-sm text-muted-foreground">Open the OCA page for the full reading.</p>
+                          )}
+                        </div>
+                      );
+                    })}
+                  </div>
+                </AccordionContent>
+              </AccordionItem>
+            </Accordion>
+          ) : null}
+
+          <a
+            href={q.data.sources.ocaDailyUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex min-h-11 items-center gap-1.5 self-start text-sm text-muted-foreground underline-offset-4 hover:text-foreground hover:underline"
+          >
+            The full readings on oca.org <ExternalLink aria-hidden className="h-3.5 w-3.5" />
+            <span className="sr-only"> (opens in a new tab)</span>
+          </a>
+        </div>
+      ) : null}
+    </Card>
   );
 }

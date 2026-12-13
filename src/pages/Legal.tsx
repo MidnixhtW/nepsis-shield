@@ -409,14 +409,14 @@ export default function Legal({ doc }: { doc: LegalDoc }) {
           </Button>
         }
       />
-      <nav aria-label="Policy pages" className="mx-1 flex flex-wrap gap-2">
+      <nav aria-label="Policy pages" className="mx-1 flex flex-wrap gap-x-5">
         {(Object.keys(DOCS) as LegalDoc[]).map((key) => (
           <NavLink
             key={key}
             to={DOCS[key].path}
             className={({ isActive }) =>
-              `rounded-full border px-3.5 py-1.5 text-sm font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
-                isActive ? "border-foreground bg-hover text-foreground" : "border-border/60 text-muted-foreground hover:text-foreground"
+              `inline-flex min-h-11 items-center rounded-sm text-sm font-semibold underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
+                isActive ? "text-foreground underline" : "text-muted-foreground hover:text-foreground hover:underline"
               }`
             }
           >

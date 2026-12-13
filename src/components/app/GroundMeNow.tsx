@@ -1,5 +1,5 @@
 import { useState, type ElementType } from "react";
-import { AlertTriangle, CheckCircle2, ShieldCheck, TimerReset } from "lucide-react";
+import { TimerReset } from "lucide-react";
 import { Button, type ButtonProps } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { CrisisResources } from "@/components/app/CrisisResources";
@@ -10,10 +10,7 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { cn } from "@/lib/utils";
-import {
-  useResponderMode,
-  type ResponderMode,
-} from "@/lib/responderMode";
+import { useResponderMode, type ResponderMode } from "@/lib/responderMode";
 import { BreathingRing } from "@/components/app/BreathingRing";
 
 const groundingLines: Record<ResponderMode, string> = {
@@ -32,7 +29,6 @@ const steps = [
     title: "Breathe",
     body: "Inhale for 4, hold for 2, exhale for 6. Repeat three times before deciding anything else.",
   },
-
   {
     title: "Orient",
     body: "Name five things you see, four sounds you hear, and one safe next action within reach.",
@@ -46,9 +42,9 @@ const steps = [
     body: "Do only the next right thing: call for help, check your partner, document, hydrate, or step away if safe.",
   },
 ];
+
 // The four reset steps. Shown in the reset dialog, and inline during first-time setup.
 export function GroundResetPanel({ onExit, inDialog = false }: { onExit: () => void; inDialog?: boolean }) {
-  const [mode] = useResponderMode();
   const [stepIndex, setStepIndex] = useState(0);
   const current = steps[stepIndex];
   const last = stepIndex === steps.length - 1;
@@ -58,17 +54,13 @@ export function GroundResetPanel({ onExit, inDialog = false }: { onExit: () => v
 
   return (
     <div className="p-6">
-      <div className="flex flex-col space-y-1.5 text-left">
-        <div>
-          <Title className="font-display text-2xl leading-tight">{current.title}</Title>
-          <p className="mt-1 text-xs text-muted-foreground">
-            60-second reset, step {stepIndex + 1} of {steps.length}
-          </p>
-        </div>
-        <Description className="pt-3 text-sm leading-relaxed text-foreground">
-          If you are in immediate danger, follow emergency procedures first. This reset is for regaining calm when you are safe enough to pause.
-        </Description>
-      </div>
+      <Title className="font-display text-2xl leading-tight">{current.title}</Title>
+      <p className="mt-1 text-sm text-muted-foreground">
+        60-second reset, step {stepIndex + 1} of {steps.length}
+      </p>
+      <Description className="mt-4 text-sm leading-relaxed text-foreground">
+        If you are in immediate danger, follow emergency procedures first. This reset is for regaining calm when you are safe enough to pause.
+      </Description>
 
       <div className="mt-5 text-lg leading-relaxed">
         {stepIndex === 0 ? <BreathingRing /> : null}
@@ -76,19 +68,19 @@ export function GroundResetPanel({ onExit, inDialog = false }: { onExit: () => v
       </div>
       <CrisisResources />
 
-      <div className="mt-4 grid grid-cols-2 gap-2" aria-label="Four reset steps">
+      <div role="group" className="mt-4 grid grid-cols-2 gap-2" aria-label="Four reset steps">
         {steps.map((step, index) => (
           <button
             key={step.title}
             type="button"
             className={cn(
-              "flex min-h-11 items-center gap-2 rounded-lg border px-3 py-2 text-left text-sm transition-colors",
+              "flex min-h-11 items-center rounded-lg border px-3 py-2 text-left text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
               index === stepIndex ? "border-foreground bg-hover text-foreground" : "border-border text-muted-foreground hover:bg-hover",
             )}
             aria-current={index === stepIndex ? "step" : undefined}
             onClick={() => setStepIndex(index)}
           >
-            <CheckCircle2 className="h-4 w-4" /> {index + 1}. {step.title}
+            {index + 1}. {step.title}
           </button>
         ))}
       </div>
@@ -99,13 +91,10 @@ export function GroundResetPanel({ onExit, inDialog = false }: { onExit: () => v
         </Button>
         <div className="flex flex-col gap-2 sm:flex-row">
           <Button type="button" variant="outline" onClick={() => setStepIndex(0)}>
-            <AlertTriangle className="mr-2 h-4 w-4" /> Restart
+            Restart
           </Button>
-          <Button
-            type="button"
-            onClick={() => (last ? onExit() : setStepIndex(stepIndex + 1))}
-          >
-            <ShieldCheck className="mr-2 h-4 w-4" /> {last ? "Done" : "Next"}
+          <Button type="button" onClick={() => (last ? onExit() : setStepIndex(stepIndex + 1))}>
+            {last ? "Done" : "Next"}
           </Button>
         </div>
       </div>
@@ -142,8 +131,7 @@ export function GroundResetButton({
   );
 }
 
-/** The reset as one slim row, for pages where something else should lead (the prayer rope). Keeps the crisis line. */
-
+// The reset as a section of its own, with a line for the person's service role and the crisis line under it.
 export function GroundMeNow() {
   const [mode] = useResponderMode();
 
@@ -156,11 +144,9 @@ export function GroundMeNow() {
             {groundingLines[mode]}
           </p>
         </div>
-        <div className="flex flex-col gap-2 sm:flex-row lg:shrink-0">
-          <GroundResetButton className="h-auto whitespace-normal text-left leading-tight">
-            <TimerReset className="mr-2 h-4 w-4 shrink-0" /> Start 60-second reset
-          </GroundResetButton>
-        </div>
+        <GroundResetButton className="h-auto self-start whitespace-normal text-left leading-tight lg:shrink-0 lg:self-auto">
+          <TimerReset className="h-4 w-4 shrink-0" /> Start 60-second reset
+        </GroundResetButton>
       </div>
       <CrisisResources />
     </Card>

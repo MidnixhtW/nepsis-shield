@@ -2,21 +2,14 @@ import { useMemo, useRef, useState } from "react";
 import { format, differenceInCalendarDays } from "date-fns";
 import { Link, useNavigate } from "react-router";
 import {
-  BookOpen,
   Church,
   ExternalLink,
-  HeartHandshake,
   Home,
-  KeyRound,
   Loader2,
   Lock,
   Mic,
   MicOff,
-  PenLine,
-  Search,
   Send,
-  ShieldCheck,
-  Sprout,
 } from "lucide-react";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { Input } from "@/components/ui/input";
@@ -24,7 +17,6 @@ import { MY_PATRONS, nextFeast, ocaLivesUrl, patronForDay, type MyPatron } from 
 import { GuideRequestError, askGuideServer, storeGuideCode, storedGuideCode, type GuideTurn } from "@/lib/guideClient";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
-import { Separator } from "@/components/ui/separator";
 
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Textarea } from "@/components/ui/textarea";
@@ -34,7 +26,6 @@ import { PageContainer } from "@/components/app/PageContainer";
 import { PageHead } from "@/components/app/PageHead";
 
 type Message = {
-
   role: "user" | "guide";
   text: string;
 };
@@ -42,7 +33,6 @@ type Message = {
 type PromptCard = {
   title: string;
   body: string;
-  icon: React.ReactNode;
 };
 
 type GuideSource = {
@@ -117,27 +107,22 @@ const promptCards: PromptCard[] = [
   {
     title: "Prayer",
     body: "I keep failing at prayer. Give me a small Orthodox rule that is humble and realistic.",
-    icon: <Church className="h-4 w-4" />,
   },
   {
     title: "Catechumen path",
     body: "I am new or becoming a catechumen. What should I learn first without getting overwhelmed?",
-    icon: <BookOpen className="h-4 w-4" />,
   },
   {
     title: "Mercy",
     body: "Give me one quiet act of mercy for today, not something performative.",
-    icon: <HeartHandshake className="h-4 w-4" />,
   },
   {
     title: "Confession",
     body: "Help me prepare for confession with repentance, not shame or self-hatred.",
-    icon: <PenLine className="h-4 w-4" />,
   },
   {
     title: "Sources",
     body: "Point me to trustworthy Orthodox catechism sources from the OCA and churches in communion.",
-    icon: <Search className="h-4 w-4" />,
   },
 ];
 
@@ -194,14 +179,10 @@ function guideResponse(input: string) {
   return `I would handle this with a simple Orthodox pattern: pray briefly, say plainly what worries you, avoid dramatic conclusions, and take one concrete faithful step today. The spiritual life is usually healed by steadiness: repentance, humility, Scripture with the Church, confession, mercy, and parish life.\n\nFor sources, start with ${sourcesToCheck}. Read slowly and prefer the guidance of your own parish over scattered online opinions.\n\nIf this question involves a major life decision, a serious sin pattern, family conflict, mental health, or strict fasting, do not settle it alone in an app. Bring it into confession or pastoral conversation.\n\n${priestReminder}`;
 }
 
-function SectionCard({ title, children, icon }: { title: string; children: React.ReactNode; icon: React.ReactNode }) {
+function SectionCard({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <Card className="py-5 text-card-foreground">
-      <div className="flex items-center gap-2">
-        <span aria-hidden className="text-muted-foreground">{icon}</span>
-        <h2 className="text-lg font-semibold tracking-tight">{title}</h2>
-      </div>
-      <Separator className="my-4" />
+      <h2 className="mb-4 text-lg font-semibold tracking-tight">{title}</h2>
       {children}
     </Card>
   );
@@ -209,7 +190,7 @@ function SectionCard({ title, children, icon }: { title: string; children: React
 
 function CalmNote({ title, body }: { title: string; body: string }) {
   return (
-    <div className="rounded-lg border border-border/60 bg-background/55 p-4">
+    <div>
       <p className="font-semibold text-foreground">{title}</p>
       <p className="mt-1 text-sm leading-relaxed text-foreground">{body}</p>
     </div>
@@ -227,12 +208,12 @@ function PatronDetail({ patron, today }: { patron: MyPatron; today: Date }) {
   return (
     <div className="grid gap-3 text-sm leading-relaxed">
       <p className="text-muted-foreground">{patron.life}</p>
-      <blockquote className="rounded-lg border border-border p-4">
+      <blockquote className="border-l-2 border-border pl-4">
         <p className="font-serif text-base italic">"{patron.line}"</p>
         <p className="mt-1 text-sm text-muted-foreground">{patron.lineSource}</p>
       </blockquote>
       <p><span className="font-semibold">Today: </span>{patron.practice}</p>
-      <p className="rounded-lg border border-border/60 bg-background/55 p-4">{patron.prayer}</p>
+      <p className="scripture-text text-base">{patron.prayer}</p>
       <a
         href={ocaLivesUrl(nextFeast(patron, today))}
         target="_blank"
@@ -250,14 +231,14 @@ function PatronShelf() {
   const { patron, isFeast } = patronForDay(today);
   return (
     <div className="grid gap-4">
-      <SectionCard title={isFeast ? "Feast of your patron" : "Today's patron"} icon={<Church className="h-4 w-4" />}>
+      <SectionCard title={isFeast ? "Feast of your patron" : "Today's patron"}>
         <p className="text-base font-semibold">{patron.name}</p>
         <p className="text-sm text-muted-foreground">{patron.title}, {feastLine(patron, today)}</p>
         <div className="mt-4">
           <PatronDetail patron={patron} today={today} />
         </div>
       </SectionCard>
-      <SectionCard title="Your patrons" icon={<ShieldCheck className="h-4 w-4" />}>
+      <SectionCard title="Your patrons">
         <Accordion type="single" collapsible>
           {MY_PATRONS.map((item) => (
             <AccordionItem key={item.id} value={item.id} className="last:border-0">
@@ -396,12 +377,12 @@ export default function PhilokaliaGuide() {
 
             <TabsContent value="ask" className="mt-4 min-w-0">
               <div className="grid gap-4">
-                <SectionCard title="Ask Philokalia Guide" icon={<Sprout className="h-4 w-4" />}>
+                <SectionCard title="Ask Philokalia Guide">
                   <div className="grid max-h-[26rem] gap-3 overflow-y-auto pr-1">
                     {messages.map((message, index) => (
                       <div
                         key={`${message.role}-${index}`}
-                        className={message.role === "guide" ? "rounded-lg border border-border/60 bg-muted/25 p-4" : "rounded-lg border border-border p-4"}
+                        className={message.role === "guide" ? "py-1" : "border-l-2 border-border py-1 pl-4"}
                       >
                         <p className="text-xs font-semibold text-muted-foreground">
                           {message.role === "guide" ? "Philokalia Guide" : "You"}
@@ -435,7 +416,7 @@ export default function PhilokaliaGuide() {
                   </div>
                 </SectionCard>
 
-                <SectionCard title={code ? "Guide connected" : "Connect the guide"} icon={<KeyRound className="h-4 w-4" />}>
+                <SectionCard title={code ? "Guide connected" : "Connect the guide"}>
                   {code ? (
                     <div className="flex flex-wrap items-center justify-between gap-3 text-sm text-muted-foreground">
                       <p>Questions go to Claude through your site. The access code is kept on this device only.</p>
@@ -466,16 +447,16 @@ export default function PhilokaliaGuide() {
                   )}
                 </SectionCard>
 
-                <SectionCard title="Quiet prompts" icon={<ShieldCheck className="h-4 w-4" />}>
-                  <div className="grid gap-2 sm:grid-cols-2">
+                <SectionCard title="Quiet prompts">
+                  <div className="divide-y divide-border/60 border-y border-border/60">
                     {promptCards.map((card) => (
                       <button
                         key={card.title}
                         type="button"
                         onClick={() => void askGuide(card.body)}
-                        className="rounded-lg border border-border/60 bg-background/55 p-4 text-left transition-colors hover:border-input hover:bg-hover"
+                        className="block min-h-11 w-full px-1 py-3 text-left transition-colors hover:bg-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                       >
-                        <span className="flex items-center gap-2 text-sm font-semibold">{card.icon}{card.title}</span>
+                        <span className="block text-sm font-semibold">{card.title}</span>
                         <span className="mt-1 block text-xs leading-relaxed text-muted-foreground">{card.body}</span>
                       </button>
                     ))}
@@ -489,18 +470,18 @@ export default function PhilokaliaGuide() {
             </TabsContent>
 
             <TabsContent value="sources" className="mt-4">
-              <SectionCard title="Source-based Orthodox learning" icon={<BookOpen className="h-4 w-4" />}>
-                <div className="grid gap-3">
-                  <p className="text-sm leading-relaxed text-foreground">
-                    Start with OCA catechesis, OCA Questions & Answers, OCA Prayers, and OCA Daily Readings. Compare introductory resources from canonical Orthodox jurisdictions, and bring important questions to your priest.
-                  </p>
+              <SectionCard title="Source-based Orthodox learning">
+                <p className="text-sm leading-relaxed text-foreground">
+                  Start with OCA catechesis, OCA Questions & Answers, OCA Prayers, and OCA Daily Readings. Compare introductory resources from canonical Orthodox jurisdictions, and bring important questions to your priest.
+                </p>
+                <div className="mt-3 divide-y divide-border/60 border-y border-border/60">
                   {sources.map((source) => (
                     <a
                       key={source.url}
                       href={source.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="rounded-lg border border-border/60 bg-background/55 p-4 transition-colors hover:border-input hover:bg-hover"
+                      className="block px-1 py-3 transition-colors hover:bg-hover"
                     >
                       <span className="flex items-center justify-between gap-3 text-sm font-semibold">
                         {source.title}
@@ -514,7 +495,7 @@ export default function PhilokaliaGuide() {
             </TabsContent>
 
             <TabsContent value="rule" className="mt-4">
-              <SectionCard title="A sober rule of use" icon={<Church className="h-4 w-4" />}>
+              <SectionCard title="A sober rule of use">
                 <div className="grid gap-3 sm:grid-cols-2">
                   <CalmNote title="Pray first" body="Begin with the Jesus Prayer or Psalm 50/51 before asking a question." />
                   <CalmNote title="Keep it short" body="Ask one concrete question. Avoid endless browsing or spiritual curiosity." />
@@ -526,15 +507,15 @@ export default function PhilokaliaGuide() {
           </Tabs>
 
           <div className="grid gap-4 content-start">
-            <SectionCard title="Suggested sources" icon={<Search className="h-4 w-4" />}>
-              <div className="grid gap-2">
+            <SectionCard title="Suggested sources">
+              <div className="divide-y divide-border/60 border-y border-border/60">
                 {sourceSuggestions.map((source) => (
                   <a
                     key={source.url}
                     href={source.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="rounded-lg border border-border/60 bg-background/55 p-3 text-sm transition-colors hover:border-input hover:bg-hover"
+                    className="block px-1 py-3 text-sm transition-colors hover:bg-hover"
                   >
                     <span className="font-semibold">{source.title}</span>
                     <span className="mt-1 block text-xs leading-relaxed text-muted-foreground">{source.note}</span>
@@ -543,7 +524,7 @@ export default function PhilokaliaGuide() {
               </div>
             </SectionCard>
 
-            <SectionCard title="Pastoral guardrail" icon={<HeartHandshake className="h-4 w-4" />}>
+            <SectionCard title="Pastoral guardrail">
               <p className="text-sm leading-relaxed text-foreground">
                 This page is a study and watchfulness aid. It does not replace confession, parish life, pastoral counsel, emergency help, or clinical care.
               </p>

@@ -3,10 +3,8 @@ import { cn } from "@/lib/utils";
 import { ILLUSTRATION, LIT_KNOT } from "@/lib/illustrations";
 import { alongCurve } from "@/lib/curvePlace";
 
-// The Jesus Prayer counter drawn as a real prayer rope (komboskini) lying on the table: a long loop of black wool
-// knots, an amber wood bead at each marker, and at the bottom a bead and the cross tied of knots. Every knot, bead and
-// the cross is an ElevenLabs photograph. Knots prayed this round catch a little gold, the knot under the fingers is
-// ringed, and every tap gives the rope a small tug.
+// The Jesus Prayer counter drawn as a prayer rope (komboskini). Knots prayed this round are lit and the current knot
+// is ringed.
 
 const W = 300;
 const H = 486;
@@ -25,15 +23,13 @@ function ropeSize(markerEvery: number) {
   return 50;
 }
 
-// Beads mark the markers. Where the marker is the whole rope (33, 50 or 100), the rope still carries beads the way
-// real ones do: every 11 knots on a 33, every 10 on a 50, every 25 on a 100.
+// When the marker is the whole rope, space the beads as real ropes do: every 11 on a 33, 10 on a 50, 25 on a 100.
 function beadEvery(size: number, markerEvery: number) {
   if (markerEvery < size) return markerEvery;
   return size === 33 ? 11 : size === 50 ? 10 : 25;
 }
 
-// A tall oval, like the rope laid out in the photo, open at the bottom where it is gathered. It starts just left of
-// the gap and goes up the left side first.
+// A tall oval open at the bottom, starting left of the gap and running up the left side.
 function ropePoint(t: number) {
   const angle = Math.PI / 2 + GAP / 2 + t * (Math.PI * 2 - GAP);
   return { x: CX + RX * Math.cos(angle) + 4 * Math.sin(2 * angle), y: CY + RY * Math.sin(angle) };
@@ -44,7 +40,7 @@ function layout(size: number, markerEveryIn: number) {
   const units: Unit[] = [];
   for (let i = 0; i < size; i += 1) {
     units.push({ kind: "knot", index: i });
-    // A bead after every marker knot, but not at the end, where the large bead already sits.
+    // No bead after the last knot: the large bead at the bottom stands there.
     if ((i + 1) % markerEvery === 0 && i + 1 < size) units.push({ kind: "bead" });
   }
   const curve = alongCurve(ropePoint);
@@ -79,10 +75,9 @@ export function PrayerRopeLoop({
 }) {
   const size = ropeSize(markerEvery);
   const { placed, cord, knotSize, beadSize } = useMemo(() => layout(size, markerEvery), [size, markerEvery]);
-  // Where the fingers are on the rope this time round. After a full round the rope starts again, all dark.
   const onRope = count % size;
   const reached = goal > 0 && count >= goal;
-  // When the rule is longer than the rope, say which time round this is, as one keeps count on a real rope.
+  // Rules longer than the rope are counted in rounds.
   const rounds = goal > size ? Math.ceil(goal / size) : 0;
   const round = Math.min(rounds, Math.floor(count / size) + 1);
 
@@ -98,16 +93,8 @@ export function PrayerRopeLoop({
       style={{ WebkitTapHighlightColor: "transparent" }}
     >
       <svg viewBox={`0 0 ${W} ${H}`} className="h-auto w-full" aria-hidden>
-        <defs>
-          <radialGradient id="rope-glow" cx="50%" cy="50%" r="50%">
-            <stop offset="0%" stopColor="#d8b26a" stopOpacity="0.7" />
-            <stop offset="100%" stopColor="#d8b26a" stopOpacity="0" />
-          </radialGradient>
-        </defs>
-
-        {/* key={count}: every knot counted gives the whole rope a small tug downward, the way it moves in the hand. */}
+        {/* Re-keyed on each count so the tug animation replays. */}
         <g key={count} className="motion-safe:animate-[rope-tug_280ms_ease-out]">
-          {/* The cord the knots are tied on, gathered at the bottom. */}
           <path d={cord} fill="none" stroke="#0e0e10" strokeWidth={3} />
 
           {placed.map(({ unit, x, y, deg }, i) => {
@@ -129,14 +116,12 @@ export function PrayerRopeLoop({
             const size = current ? knotSize * 1.18 : knotSize;
             return (
               <g key={`k${unit.index}`} transform={`translate(${x} ${y}) rotate(${deg})`}>
-                {current ? <circle r={knotSize * 1.25} fill="url(#rope-glow)" className="motion-safe:animate-pulse" /> : null}
                 <image href={ILLUSTRATION.woolKnot} x={-size / 2} y={-size / 2} width={size} height={size} style={lit ? { filter: LIT_KNOT } : undefined} />
-                {current ? <circle r={knotSize * 0.66} fill="none" stroke="#d8b26a" strokeWidth={1.6} /> : null}
+                {current ? <circle r={knotSize * 0.66} fill="none" stroke="#d8b26a" strokeWidth={2} /> : null}
               </g>
             );
           })}
 
-          {/* Gathered at the bottom: a wooden bead, then the cross tied of wool knots. */}
           <path d={`M${CX - 14} ${CY + RY - 3}Q${CX} ${CY + RY + 4} ${CX + 14} ${CY + RY - 3}`} fill="none" stroke="#0e0e10" strokeWidth={3} />
           <image href={ILLUSTRATION.woodBead} x={CX - 10} y={CY + RY + 1} width={20} height={20} />
           <image href={ILLUSTRATION.ropeCross} x={CX - 50} y={CY + RY + 14} width={100} height={100} />

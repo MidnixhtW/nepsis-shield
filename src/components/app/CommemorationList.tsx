@@ -114,7 +114,7 @@ function NameList({
                 {entry.note ? <span className="block text-xs text-muted-foreground">{entry.note}</span> : null}
                 {departed && entry.reposed ? <MemorialLine name={entry.name} reposed={entry.reposed} today={today} /> : null}
               </span>
-              <Button type="button" variant="ghost" size="icon" className="h-9 w-9 shrink-0" aria-label={`Remove ${entry.name}`} onClick={() => onRemove(entry.id)}>
+              <Button type="button" variant="ghost" size="icon" className="shrink-0" aria-label={`Remove ${entry.name}`} onClick={() => onRemove(entry.id)}>
                 <Trash2 className="h-4 w-4" />
               </Button>
             </li>

@@ -169,7 +169,7 @@ function RosaryCounter() {
           <ToggleGroupItem
             key={id}
             value={id}
-            className="rounded-lg border border-border/60 px-3 text-xs font-semibold data-[state=on]:border-foreground data-[state=on]:bg-hover"
+            className="rounded-lg border border-border px-3 text-xs font-semibold data-[state=on]:border-foreground data-[state=on]:bg-hover"
           >
             {mysterySets[id].label.replace(" Mysteries", "")}
           </ToggleGroupItem>
@@ -189,7 +189,7 @@ function RosaryCounter() {
             <ToggleGroupItem
               key={item.id}
               value={item.id}
-              className="h-8 rounded-lg border border-border/60 px-3 text-xs data-[state=on]:border-foreground data-[state=on]:bg-hover"
+              className="h-8 rounded-lg border border-border px-3 text-xs data-[state=on]:border-foreground data-[state=on]:bg-hover"
             >
               {item.label}
             </ToggleGroupItem>
@@ -216,7 +216,7 @@ function RosaryCounter() {
             {step.note ? <p className="mt-1 text-sm italic text-muted-foreground">{step.note}</p> : null}
           </div>
 
-          <p className="whitespace-pre-line rounded-lg border border-border/60 bg-background/50 p-4 text-[15px] leading-relaxed">{step.text}</p>
+          <p className="whitespace-pre-line rounded-lg border border-border p-4 text-[15px] leading-relaxed">{step.text}</p>
 
           <div className="flex gap-2">
             <Button type="button" variant="outline" onClick={back} disabled={stepIndex === 0 && bead === 0} aria-label="Previous bead">
@@ -227,7 +227,7 @@ function RosaryCounter() {
             </Button>
           </div>
 
-          <div className="rounded-lg border border-border/60 bg-background/45 p-4">
+          <div className="rounded-lg border border-border p-4">
             <div className="flex items-start gap-3">
               <Moon className="mt-0.5 h-5 w-5 shrink-0 text-muted-foreground" />
               <div className="min-w-0">
@@ -285,7 +285,6 @@ function AngelusCard() {
             type="button"
             variant="outline"
             size="sm"
-           
             onClick={() => (reading.title === name ? stopReadAloud() : startNarration(name, parts))}
           >
             {reading.title === name ? <Square className="mr-1.5 h-4 w-4" /> : <Volume2 className="mr-1.5 h-4 w-4" />}

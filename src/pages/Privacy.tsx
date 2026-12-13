@@ -2,17 +2,10 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router";
 import { LOOK_AROUND_STATE } from "@/lib/appEvents";
 
-import {
-  Download,
-  Info,
-  Lock,
-  Shield,
-  Upload,
-} from "lucide-react";
+import { Download, Shield, Upload } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
-import { Separator } from "@/components/ui/separator";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 
 import {
@@ -28,8 +21,6 @@ import { PassphraseMeter } from "@/components/app/PassphraseMeter";
 import { PageContainer } from "@/components/app/PageContainer";
 import { PageHead } from "@/components/app/PageHead";
 import { isStrongPassphrase, strongPassphraseMessage } from "@/lib/passphraseStrength";
-
-// Safe localStorage helpers
 
 function safeKeys(): string[] {
   try {
@@ -61,7 +52,6 @@ type ExportPayload = {
   items: Record<string, string>;
 };
 
-// Allow-listed prefixes and exact privacy keys
 const ALLOWED_PREFIXES = [
   "reflection:",
   "jesus_prayer_count:",
@@ -122,8 +112,6 @@ const RAW_APP_KEYS: Record<string, (raw: string) => boolean> = {
   "nepsis-shield:philokalia-guide-unlocked": (raw) => raw === "true",
   "ortho-companion:tactical-appearance": (raw) => ["seasonal", "seasonal-light", "dark", "parchment", "red-dark", "blue-cream", "lenten", "midnight", "paschal", "night-watch"].includes(raw),
 };
-// Value schema validation
-
 function parseJsonSafe(raw: string | null): unknown {
   if (!raw) return null;
   try {
@@ -180,11 +168,10 @@ function isEncryptedNoteValue(value: unknown) {
 function isValidValueForKey(key: string, raw: string): boolean {
   if (key in RAW_APP_KEYS) return RAW_APP_KEYS[key](raw);
 
-  // All other imported values must be wrapped objects produced by setStoredItem
+  // Everything else must be a value written by setStoredItem.
   const parsed = parseJsonSafe(raw);
   if (!isWrappedValue(parsed)) return false;
 
-  // Privacy keys must be boolean values
   if (ALLOWED_PRIVACY_KEYS.has(key)) {
     return typeof parsed.v === "boolean";
   }
@@ -192,7 +179,6 @@ function isValidValueForKey(key: string, raw: string): boolean {
   // Sensitive imports must already be encrypted. Legacy confess:selects plaintext is rejected.
   if (isSensitiveStoredKey(key)) return isEncryptedNoteValue(parsed.v);
 
-  // Other allow-listed prefixes can be any wrapped value
   return true;
 }
 
@@ -201,8 +187,7 @@ export default function Privacy() {
   const [exportPass, setExportPass] = useState("");
   const [importPass, setImportPass] = useState("");
 
-  // Temporary snapshot for rollback within this session.
-  // For every imported key, store its *previous* raw value (or null if it didn't exist).
+  // The value each imported key had before, or null if it was new, so the last import can be undone this session.
   const [rollbackSnapshot, setRollbackSnapshot] = useState<Record<string, string | null> | null>(null);
   const [lastImportMeta, setLastImportMeta] = useState<{ at: number; sourceName?: string } | null>(null);
 
@@ -247,7 +232,6 @@ export default function Privacy() {
   }
 
   function diffPreview(importItems: Record<string, string>) {
-    // Prepare filtered + validated items, and compute a summary for confirmation
     const accepted: Record<string, string> = {};
     const rejectedKeys: string[] = [];
     const privacyChanges: Array<{ key: string; from: string; to: string }> = [];
@@ -285,7 +269,6 @@ export default function Privacy() {
       return;
     }
 
-    // Read+decrypt
     let payload: ExportPayload | null = null;
     try {
       const raw = await file.text();
@@ -298,14 +281,12 @@ export default function Privacy() {
       return;
     }
 
-    // Compute preview with allow-list + schema validation
     const { accepted, privacyChanges, otherCount } = diffPreview(payload.items);
     if (Object.keys(accepted).length === 0) {
       toast.error("Nothing to import: no valid keys found.");
       return;
     }
 
-    // Build confirmation text, emphasizing privacy changes
     const privacySummary =
       privacyChanges.length > 0
         ? privacyChanges
@@ -320,19 +301,16 @@ export default function Privacy() {
       "",
       "Proceed with import?",
     ];
-    // Native confirm for simplicity and reliability
     const ok = window.confirm(summaryLines.join("\n"));
     if (!ok) {
       return;
     }
 
-    // Snapshot current values for rollback (only for keys that will be imported)
     const snapshot: Record<string, string | null> = {};
     for (const k of Object.keys(accepted)) {
       snapshot[k] = safeGetRaw(k);
     }
 
-    // Apply
     for (const [k, v] of Object.entries(accepted)) {
       safeSetRaw(k, v);
     }
@@ -376,85 +354,63 @@ export default function Privacy() {
         <span className="font-semibold text-foreground">Independent project:</span> Nepsis Shield is not an official app of the Orthodox Church in America.
       </p>
 
-      <div className="grid gap-4 mt-5">
-
+      <div className="mt-5 grid gap-4">
         <Card className="py-5">
-          <div className="flex items-start justify-between gap-4">
-            <div>
-              <h2 className="text-base font-semibold tracking-tight">Third-party sources & privacy</h2>
-              <p className="mt-1 text-sm text-muted-foreground">
-                Some content is fetched from public endpoints.
-              </p>
+          <h2 className="text-base font-semibold tracking-tight">Outside sources</h2>
+          <p className="mt-1 text-sm leading-relaxed text-foreground">
+            Some content is fetched from public services. Requests are made from your browser, so these providers may see your IP
+            address and what you ask for (dates and passages). Your journal and confession notes are never sent to them.
+          </p>
+
+          <dl className="mt-4 divide-y divide-border/60 border-y border-border/60 text-sm">
+            <div className="grid gap-1 py-3 sm:grid-cols-[10rem_1fr]">
+              <dt className="font-semibold">orthocal.info</dt>
+              <dd className="text-muted-foreground">Daily calendar: fasting, saints and readings.</dd>
             </div>
-            <Info className="h-5 w-5 text-muted-foreground" />
-          </div>
-
-          <Separator className="my-4" />
-
-          <div className="grid gap-3">
-            <div className="rounded-lg border border-border/60 bg-muted/20 p-4">
-              <p className="text-sm font-semibold">What those services can observe</p>
-              <p className="mt-1 text-sm leading-relaxed text-foreground">
-                Requests are made from your browser. These providers may see your IP address and what you request (dates/passages). The app does not send your journal/confession notes to these services.
-              </p>
+            <div className="grid gap-1 py-3 sm:grid-cols-[10rem_1fr]">
+              <dt className="font-semibold">bible-api.com</dt>
+              <dd className="text-muted-foreground">Bible text for many references.</dd>
             </div>
-
-            <div className="grid gap-2 sm:grid-cols-2">
-              <div className="rounded-lg border border-border/60 bg-background p-4">
-                <p className="text-sm font-semibold">orthocal.info</p>
-                <p className="mt-1 text-sm text-muted-foreground">
-                  Daily calendar data (fasting/saints/readings).
-                </p>
-              </div>
-              <div className="rounded-lg border border-border/60 bg-background p-4">
-                <p className="text-sm font-semibold">bible-api.com</p>
-                <p className="mt-1 text-sm text-muted-foreground">
-                  Bible text for many references.
-                </p>
-              </div>
-              <div className="rounded-lg border border-border/60 bg-background p-4">
-                <p className="text-sm font-semibold">bolls.life</p>
-                <p className="mt-1 text-sm text-muted-foreground">
-                  Bible text, including the NKJV and Brenton's Septuagint.
-                </p>
-              </div>
-              <div className="rounded-lg border border-border/60 bg-background p-4">
-                <p className="text-sm font-semibold">github.com</p>
-                <p className="mt-1 text-sm text-muted-foreground">
-                  The newest Android build, on the Install page only.
-                </p>
-              </div>
+            <div className="grid gap-1 py-3 sm:grid-cols-[10rem_1fr]">
+              <dt className="font-semibold">bolls.life</dt>
+              <dd className="text-muted-foreground">Bible text, including the NKJV and Brenton&rsquo;s Septuagint.</dd>
             </div>
+            <div className="grid gap-1 py-3 sm:grid-cols-[10rem_1fr]">
+              <dt className="font-semibold">github.com</dt>
+              <dd className="text-muted-foreground">The newest Android build, on the Install page only.</dd>
+            </div>
+          </dl>
 
-            <div className="rounded-lg border border-border/60 bg-muted/20 p-4">
-              <p className="text-sm font-semibold">Visit counts on the website</p>
-              <p className="mt-1 text-sm leading-relaxed text-foreground">
+          <div className="mt-5 grid gap-5 text-sm leading-relaxed text-foreground">
+            <section>
+              <h3 className="font-semibold">Visit counts on the website</h3>
+              <p className="mt-1">
                 nepsisshield.com counts page visits with Vercel Web Analytics so we know which parts of the app are used. It uses no cookies, does not identify you, and never sees anything you write or save in the app: prayers, names, notes, and progress stay on this device. Browsers that send Do Not Track or Global Privacy Control are not counted. The Android app does not count visits.
               </p>
-            </div>
+            </section>
 
-            <div className="rounded-lg border border-border/60 bg-muted/20 p-4">
-              <p className="text-sm font-semibold">Prayer groups and prayer partners (only if you use them)</p>
-              <p className="mt-1 text-sm leading-relaxed text-foreground">
+            <section>
+              <h3 className="font-semibold">Prayer groups and prayer partners, only if you use them</h3>
+              <p className="mt-1">
                 A prayer group (a prayer partner is simply a group of two) keeps these on our server: the group's name, the prayer requests you add, who marked prayer each day, and the first name you choose, shown with those. Anyone with the group's link can join and read it, so share the link only with people you trust. Requests are deleted after 30 days, daily prayer marks after 3 days, and a group left unused for 90 days is deleted. The group's creator can close it, which deletes everything in it at once. There are no accounts, and no email or phone number is ever asked for.
               </p>
-            </div>
+            </section>
 
-            <div className="rounded-lg border border-border/60 bg-muted/20 p-4">
-              <p className="text-sm font-semibold">Prayer reminder notifications (only if you turn them on)</p>
-              <p className="mt-1 text-sm leading-relaxed text-foreground">
+            <section>
+              <h3 className="font-semibold">Prayer reminders, only if you turn them on</h3>
+              <p className="mt-1">
                 If you turn on prayer reminders in a browser or the web app, our server keeps what it needs to send them: the push address your browser gives us (it does not name you), your time zone, the reminder times you chose, and the date each reminder last went out. Turning every reminder off deletes it at once, and it is deleted automatically if you do not open the app for four months. The Android app's reminders never leave your phone.
               </p>
-            </div>
+            </section>
 
-            <div className="rounded-lg border border-border/60 bg-muted/20 p-4">
-              <p className="text-sm font-semibold">Keeping a fast together (only if you tap “I'm keeping it”)</p>
-              <p className="mt-1 text-sm leading-relaxed text-foreground">
+            <section>
+              <h3 className="font-semibold">Keeping a fast together, only if you tap &ldquo;I&rsquo;m keeping it&rdquo;</h3>
+              <p className="mt-1">
                 During a fast, Today can show how many people are keeping it with the app. If you add yourself, the app sends which fast and a random number made on this device, tied to nothing about you. Only the total is ever shown, and the numbers are deleted about four months later.
               </p>
-            </div>
+            </section>
 
-            <p className="text-sm leading-relaxed text-foreground">
+            <p>
               Requests are sent with <span className="font-semibold text-foreground">no-referrer</span>, and copies are kept on this device so the same thing is not asked twice. The full details are in the{" "}
               <Link to="/privacy-policy" className="font-semibold text-foreground underline underline-offset-2">Privacy Policy</Link> and{" "}
               <Link to="/cookies" className="font-semibold text-foreground underline underline-offset-2">Cookie Policy</Link>.
@@ -463,55 +419,36 @@ export default function Privacy() {
         </Card>
 
         <Card id="backup" className="scroll-mt-24 py-5">
-          <div className="flex items-start justify-between gap-4">
-            <div>
-              <h2 className="text-base font-semibold tracking-tight">Encrypted export / import</h2>
-              <p className="mt-1 text-sm text-muted-foreground">
-                Creates an encrypted JSON backup of the app's local data.
-              </p>
-            </div>
-            <Lock className="h-5 w-5 text-muted-foreground" />
-          </div>
-
-          <Separator className="my-4" />
+          <h2 className="text-base font-semibold tracking-tight">Encrypted backup</h2>
+          <p className="mt-1 text-sm leading-relaxed text-foreground">
+            A backup file of your journal notes, confession preparation (checks and notes), the Jesus Prayer counter, prayer rule
+            progress, Bible bookmarks, reading plans and settings, locked with a passphrase. Nothing else is included. Do not keep
+            sensitive notes as copied text or screenshots.
+          </p>
 
           {legacyPlaintextDetected ? (
-            <Alert className="mb-4 rounded-lg border-destructive/30 bg-destructive/10">
+            <Alert className="mt-4 rounded-lg border-destructive/30 bg-destructive/10">
               <Shield className="h-4 w-4" />
-              <AlertTitle className="text-sm font-semibold">Legacy plaintext sensitive data detected</AlertTitle>
+              <AlertTitle className="text-sm font-semibold">Some old notes are not encrypted</AlertTitle>
               <AlertDescription className="mt-1 text-xs text-muted-foreground">
                 Old journal notes, confession notes, or confession checklist selections are still stored as plaintext on this device. They are excluded from exports and hidden in the app until you open the relevant section and encrypt them with a strong passphrase, or delete saved data.
               </AlertDescription>
             </Alert>
           ) : null}
 
-          <Alert className="rounded-lg border-border">
-            <AlertTitle className="text-sm font-semibold">What's included in the encrypted backup</AlertTitle>
-            <AlertDescription className="mt-1 text-xs text-muted-foreground">
-              Journal notes, confession preparation (checks and notes), the Jesus Prayer counter, prayer rule progress, Bible bookmarks, reading plans and save settings.
-              <br />
-              Anything outside these sections is excluded. Avoid plaintext/manual backups (like copy/paste or screenshots) for sensitive notes.
-            </AlertDescription>
-          </Alert>
+          <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+            If you keep an encrypted journal or confession preparation, download a fresh backup after changes and keep the passphrase somewhere safe. The app cannot recover a forgotten passphrase.
+          </p>
 
-          <Alert className="mt-3">
-            <Shield className="h-4 w-4" />
-            <AlertTitle className="text-sm font-semibold">Backup reminder</AlertTitle>
-            <AlertDescription className="mt-1 text-xs text-muted-foreground">
-              If you save encrypted journal or confession prep, download a fresh encrypted backup after meaningful updates and keep the passphrase somewhere safe. The app cannot recover forgotten passphrases.
-            </AlertDescription>
-          </Alert>
-
-          <div className="mt-4 grid gap-4 lg:grid-cols-2">
-            <div className="rounded-lg border border-border/60 bg-muted/20 p-4">
-              <p className="text-sm font-semibold">Export</p>
+          <div className="mt-5 grid gap-x-8 gap-y-6 border-t border-border/60 pt-5 lg:grid-cols-2">
+            <section>
+              <h3 className="text-sm font-semibold">Export</h3>
               <p className="mt-1 text-sm text-muted-foreground">
-                Choose a strong 12+ character passphrase. You'll need it to import later.
+                Choose a passphrase of at least 12 characters. You will need it to import later.
               </p>
               <div className="mt-3 grid gap-2">
                 <Input
                   type="password"
-
                   value={exportPass}
                   onChange={(e) => setExportPass(e.target.value)}
                   placeholder="Export passphrase"
@@ -522,12 +459,12 @@ export default function Privacy() {
                   <Download className="mr-2 h-4 w-4" /> Download encrypted backup
                 </Button>
               </div>
-            </div>
+            </section>
 
-            <div className="rounded-lg border border-border/60 bg-muted/20 p-4">
-              <p className="text-sm font-semibold">Import</p>
+            <section>
+              <h3 className="text-sm font-semibold">Import</h3>
               <p className="mt-1 text-sm text-muted-foreground">
-                Import will merge/overwrite matching keys in local storage.
+                Importing replaces anything on this device that the backup also holds.
               </p>
               <div className="mt-3 grid gap-2">
                 <Input
@@ -571,13 +508,12 @@ export default function Privacy() {
                   )}
                 </div>
               </div>
-            </div>
+            </section>
           </div>
 
-          <p className="mt-4 text-sm text-muted-foreground">
-            Note: encryption is passphrase-based (PBKDF2 + AES-GCM). Short or common passphrases can be guessed offline if someone obtains browser storage or a backup file, so strong passphrases are required. If you forget the passphrase, the backup can't be recovered.
+          <p className="mt-5 text-sm text-muted-foreground">
+            The backup is encrypted with your passphrase (PBKDF2 and AES-GCM). A short or common passphrase can be guessed offline by anyone who gets the file or the browser&rsquo;s storage, so a strong one is required. If you forget it, the backup cannot be opened.
           </p>
-
         </Card>
       </div>
     </PageContainer>

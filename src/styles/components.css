@@ -4,7 +4,7 @@
   /* An icon is a painted panel: square corners and a 1px keyline, never a shadow. */
   .icon-panel { border-radius: 0; box-shadow: 0 0 0 1px hsl(var(--foreground) / 0.15); }
 
-  /* Layout helpers. .tap no longer scales on press: fades only. */
+  /* Layout helpers. .tap changes colour on press, never size. */
   .btn-wrap { height: auto; max-width: 100%; white-space: normal; overflow-wrap: break-word; text-align: left; line-height: 1.375; }
   .tap { transition-property: color, background-color, border-color, opacity; transition-duration: 120ms; transition-timing-function: cubic-bezier(0.2, 0, 0, 1); }
   @media (prefers-reduced-motion: reduce) { .tap { transition: none; } }

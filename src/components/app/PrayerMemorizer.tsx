@@ -33,7 +33,7 @@ import { cn } from "@/lib/utils";
 
 const LIST_URL = "/learn?tab=byheart";
 
-// ---- How a section is shown at each step ----
+// How a section is shown at each step
 
 function wordScore(word: string, index: number) {
   let value = index * 31 + 7;
@@ -115,7 +115,7 @@ function TapInOrder({ text, onDone }: { text: string; onDone: (slips: number) =>
 
   return (
     <div className="grid gap-4">
-      <p className="min-h-24 rounded-lg border border-border/60 bg-background/45 p-4 font-serif text-lg leading-8 sm:text-xl sm:leading-9" aria-label="Your answer so far">
+      <p className="min-h-24 rounded-lg border border-border p-4 font-serif text-lg leading-8 sm:text-xl sm:leading-9" aria-label="Your answer so far">
         {placed ? pieces.slice(0, placed).join(" ") : <span className="text-muted-foreground">Tap the first words…</span>}
       </p>
       <p role="status" className="min-h-5 text-sm text-muted-foreground">
@@ -129,7 +129,7 @@ function TapInOrder({ text, onDone }: { text: string; onDone: (slips: number) =>
               type="button"
               onClick={() => tap(id, piece)}
               className={cn(
-                "min-h-11 rounded-xl border bg-card px-3 py-2 text-left font-serif text-base transition-colors hover:border-input hover:bg-hover",
+                "min-h-11 rounded-lg border bg-card px-3 py-2 text-left font-serif text-base transition-colors hover:border-input hover:bg-hover",
                 wrong === id && "border-destructive bg-destructive/10",
               )}
             >
@@ -142,7 +142,7 @@ function TapInOrder({ text, onDone }: { text: string; onDone: (slips: number) =>
   );
 }
 
-// ---- One prayer, section by section ----
+// One prayer, section by section
 
 function StepTrack({ level }: { level: number }) {
   return (
@@ -222,7 +222,7 @@ function SectionPractice({ prayer, section, onNext }: { prayer: PrayerToLearn; s
                 ? "Say the whole section aloud, filling in the missing words."
                 : "Only the first letter of each word is left. Say the whole section aloud."}
           </p>
-          <p className="min-h-24 rounded-lg border border-border/60 bg-background/45 p-4 font-serif text-lg leading-8 sm:text-xl sm:leading-9">
+          <p className="min-h-24 rounded-lg border border-border p-4 font-serif text-lg leading-8 sm:text-xl sm:leading-9">
             {level === 0 || peek ? text : level === 1 ? faded(text) : firstLetters(text)}
           </p>
           <div className="flex flex-wrap gap-2">
@@ -313,7 +313,7 @@ function PrayerPractice({ prayer }: { prayer: PrayerToLearn }) {
   );
 }
 
-// ---- Reviews that are due ----
+// Reviews that are due
 
 function ReviewSession() {
   const [queue] = useState<DueReview[]>(() => dueReviews(getLearnState()));
@@ -370,7 +370,7 @@ function ReviewSession() {
   );
 }
 
-// ---- The list of prayers ----
+// The list of prayers
 
 function PrayerList() {
   const state = useLearnState();

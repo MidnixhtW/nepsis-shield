@@ -24,7 +24,6 @@ export function NeedHelpNow({
       <GroundResetButton className="mt-4 h-12 w-full text-base font-semibold">Start a 60-second reset</GroundResetButton>
 
       <div className="mt-4 grid min-w-0 gap-2 sm:grid-cols-2 xl:grid-cols-3">
-
         {helpItems.map((item) => {
           const Icon = item.icon;
           return (
@@ -32,7 +31,7 @@ export function NeedHelpNow({
               key={item.key}
               type="button"
               variant="outline"
-              className="h-auto max-w-full justify-start whitespace-normal border-border/60 bg-background/65 px-3 py-3 text-left hover:border-input"
+              className="h-auto max-w-full justify-start whitespace-normal border-border px-3 py-3 text-left hover:border-input"
               onClick={() => {
                 rememberHelpChoice(item);
                 if (onNavigate) onNavigate(item.target);
@@ -46,7 +45,6 @@ export function NeedHelpNow({
                 <span className="block text-xs font-normal leading-snug text-muted-foreground">{item.line}</span>
               </span>
             </Button>
-
           );
         })}
       </div>

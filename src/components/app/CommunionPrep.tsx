@@ -4,8 +4,7 @@ import { Card } from "@/components/ui/card";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { cn } from "@/lib/utils";
 
-// Preparation for Holy Communion: a gentle checklist, the prayers said just before Communion,
-// and thanksgiving afterward. Practice differs between parishes, so the priest's guidance leads.
+// Practice differs between parishes, so the checklist defers to the priest throughout.
 
 const checklist = [
   "Go to confession as your priest directs.",
@@ -90,7 +89,7 @@ export function CommunionPrep() {
         <p className="mt-1 text-sm leading-relaxed text-foreground">
           We do not come because we are worthy, but because Christ calls us to be healed. Practice differs between parishes and jurisdictions, so follow your priest's guidance above anything here.
         </p>
-        <ul className="mt-4 grid gap-2">
+        <ul className="mt-3 divide-y divide-border">
           {checklist.map((item, index) => {
             const checked = done.includes(index);
             return (
@@ -99,11 +98,11 @@ export function CommunionPrep() {
                   type="button"
                   aria-pressed={checked}
                   onClick={() => setDone((current) => (checked ? current.filter((value) => value !== index) : [...current, index]))}
-                  className="flex w-full items-start gap-3 rounded-lg border border-border/60 bg-background/40 px-4 py-3 text-left text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                  className="flex min-h-11 w-full items-start gap-3 px-1 py-3 text-left text-sm hover:bg-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
                 >
                   <span
                     className={cn(
-                      "mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full border",
+                      "mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-md border",
                       checked ? "border-accent bg-accent text-accent-foreground" : "border-border",
                     )}
                   >

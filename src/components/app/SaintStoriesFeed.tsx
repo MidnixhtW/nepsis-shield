@@ -58,7 +58,6 @@ export function SaintStoriesFeed() {
                   {canPlayItems([item]) ? (
                     <Button
                       type="button"
-                     
                       aria-pressed={playing}
                       onClick={() => (playing ? stopReadAloud() : startNarration(story.title, [item]))}
                     >

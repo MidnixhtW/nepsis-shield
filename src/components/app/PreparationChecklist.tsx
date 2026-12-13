@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { format } from "date-fns";
-import { ExternalLink, Heart, ShieldAlert } from "lucide-react";
+import { ExternalLink } from "lucide-react";
 import { Card } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
 import { Checkbox } from "@/components/ui/checkbox";
@@ -50,10 +50,9 @@ export function PreparationChecklist() {
         <div>
           <h2 className="text-base font-semibold tracking-tight">Preparation for Communion</h2>
           <p className="mt-1 text-sm text-muted-foreground">
-            A simple weekly checkup (kept on this device).
+            A short weekly examination, kept on this device.
           </p>
         </div>
-        <Heart className="h-5 w-5 text-muted-foreground" />
       </div>
 
       <Separator className="my-4" />
@@ -62,7 +61,7 @@ export function PreparationChecklist() {
         {ITEMS.map((i) => (
           <label
             key={i.id}
-            className="flex items-center justify-between gap-3 rounded-lg border border-border/60 bg-muted/20 px-4 py-3"
+            className="flex items-center justify-between gap-3 rounded-lg border border-border bg-muted/20 px-4 py-3"
           >
             <span className="text-sm font-medium">{i.label}</span>
             <Checkbox
@@ -79,7 +78,7 @@ export function PreparationChecklist() {
         <Button
           type="button"
           variant="outline"
-          className="border-border/60"
+          className="border-border"
           onClick={() => setProgress({})}
         >
           Reset this week
@@ -94,7 +93,7 @@ export function PreparationChecklist() {
         </Button>
       </div>
 
-      <div className="mt-4 rounded-lg border border-border/60 bg-muted/20 p-4">
+      <div className="mt-4 rounded-lg border border-border bg-muted/20 p-4">
         <div className="flex items-start justify-between gap-3">
           <div>
             <p className="text-sm font-semibold">Helpful texts</p>
@@ -102,10 +101,9 @@ export function PreparationChecklist() {
               Use the Church's words to prepare with attention and humility.
             </p>
           </div>
-          <ShieldAlert className="h-5 w-5 text-muted-foreground" />
         </div>
         <div className="mt-3 grid gap-2 sm:grid-cols-2">
-          <Button asChild variant="outline" className="border-border/60">
+          <Button asChild variant="outline" className="border-border">
             <a
               href="https://www.oca.org/orthodoxy/prayers/prayers-before-holy-communion"
               target="_blank"
@@ -114,7 +112,7 @@ export function PreparationChecklist() {
               Prayers before Communion <ExternalLink className="ml-2 h-4 w-4" />
             </a>
           </Button>
-          <Button asChild variant="outline" className="border-border/60">
+          <Button asChild variant="outline" className="border-border">
             <a
               href="https://www.oca.org/orthodoxy/prayers/prayers-after-holy-communion"
               target="_blank"

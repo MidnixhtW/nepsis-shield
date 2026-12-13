@@ -2,8 +2,8 @@ import { cn } from "@/lib/utils";
 import { SHIELDS } from "@/components/app/drawings";
 
 /**
- * The Nepsis Shield mark: the round shield of the soldier-saints, a Greek cross, IC XC NI KA. Drawn with ElevenLabs
- * and traced to paths (see drawings.ts).
+ * The Nepsis Shield mark: the round shield of the soldier-saints, a Greek cross, IC XC NI KA. The paths are in
+ * drawings.ts.
  * "full" shows the inscription (64px and up), "simple" drops it (24-63px), "seal" is the solid disc (under 24px).
  * Colour comes from currentColor. Never render it red on a light ground (protected Red Cross emblem).
  */

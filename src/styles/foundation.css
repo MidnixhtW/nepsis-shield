@@ -1,4 +1,4 @@
-/* Foundation: page basics, resets, accessibility modes and the page-enter motion. Colours come from brand.css. */
+/* Page basics, resets and the accessibility modes. Colours come from brand.css. */
 :root {
   --font-heading: "Alegreya Variable", Georgia, "Times New Roman", serif;
   --heading-weight: 600;

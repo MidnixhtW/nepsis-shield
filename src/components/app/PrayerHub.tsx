@@ -24,17 +24,15 @@ import { WesternCompline, WesternEveningPrayer, WesternMorningPrayer } from "@/c
 import { GREAT_FEASTS } from "@/content/greatFeasts";
 import { feastDate } from "@/lib/churchGuide";
 import { isoDate, type ChurchCalendar } from "@/lib/fastingSeasons";
-import type { LauncherTile } from "@/components/app/SectionLauncher";
 import { NovenaTracker } from "@/components/app/NovenaTracker";
-import { LauncherIntro, SectionBackBar, SectionLauncher, type LauncherGroup } from "@/components/app/SectionLauncher";
+import { LauncherIntro, SectionBackBar, SectionLauncher, type LauncherGroup, type LauncherTile } from "@/components/app/SectionLauncher";
 import { t } from "@/i18n";
 import { prayerMinutes } from "@/lib/prayerLength";
 import { artAvoidingToday } from "@/lib/hourArt";
 
 export type PrayerTab = "daily" | "rule" | "family" | "prayers" | "names" | "services" | "groups" | "counter" | "prep" | "communion" | "journal" | "sleep" | "rosary" | "stations" | "lectio" | "compline-west" | "lauds-west" | "vespers-west" | "novena";
 
-// The starting screen: ways to pray, as tiles. Your own things (rule, names, journal, groups) live on Me,
-// though they keep their /pray?tab=... addresses so old links and favorites still work.
+// Rule, names, journal and groups are reached from Me but keep their /pray?tab= addresses for old links.
 const ROSARY_TILE = { to: "/pray?tab=rosary", art: "annunciation", label: "Rosary and Angelus", hint: "Western Rite devotions", icon: Flower2 };
 const COMPLINE_WEST_TILE = { to: "/pray?tab=compline-west", art: "dormition", label: "Western Compline", hint: "The Western prayer before sleep", icon: MoonStar };
 const WESTERN_OFFICE: LauncherGroup = {
@@ -77,7 +75,7 @@ const launcher: LauncherGroup[] = [
   },
 ];
 
-// Length badges on the daily prayers follow the length the person chose; Lectio Divina is about ten minutes.
+// Daily prayer times follow the chosen length.
 function withDurations(groups: LauncherGroup[]): LauncherGroup[] {
   const minutes: Record<string, string> = {
     "/pray?tab=daily&begin=morning": `${prayerMinutes("morning")} min`,
@@ -88,11 +86,11 @@ function withDurations(groups: LauncherGroup[]): LauncherGroup[] {
   return groups.map((group) => ({ ...group, tiles: group.tiles.map((tile) => (minutes[tile.to] ? { ...tile, duration: minutes[tile.to] } : tile)) }));
 }
 
-/** The daily prayers that fit the hour: morning until noon, evening until eight, then night prayers. */
 function withoutTodaysIcon(tile: LauncherTile, now: Date, calendar: ChurchCalendar): LauncherTile {
   return tile.art ? { ...tile, art: artAvoidingToday(tile.art, now, calendar) } : tile;
 }
 
+/** Morning until noon, evening until eight, then night prayers. */
 function prayerForHour(now: Date, tiles: LauncherTile[] = launcher[0].tiles) {
   const [morning, evening, night] = tiles;
   const hour = now.getHours();
@@ -175,10 +173,8 @@ const content: Record<PrayerTab, ReactNode> = {
 export function PrayerHub({ tab }: { tab: PrayerTab | null }) {
   const { settings } = useSettings();
   if (!tab) {
-    // A Western Rite user prays the Western office first: it fills Pray now and leads for the hour, with the Rosary,
-    // Stations and Novenas beside the services. The Byzantine daily prayers stay one tap away, as a plain list.
+    // Western Rite: the Western office leads, and the Byzantine daily prayers follow as a plain list.
     const western = settings.westernRite && settings.jurisdiction !== "melkite" && settings.jurisdiction !== "ruthenian";
-    // An Eastern Catholic who turns these on knows them as the Latin Church's devotions, not the Western Rite's.
     const rosaryTile = isEasternCatholic(getTradition(settings)) ? { ...ROSARY_TILE, hint: "Latin devotions" } : ROSARY_TILE;
     const withWestern = (group: LauncherGroup) =>
       group.title === "With the Church" ? { ...group, tiles: [...group.tiles, rosaryTile, STATIONS_TILE, NOVENA_TILE] } : group;

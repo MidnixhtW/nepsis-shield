@@ -37,38 +37,21 @@ import { toast } from "sonner";
 import { t } from "@/i18n";
 
 function startTutorial() {
-
   window.dispatchEvent(new Event(START_TUTORIAL_EVENT));
 }
 
-function MenuLink({
-  to,
-  icon,
-  label,
-  description,
-}: {
-  to: string;
-  icon?: ReactNode;
-  label: string;
-  description?: string;
-}) {
+const menuRow =
+  "flex min-h-11 min-w-0 items-center gap-3 rounded-md px-3 py-2 text-left text-sm hover:bg-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring";
+
+function MenuLink({ to, label, description }: { to: string; label: string; description?: string }) {
   return (
     <SheetClose asChild>
-      <Link
-        to={to}
-        className="group flex min-w-0 items-center gap-3 rounded-lg border border-transparent px-3 py-2.5 text-sm hover:border-border hover:bg-muted/55 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-      >
-        {icon ? (
-          <span aria-hidden className="grid h-9 w-9 shrink-0 place-items-center text-muted-foreground">
-            {icon}
-          </span>
-        ) : null}
+      <Link to={to} className={menuRow}>
         <span className="min-w-0 flex-1">
           <span className="block truncate font-semibold leading-tight text-foreground">{label}</span>
           {description ? <span className="mt-1 block truncate text-xs text-muted-foreground">{description}</span> : null}
         </span>
       </Link>
-
     </SheetClose>
   );
 }
@@ -115,7 +98,7 @@ function MenuLinks() {
           onChange={(event) => setQuery(event.target.value)}
           placeholder="Go to… Compline, Creed, groups"
           aria-label="Go to a part of the app"
-          className="h-11 rounded-xl pl-9"
+          className="h-11 pl-9"
         />
       </div>
 
@@ -144,14 +127,8 @@ function MenuLinks() {
 
           <MenuSection title="Help">
             <SheetClose asChild>
-              <button
-                type="button"
-                className="group flex min-w-0 items-center gap-3 rounded-lg px-2.5 py-2 text-left text-sm hover:bg-muted/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                onClick={startTutorial}
-              >
-                <span className="shrink-0 text-muted-foreground group-hover:text-foreground">
-                  <HelpCircle className="h-4 w-4" />
-                </span>
+              <button type="button" className={"group w-full " + menuRow} onClick={startTutorial}>
+                <HelpCircle aria-hidden className="h-4 w-4 shrink-0 text-muted-foreground group-hover:text-foreground" />
                 <span className="min-w-0 flex-1">
                   <span className="block truncate font-medium leading-tight text-foreground">Take the tour again</span>
                   <span className="mt-0.5 block truncate text-xs text-muted-foreground">Replay first-time setup</span>
@@ -162,7 +139,7 @@ function MenuLinks() {
         </>
       )}
 
-      <p className="border-t border-border/45 pt-3 text-center text-xs font-medium text-muted-foreground">
+      <p className="border-t border-border/45 px-3 pt-3 text-xs text-muted-foreground">
         Version {CURRENT_VERSION}
       </p>
     </div>
@@ -185,7 +162,7 @@ function HelpNowButton({ compact = false }: { compact?: boolean }) {
           type="button"
           variant="ghost"
           aria-label={t("header.help.aria")}
-          className={"h-11 touch:min-w-11 gap-1.5 rounded-full text-foreground hover:bg-muted/60 hover:text-foreground " + (compact ? "w-11 px-0" : "px-3")}
+          className={"h-11 touch:min-w-11 gap-1.5 text-foreground " + (compact ? "w-11 px-0" : "px-3")}
         >
           <LifeBuoy className="h-[18px] w-[18px] text-accent" />
           {/* On the slim bar the label folds into the icon; screen readers still hear "Need help now". */}
@@ -241,44 +218,38 @@ export function AppHeader({ compact = false }: { compact?: boolean }) {
 
   return (
     <header className="flex min-w-0 items-center justify-between gap-3">
-      <Link to="/today" className="group flex min-h-11 min-w-0 items-center gap-3 rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
-        {/* The mark and the wordmark on one line, with nothing under the name. The date is on Today. */}
+      <Link to="/today" className="flex min-h-11 min-w-0 items-center gap-3 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
         <BrandMark detail="simple" className="h-9 w-9 text-foreground" />
         <span className="sr-only">{compact ? "Nepsis Shield, go to Today" : ""}</span>
         <span className={compact ? "hidden" : "truncate font-display text-base font-semibold text-foreground"}>Nepsis Shield</span>
       </Link>
 
       <div className="ml-auto flex shrink-0 items-center gap-2">
-        {/* Help and the menu only. The 60-second reset lives at the top of Help, one tap further, so the header stays
-            quiet; Help also holds the crisis resources. */}
+        {/* The 60-second reset and the crisis line live inside Help, so the header holds two buttons. */}
         <HelpNowButton compact={compact} />
         <Sheet open={menuOpen} onOpenChange={setMenuOpen}>
           <SheetTrigger asChild>
-            <Button aria-label={t("header.menu")} size="icon" variant="ghost" className="h-10 w-10 text-foreground hover:bg-muted/60 hover:text-foreground">
+            <Button aria-label={t("header.menu")} size="icon" variant="ghost" className="text-foreground">
               <Menu className="h-[18px] w-[18px]" />
-
               <span className="sr-only">{t("header.menu")}</span>
             </Button>
-
           </SheetTrigger>
-
-        <SheetContent side="right" className="flex h-dvh w-[min(23rem,94vw)] flex-col gap-0 overflow-hidden border-l-border bg-background p-0">
-          <SheetHeader className="orthodox-drawer-header shrink-0 border-b border-border px-5 pb-5 pt-7 text-left">
-            <SheetTitle>
-
-              <button
-                type="button"
-                className="inline-flex items-center gap-3 rounded-lg text-left text-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                onClick={handleSecretTap}
-              >
-                <BrandMark detail="simple" className="h-9 w-9 text-foreground" />
-                <span>Nepsis Shield</span>
-              </button>
-            </SheetTitle>
-            {/* Radix wants a description; the tagline that was here is gone. */}
-            <SheetDescription className="sr-only">Menu</SheetDescription>
-          </SheetHeader>
-
+          <SheetContent side="right" className="flex h-dvh w-[min(23rem,94vw)] flex-col gap-0 overflow-hidden border-l-border bg-background p-0">
+            <SheetHeader className="orthodox-drawer-header shrink-0 border-b border-border px-5 pb-5 pt-7 text-left">
+              <SheetTitle>
+                {/* Seven taps on the name open the Philokalia Guide. */}
+                <button
+                  type="button"
+                  className="inline-flex items-center gap-3 rounded-md text-left text-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                  onClick={handleSecretTap}
+                >
+                  <BrandMark detail="simple" className="h-9 w-9 text-foreground" />
+                  <span>Nepsis Shield</span>
+                </button>
+              </SheetTitle>
+              {/* Radix requires a description. */}
+              <SheetDescription className="sr-only">Menu</SheetDescription>
+            </SheetHeader>
             <div className="min-h-0 flex-1 overflow-y-auto px-3 py-4">
               <MenuLinks />
             </div>

@@ -1,7 +1,6 @@
 import { useMemo, useState } from "react";
 import { Link } from "react-router";
-import { BookOpen, Crosshair, ExternalLink, Filter, Hand, HelpCircle, Search, SearchX, ShieldCheck } from "lucide-react";
-
+import { BookOpen, Crosshair, ExternalLink, Hand, Search, SearchX, ShieldCheck } from "lucide-react";
 import {
   Accordion,
   AccordionContent,
@@ -13,7 +12,6 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Separator } from "@/components/ui/separator";
 import {
   Select,
   SelectContent,
@@ -37,30 +35,39 @@ function practicalToolFor(item: QA) {
   }
 
   if (text.includes("fast") || text.includes("daily") || text.includes("service") || text.includes("field")) {
-    return { label: "Open life & service guide", to: "/field-manual", icon: <Crosshair className="h-4 w-4" /> };
+    return { label: "Open the life and service guide", to: "/field-manual", icon: <Crosshair className="h-4 w-4" /> };
   }
 
   return { label: "Open prayer tools", to: "/pray?tab=prayers", icon: <Hand className="h-4 w-4" /> };
 }
 
-function PracticalToolLink({ item }: { item: QA }) {
+// One question: the answer, a way to put it into practice in the app, and the OCA page it comes from.
+function QAItem({ item, value }: { item: QA; value: string }) {
   const tool = practicalToolFor(item);
 
   return (
-    <div className="rounded-lg border border-border p-3">
-      <p className="text-xs font-semibold text-foreground">Practice next</p>
-      <div className="mt-2 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
-        <p className="text-sm leading-relaxed text-foreground">
-          Connect this teaching to a concrete prayer or reading action inside the app.
-        </p>
-        <Button asChild size="sm" className="shrink-0">
-          <Link to={tool.to}>
-            {tool.icon}
-            <span className="ml-2">{tool.label}</span>
-          </Link>
-        </Button>
-      </div>
-    </div>
+    <AccordionItem value={value}>
+      <AccordionTrigger className="text-left">
+        <span className="pr-3">{item.q}</span>
+      </AccordionTrigger>
+      <AccordionContent>
+        <p className="whitespace-pre-line text-sm leading-relaxed text-foreground">{item.a}</p>
+        <div className="mt-3 flex flex-wrap gap-2">
+          <Button asChild size="sm">
+            <Link to={tool.to}>
+              {tool.icon}
+              {tool.label}
+            </Link>
+          </Button>
+          <Button asChild variant="outline" size="sm" className="btn-wrap">
+            <a href={item.sourceUrl} target="_blank" rel="noopener noreferrer">
+              {item.sourceLabel} <ExternalLink aria-hidden className="h-4 w-4" />
+              <span className="sr-only"> (opens in a new tab)</span>
+            </a>
+          </Button>
+        </div>
+      </AccordionContent>
+    </AccordionItem>
   );
 }
 
@@ -143,34 +150,30 @@ export function CatechesisQA() {
     }
   }
 
+  function clear() {
+    setQuery("");
+    setCategory("All");
+  }
+
   return (
     <div className="grid gap-4">
       <Card className="py-5">
-        <div className="flex items-start justify-between gap-4">
-          <div>
-            <h2 className="text-xl font-semibold tracking-tight">Catechesis (Q&A)</h2>
-            <p className="mt-1 text-sm text-muted-foreground">
-              Short summaries + direct OCA sources.
-            </p>
-          </div>
-          <HelpCircle className="h-5 w-5 text-muted-foreground" />
-        </div>
+        <h2 className="text-xl font-semibold tracking-tight">Questions and answers</h2>
+        <p className="mt-1 text-sm text-muted-foreground">Short answers from the OCA, each with a link to the full page.</p>
 
-        <Separator className="my-4" />
-
-        <div className="grid gap-3 lg:grid-cols-[1.2fr_0.8fr] lg:items-end">
+        <div className="mt-4 grid gap-3 lg:grid-cols-[1.2fr_0.8fr] lg:items-end">
           <div className="grid gap-2">
             <Label htmlFor="qa-search" className="text-sm font-medium text-foreground">
               Search
             </Label>
             <div className="relative">
-              <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+              <Search aria-hidden className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
               <Input
                 id="qa-search"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                placeholder="Try: confession, icons, fasting, Bible…"
-                className="h-11 rounded-lg pl-10"
+                placeholder="Confession, icons, fasting"
+                className="h-11 pl-10"
               />
             </div>
           </div>
@@ -181,14 +184,11 @@ export function CatechesisQA() {
             </Label>
             <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
               <Select value={category} onValueChange={selectCategory}>
-                <SelectTrigger id="qa-category" className="h-11 rounded-lg">
-                  <Filter className="mr-2 h-4 w-4 text-muted-foreground" />
+                <SelectTrigger id="qa-category" className="h-11">
                   <SelectValue placeholder="All" />
                 </SelectTrigger>
                 <SelectContent className="max-h-[60vh]">
-                  <SelectItem value="All">
-                    All ({countsByCategory.get("All") ?? 0})
-                  </SelectItem>
+                  <SelectItem value="All">All ({countsByCategory.get("All") ?? 0})</SelectItem>
                   {categories.map((c) => (
                     <SelectItem key={c} value={c}>
                       {c} ({countsByCategory.get(c) ?? 0})
@@ -196,16 +196,7 @@ export function CatechesisQA() {
                   ))}
                 </SelectContent>
               </Select>
-
-              <Button
-                type="button"
-                variant="outline"
-                className="h-11 border-border/60"
-                onClick={() => {
-                  setQuery("");
-                  setCategory("All");
-                }}
-              >
+              <Button type="button" variant="outline" onClick={clear}>
                 Clear
               </Button>
             </div>
@@ -214,13 +205,17 @@ export function CatechesisQA() {
 
         <div className="mt-3 flex flex-wrap items-center justify-between gap-2">
           <p className="text-sm text-muted-foreground" aria-live="polite">
-            Showing <span className="font-semibold text-foreground">{filtered.length}</span>.
+            {filtered.length} {filtered.length === 1 ? "question" : "questions"}
           </p>
-          <Button asChild variant="outline" className="btn-wrap border-border/60">
-            <a href="https://www.oca.org/questions" target="_blank" rel="noopener noreferrer">
-              Full OCA Q&A index <ExternalLink className="ml-2 h-4 w-4" />
-            </a>
-          </Button>
+          <a
+            href="https://www.oca.org/questions"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex min-h-11 items-center gap-1.5 text-sm text-foreground underline decoration-border underline-offset-[3px] hover:decoration-foreground"
+          >
+            All OCA questions <ExternalLink aria-hidden className="h-3.5 w-3.5" />
+            <span className="sr-only"> (opens in a new tab)</span>
+          </a>
         </div>
       </Card>
 
@@ -228,134 +223,31 @@ export function CatechesisQA() {
         <EmptyState
           icon={<SearchX className="h-5 w-5" />}
           title="No matching questions"
-          description="Try a broader search term, choose All categories, or open the full OCA Q&A index."
+          description="Try a shorter word, or choose All."
           action={
-            <Button
-              type="button"
-              variant="outline"
-              className="border-border/60"
-              onClick={() => {
-                setQuery("");
-                setCategory("All");
-              }}
-            >
+            <Button type="button" variant="outline" onClick={clear}>
               Clear filters
             </Button>
           }
         />
-      ) : category === "All" ? (
-        <div className="grid gap-4">
-          {categories.map((c) => {
-            const items = grouped.get(c) ?? [];
-            if (!items.length) return null;
-
-            return (
-              <Card key={c} className="py-5">
-                <div className="min-w-0">
-                  <h3 className="text-base font-semibold tracking-tight">{c}</h3>
-                  <p className="mt-1 text-sm text-muted-foreground">
-                    {items.length} question{items.length === 1 ? "" : "s"}
-                  </p>
-                </div>
-
-                <Separator className="my-4" />
-
-                <Accordion type="multiple" className="w-full">
-                  {items.map((item, idx) => (
-                    <AccordionItem
-                      key={`${c}:${item.q}:${idx}`}
-                      value={`${c}:${idx}`}
-                      className="border-none"
-                    >
-                      <AccordionTrigger className="rounded-lg border border-border/60 bg-muted/20 px-4 text-left hover:no-underline">
-                        <span className="pr-3">{item.q}</span>
-                      </AccordionTrigger>
-                      <AccordionContent className="pt-3">
-                        <div className="grid gap-3">
-                          <p className="whitespace-pre-line text-sm leading-relaxed text-foreground/90">
-                            {item.a}
-                          </p>
-
-                          <PracticalToolLink item={item} />
-
-                          <div className="grid gap-2">
-                            <Button
-                              asChild
-                              variant="outline"
-                              className="btn-wrap border-border/60"
-
-                            >
-                              <a href={item.sourceUrl} target="_blank" rel="noopener noreferrer">
-                                {item.sourceLabel} <ExternalLink className="ml-2 h-4 w-4" />
-                              </a>
-                            </Button>
-                            <div className="break-words text-xs text-muted-foreground">
-                              Source: “{item.sourceUrl}”
-                            </div>
-                          </div>
-                        </div>
-                      </AccordionContent>
-                    </AccordionItem>
-                  ))}
-                </Accordion>
-              </Card>
-            );
-          })}
-        </div>
       ) : (
-        <Card className="py-5">
-          <div>
-            <h3 className="text-base font-semibold tracking-tight">{category}</h3>
-            <p className="mt-1 text-sm text-muted-foreground">
-              {filtered.length} question{filtered.length === 1 ? "" : "s"}
-            </p>
-          </div>
-
-          <Separator className="my-4" />
-
-          <Accordion type="multiple" className="w-full">
-            {filtered.map((item, idx) => (
-              <AccordionItem
-                key={`${item.category}:${item.q}:${idx}`}
-                value={`qa-${idx}`}
-                className="border-none"
-              >
-                <AccordionTrigger className="rounded-lg border border-border/60 bg-muted/20 px-4 text-left hover:no-underline">
-                  <span className="pr-3">{item.q}</span>
-                </AccordionTrigger>
-                <AccordionContent className="pt-3">
-                  <div className="grid gap-3">
-                    <p className="whitespace-pre-line text-sm leading-relaxed text-foreground/90">
-                      {item.a}
-                    </p>
-
-                    <PracticalToolLink item={item} />
-
-                    <div className="grid gap-2">
-                      <Button
-                        asChild
-                        variant="outline"
-
-                        className="btn-wrap border-border/60"
-                      >
-                        <a href={item.sourceUrl} target="_blank" rel="noopener noreferrer">
-                          {item.sourceLabel} <ExternalLink className="ml-2 h-4 w-4" />
-                        </a>
-                      </Button>
-                      <div className="break-words text-xs text-muted-foreground">
-                        Source: “{item.sourceUrl}”
-                      </div>
-                    </div>
-                  </div>
-                </AccordionContent>
-              </AccordionItem>
-            ))}
-          </Accordion>
-
-          <p className="mt-4 break-words text-sm text-muted-foreground">
-            Full OCA Q&A index: “https://www.oca.org/questions”
-          </p>
-        </Card>
+        (category === "All" ? categories : [category as Exclude<Category, "All">]).map((c) => {
+          const group = grouped.get(c) ?? [];
+          if (!group.length) return null;
+          return (
+            <Card key={c} className="py-5">
+              <h3 className="text-base font-semibold tracking-tight">{c}</h3>
+              <p className="mt-1 text-sm text-muted-foreground">
+                {group.length} {group.length === 1 ? "question" : "questions"}
+              </p>
+              <Accordion type="multiple" className="mt-2 w-full">
+                {group.map((item, idx) => (
+                  <QAItem key={`${c}:${item.q}:${idx}`} item={item} value={`${c}:${idx}`} />
+                ))}
+              </Accordion>
+            </Card>
+          );
+        })
       )}
     </div>
   );

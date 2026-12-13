@@ -250,12 +250,11 @@ function KeepingTogether({ season }: { season: SeasonInstance }) {
   );
 }
 
-
 // For the first days after a fast: the feast it led to, and the journey kept, without a score. The feast's own greeting
 // ("Christ is born!") is on the feast-greeting card, so it is not repeated here.
 function FastEnding({ season, kept }: { season: SeasonInstance; kept: number[] }) {
   return (
-    <Card className="py-5 text-center sm:py-7" aria-labelledby="season-ending-title">
+    <Card className="py-5 sm:py-7" aria-labelledby="season-ending-title">
       <h2 id="season-ending-title" className="text-3xl">
         {FEAST_AFTER_FAST[season.id] ?? season.name}
       </h2>
@@ -281,7 +280,7 @@ function DayBody({ day }: { day: JourneyDay }) {
     <div className="grid gap-4">
       <p className="text-sm leading-relaxed text-foreground">{day.theme}</p>
       {day.prayer ? (
-        <figure className="rounded-lg border border-border/60 bg-background/45 p-4">
+        <figure className="border-l-2 border-border pl-4">
           <blockquote className="scripture-text text-[1.05rem] text-foreground/95">{day.prayer.text}</blockquote>
           <figcaption className="mt-2 text-xs font-semibold text-accent">{day.prayer.source}</figcaption>
         </figure>
@@ -334,7 +333,7 @@ function JourneyList({
               aria-expanded={expanded}
               onClick={() => setOpen(expanded ? null : index)}
               className={cn(
-                "flex min-h-11 w-full items-center gap-3 rounded-xl px-3 py-2 text-left text-sm transition-colors hover:bg-muted/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+                "flex min-h-11 w-full items-center gap-3 rounded-md px-3 py-2 text-left text-sm transition-colors hover:bg-muted/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
                 isToday ? "bg-hover text-foreground" : "text-muted-foreground",
               )}
             >
@@ -402,7 +401,6 @@ export function SeasonJourneyCard({ today, calendar }: { today: Date; calendar: 
             type="button"
             variant="outline"
             aria-pressed={keptToday}
-           
             onClick={toggleKept}
           >
             <Check className="mr-2 h-4 w-4" /> {keptToday ? "Kept today" : "Mark today as kept"}
@@ -459,7 +457,7 @@ export function SeasonJourneyCard({ today, calendar }: { today: Date; calendar: 
             type="button"
             aria-expanded={showAll}
             onClick={() => setShowAll((open) => !open)}
-            className="inline-flex items-center gap-1 rounded-md text-sm font-semibold text-foreground underline decoration-border underline-offset-[3px] hover:decoration-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            className="inline-flex min-h-11 items-center gap-1 rounded-md text-sm font-semibold text-foreground underline decoration-border underline-offset-[3px] hover:decoration-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           >
             Preview the days <ChevronDown className={cn("h-4 w-4 transition-transform", showAll && "rotate-180")} />
           </button>

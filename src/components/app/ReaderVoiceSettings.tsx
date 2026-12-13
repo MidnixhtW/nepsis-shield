@@ -49,7 +49,7 @@ function OfflineReader({ reader, name }: { reader: ReaderId; name: string }) {
   }
 
   return (
-    <div className="mt-4 rounded-lg border border-border/60 bg-background/45 p-4">
+    <div className="mt-4 rounded-lg border border-border p-4">
       <p className="text-sm font-semibold">Listen with no signal</p>
       <p className="mt-1 text-sm leading-relaxed text-foreground">
         {complete
@@ -91,7 +91,6 @@ export function ReaderVoiceSettings() {
             Who reads the prayers and saint stories aloud. Anything not yet recorded is read by your device's voice.
           </p>
         </div>
-        <Volume2 className="h-5 w-5 text-muted-foreground" />
       </div>
       <Separator className="my-4" />
       <div role="radiogroup" aria-label="Reader" className="grid gap-2">
@@ -131,7 +130,7 @@ export function ReaderVoiceSettings() {
           );
         })}
       </div>
-      <label className="mt-4 flex items-start justify-between gap-4 rounded-lg border border-border/60 bg-background/45 p-4">
+      <label className="mt-4 flex items-start justify-between gap-4 rounded-lg border border-border p-4">
         <span className="min-w-0">
           <span className="block text-sm font-semibold">Ison under the reading</span>
           <span className="mt-0.5 block text-sm text-muted-foreground">

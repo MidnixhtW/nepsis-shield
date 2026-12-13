@@ -12,8 +12,7 @@ import { PolicyLinks } from "@/components/app/PolicyLinks";
 import { PageHead } from "@/components/app/PageHead";
 import { t } from "@/i18n";
 
-// One row style and one heading style for the whole screen, the same as the lists on Learn: a title in the book face,
-// a plain line under it, a rule between rows (the list's divide-y), none around the list.
+// Same row as the lists on Learn.
 function Row({ to, label, hint, trailing }: { to: string; label: string; hint?: string; trailing?: ReactNode }) {
   return (
     <li className="relative">
@@ -32,10 +31,9 @@ function Row({ to, label, hint, trailing }: { to: string; label: string; hint?: 
   );
 }
 
-// One column: a rule between rows. Two columns: a rule above every row after the first line, so the two columns
-// stay level.
+// In two columns the rule starts at the second line, so both columns stay level.
 const TWO_COLUMN_ROWS =
-  "grid sm:grid-cols-2 sm:gap-x-6 [&>li]:border-border/80 [&>li+li]:border-t sm:[&>li+li]:border-t-0 sm:[&>li:nth-child(n+3)]:border-t";
+  "grid sm:grid-cols-2 sm:gap-x-6 [&>li]:border-border [&>li+li]:border-t sm:[&>li+li]:border-t-0 sm:[&>li:nth-child(n+3)]:border-t";
 
 function Section({ title, children }: { title: string; children: ReactNode }) {
   return (
@@ -56,14 +54,12 @@ function timeAgo(at: number) {
   return days === 1 ? "Yesterday" : `${days} days ago`;
 }
 
-// Everything personal in one place: the week, favorites, recent places, your own lists, and the app's settings.
 export function MeHub() {
   const favorites = useFavorites();
   const recent = useRecentPlaces();
 
   return (
     <div className="mx-auto grid w-full max-w-3xl gap-8">
-      {/* Settings has one home, the App list below; the header menu covers search and themes on every screen. */}
       <PageHead title={t("me.title")} className="mb-0 sm:mb-0" />
 
       <PatronOpening />
@@ -74,7 +70,7 @@ export function MeHub() {
 
       <Section title="Favorites">
         {favorites.length ? (
-          <ul className="grid divide-y divide-border/80">
+          <ul className="grid divide-y divide-border">
             {favorites.map((favorite) => (
               <Row key={favorite.to} to={favorite.to} label={favorite.label} hint={favorite.area} trailing={<FavoriteStar to={favorite.to} label={favorite.label} />} />
             ))}
@@ -88,7 +84,7 @@ export function MeHub() {
 
       {recent.length ? (
         <Section title="Recently opened">
-          <ul className="grid divide-y divide-border/80">
+          <ul className="grid divide-y divide-border">
             {recent.map((place) => (
               <Row key={place.to} to={place.to} label={place.label} hint={`${place.area}, ${timeAgo(place.at).toLowerCase()}`} />
             ))}
@@ -110,7 +106,7 @@ export function MeHub() {
         <ul className={TWO_COLUMN_ROWS}>
           <Row to="/settings" label="Settings" hint="Reminders, calendar, text size" />
           <Row to="/privacy" label="Your data and backup" hint="Your data stays on this device" />
-          <Row to="/download" label="Install / share" hint="Android app, home screen, QR code" />
+          <Row to="/download" label="Install and share" hint="Android app, home screen, QR code" />
           <Row to="/about" label="About" hint="Purpose, sources and what's new" />
         </ul>
         <div className="px-1 pt-2">

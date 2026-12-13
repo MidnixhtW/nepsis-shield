@@ -39,13 +39,11 @@ function lengthFor(time: PrayerTime, mode: PrayerMode) {
   return minutes === 1 ? "About a minute." : `About ${minutes} minutes.`;
 }
 
-// The first thing on Today: the prayers for this hour, one tap from the full-screen reader.
 export function PrayNowCard() {
   const now = useNow();
   const rhythm = useDailyRhythm();
   const favorites = useFavorites();
   const time = recommendedTime(now);
-  // The length is chosen in the prayer itself (its options); Today names it and links there to change it.
   const mode = savedPrayerMode();
   const done = !!rhythm.today.prayers[time];
   const next = NEXT[time];
@@ -56,8 +54,7 @@ export function PrayNowCard() {
 
   return (
     <section aria-labelledby="pray-now-title" className="px-1">
-      {/* The prayer for this hour and its Begin share one row, low on the screen where the thumb rests. Under the
-          title, only data: the length and a way to change it, or that it has been said. */}
+      {/* Begin sits low, where the thumb rests. */}
       <div className="flex items-end justify-between gap-4">
         <div className="min-w-0">
           <h2 id="pray-now-title" className="text-2xl leading-tight sm:text-3xl">
@@ -90,7 +87,7 @@ export function PrayNowCard() {
             <Link
               key={favorite.to}
               to={favorite.to}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-border/60 px-3 py-1.5 text-sm font-semibold hover:bg-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              className="inline-flex min-h-11 items-center gap-1.5 rounded-lg border border-border px-3 py-2 text-sm font-semibold hover:bg-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
               <Star aria-hidden className="h-3.5 w-3.5 fill-current text-accent" /> {favorite.label}
             </Link>

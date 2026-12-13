@@ -6,15 +6,12 @@ import {
   HeartHandshake,
   HeartPulse,
   Radio,
-  Search,
   ShieldCheck,
   Users,
 } from "lucide-react";
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { cn } from "@/lib/utils";
-
 import { responderModeOrder, useResponderMode, type ResponderMode } from "@/lib/responderMode";
 import { toast } from "sonner";
 
@@ -43,8 +40,7 @@ const responderModes: Record<ResponderMode, ResponderBrief> = {
       "If stress rises, step back, pray the Jesus Prayer, and ask for help when needed.",
     ],
     reset: "After pressure: unclench your hands, thank God for one mercy, and return to one simple duty.",
-    suitedFor: ["Home", "Work", "School", "Everyday stress"],
-
+    suitedFor: ["home", "work", "school", "everyday stress"],
   },
   law: {
     label: "Law enforcement",
@@ -58,9 +54,8 @@ const responderModes: Record<ResponderMode, ResponderBrief> = {
       "Scan hands, exits, partners, and bystanders; do not let anger narrow your vision.",
       "Preserve dignity where possible: lawful, truthful, restrained, and accountable.",
     ],
-
     reset: "After the call: unclench your jaw, thank God for any life preserved, and name one truthful thing before replaying the scene.",
-    suitedFor: ["Police", "Deputies", "Security", "Public safety"],
+    suitedFor: ["police", "deputies", "security", "public safety"],
   },
   military: {
     label: "Military",
@@ -75,7 +70,7 @@ const responderModes: Record<ResponderMode, ResponderBrief> = {
       "Remember the person beside you; courage includes checking on your team after the adrenaline drops.",
     ],
     reset: "After the mission or watch: secure your gear, thank God for preservation, pray for your unit, and hand over what you cannot carry alone.",
-    suitedFor: ["Active duty", "Guard", "Reserve", "Veterans"],
+    suitedFor: ["active duty", "National Guard", "reserve", "veterans"],
   },
   fire: {
     label: "Fire & rescue",
@@ -90,7 +85,7 @@ const responderModes: Record<ResponderMode, ResponderBrief> = {
       "Let no adrenaline become pride; receive orders and give help cleanly.",
     ],
     reset: "After the call: wash up slowly, check on your crew, and offer the names of the injured and the rescued to God.",
-    suitedFor: ["Firefighters", "Rescue", "Wildland", "Technical rescue"],
+    suitedFor: ["firefighters", "rescue", "wildland", "technical rescue"],
   },
   ems: {
     label: "EMS / medical",
@@ -105,7 +100,7 @@ const responderModes: Record<ResponderMode, ResponderBrief> = {
       "When outcomes are heavy, remember: faithfulness is not the same as control.",
     ],
     reset: "After the call: hydrate, document truthfully, and release what was never yours to command.",
-    suitedFor: ["EMT", "Paramedic", "ER teams", "Medics"],
+    suitedFor: ["EMTs", "paramedics", "ER teams", "medics"],
   },
   dispatch: {
     label: "Dispatch / comms",
@@ -120,7 +115,7 @@ const responderModes: Record<ResponderMode, ResponderBrief> = {
       "Between calls, let silence return before the next voice arrives.",
     ],
     reset: "After the call: stand if you can, breathe out slowly, and pray for the caller and the units by role if you do not know their names.",
-    suitedFor: ["911", "Dispatch", "Call takers", "Radio operators"],
+    suitedFor: ["911", "dispatch", "call takers", "radio operators"],
   },
   custody: {
     label: "Corrections / custody",
@@ -135,7 +130,7 @@ const responderModes: Record<ResponderMode, ResponderBrief> = {
       "Watch for despair, manipulation, illness, and danger without becoming hard-hearted.",
     ],
     reset: "After the shift: leave the unit at the gate, pray for those still inside, and do one kind thing at home on purpose.",
-    suitedFor: ["Corrections", "Detention", "Jail staff", "Custody teams"],
+    suitedFor: ["corrections", "detention", "jail staff", "custody teams"],
   },
   chaplain: {
     label: "Chaplain / peer support",
@@ -150,9 +145,13 @@ const responderModes: Record<ResponderMode, ResponderBrief> = {
       "After trauma exposure, consult support instead of privately carrying every sorrow.",
     ],
     reset: "After the call: write one boundary, one grief, and one gratitude; place all three before God.",
-    suitedFor: ["Chaplains", "Peer support", "Clergy", "CISM teams"],
+    suitedFor: ["chaplains", "peer support", "clergy", "CISM teams"],
   },
 };
+
+function listOf(items: string[]) {
+  return items.length > 1 ? `${items.slice(0, -1).join(", ")} and ${items[items.length - 1]}` : items.join("");
+}
 
 export function DutyModeCard({ onOpenFieldManual }: { onOpenFieldManual?: () => void }) {
   const [mode, setMode] = useResponderMode();
@@ -242,24 +241,18 @@ export function DutyModeCard({ onOpenFieldManual }: { onOpenFieldManual?: () => 
             <span>{active.reset}</span>
           </p>
 
-          <div className="mt-4 flex flex-wrap gap-2">
-            {active.suitedFor.map((item) => (
-              <Badge key={item} variant="secondary">
-                {item}
-              </Badge>
-            ))}
-          </div>
+          <p className="mt-4 text-sm text-muted-foreground">For {listOf(active.suitedFor)}.</p>
 
           <div className="mt-4 flex flex-wrap gap-2">
             <Button type="button" size="sm" variant="outline" onClick={copyPrayer}>
-              <Radio aria-hidden /> Copy prayer
+              Copy prayer
             </Button>
             <Button type="button" size="sm" variant="outline" onClick={copyBrief}>
-              <Search aria-hidden /> Copy brief
+              Copy brief
             </Button>
             {onOpenFieldManual ? (
               <Button type="button" size="sm" variant="outline" onClick={onOpenFieldManual}>
-                <HeartHandshake aria-hidden /> Life and service guide
+                Life and service guide
               </Button>
             ) : null}
           </div>

@@ -295,7 +295,6 @@ function GroupDetail({ group, onBack }: { group: SavedGroup; onBack: () => void 
             <div className="flex flex-wrap items-center gap-2">
               <Button
                 type="button"
-               
                 disabled={busy || view.youPrayedToday}
                 aria-pressed={view.youPrayedToday}
                 onClick={() => void run(() => markPrayed(group), "Thank you. The group can see you prayed today.")}
@@ -330,7 +329,7 @@ function GroupDetail({ group, onBack }: { group: SavedGroup; onBack: () => void 
           {view.intentions.length ? (
             <ul className="mt-4 grid gap-3">
               {view.intentions.map((item) => (
-                <li key={item.id} className="rounded-lg border border-border/60 bg-background/45 p-4">
+                <li key={item.id} className="rounded-lg border border-border p-4">
                   <p className="scripture-text leading-relaxed">{item.text}</p>
                   <div className="mt-2 flex items-center justify-between gap-2">
                     <span className="text-xs font-semibold text-muted-foreground">

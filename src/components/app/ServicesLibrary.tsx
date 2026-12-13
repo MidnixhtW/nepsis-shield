@@ -133,7 +133,7 @@ function ServiceReader({ service, onBack }: { service: ServiceInfo; onBack: () =
             <label className="grid gap-1 text-xs font-semibold text-muted-foreground">
               Go to
               <select
-                className="h-10 rounded-xl border border-border/60 bg-background px-3 text-sm text-foreground"
+                className="h-11 rounded-md border border-border/60 bg-background px-3 text-sm text-foreground"
                 defaultValue=""
                 onChange={(event) => event.target.value && goTo(event.target.value)}
               >

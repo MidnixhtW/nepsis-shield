@@ -13,7 +13,6 @@ export function ReadHub({
 }: {
   tab: ReadTab;
   onTabChange: (t: ReadTab) => void;
-  onHome?: () => void;
 }) {
   return (
     <div className="grid min-w-0 gap-4 sm:gap-5 lg:gap-6">

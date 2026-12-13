@@ -26,7 +26,7 @@ export function VerseFathers({ book, chapter, verse }: { book?: string; chapter?
         <span className="sr-only"> on {book} {chapter}:{verse}</span>
       </button>
       {open ? (
-        <div id={panelId} className="my-2 grid gap-3 rounded-lg border border-border/60 bg-muted/20 p-4">
+        <div id={panelId} className="my-3 grid gap-3 border-l-2 border-border pl-4">
           {quotes.map((quote, index) => (
             <figure key={index}>
               <figcaption className="font-sans text-sm font-semibold">

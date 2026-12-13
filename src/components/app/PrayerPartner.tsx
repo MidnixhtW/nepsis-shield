@@ -71,7 +71,7 @@ function PartnerRow({ group }: { group: SavedGroup }) {
 
   const friends = view?.prayedToday.filter((name) => name !== group.memberName) ?? [];
   return (
-    <div className="grid gap-3 rounded-lg border border-border/60 p-4">
+    <div className="grid gap-3 rounded-lg border border-border p-4">
       <p className="text-sm font-semibold">{group.name.slice(PARTNER_PREFIX.length)}</p>
       {error ? <p className="text-sm text-muted-foreground">{error}</p> : null}
       {view ? (
@@ -129,7 +129,7 @@ export function PrayerPartner() {
       <button
         type="button"
         onClick={() => setOpen(true)}
-        className="flex min-h-14 w-full items-center gap-3 border-y border-border/80 py-3 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+        className="flex min-h-14 w-full items-center gap-3 border-y border-border py-3 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
       >
         <span className="min-w-0 flex-1">
           <span className="block font-display text-lg">Pray with a friend</span>
@@ -141,7 +141,7 @@ export function PrayerPartner() {
   }
 
   return (
-    <section aria-labelledby="partner-title" className="border-y border-border/80 py-5">
+    <section aria-labelledby="partner-title" className="border-y border-border py-5">
       <h3 id="partner-title" className="font-display text-lg">Pray with a friend</h3>
       <p className="mt-1 text-sm leading-relaxed text-foreground">
         Pray for one friend every day. Each of you taps “I prayed for you”, and the other sees it. First names only, no account.

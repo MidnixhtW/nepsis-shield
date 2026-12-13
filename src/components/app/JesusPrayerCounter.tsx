@@ -78,8 +78,7 @@ export function JesusPrayerCounter() {
   const [heldMarker, setHeldMarker] = useState(0);
   const waiting = markerPause && count > 0 && count % pulseEvery === 0 && heldMarker !== count;
 
-  // The haptics go off inside the tap itself (phones only allow a buzz during a tap): a bump per knot, the firm
-  // double pulse on a marker, and three pulses when today's rule is prayed. Watchfulness mode plays its own.
+  // Haptics fire inside the tap because phones only allow vibration during a gesture. Watchfulness mode has its own.
   const countRef = useRef(count);
   countRef.current = count;
   const buzzFor = useCallback(
@@ -152,11 +151,10 @@ export function JesusPrayerCounter() {
   return (
     <div className="grid gap-4">
       <Card className="py-5">
-        {/* The page's own title is above (Jesus Prayer); here only the rule, then the rope, then the prayer itself. */}
         <div className="flex items-start justify-end gap-3">
           <Dialog open={ruleOpen} onOpenChange={setRuleOpen}>
             <DialogTrigger asChild>
-              <Button variant="outline" size="sm" className="border-border/60">
+              <Button variant="outline" size="sm">
                 <Target className="mr-2 h-4 w-4" /> Rule
               </Button>
             </DialogTrigger>
@@ -176,7 +174,6 @@ export function JesusPrayerCounter() {
                   className="h-11 rounded-lg"
                 />
                 <Button
-                 
                   onClick={() => {
                     const g = Math.max(1, Math.min(10000, Number(goalDraft) || 100));
                     setGoal(g);
@@ -227,7 +224,7 @@ export function JesusPrayerCounter() {
             <Button
               onClick={() => setCount((c) => Math.max(0, c - 1))}
               variant="outline"
-              className="h-12 rounded-lg border-border/60"
+              className="h-12 rounded-lg border-border"
             >
               <Minus className="mr-2 h-4 w-4" /> -1
             </Button>
@@ -244,7 +241,7 @@ export function JesusPrayerCounter() {
             <Button
               type="button"
               variant="outline"
-              className="h-12 border-border/60"
+              className="h-12 border-border"
               onClick={() => setDark(true)}
             >
               <Moon aria-hidden className="mr-2 h-4 w-4" /> Pray in the dark
@@ -268,7 +265,7 @@ export function JesusPrayerCounter() {
                   </DialogDescription>
                 </DialogHeader>
                 <div className="grid">
-                  <div className="flex flex-wrap items-center gap-2 border-b border-border/80 py-4">
+                  <div className="flex flex-wrap items-center gap-2 border-b border-border py-4">
                     <span id="pulse-label" className="text-sm font-semibold">
                       Marker every
                     </span>
@@ -287,14 +284,14 @@ export function JesusPrayerCounter() {
                         <ToggleGroupItem
                           key={option}
                           value={String(option)}
-                          className="h-8 rounded-lg border border-border/60 px-3 text-xs data-[state=on]:border-foreground data-[state=on]:bg-hover"
+                          className="h-8 rounded-lg border border-border px-3 text-xs data-[state=on]:border-foreground data-[state=on]:bg-hover"
                         >
                           {option}
                         </ToggleGroupItem>
                       ))}
                     </ToggleGroup>
                   </div>
-                  <label className="flex items-start justify-between gap-4 border-b border-border/80 py-4">
+                  <label className="flex items-start justify-between gap-4 border-b border-border py-4">
                     <span className="min-w-0">
                       <span className="block text-sm font-semibold">Pause at each marker</span>
                       <span className="mt-1 block text-xs leading-relaxed text-muted-foreground">
@@ -311,7 +308,7 @@ export function JesusPrayerCounter() {
                     />
                   </label>
 
-                  <label className="flex items-start justify-between gap-4 border-b border-border/80 py-4">
+                  <label className="flex items-start justify-between gap-4 border-b border-border py-4">
                     <span className="min-w-0">
                       <span className="block text-sm font-semibold">Click for each knot</span>
                       <span className="mt-1 block text-sm leading-relaxed text-muted-foreground">
@@ -330,7 +327,7 @@ export function JesusPrayerCounter() {
                     />
                   </label>
 
-                  <div className="border-b border-border/80 py-4">
+                  <div className="border-b border-border py-4">
                     <div className="flex items-center justify-between gap-3">
                       <div>
                         <p className="text-sm font-medium">Remember on this device</p>
@@ -349,7 +346,7 @@ export function JesusPrayerCounter() {
                         <Button
                           type="button"
                           variant="outline"
-                          className="border-border/60"
+                          className="border-border"
                           onClick={() => {
                             clearStoredByPrefix("jesus_prayer_count:");
                             removeStoredItem(goalKey());
@@ -367,7 +364,7 @@ export function JesusPrayerCounter() {
                     <Button
                       onClick={() => setCount((c) => Math.max(0, c - 10))}
                       variant="outline"
-                      className="h-12 rounded-lg border-border/60"
+                      className="h-12 rounded-lg border-border"
                     >
                       -10
                     </Button>
@@ -378,7 +375,7 @@ export function JesusPrayerCounter() {
                         setCount((c) => c + 10);
                       }}
                       variant="outline"
-                      className="h-12 rounded-lg border-border/60"
+                      className="h-12 rounded-lg border-border"
                     >
                       +10
                     </Button>

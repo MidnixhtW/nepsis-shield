@@ -19,19 +19,19 @@ export function FeastGreetingCard({ today, calendar }: { today: Date; calendar: 
         return;
       }
       await navigator.clipboard.writeText(text);
-      toast.success("Greeting copied. Paste it anywhere to share.");
+      toast.success("Greeting copied.");
     } catch (error) {
       if ((error as Error)?.name !== "AbortError") toast.error("Couldn't share right now.");
     }
   }
 
   return (
-    <Card className="py-5 text-center" role="region" aria-label="Feast greeting">
-      <p className="text-xs font-semibold text-accent">{greeting.feast}</p>
-      <p className="mt-2 text-3xl font-semibold tracking-tight">{greeting.greeting}</p>
+    <Card className="py-5" role="region" aria-label="Feast greeting">
+      <p className="text-3xl font-semibold tracking-tight">{greeting.greeting}</p>
       <p className="scripture-text mt-1 text-lg text-foreground">{greeting.response}</p>
+      <p className="mt-2 text-sm text-muted-foreground">{greeting.feast}</p>
       <Button type="button" variant="outline" size="sm" className="mt-4" onClick={() => void share()}>
-        <Share2 className="mr-2 h-4 w-4" /> Send the greeting
+        <Share2 className="h-4 w-4" /> Send the greeting
       </Button>
     </Card>
   );

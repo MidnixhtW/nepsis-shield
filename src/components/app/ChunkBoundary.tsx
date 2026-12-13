@@ -1,5 +1,5 @@
 import { Component, type ReactNode } from "react";
-import { WifiOff } from "lucide-react";
+import { Button } from "@/components/ui/button";
 
 type Props = { children: ReactNode; fallback?: ReactNode; resetKey?: string };
 type State = { failed: boolean };
@@ -21,13 +21,16 @@ export class ChunkBoundary extends Component<Props, State> {
     if (!this.state.failed) return this.props.children;
     if (this.props.fallback !== undefined) return this.props.fallback;
     return (
-      <div role="alert" className="mx-auto mt-10 grid max-w-md gap-3 rounded-lg border border-border/70 bg-card p-6 text-center">
-        <WifiOff aria-hidden className="mx-auto h-6 w-6 text-accent" />
+      <div role="alert" className="mt-8 grid max-w-md gap-3">
         <p className="font-serif text-lg font-semibold text-foreground">This screen needs a signal the first time</p>
         <p className="text-sm leading-relaxed text-foreground">Once it opens with a connection, it stays on this phone for offline use. Today is ready now.</p>
-        <div className="flex flex-wrap justify-center gap-2">
-          <button type="button" onClick={() => window.location.reload()} className="min-h-11 rounded-lg bg-primary px-5 text-sm font-semibold text-primary-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">Try again</button>
-          <a href="/today" className="inline-flex min-h-11 items-center rounded-lg border border-border/70 px-5 text-sm font-semibold text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">Go to Today</a>
+        <div className="flex flex-wrap gap-2">
+          <Button type="button" onClick={() => window.location.reload()}>
+            Try again
+          </Button>
+          <Button asChild variant="outline">
+            <a href="/today">Go to Today</a>
+          </Button>
         </div>
       </div>
     );

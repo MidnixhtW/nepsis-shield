@@ -1,7 +1,6 @@
 import { useMemo, useState } from "react";
 import { BookOpen, CheckCircle2, Clock, Compass, Hand, Heart, MoonStar, ShieldAlert } from "lucide-react";
 import { Link } from "react-router";
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
@@ -76,7 +75,6 @@ function readPrefs(): PathPrefs {
 export function PersonalizedPath() {
   const [prefs, setPrefs] = useState(readPrefs);
 
-  const selectedNeed = needs.find((need) => need.id === prefs.need) ?? needs[0];
   const recommendations = useMemo(() => routes[prefs.need], [prefs.need]);
   const minutes = Number(prefs.time);
   const main = recommendations[0];
@@ -89,27 +87,18 @@ export function PersonalizedPath() {
 
   function save() {
     setStoredItem(STORE_KEY, prefs);
-    toast.success("Your path was saved.");
+    toast.success("Path saved.");
   }
 
   return (
     <div className="grid gap-4">
-      <Card className="py-5 sm:py-6">
-        <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
-          <div>
-            <p className="max-w-2xl text-sm leading-relaxed text-foreground">
-              Pick your main need and available time. The app will give you a simple starting path.
-            </p>
-          </div>
-          <Badge variant="secondary" className="w-fit text-xs font-semibold">
-            {selectedNeed.label}, {prefs.time} min
-          </Badge>
-        </div>
-      </Card>
+      <p className="max-w-2xl text-sm leading-relaxed text-foreground">
+        Choose what you need most and how much time you have. The path changes to match.
+      </p>
 
       <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_20rem]">
         <Card className="py-5 sm:py-6">
-          <p className="text-sm font-semibold">What do you need most right now?</p>
+          <p className="text-sm font-semibold">What you need most</p>
           <div className="mt-3 grid gap-2 sm:grid-cols-2">
             {needs.map((need) => {
               const Icon = need.icon;
@@ -118,7 +107,8 @@ export function PersonalizedPath() {
                 <button
                   key={need.id}
                   type="button"
-                  className={active ? "rounded-lg border border-border p-4 text-left shadow-sm" : "rounded-lg border border-border/60 bg-background/50 p-4 text-left hover:border-input"}
+                  aria-pressed={active}
+                  className={active ? "rounded-lg border border-foreground bg-muted p-4 text-left" : "rounded-lg border border-border p-4 text-left hover:border-input"}
                   onClick={() => update({ need: need.id })}
                 >
                   <span className="flex items-center gap-2 text-sm font-semibold">
@@ -132,10 +122,10 @@ export function PersonalizedPath() {
 
           <Separator className="my-5" />
 
-          <p className="text-sm font-semibold">How much time do you realistically have?</p>
+          <p className="text-sm font-semibold">Time you have each day</p>
           <ToggleGroup type="single" value={prefs.time} onValueChange={(v) => v && update({ time: v as TimeChoice })} className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-4">
             {timeChoices.map((choice) => (
-              <ToggleGroupItem key={choice.id} value={choice.id} className="rounded-lg border border-border/60 data-[state=on]:bg-primary data-[state=on]:text-primary-foreground">
+              <ToggleGroupItem key={choice.id} value={choice.id} className="rounded-lg border border-border data-[state=on]:bg-primary data-[state=on]:text-primary-foreground">
                 {choice.label}
               </ToggleGroupItem>
             ))}

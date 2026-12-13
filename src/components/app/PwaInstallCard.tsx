@@ -144,21 +144,20 @@ export function PwaInstallCard() {
               <Download className="mr-2 h-4 w-4" /> {installEvent ? "Install web app" : "Show install steps"}
             </Button>
           )}
-          <Button type="button" variant="outline" className="border-border/60" onClick={refreshOfflineCache}>
+          <Button type="button" variant="outline" className="border-border" onClick={refreshOfflineCache}>
             <RefreshCw className="mr-2 h-4 w-4" /> Check offline
           </Button>
         </div>
-
       </div>
 
       <Separator className="my-4" />
 
       <div className="grid gap-3 text-sm sm:grid-cols-2">
-        <div className="rounded-lg border border-border/60 bg-background/45 p-4">
+        <div className="rounded-lg border border-border p-4">
           <p className="flex items-center gap-2 font-semibold"><Share2 className="h-4 w-4 text-muted-foreground" /> Manual web install</p>
           <p className="mt-1 text-sm leading-relaxed text-foreground">{browserHint}</p>
         </div>
-        <div className="rounded-lg border border-border/60 bg-background/45 p-4">
+        <div className="rounded-lg border border-border p-4">
           <p className="flex items-center gap-2 font-semibold"><ShieldCheck className="h-4 w-4 text-muted-foreground" /> Works offline</p>
           <p className="mt-1 text-sm leading-relaxed text-foreground">
             Install once with signal. After that, prayers and the next two weeks of readings open with no signal at all.

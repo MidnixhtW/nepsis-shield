@@ -8,7 +8,7 @@ import { getTradition, markTraditionChosen, traditionChosen, traditionPatch, TRA
 // "How do you pray?" One answer sets the jurisdiction, the Western Rite switch and the calendar for Melkite and
 // Byzantine Catholic parishes, so labels, fasting wording and church links follow it.
 // Until the person answers, nothing is checked: a Melkite should not open the question with "Orthodox" already chosen.
-// quiet: inside the setup screens, where the check mark is confirmation enough and a toast would cover the Continue button.
+// `quiet` skips the toast in the setup screens, where it would cover the Continue button.
 export function TraditionPicker({ onChosen, quiet = false }: { onChosen?: (tradition: Tradition) => void; quiet?: boolean }) {
   const { settings, updateSettings } = useSettings();
   const current = traditionChosen(settings) ? getTradition(settings) : null;

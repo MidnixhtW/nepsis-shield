@@ -1,16 +1,19 @@
 # Security headers
 
-The app handles private local notes, so every web deployment should apply the same browser security headers. `vercel.json` configures them for Vercel, and `public/_headers` provides the equivalent format for hosts such as Netlify and Cloudflare Pages. Edit `public/_headers` and `vercel.json` together.
-
-Required headers:
+People keep private notes and names in the app, so every web deployment sends the same security headers:
 
 - `Referrer-Policy: no-referrer`
 - `X-Content-Type-Options: nosniff`
 - `X-Frame-Options: DENY`
 - `Cross-Origin-Opener-Policy: same-origin`
 - `Permissions-Policy: camera=(), microphone=(), geolocation=(), interest-cohort=()`
-- `Content-Security-Policy: default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; img-src 'self' data: https://commons.wikimedia.org https://upload.wikimedia.org; connect-src 'self' https://orthocal.info https://bible-api.com https://bolls.life https://api.github.com; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self' data:; upgrade-insecure-requests`
+- A `Content-Security-Policy` that only allows scripts from the site itself and lists each outside host the app
+  fetches from (orthocal.info, bible-api.com, bolls.life, api.github.com and the Ancient Faith radio stream).
 
-GitHub Pages does not support custom response headers. If deploying there, place it behind a provider/CDN that can add these headers, or accept that CSP/frame protection will be weaker on that host.
+`vercel.json` sets them on Vercel. `public/_headers` has the same headers in the format Netlify and Cloudflare Pages
+read. When the app starts fetching from a new host, add it to the CSP in both files.
 
-For Capacitor Android, response headers do not protect the packaged WebView in the same way. Keep avoiding dynamic HTML injection and review Android WebView hardening when changing native configuration.
+GitHub Pages cannot send custom headers, so it would need a CDN in front of it to add them.
+
+The Android app loads its pages from inside the APK, where these headers do not apply. Do not inject HTML at runtime,
+and review the WebView settings when changing the native configuration.

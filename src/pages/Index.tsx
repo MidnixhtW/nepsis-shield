@@ -227,7 +227,7 @@ const Index = () => {
             <PrayerHub key={prayerTab ?? "home"} tab={prayerTab} />
           ) : null}
           {section === "read" ? (
-            <ReadHub tab={readTab} onTabChange={setReadTab} onHome={() => navigateTo({ section: "today" })} />
+            <ReadHub tab={readTab} onTabChange={setReadTab} />
           ) : null}
           {section === "learn" ? (
             <LearnHub key={learnTab ?? "home"} tab={learnTab} />

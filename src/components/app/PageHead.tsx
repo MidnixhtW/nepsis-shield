@@ -1,12 +1,7 @@
 import type { ReactNode } from "react";
 import { cn } from "@/lib/utils";
 
-/**
- * A page opens like a chapter in a service book: the page's name and its few actions on the same line. Size and
- * space carry the title; there is no rule above it.
- * There is deliberately no prop for a label above the title or a line under it. Put facts in the page body,
- * next to what they describe.
- */
+/** The page's name and its few actions on one line. No eyebrow or subtitle: facts belong in the page body. */
 export function PageHead({
   title,
   actions,

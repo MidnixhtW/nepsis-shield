@@ -29,9 +29,7 @@ function clock(seconds: number) {
   return `${m}:${String(s).padStart(2, "0")}`;
 }
 
-// The full-screen player for the daily prayers read aloud (the app's own recordings) and for
-// Ancient Faith Radio, live. Everything it shows comes from the audio itself: the real time, the real text being read,
-// "Connecting" while a station loads, and a plain message when it cannot be reached.
+// Full-screen player for the recorded daily prayers and for Ancient Faith Radio.
 export function MonasticAudioPlayer() {
   const {
     currentTrack,
@@ -132,7 +130,6 @@ export function MonasticAudioPlayer() {
 
   return createPortal(
     <div role="dialog" aria-modal="true" aria-label="Prayers read aloud and radio" className="fixed inset-0 z-[90] overflow-y-auto bg-background text-foreground">
-
       <div className="relative mx-auto flex min-h-dvh max-w-3xl flex-col px-5 py-5 sm:px-8 sm:py-8">
         <div className="flex items-center justify-between gap-3">
           <Button type="button" variant="ghost" size="icon" className="h-11 w-11" onClick={() => setOpen(false)}>
@@ -147,20 +144,16 @@ export function MonasticAudioPlayer() {
         </div>
 
         <div className="flex flex-1 flex-col items-center gap-6 py-6 sm:gap-8">
-          <div className="relative mt-2">
-            <div className="relative grid h-[min(12rem,52vw)] w-[min(12rem,52vw)] place-items-center">
-              <div className="grid h-full w-full place-items-center text-foreground">
-                {live ? <Radio className="h-12 w-12" /> : <BrandMark detail="full" className="h-32 w-32" />}
-              </div>
-            </div>
+          <div className="mt-2 grid h-[min(12rem,52vw)] w-[min(12rem,52vw)] place-items-center text-foreground">
+            {live ? <Radio className="h-12 w-12" /> : <BrandMark detail="full" className="h-32 w-32" />}
           </div>
 
           <section className="w-full min-w-0 text-center">
             <h1 className="mx-auto max-w-xl text-3xl font-semibold tracking-tight sm:text-4xl">{currentTrack.title}</h1>
             <p className="mt-2 text-base text-muted-foreground">{currentTrack.subtitle}</p>
             {live ? (
-              <p className="mt-2 inline-flex items-center gap-2 rounded-lg border border-border px-3 py-1 text-sm font-bold text-foreground">
-                <span aria-hidden className={cn("h-2 w-2 rounded-full bg-primary", isPlaying && !connecting && "motion-safe:animate-pulse")} /> Live
+              <p className="mt-2 inline-flex items-center gap-2 text-sm font-semibold text-foreground">
+                <span aria-hidden className="h-2 w-2 rounded-full bg-primary" /> Live
               </p>
             ) : null}
             {statusLine ? (
@@ -185,7 +178,7 @@ export function MonasticAudioPlayer() {
                   step={1}
                   value={Math.min(position, duration || 0)}
                   onChange={(event) => seek(Number(event.target.value))}
-                  className="h-2 w-full accent-amber-500"
+                  className="h-2 w-full accent-primary"
                 />
                 <div className="flex justify-between text-sm tabular-nums text-muted-foreground">
                   <span>{clock(position)}</span>
@@ -225,7 +218,7 @@ export function MonasticAudioPlayer() {
             </div>
 
             {showMixer ? (
-              <div className="mt-5 rounded-lg bg-background/45 p-4">
+              <div className="mt-5 border-t border-border pt-4">
                 <p className="text-sm text-muted-foreground">A quiet sound under the prayer, made on your phone.</p>
                 <div className="mt-3 grid gap-2 sm:grid-cols-3">
                   {ambientTracks.map((option) => {
@@ -256,7 +249,7 @@ export function MonasticAudioPlayer() {
                     step="0.05"
                     value={ambientVolume}
                     onChange={(event) => setAmbientVolume(Number(event.target.value))}
-                    className="h-2 w-full accent-amber-500"
+                    className="h-2 w-full accent-primary"
                   />
                   <span className="w-12 text-right text-sm tabular-nums text-muted-foreground">{Math.round(ambientVolume * 100)}%</span>
                 </div>
@@ -264,9 +257,9 @@ export function MonasticAudioPlayer() {
             ) : null}
 
             {!live && showText && segment ? (
-              <div className="mt-5 rounded-lg bg-background/45 p-5 text-left">
+              <div className="mt-5 border-t border-border pt-4 text-left">
                 <p className="text-sm font-semibold text-foreground">{segment.title}</p>
-                <div className="scripture-text mt-3 max-h-72 space-y-3 overflow-y-auto text-lg leading-relaxed text-foreground/90">
+                <div className="scripture-text mt-3 max-h-72 space-y-3 overflow-y-auto text-lg leading-relaxed text-foreground">
                   {segment.lines.map((line, index) => (
                     <p key={index}>{line}</p>
                   ))}
@@ -277,7 +270,7 @@ export function MonasticAudioPlayer() {
 
           <section aria-labelledby="sanctuary-choices" className="w-full">
             <h2 id="sanctuary-choices" className="px-1 text-sm font-semibold text-muted-foreground">Listen to</h2>
-            <ul className="mt-2 grid divide-y divide-border/40 overflow-hidden rounded-lg border border-border/60 bg-card/70">
+            <ul className="mt-2 grid divide-y divide-border overflow-hidden rounded-lg border border-border bg-card">
               {tracks.map((track) => {
                 const active = track.id === currentTrack.id;
                 return (
@@ -286,7 +279,7 @@ export function MonasticAudioPlayer() {
                       type="button"
                       aria-current={active ? "true" : undefined}
                       onClick={() => (active ? togglePlay() : playTrack(track))}
-                      className={cn("flex min-h-14 w-full items-center gap-3 px-4 py-2 text-left hover:bg-hover", active && "")}
+                      className="flex min-h-14 w-full items-center gap-3 px-4 py-2 text-left hover:bg-hover"
                     >
                       {track.kind === "radio" ? <Radio aria-hidden className="h-5 w-5 shrink-0 text-accent" /> : <BrandMark detail="seal" className="h-5 w-5 shrink-0 text-accent" />}
                       <span className="min-w-0 flex-1">
@@ -318,7 +311,7 @@ function ToolButton({ active, icon, label, onClick }: { active: boolean; icon: R
       onClick={onClick}
       className={cn(
         "flex min-h-12 items-center justify-center gap-2 rounded-lg border px-2 text-sm font-semibold transition-colors",
-        active ? "border-foreground text-foreground" : "border-border bg-background/35 text-muted-foreground hover:border-input hover:text-foreground",
+        active ? "border-foreground text-foreground" : "border-border text-muted-foreground hover:border-input hover:text-foreground",
       )}
     >
       {icon}

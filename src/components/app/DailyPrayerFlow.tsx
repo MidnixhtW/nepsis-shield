@@ -1,27 +1,13 @@
-import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Link, useSearchParams } from "react-router";
 import * as Dialog from "@radix-ui/react-dialog";
 import { useCurrentDay } from "@/hooks/useCurrentDay";
 import { format } from "date-fns";
-import {
-  Bell,
-  Check,
-  ChevronLeft,
-  ChevronRight,
-  Eye,
-  Maximize2,
-  Moon,
-  MoonStar,
-  RotateCcw,
-  Sun,
-  Sunset,
-  Type,
-  X,
-} from "lucide-react";
+import { Check, ChevronLeft, Maximize2, RotateCcw, X } from "lucide-react";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
+import { Input } from "@/components/ui/input";
 import { Progress } from "@/components/ui/progress";
 import { Switch } from "@/components/ui/switch";
 import { getStoredItem, setStoredItem } from "@/lib/deviceStorage";
@@ -61,22 +47,10 @@ const DEFAULT_READER_PREFS: ReaderPrefs = {
   night: false,
 };
 
-const prayerMeta: Record<PrayerTime, { label: string; icon: ReactNode; hint: string }> = {
-  morning: {
-    label: "Morning",
-    icon: <Sun className="h-4 w-4" />,
-    hint: "Offer the day to God before the noise begins.",
-  },
-  evening: {
-    label: "Evening",
-    icon: <Sunset className="h-4 w-4" />,
-    hint: "Give thanks, examine the day, and ask forgiveness.",
-  },
-  night: {
-    label: "Night",
-    icon: <MoonStar className="h-4 w-4" />,
-    hint: "Commit sleep, body, and soul into God’s hands.",
-  },
+const prayerMeta: Record<PrayerTime, { label: string; hint: string }> = {
+  morning: { label: "Morning", hint: "Offer the day to God before the noise begins." },
+  evening: { label: "Evening", hint: "Give thanks, examine the day, and ask forgiveness." },
+  night: { label: "Night", hint: "Commit sleep, body, and soul into God’s hands." },
 };
 
 // The icon for each hour, the same one its tile shows on Pray, so the session opens on the picture that was tapped.
@@ -130,13 +104,13 @@ function IntentionPicker({
           if (trimmed) setIntention({ label: trimmed });
         }}
       >
-        <input
+        <Input
           value={text}
           onChange={(event) => setText(event.target.value)}
           placeholder="A few words: my exam, a friend who is ill"
           aria-label="Intention for this prayer"
           maxLength={80}
-          className="h-11 min-w-0 flex-1 rounded-xl border border-input bg-background/70 px-3 text-sm"
+          className="h-11 min-w-0 flex-1"
         />
         <Button type="submit" variant="outline" className="h-11" disabled={!text.trim()}>
           Offer
@@ -332,7 +306,7 @@ export function DailyPrayerFlow() {
   // Shorter words in the session footer, where the play button sits between Back and Next.
   const sessionNextLabel = stepIndex >= steps.length - 1 ? "Amen" : stepIndex === 0 ? "Begin" : "Next";
   const nextLabel = stepIndex >= steps.length - 1 ? "Mark complete" : stepIndex === 0 ? "Begin prayer" : "Next";
-  const nextIcon = stepIndex >= steps.length - 1 ? <Check className="ml-2 h-4 w-4" /> : null;
+  const nextIcon = stepIndex >= steps.length - 1 ? <Check className="h-4 w-4" /> : null;
 
   return (
     <div className="grid gap-4">
@@ -345,13 +319,11 @@ export function DailyPrayerFlow() {
               aria-pressed={time === key}
               className={
                 "tap rounded-lg border p-3 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring " +
-                (time === key
-                  ? "border-border"
-                  : "border-border/60 bg-background/50 hover:bg-background/80")
+                (time === key ? "border-foreground bg-hover" : "border-border hover:bg-hover")
               }
               onClick={() => start(key)}
             >
-              {/* Each hour shows its icon, the same picture as its tile on Pray and at the head of the prayer. */}
+              {/* The same picture as the hour's tile on Pray and at the head of the prayer. */}
               <span className="flex items-center gap-3">
                 <img
                   src={tileArt(artFor(key))}
@@ -360,10 +332,7 @@ export function DailyPrayerFlow() {
                   className="h-[72px] w-[54px] shrink-0 icon-panel object-cover object-top"
                 />
                 <span className="min-w-0">
-                  <span className="flex items-center gap-2 font-display text-lg">
-                    <span className="text-muted-foreground">{prayerMeta[key].icon}</span>
-                    {prayerMeta[key].label}
-                  </span>
+                  <span className="block font-display text-lg">{prayerMeta[key].label}</span>
                   <span className="mt-1 block text-sm leading-snug text-muted-foreground">
                     {prayerMeta[key].hint}
                   </span>
@@ -385,72 +354,64 @@ export function DailyPrayerFlow() {
               </span>
             </AccordionTrigger>
             <AccordionContent>
-        <div className="grid gap-4 rounded-lg border border-border/60 bg-background/45 p-4">
-          <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
-            <div>
-              <p className="text-sm font-semibold">Prayer rule length</p>
-              <p className="mt-1 text-sm text-muted-foreground">
-                The Watch rule takes about a minute, St. Seraphim's rule suits shifts and deployments, short for busy days, standard for normal use, or longer when you have room.
-              </p>
-            </div>
-            <SlidingToggle
-              label="Prayer rule length"
-              options={[
-                { id: "watch" as PrayerMode, label: "Watch (1 min)" },
-                { id: "seraphim" as PrayerMode, label: "St. Seraphim" },
-                { id: "short" as PrayerMode, label: "Short" },
-                { id: "standard" as PrayerMode, label: "Standard" },
-                { id: "long" as PrayerMode, label: "Longer" },
-              ]}
-              value={mode}
-              onChange={(value) => {
-                setMode(value);
-                setStepIndex(0);
-              }}
-            />
-          </div>
+              <div className="flex flex-col gap-3 px-1 lg:flex-row lg:items-center lg:justify-between">
+                <div>
+                  <p className="text-sm font-semibold">Prayer rule length</p>
+                  <p className="mt-1 text-sm text-muted-foreground">
+                    The Watch rule takes about a minute. St. Seraphim's rule suits shifts and deployments. Short, Standard and Longer
+                    are for busy days, ordinary days and days with more room.
+                  </p>
+                </div>
+                <SlidingToggle
+                  label="Prayer rule length"
+                  options={[
+                    { id: "watch" as PrayerMode, label: "Watch (1 min)" },
+                    { id: "seraphim" as PrayerMode, label: "St. Seraphim" },
+                    { id: "short" as PrayerMode, label: "Short" },
+                    { id: "standard" as PrayerMode, label: "Standard" },
+                    { id: "long" as PrayerMode, label: "Longer" },
+                  ]}
+                  value={mode}
+                  onChange={(value) => {
+                    setMode(value);
+                    setStepIndex(0);
+                  }}
+                />
+              </div>
 
-          <div className="grid gap-2 sm:grid-cols-3">
-            <label className="flex items-center justify-between gap-3 rounded-lg border border-border/60 bg-muted/20 px-3 py-2">
-
-              <span className="inline-flex items-center gap-2 text-sm font-medium">
-                <Eye className="h-4 w-4 text-muted-foreground" /> Focus
-              </span>
-              <Switch
-                aria-label="Focus prayer reading"
-                checked={readerPrefs.focus}
-                onCheckedChange={(checked) => setReaderPrefs((p) => ({ ...p, focus: checked }))}
-              />
-            </label>
-            <label className="flex items-center justify-between gap-3 rounded-lg border border-border/60 bg-muted/20 px-3 py-2">
-              <span className="inline-flex items-center gap-2 text-sm font-medium">
-                <Type className="h-4 w-4 text-muted-foreground" /> Large text
-              </span>
-              <Switch
-                aria-label="Large prayer text"
-                checked={readerPrefs.largeText}
-                onCheckedChange={(checked) => setReaderPrefs((p) => ({ ...p, largeText: checked }))}
-              />
-            </label>
-            <label className="flex items-center justify-between gap-3 rounded-lg border border-border/60 bg-muted/20 px-3 py-2">
-              <span className="inline-flex items-center gap-2 text-sm font-medium">
-                <Moon className="h-4 w-4 text-muted-foreground" /> Night
-              </span>
-              <Switch
-                aria-label="Night prayer reading"
-                checked={readerPrefs.night}
-                onCheckedChange={(checked) => setReaderPrefs((p) => ({ ...p, night: checked }))}
-              />
-            </label>
-          </div>
-          <label className="mt-2 flex items-center justify-between gap-3 rounded-lg border border-border/60 bg-muted/20 px-3 py-2">
-            <span className="min-w-0">
-              <span className="block text-sm font-medium">Litany of Humility</span>
-              <span className="block text-xs text-muted-foreground">Add it to morning prayers, before the close.</span>
-            </span>
-            <Switch aria-label="Add the Litany of Humility to morning prayers" checked={humility} onCheckedChange={setHumility} />
-          </label>
-        </div>
+              <div className="mt-4 divide-y divide-border border-t border-border">
+                <label className="flex min-h-11 items-center justify-between gap-3 px-1 py-2.5">
+                  <span className="text-sm font-medium">Focus</span>
+                  <Switch
+                    aria-label="Focus prayer reading"
+                    checked={readerPrefs.focus}
+                    onCheckedChange={(checked) => setReaderPrefs((p) => ({ ...p, focus: checked }))}
+                  />
+                </label>
+                <label className="flex min-h-11 items-center justify-between gap-3 px-1 py-2.5">
+                  <span className="text-sm font-medium">Large text</span>
+                  <Switch
+                    aria-label="Large prayer text"
+                    checked={readerPrefs.largeText}
+                    onCheckedChange={(checked) => setReaderPrefs((p) => ({ ...p, largeText: checked }))}
+                  />
+                </label>
+                <label className="flex min-h-11 items-center justify-between gap-3 px-1 py-2.5">
+                  <span className="text-sm font-medium">Night</span>
+                  <Switch
+                    aria-label="Night prayer reading"
+                    checked={readerPrefs.night}
+                    onCheckedChange={(checked) => setReaderPrefs((p) => ({ ...p, night: checked }))}
+                  />
+                </label>
+                <label className="flex min-h-11 items-center justify-between gap-3 px-1 py-2.5">
+                  <span className="min-w-0">
+                    <span className="block text-sm font-medium">Litany of Humility</span>
+                    <span className="block text-xs text-muted-foreground">Add it to morning prayers, before the close.</span>
+                  </span>
+                  <Switch aria-label="Add the Litany of Humility to morning prayers" checked={humility} onCheckedChange={setHumility} />
+                </label>
+              </div>
             </AccordionContent>
           </AccordionItem>
         </Accordion>
@@ -469,16 +430,7 @@ export function DailyPrayerFlow() {
         </Card>
       ) : null}
 
-      <Card
-        className={
-          "py-5 transition-colors " +
-          (readerPrefs.night
-            ? "text-foreground"
-            : readerPrefs.focus
-              ? ""
-              : "")
-        }
-      >
+      <Card className="py-5">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
           <div>
             <h3 ref={headingRef} tabIndex={-1} aria-label={`${done ? "Prayer complete. " : ""}Step ${stepIndex + 1} of ${steps.length}: ${current.title}`} className="mt-1 rounded text-2xl focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2">{current.title}</h3>
@@ -486,12 +438,13 @@ export function DailyPrayerFlow() {
           </div>
           <div className="flex flex-wrap items-center gap-2">
             {done ? (
-              <Badge className="w-fit text-xs font-semibold text-success dark:text-success">
-                <Check className="mr-1 h-3.5 w-3.5" /> Complete
-              </Badge>
+              <span className="inline-flex items-center gap-1 text-sm font-semibold text-success">
+                <Check aria-hidden className="h-4 w-4" />
+                <span>Complete</span>
+              </span>
             ) : null}
-            <Button type="button" variant="outline" size="sm" className="border-border/60" onClick={() => setImmersive(true)}>
-              <Maximize2 className="mr-2 h-4 w-4" /> Full screen
+            <Button type="button" variant="outline" size="sm" onClick={() => setImmersive(true)}>
+              <Maximize2 className="h-4 w-4" /> Full screen
             </Button>
             {LEARN_ID_BY_STEP_TITLE[current.title] ? (
               <Button asChild variant="ghost" size="sm">
@@ -524,17 +477,10 @@ export function DailyPrayerFlow() {
           )}
         </div>
 
-
         <div className="mt-4 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex gap-2">
-            <Button
-              type="button"
-              variant="outline"
-              className="min-h-14 border-border/60"
-              onClick={goBack}
-              disabled={stepIndex === 0}
-            >
-              <ChevronLeft className="mr-2 h-4 w-4" /> Back
+            <Button type="button" variant="outline" className="min-h-14" onClick={goBack} disabled={stepIndex === 0}>
+              <ChevronLeft className="h-4 w-4" /> Back
             </Button>
             <Button type="button" className="h-16 px-6 text-base" onClick={goNext} disabled={nextDisabled}>
               {nextLabel}
@@ -549,27 +495,27 @@ export function DailyPrayerFlow() {
           <Button
             type="button"
             variant="ghost"
-           
             onClick={() => {
               setStepIndex(0);
               setCompleted((prev) => ({ ...prev, [progressKey]: false }));
               clearPrayerResume();
             }}
           >
-            <RotateCcw className="mr-2 h-4 w-4" /> Reset flow
+            <RotateCcw className="h-4 w-4" /> Reset flow
           </Button>
-
         </div>
       </Card>
 
-      <Link
-        to="/settings#prayer-reminders"
-        className="flex items-center gap-3 rounded-lg border border-border/60 bg-card px-4 py-3 text-sm text-muted-foreground hover:bg-hover hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-      >
-        <Bell className="h-4 w-4 shrink-0 text-accent" />
-        <span className="min-w-0 flex-1">Prayer reminders are in Settings.</span>
-        <ChevronRight className="h-4 w-4 shrink-0" />
-      </Link>
+      <p className="text-sm text-muted-foreground">
+        Prayer reminders are in{" "}
+        <Link
+          to="/settings#prayer-reminders"
+          className="text-foreground underline decoration-border underline-offset-[3px] hover:decoration-foreground"
+        >
+          Settings
+        </Link>
+        .
+      </p>
 
       {/* Distraction-free prayer: one step at a time, large text, app menus hidden. */}
       <Dialog.Root
@@ -643,7 +589,7 @@ export function DailyPrayerFlow() {
                 >
                   {ison ? "Chant drone on" : "Chant drone off"}
                 </Button>
-                  <select
+                <select
                   aria-label="Voice reading aloud"
                   value={reader}
                   onChange={(event) => setReader(event.target.value as typeof reader)}
