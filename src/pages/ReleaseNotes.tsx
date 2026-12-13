@@ -22,7 +22,7 @@ export default function ReleaseNotes() {
         }
       />
 
-      <div className="premium-card-stack">
+      <div className="grid gap-4">
 
         {RELEASE_NOTES.map((release) => (
           <Card key={release.version} className="rounded-3xl border-border/60 bg-card p-5 shadow-sm">

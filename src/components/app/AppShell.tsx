@@ -98,7 +98,7 @@ export function AppShell({
   );
 
   return (
-    <div className="youth-app-shell relative min-h-dvh min-w-0 bg-background text-foreground">
+    <div className="app-shell relative min-h-dvh min-w-0 bg-background text-foreground">
       {/* Safari does not move focus to the target of an in-page link, so focus main ourselves. */}
       <a
         href="#main-content"

@@ -232,7 +232,7 @@ export default function FieldManual() {
         teams and chaplains.
       </p>
 
-      <div className="premium-card-stack">
+      <div className="grid gap-4">
         {/* Search first: someone under pressure should reach their card in two taps, not by scrolling. */}
         <Card className="ornate-card p-4 sm:p-5">
           <label htmlFor="manual-search" className="text-base font-semibold">What do you need right now?</label>

@@ -20,10 +20,10 @@ export function ReadHub({
       <LauncherIntro title={t("read.title")} />
 
       <Tabs value={tab} onValueChange={(value) => onTabChange(value as ReadTab)}>
-        <TabsList className="premium-tabs w-full">
-          <TabsTrigger value="daily" className="premium-tab flex-1">Daily</TabsTrigger>
-          <TabsTrigger value="bible" className="premium-tab flex-1">Bible</TabsTrigger>
-          <TabsTrigger value="plans" className="premium-tab flex-1">Plans</TabsTrigger>
+        <TabsList className="w-full">
+          <TabsTrigger value="daily" className="flex-1">Daily</TabsTrigger>
+          <TabsTrigger value="bible" className="flex-1">Bible</TabsTrigger>
+          <TabsTrigger value="plans" className="flex-1">Plans</TabsTrigger>
         </TabsList>
         <TabsContent value="daily" className="mt-4 sm:mt-5"><DailyReadings /></TabsContent>
         <TabsContent value="bible" className="mt-4 sm:mt-5"><OrthodoxBible /></TabsContent>

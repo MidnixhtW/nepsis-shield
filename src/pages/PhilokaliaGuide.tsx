@@ -387,11 +387,11 @@ export default function PhilokaliaGuide() {
       <div className="grid min-w-0 gap-4 lg:grid-cols-[minmax(0,1.45fr)_minmax(18rem,0.55fr)]">
 
           <Tabs defaultValue="ask" className="min-w-0 w-full">
-            <TabsList className="premium-tabs w-full">
-              <TabsTrigger value="ask" className="premium-tab flex-1">Ask</TabsTrigger>
-              <TabsTrigger value="patrons" className="premium-tab flex-1">Patrons</TabsTrigger>
-              <TabsTrigger value="sources" className="premium-tab flex-1">Sources</TabsTrigger>
-              <TabsTrigger value="rule" className="premium-tab flex-1">Rule</TabsTrigger>
+            <TabsList className="w-full">
+              <TabsTrigger value="ask" className="flex-1">Ask</TabsTrigger>
+              <TabsTrigger value="patrons" className="flex-1">Patrons</TabsTrigger>
+              <TabsTrigger value="sources" className="flex-1">Sources</TabsTrigger>
+              <TabsTrigger value="rule" className="flex-1">Rule</TabsTrigger>
             </TabsList>
 
             <TabsContent value="ask" className="mt-4 min-w-0">

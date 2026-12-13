@@ -136,7 +136,7 @@ export default function Settings() {
         actions={<Button asChild variant="outline" size="sm"><Link to="/today">Back to app</Link></Button>}
       />
 
-      <div className="premium-card-stack mt-5 lg:grid-cols-2">
+      <div className="grid gap-4 mt-5 lg:grid-cols-2">
 
         <PrayerReminders />
         <OtherReminders />

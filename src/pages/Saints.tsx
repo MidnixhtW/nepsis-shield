@@ -68,7 +68,7 @@ export default function Saints() {
         }
       />
 
-      <div className="premium-card-stack">
+      <div className="grid gap-4">
         <DailyContentStatus date={today} data={q.data} failed={q.isError} refreshing={q.isFetching} onRetry={retry} />
 
         <Card className="rounded-2xl border-primary/15 bg-card/90 p-4 shadow-sm sm:p-5">
