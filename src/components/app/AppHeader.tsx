@@ -193,7 +193,7 @@ function HelpNowButton() {
         {/* The card below shows the same heading, so the panel title is for screen readers only. */}
         <SheetHeader className="sr-only">
           <SheetTitle>Need help now?</SheetTitle>
-          <SheetDescription>Choose what is happening. One small step, then the next.</SheetDescription>
+          <SheetDescription>Choose what is happening, then take one small step at a time.</SheetDescription>
         </SheetHeader>
         <div className={css.helpBody}>
           <NeedHelpNow

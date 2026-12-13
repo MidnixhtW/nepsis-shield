@@ -615,7 +615,7 @@ export function PrayerBook({ showRule = true }: { showRule?: boolean }) {
 
                 <div className={css.panel}>
                   <p className={css.panelText}>
-                    For your patron saint, you can also use the “To one's Patron Saint” prayer in the Morning section and simply say the saint's name.
+                    For your patron saint, you can also use the “To one's Patron Saint” prayer in the Morning section and say the saint's name.
                   </p>
                 </div>
               </div>

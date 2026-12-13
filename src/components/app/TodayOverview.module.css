@@ -25,7 +25,7 @@
 @media (min-width: 64rem) {
   .columns {
     grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
-    gap: 3.5rem;
+    gap: var(--space-6);
   }
 
 }

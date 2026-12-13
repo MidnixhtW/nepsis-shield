@@ -16,7 +16,7 @@ export const RELEASE_NOTES: ReleaseNote[] = [
   {
     version: "1.4",
     date: "November 24, 2026",
-    title: "Reminders that reach you",
+    title: "Reminders as notifications",
     changes: [
       "Prayer reminders now arrive as real notifications in the browser and the web app too, not only in the Android app. On iPhone, add the app to your Home Screen first.",
       "When a new version is ready, the app tells you and offers a refresh, so you never pray with an old copy.",

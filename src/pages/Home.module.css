@@ -160,10 +160,8 @@
   margin-top: var(--space-6);
   border-top: var(--hairline);
   padding-top: var(--space-4);
-  text-align: center;
   font-size: var(--text-xs);
   line-height: 1.15rem;
-  letter-spacing: 0.08em;
 }
 
 @media (min-width: 40rem) {

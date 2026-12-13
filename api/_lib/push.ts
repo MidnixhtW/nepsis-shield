@@ -13,9 +13,9 @@ export const REMINDER_KEYS = ["morning", "evening", "night", "scroll", "angelus"
 export type ReminderKey = (typeof REMINDER_KEYS)[number];
 
 export const REMINDER_TEXT: Record<ReminderKey, { title: string; body: string; url: string }> = {
-  morning: { title: "Morning Prayer", body: "Offer the day to God before the noise begins.", url: "/pray?tab=daily&begin=morning" },
-  evening: { title: "Evening Prayer", body: "Give thanks and look back on the day.", url: "/pray?tab=daily&begin=evening" },
-  night: { title: "Night Prayer", body: "Into Thy hands, O Lord.", url: "/pray?tab=daily&begin=night" },
+  morning: { title: "Morning prayer", body: "Offer the day to God before the noise begins.", url: "/pray?tab=daily&begin=morning" },
+  evening: { title: "Evening prayer", body: "Give thanks and look back on the day.", url: "/pray?tab=daily&begin=evening" },
+  night: { title: "Night prayer", body: "Into Thy hands, O Lord.", url: "/pray?tab=daily&begin=night" },
   scroll: { title: "Before you scroll", body: "One minute of prayer first. Then the phone can wait.", url: "/pray?tab=daily&begin=night" },
   angelus: { title: "The Angelus", body: "The Angel of the Lord declared unto Mary.", url: "/pray?tab=rosary" },
 };

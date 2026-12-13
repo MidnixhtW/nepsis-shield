@@ -24,7 +24,7 @@ const liturgyFlow = [
   },
   {
     title: "Epistle and Gospel",
-    cue: "Scripture is proclaimed liturgically, not as private study only.",
+    cue: "The Epistle and Gospel are read aloud to the whole gathered Church.",
     response: "Stand for the Gospel. Listen for one command of Christ to carry into the week.",
   },
   {

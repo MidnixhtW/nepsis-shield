@@ -46,7 +46,7 @@ export const QA_ITEMS: QA[] = [
     a: [
       "The Liturgy is a single, unified act of the Church, not separate 'pieces' to drop into.",
       "Arriving early and staying through the dismissal trains attention, keeps the service from becoming a private 'drive-through,' and helps the community pray as one Body.",
-      "If you're building consistency: aim for the whole service, even when you can't receive Communion.",
+      "Aim to stay for the whole service, even when you can't receive Communion.",
     ].join("\n\n"),
     sourceLabel: "OCA: Participation in the entire Divine Liturgy (Q&A)",
     sourceUrl:
@@ -81,7 +81,7 @@ export const QA_ITEMS: QA[] = [
     a: [
       "Orthodox Christians speak of 'mysteries' (sacraments) as the Church's life in Christ, God's grace working through visible actions.",
       "The OCA's Q&A gives an overview that includes Baptism and Chrismation (entry into the Church), Eucharist (center), Confession (healing), Marriage and Priesthood (service), and Holy Unction (healing).",
-      "A helpful way to use this app: keep the daily rhythm of prayer and Scripture, so Sunday worship and the sacraments carry into the rest of the week.",
+      "Keeping a daily rhythm of prayer and Scripture helps Sunday worship and the sacraments carry into the rest of the week.",
     ].join("\n\n"),
     sourceLabel: "OCA: The Sacraments (Q&A)",
     sourceUrl: "https://www.oca.org/questions/sevensacraments/the-sacraments",
@@ -123,7 +123,7 @@ export const QA_ITEMS: QA[] = [
     q: "How often should I receive Holy Communion?",
     a: [
       "There isn't a single number for everyone. The OCA Q&A addresses frequency together with preparation (prayer, fasting, repentance, confession) and the guidance of your priest.",
-      "A good 'app rule' is: focus on preparing well and participating fully. Frequency follows with pastoral direction.",
+      "Focus on preparing well and taking part fully, and let your priest guide how often.",
     ].join("\n\n"),
     sourceLabel: "OCA: Frequency of Communion (Q&A)",
     sourceUrl: "https://www.oca.org/questions/divineliturgy/frequency-of-communion",
@@ -144,7 +144,7 @@ export const QA_ITEMS: QA[] = [
     q: "Do I need 'proof of confession'?",
     a: [
       "The OCA Q&A addresses 'proof of confession' in the context of pastoral care and the relationship between a father-confessor and a parish priest.",
-      "In general, don't treat confession as a bureaucratic transaction; treat it as a healing practice under guidance.",
+      "Confession is a healing practice under a priest's guidance, so there is no paperwork to chase.",
     ].join("\n\n"),
     sourceLabel: "OCA: Proof of Confession (Q&A)",
     sourceUrl: "https://www.oca.org/questions/sacramentconfession/proof-of-confession",
@@ -154,7 +154,7 @@ export const QA_ITEMS: QA[] = [
     q: "How are baptismal names chosen?",
     a: [
       "The OCA Q&A explains the practice of choosing baptismal (Christian) names, commonly connected to saints and the Church's calendar.",
-      "A practical approach: choose a name you can pray with, a saint you can learn from and ask for intercession.",
+      "Choose the name of a saint you can pray to, learn from and ask for intercession.",
     ].join("\n\n"),
     sourceLabel: "OCA: Baptismal Names (Q&A)",
     sourceUrl: "https://www.oca.org/questions/sevensacraments/baptismal-names",
@@ -210,7 +210,7 @@ export const QA_ITEMS: QA[] = [
     q: "How does the OCA describe the Theotokos (Mary)?",
     a: [
       "The OCA provides multiple Q&As and articles on the Theotokos.",
-      "A useful way to keep things clear: Orthodox honor (veneration) is distinct from worship, and devotion to the Theotokos always leads us to Christ.",
+      "Orthodox honor (veneration) is distinct from worship, and devotion to the Theotokos always leads us to Christ.",
     ].join("\n\n"),
     sourceLabel: "OCA: Sinlessness of Mary (Q&A)",
     sourceUrl: "https://www.oca.org/questions/saints/sinlessness-of-mary",
@@ -279,7 +279,7 @@ export const QA_ITEMS: QA[] = [
     q: "How should Orthodox Christians read the Bible?",
     a: [
       "The OCA describes the Bible as 'the book of the Church', received, read, and interpreted within the Church's worship and teaching.",
-      "A good habit is to start with the daily readings and the Gospels, and to ask your priest when you're stuck.",
+      "Start with the daily readings and the Gospels, and ask your priest when you're stuck.",
     ].join("\n\n"),
     sourceLabel: "OCA: Bible (Q&A)",
     sourceUrl: "https://www.oca.org/questions/scripture/bible",
@@ -300,7 +300,7 @@ export const QA_ITEMS: QA[] = [
     q: "What is the Orthodox canon of Scripture?",
     a: [
       "The OCA Q&A discusses the canon of Scripture and the Orthodox Old Testament canon (including books sometimes called 'Apocrypha' or 'Deuterocanonical').",
-      "If you want a practical habit: focus on the daily lections and Psalms, then deepen with guidance.",
+      "In daily life, keep to the appointed readings and the Psalms, and go further with your priest's guidance.",
     ].join("\n\n"),
     sourceLabel: "OCA: Canon of Scripture (Q&A)",
     sourceUrl: "https://www.oca.org/questions/scripture/canon-of-scripture",
@@ -324,9 +324,9 @@ export const QA_ITEMS: QA[] = [
     q: "What does the OCA say about tithing?",
     a: [
       "The OCA Q&A discusses tithing and stewardship in a pastoral way.",
-      "The goal is not guilt. It's offering first-fruits to support the Church's worship, mission, and care for people.",
+      "Giving is an offering of first-fruits for the Church's worship, mission and care for people, and guilt has no part in it.",
 
-      "A simple practice: choose a percentage you can keep consistently, then grow in generosity over time.",
+      "Choose a percentage you can keep, and grow in generosity over time.",
     ].join("\n\n"),
     sourceLabel: "OCA: Tithing (Q&A)",
     sourceUrl: "https://www.oca.org/questions/parishlife/tithing",
@@ -336,7 +336,7 @@ export const QA_ITEMS: QA[] = [
     q: "Why don't Orthodox churches use musical instruments in worship?",
     a: [
       "The OCA Q&A explains the Orthodox tradition of worshiping with the human voice (chant/singing) rather than instruments.",
-      "The point is not 'music is bad,' but that Orthodox liturgy developed as a sung prayer of the gathered Church.",
+      "Orthodox liturgy developed as the sung prayer of the gathered Church, with no judgment on instrumental music as such.",
     ].join("\n\n"),
     sourceLabel: "OCA: Musical Instruments (Q&A)",
     sourceUrl: "https://www.oca.org/questions/parishlife/musical-instruments",
@@ -346,7 +346,7 @@ export const QA_ITEMS: QA[] = [
     q: "Why do some parishes use 'thee/thou' language?",
     a: [
       "The OCA Q&A discusses why certain English translations use 'thee/thou' for God and notes that different translations are used across parishes.",
-      "A healthy approach: don't fight a culture war over language. Learn to pray with the text your parish uses.",
+      "Learn to pray with the text your parish uses rather than arguing over the language.",
 
     ].join("\n\n"),
     sourceLabel: "OCA: Archaic English (Q&A)",
@@ -357,7 +357,7 @@ export const QA_ITEMS: QA[] = [
     q: "Why beeswax candles?",
     a: [
       "The OCA Q&A explains that beeswax is traditional and practical (cleaner burning, less odor/soot), while also noting there isn't a strict canonical requirement for '100% white beeswax.'",
-      "In practice: follow your parish's candle practice and focus on prayer, not policing materials.",
+      "Follow your parish's candle practice and keep your attention on prayer.",
     ].join("\n\n"),
     sourceLabel: "OCA: Beeswax Candles (Q&A)",
     sourceUrl: "https://www.oca.org/questions/parishlife/beeswax-candles",
@@ -367,7 +367,7 @@ export const QA_ITEMS: QA[] = [
     q: "How do I balance 'service' with prayer?",
     a: [
       "The OCA Q&A addresses the temptation to replace prayer with busyness.",
-      "A rule of thumb: prayer is not 'less productive service'. It's the root of all Christian service.",
+      "Prayer is the root of all Christian service, never a less useful kind of it.",
 
       "If your church work makes you resentful or dry, simplify and return to prayer.",
     ].join("\n\n"),
@@ -382,7 +382,7 @@ export const QA_ITEMS: QA[] = [
     a: [
       "The iconostasis is the screen of icons that both reveals and protects the holy altar, teaching the faith visually.",
       "The Royal Doors (Holy Doors) mark the central entrance; practices about when they are opened/closed can vary by tradition.",
-      "If you're new: don't stress the details. Learn the meaning and follow your parish's practice.",
+      "If you're new, leave the details for later. Learn the meaning and follow your parish's practice.",
 
     ].join("\n\n"),
     sourceLabel: "OCA: Royal Doors (Q&A)",
@@ -392,7 +392,7 @@ export const QA_ITEMS: QA[] = [
     category: "Liturgical arts",
     q: "How does architecture express Orthodox theology?",
     a: [
-      "The OCA Q&A explains how church architecture is not decorative. It's theological.",
+      "The OCA Q&A explains how church architecture expresses theology.",
 
       "Items like the sanctuary, iconostasis, and arrangement of icons exist to form prayer and proclaim the Kingdom.",
     ].join("\n\n"),
@@ -428,7 +428,7 @@ export const QA_ITEMS: QA[] = [
     a: [
       "Pascha is the Feast of Feasts: the celebration of Christ's Resurrection.",
       "The OCA addresses questions about the word 'Easter' and reminds readers to focus on the Christian meaning of the feast.",
-      "A practical habit: treat Great Lent, Holy Week and Pascha as one season.",
+      "Treat Great Lent, Holy Week and Pascha as one season.",
     ].join("\n\n"),
     sourceLabel: "OCA: Is 'Easter' a pagan feast? (Q&A)",
     sourceUrl: "https://www.oca.org/questions/liturgicalyear/is-easter-a-pagan-feast",
@@ -458,7 +458,7 @@ export const QA_ITEMS: QA[] = [
     q: "What are some Holy Friday customs about the tomb/shroud?",
     a: [
       "The OCA Q&A discusses customs of Great and Holy Friday.",
-      "If you're new: follow the parish, learn slowly, and keep the focus on repentance and love.",
+      "If you're new, follow the parish, learn slowly, and keep the focus on repentance and love.",
     ].join("\n\n"),
     sourceLabel: "OCA: Customs of Great and Holy Friday (Q&A)",
     sourceUrl: "https://www.oca.org/questions/liturgicalyear/customs-of-great-and-holy-friday",
@@ -471,7 +471,7 @@ export const QA_ITEMS: QA[] = [
     audience: "orthodox",
     a: [
       "The OCA Q&A 'The Original Christian Church' addresses the question historically and ecclesiologically.",
-      "A helpful framing: Orthodoxy understands itself as the continuation of the one, apostolic Church from Pentecost, faithful to apostolic teaching and worship.",
+      "Orthodoxy understands itself as the continuation of the one, apostolic Church from Pentecost, faithful to apostolic teaching and worship.",
       "Use this kind of reading for humility and clarity, not for triumphalism.",
     ].join("\n\n"),
     sourceLabel: "OCA: The Original Christian Church (Q&A)",
@@ -530,7 +530,7 @@ export const QA_ITEMS: QA[] = [
     category: "Other Christians",
     q: "Orthodox worship vs. contemporary worship. What's the difference?",
     a: [
-      "This can be a charged topic. A simple starting point is this: Orthodox worship is received, not invented.",
+      "This can be a charged topic. Start from this: Orthodox worship is received from the Church, not invented.",
       "We pray with the Church across time, centered on Scripture, the sacraments, and the life of the parish.",
       "If you're visiting for the first time, come in peace. Stand where you can, follow along as you are able, and ask questions after.",
     ].join("\n\n"),
@@ -543,7 +543,7 @@ export const QA_ITEMS: QA[] = [
     audience: "orthodox",
     a: [
       "The OCA Q&A 'Credibility of the Orthodox Church' addresses historical and spiritual questions from someone coming from an evangelical background.",
-      "It's helpful if you're sorting out whether Orthodoxy is 'just another denomination' or the continuation of apostolic Christianity.",
+      "Read it if you're working out whether Orthodoxy is 'just another denomination' or the continuation of apostolic Christianity.",
     ].join("\n\n"),
     sourceLabel: "OCA: Credibility of the Orthodox Church (Q&A)",
     sourceUrl:
@@ -554,7 +554,7 @@ export const QA_ITEMS: QA[] = [
     q: "Are Orthodox Christians 'Bible-believing'?",
     a: [
       "The OCA Q&A answers this by explaining that Orthodoxy affirms Holy Scripture fully.",
-      "The key distinction is that Scripture is received and interpreted within the Church's life and Holy Tradition, not in isolation.",
+      "The difference is that Scripture is received and interpreted within the Church's life and Holy Tradition, not in isolation.",
     ].join("\n\n"),
     sourceLabel: "OCA: Are Orthodox Christians 'Bible believing'? (Q&A)",
     sourceUrl:
@@ -567,7 +567,7 @@ export const QA_ITEMS: QA[] = [
     q: "How does someone become a priest?",
     a: [
       "The OCA provides practical guidance on discernment, parish involvement, mentoring, and seminary.",
-      "The point is not a 'career track,' but a tested vocation under the Church's blessing.",
+      "It is a vocation tested under the Church's blessing, not a career track.",
     ].join("\n\n"),
     sourceLabel: "OCA: Procedure to Become a Priest (Q&A)",
     sourceUrl:
@@ -589,7 +589,7 @@ export const QA_ITEMS: QA[] = [
     q: "Where can I browse more on priesthood and monastic life?",
     a: [
       "The OCA has a Priesthood / Monasticism Q&A index.",
-      "Use it to explore questions about vocation, ordination, and monastic life.",
+      "Use it for questions about vocation, ordination, and monastic life.",
     ].join("\n\n"),
     sourceLabel: "OCA: Priesthood / Monasticism (Q&A index)",
     sourceUrl: "https://www.oca.org/questions/priesthoodmonasticism",

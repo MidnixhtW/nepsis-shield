@@ -39,7 +39,7 @@ const prayerLabels: Record<PrayerTime, string> = {
 };
 
 const prayerHints: Partial<Record<PrayerTime, string>> = {
-  scroll: "At the time you usually pick up your phone at night: one minute of prayer first.",
+  scroll: "One minute of prayer at the time you usually pick up your phone at night.",
   angelus: "Traditionally at noon (also 6am and 6pm): The Angel of the Lord declared unto Mary.",
 };
 

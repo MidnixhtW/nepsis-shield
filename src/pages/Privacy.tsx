@@ -318,7 +318,7 @@ export default function Privacy() {
     setRollbackSnapshot(snapshot);
     setLastImportMeta({ at: Date.now(), sourceName: file.name });
 
-    toast.success("Import complete. Refresh to see updates.");
+    toast.success("Backup imported. Reload the page to see it.");
   }
 
   function rollbackLastImport() {
@@ -393,7 +393,7 @@ export default function Privacy() {
             <section>
               <h3 className={css.detailTitle}>Prayer groups and prayer partners, only if you use them</h3>
               <p className={css.detailText}>
-                A prayer group (a prayer partner is simply a group of two) keeps these on our server: the group's name, the prayer requests you add, who marked prayer each day, and the first name you choose, shown with those. Anyone with the group's link can join and read it, so share the link only with people you trust. Requests are deleted after 30 days, daily prayer marks after 3 days, and a group left unused for 90 days is deleted. The group's creator can close it, which deletes everything in it at once. There are no accounts, and no email or phone number is ever asked for.
+                A prayer group (a prayer partner is a group of two) keeps these on our server: the group's name, the prayer requests you add, who marked prayer each day, and the first name you choose, shown with those. Anyone with the group's link can join and read it, so share the link only with people you trust. Requests are deleted after 30 days, daily prayer marks after 3 days, and a group left unused for 90 days is deleted. The group's creator can close it, which deletes everything in it at once. There are no accounts, and no email or phone number is ever asked for.
               </p>
             </section>
 

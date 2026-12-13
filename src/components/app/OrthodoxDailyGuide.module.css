@@ -41,20 +41,15 @@
 
 .rhythm {
   display: grid;
-  gap: var(--space-3);
 }
 
-@media (min-width: 40rem) {
-  .rhythm {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
+/* Four ruled rows, not four boxes: the times of day read down the page like a rule of prayer. */
 .moment {
-  border: var(--hairline);
-  border-radius: var(--radius);
-  background-color: hsl(var(--muted) / 0.2);
-  padding: var(--space-4);
+  padding-block: var(--space-3);
+}
+
+.moment + .moment {
+  border-top: var(--hairline);
 }
 
 .momentTitle {
@@ -70,23 +65,32 @@
   line-height: 1.4rem;
 }
 
+@media (min-width: 40rem) {
+  .moment {
+    display: grid;
+    grid-template-columns: 8rem minmax(0, 1fr);
+    gap: var(--space-4);
+    align-items: baseline;
+  }
+
+  .momentText {
+    margin-top: 0;
+  }
+}
+
 .topics {
   width: 100%;
 }
 
 .topic {
-  border-style: none;
+  border-bottom: var(--hairline);
 }
 
 .catechism {
-  margin-top: var(--space-3);
+  border-bottom-width: 0;
 }
 
 .topicTrigger {
-  border: var(--hairline);
-  border-radius: var(--radius);
-  background-color: hsl(var(--muted) / 0.2);
-  padding-inline: var(--space-4);
   text-align: left;
   text-decoration-line: none;
 }
@@ -98,10 +102,7 @@
 .topicBody {
   display: grid;
   gap: var(--space-3);
-  border: var(--hairline);
-  border-radius: var(--radius);
-  background-color: hsl(var(--background));
-  padding: var(--space-4);
+  padding-bottom: var(--space-2);
 }
 
 .muted {

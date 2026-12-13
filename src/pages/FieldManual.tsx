@@ -91,7 +91,7 @@ export default function FieldManual() {
         {shownEntries.length ? (
           <Card className={css.card}>
             <h2 className={css.cardTitle}>Situations</h2>
-            <p className={css.cardLead}>Open the one you are in. A prayer, then what to do.</p>
+            <p className={css.cardLead}>Open the one you are in for a prayer and what to do next.</p>
             <Accordion type="single" collapsible className={css.accordion} defaultValue={q && shownEntries.length === 1 ? shownEntries[0].id : openEntry} key={`entries-${q}-${open}`}>
               {shownEntries.map((entry) => (
                 <AccordionItem key={entry.id} value={entry.id} id={`manual-${entry.id}`}>
@@ -124,7 +124,7 @@ export default function FieldManual() {
         {shownRoles.length ? (
           <Card className={css.card}>
             <h2 className={css.cardTitle}>Briefs by role</h2>
-            <p className={css.cardLead}>Daily, before a shift, or after a call. Yours is open.</p>
+            <p className={css.cardLead}>For daily use, before a shift or after a call. Your role is open.</p>
             <Accordion type="single" collapsible className={css.accordion} defaultValue={q && shownRoles.length === 1 ? shownRoles[0].mode : (openRole ?? mode)} key={`roles-${q}-${open}`}>
               {shownRoles.map((section) => {
                 const copy = `${section.title}\n${section.focus}\n\nPrayer:\n${section.prayer}\n\nChecklist:\n${section.checklist.map((item, i) => `${i + 1}. ${item}`).join("\n")}`;

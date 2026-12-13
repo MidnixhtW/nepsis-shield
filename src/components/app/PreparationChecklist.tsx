@@ -17,11 +17,11 @@ function storageKey(weekKey: string) {
 const TTL_MS = 1000 * 60 * 60 * 24 * 14; // keep 2 weeks
 
 const ITEMS: Array<{ id: string; label: string }> = [
-  { id: "prayer", label: "Daily prayer (short, honest, attentive)" },
-  { id: "fasting", label: "Fasting as able (with humility, without comparison)" },
-  { id: "mercy", label: "Concrete act of mercy (time, attention, or giving)" },
-  { id: "forgiveness", label: "Reconcile/forgive where possible (no grudges)" },
-  { id: "confession", label: "Confession (as needed, with pastoral guidance)" },
+  { id: "prayer", label: "Daily prayer, short and attentive" },
+  { id: "fasting", label: "Fasting as you are able, without comparing" },
+  { id: "mercy", label: "One act of mercy: time, attention or money" },
+  { id: "forgiveness", label: "Forgive and make peace where you can" },
+  { id: "confession", label: "Confession, as your priest advises" },
 ];
 
 export function PreparationChecklist() {

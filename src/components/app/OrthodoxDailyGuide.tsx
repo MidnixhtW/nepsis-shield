@@ -26,7 +26,7 @@ const TOPICS: Topic[] = [
   {
     key: "prayer",
     title: "Prayer (rule)",
-    description: "Short, regular, and attentive. Then grow with guidance.",
+    description: "Keep it short and regular, and grow in it with your priest's guidance.",
 
     bullets: [
       "Choose a small daily rule you can keep (morning + evening).",
@@ -54,7 +54,7 @@ const TOPICS: Topic[] = [
     title: "Almsgiving",
     description: "Keep mercy concrete: time, attention, money, forgiveness.",
     bullets: [
-      "Give quietly; don't curate an image of generosity.",
+      "Give quietly, without making a show of it.",
       "Make a small habit you can keep weekly.",
     ],
     sourceLabel: "OCA: Almsgiving",
@@ -86,7 +86,7 @@ const TOPICS: Topic[] = [
   {
     key: "confession",
     title: "Confession",
-    description: "Sacramental healing: repentance spoken honestly before God.",
+    description: "Repentance spoken aloud before God, with the priest as witness.",
     bullets: [
       "Be concrete, humble, and brief. Avoid self-justification.",
 
@@ -108,7 +108,7 @@ export function OrthodoxDailyGuide() {
           <div>
             <h2 className={css.title}>Daily {church} life</h2>
             <p className={css.lead}>
-              A simple daily rhythm, drawn from the OCA.
+              A short daily rule, drawn from the OCA.
             </p>
           </div>
         </div>
@@ -122,7 +122,7 @@ export function OrthodoxDailyGuide() {
           </div>
           <div className={css.moment}>
             <h3 className={css.momentTitle}>Day</h3>
-            <p className={css.momentText}>Keep attention: “Lord Jesus Christ, Son of God, have mercy on me, a sinner,” small mercy.</p>
+            <p className={css.momentText}>Return to the Jesus Prayer, “Lord Jesus Christ, Son of God, have mercy on me, a sinner,” and show small mercies.</p>
           </div>
           <div className={css.moment}>
             <h3 className={css.momentTitle}>Meals</h3>
@@ -130,7 +130,7 @@ export function OrthodoxDailyGuide() {
           </div>
           <div className={css.moment}>
             <h3 className={css.momentTitle}>Evening</h3>
-            <p className={css.momentText}>Thank God, repent simply, forgive.</p>
+            <p className={css.momentText}>Thank God, ask forgiveness for the day, and forgive others.</p>
           </div>
         </div>
       </Card>
@@ -139,9 +139,6 @@ export function OrthodoxDailyGuide() {
         <div className={css.header}>
           <div>
             <h3 className={css.sectionTitle}>Topics</h3>
-            <p className={css.lead}>
-              Open a section to read it.
-            </p>
           </div>
         </div>
 

@@ -29,7 +29,7 @@ export function WeekDots() {
       <p className={css.note}>
         {weekActiveDays === 0
           ? "Each day you pray here, a dot fills in. There is nothing to keep up; begin again whenever you return."
-          : "Glory to God for every day you prayed. If you missed one, simply begin again."}
+          : "Glory to God for every day you prayed. If you missed one, begin again."}
       </p>
     </Card>
   );

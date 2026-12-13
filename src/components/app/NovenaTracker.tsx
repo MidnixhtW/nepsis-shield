@@ -66,7 +66,7 @@ export function NovenaTracker() {
         <p className={css.noteText}>
           <span className={css.noteName}>A novena</span> is nine days of prayer for one intention, a
           Western custom after the nine days the apostles prayed before Pentecost. Pray any prayer you choose: a saint&rsquo;s
-          troparion, an akathist, the Rosary. Missed a day? It just waits for you. Kept only on this device.
+          troparion, an akathist, the Rosary. If you miss a day, the count waits for the next day you pray. Kept only on this device.
         </p>
       </Card>
 

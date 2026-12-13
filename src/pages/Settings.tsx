@@ -80,13 +80,13 @@ export default function Settings() {
   function saveCalendarMode(value: string) {
     if (!isCalendarMode(value)) return;
     updateSettings({ calendarMode: value });
-    toast("Calendar updated", { description: "Daily guidance will use your selected calendar." });
+    toast("Calendar updated", { description: "Today and the readings now follow this calendar." });
   }
 
   function saveJurisdiction(value: string) {
     if (!isJurisdiction(value)) return;
     updateSettings({ jurisdiction: value });
-    toast("Jurisdiction updated", { description: "Source links and parish suggestions were adjusted." });
+    toast("Jurisdiction updated", { description: "Church links and parish finders now follow it." });
   }
 
   function saveLanguage(value: string) {
@@ -238,7 +238,7 @@ export default function Settings() {
               <li className={cn(css.toggleRow, css.toggleListItem)}>
                 <div>
                   <Label htmlFor="reduce-motion" className={css.optionLabel}>Reduce motion</Label>
-                  <p className={css.note}>Minimizes animations and transitions.</p>
+                  <p className={css.note}>Turns off animations.</p>
                 </div>
                 <Switch id="reduce-motion" checked={settings.accessibility.reduceMotion} onCheckedChange={(checked) => updateSettings({ accessibility: { reduceMotion: checked } })} />
               </li>

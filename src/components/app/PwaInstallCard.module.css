@@ -19,12 +19,11 @@
   letter-spacing: -0.025em;
 }
 
-.badges {
-  margin-top: var(--space-2);
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--space-2);
+.status {
+  margin-top: var(--space-1);
+  font-size: var(--text-xs);
+  line-height: var(--leading-snug);
+  color: hsl(var(--muted-foreground));
 }
 
 .intro {

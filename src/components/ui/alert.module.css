@@ -16,7 +16,7 @@
 }
 
 .alert > svg ~ * {
-  padding-left: 1.75rem;
+  padding-left: calc(1rem + var(--space-3));
 }
 
 .title {

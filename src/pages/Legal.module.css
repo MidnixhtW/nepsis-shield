@@ -76,7 +76,6 @@
   font-size: var(--text-base);
   line-height: 1.65rem;
   font-weight: 600;
-  letter-spacing: -0.025em;
   color: hsl(var(--foreground));
 }
 

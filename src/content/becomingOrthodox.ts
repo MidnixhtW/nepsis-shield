@@ -36,7 +36,7 @@ export const JOURNEY_STAGES: JourneyStage[] = [
     short: "Going to a service",
     about: "The best way to learn Orthodoxy is to stand in it. Saturday evening Vespers is shorter and quieter; Sunday Divine Liturgy is the main service.",
     expect: [
-      "Arrive a few minutes early. Many people light a candle and kiss an icon as they come in. You are free to just watch.",
+      "Arrive a few minutes early. Many people light a candle and kiss an icon as they come in. You are free to watch.",
       "Most Orthodox stand for much of the service. Sit whenever you need to; nobody minds.",
       "Dress modestly, as for something important. In some parishes women cover their heads; follow what you see, and no one will turn you away.",
       "Only Orthodox Christians who have prepared receive Holy Communion. At the end, many parishes offer blessed bread (antidoron) that visitors may take; ask someone nearby.",

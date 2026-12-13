@@ -315,7 +315,7 @@ function greatLentDay(index: number, civil: Date, calendar: ChurchCalendar): Jou
     33: {
       title: "Saturday of the Akathist",
       theme: "The Church sings the Akathist to the Mother of God, giving thanks for her protection.",
-      practice: "Pray a few stanzas of the Akathist, or simply ask the Theotokos for her prayers.",
+      practice: "Pray a few stanzas of the Akathist, or ask the Theotokos for her prayers.",
       prayer: THEOTOKOS,
       link: AKATHIST,
     },
@@ -566,7 +566,7 @@ function dormitionDay(index: number): JourneyDay {
   return {
     title: `Dormition Fast, day ${index + 1}`,
     theme: "Through these two weeks, many parishes pray the Paraklesis, the Small or Great Supplicatory Canon to the Theotokos, on most evenings.",
-    practice: "Pray the Paraklesis tonight, or a few of its verses, or simply ask the Mother of God to pray for you.",
+    practice: "Pray the Paraklesis tonight, or a few of its verses, or ask the Mother of God to pray for you.",
     prayer: THEOTOKOS,
   };
 }

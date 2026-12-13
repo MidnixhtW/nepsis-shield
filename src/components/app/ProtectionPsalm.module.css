@@ -13,7 +13,7 @@
 .verses {
   display: grid;
   gap: var(--space-2);
-  font-size: 1.05rem;
+  font-size: var(--text-base);
 }
 
 .verse {
