@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Pause, Play } from "@/components/icons";
 import { playbackProgress, useReadAloud } from "@/lib/readAloud";
-import { cn } from "@/lib/utils";
+import { classes } from "@/lib/classes";
 import css from "./AudioRing.module.css";
 
 const STROKE = 3;
@@ -38,13 +38,13 @@ export function AudioRing({ on, onToggle, className, large = false }: { on: bool
       aria-pressed={on}
       aria-label={on ? "Stop reading" : "Read aloud"}
       onClick={onToggle}
-      className={cn(
+      className={classes(
         css.ring,
         large ? css.ringLarge : css.ringSmall,
         className,
       )}
     >
-      <svg aria-hidden width={SIZE} height={SIZE} className={cn(css.dial, on && !measured && css.dialTurning)}>
+      <svg aria-hidden width={SIZE} height={SIZE} className={classes(css.dial, on && !measured && css.dialTurning)}>
         <circle cx={SIZE / 2} cy={SIZE / 2} r={RADIUS} fill="none" strokeWidth={STROKE} className={large ? css.trackLarge : css.trackSmall} />
         {on ? (
           <circle
@@ -56,11 +56,11 @@ export function AudioRing({ on, onToggle, className, large = false }: { on: bool
             strokeLinecap="round"
             strokeDasharray={CIRCUMFERENCE}
             strokeDashoffset={dash}
-            className={cn(large ? css.progressLarge : css.progressSmall, css.progress)}
+            className={classes(large ? css.progressLarge : css.progressSmall, css.progress)}
           />
         ) : null}
       </svg>
-      {on ? <Pause className={large ? css.iconLarge : css.iconSmall} /> : <Play className={large ? cn(css.playLarge, css.iconLarge) : cn(css.playSmall, css.iconSmall)} />}
+      {on ? <Pause className={large ? css.iconLarge : css.iconSmall} /> : <Play className={large ? classes(css.playLarge, css.iconLarge) : classes(css.playSmall, css.iconSmall)} />}
     </button>
   );
 }

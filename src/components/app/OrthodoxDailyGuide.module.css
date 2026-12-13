@@ -32,7 +32,7 @@
   margin-top: var(--space-1);
   font-size: var(--text-sm);
   line-height: 1.4rem;
-  color: hsl(var(--muted-foreground));
+  color: hsl(var(--ink-soft));
 }
 
 .separator {
@@ -56,7 +56,7 @@
   font-size: var(--text-base);
   line-height: 1.65rem;
   font-weight: 600;
-  color: hsl(var(--foreground));
+  color: hsl(var(--ink));
 }
 
 .momentText {
@@ -108,7 +108,7 @@
 .muted {
   font-size: var(--text-sm);
   line-height: 1.4rem;
-  color: hsl(var(--muted-foreground));
+  color: hsl(var(--ink-soft));
 }
 
 .bullets {
@@ -121,7 +121,7 @@
 }
 
 .outline {
-  border-color: hsl(var(--border));
+  border-color: hsl(var(--rule));
 }
 
 .linkIcon {

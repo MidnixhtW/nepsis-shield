@@ -2,7 +2,7 @@ import * as React from "react";
 import * as DialogPrimitive from "@radix-ui/react-dialog";
 import { Close } from "@/components/icons";
 
-import { cn } from "@/lib/utils";
+import { classes } from "@/lib/classes";
 import css from "./dialog.module.css";
 
 const Dialog = DialogPrimitive.Root;
@@ -17,7 +17,7 @@ const DialogOverlay = React.forwardRef<
 >(({ className, ...props }, ref) => (
   <DialogPrimitive.Overlay
     ref={ref}
-    className={cn(css.overlay, className)}
+    className={classes(css.overlay, className)}
     {...props}
   />
 ));
@@ -31,7 +31,7 @@ const DialogContent = React.forwardRef<
     <DialogOverlay />
     <DialogPrimitive.Content
       ref={ref}
-      className={cn(css.content, className)}
+      className={classes(css.content, className)}
       {...props}
     >
       <span aria-hidden className={css.grabber} />
@@ -50,7 +50,7 @@ const DialogHeader = ({
   ...props
 }: React.HTMLAttributes<HTMLDivElement>) => (
   <div
-    className={cn(css.header, className)}
+    className={classes(css.header, className)}
     {...props}
   />
 );
@@ -62,7 +62,7 @@ const DialogTitle = React.forwardRef<
 >(({ className, ...props }, ref) => (
   <DialogPrimitive.Title
     ref={ref}
-    className={cn(css.title, className)}
+    className={classes(css.title, className)}
     {...props}
   />
 ));
@@ -74,7 +74,7 @@ const DialogDescription = React.forwardRef<
 >(({ className, ...props }, ref) => (
   <DialogPrimitive.Description
     ref={ref}
-    className={cn(css.description, className)}
+    className={classes(css.description, className)}
     {...props}
   />
 ));

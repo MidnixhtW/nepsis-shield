@@ -20,7 +20,7 @@ import { PassphraseMeter } from "@/components/app/PassphraseMeter";
 import { PageContainer } from "@/components/app/PageContainer";
 import { PageHead } from "@/components/app/PageHead";
 import { isStrongPassphrase, strongPassphraseMessage } from "@/lib/passphraseStrength";
-import { cn } from "@/lib/utils";
+import { classes } from "@/lib/classes";
 import css from "./Privacy.module.css";
 
 function safeKeys(): string[] {
@@ -413,13 +413,12 @@ export default function Privacy() {
 
             <p>
               Requests are sent with <span className={css.strong}>no-referrer</span>, and copies are kept on this device so the same thing is not asked twice. The full details are in the{" "}
-              <Link to="/privacy-policy" className={css.link}>Privacy Policy</Link> and{" "}
-              <Link to="/cookies" className={css.link}>Cookie Policy</Link>.
+              <Link to="/privacy-policy" className={css.link}>Privacy Policy</Link>.
             </p>
           </div>
         </Card>
 
-        <Card id="backup" className={cn(css.card, css.anchored)}>
+        <Card id="backup" className={classes(css.card, css.anchored)}>
           <h2 className={css.cardTitle}>Encrypted backup</h2>
           <p className={css.text}>
             A backup file of your journal notes, confession preparation (checks and notes), the Jesus Prayer counter, prayer rule
@@ -476,7 +475,7 @@ export default function Privacy() {
                 />
                 <PassphraseMeter passphrase={importPass} compact />
                 <div className={css.importActions}>
-                  <Button asChild variant="outline" className={cn(css.control, css.softBorder)}>
+                  <Button asChild variant="outline" className={classes(css.control, css.softBorder)}>
                     <label className={css.fileLabel}>
                       <input
                         type="file"
@@ -495,7 +494,7 @@ export default function Privacy() {
                       <Button
                         type="button"
                         variant="outline"
-                        className={cn(css.control, css.softBorder)}
+                        className={classes(css.control, css.softBorder)}
                         onClick={rollbackLastImport}
                       >
                         Undo last import

@@ -100,7 +100,7 @@
   white-space: nowrap;
   font-size: var(--text-sm);
   line-height: 1.4rem;
-  color: hsl(var(--muted-foreground));
+  color: hsl(var(--ink-soft));
 }
 
 /* Keeps the label clear of the star that sits over the row's end. */
@@ -113,7 +113,7 @@
   width: 1rem;
   height: 1rem;
   flex-shrink: 0;
-  color: hsl(var(--muted-foreground));
+  color: hsl(var(--ink-soft));
 }
 
 .trailing {
@@ -127,7 +127,7 @@
   padding-block: var(--space-3);
   font-size: var(--text-sm);
   line-height: var(--leading-body);
-  color: hsl(var(--foreground));
+  color: hsl(var(--ink));
 }
 
 .versionRow {
@@ -138,5 +138,5 @@
   font-size: var(--text-xs);
   line-height: 1.15rem;
   font-weight: 500;
-  color: hsl(var(--muted-foreground));
+  color: hsl(var(--ink-soft));
 }

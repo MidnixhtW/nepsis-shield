@@ -18,7 +18,8 @@ test("the patron saint is greeted on the name day", async ({ page }) => {
   await page.clock.setFixedTime(new Date(2026, 11, 6, 9, 0)); // December 6, 2026
   await page.goto("/settings");
   await page.getByLabel("Saint", { exact: true }).fill("St. Nicholas");
-  await page.getByLabel("Feast month").selectOption("12");
+  await page.getByLabel("Feast month").click();
+  await page.getByRole("option", { name: "December" }).click();
   await page.getByLabel("Day", { exact: true }).fill("6");
   await page.getByRole("button", { name: "Save", exact: true }).click();
   await page.goto("/today");
@@ -49,7 +50,8 @@ test("a busy day shows two occasions and folds the rest", async ({ page }) => {
   await page.getByRole("button", { name: "Add", exact: true }).last().click();
   await page.goto("/settings");
   await page.getByLabel("Saint", { exact: true }).fill("St. Anastasia");
-  await page.getByLabel("Feast month").selectOption("12");
+  await page.getByLabel("Feast month").click();
+  await page.getByRole("option", { name: "December" }).click();
   await page.getByLabel("Day", { exact: true }).fill("25");
   await page.getByRole("button", { name: "Save", exact: true }).click();
 

@@ -13,7 +13,7 @@
   margin-top: var(--space-2);
   font-size: var(--text-sm);
   line-height: var(--leading-body);
-  color: hsl(var(--foreground));
+  color: hsl(var(--ink));
 }
 
 .list {
@@ -22,7 +22,7 @@
 }
 
 .list > * + * {
-  border-top: 1px solid hsl(var(--border) / 0.6);
+  border-top: 1px solid hsl(var(--rule) / 0.6);
 }
 
 .link {
@@ -59,12 +59,12 @@
   display: block;
   font-size: var(--text-xs);
   line-height: 1.15rem;
-  color: hsl(var(--muted-foreground));
+  color: hsl(var(--ink-soft));
 }
 
 .chevron {
   width: 1rem;
   height: 1rem;
   flex-shrink: 0;
-  color: hsl(var(--muted-foreground));
+  color: hsl(var(--ink-soft));
 }

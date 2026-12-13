@@ -57,7 +57,7 @@
 .left {
   font-size: var(--text-sm);
   line-height: 1.4rem;
-  color: hsl(var(--muted-foreground));
+  color: hsl(var(--ink-soft));
 }
 
 .pair {
@@ -71,28 +71,28 @@
 }
 
 .outlined {
-  border-color: hsl(var(--border));
+  border-color: hsl(var(--rule));
   border-radius: var(--radius);
 }
 
 .add {
-  background-color: hsl(var(--primary));
-  color: hsl(var(--primary-foreground));
+  background-color: hsl(var(--action));
+  color: hsl(var(--on-action));
 }
 
 @media (hover: hover) {
   .add:hover {
-    background-color: hsl(var(--primary) / 0.9);
+    background-color: hsl(var(--action) / 0.9);
   }
 }
 
 .quiet {
-  color: hsl(var(--muted-foreground));
+  color: hsl(var(--ink-soft));
 }
 
 @media (hover: hover) {
   .quiet:hover {
-    color: hsl(var(--foreground));
+    color: hsl(var(--ink));
   }
 }
 
@@ -146,7 +146,7 @@
 }
 
 .pulse[data-state="on"] {
-  border-color: hsl(var(--foreground));
+  border-color: hsl(var(--ink));
   background-color: hsl(var(--hover));
 }
 
@@ -165,7 +165,7 @@
   display: block;
   margin-top: var(--space-1);
   line-height: var(--leading-body);
-  color: hsl(var(--muted-foreground));
+  color: hsl(var(--ink-soft));
 }
 
 .settingHelpSmall {
@@ -192,7 +192,7 @@
 .rememberNote {
   font-size: var(--text-sm);
   line-height: 1.4rem;
-  color: hsl(var(--muted-foreground));
+  color: hsl(var(--ink-soft));
 }
 
 .clear {
@@ -214,14 +214,14 @@
   min-height: var(--tap);
   font-size: var(--text-sm);
   line-height: 1.4rem;
-  color: hsl(var(--foreground));
+  color: hsl(var(--ink));
   text-decoration: underline;
-  text-decoration-color: hsl(var(--border));
+  text-decoration-color: hsl(var(--rule));
   text-underline-offset: 3px;
 }
 
 @media (hover: hover) {
   .link:hover {
-    text-decoration-color: hsl(var(--foreground));
+    text-decoration-color: hsl(var(--ink));
   }
 }

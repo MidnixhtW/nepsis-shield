@@ -1,7 +1,7 @@
 import * as React from "react";
 import * as ProgressPrimitive from "@radix-ui/react-progress";
 
-import { cn } from "@/lib/utils";
+import { classes } from "@/lib/classes";
 import css from "./progress.module.css";
 
 const Progress = React.forwardRef<
@@ -11,7 +11,7 @@ const Progress = React.forwardRef<
   <ProgressPrimitive.Root
     ref={ref}
     value={value}
-    className={cn(css.track, className)}
+    className={classes(css.track, className)}
     {...props}
   >
     <ProgressPrimitive.Indicator

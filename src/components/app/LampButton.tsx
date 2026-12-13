@@ -1,7 +1,7 @@
 import { VigilLampIcon } from "@/components/app/OrthodoxMotifs";
 import { toggleLamp } from "@/lib/vigilLamps";
 import { softHaptic } from "@/lib/haptics";
-import { cn } from "@/lib/utils";
+import { classes } from "@/lib/classes";
 import css from "./LampButton.module.css";
 
 // The lamp beside a name. Lit, it glows gold with a slow flicker (still for reduced motion); unlit, it is a quiet outline.
@@ -16,13 +16,13 @@ export function LampButton({ id, name, lit, className }: { id: string; name: str
         if (!lit) softHaptic();
         toggleLamp(id);
       }}
-      className={cn(
+      className={classes(
         css.lamp,
         !lit && css.unlit,
         className,
       )}
     >
-      <VigilLampIcon aria-hidden className={cn(css.icon, lit && "lamp-lit")} />
+      <VigilLampIcon aria-hidden className={classes(css.icon, lit && "lamp-lit")} />
     </button>
   );
 }

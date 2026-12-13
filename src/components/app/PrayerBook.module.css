@@ -26,7 +26,7 @@
 }
 
 .tinted {
-  background-color: hsl(var(--muted) / 0.2);
+  background-color: hsl(var(--wash) / 0.2);
 }
 
 .panelHeader {
@@ -40,14 +40,14 @@
   font-size: var(--text-base);
   line-height: 1.65rem;
   font-weight: 600;
-  color: hsl(var(--foreground));
+  color: hsl(var(--ink));
 }
 
 .panelText {
   margin-top: var(--space-2);
   font-size: var(--text-sm);
   line-height: var(--leading-body);
-  color: hsl(var(--foreground));
+  color: hsl(var(--ink));
 }
 
 /* Pulled into the panel's padding so the 44px target does not make the header taller. */
@@ -56,7 +56,7 @@
   margin-right: calc(-1 * var(--space-2));
   height: var(--tap);
   padding-inline: var(--space-3);
-  color: hsl(var(--muted-foreground));
+  color: hsl(var(--ink-soft));
 }
 
 .listenLabel {
@@ -89,7 +89,7 @@
   margin-top: var(--space-1);
   font-size: var(--text-sm);
   line-height: var(--leading-body);
-  color: hsl(var(--foreground));
+  color: hsl(var(--ink));
 }
 
 .linkRow {
@@ -124,14 +124,14 @@
   margin-top: 2px;
   font-size: var(--text-sm);
   line-height: 1.4rem;
-  color: hsl(var(--muted-foreground));
+  color: hsl(var(--ink-soft));
 }
 
 .linkIcon {
   width: 1rem;
   height: 1rem;
   flex-shrink: 0;
-  color: hsl(var(--muted-foreground));
+  color: hsl(var(--ink-soft));
 }
 
 .forNowTitle {
@@ -145,7 +145,7 @@
   margin-top: var(--space-2);
   font-size: var(--text-base);
   line-height: var(--leading-body);
-  color: hsl(var(--foreground) / 0.85);
+  color: hsl(var(--ink) / 0.85);
 }
 
 .header {
@@ -166,7 +166,7 @@
   margin-top: var(--space-1);
   font-size: var(--text-sm);
   line-height: 1.4rem;
-  color: hsl(var(--muted-foreground));
+  color: hsl(var(--ink-soft));
 }
 
 .separator {
@@ -180,7 +180,7 @@
 }
 
 .outlined {
-  border-color: hsl(var(--border));
+  border-color: hsl(var(--rule));
 }
 
 .accordion {
@@ -213,7 +213,7 @@
 .intro {
   font-size: var(--text-sm);
   line-height: var(--leading-body);
-  color: hsl(var(--foreground));
+  color: hsl(var(--ink));
 }
 
 .devotionLink {
@@ -255,7 +255,7 @@
   font-size: var(--text-sm);
   line-height: 1.4rem;
   font-weight: 500;
-  color: hsl(var(--foreground));
+  color: hsl(var(--ink));
 }
 
 .filters {
@@ -277,7 +277,7 @@
 }
 
 .filter[data-state="on"] {
-  border-color: hsl(var(--foreground));
+  border-color: hsl(var(--ink));
   background-color: hsl(var(--hover));
 }
 
@@ -285,7 +285,7 @@
   margin-top: var(--space-2);
   font-size: var(--text-sm);
   line-height: 1.4rem;
-  color: hsl(var(--muted-foreground));
+  color: hsl(var(--ink-soft));
 }
 
 .saints {
@@ -320,7 +320,7 @@
   margin-top: 2px;
   font-size: var(--text-sm);
   line-height: 1.4rem;
-  color: hsl(var(--muted-foreground));
+  color: hsl(var(--ink-soft));
 }
 
 .troparion {

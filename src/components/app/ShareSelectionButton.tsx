@@ -36,9 +36,9 @@ export function ShareSelectionButton({
     try {
       const clipped = text.length > MAX ? `${text.slice(0, MAX).replace(/\s+\S*$/, "")}…` : text;
       const result = await shareCard({ context, text: clipped, attribution }, "verse.png");
-      if (result === "saved") toast.success("Image saved. Send it to a friend or post it.");
+      if (result === "saved") toast.success("Image saved.");
     } catch (error) {
-      if ((error as Error)?.name !== "AbortError") toast.error("Couldn't make the image. Please try again.");
+      if ((error as Error)?.name !== "AbortError") toast.error("Couldn't make the image on this phone.");
     } finally {
       setBusy(false);
     }

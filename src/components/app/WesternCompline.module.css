@@ -20,7 +20,7 @@
   flex: 1 1 0%;
   font-size: var(--text-sm);
   line-height: var(--leading-body);
-  color: hsl(var(--muted-foreground));
+  color: hsl(var(--ink-soft));
 }
 
 .progress {
@@ -62,7 +62,7 @@
   margin-top: var(--space-1);
   font-size: var(--text-sm);
   line-height: 1.4rem;
-  color: hsl(var(--muted-foreground));
+  color: hsl(var(--ink-soft));
 }
 
 .count {

@@ -54,10 +54,10 @@ export function GroundResetPanel({ onExit, inDialog = false }: { onExit: () => v
     <div className={css.panel}>
       <Title className={css.title}>{current.title}</Title>
       <p className={css.step}>
-        60-second reset, step {stepIndex + 1} of {steps.length}
+        Step {stepIndex + 1} of {steps.length}
       </p>
       <Description className={css.safety}>
-        If you are in immediate danger, follow emergency procedures first. This reset is for regaining calm when you are safe enough to pause.
+        If you are in immediate danger, follow emergency procedures first. These steps are for when you are safe enough to pause.
       </Description>
 
       <div className={css.body}>
@@ -66,7 +66,7 @@ export function GroundResetPanel({ onExit, inDialog = false }: { onExit: () => v
       </div>
       <CrisisResources />
 
-      <div role="group" className={css.steps} aria-label="Four reset steps">
+      <div role="group" className={css.steps} aria-label="Four steps">
         {steps.map((step, index) => (
           <button
             key={step.title}
@@ -82,7 +82,7 @@ export function GroundResetPanel({ onExit, inDialog = false }: { onExit: () => v
 
       <div className={css.actions}>
         <Button type="button" variant="outline" onClick={onExit}>
-          Exit reset
+          Stop
         </Button>
         <div className={css.actionsEnd}>
           <Button type="button" variant="outline" onClick={() => setStepIndex(0)}>

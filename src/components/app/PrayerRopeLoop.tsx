@@ -1,5 +1,5 @@
 import { useMemo } from "react";
-import { cn } from "@/lib/utils";
+import { classes } from "@/lib/classes";
 import { ILLUSTRATION, LIT_KNOT } from "@/lib/illustrations";
 import { alongCurve } from "@/lib/curvePlace";
 import css from "./PrayerRopeLoop.module.css";
@@ -87,7 +87,7 @@ export function PrayerRopeLoop({
       type="button"
       onClick={onTap}
       aria-label={`Prayer rope. Count a prayer. ${count} of ${goal} today.`}
-      className={cn(
+      className={classes(
         css.rope,
         className,
       )}
@@ -131,9 +131,9 @@ export function PrayerRopeLoop({
 
       <span className={css.readout}>
         <span className={css.count}>{count}</span>
-        <span className={cn(css.line, css.goal)}>of {goal}</span>
+        <span className={classes(css.line, css.goal)}>of {goal}</span>
         {rounds && !reached ? (
-          <span className={cn(css.line, css.round)}>
+          <span className={classes(css.line, css.round)}>
             Round {round} of {rounds}, knot {onRope + 1}
           </span>
         ) : null}

@@ -11,14 +11,14 @@
   margin-top: var(--space-1);
   font-size: var(--text-sm);
   line-height: 1.4rem;
-  color: hsl(var(--muted-foreground));
+  color: hsl(var(--ink-soft));
 }
 
 .safety {
   margin-top: var(--space-4);
   font-size: var(--text-sm);
   line-height: var(--leading-body);
-  color: hsl(var(--foreground));
+  color: hsl(var(--ink));
 }
 
 .body {
@@ -44,7 +44,7 @@
   text-align: left;
   font-size: var(--text-sm);
   line-height: 1.4rem;
-  color: hsl(var(--muted-foreground));
+  color: hsl(var(--ink-soft));
 }
 
 @media (hover: hover) {
@@ -54,9 +54,9 @@
 }
 
 .stepButton[aria-current="step"] {
-  border-color: hsl(var(--foreground));
+  border-color: hsl(var(--ink));
   background: hsl(var(--hover));
-  color: hsl(var(--foreground));
+  color: hsl(var(--ink));
 }
 
 .actions {

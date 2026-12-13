@@ -15,7 +15,7 @@ import { useAudio } from "@/components/app/AudioProvider";
 import { useSettings } from "@/hooks/useSettings";
 import { getSanctuaryTrack } from "@/lib/audioTracks";
 import { buildOcaDailyUrl } from "@/lib/orthocal";
-import { cn } from "@/lib/utils";
+import { classes } from "@/lib/classes";
 import css from "./HymnsAndPropers.module.css";
 import { ExternalLink } from "@/components/icons";
 
@@ -90,7 +90,7 @@ export function HymnsAndPropers() {
             <Button
               asChild
               variant="outline"
-              className={cn("btn-wrap", css.linkButton)}
+              className={classes("btn-wrap", css.linkButton)}
             >
               <a
                 href="https://www.oca.org/saints/troparia"
@@ -104,7 +104,7 @@ export function HymnsAndPropers() {
             <Button
               type="button"
               variant="outline"
-              className={cn("btn-wrap", css.linkButton, css.radioButton)}
+              className={classes("btn-wrap", css.linkButton, css.radioButton)}
               onClick={() => playTrack(getSanctuaryTrack("afr-music"))}
             >
               Play live chant radio

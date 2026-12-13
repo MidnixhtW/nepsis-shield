@@ -4,7 +4,7 @@ import { Card } from "@/components/ui/card";
 import { LampButton } from "@/components/app/LampButton";
 import { COMMEMORATIONS_CHANGED_EVENT, getCommemorations, type Commemorations } from "@/lib/commemorations";
 import { useLitLamps } from "@/lib/vigilLamps";
-import { cn } from "@/lib/utils";
+import { classes } from "@/lib/classes";
 import css from "./TodayLamps.module.css";
 
 const SHOWN = 6;
@@ -38,7 +38,7 @@ export function TodayLamps() {
         {names.slice(0, SHOWN).map((entry) => (
           <li key={entry.id} className={css.name}>
             <LampButton id={entry.id} name={entry.name} lit={lit.has(entry.id)} />
-            <span className={cn("scripture-text", css.nameText)}>{entry.name}</span>
+            <span className={classes("scripture-text", css.nameText)}>{entry.name}</span>
           </li>
         ))}
       </ul>

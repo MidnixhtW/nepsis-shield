@@ -36,19 +36,19 @@
   margin-top: var(--space-1);
   font-size: var(--text-sm);
   line-height: 1.4rem;
-  color: hsl(var(--muted-foreground));
+  color: hsl(var(--ink-soft));
 }
 
 .muted {
   font-size: var(--text-sm);
   line-height: 1.4rem;
-  color: hsl(var(--muted-foreground));
+  color: hsl(var(--ink-soft));
 }
 
 .error {
   font-size: var(--text-sm);
   line-height: 1.4rem;
-  color: hsl(var(--destructive));
+  color: hsl(var(--danger));
 }
 
 .separator {
@@ -84,14 +84,14 @@
   font-size: var(--text-xs);
   line-height: 1.15rem;
   font-weight: 600;
-  color: hsl(var(--muted-foreground));
+  color: hsl(var(--ink-soft));
 }
 
 .fieldLabel {
   font-size: var(--text-sm);
   line-height: 1.4rem;
   font-weight: 500;
-  color: hsl(var(--foreground));
+  color: hsl(var(--ink));
 }
 
 .actions {
@@ -121,7 +121,7 @@
 
 .option[data-state="on"],
 .widthOption[data-state="on"] {
-  border-color: hsl(var(--foreground));
+  border-color: hsl(var(--ink));
   background: hsl(var(--hover));
 }
 
@@ -131,17 +131,17 @@
 }
 
 .outline {
-  border-color: hsl(var(--border));
+  border-color: hsl(var(--rule));
 }
 
 .linkButton {
   height: 2.5rem;
-  border-color: hsl(var(--border));
+  border-color: hsl(var(--rule));
 }
 
 .toolButton {
   height: var(--tap);
-  border-color: hsl(var(--border));
+  border-color: hsl(var(--rule));
 }
 
 .trailingIcon {
@@ -164,13 +164,13 @@
   font-size: var(--text-base);
   line-height: 1.65rem;
   font-weight: 600;
-  color: hsl(var(--foreground));
+  color: hsl(var(--ink));
 }
 
 .appearanceSummary {
   font-size: var(--text-xs);
   line-height: 1.15rem;
-  color: hsl(var(--muted-foreground));
+  color: hsl(var(--ink-soft));
 }
 
 .dot {
@@ -296,7 +296,7 @@
   font-size: var(--text-xs);
   line-height: 1.15rem;
   font-weight: 600;
-  color: hsl(var(--muted-foreground));
+  color: hsl(var(--ink-soft));
 }
 
 .bookGroupLater {
@@ -313,7 +313,7 @@
   width: var(--tap);
   height: var(--tap);
   padding: 0;
-  border-color: hsl(var(--border));
+  border-color: hsl(var(--rule));
 }
 
 .chapterInput {
@@ -327,13 +327,13 @@
   height: var(--tap);
   align-items: center;
   padding-inline: var(--space-4);
-  border: 1px dashed hsl(var(--border));
+  border: 1px dashed hsl(var(--rule));
   border-radius: var(--radius);
-  background: hsl(var(--muted) / 0.3);
+  background: hsl(var(--wash) / 0.3);
   font-size: var(--text-sm);
   line-height: 1.4rem;
   font-weight: 600;
-  color: hsl(var(--muted-foreground));
+  color: hsl(var(--ink-soft));
 }
 
 .titleRow {
@@ -346,14 +346,14 @@
 .source {
   font-size: var(--text-xs);
   line-height: 1.15rem;
-  color: hsl(var(--muted-foreground));
+  color: hsl(var(--ink-soft));
 }
 
 .badge {
   font-size: var(--text-xs);
   line-height: 1.15rem;
   font-weight: 600;
-  color: hsl(var(--foreground));
+  color: hsl(var(--ink));
 }
 
 .failure > * + * {
@@ -397,7 +397,7 @@
 }
 
 .verseText {
-  color: hsl(var(--foreground) / 0.9);
+  color: hsl(var(--ink) / 0.9);
 }
 
 .verseNumber {
@@ -406,14 +406,14 @@
   font-size: var(--text-xs);
   line-height: 1.15rem;
   font-weight: 600;
-  color: hsl(var(--muted-foreground));
+  color: hsl(var(--ink-soft));
 }
 
 .hiddenNote {
   margin-top: var(--space-4);
   font-size: var(--text-xs);
   line-height: 1.15rem;
-  color: hsl(var(--muted-foreground));
+  color: hsl(var(--ink-soft));
 }
 
 .refInput {
@@ -429,7 +429,7 @@
   margin-top: var(--space-2);
   font-size: var(--text-sm);
   line-height: 1.4rem;
-  color: hsl(var(--muted-foreground));
+  color: hsl(var(--ink-soft));
 }
 
 .orthodoxAction {

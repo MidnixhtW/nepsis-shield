@@ -1,7 +1,7 @@
 import * as React from "react";
 import * as DropdownMenuPrimitive from "@radix-ui/react-dropdown-menu";
 
-import { cn } from "@/lib/utils";
+import { classes } from "@/lib/classes";
 import css from "./dropdown-menu.module.css";
 
 const DropdownMenu = DropdownMenuPrimitive.Root;
@@ -16,7 +16,7 @@ const DropdownMenuContent = React.forwardRef<
     <DropdownMenuPrimitive.Content
       ref={ref}
       sideOffset={sideOffset}
-      className={cn(css.content, className)}
+      className={classes(css.content, className)}
       {...props}
     />
   </DropdownMenuPrimitive.Portal>
@@ -29,7 +29,7 @@ const DropdownMenuItem = React.forwardRef<
 >(({ className, ...props }, ref) => (
   <DropdownMenuPrimitive.Item
     ref={ref}
-    className={cn(css.item, className)}
+    className={classes(css.item, className)}
     {...props}
   />
 ));
@@ -41,7 +41,7 @@ const DropdownMenuLabel = React.forwardRef<
 >(({ className, ...props }, ref) => (
   <DropdownMenuPrimitive.Label
     ref={ref}
-    className={cn(css.label, className)}
+    className={classes(css.label, className)}
     {...props}
   />
 ));
@@ -53,7 +53,7 @@ const DropdownMenuSeparator = React.forwardRef<
 >(({ className, ...props }, ref) => (
   <DropdownMenuPrimitive.Separator
     ref={ref}
-    className={cn(css.separator, className)}
+    className={classes(css.separator, className)}
     {...props}
   />
 ));

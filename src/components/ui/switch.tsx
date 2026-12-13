@@ -1,7 +1,7 @@
 import * as React from "react";
 import * as SwitchPrimitives from "@radix-ui/react-switch";
 
-import { cn } from "@/lib/utils";
+import { classes } from "@/lib/classes";
 import css from "./switch.module.css";
 
 const Switch = React.forwardRef<
@@ -9,7 +9,7 @@ const Switch = React.forwardRef<
   React.ComponentPropsWithoutRef<typeof SwitchPrimitives.Root>
 >(({ className, ...props }, ref) => (
   <SwitchPrimitives.Root
-    className={cn(css.switch, className)}
+    className={classes(css.switch, className)}
     {...props}
     ref={ref}
   >

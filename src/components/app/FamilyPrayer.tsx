@@ -5,7 +5,7 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { CHILD_PRAYERS, EVENING_PRAYER, PARENT_NOTES, SAINT_STORIES, ST_TIKHON } from "@/content/familyPrayer";
-import { cn } from "@/lib/utils";
+import { classes } from "@/lib/classes";
 import { canPlayItems, startNarration, stopReadAloud, useReadAloud } from "@/lib/readAloud";
 import { clipUrl, useReader } from "@/lib/narration";
 import { spokenText } from "@/lib/narrationText";
@@ -94,7 +94,7 @@ function PrayersToLearn() {
             <p className={css.prayerMeta}>{prayer.when}</p>
             {prayer.source ? <p className={css.prayerMeta}>From {prayer.source}</p> : null}
             {prayer.learnId ? (
-              <Link to={`/learn?tab=byheart&prayer=${prayer.learnId}`} className={cn(css.link, css.practice)}>
+              <Link to={`/learn?tab=byheart&prayer=${prayer.learnId}`} className={classes(css.link, css.practice)}>
                 Practice it by heart
               </Link>
             ) : null}

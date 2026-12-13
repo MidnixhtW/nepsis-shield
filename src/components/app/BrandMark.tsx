@@ -1,4 +1,4 @@
-import { cn } from "@/lib/utils";
+import { classes } from "@/lib/classes";
 import { SHIELDS } from "@/components/app/drawings";
 import css from "./BrandMark.module.css";
 
@@ -21,7 +21,7 @@ export function BrandMark({
   return (
     <svg
       viewBox="0 0 1024 1024"
-      className={cn(css.mark, className)}
+      className={classes(css.mark, className)}
       role={labelled ? "img" : undefined}
       aria-hidden={labelled ? undefined : true}
       xmlns="http://www.w3.org/2000/svg"

@@ -171,7 +171,7 @@ export function HoldToContinue({ onDone }: { onDone: () => void }) {
         className={css.holdButton}
       >
         <svg viewBox="0 0 72 72" className={css.holdRing} aria-hidden>
-          <circle cx="36" cy="36" r="30" fill="none" stroke="hsl(var(--border))" strokeWidth="3" />
+          <circle cx="36" cy="36" r="30" fill="none" stroke="hsl(var(--rule))" strokeWidth="3" />
           <circle
             cx="36"
             cy="36"

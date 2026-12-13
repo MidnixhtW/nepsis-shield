@@ -20,5 +20,5 @@
   font-size: var(--text-sm);
   line-height: 1.4rem;
   font-variant-numeric: tabular-nums;
-  color: hsl(var(--muted-foreground));
+  color: hsl(var(--ink-soft));
 }

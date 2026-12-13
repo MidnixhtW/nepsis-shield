@@ -7,8 +7,7 @@ import { Separator } from "@/components/ui/separator";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { getStoredItem, setStoredItem } from "@/lib/deviceStorage";
 import { markHabitComplete } from "@/lib/dailyHabits";
-import { toast } from "sonner";
-import { cn } from "@/lib/utils";
+import { classes } from "@/lib/classes";
 import css from "./SleepMode.module.css";
 
 const STORE_KEY = "sleep-mode:v1";
@@ -118,7 +117,6 @@ export function SleepMode() {
       : [today, ...store.completedDates].slice(0, 60);
     updateStore({ ...store, completedDates: nextDates, preferredMinutes: minutes });
     markHabitComplete("prayer", true);
-    toast.success("Sleep mode has ended. Good night.");
   }
 
   function resetTimer() {
@@ -129,10 +127,10 @@ export function SleepMode() {
   const recentCount = useMemo(() => store.completedDates.slice(0, 7).length, [store.completedDates]);
 
   return (
-    <Card className={cn(css.card, dimmed && css.cardDimmed)}>
+    <Card className={classes(css.card, dimmed && css.cardDimmed)}>
       <div className={css.top}>
         <div>
-          <p className={cn(css.intro, dimmed && css.dimmedText)}>
+          <p className={classes(css.intro, dimmed && css.dimmedText)}>
             Short prayers for the night, a dimmed screen and a Jesus Prayer timer.
           </p>
         </div>
@@ -146,13 +144,13 @@ export function SleepMode() {
         </div>
       </div>
 
-      <Separator className={cn(css.separator, dimmed && css.separatorDimmed)} />
+      <Separator className={classes(css.separator, dimmed && css.separatorDimmed)} />
 
       <div className={css.layout}>
         <div>
           <h3 className={css.stepTitle}>{step.title}</h3>
           <p className={css.stepCount}>Step {stepIndex + 1} of {steps.length}</p>
-          <p className={cn(css.stepBody, dimmed && css.dimmedText)}>{step.body}</p>
+          <p className={classes(css.stepBody, dimmed && css.dimmedText)}>{step.body}</p>
           <div className={css.stepActions}>
             <Button type="button" variant="outline" className={css.stepButton} disabled={stepIndex === 0} onClick={() => setStepIndex((i) => i - 1)}>
               Back
@@ -175,7 +173,7 @@ export function SleepMode() {
 
         <div className={css.side}>
           <div>
-            <p className={cn(css.label, dimmed && css.dimmedText)}>Timer length</p>
+            <p className={classes(css.label, dimmed && css.dimmedText)}>Timer length</p>
             <ToggleGroup type="single" disabled={running} value={String(minutes)} onValueChange={(v) => v && updateMinutes(Number(v) as typeof durations[number])} className={css.lengths}>
               {durations.map((duration) => (
                 <ToggleGroupItem key={duration} value={String(duration)} className={css.length}>
@@ -199,7 +197,7 @@ export function SleepMode() {
             </div>
           </div>
 
-          <p className={cn(css.recent, dimmed && css.dimmedText)}>
+          <p className={classes(css.recent, dimmed && css.dimmedText)}>
             Kept on {recentCount} night{recentCount === 1 ? "" : "s"} recently. If you fall asleep before the end, that is all right.
           </p>
         </div>

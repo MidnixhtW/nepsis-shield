@@ -4,15 +4,15 @@ import { ArrowLeft } from "@/components/icons";
 import { Button } from "@/components/ui/button";
 import { LOOK_AROUND_STATE } from "@/lib/appEvents";
 import { CURRENT_VERSION } from "@/lib/releaseInfo";
-import { CONTACT_URL } from "@/lib/publicSite";
-import { cn } from "@/lib/utils";
+import { CONTACT_URL, OPERATOR_NAME } from "@/lib/publicSite";
+import { classes } from "@/lib/classes";
 import css from "./About.module.css";
 
 function Section({ id, title, children }: { id: string; title: string; children: ReactNode }) {
   return (
     <section aria-labelledby={id} className={css.section}>
       <h2 id={id} className={css.sectionTitle}>{title}</h2>
-      <div className={cn("scripture-text", css.sectionBody)}>{children}</div>
+      <div className={classes("scripture-text", css.sectionBody)}>{children}</div>
     </section>
   );
 }
@@ -20,7 +20,7 @@ function Section({ id, title, children }: { id: string; title: string; children:
 function Source({ name, href, children }: { name: string; href: string; children: ReactNode }) {
   return (
     <li>
-      <a href={href} target="_blank" rel="noopener noreferrer" className={cn(css.link, css.sourceLink)}>
+      <a href={href} target="_blank" rel="noopener noreferrer" className={classes(css.link, css.sourceLink)}>
         {name}
         <span className="sr-only"> (opens in a new tab)</span>
       </a>
@@ -96,9 +96,9 @@ export default function About() {
             <Link to="/release-notes" className={css.pageLink}>What&rsquo;s new in {CURRENT_VERSION}</Link>
             <Link to="/privacy-policy" className={css.pageLink}>Privacy Policy</Link>
             <Link to="/terms" className={css.pageLink}>Terms of Use</Link>
-            <Link to="/cookies" className={css.pageLink}>Cookie Policy</Link>
             <Link to="/download" className={css.pageLink}>Install</Link>
           </p>
+          <p className={css.quiet}>© {new Date().getFullYear()} {OPERATOR_NAME}</p>
         </Section>
 
         <Section id="how-it-is-made" title="How this app is made">
@@ -126,7 +126,7 @@ export default function About() {
             Where the texts come from
             <span aria-hidden className={css.sourcesToggle}>+</span>
           </summary>
-          <ul className={cn("scripture-text", css.sourceList)}>
+          <ul className={classes("scripture-text", css.sourceList)}>
             <Source name="orthocal.info" href="https://orthocal.info">
               The Church calendar: saints, fasts, tones and the day&rsquo;s readings, New and Old Calendar. The next two weeks are kept
               on your phone, so Today opens with no signal.

@@ -15,8 +15,8 @@ test("setup accepts several needs and a rule version that can be changed later",
 
   const next = onboarding.getByRole("button", { name: "Continue" });
   await expect(next).toBeDisabled();
-  await onboarding.getByRole("button", { name: /Confession preparation/ }).click();
-  await onboarding.getByRole("button", { name: /Help with anger/ }).click();
+  await onboarding.getByRole("button", { name: /Preparing for confession/ }).click();
+  await onboarding.getByRole("button", { name: /Guarding against anger/ }).click();
   await expect(onboarding.getByText("2 of 3 chosen")).toBeVisible();
   await next.click();
   await onboarding.getByRole("button", { name: "Continue" }).click(); // rhythm
@@ -26,7 +26,7 @@ test("setup accepts several needs and a rule version that can be changed later",
   await expect(onboarding.getByText("Rule for honest return", { exact: true }).first()).toBeVisible();
   await onboarding.getByRole("radio", { name: /Preparing for confession/ }).click();
   await expect(onboarding.getByText(/pray Psalm 50, go through an examination of conscience/)).toBeVisible();
-  await expect(onboarding.getByText("Also: Help with anger")).toBeVisible();
+  await expect(onboarding.getByText("Also: Guarding against anger")).toBeVisible();
   await onboarding.getByRole("button", { name: "Seal this Daily Rule" }).click();
   await expect(onboarding).toBeHidden();
 
@@ -36,7 +36,7 @@ test("setup accepts several needs and a rule version that can be changed later",
   await expect(page.getByText("Rule for honest return", { exact: true }).first()).toBeVisible();
   const changeVersion = page.getByRole("button", { name: /Change version \(Preparing for confession\)/ });
   await expect(changeVersion).toBeVisible();
-  await expect(page.getByText("Also: Help with anger")).toBeVisible();
+  await expect(page.getByText("Also: Guarding against anger")).toBeVisible();
 
   await changeVersion.click();
   await page.getByRole("radio", { name: /After confession/ }).click();

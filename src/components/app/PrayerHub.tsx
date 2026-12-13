@@ -27,16 +27,14 @@ import { PrayerSearch } from "@/components/app/PrayerSearch";
 import { LauncherIntro, SectionBackBar, SectionLauncher, type LauncherGroup, type LauncherTile } from "@/components/app/SectionLauncher";
 import { t } from "@/i18n";
 import { prayerMinutes } from "@/lib/prayerLength";
-import { artAvoidingToday } from "@/lib/hourArt";
 import css from "./PrayerHub.module.css";
 import { isPersonalTab } from "@/lib/personalTabs";
-import { recommendedTime } from "@/content/dailyPrayerSteps";
 
 export type PrayerTab = "daily" | "rule" | "family" | "prayers" | "names" | "services" | "groups" | "counter" | "prep" | "communion" | "journal" | "sleep" | "rosary" | "stations" | "lectio" | "compline-west" | "lauds-west" | "vespers-west" | "novena";
 
 // Rule, names, journal and groups are reached from Me but keep their /pray?tab= addresses for old links.
-const ROSARY_TILE = { to: "/pray?tab=rosary", art: "annunciation", label: "Rosary and Angelus", hint: "Western Rite devotions" };
-const COMPLINE_WEST_TILE = { to: "/pray?tab=compline-west", art: "dormition", label: "Western Compline", hint: "The Western prayer before sleep" };
+const ROSARY_TILE = { to: "/pray?tab=rosary", label: "Rosary and Angelus", hint: "Western Rite devotions" };
+const COMPLINE_WEST_TILE = { to: "/pray?tab=compline-west", label: "Western Compline", hint: "The Western prayer before sleep" };
 const WESTERN_OFFICE: LauncherGroup = {
   title: "Pray now",
   tiles: [
@@ -45,8 +43,8 @@ const WESTERN_OFFICE: LauncherGroup = {
     { to: "/pray?tab=compline-west", art: "lamentation", label: "Compline", hint: "The Western prayer before sleep" },
   ],
 };
-const NOVENA_TILE = { to: "/pray?tab=novena", art: "pentecost", label: "Novenas", hint: "Nine days for one intention" };
-const STATIONS_TILE = { to: "/pray?tab=stations", art: "lamentation", label: "Way of the Cross", hint: "Fourteen stations, for Fridays and Lent" };
+const NOVENA_TILE = { to: "/pray?tab=novena", label: "Novenas", hint: "Nine days for one intention" };
+const STATIONS_TILE = { to: "/pray?tab=stations", label: "Way of the Cross", hint: "Fourteen stations, for Fridays and Lent" };
 
 const launcher: LauncherGroup[] = [
   {
@@ -59,20 +57,21 @@ const launcher: LauncherGroup[] = [
       { to: "/pray?tab=lectio", art: "transfiguration", label: "Lectio Divina", hint: "Pray slowly with today's Gospel" },
     ],
   },
+  // "With the Church" and "At home" are plain hairline lists, with no icon chosen by keyword.
   {
     title: "With the Church",
     tiles: [
-      { to: "/pray?tab=services", art: "pentecost", label: "Services", hint: "Compline, the Hours, Akathist, Panikhida" },
-      { to: "/pray?tab=prayers", art: "annunciation", label: "Prayer texts", hint: "Saints, meals, needs of the day" },
-      { to: "/pray?tab=prep", art: "theophany", label: "Confession", hint: "Examine the heart" },
-      { to: "/pray?tab=communion", art: "anastasis", label: "Holy Communion", hint: "Before and after" },
+      { to: "/pray?tab=services", label: "Services", hint: "Compline, the Hours, Akathist, Panikhida" },
+      { to: "/pray?tab=prayers", label: "Prayer texts", hint: "Saints, meals, needs of the day" },
+      { to: "/pray?tab=prep", label: "Confession", hint: "Examine the heart" },
+      { to: "/pray?tab=communion", label: "Holy Communion", hint: "Before and after" },
     ],
   },
   {
     title: "At home",
     tiles: [
-      { to: "/pray?tab=family", art: "nativity", label: "Family", hint: "Evening prayer and saint stories" },
-      { to: "/pray?tab=sleep", art: "dormition", label: "Sleep", hint: "Quiet prayers for the night" },
+      { to: "/pray?tab=family", label: "Family", hint: "Evening prayer and saint stories" },
+      { to: "/pray?tab=sleep", label: "Sleep", hint: "Quiet prayers for the night" },
     ],
   },
 ];
@@ -88,37 +87,13 @@ function withDurations(groups: LauncherGroup[]): LauncherGroup[] {
   return groups.map((group) => ({ ...group, tiles: group.tiles.map((tile) => (minutes[tile.to] ? { ...tile, duration: minutes[tile.to] } : tile)) }));
 }
 
-function withoutTodaysIcon(tile: LauncherTile, now: Date, calendar: ChurchCalendar): LauncherTile {
-  return tile.art ? { ...tile, art: artAvoidingToday(tile.art, now, calendar) } : tile;
-}
-
-/** The same hours as Today: morning until noon, evening until nine, then night prayers. */
-function prayerForHour(now: Date, tiles: LauncherTile[] = launcher[0].tiles) {
-  const [morning, evening, night] = tiles;
-  const time = recommendedTime(now);
-  return time === "morning" ? morning : time === "evening" ? evening : night;
-}
-
-// On one of the Twelve Great Feasts (or Pascha), the feast leads Pray instead of the prayers for the hour.
-const FEAST_ART: Record<string, string> = {
-  pascha: "anastasis",
-  pentecost: "pentecost",
-  "nativity-of-the-theotokos": "theotokos",
-  "entry-of-the-theotokos": "theotokos",
-  "nativity-of-christ": "nativity",
-  theophany: "theophany",
-  annunciation: "annunciation",
-  transfiguration: "transfiguration",
-  dormition: "dormition",
-};
-
+// On one of the Twelve Great Feasts (or Pascha), the feast heads the "With the Church" list.
 function feastTile(now: Date, calendar: ChurchCalendar): LauncherTile | null {
   const day = isoDate(now);
   const feast = GREAT_FEASTS.find((item) => isoDate(feastDate(item, now.getFullYear(), calendar)) === day);
   if (!feast) return null;
-  return { to: `/feasts/${feast.slug}`, art: FEAST_ART[feast.slug], label: feast.name, hint: "Today's feast", cta: "Open" };
+  return { to: `/feasts/${feast.slug}`, label: feast.name, hint: "Today's feast" };
 }
-
 
 const titles: Record<PrayerTab, string> = {
   daily: "Daily prayer",
@@ -185,17 +160,16 @@ export function PrayerHub({ tab }: { tab: PrayerTab | null }) {
       : settings.westernRite
         ? launcher.map((group) => (group.title === "With the Church" ? { ...group, tiles: [...group.tiles, rosaryTile, STATIONS_TILE, COMPLINE_WEST_TILE, NOVENA_TILE] } : group))
         : launcher;
-    const now = new Date();
-    const feast = feastTile(now, settings.calendarMode);
-    const lead = feast ?? withoutTodaysIcon(prayerForHour(now, western ? WESTERN_OFFICE.tiles : undefined), now, settings.calendarMode);
+    // No lead card: Today already offers the prayers for the hour, so Pray opens with search and then the lists.
+    const feast = feastTile(new Date(), settings.calendarMode);
+    const listed = feast
+      ? groups.map((group) => (group.title === "With the Church" ? { ...group, tiles: [feast, ...group.tiles] } : group))
+      : groups;
     return (
       <div className={css.hub}>
         <LauncherIntro title={t("pray.title")} />
         <PrayerSearch />
-        <SectionLauncher
-          groups={withDurations(groups.map((group) => ({ ...group, tiles: group.tiles.filter((tile) => tile.to !== lead.to).map((tile) => withoutTodaysIcon(tile, now, settings.calendarMode)) })))}
-          lead={withDurations([{ title: "", tiles: [lead] }])[0].tiles[0]}
-        />
+        <SectionLauncher groups={withDurations(listed)} />
       </div>
     );
   }

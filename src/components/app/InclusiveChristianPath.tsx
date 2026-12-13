@@ -6,7 +6,7 @@ import { useSettings } from "@/hooks/useSettings";
 import { getTradition, isEasternCatholic } from "@/lib/tradition";
 import { Separator } from "@/components/ui/separator";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
-import { cn } from "@/lib/utils";
+import { classes } from "@/lib/classes";
 import css from "./InclusiveChristianPath.module.css";
 
 type CalendarLens = "orthodox" | "shared" | "both";
@@ -24,7 +24,7 @@ function PathButton({
     <Button
       asChild
       variant={variant}
-      className={cn("tap", css.pathButton)}
+      className={classes("tap", css.pathButton)}
     >
       <Link to={to}>
         <span className={css.pathLabel}>{children}</span>

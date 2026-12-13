@@ -7,7 +7,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { getStoredItem, setStoredItem } from "@/lib/deviceStorage";
 import { softHaptic, markerHaptic } from "@/lib/haptics";
-import { cn } from "@/lib/utils";
+import { classes } from "@/lib/classes";
 import css from "./NovenaTracker.module.css";
 
 // Nine days of prayer for one intention. Kept only on this device. A missed day does not reset anything: the novena
@@ -77,13 +77,13 @@ export function NovenaTracker() {
         return (
           <Card key={novena.id} className={css.card}>
             <h2 className={css.title}>{novena.intention}</h2>
-            <p className={cn(css.meta, css.progressLine)}>
+            <p className={classes(css.meta, css.progressLine)}>
               {complete ? "Completed" : `Day ${Math.min(count + (prayedToday ? 0 : 1), DAYS)} of ${DAYS}`}, begun {format(new Date(`${novena.startedAt}T12:00:00`), "MMM d")}
             </p>
             {novena.prayer ? <p className={css.meta}>Praying: {novena.prayer}</p> : null}
             <ol className={css.days} aria-label={`${count} of ${DAYS} days prayed`}>
               {Array.from({ length: DAYS }, (_, index) => (
-                <li key={index} aria-hidden className={cn(css.day, index < count && css.dayPrayed)} />
+                <li key={index} aria-hidden className={classes(css.day, index < count && css.dayPrayed)} />
               ))}
             </ol>
             <div className={css.actions}>

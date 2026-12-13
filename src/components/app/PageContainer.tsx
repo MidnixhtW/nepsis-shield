@@ -1,5 +1,5 @@
 import { createContext, useContext, type ReactNode } from "react";
-import { cn } from "@/lib/utils";
+import { classes } from "@/lib/classes";
 import { ReadAloudBar } from "@/components/app/ReadAloudBar";
 import { PolicyLinks } from "@/components/app/PolicyLinks";
 import css from "./PageContainer.module.css";
@@ -25,7 +25,7 @@ export function PageContainer({
   const inShell = useContext(InShell);
   if (inShell) {
     return (
-      <div className={cn(css.inShell, widths[width], className)}>
+      <div className={classes(css.inShell, widths[width], className)}>
         {children}
         <PolicyLinks className={css.policies} />
       </div>
@@ -33,7 +33,7 @@ export function PageContainer({
   }
   return (
     <main
-      className={cn(
+      className={classes(
         "app-page",
         css.page,
         widths[width],

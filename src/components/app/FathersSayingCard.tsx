@@ -1,6 +1,6 @@
 import { SAYINGS_SOURCE, sayingForDay } from "@/content/fathersSayings";
 import { ShareCardButton } from "@/components/app/ShareCardButton";
-import { cn } from "@/lib/utils";
+import { classes } from "@/lib/classes";
 import css from "./FathersSayingCard.module.css";
 
 // One saying of the Desert Fathers each day on Today.
@@ -10,7 +10,7 @@ export function FathersSayingCard({ today }: { today: Date }) {
     <section className={css.section} role="region" aria-label="A word from the Fathers">
       <h2 className={css.title}>A word from the Fathers</h2>
       <figure className={css.figure}>
-        <blockquote className={cn("scripture-text", css.saying)}>{saying.text}</blockquote>
+        <blockquote className={classes("scripture-text", css.saying)}>{saying.text}</blockquote>
         <figcaption className={css.who}>{saying.who}</figcaption>
       </figure>
       <div className={css.footer}>

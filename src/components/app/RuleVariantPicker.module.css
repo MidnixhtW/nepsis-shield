@@ -10,14 +10,14 @@
 }
 
 .option {
-  border: 1px solid hsl(var(--border));
+  border: 1px solid hsl(var(--rule));
   border-radius: var(--radius);
   padding: var(--space-3);
   text-align: left;
 }
 
 .option[data-selected] {
-  border-color: hsl(var(--foreground));
+  border-color: hsl(var(--ink));
   background-color: hsl(var(--hover));
 }
 
@@ -32,11 +32,11 @@
   font-size: var(--text-sm);
   line-height: 1.4rem;
   font-weight: 600;
-  color: hsl(var(--foreground));
+  color: hsl(var(--ink));
 }
 
 .option[data-selected] .label {
-  color: hsl(var(--accent));
+  color: hsl(var(--gilt));
 }
 
 .description {
@@ -44,5 +44,5 @@
   display: block;
   font-size: var(--text-xs);
   line-height: var(--leading-snug);
-  color: hsl(var(--muted-foreground));
+  color: hsl(var(--ink-soft));
 }

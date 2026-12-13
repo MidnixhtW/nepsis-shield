@@ -1,6 +1,6 @@
 import { useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { ChevronDown } from "@/components/icons";
-import { cn } from "@/lib/utils";
+import { classes } from "@/lib/classes";
 import css from "./TodayMoments.module.css";
 
 /** At most this many of the day's occasional cards show before the rest fold away. */
@@ -54,7 +54,7 @@ export function TodayMoments({ moments }: { moments: TodayMoment[] }) {
             <span className={css.moreLabel}>{open ? "Show less" : "Also today"}</span>
             {open ? null : <span className={css.moreList}>, {foldedLabels.join(", ")}</span>}
           </span>
-          <ChevronDown className={cn(css.chevron, open && css.chevronOpen)} />
+          <ChevronDown className={classes(css.chevron, open && css.chevronOpen)} />
         </button>
       ) : null}
     </div>

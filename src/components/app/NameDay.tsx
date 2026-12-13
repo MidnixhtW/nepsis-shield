@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { useSettings } from "@/hooks/useSettings";
 import { getStoredItem, setStoredItem } from "@/lib/deviceStorage";
 import { addDays } from "@/lib/fastingSeasons";
@@ -15,7 +16,7 @@ import { isNativeReminderUnavailable, scheduleSeasonReminders } from "@/lib/syst
 import { toast } from "sonner";
 import { searchNameDaySaints, type NameDaySaint } from "@/content/nameDaySaints";
 import { WESTERN_SAINTS } from "@/content/westernSaints";
-import { cn } from "@/lib/utils";
+import { classes } from "@/lib/classes";
 import css from "./NameDay.module.css";
 import { ExternalLink } from "@/components/icons";
 
@@ -62,7 +63,6 @@ export function PatronSaintSettings() {
     setDay(saint.day);
     setPicked(true);
     setPatronSaint({ name: saint.name.slice(0, 60), month: saint.month, day: saint.day });
-    toast.success(`${saint.name} saved as your patron saint.`);
   }
 
   function save(event: FormEvent) {
@@ -70,7 +70,6 @@ export function PatronSaintSettings() {
     const trimmed = name.trim().slice(0, 60);
     if (!trimmed) return;
     setPatronSaint({ name: trimmed, month, day: Math.min(Math.max(day, 1), 31) });
-    toast.success(`${trimmed} saved as your patron saint.`);
   }
 
   async function remind() {
@@ -134,22 +133,22 @@ export function PatronSaintSettings() {
         </div>
         <div className={css.field}>
           <Label htmlFor="patron-month">Feast month</Label>
-          <select
-            id="patron-month"
-            value={month}
-            onChange={(event) => setMonth(Number(event.target.value))}
-            className={css.monthSelect}
-          >
-            {MONTHS.map((label, index) => (
-              <option key={label} value={index + 1}>{label}</option>
-            ))}
-          </select>
+          <Select value={String(month)} onValueChange={(value) => setMonth(Number(value))}>
+            <SelectTrigger id="patron-month">
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent>
+              {MONTHS.map((label, index) => (
+                <SelectItem key={label} value={String(index + 1)}>{label}</SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
         </div>
         <div className={css.field}>
           <Label htmlFor="patron-day">Day</Label>
           <Input id="patron-day" type="number" min={1} max={31} value={day} onChange={(event) => setDay(Number(event.target.value))} />
         </div>
-        <Button type="submit" disabled={!name.trim()}>Save</Button>
+        {name.trim() ? <Button type="submit" variant="outline">Save</Button> : null}
       </form>
       {patron ? (
         <div className={css.next}>
@@ -195,7 +194,7 @@ export function NameDayCard({ today }: { today: Date }) {
     <Card className={css.card} role="region" aria-label="Your name day">
       <h2 className={css.cardTitle}>{status === "today" ? "Your name day" : "Your name day is tomorrow"}</h2>
       <p className={css.cardSaint}>{patron.name}</p>
-      <p className={cn("scripture-text", css.cardPrayer)}>Holy {patron.name.replace(/^St\.?\s+/i, "")}, pray to God for me.</p>
+      <p className={classes("scripture-text", css.cardPrayer)}>Holy {patron.name.replace(/^St\.?\s+/i, "")}, pray to God for me.</p>
       <p className={css.cardNote}>
         {status === "today"
           ? "Many years! A good day to go to the Divine Liturgy or Vespers, and to read the life of your patron."

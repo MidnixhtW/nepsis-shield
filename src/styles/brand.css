@@ -5,26 +5,26 @@
   :root,
   html:is(.seasonal-light, .parchment, .blue-cream, .paschal) {
     color-scheme: light;
-    --background: 40 22% 95%;
-    --foreground: 24 16% 10%;
-    --card: 40 30% 98%;
-    --card-foreground: 24 16% 10%;
-    --popover: 40 30% 98%;
-    --popover-foreground: 24 16% 10%;
-    --primary: 8 70% 38%;
-    --primary-foreground: 40 30% 97%;
-    --secondary: 38 16% 90%;
-    --secondary-foreground: 24 16% 10%;
-    --muted: 38 16% 90%;
-    --muted-foreground: 28 10% 33%;
-    --accent: 34 62% 27%;
-    --accent-foreground: 40 30% 97%;
+    --page: 40 22% 95%;
+    --ink: 24 16% 10%;
+    --leaf: 40 30% 98%;
+    --leaf-ink: 24 16% 10%;
+    --float: 40 30% 98%;
+    --float-ink: 24 16% 10%;
+    --action: 8 70% 38%;
+    --on-action: 40 30% 97%;
+    --quiet: 38 16% 90%;
+    --on-quiet: 24 16% 10%;
+    --wash: 38 16% 90%;
+    --ink-soft: 28 10% 33%;
+    --gilt: 34 62% 27%;
+    --on-gilt: 40 30% 97%;
     --hover: 38 18% 89%;
-    --destructive: 352 60% 30%;
-    --destructive-foreground: 40 30% 97%;
-    --border: 36 14% 80%;
-    --input: 32 10% 50%;
-    --ring: 212 62% 36%;
+    --danger: 352 60% 30%;
+    --on-danger: 40 30% 97%;
+    --rule: 36 14% 80%;
+    --field-line: 32 10% 50%;
+    --focus: 34 62% 27%;
     --radius: 0.25rem;
 
     --rubric: 7 72% 37%;
@@ -32,108 +32,108 @@
     --field: 80 18% 14%;
     --success: 140 40% 25%;
     --season: 215 34% 34%;
-    --shadow-pop: 0 0 0 1px hsl(var(--border)), 0 2px 6px hsl(24 16% 10% / 0.1);
+    --shadow-pop: 0 0 0 1px hsl(var(--rule)), 0 2px 6px hsl(24 16% 10% / 0.1);
   }
 
   /* Night. .dark is added to every dark theme by ThemeClassSync after hydration; the explicit ids cover first paint.
      red-dark and night-watch are listed so they inherit Night at first paint; their own blocks below override it. */
   html:is(.dark, .seasonal, .midnight, .lenten, .red-dark, .night-watch) {
     color-scheme: dark;
-    --background: 70 10% 6%;
-    --foreground: 40 24% 86%;
-    --card: 70 9% 9%;
-    --card-foreground: 40 24% 86%;
-    --popover: 70 9% 9%;
-    --popover-foreground: 40 24% 86%;
-    --primary: 8 66% 62%;
-    --primary-foreground: 20 30% 8%;
-    --secondary: 70 7% 13%;
-    --secondary-foreground: 40 24% 86%;
-    --muted: 70 7% 13%;
-    --muted-foreground: 40 9% 66%;
-    --accent: 40 50% 62%;
-    --accent-foreground: 20 30% 8%;
+    --page: 70 10% 6%;
+    --ink: 40 24% 86%;
+    --leaf: 70 9% 9%;
+    --leaf-ink: 40 24% 86%;
+    --float: 70 9% 9%;
+    --float-ink: 40 24% 86%;
+    --action: 8 66% 62%;
+    --on-action: 20 30% 8%;
+    --quiet: 70 7% 13%;
+    --on-quiet: 40 24% 86%;
+    --wash: 70 7% 13%;
+    --ink-soft: 40 9% 66%;
+    --gilt: 40 50% 62%;
+    --on-gilt: 20 30% 8%;
     --hover: 70 8% 15%;
-    --destructive: 356 62% 66%;
-    --destructive-foreground: 20 30% 8%;
-    --border: 70 7% 20%;
-    --input: 60 6% 46%;
-    --ring: 212 70% 70%;
+    --danger: 356 62% 66%;
+    --on-danger: 20 30% 8%;
+    --rule: 70 7% 20%;
+    --field-line: 60 6% 46%;
+    --focus: 40 50% 62%;
     --rubric: 8 66% 64%;
     --brass: 40 48% 58%;
     --field: 78 16% 10%;
     --success: 140 32% 58%;
     --season: 215 40% 66%;
-    --shadow-pop: 0 0 0 1px hsl(var(--border)), 0 2px 8px hsl(0 0% 0% / 0.4);
+    --shadow-pop: 0 0 0 1px hsl(var(--rule)), 0 2px 8px hsl(0 0% 0% / 0.4);
   }
 
   /* Field (theme id "dark", "Olive & Brass"): only that theme carries .dark without another dark id. */
   html.dark:where(:not(.seasonal, .midnight, .lenten, .red-dark, .night-watch)) {
-    --background: 78 18% 7%;
-    --card: 78 15% 10%;
-    --popover: 78 15% 10%;
-    --foreground: 44 26% 86%;
-    --card-foreground: 44 26% 86%;
-    --popover-foreground: 44 26% 86%;
-    --muted-foreground: 44 10% 66%;
-    --border: 78 10% 20%;
-    --input: 70 8% 46%;
-    --primary: 40 48% 58%;
-    --primary-foreground: 78 30% 8%;
+    --page: 78 18% 7%;
+    --leaf: 78 15% 10%;
+    --float: 78 15% 10%;
+    --ink: 44 26% 86%;
+    --leaf-ink: 44 26% 86%;
+    --float-ink: 44 26% 86%;
+    --ink-soft: 44 10% 66%;
+    --rule: 78 10% 20%;
+    --field-line: 70 8% 46%;
+    --action: 40 48% 58%;
+    --on-action: 78 30% 8%;
   }
 
   /* Black & Red (theme id "red-dark"): Night on neutral black, crimson actions. */
   html.red-dark {
-    --background: 0 0% 3%;
-    --card: 0 0% 7%;
-    --popover: 0 0% 7%;
-    --secondary: 0 0% 12%;
-    --muted: 0 0% 12%;
+    --page: 0 0% 3%;
+    --leaf: 0 0% 7%;
+    --float: 0 0% 7%;
+    --quiet: 0 0% 12%;
+    --wash: 0 0% 12%;
     --hover: 0 0% 14%;
-    --foreground: 0 6% 91%;
-    --card-foreground: 0 6% 91%;
-    --popover-foreground: 0 6% 91%;
-    --secondary-foreground: 0 6% 91%;
-    --muted-foreground: 0 4% 68%;
-    --primary: 354 74% 65%;
-    --primary-foreground: 0 0% 4%;
-    --accent: 354 64% 70%;
-    --accent-foreground: 0 0% 4%;
+    --ink: 0 6% 91%;
+    --leaf-ink: 0 6% 91%;
+    --float-ink: 0 6% 91%;
+    --on-quiet: 0 6% 91%;
+    --ink-soft: 0 4% 68%;
+    --action: 354 74% 65%;
+    --on-action: 0 0% 4%;
+    --gilt: 354 64% 70%;
+    --on-gilt: 0 0% 4%;
     --rubric: 354 72% 64%;
-    --destructive: 350 70% 74%;
-    --destructive-foreground: 0 0% 4%;
-    --border: 0 0% 18%;
-    --input: 0 0% 46%;
+    --danger: 350 70% 74%;
+    --on-danger: 0 0% 4%;
+    --rule: 0 0% 18%;
+    --field-line: 0 0% 46%;
   }
 
   /* Night watch (theme id "night-watch"): every colour red. Complete, so nothing from Night shows through. */
   html.night-watch {
     color-scheme: dark;
-    --background: 0 0% 0%;
-    --foreground: 6 85% 64%;
-    --card: 0 45% 5%;
-    --card-foreground: 6 85% 64%;
-    --popover: 0 45% 5%;
-    --popover-foreground: 6 85% 64%;
-    --primary: 6 82% 56%;
-    --primary-foreground: 0 0% 0%;
-    --secondary: 0 40% 8%;
-    --secondary-foreground: 6 85% 64%;
-    --muted: 0 40% 8%;
-    --muted-foreground: 6 70% 58%;
-    --accent: 6 70% 58%;
-    --accent-foreground: 0 0% 0%;
+    --page: 0 0% 0%;
+    --ink: 6 85% 64%;
+    --leaf: 0 45% 5%;
+    --leaf-ink: 6 85% 64%;
+    --float: 0 45% 5%;
+    --float-ink: 6 85% 64%;
+    --action: 6 82% 56%;
+    --on-action: 0 0% 0%;
+    --quiet: 0 40% 8%;
+    --on-quiet: 6 85% 64%;
+    --wash: 0 40% 8%;
+    --ink-soft: 6 70% 58%;
+    --gilt: 6 70% 58%;
+    --on-gilt: 0 0% 0%;
     --hover: 0 40% 9%;
-    --destructive: 0 100% 62%;
-    --destructive-foreground: 0 0% 0%;
-    --border: 0 45% 20%;
-    --input: 4 52% 42%;
-    --ring: 6 85% 64%;
+    --danger: 0 100% 62%;
+    --on-danger: 0 0% 0%;
+    --rule: 0 45% 20%;
+    --field-line: 4 52% 42%;
+    --focus: 6 85% 64%;
     --rubric: 6 85% 64%;
     --brass: 6 70% 58%;
     --field: 0 45% 5%;
     --success: 6 70% 58%;
-    --shadow-pop: 0 0 0 1px hsl(var(--border));
+    --shadow-pop: 0 0 0 1px hsl(var(--rule));
   }
 
   /* Season ribbon, Day */
@@ -159,23 +159,23 @@
 
   /* High contrast beats every theme: the light block by source order, the dark block by specificity. */
   html.a11y-high-contrast {
-    --background: 0 0% 100%;
-    --foreground: 0 0% 4%;
-    --card: 0 0% 100%;
-    --card-foreground: 0 0% 4%;
-    --muted-foreground: 0 0% 20%;
-    --border: 0 0% 30%;
-    --input: 0 0% 20%;
+    --page: 0 0% 100%;
+    --ink: 0 0% 4%;
+    --leaf: 0 0% 100%;
+    --leaf-ink: 0 0% 4%;
+    --ink-soft: 0 0% 20%;
+    --rule: 0 0% 30%;
+    --field-line: 0 0% 20%;
   }
   html.a11y-high-contrast:is(.dark, .seasonal, .midnight, .lenten, .red-dark, .night-watch) {
-    --background: 0 0% 0%;
-    --foreground: 0 0% 100%;
-    --card: 0 0% 0%;
-    --card-foreground: 0 0% 100%;
-    --muted-foreground: 0 0% 82%;
-    --primary: 8 90% 70%;
-    --primary-foreground: 0 0% 0%;
-    --border: 0 0% 70%;
-    --input: 0 0% 82%;
+    --page: 0 0% 0%;
+    --ink: 0 0% 100%;
+    --leaf: 0 0% 0%;
+    --leaf-ink: 0 0% 100%;
+    --ink-soft: 0 0% 82%;
+    --action: 8 90% 70%;
+    --on-action: 0 0% 0%;
+    --rule: 0 0% 70%;
+    --field-line: 0 0% 82%;
   }
 }

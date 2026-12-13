@@ -27,7 +27,6 @@ import { useSettings } from "@/hooks/useSettings";
 import { currentSeason } from "@/lib/fastingSeasons";
 import { liturgicalSeason, SEASON_LABELS } from "@/lib/liturgicalSeason";
 import { SeasonRibbon } from "@/components/app/SeasonRibbon";
-import { toast } from "sonner";
 import { t } from "@/i18n";
 import css from "./AppHeader.module.css";
 
@@ -76,7 +75,8 @@ function SeasonLine() {
 }
 
 // The menu: a search across every part of the app and its prayers (the same one as on Pray), then a few places that
-// are not in the tab bar.
+// are not in the tab bar. Phones only: on wide screens the tabs sit in the header, and each item here also lives
+// in a tab (search on Pray, theme and the tour in Settings, the season on Today).
 function MenuLinks() {
   const [query, setQuery] = useState("");
   const { entries, load } = useSearchIndex();
@@ -232,7 +232,6 @@ export function AppHeader({ compact = false }: { compact?: boolean }) {
     if (secretTaps.current.length >= 7) {
       secretTaps.current = [];
       unlockPhilokaliaGuide();
-      toast.success("Philokalia Guide opened.");
       navigate("/philokalia");
     }
   }
@@ -248,7 +247,7 @@ export function AppHeader({ compact = false }: { compact?: boolean }) {
       </Link>
 
       <div className={css.actions}>
-        {/* The 60-second reset and the crisis line live inside Help, so the header holds two buttons. */}
+        {/* The prayer for a hard moment and the crisis line live inside Help, so the header holds two buttons. */}
         <HelpNowButton />
         <Sheet open={menuOpen} onOpenChange={setMenuOpen}>
           <SheetTrigger asChild>

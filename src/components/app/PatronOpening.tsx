@@ -4,7 +4,7 @@ import { format } from "date-fns";
 import { tileArt } from "@/components/app/SectionLauncher";
 import { getPatronSaint, PATRON_SAINT_CHANGED_EVENT } from "@/lib/patronSaint";
 import type { PatronSaint } from "@/lib/nameDay";
-import { cn } from "@/lib/utils";
+import { classes } from "@/lib/classes";
 import css from "./PatronOpening.module.css";
 
 // The icon the app keeps for a patron, when it has one: St Nicholas, St George, the Archangels, the Theotokos,
@@ -31,7 +31,7 @@ export function PatronOpening() {
 
   if (!patron) {
     return (
-      <p className={cn("scripture-text", css.invite)}>
+      <p className={classes("scripture-text", css.invite)}>
         Glory to God for all things.{" "}
         <Link to="/settings" className={css.inviteLink}>
           Choose your patron saint
@@ -44,10 +44,10 @@ export function PatronOpening() {
   const feast = format(new Date(2024, patron.month - 1, patron.day), "MMMM d");
   return (
     <div className={css.patron}>
-      {art ? <img src={tileArt(art)} alt="" className={cn("icon-panel", css.icon)} /> : null}
+      {art ? <img src={tileArt(art)} alt="" className={classes("icon-panel", css.icon)} /> : null}
       <div className={css.text}>
-        <p className={cn("scripture-text", css.name)}>Under the protection of {patron.name}</p>
-        <p className={cn("meta-label", css.nameDay)}>Name day {feast}</p>
+        <p className={classes("scripture-text", css.name)}>Under the protection of {patron.name}</p>
+        <p className={classes("meta-label", css.nameDay)}>Name day {feast}</p>
       </div>
     </div>
   );

@@ -25,7 +25,7 @@
   margin-top: var(--space-1);
   font-size: var(--text-sm);
   line-height: 1.4rem;
-  color: hsl(var(--muted-foreground));
+  color: hsl(var(--ink-soft));
 }
 
 .separator {
@@ -41,14 +41,14 @@
   font-size: var(--text-base);
   line-height: 1.65rem;
   font-weight: 600;
-  color: hsl(var(--foreground));
+  color: hsl(var(--ink));
 }
 
 .moreTitle {
   font-size: var(--text-sm);
   line-height: 1.4rem;
   font-weight: 500;
-  color: hsl(var(--foreground));
+  color: hsl(var(--ink));
 }
 
 .groupList {
@@ -63,7 +63,7 @@
 .locator {
   height: var(--tap);
   justify-content: space-between;
-  border-color: hsl(var(--border));
+  border-color: hsl(var(--rule));
 }
 
 @media (hover: hover) {
@@ -91,19 +91,19 @@
 .locatorHint {
   font-size: var(--text-xs);
   line-height: 1.15rem;
-  color: hsl(var(--muted-foreground));
+  color: hsl(var(--ink-soft));
 }
 
 .note {
   margin-top: var(--space-4);
   border: var(--hairline);
   border-radius: var(--radius);
-  background-color: hsl(var(--muted) / 0.2);
+  background-color: hsl(var(--wash) / 0.2);
   padding: var(--space-4);
 }
 
 .noteText {
   font-size: var(--text-sm);
   line-height: 1.4rem;
-  color: hsl(var(--muted-foreground));
+  color: hsl(var(--ink-soft));
 }

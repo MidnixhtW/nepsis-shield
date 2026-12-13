@@ -10,7 +10,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
-import { cn } from "@/lib/utils";
+import { classes } from "@/lib/classes";
 import css from "./OrthodoxDailyGuide.module.css";
 
 type Topic = {
@@ -162,7 +162,7 @@ export function OrthodoxDailyGuide() {
                     <Button
                       asChild
                       variant="outline"
-                      className={cn("btn-wrap", css.outline)}
+                      className={classes("btn-wrap", css.outline)}
                     >
                       <a href={t.sourceUrl} target="_blank" rel="noopener noreferrer">
                         {t.sourceLabel} <ExternalLink className={css.linkIcon} />
@@ -174,7 +174,7 @@ export function OrthodoxDailyGuide() {
             );
           })}
 
-          <AccordionItem value="catechism" className={cn(css.topic, css.catechism)}>
+          <AccordionItem value="catechism" className={classes(css.topic, css.catechism)}>
             <AccordionTrigger className={css.topicTrigger}>
               Catechism (PDF)
             </AccordionTrigger>

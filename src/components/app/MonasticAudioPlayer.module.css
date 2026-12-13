@@ -16,7 +16,7 @@
   padding: var(--space-2);
   border: var(--hairline);
   border-radius: var(--radius);
-  background: hsl(var(--card));
+  background: hsl(var(--leaf));
 }
 
 .miniPlay,
@@ -29,14 +29,14 @@
 }
 
 .miniPlay {
-  border: 1px solid hsl(var(--input));
+  border: 1px solid hsl(var(--field-line));
   border-radius: var(--radius);
-  color: hsl(var(--foreground));
+  color: hsl(var(--ink));
 }
 
 .miniClose {
   border-radius: var(--radius);
-  color: hsl(var(--muted-foreground));
+  color: hsl(var(--ink-soft));
 }
 
 @media (hover: hover) {
@@ -45,7 +45,7 @@
   }
 
   .miniClose:hover {
-    color: hsl(var(--foreground));
+    color: hsl(var(--ink));
   }
 }
 
@@ -74,7 +74,7 @@
 }
 
 .miniStatus {
-  color: hsl(var(--muted-foreground));
+  color: hsl(var(--ink-soft));
 }
 
 .player {
@@ -82,8 +82,8 @@
   inset: 0;
   z-index: 90;
   overflow-y: auto;
-  background: hsl(var(--background));
-  color: hsl(var(--foreground));
+  background: hsl(var(--page));
+  color: hsl(var(--ink));
 }
 
 .page {
@@ -136,7 +136,7 @@
   width: min(12rem, 52vw);
   height: min(12rem, 52vw);
   margin-top: var(--space-2);
-  color: hsl(var(--foreground));
+  color: hsl(var(--ink));
 }
 
 .artMark {
@@ -164,7 +164,7 @@
   margin-top: var(--space-2);
   font-size: var(--text-base);
   line-height: 1.65rem;
-  color: hsl(var(--muted-foreground));
+  color: hsl(var(--ink-soft));
 }
 
 .live {
@@ -175,14 +175,14 @@
   font-size: var(--text-sm);
   line-height: 1.4rem;
   font-weight: 600;
-  color: hsl(var(--foreground));
+  color: hsl(var(--ink));
 }
 
 .liveDot {
   width: 0.5rem;
   height: 0.5rem;
   border-radius: 9999px;
-  background: hsl(var(--primary));
+  background: hsl(var(--action));
 }
 
 .status {
@@ -190,11 +190,11 @@
   margin: var(--space-3) auto 0;
   font-size: var(--text-base);
   line-height: 1.65rem;
-  color: hsl(var(--muted-foreground));
+  color: hsl(var(--ink-soft));
 }
 
 .statusFailed {
-  color: hsl(var(--foreground));
+  color: hsl(var(--ink));
 }
 
 .controls {
@@ -202,7 +202,7 @@
   padding: var(--space-5);
   border: var(--hairline);
   border-radius: var(--radius);
-  background: hsl(var(--card));
+  background: hsl(var(--leaf));
 }
 
 .progress > * + * {
@@ -213,18 +213,18 @@
   font-size: var(--text-sm);
   line-height: 1.4rem;
   font-weight: 600;
-  color: hsl(var(--foreground));
+  color: hsl(var(--ink));
 }
 
 .partCount {
   font-weight: 400;
-  color: hsl(var(--muted-foreground));
+  color: hsl(var(--ink-soft));
 }
 
 .range {
   width: 100%;
   height: 0.5rem;
-  accent-color: hsl(var(--primary));
+  accent-color: hsl(var(--action));
 }
 
 .times {
@@ -233,7 +233,7 @@
   font-size: var(--text-sm);
   line-height: 1.4rem;
   font-variant-numeric: tabular-nums;
-  color: hsl(var(--muted-foreground));
+  color: hsl(var(--ink-soft));
 }
 
 .transport {
@@ -252,7 +252,7 @@
 .play {
   width: 5rem;
   height: 5rem;
-  color: hsl(var(--primary-foreground));
+  color: hsl(var(--on-action));
 }
 
 /* Nudges the triangle so it looks centred in the circle. */
@@ -278,7 +278,7 @@
   font-size: var(--text-sm);
   line-height: 1.4rem;
   font-weight: 600;
-  color: hsl(var(--muted-foreground));
+  color: hsl(var(--ink-soft));
 }
 
 .tool {
@@ -297,15 +297,15 @@
 @media (hover: hover) {
   .tool:hover,
   .ambient:hover {
-    border-color: hsl(var(--input));
-    color: hsl(var(--foreground));
+    border-color: hsl(var(--field-line));
+    color: hsl(var(--ink));
   }
 }
 
 .tool[aria-pressed="true"],
 .ambient[aria-pressed="true"] {
-  border-color: hsl(var(--foreground));
-  color: hsl(var(--foreground));
+  border-color: hsl(var(--ink));
+  color: hsl(var(--ink));
 }
 
 .toolLabel {
@@ -327,7 +327,7 @@
 .panelNote {
   font-size: var(--text-sm);
   line-height: 1.4rem;
-  color: hsl(var(--muted-foreground));
+  color: hsl(var(--ink-soft));
 }
 
 .ambients {
@@ -352,7 +352,7 @@
 .volumeIcon {
   flex-shrink: 0;
   font-size: 1rem;
-  color: hsl(var(--muted-foreground));
+  color: hsl(var(--ink-soft));
 }
 
 .volumeValue {
@@ -361,7 +361,7 @@
   font-size: var(--text-sm);
   line-height: 1.4rem;
   font-variant-numeric: tabular-nums;
-  color: hsl(var(--muted-foreground));
+  color: hsl(var(--ink-soft));
 }
 
 .lines {
@@ -370,7 +370,7 @@
   overflow-y: auto;
   font-size: var(--text-base);
   line-height: var(--leading-body);
-  color: hsl(var(--foreground));
+  color: hsl(var(--ink));
 }
 
 .lines > * + * {
@@ -385,7 +385,7 @@
   font-size: var(--text-sm);
   line-height: 1.4rem;
   font-weight: 600;
-  color: hsl(var(--muted-foreground));
+  color: hsl(var(--ink-soft));
 }
 
 .trackList {
@@ -394,7 +394,7 @@
   overflow: hidden;
   border: var(--hairline);
   border-radius: var(--radius);
-  background: hsl(var(--card));
+  background: hsl(var(--leaf));
 }
 
 .trackList > * + * {
@@ -432,7 +432,7 @@
   display: block;
   font-size: var(--text-sm);
   line-height: 1.4rem;
-  color: hsl(var(--muted-foreground));
+  color: hsl(var(--ink-soft));
 }
 
 .trackPlaying,
@@ -442,16 +442,16 @@
 }
 
 .trackPlaying {
-  color: hsl(var(--foreground));
+  color: hsl(var(--ink));
 }
 
 .trackPlay {
-  color: hsl(var(--muted-foreground));
+  color: hsl(var(--ink-soft));
 }
 
 .footnote {
   margin-top: var(--space-3);
   font-size: var(--text-sm);
   line-height: 1.4rem;
-  color: hsl(var(--muted-foreground));
+  color: hsl(var(--ink-soft));
 }

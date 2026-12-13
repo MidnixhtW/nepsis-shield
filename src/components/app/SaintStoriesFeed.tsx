@@ -5,7 +5,7 @@ import { MONTH_NAMES } from "@/content/westernSaints";
 import { clipUrl, useReader } from "@/lib/narration";
 import { spokenText } from "@/lib/narrationText";
 import { canPlayItems, startNarration, stopReadAloud, useReadAloud } from "@/lib/readAloud";
-import { cn } from "@/lib/utils";
+import { classes } from "@/lib/classes";
 import css from "./SaintStoriesFeed.module.css";
 import { Play, Stop } from "@/components/icons";
 
@@ -50,7 +50,7 @@ export function SaintStoriesFeed() {
                 <p className={css.saint}>
                   {story.saint}, {story.day}
                 </p>
-                <div tabIndex={0} role="region" aria-label={`${story.title}, full story`} className={cn("scripture-text", css.text)}>
+                <div tabIndex={0} role="region" aria-label={`${story.title}, full story`} className={classes("scripture-text", css.text)}>
                   {story.story.map((paragraph) => (
                     <p key={paragraph.slice(0, 32)}>{paragraph}</p>
                   ))}

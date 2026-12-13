@@ -7,8 +7,9 @@ import { clearInstallPrompt, isStandalone, subscribeToInstallPrompt, type Before
 import { LOOK_AROUND_STATE } from "@/lib/appEvents";
 import { APK_DOWNLOAD_IS_DIRECT, APK_DOWNLOAD_URL } from "@/lib/apkDownload";
 import { INSTALL_PAGE_URL } from "@/lib/publicSite";
+import { useCopied } from "@/hooks/useCopied";
 import { toast } from "sonner";
-import { cn } from "@/lib/utils";
+import { classes } from "@/lib/classes";
 import css from "./Download.module.css";
 
 type Device = "iphone" | "android" | "desktop";
@@ -34,6 +35,7 @@ export default function Download() {
   const [installed, setInstalled] = useState(false);
   const [prompt, setPrompt] = useState<BeforeInstallPromptEvent | null>(null);
   const [stepsOpen, setStepsOpen] = useState(false);
+  const [copied, markCopied] = useCopied();
 
   useEffect(() => {
     setDevice(detectDevice());
@@ -71,7 +73,7 @@ export default function Download() {
         return;
       }
       await navigator.clipboard.writeText(INSTALL_PAGE_URL);
-      toast.success("Link copied.");
+      markCopied();
     } catch {
       // Closing the share sheet is not an error.
     }
@@ -117,13 +119,13 @@ export default function Download() {
 
         <section aria-labelledby="share-title" className={css.share}>
           <h2 id="share-title" className={css.shareTitle}>Give it to someone</h2>
-          <p className={cn("scripture-text", css.shareText)}>
+          <p className={classes("scripture-text", css.shareText)}>
             Send the link, or let them scan the code from your screen. It opens this page on their phone.
           </p>
           <div className={css.shareBody}>
             <div className={css.shareActions}>
               <Button type="button" variant="outline" onClick={() => void share()} className={css.shareButton}>
-                Share the link
+                {copied ? "Copied" : "Share the link"}
               </Button>
               <a href="/install-qr.svg" download="nepsis-shield-install-qr.svg" className={css.quietLink}>
                 Save the code to print
@@ -151,7 +153,7 @@ export default function Download() {
             {STEPS[device].map((step, index) => (
               <li key={step} className={css.step}>
                 <span className={css.stepNumber}>{index + 1}</span>
-                <span className={cn("scripture-text", css.stepText)}>{step}</span>
+                <span className={classes("scripture-text", css.stepText)}>{step}</span>
               </li>
             ))}
           </ol>

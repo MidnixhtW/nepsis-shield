@@ -27,14 +27,14 @@
   margin-top: var(--space-1);
   font-size: var(--text-sm);
   line-height: var(--leading-body);
-  color: hsl(var(--foreground));
+  color: hsl(var(--ink));
 }
 
 .quiet {
   margin-top: var(--space-1);
   font-size: var(--text-sm);
   line-height: 1.4rem;
-  color: hsl(var(--muted-foreground));
+  color: hsl(var(--ink-soft));
 }
 
 .blockNote {
@@ -64,7 +64,7 @@
 }
 
 .rows > * + * {
-  border-top: 1px solid hsl(var(--border) / 0.6);
+  border-top: 1px solid hsl(var(--rule) / 0.6);
 }
 
 .nameResults {
@@ -104,7 +104,7 @@
   font-size: var(--text-xs);
   line-height: 1.15rem;
   font-weight: 400;
-  color: hsl(var(--muted-foreground));
+  color: hsl(var(--ink-soft));
 }
 
 .commemoration {
@@ -113,25 +113,25 @@
 
 .inlineLink {
   font-weight: 600;
-  color: hsl(var(--foreground));
+  color: hsl(var(--ink));
   text-decoration: underline;
-  text-decoration-color: hsl(var(--border));
+  text-decoration-color: hsl(var(--rule));
   text-underline-offset: 3px;
 }
 
 @media (hover: hover) {
   .inlineLink:hover {
-    text-decoration-color: hsl(var(--foreground));
+    text-decoration-color: hsl(var(--ink));
   }
 }
 
 .patrons {
   margin-top: var(--space-4);
-  border-block: 1px solid hsl(var(--border) / 0.6);
+  border-block: 1px solid hsl(var(--rule) / 0.6);
 }
 
 .patrons > * + * {
-  border-top: 1px solid hsl(var(--border) / 0.6);
+  border-top: 1px solid hsl(var(--rule) / 0.6);
 }
 
 .patron {
@@ -154,7 +154,7 @@
   font-size: var(--text-sm);
   line-height: 1.4rem;
   font-weight: 600;
-  color: hsl(var(--foreground));
+  color: hsl(var(--ink));
 }
 
 .patronSaints {
@@ -164,14 +164,14 @@
   line-height: 1.4rem;
   font-weight: 500;
   letter-spacing: normal;
-  color: hsl(var(--foreground));
+  color: hsl(var(--ink));
 }
 
 .patronNote {
   margin-top: var(--space-2);
   font-size: var(--text-sm);
   line-height: var(--leading-body);
-  color: hsl(var(--foreground));
+  color: hsl(var(--ink));
 }
 
 .patronBody {
@@ -181,7 +181,7 @@
 .patronPrayer {
   font-size: var(--text-base);
   line-height: 1.65rem;
-  color: hsl(var(--foreground));
+  color: hsl(var(--ink));
 }
 
 .patronActions {
@@ -192,7 +192,7 @@
 }
 
 .softBorder {
-  border-color: hsl(var(--border) / 0.6);
+  border-color: hsl(var(--rule) / 0.6);
 }
 
 .more {
@@ -203,7 +203,7 @@
   margin-top: var(--space-4);
   font-size: var(--text-sm);
   line-height: var(--leading-body);
-  color: hsl(var(--foreground));
+  color: hsl(var(--ink));
 }
 
 .todaySummary {
@@ -224,28 +224,31 @@
 }
 
 .openHint {
+  display: inline-flex;
+  min-height: var(--tap);
+  align-items: center;
   font-size: var(--text-xs);
   line-height: 1.15rem;
   font-weight: 500;
-  color: hsl(var(--muted-foreground));
+  color: hsl(var(--ink-soft));
 }
 
 .status {
   font-size: var(--text-sm);
   line-height: 1.4rem;
-  color: hsl(var(--muted-foreground));
+  color: hsl(var(--ink-soft));
 }
 
 .error {
   font-size: var(--text-sm);
   line-height: 1.4rem;
-  color: hsl(var(--destructive));
+  color: hsl(var(--danger));
 }
 
 .closing {
   font-size: var(--text-sm);
   line-height: var(--leading-body);
-  color: hsl(var(--foreground));
+  color: hsl(var(--ink));
 }
 
 @media (min-width: 40rem) {

@@ -5,7 +5,7 @@
   gap: var(--space-1) var(--space-4);
   font-size: var(--text-xs);
   line-height: 1.15rem;
-  color: hsl(var(--muted-foreground));
+  color: hsl(var(--ink-soft));
 }
 
 .link {
@@ -18,11 +18,7 @@
 
 @media (hover: hover) {
   .link:hover {
-    color: hsl(var(--foreground));
+    color: hsl(var(--ink));
     text-decoration-line: underline;
   }
-}
-
-.notice {
-  padding-block: var(--space-1);
 }

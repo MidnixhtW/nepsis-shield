@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { knotHaptic, markerHaptic } from "@/lib/haptics";
-import { cn } from "@/lib/utils";
+import { classes } from "@/lib/classes";
 import css from "./DarkPrayerRope.module.css";
 
 type WakeLockSentinelLike = { release: () => Promise<void> };
@@ -105,13 +105,13 @@ export function DarkPrayerRope({
       onContextMenu={(event) => event.preventDefault()}
     >
       <div className={css.layout}>
-        <p className={cn(css.hint, css.dim)}>Tap anywhere. Hold to leave.</p>
-        <p aria-live="off" className={cn(css.count, css.dim)}>{showCount ? (shownLabel ?? count) : ""}</p>
-        <p className={cn(css.footer, css.dim)}>{footer ?? `A pulse every ${every}`}</p>
+        <p className={classes(css.hint, css.dim)}>Tap anywhere. Hold to leave.</p>
+        <p aria-live="off" className={classes(css.count, css.dim)}>{showCount ? (shownLabel ?? count) : ""}</p>
+        <p className={classes(css.footer, css.dim)}>{footer ?? `A pulse every ${every}`}</p>
       </div>
       <button
         type="button"
-        className={cn(css.toggle, css.dim)}
+        className={classes(css.toggle, css.dim)}
         onPointerDown={(event) => event.stopPropagation()}
         onPointerUp={(event) => {
           event.stopPropagation();

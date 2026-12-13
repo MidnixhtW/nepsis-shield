@@ -36,19 +36,19 @@
 
 /* The one thing to do on a screen. Red, because in the book red marks rubrics and the one action. */
 .primary {
-  background-color: hsl(var(--primary));
-  color: hsl(var(--primary-foreground));
+  background-color: hsl(var(--action));
+  color: hsl(var(--on-action));
 }
 
 .primary:active {
-  background-color: hsl(var(--primary) / 0.8);
+  background-color: hsl(var(--action) / 0.8);
 }
 
 /* Everything else a person can do. */
 .outline {
-  border-color: hsl(var(--input));
+  border-color: hsl(var(--field-line));
   background-color: transparent;
-  color: hsl(var(--foreground));
+  color: hsl(var(--ink));
 }
 
 .outline:active,
@@ -57,19 +57,19 @@
 }
 
 .secondary {
-  background-color: hsl(var(--secondary));
-  color: hsl(var(--secondary-foreground));
+  background-color: hsl(var(--quiet));
+  color: hsl(var(--on-quiet));
 }
 
 .ghost {
-  color: hsl(var(--foreground));
+  color: hsl(var(--ink));
 }
 
 /* Never filled at rest, so it cannot be mistaken for the primary action. */
 .destructive {
-  border-color: hsl(var(--destructive));
+  border-color: hsl(var(--danger));
   background-color: transparent;
-  color: hsl(var(--destructive));
+  color: hsl(var(--danger));
 }
 
 /* Ink with an underline, never red: red is kept for rubrics and the one action. It sits inside a sentence,
@@ -77,18 +77,18 @@
 .link {
   min-height: 0;
   border-width: 0;
-  color: hsl(var(--foreground));
+  color: hsl(var(--ink));
   text-decoration-line: underline;
-  text-decoration-color: hsl(var(--border));
+  text-decoration-color: hsl(var(--rule));
   text-underline-offset: 3px;
 }
 
 @media (hover: hover) {
   .primary:hover {
-    background-color: hsl(var(--primary) / 0.9);
+    background-color: hsl(var(--action) / 0.9);
   }
   .primary:active {
-    background-color: hsl(var(--primary) / 0.8);
+    background-color: hsl(var(--action) / 0.8);
   }
   .outline:hover,
   .secondary:hover,
@@ -100,11 +100,11 @@
     background-color: hsl(var(--hover) / 0.7);
   }
   .destructive:hover {
-    background-color: hsl(var(--destructive));
-    color: hsl(var(--destructive-foreground));
+    background-color: hsl(var(--danger));
+    color: hsl(var(--on-danger));
   }
   .link:hover {
-    text-decoration-color: hsl(var(--foreground));
+    text-decoration-color: hsl(var(--ink));
   }
 }
 

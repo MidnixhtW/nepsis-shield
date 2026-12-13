@@ -1,15 +1,7 @@
-.card {
-  padding-block: var(--space-5);
+.section {
+  min-width: 0;
 }
 
-.layout {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
-  align-items: start;
-  gap: var(--space-5);
-}
-
-/* Heads the whole card, so it takes the section size. */
 .title {
   font-family: var(--font-heading);
   font-weight: var(--heading-weight);
@@ -22,107 +14,70 @@
   margin-top: var(--space-2);
   font-size: var(--text-sm);
   line-height: var(--leading-body);
-  color: hsl(var(--foreground));
+  color: hsl(var(--ink));
 }
 
-.modes {
+/* Hairline rows, the same as the Learn and Me lists. */
+.list {
   margin-top: var(--space-4);
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));
-  gap: var(--space-2);
+  border-top: 1px solid hsl(var(--rule) / 0.8);
 }
 
-.mode {
-  height: auto;
-  min-height: 4rem;
-  justify-content: flex-start;
-  white-space: normal;
-  padding: var(--space-2) var(--space-3);
-  text-align: left;
-  line-height: var(--leading-tight);
+@media (min-width: 40rem) {
+  .list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--space-5);
+  }
 }
 
-.mode[aria-pressed="true"] {
-  border-color: hsl(var(--foreground));
-  background-color: hsl(var(--hover));
+.item {
+  border-bottom: 1px solid hsl(var(--rule) / 0.8);
 }
 
-.modeText {
+.row {
+  display: flex;
+  min-height: 3.5rem;
+  align-items: center;
+  gap: var(--space-3);
+  padding-block: var(--space-3);
+}
+
+.row:focus-visible {
+  outline-offset: -2px;
+}
+
+@media (hover: hover) {
+  .row:hover {
+    background-color: hsl(var(--hover));
+  }
+}
+
+.rowText {
+  display: flex;
   min-width: 0;
   flex: 1 1 0%;
-  overflow-wrap: break-word;
+  flex-direction: column;
+  gap: 0.125rem;
 }
 
-.modeLabel {
-  display: block;
-  font-size: var(--text-sm);
-  font-weight: 600;
-  line-height: var(--leading-tight);
-}
-
-
-.brief {
-  min-width: 0;
-  overflow-wrap: break-word;
-}
-
-.briefTitle {
+.rowLabel {
   font-family: var(--font-heading);
   font-weight: var(--heading-weight);
   letter-spacing: var(--heading-tracking);
-  font-size: var(--text-lg);
-  line-height: 1.75rem;
+  font-size: var(--text-base);
+  line-height: var(--leading-tight);
 }
 
-.focus {
-  margin-top: var(--space-3);
+.rowHint {
   font-size: var(--text-sm);
-  line-height: var(--leading-body);
+  line-height: var(--leading-snug);
+  color: hsl(var(--ink-soft));
 }
 
-.prayer {
-  margin-top: var(--space-3);
-  border-left: 2px solid hsl(var(--border));
-  padding-left: var(--space-4);
-  line-height: var(--leading-body);
-}
-
-.steps {
-  margin-top: var(--space-4);
-  display: grid;
-  gap: var(--space-2);
-  font-size: var(--text-sm);
-  line-height: var(--leading-body);
-}
-
-.step {
-  display: flex;
-  gap: var(--space-3);
-}
-
-.stepNumber {
+.chevron {
   width: 1rem;
+  height: 1rem;
   flex-shrink: 0;
-  text-align: right;
-  color: hsl(var(--muted-foreground));
-}
-
-.reset {
-  margin-top: var(--space-4);
-  font-size: var(--text-sm);
-  line-height: var(--leading-body);
-}
-
-.suited {
-  margin-top: var(--space-4);
-  font-size: var(--text-sm);
-  line-height: 1.4rem;
-  color: hsl(var(--muted-foreground));
-}
-
-.actions {
-  margin-top: var(--space-4);
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-2);
+  color: hsl(var(--ink-soft));
 }

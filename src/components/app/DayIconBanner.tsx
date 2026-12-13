@@ -7,7 +7,7 @@ import { ShareCardButton } from "@/components/app/ShareCardButton";
 import type { DailyData } from "@/lib/orthocal";
 import { clockDate, clockTime, prayerHourName, useNow } from "@/lib/prayerHours";
 import { useResponderMode } from "@/lib/responderMode";
-import { cn } from "@/lib/utils";
+import { classes } from "@/lib/classes";
 import css from "./DayIconBanner.module.css";
 
 // The top of Today: the day's icon, whole and uncropped, in a thin brass mount, with its credit as the
@@ -65,25 +65,25 @@ export function DayIconBanner({
   const words = (
     <>
       {/* The ribbon marks where the year stands, in the season's colour; the name itself is ink, as red means "do". */}
-      <Heading className={cn(css.title, headingLevel === "h2" && css.titleSecondary)}>
+      <Heading className={classes(css.title, headingLevel === "h2" && css.titleSecondary)}>
         <SeasonRibbon className={css.ribbon} />
         <span className={css.titleText}>{heading}</span>
       </Heading>
       {/* The hour of prayer follows the facts on wider screens, as the header used to show it. */}
-      <p className={cn(css.line, !line && css.lineEmpty)}>
+      <p className={classes(css.line, !line && css.lineEmpty)}>
         {line}
         <span className={css.hour}>{line ? " · " : ""}{prayerHourName(now)}</span>
       </p>
       {fast || tone ? (
         <ul aria-label="At a glance" className={css.glance}>
           {fast ? (
-            <li className={cn("meta-label", css.glanceItem)}>
-              <span aria-hidden className={cn(css.fastDot, FAST_DOT[fast.kind])} />
+            <li className={classes("meta-label", css.glanceItem)}>
+              <span aria-hidden className={classes(css.fastDot, FAST_DOT[fast.kind])} />
               <span className="sr-only">Fasting today: </span>
               {fast.label}
             </li>
           ) : null}
-          {tone ? <li className={cn("meta-label", css.glanceItem, css.tone)}>Tone {tone}</li> : null}
+          {tone ? <li className={classes("meta-label", css.glanceItem, css.tone)}>Tone {tone}</li> : null}
         </ul>
       ) : null}
     </>
@@ -117,7 +117,7 @@ export function DayIconBanner({
               // screen, or less where the phone is too narrow for the icon's proportions.
               style={{ height: `min(40vh, calc((100vw - 2rem) * ${(icon.height / icon.width).toFixed(4)}))` }}
               onError={() => setFailed(true)}
-              className={cn("icon-panel", css.icon)}
+              className={classes("icon-panel", css.icon)}
             />
             <figcaption className={css.caption}>
               <a href={icon.sourceUrl} target="_blank" rel="noopener noreferrer" className={css.credit}>

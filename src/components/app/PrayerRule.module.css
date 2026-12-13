@@ -9,12 +9,6 @@
   gap: var(--space-4);
 }
 
-.titleRow {
-  display: flex;
-  align-items: center;
-  gap: var(--space-2);
-}
-
 .title {
   font-size: var(--text-base);
   line-height: 1.65rem;
@@ -22,18 +16,11 @@
   letter-spacing: -0.025em;
 }
 
-.count {
-  font-size: var(--text-xs);
-  line-height: 1.15rem;
-  font-weight: 600;
-  color: hsl(var(--foreground));
-}
-
 .intro {
   margin-top: var(--space-1);
   font-size: var(--text-sm);
   line-height: 1.4rem;
-  color: hsl(var(--muted-foreground));
+  color: hsl(var(--ink-soft));
 }
 
 .separator {
@@ -72,13 +59,12 @@
 }
 
 .mode[data-state="on"] {
-  border-color: hsl(var(--foreground));
+  border-color: hsl(var(--ink));
   background-color: hsl(var(--hover));
 }
 
 .steps {
   display: grid;
-  gap: var(--space-2);
 }
 
 .step {
@@ -86,10 +72,8 @@
   align-items: center;
   justify-content: space-between;
   gap: var(--space-3);
-  border: var(--hairline);
-  border-radius: var(--radius);
-  background-color: hsl(var(--muted) / 0.2);
-  padding: var(--space-3) var(--space-4);
+  border-bottom: var(--hairline);
+  padding-block: var(--space-3);
 }
 
 .stepLabel {
@@ -103,7 +87,7 @@
 .muted {
   font-size: var(--text-sm);
   line-height: 1.4rem;
-  color: hsl(var(--muted-foreground));
+  color: hsl(var(--ink-soft));
 }
 
 .actions {
@@ -113,7 +97,7 @@
 }
 
 .outlined {
-  border-color: hsl(var(--border));
+  border-color: hsl(var(--rule));
 }
 
 .trailingIcon {
@@ -137,7 +121,7 @@
 .customizeTrigger {
   border: var(--hairline);
   border-radius: var(--radius);
-  background-color: hsl(var(--muted) / 0.2);
+  background-color: hsl(var(--wash) / 0.2);
   padding-inline: var(--space-4);
   text-align: left;
   text-decoration-line: none;
@@ -156,7 +140,7 @@
   gap: var(--space-3);
   border: var(--hairline);
   border-radius: var(--radius);
-  background-color: hsl(var(--background));
+  background-color: hsl(var(--page));
   padding: var(--space-4);
 }
 
@@ -165,7 +149,7 @@
   gap: var(--space-2);
   border: var(--hairline);
   border-radius: var(--radius);
-  background-color: hsl(var(--muted) / 0.2);
+  background-color: hsl(var(--wash) / 0.2);
   padding: var(--space-3);
 }
 
@@ -208,12 +192,12 @@
 /* Keeps the icon button's 44px target. */
 .removeStep {
   flex-shrink: 0;
-  color: hsl(var(--muted-foreground));
+  color: hsl(var(--ink-soft));
 }
 
 @media (hover: hover) {
   .removeStep:hover {
-    color: hsl(var(--destructive));
+    color: hsl(var(--danger));
   }
 }
 
@@ -240,7 +224,7 @@
 .privacyBox {
   border: var(--hairline);
   border-radius: var(--radius);
-  background-color: hsl(var(--muted) / 0.2);
+  background-color: hsl(var(--wash) / 0.2);
   padding: var(--space-4);
 }
 
@@ -252,7 +236,7 @@
   gap: var(--space-3);
   border: var(--hairline);
   border-radius: var(--radius);
-  background-color: hsl(var(--background));
+  background-color: hsl(var(--page));
   padding: var(--space-3) var(--space-4);
 }
 

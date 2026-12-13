@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Check } from "@/components/icons";
 import { Card } from "@/components/ui/card";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
-import { cn } from "@/lib/utils";
+import { classes } from "@/lib/classes";
 import css from "./CommunionPrep.module.css";
 
 // Practice differs between parishes, so the checklist defers to the priest throughout.
@@ -67,7 +67,7 @@ function PrayerSection({ id, title, hint, prayers }: { id: string; title: string
           <AccordionItem key={prayer.title} value={`${id}-${index}`}>
             <AccordionTrigger className={css.prayerTrigger}>{prayer.title}</AccordionTrigger>
             <AccordionContent>
-              <div className={cn("scripture-text", css.prayerText)}>
+              <div className={classes("scripture-text", css.prayerText)}>
                 {prayer.lines.map((line) => (
                   <p key={line}>{line}</p>
                 ))}
@@ -102,11 +102,11 @@ export function CommunionPrep() {
                   className={css.step}
                 >
                   <span
-                    className={cn(css.box, checked && css.boxChecked)}
+                    className={classes(css.box, checked && css.boxChecked)}
                   >
                     {checked ? <Check className={css.tick} /> : null}
                   </span>
-                  <span className={cn(checked && css.stepDone)}>{item}</span>
+                  <span className={classes(checked && css.stepDone)}>{item}</span>
                 </button>
               </li>
             );

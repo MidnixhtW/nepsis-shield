@@ -30,7 +30,7 @@ import {
   useLearnState,
   type DueReview,
 } from "@/lib/learnByHeart";
-import { cn } from "@/lib/utils";
+import { classes } from "@/lib/classes";
 
 const LIST_URL = "/learn?tab=byheart";
 
@@ -129,7 +129,7 @@ function TapInOrder({ text, onDone }: { text: string; onDone: (slips: number) =>
               key={id}
               type="button"
               onClick={() => tap(id, piece)}
-              className={cn(css.word, wrong === id && css.wordWrong)}
+              className={classes(css.word, wrong === id && css.wordWrong)}
             >
               {piece}
             </button>
@@ -147,8 +147,8 @@ function StepTrack({ level }: { level: number }) {
     <ol aria-label="Steps" className={css.steps}>
       {STEPS.map((step, index) => (
         <li key={step} aria-current={index === level ? "step" : undefined} className={css.step}>
-          <span className={cn(css.stepBar, index < level && css.stepBarDone, index === level && css.stepBarCurrent)} />
-          <span className={cn(css.stepLabel, index === level && css.stepLabelCurrent)}>{step}</span>
+          <span className={classes(css.stepBar, index < level && css.stepBarDone, index === level && css.stepBarCurrent)} />
+          <span className={classes(css.stepLabel, index === level && css.stepLabelCurrent)}>{step}</span>
         </li>
       ))}
     </ol>
@@ -339,7 +339,7 @@ function ReviewSession() {
             {current.prayer.title}
             {current.prayer.sections.length > 1 ? <span className={css.placeholder}>, section {current.section + 1}</span> : null}
           </h2>
-          <p className={cn(css.meta, css.numbers)}>Review {index + 1} of {queue.length}</p>
+          <p className={classes(css.meta, css.numbers)}>Review {index + 1} of {queue.length}</p>
         </div>
         {outcome === null ? (
           <TapInOrder
@@ -404,7 +404,7 @@ function PrayerList() {
                   >
                     <span className={css.prayerHead}>
                       <span className={css.prayerTitle}>{prayer.title}</span>
-                      <span className={cn(css.prayerStatus, known === total && css.prayerStatusKnown)}>
+                      <span className={classes(css.prayerStatus, known === total && css.prayerStatusKnown)}>
                         {known === total ? <Check aria-hidden className={css.knownIcon} /> : null}{status}
                       </span>
                     </span>

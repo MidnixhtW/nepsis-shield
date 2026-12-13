@@ -2,7 +2,7 @@ import { useId, useState } from "react";
 import { ChevronDown } from "@/components/icons";
 import { hasCommentary, useChapterCommentary, type FatherQuote } from "@/lib/commentary";
 import type { OrthocalReading } from "@/lib/orthocal";
-import { cn } from "@/lib/utils";
+import { classes } from "@/lib/classes";
 import css from "./GospelFathers.module.css";
 
 const FIRST_SHOWN = 4;
@@ -61,7 +61,7 @@ export function GospelFathers({ reading }: { reading?: OrthocalReading }) {
             {quotes.length} {quotes.length === 1 ? "passage" : "passages"} from Chrysostom, Cyril and others
           </span>
         </span>
-        <ChevronDown className={cn(css.chevron, open && css.chevronOpen)} />
+        <ChevronDown className={classes(css.chevron, open && css.chevronOpen)} />
       </button>
       {open ? (
         <div id={panelId} className={css.panel}>
@@ -71,7 +71,7 @@ export function GospelFathers({ reading }: { reading?: OrthocalReading }) {
                 {quote.father}
                 <span className={css.where}>, on {quote.range ? `${book} ${quote.range}` : quote.where}</span>
               </figcaption>
-              <blockquote className={cn("scripture-text", css.quote)}>{quote.text}</blockquote>
+              <blockquote className={classes("scripture-text", css.quote)}>{quote.text}</blockquote>
               <p className={css.source}>{quote.source}</p>
             </figure>
           ))}

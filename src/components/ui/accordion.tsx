@@ -2,7 +2,7 @@ import * as React from "react";
 import * as AccordionPrimitive from "@radix-ui/react-accordion";
 import { ChevronDown } from "@/components/icons";
 
-import { cn } from "@/lib/utils";
+import { classes } from "@/lib/classes";
 import css from "./accordion.module.css";
 
 const Accordion = AccordionPrimitive.Root;
@@ -13,7 +13,7 @@ const AccordionItem = React.forwardRef<
 >(({ className, ...props }, ref) => (
   <AccordionPrimitive.Item
     ref={ref}
-    className={cn(css.item, className)}
+    className={classes(css.item, className)}
     {...props}
   />
 ));
@@ -26,7 +26,7 @@ const AccordionTrigger = React.forwardRef<
   <AccordionPrimitive.Header className={css.header}>
     <AccordionPrimitive.Trigger
       ref={ref}
-      className={cn(css.trigger, className)}
+      className={classes(css.trigger, className)}
       {...props}
     >
       {children}
@@ -45,7 +45,7 @@ const AccordionContent = React.forwardRef<
     className={css.content}
     {...props}
   >
-    <div className={cn(css.body, className)}>{children}</div>
+    <div className={classes(css.body, className)}>{children}</div>
   </AccordionPrimitive.Content>
 ));
 

@@ -9,10 +9,10 @@ import { PUBLIC_SITE_URL } from "@/lib/publicSite";
 export type ReaderId = "abba" | "anna" | "timba" | "maria" | "device";
 
 export const READERS: Array<{ id: ReaderId; name: string; note: string }> = [
-  { id: "abba", name: "Abba", note: "Calm and fatherly" },
-  { id: "anna", name: "Anna", note: "Slow, reverent, light Slavic accent" },
-  { id: "timba", name: "Timba", note: "Soft-spoken and serene" },
-  { id: "maria", name: "Maria", note: "Soft and prayerful, light Hispanic accent" },
+  { id: "abba", name: "Abba", note: "Man's voice" },
+  { id: "anna", name: "Anna", note: "Woman's voice, slow" },
+  { id: "timba", name: "Timba", note: "Man's voice" },
+  { id: "maria", name: "Maria", note: "Woman's voice" },
   { id: "device", name: "Device voice", note: "Your phone's built-in voice" },
 ];
 

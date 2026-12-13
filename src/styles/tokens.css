@@ -1,5 +1,5 @@
-/* Sizes shared by every component. Colours are per theme, in brand.css; use them as hsl(var(--foreground)) or,
-   with alpha, hsl(var(--foreground) / 0.14). */
+/* Sizes shared by every component. Colours are per theme, in brand.css; use them as hsl(var(--ink)) or,
+   with alpha, hsl(var(--ink) / 0.14). */
 :root {
   /* Type, set like a prayer book: labels 13, controls 15, reading 17, section heads 20 and 24, titles 30 and 44. */
   --text-xs: 0.8125rem;
@@ -29,5 +29,5 @@
   --ease: cubic-bezier(0.2, 0, 0, 1);
   --fast: 120ms;
   --medium: 200ms;
-  --hairline: 1px solid hsl(var(--border));
+  --hairline: 1px solid hsl(var(--rule));
 }

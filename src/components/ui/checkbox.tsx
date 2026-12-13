@@ -2,7 +2,7 @@ import * as React from "react";
 import * as CheckboxPrimitive from "@radix-ui/react-checkbox";
 import { Check } from "@/components/icons";
 
-import { cn } from "@/lib/utils";
+import { classes } from "@/lib/classes";
 import css from "./checkbox.module.css";
 
 const Checkbox = React.forwardRef<
@@ -11,7 +11,7 @@ const Checkbox = React.forwardRef<
 >(({ className, ...props }, ref) => (
   <CheckboxPrimitive.Root
     ref={ref}
-    className={cn(css.checkbox, className)}
+    className={classes(css.checkbox, className)}
     {...props}
   >
     <CheckboxPrimitive.Indicator

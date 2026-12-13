@@ -1,7 +1,7 @@
 .trigger {
-  border: 1px solid hsl(var(--input));
+  border: 1px solid hsl(var(--field-line));
   background-color: transparent;
-  color: hsl(var(--foreground));
+  color: hsl(var(--ink));
   border-radius: var(--radius);
 }
 
@@ -44,15 +44,15 @@
   width: 1rem;
   height: 1rem;
   flex-shrink: 0;
-  color: hsl(var(--muted-foreground));
+  color: hsl(var(--ink-soft));
 }
 
 .menu {
   max-height: var(--radix-dropdown-menu-content-available-height);
   width: 16rem;
   overflow-y: auto;
-  border-color: hsl(var(--border));
-  background-color: hsl(var(--popover));
+  border-color: hsl(var(--rule));
+  background-color: hsl(var(--float));
   padding: var(--space-2);
 }
 
@@ -76,7 +76,7 @@
   flex-shrink: 0;
   place-items: center;
   border-radius: 9999px;
-  border: 1px solid hsl(var(--foreground) / 0.25);
+  border: 1px solid hsl(var(--ink) / 0.25);
 }
 
 .swatchDot {
@@ -93,7 +93,7 @@
   flex-shrink: 0;
   overflow: hidden;
   border-radius: 9999px;
-  border: 1px solid hsl(var(--foreground) / 0.25);
+  border: 1px solid hsl(var(--ink) / 0.25);
 }
 
 .splitHalf {
@@ -118,18 +118,18 @@
   display: block;
   font-size: var(--text-xs);
   line-height: var(--leading-tight);
-  color: hsl(var(--muted-foreground));
+  color: hsl(var(--ink-soft));
 }
 
 .choiceNote {
-  color: hsl(var(--foreground));
+  color: hsl(var(--ink));
 }
 
 .check {
   width: 1rem;
   height: 1rem;
   flex-shrink: 0;
-  color: hsl(var(--foreground));
+  color: hsl(var(--ink));
   opacity: 0;
 }
 

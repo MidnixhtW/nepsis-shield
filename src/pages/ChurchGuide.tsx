@@ -20,7 +20,7 @@ import { ocaSaintSearchUrl } from "@/lib/patronSaints";
 import { LOOK_AROUND_STATE } from "@/lib/appEvents";
 import { SITE_ORIGIN } from "@/lib/routeMeta";
 import NotFound from "@/pages/NotFound";
-import { cn } from "@/lib/utils";
+import { classes } from "@/lib/classes";
 import css from "./ChurchGuide.module.css";
 
 const LONG = "EEEE, MMMM d, yyyy";
@@ -84,7 +84,7 @@ function Section({ title, children }: { title: string; children: ReactNode }) {
 function KeepItInTheApp({ line }: { line: string }) {
   return (
     <section className={css.keep}>
-      <p className={cn("scripture-text", css.keepLine)}>{line}</p>
+      <p className={classes("scripture-text", css.keepLine)}>{line}</p>
       <div className={css.keepActions}>
         <Button asChild className={css.keepPrimary}>
           <Link to="/today">Open Nepsis Shield</Link>
@@ -118,7 +118,7 @@ function FeastPage({ slug }: { slug: string }) {
     <article>
       <Breadcrumb to="/feasts" label="Feasts and fasts" />
       <h1 className={css.title}>{feast.name}</h1>
-      <p className={cn("scripture-text", css.lead)}>
+      <p className={classes("scripture-text", css.lead)}>
         {feast.fixed
           ? `Next kept on ${format(next, LONG)} on the New Calendar, and ${format(nextOld, LONG)} on the Old Calendar.`
           : `Next kept on ${format(next, LONG)}, on both the New and the Old Calendar, since it follows Pascha.`}
@@ -168,7 +168,7 @@ function FastPage({ id }: { id: SeasonId }) {
       <h1 className={css.title}>
         The {season.name} {season.start.getFullYear()}
       </h1>
-      <p className={cn("scripture-text", css.lead)}>
+      <p className={classes("scripture-text", css.lead)}>
         {format(season.start, "MMMM d")} to {format(season.end, LONG)} on the New Calendar
         {seasonOld && seasonOld.start.getTime() !== season.start.getTime()
           ? `, and ${format(seasonOld.start, "MMMM d")} to ${format(seasonOld.end, LONG)} on the Old Calendar`
@@ -191,7 +191,7 @@ function FastPage({ id }: { id: SeasonId }) {
                 Day {index + 1}, {format(new Date(season.start.getFullYear(), season.start.getMonth(), season.start.getDate() + index), "EEEE, MMMM d")}
               </p>
               <p className={css.dayTitle}>{day.title}</p>
-              {day.prayer ? <p className={cn("scripture-text", css.dayPrayer)}>{day.prayer.text}</p> : null}
+              {day.prayer ? <p className={classes("scripture-text", css.dayPrayer)}>{day.prayer.text}</p> : null}
               <p className={css.dayPractice}>{day.practice}</p>
             </li>
           ))}
@@ -212,12 +212,12 @@ function SaintPage({ slug }: { slug: string }) {
     <article>
       <Breadcrumb to="/saint-prayers" label="Prayers to the saints" />
       <h1 className={css.title}>Prayer to {saint.name.replace(/^Holy /, "the Holy ")}</h1>
-      <p className={cn("scripture-text", css.lead)}>
+      <p className={classes("scripture-text", css.lead)}>
         Asked for help {saint.needs.map((item) => item.note.replace(/\.$/, "").replace(/^For /, "for ")).join("; ")}.
       </p>
       <div className={css.leadGap} />
       <Section title="The prayer">
-        <p className={cn("scripture-text drop-cap", css.prayer)}>{saint.prayer}</p>
+        <p className={classes("scripture-text drop-cap", css.prayer)}>{saint.prayer}</p>
       </Section>
       {feast ? (
         <Section title="Feast day">
@@ -247,7 +247,7 @@ function FeastsIndex() {
   return (
     <article>
       <h1 className={css.indexTitle}>Feasts and fasts of the Orthodox Church</h1>
-      <p className={cn("scripture-text", css.lead)}>Pascha, the Twelve Great Feasts and the fasts of the year, soonest first. Dates are on the New Calendar; each page gives the Old Calendar too.</p>
+      <p className={classes("scripture-text", css.lead)}>Pascha, the Twelve Great Feasts and the fasts of the year, soonest first. Dates are on the New Calendar; each page gives the Old Calendar too.</p>
       <div className={css.leadGap} />
       <Section title="The great feasts">
         <ul className={css.entries}>
@@ -279,7 +279,7 @@ function SaintsIndex() {
   return (
     <article>
       <h1 className={css.indexTitle}>Prayers to the saints</h1>
-      <p className={cn("scripture-text", css.lead)}>Short prayers to the saints Orthodox Christians ask for help, each with what they are asked for.</p>
+      <p className={classes("scripture-text", css.lead)}>Short prayers to the saints Orthodox Christians ask for help, each with what they are asked for.</p>
       <div className={css.leadGap} />
       <Section title="Saints by name">
         <ul className={css.saintEntries}>

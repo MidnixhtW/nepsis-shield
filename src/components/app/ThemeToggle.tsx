@@ -10,7 +10,7 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import { cn } from "@/lib/utils";
+import { classes } from "@/lib/classes";
 import { DEFAULT_THEME, THEME_CHOSEN_KEY, followsSystemAppearance, systemChurchYearTheme, type AppTheme } from "@/components/app/ThemeProvider";
 import { removeStoredItem, setStoredItem } from "@/lib/deviceStorage";
 import css from "./ThemeToggle.module.css";
@@ -74,7 +74,7 @@ export function ThemeToggle({
           type="button"
           size={variant === "icon" ? "icon" : "default"}
           variant="ghost"
-          className={cn(css.trigger, variant === "icon" ? css.triggerIcon : css.triggerRow)}
+          className={classes(css.trigger, variant === "icon" ? css.triggerIcon : css.triggerRow)}
           aria-label={`Theme: ${activeLabel}. Choose appearance.`}
           title={`Theme: ${activeLabel}`}
         >
@@ -104,7 +104,7 @@ export function ThemeToggle({
             <span className={css.choiceName}>Match my phone</span>
             <span className={css.choiceDescription}>Day or Night, as your phone is set</span>
           </span>
-          <Check className={cn(css.check, auto && css.checkOn)} />
+          <Check className={classes(css.check, auto && css.checkOn)} />
         </DropdownMenuItem>
         {themes.map((option) => {
           const selected = !auto && option.value === activeTheme;
@@ -127,7 +127,7 @@ export function ThemeToggle({
                 {/* A page cannot dim the screen itself, so Night watch asks for it. */}
                 {option.note ? <span className={css.choiceNote}>{option.note}</span> : null}
               </span>
-              <Check className={cn(css.check, selected && css.checkOn)} />
+              <Check className={classes(css.check, selected && css.checkOn)} />
             </DropdownMenuItem>
           );
         })}

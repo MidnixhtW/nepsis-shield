@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { ChevronDown, Close, Pause, Play, SkipBack, SkipForward, Volume } from "@/components/icons";
 import { Button } from "@/components/ui/button";
-import { cn } from "@/lib/utils";
+import { classes } from "@/lib/classes";
 import { useAudio } from "@/components/app/AudioProvider";
 import { BrandMark } from "@/components/app/BrandMark";
 import { ambientTracks, sanctuaryTracks } from "@/lib/audioTracks";
@@ -146,7 +146,7 @@ export function MonasticAudioPlayer() {
               </p>
             ) : null}
             {statusLine ? (
-              <p role="status" className={cn(css.status, failed && css.statusFailed)}>
+              <p role="status" className={classes(css.status, failed && css.statusFailed)}>
                 {statusLine}
               </p>
             ) : null}
@@ -195,7 +195,7 @@ export function MonasticAudioPlayer() {
               )}
             </div>
 
-            <div className={cn(css.tools, live && css.toolsLive)}>
+            <div className={classes(css.tools, live && css.toolsLive)}>
               <ToolButton active={showMixer} label="Ambient" onClick={() => setShowMixer((v) => !v)} />
               {live ? null : <ToolButton active={showText} label="Text" onClick={() => setShowText((v) => !v)} />}
               <ToolButton
@@ -242,9 +242,9 @@ export function MonasticAudioPlayer() {
             ) : null}
 
             {!live && showText && segment ? (
-              <div className={cn(css.panel, css.textPanel)}>
+              <div className={classes(css.panel, css.textPanel)}>
                 <p className={css.partTitle}>{segment.title}</p>
-                <div className={cn("scripture-text", css.lines)}>
+                <div className={classes("scripture-text", css.lines)}>
                   {segment.lines.map((line, index) => (
                     <p key={index}>{line}</p>
                   ))}

@@ -20,7 +20,7 @@
   width: auto;
   max-width: 100%;
   box-shadow:
-    0 0 0 3px hsl(var(--background)),
+    0 0 0 3px hsl(var(--page)),
     0 0 0 4px hsl(var(--brass) / 0.45);
 }
 
@@ -43,7 +43,7 @@
   font-size: var(--text-xs);
   line-height: var(--leading-snug);
   letter-spacing: 0.02em;
-  color: hsl(var(--muted-foreground));
+  color: hsl(var(--ink-soft));
 }
 
 .credit {
@@ -54,7 +54,7 @@
 
 @media (hover: hover) {
   .credit:hover {
-    color: hsl(var(--foreground));
+    color: hsl(var(--ink));
     text-decoration: underline;
     text-decoration-thickness: 1px;
     text-underline-offset: 0.25em;
@@ -113,7 +113,7 @@
   text-wrap: balance;
   font-size: var(--text-base);
   line-height: 1.65rem;
-  color: hsl(var(--muted-foreground));
+  color: hsl(var(--ink-soft));
   font-variant-numeric: tabular-nums;
 }
 
@@ -142,7 +142,7 @@
   flex-wrap: wrap;
   align-items: center;
   gap: var(--space-1) var(--space-5);
-  color: hsl(var(--foreground) / 0.75);
+  color: hsl(var(--ink) / 0.75);
 }
 
 .glanceItem {
@@ -163,7 +163,7 @@
 }
 
 .fastStrict {
-  background: hsl(var(--destructive));
+  background: hsl(var(--danger));
 }
 
 .fastRelaxed {

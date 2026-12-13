@@ -58,7 +58,7 @@ for (const file of files) {
       // A literal compared against (size === "lg") or passed to a method (line.startsWith("R.")) is data, not a class.
       const before = text.slice(0, lit.index).trimEnd();
       // Variant options passed as an object (buttonVariants({ size: "lg" })) are not classes either.
-      if (/\(\{[^}]*\w\s*:$/.test(before) || /(===|!==|==|!=)$/.test(before) || /[\w$]\s*\($/.test(before.replace(/\b(cn|clsx)\($/, ""))) continue;
+      if (/\(\{[^}]*\w\s*:$/.test(before) || /(===|!==|==|!=)$/.test(before) || /[\w$]\s*\($/.test(before.replace(/\b(classes)\($/, ""))) continue;
       for (const token of lit[2].replace(/\$\{[^}]*\}/g, " ").split(/\s+/).filter(Boolean)) {
         if (!allowed.has(token)) unknown.push(token);
       }

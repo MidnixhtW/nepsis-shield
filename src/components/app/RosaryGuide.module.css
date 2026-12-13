@@ -12,7 +12,7 @@
 .riteNote {
   font-size: var(--text-sm);
   line-height: var(--leading-body);
-  color: hsl(var(--foreground));
+  color: hsl(var(--ink));
 }
 
 .card {
@@ -38,7 +38,7 @@
   margin-top: var(--space-1);
   font-size: var(--text-sm);
   line-height: 1.4rem;
-  color: hsl(var(--muted-foreground));
+  color: hsl(var(--ink-soft));
 }
 
 .sets {
@@ -58,7 +58,7 @@
 }
 
 .choice[data-state="on"] {
-  border-color: hsl(var(--foreground));
+  border-color: hsl(var(--ink));
   background-color: hsl(var(--hover));
 }
 
@@ -78,7 +78,7 @@
   margin-top: var(--space-3);
   font-size: var(--text-xs);
   line-height: 1.15rem;
-  color: hsl(var(--muted-foreground));
+  color: hsl(var(--ink-soft));
 }
 
 .patterns {
@@ -107,7 +107,7 @@
 .finishedNote {
   font-size: var(--text-sm);
   line-height: 1.4rem;
-  color: hsl(var(--muted-foreground));
+  color: hsl(var(--ink-soft));
 }
 
 .again {
@@ -132,7 +132,7 @@
   font-size: var(--text-sm);
   line-height: 1.4rem;
   font-style: italic;
-  color: hsl(var(--muted-foreground));
+  color: hsl(var(--ink-soft));
 }
 
 .prayerText {
@@ -172,7 +172,7 @@
   margin-top: var(--space-1);
   font-size: var(--text-sm);
   line-height: var(--leading-body);
-  color: hsl(var(--foreground));
+  color: hsl(var(--ink));
 }
 
 .darkButton {

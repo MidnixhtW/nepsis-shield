@@ -14,7 +14,7 @@ import { spokenText } from "@/lib/narrationText";
 import { canPlayItems, startNarration, stopReadAloud, useReadAloud, type ReadAloudPart } from "@/lib/readAloud";
 import { dayKey, mysteryDays, mysterySetForDay, useRosaryPattern, type RosaryPattern } from "@/lib/rosarySchedule";
 import { knotHaptic, markerHaptic } from "@/lib/haptics";
-import { cn } from "@/lib/utils";
+import { classes } from "@/lib/classes";
 import css from "./RosaryGuide.module.css";
 
 /** From Pascha through Pentecost the Regina Caeli is said in place of the Angelus. */
@@ -170,7 +170,7 @@ function RosaryCounter() {
           <ToggleGroupItem
             key={id}
             value={id}
-            className={cn(css.choice, css.setChoice)}
+            className={classes(css.choice, css.setChoice)}
           >
             {mysterySets[id].label.replace(" Mysteries", "")}
           </ToggleGroupItem>
@@ -190,7 +190,7 @@ function RosaryCounter() {
             <ToggleGroupItem
               key={item.id}
               value={item.id}
-              className={cn(css.choice, css.patternChoice)}
+              className={classes(css.choice, css.patternChoice)}
             >
               {item.label}
             </ToggleGroupItem>
@@ -291,7 +291,7 @@ function AngelusCard() {
       <Separator className={css.separator} />
       <div className={css.antiphon}>
         {prayer.lines.map((line, index) => (
-          <p key={index} className={cn(line.startsWith("R.") && css.response, line.startsWith("Let us pray") && css.collect)}>
+          <p key={index} className={classes(line.startsWith("R.") && css.response, line.startsWith("Let us pray") && css.collect)}>
             {line}
           </p>
         ))}

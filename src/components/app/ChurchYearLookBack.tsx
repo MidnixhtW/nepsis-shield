@@ -3,7 +3,7 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { getStoredItem, setStoredItem } from "@/lib/deviceStorage";
 import { churchDate, type ChurchCalendar } from "@/lib/fastingSeasons";
-import { cn } from "@/lib/utils";
+import { classes } from "@/lib/classes";
 import css from "./ChurchYearLookBack.module.css";
 
 const HIDDEN_KEY = "church-year-look-back:hidden";
@@ -35,7 +35,7 @@ export function ChurchYearLookBack({ today, calendar }: { today: Date; calendar:
       <h2 id="church-year-title" className={css.title}>
         Thou blessest the crown of the year with Thy goodness
       </h2>
-      <div className={cn("scripture-text", css.lines)}>
+      <div className={classes("scripture-text", css.lines)}>
         {lines.map((line) => (
           <p key={line}>{line}</p>
         ))}

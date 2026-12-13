@@ -10,12 +10,12 @@
 .noteText {
   font-size: var(--text-sm);
   line-height: var(--leading-body);
-  color: hsl(var(--foreground));
+  color: hsl(var(--ink));
 }
 
 .noteName {
   font-weight: 600;
-  color: hsl(var(--foreground));
+  color: hsl(var(--ink));
 }
 
 .title {
@@ -27,7 +27,7 @@
   margin-top: var(--space-1);
   font-size: var(--text-sm);
   line-height: 1.4rem;
-  color: hsl(var(--muted-foreground));
+  color: hsl(var(--ink-soft));
 }
 
 .progressLine {
@@ -43,11 +43,11 @@
 .day {
   height: 0.5rem;
   flex: 1 1 0%;
-  background-color: hsl(var(--muted));
+  background-color: hsl(var(--wash));
 }
 
 .dayPrayed {
-  background-color: hsl(var(--primary));
+  background-color: hsl(var(--action));
 }
 
 .actions {

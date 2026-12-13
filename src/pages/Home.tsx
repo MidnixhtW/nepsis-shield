@@ -4,7 +4,7 @@ import { DayIconBanner } from "@/components/app/DayIconBanner";
 import { useDailyCalendar } from "@/hooks/useDailyCalendar";
 import { Capacitor } from "@capacitor/core";
 import { Button } from "@/components/ui/button";
-import { cn } from "@/lib/utils";
+import { classes } from "@/lib/classes";
 import { BrandMark } from "@/components/app/BrandMark";
 import { ONBOARDING_KEY } from "@/components/app/QuickStartDialog";
 import { LOOK_AROUND_STATE } from "@/lib/appEvents";
@@ -62,7 +62,7 @@ function TodayHeroLive() {
         .join(" and ")
     : "";
   return (
-    <section aria-label="Today" className={cn(css.hero, css.heroLive)}>
+    <section aria-label="Today" className={classes(css.hero, css.heroLive)}>
       <DayIconBanner
         today={today}
         calendar={settings.calendarMode}
@@ -70,7 +70,7 @@ function TodayHeroLive() {
         tone={query.data?.tone?.value}
         fasting={query.data?.fasting}
       />
-      {readings ? <p className={cn("scripture-text", css.readings)}>Today&rsquo;s readings: {readings}.</p> : null}
+      {readings ? <p className={classes("scripture-text", css.readings)}>Today&rsquo;s readings: {readings}.</p> : null}
     </section>
   );
 }
@@ -97,11 +97,11 @@ export default function Home() {
           <div className={css.about}>
             <div>
               <h2 id="what-it-is" className={css.aboutTitle}>A prayer book for those who serve</h2>
-              <p className={cn("scripture-text", css.aboutText)}>
+              <p className={classes("scripture-text", css.aboutText)}>
                 Morning, evening and night prayers, the day&rsquo;s readings and saints, and the fasts of the Church year. Free, with
                 no account, and it works with no signal.
               </p>
-              <p className={cn("scripture-text", css.aboutText)}>
+              <p className={classes("scripture-text", css.aboutText)}>
                 <em>Nepsis</em> is the Church&rsquo;s word for watchfulness: keeping the heart awake to God.
               </p>
               <div className={css.aboutAction}>
@@ -110,12 +110,12 @@ export default function Home() {
             </div>
             <figure className={css.excerpt} aria-label="From the morning prayers">
               <p className="rubric">Make the sign of the Cross, and begin.</p>
-              <p className={cn("scripture-text drop-cap", css.excerptLine)}>
+              <p className={classes("scripture-text drop-cap", css.excerptLine)}>
                 In the name of the Father, and of the Son, and of the Holy Spirit. Amen.
               </p>
-              <p className={cn("scripture-text", css.excerptLine)}>Glory to Thee, our God, glory to Thee.</p>
-              <p className={cn("rubric", css.excerptRubric)}>O Heavenly King</p>
-              <p className={cn("scripture-text", css.excerptPrayer)}>
+              <p className={classes("scripture-text", css.excerptLine)}>Glory to Thee, our God, glory to Thee.</p>
+              <p className={classes("rubric", css.excerptRubric)}>O Heavenly King</p>
+              <p className={classes("scripture-text", css.excerptPrayer)}>
                 O Heavenly King, the Comforter, the Spirit of Truth, Who art everywhere and fillest all things, Treasury of blessings
                 and Giver of life: come and abide in us, and cleanse us from every impurity, and save our souls, O Good One.
               </p>

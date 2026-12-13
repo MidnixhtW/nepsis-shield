@@ -37,13 +37,13 @@
   margin-top: var(--space-1);
   font-size: var(--text-sm);
   line-height: 1.4rem;
-  color: hsl(var(--muted-foreground));
+  color: hsl(var(--ink-soft));
 }
 
 .note {
   font-size: var(--text-sm);
   line-height: 1.4rem;
-  color: hsl(var(--muted-foreground));
+  color: hsl(var(--ink-soft));
 }
 
 .field {
@@ -55,7 +55,7 @@
   font-size: var(--text-sm);
   line-height: 1.4rem;
   font-weight: 500;
-  color: hsl(var(--foreground));
+  color: hsl(var(--ink));
 }
 
 .optionLabel {
@@ -70,7 +70,7 @@
 }
 
 .selectSoft {
-  background: hsl(var(--background) / 0.7);
+  background: hsl(var(--page) / 0.7);
 }
 
 .pickerSlot {
@@ -87,7 +87,7 @@
 
 .toggleRowSplit {
   margin-top: var(--space-4);
-  border-top: 1px solid hsl(var(--border) / 0.6);
+  border-top: 1px solid hsl(var(--rule) / 0.6);
   padding-top: var(--space-3);
 }
 
@@ -107,9 +107,20 @@
 .inset {
 }
 
+.buttonRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-top: var(--space-3);
+}
+
+.buttonRow .softButton {
+  margin-top: 0;
+}
+
 .softButton {
   margin-top: var(--space-3);
-  border-color: hsl(var(--border) / 0.6);
+  border-color: hsl(var(--rule) / 0.6);
 }
 
 .advanced {

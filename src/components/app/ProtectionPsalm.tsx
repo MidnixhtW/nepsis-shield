@@ -1,6 +1,6 @@
 import { Link } from "react-router";
 import { PSALM_90_VERSES } from "@/content/prayersToLearn";
-import { cn } from "@/lib/utils";
+import { classes } from "@/lib/classes";
 import css from "./ProtectionPsalm.module.css";
 
 // Psalm 90 in the Septuagint numbering used by the Orthodox Church (Psalm 91 in most English Bibles),
@@ -11,7 +11,7 @@ export function ProtectionPsalm() {
       <p className={css.intro}>
         Prayed by Orthodox Christians in danger and fear, and carried by many soldiers. Read it slowly, aloud if you can.
       </p>
-      <ol className={cn("scripture-text", css.verses)}>
+      <ol className={classes("scripture-text", css.verses)}>
         {PSALM_90_VERSES.map((verse, index) => (
           <li key={index} className={css.verse}>
             <span className={css.number}>{index + 1}</span>

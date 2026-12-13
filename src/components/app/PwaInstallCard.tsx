@@ -114,7 +114,6 @@ export function PwaInstallCard() {
 
     await registration.update();
     setSwReady(true);
-    toast.success("Offline-ready pages checked.");
   }
 
   return (

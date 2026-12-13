@@ -22,7 +22,7 @@ import { Separator } from "@/components/ui/separator";
 import { PrayerRule } from "@/components/app/PrayerRule";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { PRAYER_FAVORITE_AREA, prayerFavoriteLink, toggleFavorite, useFavorites } from "@/lib/favorites";
-import { cn } from "@/lib/utils";
+import { classes } from "@/lib/classes";
 import { prayerAnchor } from "@/lib/prayerSearch";
 import css from "./PrayerBook.module.css";
 import { morningTrinity, morningFather, morningTheotokos, morningAngel, morningPatron, eveningIntro, eveningFather, eveningChrist, eveningSpirit, eveningTheotokos, nightPrayer, theotokosShort, stMichaelInvocation, stMichaelBeforeWatch, stMichaelProtection, SAINT_PRAYERS, SAINT_FILTERS, sharedPrayerBasics, repentancePrayer, griefPrayer, absentFromLiturgyPrayer, thanksgivingPrayer, mercyPrayer, beforeMeals, afterMeals, ocaOccasions, favoritePrayerOptions, prayerSources } from "@/content/prayerBookTexts";
@@ -35,7 +35,7 @@ function PrayerBlock({ id, title, lines }: { id?: string; title: string; lines: 
   const part = { text: spokenText(spoken), audio: clipUrl(reader, spoken) };
   const playing = reading.title === title;
   return (
-    <div id={id} className={cn(css.panel, css.tinted)} data-prayer={prayerAnchor(title)}>
+    <div id={id} className={classes(css.panel, css.tinted)} data-prayer={prayerAnchor(title)}>
       <div className={css.panelHeader}>
         <h3 className={css.panelTitle}>{title}</h3>
         {canPlayItems([part]) ? (
@@ -63,7 +63,7 @@ function PrayerBlock({ id, title, lines }: { id?: string; title: string; lines: 
 
 function SharedPrayerBlock({ prayer }: { prayer: SharedPrayer }) {
   return (
-    <div className={cn(css.panel, css.tinted)} data-prayer={prayer.id}>
+    <div className={classes(css.panel, css.tinted)} data-prayer={prayer.id}>
       <p className={css.sharedTitle}>{prayer.title}</p>
       <p className={css.origin}>{prayer.origin}</p>
       <div className={`scripture-text ${css.lines} ${css.linesAfterNote}`}>
@@ -174,7 +174,7 @@ export function PrayerBook({ showRule = true }: { showRule?: boolean }) {
         <Card role="region" aria-labelledby="for-now-title" className={css.card}>
           <h2 id="for-now-title" className={css.forNowTitle}>{forNow.title}</h2>
           <p className={css.forNowLead}>{forNow.first}</p>
-          <div className={cn(css.stack, css.spaced)}>
+          <div className={classes(css.stack, css.spaced)}>
             {forNow.prayers.map((prayer) => (
               <SharedPrayerBlock key={prayer.id} prayer={prayer} />
             ))}
@@ -217,7 +217,7 @@ export function PrayerBook({ showRule = true }: { showRule?: boolean }) {
           })}
         </div>
         {shownPrayers.length ? (
-          <div className={cn(css.stack, css.spaced)}>
+          <div className={classes(css.stack, css.spaced)}>
             {shownPrayers.map((prayer) => (
               <PrayerBlock key={prayer.id} id={`favorite-prayer-${prayer.id}`} title={prayer.title} lines={prayer.lines} />
             ))}
@@ -240,7 +240,7 @@ export function PrayerBook({ showRule = true }: { showRule?: boolean }) {
 
         <Accordion type="single" collapsible className={css.accordion} defaultValue={section} key={section ?? "book"}>
           <AccordionItem value="shared" id="prayer-section-shared" className={css.item}>
-            <AccordionTrigger className={cn(css.trigger, css.tinted)}>
+            <AccordionTrigger className={classes(css.trigger, css.tinted)}>
               <span>Shared Christian basics</span>
             </AccordionTrigger>
             <AccordionContent className={css.content}>
@@ -260,8 +260,8 @@ export function PrayerBook({ showRule = true }: { showRule?: boolean }) {
             </AccordionContent>
           </AccordionItem>
 
-          <AccordionItem value="catholic-orthodox" id="prayer-section-catholic-orthodox" className={cn(css.item, css.itemSpaced)}>
-            <AccordionTrigger className={cn(css.trigger, css.tinted)}>
+          <AccordionItem value="catholic-orthodox" id="prayer-section-catholic-orthodox" className={classes(css.item, css.itemSpaced)}>
+            <AccordionTrigger className={classes(css.trigger, css.tinted)}>
               <span>Shared by Catholics and Orthodox</span>
             </AccordionTrigger>
             <AccordionContent className={css.content}>
@@ -277,8 +277,8 @@ export function PrayerBook({ showRule = true }: { showRule?: boolean }) {
           </AccordionItem>
 
           {settings.westernRite ? (
-          <AccordionItem value="western" id="prayer-section-western" className={cn(css.item, css.itemSpaced)}>
-            <AccordionTrigger className={cn(css.trigger, css.tinted)}>
+          <AccordionItem value="western" id="prayer-section-western" className={classes(css.item, css.itemSpaced)}>
+            <AccordionTrigger className={classes(css.trigger, css.tinted)}>
               <span>Western prayers and the Western Rite</span>
             </AccordionTrigger>
             <AccordionContent className={css.content}>
@@ -309,7 +309,7 @@ export function PrayerBook({ showRule = true }: { showRule?: boolean }) {
           </AccordionItem>
           ) : null}
 
-          <AccordionItem value="st-michael" id="prayer-section-st-michael" className={cn(css.item, css.itemSpaced)}>
+          <AccordionItem value="st-michael" id="prayer-section-st-michael" className={classes(css.item, css.itemSpaced)}>
             <AccordionTrigger className={css.trigger}>
               <span>St. Michael the Archangel</span>
             </AccordionTrigger>
@@ -352,8 +352,8 @@ export function PrayerBook({ showRule = true }: { showRule?: boolean }) {
             </AccordionContent>
           </AccordionItem>
 
-          <AccordionItem value="morning" id="prayer-section-morning" className={cn(css.item, css.itemSpaced)}>
-            <AccordionTrigger className={cn(css.trigger, css.tinted)}>
+          <AccordionItem value="morning" id="prayer-section-morning" className={classes(css.item, css.itemSpaced)}>
+            <AccordionTrigger className={classes(css.trigger, css.tinted)}>
               <span>Morning</span>
             </AccordionTrigger>
             <AccordionContent className={css.content}>
@@ -381,8 +381,8 @@ export function PrayerBook({ showRule = true }: { showRule?: boolean }) {
             </AccordionContent>
           </AccordionItem>
 
-          <AccordionItem value="evening" id="prayer-section-evening" className={cn(css.item, css.itemSpaced)}>
-            <AccordionTrigger className={cn(css.trigger, css.tinted)}>
+          <AccordionItem value="evening" id="prayer-section-evening" className={classes(css.item, css.itemSpaced)}>
+            <AccordionTrigger className={classes(css.trigger, css.tinted)}>
               <span>Evening</span>
             </AccordionTrigger>
             <AccordionContent className={css.content}>
@@ -410,8 +410,8 @@ export function PrayerBook({ showRule = true }: { showRule?: boolean }) {
             </AccordionContent>
           </AccordionItem>
 
-          <AccordionItem value="night" id="prayer-section-night" className={cn(css.item, css.itemSpaced)}>
-            <AccordionTrigger className={cn(css.trigger, css.tinted)}>
+          <AccordionItem value="night" id="prayer-section-night" className={classes(css.item, css.itemSpaced)}>
+            <AccordionTrigger className={classes(css.trigger, css.tinted)}>
               <span>Night / before sleep</span>
             </AccordionTrigger>
             <AccordionContent className={css.content}>
@@ -434,13 +434,13 @@ export function PrayerBook({ showRule = true }: { showRule?: boolean }) {
             </AccordionContent>
           </AccordionItem>
 
-          <AccordionItem value="occasions" id="prayer-section-occasions" className={cn(css.item, css.itemSpaced)}>
-            <AccordionTrigger className={cn(css.trigger, css.tinted)}>
+          <AccordionItem value="occasions" id="prayer-section-occasions" className={classes(css.item, css.itemSpaced)}>
+            <AccordionTrigger className={classes(css.trigger, css.tinted)}>
               <span>OCA: Occasions</span>
             </AccordionTrigger>
             <AccordionContent className={css.content}>
               <div className={css.stack}>
-                <div className={cn(css.panel, css.tinted)}>
+                <div className={classes(css.panel, css.tinted)}>
                   <h3 className={css.panelTitle}>
                     Official sources (OCA)
                   </h3>
@@ -454,8 +454,8 @@ export function PrayerBook({ showRule = true }: { showRule?: boolean }) {
             </AccordionContent>
           </AccordionItem>
 
-          <AccordionItem value="communion" id="prayer-section-communion" className={cn(css.item, css.itemSpaced)}>
-            <AccordionTrigger className={cn(css.trigger, css.tinted)}>
+          <AccordionItem value="communion" id="prayer-section-communion" className={classes(css.item, css.itemSpaced)}>
+            <AccordionTrigger className={classes(css.trigger, css.tinted)}>
               <span>More sources</span>
             </AccordionTrigger>
             <AccordionContent className={css.content}>
@@ -463,7 +463,7 @@ export function PrayerBook({ showRule = true }: { showRule?: boolean }) {
                 {prayerSources.map((group) => (
                   <div
                     key={group.group}
-                    className={cn(css.panel, css.tinted)}
+                    className={classes(css.panel, css.tinted)}
                   >
                     <h3 className={css.panelTitle}>
                       {group.group}
@@ -479,8 +479,8 @@ export function PrayerBook({ showRule = true }: { showRule?: boolean }) {
             </AccordionContent>
           </AccordionItem>
 
-          <AccordionItem value="meals" id="prayer-section-meals" className={cn(css.item, css.itemSpaced)}>
-            <AccordionTrigger className={cn(css.trigger, css.tinted)}>
+          <AccordionItem value="meals" id="prayer-section-meals" className={classes(css.item, css.itemSpaced)}>
+            <AccordionTrigger className={classes(css.trigger, css.tinted)}>
               <span>Meals</span>
             </AccordionTrigger>
             <AccordionContent className={css.content}>
@@ -505,8 +505,8 @@ export function PrayerBook({ showRule = true }: { showRule?: boolean }) {
             </AccordionContent>
           </AccordionItem>
 
-          <AccordionItem value="saints" id="prayer-section-saints" className={cn(css.item, css.itemSpaced)}>
-            <AccordionTrigger className={cn(css.trigger, css.tinted)}>
+          <AccordionItem value="saints" id="prayer-section-saints" className={classes(css.item, css.itemSpaced)}>
+            <AccordionTrigger className={classes(css.trigger, css.tinted)}>
               <span>Saints & intercessions</span>
             </AccordionTrigger>
             <AccordionContent className={css.content}>
@@ -542,7 +542,7 @@ export function PrayerBook({ showRule = true }: { showRule?: boolean }) {
 
                 <PrayerBlock title="Short prayers to the Theotokos" lines={theotokosShort} />
 
-                <div className={cn(css.panel, css.tinted)}>
+                <div className={classes(css.panel, css.tinted)}>
                   <p className={css.browseTitle}>
                     Browse
                   </p>
@@ -571,7 +571,7 @@ export function PrayerBook({ showRule = true }: { showRule?: boolean }) {
                   {filteredSaints.map((p) => (
                     <div
                       key={p.id}
-                      className={cn(css.panel, css.tinted)}
+                      className={classes(css.panel, css.tinted)}
                       data-prayer={p.id}
                     >
                       <div className={css.saintHeader}>
@@ -597,7 +597,7 @@ export function PrayerBook({ showRule = true }: { showRule?: boolean }) {
                         <Button
                           asChild
                           variant="outline"
-                          className={cn(css.outlined, css.troparion)}
+                          className={classes(css.outlined, css.troparion)}
                         >
                           <a
                             href={p.ocaTroparionUrl}

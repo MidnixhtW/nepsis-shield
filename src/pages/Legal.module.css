@@ -1,6 +1,6 @@
 .link {
   font-weight: 600;
-  color: hsl(var(--foreground));
+  color: hsl(var(--ink));
   text-decoration: underline;
   text-underline-offset: 2px;
 }
@@ -14,7 +14,7 @@
 
 .term {
   font-weight: 600;
-  color: hsl(var(--foreground));
+  color: hsl(var(--ink));
 }
 
 .tabs {
@@ -33,17 +33,17 @@
   line-height: 1.4rem;
   font-weight: 600;
   text-underline-offset: 4px;
-  color: hsl(var(--muted-foreground));
+  color: hsl(var(--ink-soft));
 }
 
 .tab[aria-current="page"] {
-  color: hsl(var(--foreground));
+  color: hsl(var(--ink));
   text-decoration: underline;
 }
 
 @media (hover: hover) {
   .tab:hover {
-    color: hsl(var(--foreground));
+    color: hsl(var(--ink));
     text-decoration: underline;
   }
 }
@@ -61,7 +61,7 @@
 .intro {
   font-size: var(--text-base);
   line-height: var(--leading-body);
-  color: hsl(var(--foreground));
+  color: hsl(var(--ink));
 }
 
 .section {
@@ -69,20 +69,20 @@
   gap: var(--space-3);
   font-size: var(--text-sm);
   line-height: var(--leading-body);
-  color: hsl(var(--foreground));
+  color: hsl(var(--ink));
 }
 
 .sectionTitle {
   font-size: var(--text-base);
   line-height: 1.65rem;
   font-weight: 600;
-  color: hsl(var(--foreground));
+  color: hsl(var(--ink));
 }
 
 .updated {
   font-size: var(--text-sm);
   line-height: 1.4rem;
-  color: hsl(var(--muted-foreground));
+  color: hsl(var(--ink-soft));
 }
 
 @media (min-width: 40rem) {

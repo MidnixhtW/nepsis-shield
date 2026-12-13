@@ -2,7 +2,6 @@ import type { ReactNode } from "react";
 import { Link } from "react-router";
 import { ChevronRight } from "@/components/icons";
 import { FavoriteStar } from "@/components/app/FavoriteStar";
-import { WatchfulnessLog } from "@/components/app/WatchfulnessLog";
 import { PatronOpening } from "@/components/app/PatronOpening";
 import { PrayerPartner } from "@/components/app/PrayerPartner";
 import { useFavorites } from "@/lib/favorites";
@@ -60,8 +59,6 @@ export function MeHub() {
       <PageHead title={t("me.title")} className={css.intro} />
 
       <PatronOpening />
-
-      <WatchfulnessLog />
 
       <PrayerPartner />
 

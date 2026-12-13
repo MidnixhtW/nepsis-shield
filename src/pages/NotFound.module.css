@@ -11,7 +11,7 @@
   margin-top: var(--space-3);
   font-size: var(--text-base);
   line-height: var(--leading-body);
-  color: hsl(var(--foreground));
+  color: hsl(var(--ink));
 }
 
 .path {

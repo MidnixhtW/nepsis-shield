@@ -20,13 +20,15 @@ import {
 import { createAllDayEventsIcs, downloadTextFile } from "@/lib/ics";
 import { PUBLIC_SITE_URL } from "@/lib/publicSite";
 import { isNativeReminderUnavailable, scheduleSeasonReminders } from "@/lib/systemPrayerReminders";
-import { cn } from "@/lib/utils";
+import { classes } from "@/lib/classes";
 import { startsOpenOnWideScreen } from "@/lib/wideScreen";
 import { COUNTED_FASTS, getFastCount, keepFastTogether, keptOnThisDevice, type FastCounts } from "@/lib/fastCount";
 import { PARISH_CHANGED_EVENT, getParish, newParishCode, parishLink, setParish, type Parish } from "@/lib/parish";
 import { Input } from "@/components/ui/input";
+import { useCopied } from "@/hooks/useCopied";
 import { toast } from "sonner";
 import css from "./SeasonJourneyCard.module.css";
+import { dayIcon } from "@/lib/dayIcon";
 
 /** True once native fast reminders are on, so they can be rolled forward each time the app opens. */
 const FAST_REMINDERS_KEY = "fasting-journeys:native-reminders";
@@ -41,6 +43,7 @@ function fastReminders(today: Date, calendar: ChurchCalendar) {
 
 // Invite others into the season: the phone's share sheet where available, otherwise copy the text.
 function ShareSeasonButton({ season }: { season: SeasonInstance }) {
+  const [copied, markCopied] = useCopied();
   async function share() {
     const url = `${PUBLIC_SITE_URL}/today`;
     const text = `A free Orthodox companion for the ${season.name}: a short prayer and practice for each day.`;
@@ -50,7 +53,7 @@ function ShareSeasonButton({ season }: { season: SeasonInstance }) {
         return;
       }
       await navigator.clipboard.writeText(`${text} ${url}`);
-      toast.success("Invitation copied. Paste it anywhere to share.");
+      markCopied();
     } catch (error) {
       // Closing the share sheet is not an error worth reporting.
       if ((error as Error)?.name !== "AbortError") toast.error("Couldn't share right now.");
@@ -59,7 +62,7 @@ function ShareSeasonButton({ season }: { season: SeasonInstance }) {
 
   return (
     <Button type="button" variant="ghost" size="sm" onClick={() => void share()}>
-      Invite someone
+      {copied ? "Copied" : "Invite someone"}
     </Button>
   );
 }
@@ -129,6 +132,7 @@ function KeepingTogether({ season }: { season: SeasonInstance }) {
   const [parish, setParishState] = useState<Parish | null>(getParish);
   const [naming, setNaming] = useState(false);
   const [parishName, setParishName] = useState("");
+  const [copied, markCopied] = useCopied();
   const counted = COUNTED_FASTS.includes(season.id);
 
   useEffect(() => {
@@ -161,7 +165,7 @@ function KeepingTogether({ season }: { season: SeasonInstance }) {
     const next = await keepFastTogether(season);
     setBusy(false);
     if (next === null) {
-      toast.error("Couldn't add you right now. Please try again.");
+      toast.error("Couldn't add you. Check your signal and tap again.");
       return;
     }
     setCounts(next);
@@ -177,7 +181,7 @@ function KeepingTogether({ season }: { season: SeasonInstance }) {
         return;
       }
       await navigator.clipboard.writeText(`${text} ${url}`);
-      toast.success("Parish link copied. Send it to your parish group.");
+      markCopied();
     } catch (error) {
       if ((error as Error)?.name !== "AbortError") toast.error("Couldn't share right now.");
     }
@@ -224,7 +228,7 @@ function KeepingTogether({ season }: { season: SeasonInstance }) {
       </div>
       {parish ? (
         <Button type="button" variant="link" size="sm" className={css.inlineAction} onClick={() => void shareParish(parish)}>
-          Share the {parish.name} link
+          {copied ? "Copied" : `Share the ${parish.name} link`}
         </Button>
       ) : naming ? (
         <form onSubmit={startParish} className={css.parishForm}>
@@ -253,7 +257,7 @@ function KeepingTogether({ season }: { season: SeasonInstance }) {
 // ("Christ is born!") is on the feast-greeting card, so it is not repeated here.
 function FastEnding({ season }: { season: SeasonInstance }) {
   return (
-    <Card className={cn(css.card, css.cardRoomy)} aria-labelledby="season-ending-title">
+    <Card className={classes(css.card, css.cardRoomy)} aria-labelledby="season-ending-title">
       <h2 id="season-ending-title" className={css.title}>
         {FEAST_AFTER_FAST[season.id] ?? season.name}
       </h2>
@@ -274,8 +278,8 @@ function DayBody({ day }: { day: JourneyDay }) {
       <p className={css.text}>{day.theme}</p>
       {day.prayer ? (
         <figure className={css.prayer}>
-          <blockquote className={cn("scripture-text", css.prayerText)}>{day.prayer.text}</blockquote>
-          <figcaption className={cn(css.accentLabel, css.prayerSource)}>{day.prayer.source}</figcaption>
+          <blockquote className={classes("scripture-text", css.prayerText)}>{day.prayer.text}</blockquote>
+          <figcaption className={classes(css.accentLabel, css.prayerSource)}>{day.prayer.source}</figcaption>
         </figure>
       ) : null}
       <div>
@@ -283,7 +287,7 @@ function DayBody({ day }: { day: JourneyDay }) {
         <p className={css.practice}>{day.practice}</p>
       </div>
       {day.link?.href.startsWith("/") ? (
-        <Link to={day.link.href} className={cn(css.link, css.dayLink)}>
+        <Link to={day.link.href} className={classes(css.link, css.dayLink)}>
           {day.link.label}
         </Link>
       ) : day.link ? (
@@ -291,7 +295,7 @@ function DayBody({ day }: { day: JourneyDay }) {
           href={day.link.href}
           target="_blank"
           rel="noopener noreferrer"
-          className={cn(css.link, css.dayLink)}
+          className={classes(css.link, css.dayLink)}
         >
           {day.link.label} <ExternalLink />
           <span className="sr-only"> (opens in a new tab)</span>
@@ -323,11 +327,11 @@ function JourneyList({
               type="button"
               aria-expanded={expanded}
               onClick={() => setOpen(expanded ? null : index)}
-              className={cn(css.listDay, isToday && css.listDayToday)}
+              className={classes(css.listDay, isToday && css.listDayToday)}
             >
               <span className={css.listDate}>{format(addDays(season.start, index), "EEE d MMM")}</span>
               <span className={css.listTitle}>{day.title}</span>
-              <ChevronDown className={cn(css.chevron, css.listChevron, expanded && css.chevronOpen)} />
+              <ChevronDown className={classes(css.chevron, css.listChevron, expanded && css.chevronOpen)} />
             </button>
             {expanded ? (
               <div className={css.listBody}>
@@ -356,7 +360,11 @@ export function SeasonJourneyCard({ today, calendar }: { today: Date; calendar: 
 
     return (
       <section className={css.section} aria-labelledby="season-journey-title">
-        <h2 id="season-journey-title" className={css.title}>{day.title}</h2>
+        {/* On a plain season day the banner above takes a named day ("Sunday of the Forefathers") as Today's heading,
+            so the card does not repeat it. On a feast the banner names the feast and the card keeps the day's title. */}
+        <h2 id="season-journey-title" className={css.title}>
+          {!day.title.startsWith(season.name) && dayIcon(today, calendar).title === season.name ? "Verse and practice" : day.title}
+        </h2>
         {bodyOpen ? (
           <div id="season-day-body" className={css.body}>
             <DayBody day={day} />
@@ -368,7 +376,7 @@ export function SeasonJourneyCard({ today, calendar }: { today: Date; calendar: 
             aria-expanded={false}
             aria-controls="season-day-body"
             onClick={() => setBodyOpen(true)}
-            className={cn(css.link, css.toggle, css.openBody)}
+            className={classes(css.link, css.toggle, css.openBody)}
           >
             Today&rsquo;s verse and practice <ChevronDown className={css.chevron} />
           </button>
@@ -385,13 +393,13 @@ export function SeasonJourneyCard({ today, calendar }: { today: Date; calendar: 
           type="button"
           aria-expanded={showAll}
           onClick={() => setShowAll((open) => !open)}
-          className={cn(css.link, css.toggle, css.seeAll)}
+          className={classes(css.link, css.toggle, css.seeAll)}
         >
-          See every day <ChevronDown className={cn(css.chevron, showAll && css.chevronOpen)} />
+          See every day <ChevronDown className={classes(css.chevron, showAll && css.chevronOpen)} />
         </button>
         {showAll ? (
           <>
-            <Link to={`/fasts/${season.id}`} className={cn(css.link, css.tapLink, css.about)}>
+            <Link to={`/fasts/${season.id}`} className={classes(css.link, css.tapLink, css.about)}>
               About the {season.name}: dates and how it is kept
             </Link>
             <JourneyList season={season} calendar={calendar} todayIndex={index} />
@@ -414,7 +422,7 @@ export function SeasonJourneyCard({ today, calendar }: { today: Date; calendar: 
     const firstDay = journeyDay(season, 0, calendar);
     return (
       <Card className={css.card} aria-labelledby="season-journey-title">
-        <h2 id="season-journey-title" className={cn(css.title, css.titleStrong)}>
+        <h2 id="season-journey-title" className={classes(css.title, css.titleStrong)}>
           {season.name} begins {format(season.start, "EEEE, MMMM d")}
         </h2>
         <p className={css.meta}>Coming up, {daysUntil === 1 ? "tomorrow" : `in ${daysUntil} days`}</p>
@@ -424,9 +432,9 @@ export function SeasonJourneyCard({ today, calendar }: { today: Date; calendar: 
             type="button"
             aria-expanded={showAll}
             onClick={() => setShowAll((open) => !open)}
-            className={cn(css.link, css.toggle)}
+            className={classes(css.link, css.toggle)}
           >
-            Preview the days <ChevronDown className={cn(css.chevron, showAll && css.chevronOpen)} />
+            Preview the days <ChevronDown className={classes(css.chevron, showAll && css.chevronOpen)} />
           </button>
           <div className={css.upcomingActions}>
             <ShareSeasonButton season={season} />

@@ -5,8 +5,9 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { BACKGROUNDS, GLOSSARY, JOURNEY_STAGES } from "@/content/becomingOrthodox";
 import { getStoredItem, setStoredItem } from "@/lib/deviceStorage";
-import { cn } from "@/lib/utils";
+import { classes } from "@/lib/classes";
 import css from "./BecomingOrthodox.module.css";
+import { useCopied } from "@/hooks/useCopied";
 import { toast } from "sonner";
 
 const KEY = "journey:becoming-orthodox:v1";
@@ -25,6 +26,7 @@ export function BecomingOrthodox() {
   const [store, setStore] = useState<JourneyStore>(load);
   const index = JOURNEY_STAGES.findIndex((item) => item.id === store.stage);
   const stage = JOURNEY_STAGES[index];
+  const [copied, markCopied] = useCopied();
 
   function save(next: JourneyStore) {
     setStore(next);
@@ -47,10 +49,10 @@ export function BecomingOrthodox() {
       if (navigator.share) await navigator.share({ title: "Becoming Orthodox", text });
       else {
         await navigator.clipboard.writeText(text);
-        toast.success("Copied. Paste it in a message to your sponsor or priest.");
+        markCopied();
       }
     } catch (error) {
-      if ((error as Error)?.name !== "AbortError") toast.error("Couldn't share. Please try again.");
+      if ((error as Error)?.name !== "AbortError") toast.error("Couldn't open sharing on this phone.");
     }
   }
 
@@ -71,9 +73,9 @@ export function BecomingOrthodox() {
                   type="button"
                   aria-current={active ? "step" : undefined}
                   onClick={() => save({ ...store, stage: item.id })}
-                  className={cn(css.stage, active && css.stageActive)}
+                  className={classes(css.stage, active && css.stageActive)}
                 >
-                  <span className={cn(css.stageNumber, (active || past) && css.stageNumberReached)}>
+                  <span className={classes(css.stageNumber, (active || past) && css.stageNumberReached)}>
                     {past ? <Check aria-hidden className={css.tick} /> : itemIndex + 1}
                   </span>
                   <span className={css.stageTitle}>{item.title}</span>
@@ -109,10 +111,10 @@ export function BecomingOrthodox() {
                   onClick={() => toggleStep(step)}
                   className={css.step}
                 >
-                  <span className={cn(css.box, checked && css.boxChecked)}>
+                  <span className={classes(css.box, checked && css.boxChecked)}>
                     {checked ? <Check aria-hidden className={css.tick} /> : null}
                   </span>
-                  <span className={cn(checked && css.stepDone)}>{step}</span>
+                  <span className={classes(checked && css.stepDone)}>{step}</span>
                 </button>
               </li>
             );
@@ -126,7 +128,7 @@ export function BecomingOrthodox() {
             </Button>
           ) : null}
           <Button type="button" variant="outline" onClick={() => void shareWithSponsor()}>
-            Share with my sponsor
+            {copied ? "Copied" : "Share with my sponsor"}
           </Button>
         </div>
       </Card>

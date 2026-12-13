@@ -11,8 +11,8 @@
     "minimal-ui",
     "browser"
   ],
-  "background_color": "#10110E",
-  "theme_color": "#10110E",
+  "background_color": "#F5F3EF",
+  "theme_color": "#F5F3EF",
   "orientation": "any",
   "categories": [
     "lifestyle",
@@ -92,9 +92,9 @@
       ]
     },
     {
-      "name": "60-second reset",
-      "short_name": "Reset",
-      "description": "Breathe and pray for one minute.",
+      "name": "Prayer in a hard moment",
+      "short_name": "Lord, have mercy",
+      "description": "Four short steps with the Jesus Prayer.",
       "url": "/today#ground",
       "icons": [
         {

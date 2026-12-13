@@ -11,7 +11,7 @@
 }
 
 .icon {
-  color: hsl(var(--muted-foreground));
+  color: hsl(var(--ink-soft));
 }
 
 .description {
@@ -19,7 +19,7 @@
   max-width: 65ch;
   font-size: var(--text-sm);
   line-height: var(--leading-body);
-  color: hsl(var(--foreground));
+  color: hsl(var(--ink));
 }
 
 .action {

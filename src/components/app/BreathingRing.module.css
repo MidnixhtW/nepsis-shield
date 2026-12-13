@@ -17,15 +17,15 @@
   position: absolute;
   inset: 0;
   border-radius: 9999px;
-  border: 2px solid hsl(var(--border));
-  background: hsl(var(--accent) / 0.1);
+  border: 2px solid hsl(var(--rule));
+  background: hsl(var(--gilt) / 0.1);
 }
 
 .inner {
   position: absolute;
   inset: 38%;
   border-radius: 9999px;
-  background: hsl(var(--accent) / 0.4);
+  background: hsl(var(--gilt) / 0.4);
 }
 
 .word {

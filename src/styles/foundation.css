@@ -27,19 +27,19 @@ h1, h2, h3, h4, .font-display {
   width: 6px;
 }
 ::-webkit-scrollbar-track {
-  background: hsl(var(--background));
+  background: hsl(var(--page));
 }
 ::-webkit-scrollbar-thumb {
-  background: hsl(var(--border));
+  background: hsl(var(--rule));
   border-radius: 2px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: hsl(var(--input));
+  background: hsl(var(--field-line));
 }
 
 @layer base {
   * {
-    border-color: hsl(var(--border));
+    border-color: hsl(var(--rule));
     min-width: 0;
   }
 
@@ -52,7 +52,7 @@ h1, h2, h3, h4, .font-display {
   /* index.html paints the boot screen dark; the page colour must win once the styles load, or Day shows dark below short pages. */
   html {
     scroll-behavior: smooth;
-    background-color: hsl(var(--background));
+    background-color: hsl(var(--page));
   }
 
   #root {
@@ -88,13 +88,13 @@ h1, h2, h3, h4, .font-display {
   }
 
   ::selection {
-    background: hsl(var(--foreground) / 0.14);
-    color: hsl(var(--foreground));
+    background: hsl(var(--ink) / 0.14);
+    color: hsl(var(--ink));
   }
 
   body {
-    background-color: hsl(var(--background));
-    color: hsl(var(--foreground));
+    background-color: hsl(var(--page));
+    color: hsl(var(--ink));
     text-rendering: optimizeLegibility;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
@@ -105,7 +105,7 @@ h1, h2, h3, h4, .font-display {
   }
 
   html.a11y-high-contrast :focus-visible {
-    outline: 3px solid hsl(var(--ring));
+    outline: 3px solid hsl(var(--focus));
     outline-offset: 3px;
   }
 

@@ -9,10 +9,10 @@
   font-size: var(--text-xs);
   line-height: 1.15rem;
   font-weight: 500;
-  color: hsl(var(--muted-foreground));
+  color: hsl(var(--ink-soft));
 }
 
 .default {
-  color: hsl(var(--foreground));
+  color: hsl(var(--ink));
 }
 }

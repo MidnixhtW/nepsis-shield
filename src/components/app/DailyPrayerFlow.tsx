@@ -19,7 +19,6 @@ import {
   savePrayerResume,
   useDailyRhythm,
 } from "@/lib/dailyHabits";
-import { toast } from "sonner";
 import { canPlayItems, startNarration, stopReadAloud } from "@/lib/readAloud";
 import { READERS, clipUrl, useReader } from "@/lib/narration";
 import { AudioRing } from "@/components/app/AudioRing";
@@ -38,7 +37,7 @@ import { tileArt } from "@/components/app/SectionLauncher";
 import { artAvoidingToday } from "@/lib/hourArt";
 import { useSettings } from "@/hooks/useSettings";
 import type { Commemorations } from "@/lib/commemorations";
-import { cn } from "@/lib/utils";
+import { classes } from "@/lib/classes";
 import css from "./DailyPrayerFlow.module.css";
 
 const FLOW_PREFS_KEY = "daily_prayer_flow:prefs";
@@ -79,10 +78,10 @@ function IntentionPicker({
 }) {
   const people = [...names.living, ...names.departed].slice(0, compact ? 4 : 8);
   return (
-    <div className={cn(compact && css.intentionCompact)}>
+    <div className={classes(compact && css.intentionCompact)}>
       {compact ? <p className={css.muted}>Offer this prayer for someone, if you like.</p> : null}
       {people.length ? (
-        <div className={cn(css.people, compact ? css.spacedTight : css.spaced)}>
+        <div className={classes(css.people, compact ? css.spacedTight : css.spaced)}>
           {people.map((entry) => (
             <Button
               key={entry.id}
@@ -99,7 +98,7 @@ function IntentionPicker({
         </div>
       ) : null}
       <form
-        className={cn(css.intentionForm, compact ? css.spacedTight : css.spaced)}
+        className={classes(css.intentionForm, compact ? css.spacedTight : css.spaced)}
         onSubmit={(event) => {
           event.preventDefault();
           const trimmed = text.trim().slice(0, 80);
@@ -294,7 +293,6 @@ export function DailyPrayerFlow() {
       setIntention(null);
       setReadingAloud(false);
       if (immersive) setFinished(true);
-      else toast.success("Prayer marked complete for today.");
       return;
     }
     // Beginning the prayer opens the distraction-free view.
@@ -324,7 +322,7 @@ export function DailyPrayerFlow() {
               key={key}
               type="button"
               aria-pressed={time === key}
-              className={cn("tap", css.hour)}
+              className={classes("tap", css.hour)}
               onClick={() => start(key)}
             >
               {/* The same picture as the hour's tile on Pray and at the head of the prayer. */}
@@ -333,7 +331,7 @@ export function DailyPrayerFlow() {
                   src={tileArt(artFor(key))}
                   alt=""
                   loading="lazy"
-                  className={cn("icon-panel", css.hourArt)}
+                  className={classes("icon-panel", css.hourArt)}
                 />
                 <span className={css.hourText}>
                   <span className={css.hourLabel}>{prayerMeta[key].label}</span>
@@ -361,7 +359,7 @@ export function DailyPrayerFlow() {
               <div className={css.lengthRow}>
                 <div>
                   <p className={css.strong}>Prayer rule length</p>
-                  <p className={cn(css.muted, css.lengthNote)}>
+                  <p className={classes(css.muted, css.lengthNote)}>
                     The Watch rule takes about a minute. St. Seraphim's rule suits shifts and deployments. Short, Standard and Longer
                     are for busy days, ordinary days and days with more room.
                   </p>
@@ -426,7 +424,7 @@ export function DailyPrayerFlow() {
           <h3 className={css.offerTitle}>Offer this prayer for</h3>
           <IntentionPicker names={names} intention={intention} setIntention={setIntention} text={intentionText} setText={setIntentionText} />
           {intention ? (
-            <p className={cn("rubric", css.intentionNote)}>
+            <p className={classes("rubric", css.intentionNote)}>
               For {intention.label}
               {intention.id ? ". Their lamp is lit when you finish." : "."}
             </p>
@@ -462,12 +460,12 @@ export function DailyPrayerFlow() {
         </div>
 
         <div
-          className={cn(css.reader, readerPrefs.night ? css.readerNight : readerPrefs.focus && css.readerFocus)}
+          className={classes(css.reader, readerPrefs.night ? css.readerNight : readerPrefs.focus && css.readerFocus)}
         >
           {silent ? (
             <SilenceStep key={`${progressKey}:${stepIndex}`} onRemaining={setSilenceLeft} />
           ) : (
-            <div className={cn("scripture-text", readerPrefs.largeText ? css.linesLarge : css.lines)}>
+            <div className={classes("scripture-text", readerPrefs.largeText ? css.linesLarge : css.lines)}>
               <PrayerLines lines={current.body} />
             </div>
           )}
@@ -522,7 +520,7 @@ export function DailyPrayerFlow() {
               event.preventDefault();
               sessionTitleRef.current?.focus();
             }}
-            className={cn(css.session, readerPrefs.night && css.sessionNight)}
+            className={classes(css.session, readerPrefs.night && css.sessionNight)}
           >
             {finished ? (
               <PrayerFinished
@@ -559,15 +557,15 @@ export function DailyPrayerFlow() {
                 Sound
               </Button>
             </header>
-            <Progress value={progress} aria-hidden className={cn(css.column, css.sessionProgress)} />
+            <Progress value={progress} aria-hidden className={classes(css.column, css.sessionProgress)} />
             {soundOpen ? (
-              <div id="reader-sound" className={cn(css.column, css.sound)}>
+              <div id="reader-sound" className={classes(css.column, css.sound)}>
                 <Button
                   type="button"
                   variant="ghost"
                   size="sm"
                   aria-pressed={ison}
-                  className={cn(css.soundOption, css.drone, ison && css.soundOptionOn)}
+                  className={classes(css.soundOption, css.drone, ison && css.soundOptionOn)}
                   onClick={() => {
                     setIsonEnabled(!ison);
                     setDroneHintSeen(true);
@@ -595,7 +593,7 @@ export function DailyPrayerFlow() {
                         variant="ghost"
                         size="sm"
                         aria-pressed={sleepMinutes === minutes}
-                        className={cn(css.soundOption, css.minutes, sleepMinutes === minutes && css.soundOptionOn)}
+                        className={classes(css.soundOption, css.minutes, sleepMinutes === minutes && css.soundOptionOn)}
                         onClick={() => setSleepMinutes(sleepMinutes === minutes ? 0 : minutes)}
                       >
                         {minutes} min
@@ -608,11 +606,11 @@ export function DailyPrayerFlow() {
 
             <div className={css.sessionScroll}>
               {/* The hour's icon at the head of the prayer, uncovered, with a keyline. */}
-              <div aria-hidden className={cn("icon-panel", css.column, css.sessionArt)}>
+              <div aria-hidden className={classes("icon-panel", css.column, css.sessionArt)}>
                 <img src={tileArt(artFor(time))} alt="" className={css.sessionArtImage} />
               </div>
               <div className={css.sessionBody}>
-                {intention ? <p className={cn("rubric", css.sessionFor)}>For {intention.label}</p> : null}
+                {intention ? <p className={classes("rubric", css.sessionFor)}>For {intention.label}</p> : null}
                 <Dialog.Title ref={sessionTitleRef} tabIndex={-1} className={css.sessionTitle}>{current.title}</Dialog.Title>
                 {stepIndex === 0 && !intention ? (
                   <IntentionPicker compact names={names} intention={intention} setIntention={setIntention} text={intentionText} setText={setIntentionText} />
@@ -620,7 +618,7 @@ export function DailyPrayerFlow() {
                 {silent ? (
                   <SilenceStep key={`${progressKey}:${stepIndex}`} onRemaining={setSilenceLeft} />
                 ) : (
-                  <div className={cn("scripture-text", css.sessionLines)}>
+                  <div className={classes("scripture-text", css.sessionLines)}>
                     <PrayerLines lines={current.body} />
                   </div>
                 )}

@@ -18,6 +18,9 @@ const patterns = [
   { name: "bg-clip-text", re: /(?<![\w-])bg-clip-text(?![\w-])/ },
   { name: "backdrop-blur", re: /(?<![\w-])backdrop-blur(?:-[\w[\].]+)?(?![\w-])|backdrop-filter\s*:\s*blur/ },
   { name: "bg-gradient-", re: /(?<![\w-])bg-gradient-/ },
+  // The shadcn template's own imports, found in most AI-builder repos (a 40-repo survey, December 2026).
+  { name: "clsx / class-variance-authority import", re: /from\s+["'](?:clsx|class-variance-authority|tailwind-merge)["']/ },
+  { name: "lucide-react import", re: /from\s+["']lucide-react["']/ },
 ];
 
 // Legitimate uses, listed explicitly so each one is a decision, not an accident: [path relative to the repo root,

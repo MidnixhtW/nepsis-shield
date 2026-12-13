@@ -6,7 +6,7 @@
 .intro {
   font-size: var(--text-sm);
   line-height: 1.4rem;
-  color: hsl(var(--muted-foreground));
+  color: hsl(var(--ink-soft));
 }
 
 /* One story per screen, snapping like a stories feed. */
@@ -35,7 +35,7 @@
   padding: var(--space-5);
   border: var(--hairline);
   border-radius: var(--radius);
-  background: hsl(var(--card));
+  background: hsl(var(--leaf));
 }
 
 @media (min-width: 40rem) {
@@ -61,7 +61,7 @@
   margin-top: var(--space-1);
   font-size: var(--text-sm);
   line-height: 1.4rem;
-  color: hsl(var(--muted-foreground));
+  color: hsl(var(--ink-soft));
 }
 
 .text {
@@ -78,7 +78,7 @@
 
 .lesson {
   font-weight: 600;
-  color: hsl(var(--accent));
+  color: hsl(var(--gilt));
 }
 
 .actions {
@@ -97,5 +97,5 @@
   margin-inline-start: auto;
   font-size: var(--text-xs);
   line-height: 1.15rem;
-  color: hsl(var(--muted-foreground));
+  color: hsl(var(--ink-soft));
 }

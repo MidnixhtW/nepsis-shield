@@ -34,8 +34,9 @@ import {
   type GroupView,
   type SavedGroup,
 } from "@/lib/prayerGroups";
+import { useCopied } from "@/hooks/useCopied";
 import { toast } from "sonner";
-import { cn } from "@/lib/utils";
+import { classes } from "@/lib/classes";
 import css from "./PrayerGroups.module.css";
 
 const MAX_REQUEST = 280;
@@ -51,21 +52,23 @@ function useSavedGroups() {
 }
 
 function errorText(error: unknown) {
-  return error instanceof GroupServiceError ? error.message : "Something went wrong. Please try again.";
+  return error instanceof GroupServiceError ? error.message : "The prayer groups server did not answer. Check your signal and send it again.";
 }
 
+// Opens the share sheet, or copies the invite where there is none. True when it was copied.
 async function shareInvite(group: { id: string; name: string }) {
   const url = inviteLink(group.id);
   const text = `Pray with me in "${group.name}" on Nepsis Shield.`;
   try {
     if (navigator.share) {
       await navigator.share({ title: group.name, text, url });
-      return;
+      return false;
     }
     await navigator.clipboard.writeText(`${text} ${url}`);
-    toast.success("Invite link copied. Send it to the people you want to pray with.");
+    return true;
   } catch (error) {
     if ((error as Error)?.name !== "AbortError") toast.error("Couldn't share the invite right now.");
+    return false;
   }
 }
 
@@ -157,7 +160,6 @@ function CreateGroup({ onCreated }: { onCreated: (group: SavedGroup) => void }) 
     setBusy(true);
     try {
       const group = await createGroup(name, memberName);
-      toast.success("Group created. Share the invite link to bring others in.");
       onCreated(group);
     } catch (error) {
       toast.error(errorText(error));
@@ -198,7 +200,6 @@ function JoinGroup({ id, onJoined, onCancel }: { id: string; onJoined: (id: stri
     setBusy(true);
     try {
       const group = await joinGroup(id, memberName);
-      toast.success(`You joined ${group.name}.`);
       onJoined(group.id);
     } catch (error) {
       toast.error(errorText(error));
@@ -208,7 +209,7 @@ function JoinGroup({ id, onJoined, onCancel }: { id: string; onJoined: (id: stri
   }
 
   return (
-    <Card className={cn(css.card, css.join)}>
+    <Card className={classes(css.card, css.join)}>
       <div>
         <h2 className={css.viewTitle}>Join a prayer group</h2>
         <p className={css.joinIntro}>Someone invited you to pray with them. Choose the first name the group will see.</p>
@@ -248,11 +249,12 @@ function GroupDetail({ group, onBack }: { group: SavedGroup; onBack: () => void 
     void load();
   }, [load]);
 
-  async function run(action: () => Promise<unknown>, success?: string) {
+  const [copied, markCopied] = useCopied();
+
+  async function run(action: () => Promise<unknown>) {
     setBusy(true);
     try {
       await action();
-      if (success) toast.success(success);
       await load();
     } catch (error) {
       toast.error(errorText(error));
@@ -263,7 +265,7 @@ function GroupDetail({ group, onBack }: { group: SavedGroup; onBack: () => void 
 
   async function submit(event: FormEvent) {
     event.preventDefault();
-    await run(() => addRequest(group, text), "Prayer request shared.");
+    await run(() => addRequest(group, text));
     setText("");
   }
 
@@ -272,7 +274,6 @@ function GroupDetail({ group, onBack }: { group: SavedGroup; onBack: () => void 
     setBusy(true);
     try {
       await closeGroup(group);
-      toast.success("Group closed.");
       onBack();
     } catch (error) {
       toast.error(errorText(error));
@@ -298,13 +299,13 @@ function GroupDetail({ group, onBack }: { group: SavedGroup; onBack: () => void 
                 type="button"
                 disabled={busy || view.youPrayedToday}
                 aria-pressed={view.youPrayedToday}
-                onClick={() => void run(() => markPrayed(group), "Thank you. The group can see you prayed today.")}
+                onClick={() => void run(() => markPrayed(group))}
               >
                 {view.youPrayedToday ? <Check className={css.buttonIcon} /> : null}
                 {view.youPrayedToday ? "You prayed today" : "I prayed for the group today"}
               </Button>
-              <Button type="button" variant="outline" onClick={() => void shareInvite(view)}>
-                Invite
+              <Button type="button" variant="outline" onClick={() => void shareInvite(view).then((done) => done && markCopied())}>
+                {copied ? "Copied" : "Invite"}
               </Button>
             </div>
             <p className={css.muted}>
@@ -331,13 +332,13 @@ function GroupDetail({ group, onBack }: { group: SavedGroup; onBack: () => void 
             <ul className={css.requests}>
               {view.intentions.map((item) => (
                 <li key={item.id} className={css.request}>
-                  <p className={cn("scripture-text", css.requestText)}>{item.text}</p>
+                  <p className={classes("scripture-text", css.requestText)}>{item.text}</p>
                   <div className={css.requestMeta}>
                     <span className={css.requestBy}>
                       {item.by}, {new Date(item.created).toLocaleDateString(undefined, { month: "short", day: "numeric" })}
                     </span>
                     {item.mine || group.adminKey ? (
-                      <Button type="button" variant="ghost" size="sm" aria-label={`Remove the request from ${item.by}`} onClick={() => void run(() => removeRequest(group, item.id), "Request removed.")}>
+                      <Button type="button" variant="ghost" size="sm" aria-label={`Remove the request from ${item.by}`} onClick={() => void run(() => removeRequest(group, item.id))}>
                         <Trash />
                       </Button>
                     ) : null}

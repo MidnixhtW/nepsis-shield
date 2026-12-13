@@ -6,11 +6,11 @@
 .intro {
   font-size: var(--text-base);
   line-height: 1.65rem;
-  color: hsl(var(--muted-foreground));
+  color: hsl(var(--ink-soft));
 }
 
 .list > * + * {
-  border-top: 1px solid hsl(var(--border) / 0.8);
+  border-top: 1px solid hsl(var(--rule) / 0.8);
 }
 
 .link {
@@ -39,11 +39,11 @@
   display: block;
   font-size: var(--text-sm);
   line-height: 1.4rem;
-  color: hsl(var(--muted-foreground));
+  color: hsl(var(--ink-soft));
 }
 
 .chevron {
   font-size: 1rem;
   flex-shrink: 0;
-  color: hsl(var(--muted-foreground));
+  color: hsl(var(--ink-soft));
 }

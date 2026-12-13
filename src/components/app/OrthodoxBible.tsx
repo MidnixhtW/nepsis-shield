@@ -30,10 +30,11 @@ import {
   removeStoredItem,
   setStoredItem,
 } from "@/lib/deviceStorage";
+import { useCopied } from "@/hooks/useCopied";
 import { toast } from "sonner";
 import { fetchJsonCached } from "@/lib/privacyFetch";
 import { fetchBollsChapter, resolveBollsBookId } from "@/lib/bible/bolls";
-import { cn } from "@/lib/utils";
+import { classes } from "@/lib/classes";
 import { BibleBookmarksPanel } from "@/components/app/BibleBookmarksPanel";
 import { bibleApiUrl, bookmarksKey, lastReadKey, saveEnabledKey, LAST_READ_TTL_MS, BOOKMARKS_TTL_MS, splitBookChapter, isInteractiveTarget, prefsKey, normalizeRefForBolls, bollsSlugForBase, sortBookmarks, type BibleApiVerse, type BibleApiResponse, type BookmarkItem, type BookmarkSort, type FallbackSource, type ReadPrefs } from "@/lib/bible/reader";
 import css from "./OrthodoxBible.module.css";
@@ -327,10 +328,13 @@ export function OrthodoxBible() {
     return "Some OSB books are not available in all public-domain datasets; if a book/chapter fails to load, use the OCA canon link and an Orthodox Bible in print/app.";
   }, [book]);
 
-  async function copyText(text: string) {
+  // Copy buttons read "Copied" for two seconds; only a failure gets a toast.
+  const [copied, markCopied] = useCopied<string>();
+
+  async function copyText(text: string, key: string) {
     try {
       await navigator.clipboard.writeText(text);
-      toast.success("Copied to clipboard.");
+      markCopied(key);
     } catch {
       toast.error("Couldn't copy.");
     }
@@ -350,7 +354,7 @@ export function OrthodoxBible() {
     return sortBookmarks(filtered, bookmarkSort);
   }, [bookmarks, bookmarkQuery, bookmarkSort]);
 
-  const readerClass = cn("scripture-text", css.reader, prefs.lineWidth === "wide" && css.readerWide, memorizeMode && css.readerMemorize);
+  const readerClass = classes("scripture-text", css.reader, prefs.lineWidth === "wide" && css.readerWide, memorizeMode && css.readerMemorize);
 
   const readerStyle = useMemo(
     () => ({ fontSize: `${prefs.fontSize}px`, lineHeight: 1.75 } as React.CSSProperties),
@@ -363,7 +367,7 @@ export function OrthodoxBible() {
       url.pathname = "/read";
       url.searchParams.set("read", "bible");
       await navigator.clipboard.writeText(url.toString());
-      toast.success("Link copied.");
+      markCopied("link");
     } catch {
       toast.error("Couldn't copy link.");
     }
@@ -436,13 +440,13 @@ export function OrthodoxBible() {
                 className={css.linkButton}
                 onClick={copyLinkToHere}
               >
-                Copy link
+                {copied === "link" ? "Copied" : "Copy link"}
               </Button>
 
               <Button
                 asChild
                 variant="outline"
-                className={cn("btn-wrap", css.linkButton)}
+                className={classes("btn-wrap", css.linkButton)}
               >
                 <a
                   href="https://www.oca.org/questions/scripture/canon-of-scripture"
@@ -597,7 +601,7 @@ export function OrthodoxBible() {
                             {b.name}{b.deuterocanon ? " (Orthodox)" : ""}
                           </SelectItem>
                         ))}
-                        <div className={cn(css.bookGroup, css.bookGroupLater)}>
+                        <div className={classes(css.bookGroup, css.bookGroupLater)}>
                           New Testament
                         </div>
                         {nt.map((b) => (
@@ -684,11 +688,11 @@ export function OrthodoxBible() {
                             : `${v.chapter}:${v.verse} ${v.text?.trim() ?? ""}`,
                         ),
                       ].join("\n");
-                      void copyText(text);
+                      void copyText(text, "browse");
                     }}
                     disabled={!browseVerses.length}
                   >
-                    Copy
+                    {copied === "browse" ? "Copied" : "Copy"}
                   </Button>
 
                   {browseSource === "bible-api" ? (
@@ -742,7 +746,7 @@ export function OrthodoxBible() {
               ) : browseQuery.isLoading ? (
                 <p className={css.muted}>Fetching chapter…</p>
               ) : browseVerses.length ? (
-                <div data-bible-reader tabIndex={0} aria-label={`${browseTitle} reading text; J for previous chapter, K for next chapter`} className={cn(readerClass, css.readerFocusable)} style={readerStyle}>
+                <div data-bible-reader tabIndex={0} aria-label={`${browseTitle} reading text; J for previous chapter, K for next chapter`} className={classes(readerClass, css.readerFocusable)} style={readerStyle}>
                   {browseVerses.map((v, idx) => (
                     <div key={idx} className={css.verse}>
                       {memorizeMode ? (
@@ -801,7 +805,7 @@ export function OrthodoxBible() {
             </Card>
 
             <Card className={css.card}>
-              <div className={cn(css.header, css.headerWrap)}>
+              <div className={classes(css.header, css.headerWrap)}>
                 <div>
                   <div className={css.titleRow}>
                     <h3 className={css.subtitle}>
@@ -831,11 +835,11 @@ export function OrthodoxBible() {
                             : `${v.chapter}:${v.verse} ${v.text?.trim() ?? ""}`,
                         ),
                       ].join("\n");
-                      void copyText(text);
+                      void copyText(text, "ref");
                     }}
                     disabled={!(refQuery.data?.verses?.length ?? 0)}
                   >
-                    Copy
+                    {copied === "ref" ? "Copied" : "Copy"}
                   </Button>
                   {refSource === "bible-api" ? (
                     <Button asChild variant="outline" className={css.outline}>

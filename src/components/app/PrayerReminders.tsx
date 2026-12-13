@@ -132,7 +132,7 @@ export function PrayerReminders() {
       toast.error("Notifications are turned off for Nepsis Shield. Turn them on in your phone's settings, then try again.");
       return;
     }
-    toast.error("Couldn't set the reminder. Please try again.");
+    toast.error("Couldn't set the reminder. Check that this app may send notifications.");
   }
 
   // In a browser that can take notifications, every change goes to the server so it can send them on time.
@@ -166,14 +166,14 @@ export function PrayerReminders() {
       } else {
         const result = await cancelSystemPrayerReminder(key);
         if (!result.ok) {
-          toast.error("Couldn't turn the reminder off. Please try again.");
+          toast.error("Couldn't turn the reminder off. Check the phone's notification settings.");
           return;
         }
         savePref(key, { enabled: false });
         await reminderStatus.refresh();
       }
     } catch {
-      toast.error("Couldn't change the reminder. Please try again.");
+      toast.error("Couldn't change the reminder. Check that this app may send notifications.");
     } finally {
       setBusy(null);
     }

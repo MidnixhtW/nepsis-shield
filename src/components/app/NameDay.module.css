@@ -16,7 +16,7 @@
   margin-top: var(--space-1);
   font-size: var(--text-sm);
   line-height: 1.4rem;
-  color: hsl(var(--muted-foreground));
+  color: hsl(var(--ink-soft));
 }
 
 .form {
@@ -43,7 +43,7 @@
   padding: var(--space-1);
   border: var(--hairline);
   border-radius: var(--radius);
-  background: hsl(var(--background));
+  background: hsl(var(--page));
 }
 
 .suggestion {
@@ -61,7 +61,7 @@
 
 @media (hover: hover) {
   .suggestion:hover {
-    background: hsl(var(--muted));
+    background: hsl(var(--wash));
   }
 }
 
@@ -73,23 +73,7 @@
   flex-shrink: 0;
   font-size: var(--text-xs);
   line-height: 1.15rem;
-  color: hsl(var(--muted-foreground));
-}
-
-.monthSelect {
-  height: 2.5rem;
-  padding-inline: var(--space-3);
-  border: 1px solid hsl(var(--input));
-  border-radius: var(--radius);
-  background: hsl(var(--background));
-  font-size: var(--text-sm);
-  line-height: 1.4rem;
-}
-
-@media (pointer: coarse) {
-  .monthSelect {
-    min-height: var(--tap);
-  }
+  color: hsl(var(--ink-soft));
 }
 
 .next {
@@ -104,12 +88,12 @@
 
 .nextLabel,
 .clear {
-  color: hsl(var(--muted-foreground));
+  color: hsl(var(--ink-soft));
 }
 
 .nextDate {
   font-weight: 600;
-  color: hsl(var(--foreground));
+  color: hsl(var(--ink));
 }
 
 .linkIcon {
@@ -134,7 +118,7 @@
   margin-top: var(--space-2);
   font-size: var(--text-sm);
   line-height: 1.4rem;
-  color: hsl(var(--muted-foreground));
+  color: hsl(var(--ink-soft));
 }
 
 .cardLink {

@@ -26,16 +26,16 @@
   max-width: 42rem;
   font-size: var(--text-sm);
   line-height: var(--leading-body);
-  color: hsl(var(--foreground));
+  color: hsl(var(--ink));
 }
 
 .list {
   margin-top: var(--space-4);
-  border-block: 1px solid hsl(var(--border) / 0.6);
+  border-block: 1px solid hsl(var(--rule) / 0.6);
 }
 
 .list > * + * {
-  border-top: 1px solid hsl(var(--border) / 0.6);
+  border-top: 1px solid hsl(var(--rule) / 0.6);
 }
 
 .saint {
@@ -46,20 +46,20 @@
   font-size: var(--text-sm);
   line-height: 1.4rem;
   font-weight: 600;
-  color: hsl(var(--foreground));
+  color: hsl(var(--ink));
 }
 
 .meta {
   font-size: var(--text-xs);
   line-height: 1.15rem;
-  color: hsl(var(--muted-foreground));
+  color: hsl(var(--ink-soft));
 }
 
 .line {
   margin-top: var(--space-2);
   font-size: var(--text-sm);
   line-height: var(--leading-body);
-  color: hsl(var(--foreground));
+  color: hsl(var(--ink));
 }
 
 .actions {
@@ -70,5 +70,5 @@
 }
 
 .patronButton {
-  border-color: hsl(var(--border) / 0.6);
+  border-color: hsl(var(--rule) / 0.6);
 }

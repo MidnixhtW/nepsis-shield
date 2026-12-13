@@ -1,6 +1,6 @@
 import { Button } from "@/components/ui/button";
 import { pauseReadAloud, resumeReadAloud, skipReadAloud, stopReadAloud, useReadAloud } from "@/lib/readAloud";
-import { cn } from "@/lib/utils";
+import { classes } from "@/lib/classes";
 import css from "./ReadAloudBar.module.css";
 import { Close, Pause, Play, SkipBack, SkipForward } from "@/components/icons";
 
@@ -13,7 +13,7 @@ export function ReadAloudBar({ className }: { className?: string }) {
     <div
       role="region"
       aria-label="Reading aloud"
-      className={cn(css.bar, className)}
+      className={classes(css.bar, className)}
     >
       <div className={css.body}>
         <p className={css.title}>{title}</p>

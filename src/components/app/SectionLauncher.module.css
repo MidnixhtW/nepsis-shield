@@ -59,7 +59,7 @@
   display: block;
   aspect-ratio: 3 / 4;
   overflow: hidden;
-  background-color: hsl(var(--muted));
+  background-color: hsl(var(--wash));
 }
 
 .tileArt {
@@ -94,13 +94,13 @@
   margin-top: 2px;
   display: block;
   padding-inline: 2px;
-  color: hsl(var(--muted-foreground));
+  color: hsl(var(--ink-soft));
 }
 
 /* List group */
 .list {
   display: grid;
-  border-top: 1px solid hsl(var(--border) / 0.8);
+  border-top: 1px solid hsl(var(--rule) / 0.8);
 }
 
 @media (min-width: 40rem) {
@@ -110,7 +110,7 @@
 }
 
 .listItem {
-  border-bottom: 1px solid hsl(var(--border) / 0.8);
+  border-bottom: 1px solid hsl(var(--rule) / 0.8);
 }
 
 .row {
@@ -144,7 +144,7 @@
 .rowHint {
   font-size: var(--text-sm);
   line-height: var(--leading-snug);
-  color: hsl(var(--muted-foreground));
+  color: hsl(var(--ink-soft));
 }
 
 .rowLabel {
@@ -157,14 +157,14 @@
 
 .rowDuration {
   flex-shrink: 0;
-  color: hsl(var(--muted-foreground));
+  color: hsl(var(--ink-soft));
 }
 
 .chevron {
   width: 1rem;
   height: 1rem;
   flex-shrink: 0;
-  color: hsl(var(--muted-foreground));
+  color: hsl(var(--ink-soft));
 }
 
 /* Lead card */
@@ -186,7 +186,7 @@
   width: auto;
   max-width: 100%;
   box-shadow:
-    0 0 0 3px hsl(var(--background)),
+    0 0 0 3px hsl(var(--page)),
     0 0 0 4px hsl(var(--brass) / 0.45);
 }
 
@@ -227,7 +227,7 @@
   display: block;
   font-size: var(--text-xs);
   line-height: 1.15rem;
-  color: hsl(var(--muted-foreground));
+  color: hsl(var(--ink-soft));
 }
 
 /* Back bar */
@@ -247,7 +247,7 @@
   width: 1rem;
   height: 1rem;
   flex-shrink: 0;
-  color: hsl(var(--muted-foreground) / 0.6);
+  color: hsl(var(--ink-soft) / 0.6);
 }
 
 .backTitle {
