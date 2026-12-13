@@ -1,22 +1,22 @@
 import { useEffect, useMemo, useState } from "react";
 import { format } from "date-fns";
-import { Copy, ExternalLink } from "lucide-react";
+import { ExternalLink } from "@/components/icons";
 import { useDailyCalendar } from "@/hooks/useDailyCalendar";
 import { DailyContentStatus } from "@/components/app/DailyContentStatus";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
 import { searchLocalSaintLibrary, upsertDailySaints } from "@/lib/localSaintSearch";
-import { ocaSaintSearchUrl, patronNeeds } from "@/lib/patronSaints";
+import { ocaSaintSearchUrl } from "@/lib/patronSaints";
 import { toast } from "sonner";
 import { PageContainer } from "@/components/app/PageContainer";
 import { PageHead } from "@/components/app/PageHead";
 import { WesternSaintsCard } from "@/components/app/WesternSaintsCard";
 import { Link } from "react-router";
+import { cn } from "@/lib/utils";
+import css from "./Saints.module.css";
 
 async function copyPrayer(label: string, prayer: string) {
-
   try {
     await navigator.clipboard.writeText(prayer);
     toast.success(`${label} prayer copied.`);
@@ -63,143 +63,115 @@ export default function Saints() {
         title="Lives of the Saints"
         actions={
           <Button asChild variant="outline" size="sm">
-            <a href="https://www.oca.org/saints/lives" target="_blank" rel="noopener noreferrer"><span className="sr-only"> (opens in a new tab) </span>OCA Lives <ExternalLink className="ml-2 h-4 w-4" /></a>
+            <a href="https://www.oca.org/saints/lives" target="_blank" rel="noopener noreferrer"><span className="sr-only"> (opens in a new tab) </span>OCA Lives <ExternalLink className={css.iconAfter} /></a>
           </Button>
         }
       />
 
-      <div className="grid gap-4">
+      <div className={css.cards}>
         <DailyContentStatus date={today} data={q.data} failed={q.isError} refreshing={q.isFetching} onRetry={retry} />
 
-        <Card className="py-4 sm:py-5">
-          <div className="flex items-start gap-3">
-            <div className="min-w-0 flex-1">
-              <h2 className="text-lg font-semibold tracking-tight">Search saints, patrons, and prayers</h2>
-              <p className="mt-1 text-sm leading-relaxed text-foreground">
-                Try a saint name or a need like grief, travel, illness, anger, or depression.
+        <Card className={css.card}>
+          <div>
+            <div className={css.searchBody}>
+              <h2 className={css.cardTitle}>Search the saints</h2>
+              <p className={css.text}>
+                Type a saint&rsquo;s name, or a need such as grief, travel or illness.
               </p>
-              <div className="mt-4 grid gap-2 sm:grid-cols-[1fr_auto]">
+              <div className={css.searchRow}>
                 <Input
                   aria-label="Search saints by need, name, or prayer"
                   value={search}
                   onChange={(event) => setSearch(event.target.value)}
                   placeholder="Search by saint, need or prayer"
-                  className="h-11 rounded-xl bg-background/70"
+                  className={css.searchInput}
                 />
                 {saintSearch ? (
                   <Button asChild>
                     <a href={ocaSaintSearchUrl(ocaSearchQuery)} target="_blank" rel="noopener noreferrer"><span className="sr-only"> (opens in a new tab) </span>
-                      Search OCA lives <ExternalLink className="ml-2 h-4 w-4" />
+                      Search OCA lives <ExternalLink className={css.iconAfter} />
                     </a>
                   </Button>
-                ) : (
-                  <div className="rounded-xl border border-dashed border-border/70 bg-muted/30 px-4 py-2 text-sm font-semibold text-muted-foreground">
-                    Enter a saint name to search OCA lives
-                  </div>
-                )}
+                ) : null}
               </div>
-              <p className="mt-3 text-sm text-muted-foreground">
-
-                {patronNeeds.length} patron entries, local search updates daily
-              </p>
             </div>
           </div>
         </Card>
 
         {saintSearch ? (
-          <Card className="py-4 sm:py-5">
-            <div className="flex flex-wrap items-end justify-between gap-2">
-              <div>
-                <h2 className="text-lg font-semibold tracking-tight">Saint name matches</h2>
-                <p className="mt-1 text-sm text-muted-foreground">From today, saved daily updates, and the patron guide.</p>
-              </div>
-              <Badge variant="outline" className="border-border/60">
-                {matchingSaintNames.length} found
-              </Badge>
-            </div>
+          <Card className={css.card}>
+            <h2 className={css.cardTitle}>Saints by name</h2>
+            <p className={css.quiet}>From today&rsquo;s calendar, days saved on this device and the patron list.</p>
 
             {matchingSaintNames.length ? (
-              <div className="mt-4 grid divide-y divide-border/60">
+              <div className={cn(css.rows, css.nameResults)}>
                 {matchingSaintNames.map((item) => (
                   <Button
                     key={`${item.source}:${item.dateKey ?? "patron"}:${item.name}`}
                     asChild
                     variant="ghost"
-                    className="btn-wrap h-auto min-h-12 justify-between rounded-none px-1 py-3"
+                    className={cn("btn-wrap", css.row)}
                   >
                     <a href={ocaSaintSearchUrl(item.name)} target="_blank" rel="noopener noreferrer"><span className="sr-only"> (opens in a new tab) </span>
-                      <span className="min-w-0 text-left">
-                        <span className="block font-medium">{item.name}</span>
-                        <span className="mt-0.5 block text-xs font-normal text-muted-foreground">
+                      <span className={css.rowText}>
+                        <span className={css.rowName}>{item.name}</span>
+                        <span className={css.rowSource}>
                           {item.source === "today"
                             ? "Today’s commemoration"
                             : item.source === "patron"
-                              ? "Patron guide name"
-                              : `${item.dateKey}, saved update`}
+                              ? "Patron list"
+                              : `Commemorated ${item.dateKey}`}
                         </span>
                       </span>
-                      <ExternalLink className="h-4 w-4" />
+                      <ExternalLink className={css.icon} />
                     </a>
                   </Button>
                 ))}
               </div>
             ) : (
-              <p className="mt-4 text-sm text-muted-foreground">
-                No local saint-name matches yet. The index grows as daily commemorations are loaded on this device.
+              <p className={cn(css.quiet, css.blockNote)}>
+                No saint by that name yet. Each day&rsquo;s saints are added here as the calendar loads on this device.
               </p>
             )}
           </Card>
         ) : null}
 
-        <Card className="py-4 sm:py-5">
-          <div className="flex flex-wrap items-end justify-between gap-2">
-            <div>
-              <h2 className="text-lg font-semibold tracking-tight">Patron saints and prayers</h2>
-              <p className="mt-1 max-w-2xl text-sm leading-relaxed text-foreground">
-                Compact guidance for common needs. Open a card to read and copy the prayer, or see{" "}
-                <Link to="/saint-prayers" className="inline-flex min-h-11 items-center font-semibold text-foreground underline decoration-border underline-offset-[3px] hover:decoration-foreground">
-                  every saint&rsquo;s prayer on its own page
-                </Link>
-                .
-              </p>
-            </div>
-            <Badge variant="outline" className="border-border/60">
-              {matchingPatronNeeds.length} entries
-            </Badge>
-          </div>
+        <Card className={css.card}>
+          <h2 className={css.cardTitle}>Patron saints and prayers</h2>
+          <p className={cn(css.text, css.measure)}>
+            Saints the Church asks in particular needs. Open one to read and copy the prayer, or see{" "}
+            <Link to="/saint-prayers" className={css.inlineLink}>every saint&rsquo;s prayer on its own page</Link>.
+          </p>
 
           {saintSearch ? (
-            <p className="mt-4 text-sm text-muted-foreground">
+            <p className={cn(css.quiet, css.blockNote)}>
               {matchingPatronNeeds.length
-                ? `Showing patron and prayer matches for “${saintSearch}”.`
-                : `No patron/prayer matches found for “${saintSearch}”. Try anxiety, illness, grief, family, work, travel, confession, or anger.`}
+                ? `Saints and prayers for “${saintSearch}”.`
+                : `Nothing for “${saintSearch}”. Try grief, illness, family, work or travel.`}
             </p>
           ) : null}
 
           {matchingPatronNeeds.length ? (
-            <div className="mt-4 grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
+            <div className={css.patrons}>
               {visiblePatronNeeds.map((item) => (
-                <details key={item.need} className="group rounded-xl border border-border/50 bg-background/45 p-3 shadow-sm sm:p-4">
-                  <summary className="cursor-pointer list-none rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2">
-                    <div className="flex items-start justify-between gap-3">
-                      <div>
-                        <p className="text-sm font-semibold tracking-tight text-foreground">{item.need}</p>
-                        <h3 className="mt-1 text-sm font-medium text-foreground">{item.saints}</h3>
-                      </div>
-                      <span className="mt-0.5 shrink-0 text-xs font-medium text-muted-foreground group-open:hidden">Prayer</span>
+                <details key={item.need} className={css.patron}>
+                  <summary className={css.patronSummary}>
+                    <div>
+                      <p className={css.patronNeed}>{item.need}</p>
+                      <h3 className={css.patronSaints}>{item.saints}</h3>
                     </div>
-                    <p className="mt-2 text-sm leading-relaxed text-foreground">{item.note}</p>
+                    <p className={css.patronNote}>{item.note}</p>
                   </summary>
 
-                  <div className="mt-3 border-t border-border/50 pt-3">
-                    <p className="text-sm leading-relaxed text-foreground/90">{item.prayer}</p>
-                    <div className="mt-3 flex flex-wrap gap-2">
-                      <Button type="button" variant="outline" size="sm" className="border-border/60" onClick={() => void copyPrayer(item.need, item.prayer)}>
-                        <Copy className="mr-2 h-4 w-4" /> Copy prayer
+                  <div className={css.patronBody}>
+                    <p className={cn("scripture-text", css.patronPrayer)}>{item.prayer}</p>
+                    <div className={css.patronActions}>
+                      <Button type="button" variant="outline" size="sm" className={css.softBorder} onClick={() => void copyPrayer(item.need, item.prayer)}>
+                        Copy prayer
                       </Button>
                       <Button asChild variant="ghost" size="sm">
                         <a href={ocaSaintSearchUrl(item.search)} target="_blank" rel="noopener noreferrer"><span className="sr-only"> (opens in a new tab) </span>
-                          Read life <ExternalLink className="ml-2 h-4 w-4" />
+                          Read life <ExternalLink className={css.iconAfter} />
                         </a>
                       </Button>
                     </div>
@@ -210,62 +182,60 @@ export default function Saints() {
           ) : null}
 
           {hiddenPatronCount ? (
-            <div className="mt-4 flex justify-center">
-              <Button type="button" variant="outline" className="border-border/60" onClick={() => setShowAllPatrons(true)}>
-                Show {hiddenPatronCount} more saints
-              </Button>
-            </div>
+            <Button type="button" variant="outline" className={cn(css.more, css.softBorder)} onClick={() => setShowAllPatrons(true)}>
+              Show {hiddenPatronCount} more saints
+            </Button>
           ) : null}
 
-          <p className="mt-4 rounded-xl border border-border/50 bg-background/45 p-3 text-sm leading-relaxed text-foreground">
-            If you may harm yourself or someone else, seek immediate help from emergency services, a trusted person, clergy, or a qualified clinician. Prayer and treatment are not enemies.
+          <p className={css.care}>
+            If you may harm yourself or someone else, seek immediate help from emergency services, a trusted person, clergy, or a qualified clinician. In the U.S., call or text <a href="tel:988">988</a>. Prayer and treatment are not enemies.
           </p>
         </Card>
 
         <WesternSaintsCard />
 
-        <Card className="py-4 sm:py-5">
+        <Card className={css.card}>
           <details>
-            <summary className="cursor-pointer list-none">
-              <div className="flex flex-wrap items-center justify-between gap-2">
+            <summary className={css.todaySummary}>
+              <div className={css.todayHead}>
                 <div>
-                  <h2 className="text-lg font-semibold tracking-tight">Today’s commemorations</h2>
-                  <p className="mt-1 text-sm text-muted-foreground">
-                    {format(today, "MMMM d")}, {settings.calendarMode === "julian" ? "Old" : "New"} Calendar, Auto-saved
+                  <h2 className={css.cardTitle}>Today’s commemorations</h2>
+                  <p className={css.quiet}>
+                    {format(today, "MMMM d")}, {settings.calendarMode === "julian" ? "Old" : "New"} Calendar
                   </p>
                 </div>
-                <span className="text-xs font-medium text-muted-foreground">Open list</span>
+                <span className={css.openHint}>Open list</span>
               </div>
             </summary>
 
-            <div className="mt-4 grid divide-y divide-border/60">
+            <div className={cn(css.rows, css.commemorations)}>
               {q.isLoading ? (
-                <p className="text-sm text-muted-foreground">Loading…</p>
+                <p className={css.status}>Loading…</p>
               ) : q.isError ? (
-                <p className="text-sm text-destructive">Couldn't load saints today.</p>
+                <p className={css.error}>Couldn't load saints today.</p>
               ) : (q.data?.saints ?? []).length ? (
                 (q.data?.saints ?? []).map((s) => (
                   <Button
                     key={s}
                     asChild
                     variant="ghost"
-                    className="btn-wrap h-auto min-h-11 justify-between rounded-none px-1 py-2"
+                    className={cn("btn-wrap", css.row, css.rowCompact)}
                   >
                     <a href={ocaSaintSearchUrl(s)} target="_blank" rel="noopener noreferrer"><span className="sr-only"> (opens in a new tab) </span>
-                      <span className="font-medium">{s}</span>
-                      <ExternalLink className="h-4 w-4" />
+                      <span className={css.commemoration}>{s}</span>
+                      <ExternalLink className={css.icon} />
                     </a>
                   </Button>
                 ))
               ) : (
-                <p className="text-sm text-muted-foreground">No saints listed.</p>
+                <p className={css.status}>No saints listed.</p>
               )}
             </div>
           </details>
         </Card>
 
-        <p className="px-1 text-center text-sm leading-relaxed text-foreground">
-          Simple practice: “Holy [Name], pray to God for me.”
+        <p className={css.closing}>
+          To any saint: “Holy [Name], pray to God for me.”
         </p>
       </div>
     </PageContainer>

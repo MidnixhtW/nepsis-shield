@@ -2,8 +2,11 @@
 import { useNavigate } from "react-router";
 import { Button } from "@/components/ui/button";
 import { CrisisResources } from "@/components/app/CrisisResources";
-import { GroundResetButton } from "@/components/app/GroundMeNow";
+import { GroundResetButton, groundingLine } from "@/components/app/GroundMeNow";
+import { useResponderMode } from "@/lib/responderMode";
 import { helpItems, rememberHelpChoice, targetPath, type HelpTarget } from "@/lib/shieldTriggers";
+import { cn } from "@/lib/utils";
+import css from "./NeedHelpNow.module.css";
 
 export function NeedHelpNow({
   onNavigate,
@@ -14,25 +17,26 @@ export function NeedHelpNow({
   onChoose?: () => void;
 }) {
   const navigate = useNavigate();
+  const [mode] = useResponderMode();
 
   return (
-    <div className="min-w-0">
-      <div className="min-w-0 break-words">
-        <h2 className="text-2xl leading-tight">Take sixty seconds</h2>
-        <p className="scripture-text mt-1 text-base text-foreground">Breathe, pray, then choose what is happening.</p>
+    <div className={css.root}>
+      <div className={css.header}>
+        <h2 className={css.title}>Take sixty seconds</h2>
+        <p className={cn("scripture-text", css.lead)}>Breathe, pray, then choose what is happening.</p>
       </div>
-      <GroundResetButton className="mt-4 h-12 w-full text-base font-semibold">Start a 60-second reset</GroundResetButton>
+      <CrisisResources />
+      <GroundResetButton className={css.reset}>Start the 60-second reset</GroundResetButton>
+      <p className={css.roleLine}>{groundingLine(mode)}</p>
 
-      <div className="mt-4 grid min-w-0 gap-2 sm:grid-cols-2 xl:grid-cols-3">
-
+      <div className={css.choices}>
         {helpItems.map((item) => {
-          const Icon = item.icon;
           return (
             <Button
               key={item.key}
               type="button"
               variant="outline"
-              className="h-auto max-w-full justify-start whitespace-normal border-border/60 bg-background/65 px-3 py-3 text-left hover:border-input"
+              className={css.choice}
               onClick={() => {
                 rememberHelpChoice(item);
                 if (onNavigate) onNavigate(item.target);
@@ -40,17 +44,14 @@ export function NeedHelpNow({
                 onChoose?.();
               }}
             >
-              <Icon className="mr-2 h-4 w-4 shrink-0 text-muted-foreground" />
-              <span className="min-w-0 flex-1 break-words">
-                <span className="block text-sm font-semibold leading-tight">{item.label}</span>
-                <span className="block text-xs font-normal leading-snug text-muted-foreground">{item.line}</span>
+              <span className={css.choiceText}>
+                <span className={css.choiceLabel}>{item.label}</span>
+                <span className={css.choiceLine}>{item.line}</span>
               </span>
             </Button>
-
           );
         })}
       </div>
-      <CrisisResources />
     </div>
   );
 }

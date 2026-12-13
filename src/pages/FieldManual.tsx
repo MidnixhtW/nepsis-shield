@@ -1,8 +1,6 @@
 import { Link } from "react-router";
-import { LOOK_AROUND_STATE } from "@/lib/appEvents";
 import { useState } from "react";
-import { Search } from "lucide-react";
-import { DutyModeCard } from "@/components/app/DutyModeCard";
+import { Search } from "@/components/icons";
 import { CrisisResources } from "@/components/app/CrisisResources";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
@@ -17,6 +15,8 @@ import { responderModeLabels, useResponderMode, type ResponderMode } from "@/lib
 import { toast } from "sonner";
 import { PageContainer } from "@/components/app/PageContainer";
 import { PageHead } from "@/components/app/PageHead";
+import { cn } from "@/lib/utils";
+import css from "./FieldManual.module.css";
 
 type ManualEntry = {
   id: string;
@@ -169,64 +169,61 @@ export default function FieldManual() {
       <PageHead
         title="Life and Service Guide"
         actions={
-          <>
-            <Button asChild variant="outline" size="sm"><Link to="/today" state={LOOK_AROUND_STATE}>Back to app</Link></Button>
-            <Button asChild variant="outline" size="sm"><Link to="/pray?tab=prayers">Open prayer book</Link></Button>
-          </>
+          <Button asChild variant="outline" size="sm"><Link to="/pray?tab=prayers">Open prayer book</Link></Button>
         }
       />
 
-      <p className="mb-5 max-w-prose px-1 text-base leading-relaxed">
+      <p className={css.intro}>
         Short prayers and checklists for ordinary life, families, military, first responders, public safety, medical
         teams and chaplains.
       </p>
 
-      <div className="grid gap-4">
+      <div className={css.cards}>
         {/* Search first: someone under pressure should reach their card in two taps, not by scrolling. */}
-        <Card className="py-4 sm:py-5">
-          <label htmlFor="manual-search" className="text-base font-semibold">What do you need right now?</label>
-          <div className="relative mt-2">
-            <Search aria-hidden className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+        <Card className={css.searchCard}>
+          <label htmlFor="manual-search" className={css.searchLabel}>What do you need right now?</label>
+          <div className={css.searchField}>
+            <Search className={css.searchIcon} />
             <Input
               id="manual-search"
               type="search"
               value={query}
               onChange={(event) => setQuery(event.target.value)}
               placeholder="Try: anger, fear, grief"
-              className="h-12 rounded-lg pl-10 text-base"
+              className={css.searchInput}
               autoComplete="off"
             />
           </div>
           {q ? (
-            <p role="status" className="mt-2 text-sm text-muted-foreground">
+            <p role="status" className={css.status}>
               {nothing ? "Nothing matches. Try a simpler word, or open the prayer book." : `${shownEntries.length + shownRoles.length} found`}
             </p>
           ) : null}
         </Card>
 
         {shownEntries.length ? (
-          <Card className="py-5">
-            <h2 className="text-xl font-bold tracking-tight">Situations</h2>
-            <p className="mt-1 text-base text-muted-foreground">Open the one you are in. A prayer, then what to do.</p>
-            <Accordion type="single" collapsible className="relative mt-4 w-full" defaultValue={q && shownEntries.length === 1 ? shownEntries[0].id : undefined} key={`entries-${q}`}>
+          <Card className={css.card}>
+            <h2 className={css.cardTitle}>Situations</h2>
+            <p className={css.cardLead}>Open the one you are in. A prayer, then what to do.</p>
+            <Accordion type="single" collapsible className={css.accordion} defaultValue={q && shownEntries.length === 1 ? shownEntries[0].id : undefined} key={`entries-${q}`}>
               {shownEntries.map((entry) => (
                 <AccordionItem key={entry.id} value={entry.id}>
-                  <AccordionTrigger className="min-h-12 text-left text-base hover:no-underline">
+                  <AccordionTrigger className={css.trigger}>
                     <span>{entry.title}</span>
                   </AccordionTrigger>
-                  <AccordionContent className="pt-1">
-                    <div className="grid gap-4">
+                  <AccordionContent className={css.content}>
+                    <div className={css.entry}>
                       <div>
-                        <p className="text-sm font-semibold text-muted-foreground">{entry.subtitle}</p>
-                        <p className="scripture-text mt-2 text-lg leading-relaxed text-foreground/90">{entry.prayer}</p>
+                        <p className={css.subtitle}>{entry.subtitle}</p>
+                        <p className={cn("scripture-text", css.prayer)}>{entry.prayer}</p>
                       </div>
                       <div>
-                        <h3 className="text-sm font-semibold">Practice</h3>
-                        <ol className="mt-2 list-decimal space-y-1.5 pl-5 text-base leading-relaxed text-foreground/85">
+                        <h3 className={css.subheading}>Practice</h3>
+                        <ol className={cn(css.steps, css.practice)}>
                           {entry.practice.map((item) => <li key={item}>{item}</li>)}
                         </ol>
                       </div>
-                      <Button type="button" variant="outline" className="w-fit" onClick={() => copyText(entry.title, `${entry.title}\n\n${entry.prayer}\n\nPractice:\n${entry.practice.map((item, i) => `${i + 1}. ${item}`).join("\n")}`)}>
+                      <Button type="button" variant="outline" className={css.copy} onClick={() => copyText(entry.title, `${entry.title}\n\n${entry.prayer}\n\nPractice:\n${entry.practice.map((item, i) => `${i + 1}. ${item}`).join("\n")}`)}>
                         Copy prayer
                       </Button>
                     </div>
@@ -238,26 +235,26 @@ export default function FieldManual() {
         ) : null}
 
         {shownRoles.length ? (
-          <Card className="py-5">
-            <h2 className="text-xl font-bold tracking-tight">Briefs by role</h2>
-            <p className="mt-1 text-base text-muted-foreground">Daily, before a shift, or after a call. Yours is open.</p>
-            <Accordion type="single" collapsible className="mt-4 w-full" defaultValue={q && shownRoles.length === 1 ? shownRoles[0].mode : mode} key={`roles-${q}`}>
+          <Card className={css.card}>
+            <h2 className={css.cardTitle}>Briefs by role</h2>
+            <p className={css.cardLead}>Daily, before a shift, or after a call. Yours is open.</p>
+            <Accordion type="single" collapsible className={css.accordion} defaultValue={q && shownRoles.length === 1 ? shownRoles[0].mode : mode} key={`roles-${q}`}>
               {shownRoles.map((section) => {
                 const copy = `${section.title}\n${section.focus}\n\nPrayer:\n${section.prayer}\n\nChecklist:\n${section.checklist.map((item, i) => `${i + 1}. ${item}`).join("\n")}`;
                 return (
                   <AccordionItem key={section.mode} value={section.mode}>
-                    <AccordionTrigger className="min-h-12 text-left text-base hover:no-underline">
+                    <AccordionTrigger className={css.trigger}>
                       <span>{responderModeLabels[section.mode]}</span>
                     </AccordionTrigger>
-                    <AccordionContent className="pt-1">
+                    <AccordionContent className={css.content}>
                       <div>
-                        <h3 className="text-lg font-semibold tracking-tight">{section.title}</h3>
-                        <p className="mt-1 text-base leading-relaxed text-foreground/85">{section.focus}</p>
-                        <blockquote className="scripture-text mt-3 border-l-2 border-border pl-4 text-lg leading-relaxed">{section.prayer}</blockquote>
-                        <ul className="mt-3 list-disc space-y-1.5 pl-5 text-base leading-relaxed text-foreground/85">
+                        <h3 className={css.briefTitle}>{section.title}</h3>
+                        <p className={css.focus}>{section.focus}</p>
+                        <blockquote className={cn("scripture-text", css.briefPrayer)}>{section.prayer}</blockquote>
+                        <ul className={cn(css.steps, css.checklist)}>
                           {section.checklist.map((item) => <li key={item}>{item}</li>)}
                         </ul>
-                        <Button type="button" size="sm" variant="outline" className="mt-3" onClick={() => copyText(section.title, copy)}>
+                        <Button type="button" size="sm" variant="outline" className={css.copyBrief} onClick={() => copyText(section.title, copy)}>
                           Copy brief
                         </Button>
                       </div>
@@ -269,11 +266,9 @@ export default function FieldManual() {
           </Card>
         ) : null}
 
-        {!q ? <DutyModeCard /> : null}
-
-        <Card className="py-5">
-          <h2 className="text-xl font-bold tracking-tight">Prayer and care together</h2>
-          <p className="mt-2 text-base leading-relaxed text-foreground/90">
+        <Card className={css.card}>
+          <h2 className={css.cardTitle}>Prayer and care together</h2>
+          <p className={css.careText}>
             These are original short prayers and practical prompts. They support prayer; they do not replace emergency procedures, pastoral care, or clinical support. For confession, fasting, Communion or reception into Orthodoxy, speak with an Orthodox priest. If you are not Orthodox, you are welcome to use these prayers and to speak with your pastor or chaplain.
           </p>
           <CrisisResources />

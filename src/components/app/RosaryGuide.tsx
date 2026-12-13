@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { ChevronLeft, Moon, RotateCcw, Square, Volume2 } from "lucide-react";
+import { ChevronLeft, Stop, Volume } from "@/components/icons";
 import { DarkPrayerRope } from "@/components/app/DarkPrayerRope";
 import { RosaryBeads } from "@/components/app/RosaryBeads";
 import { isRosaryMarker, rosaryUnits } from "@/lib/rosaryBeads";
@@ -15,6 +15,7 @@ import { canPlayItems, startNarration, stopReadAloud, useReadAloud, type ReadAlo
 import { dayKey, mysteryDays, mysterySetForDay, useRosaryPattern, type RosaryPattern } from "@/lib/rosarySchedule";
 import { knotHaptic, markerHaptic } from "@/lib/haptics";
 import { cn } from "@/lib/utils";
+import css from "./RosaryGuide.module.css";
 
 /** From Pascha through Pentecost the Regina Caeli is said in place of the Angelus. */
 function isPaschaltide(date: Date) {
@@ -25,7 +26,7 @@ function isPaschaltide(date: Date) {
 
 function WesternRiteNote() {
   return (
-    <p className="px-1 text-sm leading-relaxed text-foreground">
+    <p className={css.riteNote}>
       Prayed in Western Rite Orthodox parishes, with the fifteen traditional mysteries. Follow your parish.
     </p>
   );
@@ -137,22 +138,22 @@ function RosaryCounter() {
   }
 
   return (
-    <Card className="py-5">
-      <div className="flex flex-wrap items-start justify-between gap-3">
+    <Card className={css.card}>
+      <div className={css.header}>
         <div>
-          <h2 className="text-xl font-semibold tracking-tight">The Rosary</h2>
-          <p className="mt-1 text-sm text-muted-foreground">
+          <h2 className={css.title}>The Rosary</h2>
+          <p className={css.lead}>
             {mysterySets[setId].label}, prayed on {mysteryDays(setId, pattern)}.
           </p>
         </div>
         {canPlayItems(narration) ? (
           reading.title === title ? (
             <Button type="button" variant="outline" size="sm" onClick={stopReadAloud}>
-              <Square className="mr-1.5 h-4 w-4" /> Stop
+              <Stop /> Stop
             </Button>
           ) : (
             <Button type="button" variant="outline" size="sm" onClick={readAll}>
-              <Volume2 className="mr-1.5 h-4 w-4" /> Read it to me
+              <Volume /> Read it to me
             </Button>
           )
         ) : null}
@@ -163,33 +164,33 @@ function RosaryCounter() {
         value={setId}
         onValueChange={(value) => value && restart(value as MysterySetId)}
         aria-label="Mysteries"
-        className="mt-4 flex flex-wrap justify-start gap-2"
+        className={css.sets}
       >
         {visibleSets.map((id) => (
           <ToggleGroupItem
             key={id}
             value={id}
-            className="rounded-lg border border-border/60 px-3 text-xs font-semibold data-[state=on]:border-foreground data-[state=on]:bg-hover"
+            className={cn(css.choice, css.setChoice)}
           >
             {mysterySets[id].label.replace(" Mysteries", "")}
           </ToggleGroupItem>
         ))}
       </ToggleGroup>
 
-      <div className="mt-3 flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
+      <div className={css.patternRow}>
         <span id="rosary-pattern-label">Weekly pattern</span>
         <ToggleGroup
           type="single"
           value={pattern}
           onValueChange={(value) => value && choosePattern(value as RosaryPattern)}
           aria-labelledby="rosary-pattern-label"
-          className="flex flex-wrap gap-1.5"
+          className={css.patterns}
         >
           {PATTERNS.map((item) => (
             <ToggleGroupItem
               key={item.id}
               value={item.id}
-              className="h-8 rounded-lg border border-border/60 px-3 text-xs data-[state=on]:border-foreground data-[state=on]:bg-hover"
+              className={cn(css.choice, css.patternChoice)}
             >
               {item.label}
             </ToggleGroupItem>
@@ -197,49 +198,44 @@ function RosaryCounter() {
         </ToggleGroup>
       </div>
 
-      <Separator className="my-4" />
+      <Separator className={css.separator} />
 
       <RosaryBeads units={units} current={finished ? totalBeads : done} label={beadLabel} onTap={advance} />
 
       {finished ? (
-        <div className="mt-5 grid gap-3 text-center">
-          <p className="text-lg font-semibold">Amen.</p>
-          <p className="text-sm text-muted-foreground">You have prayed the {mysterySets[setId].label}.</p>
-          <Button type="button" variant="outline" className="mx-auto" onClick={() => restart()}>
-            <RotateCcw className="mr-2 h-4 w-4" /> Pray again
+        <div className={css.finished}>
+          <p className={css.amen}>Amen.</p>
+          <p className={css.finishedNote}>You have prayed the {mysterySets[setId].label}.</p>
+          <Button type="button" variant="outline" className={css.again} onClick={() => restart()}>
+            Pray again
           </Button>
         </div>
       ) : (
-        <div className="mt-5 grid gap-4">
+        <div className={css.praying}>
           <div aria-live="polite">
-            <h3 className="text-base font-semibold tracking-tight">{step.title}</h3>
-            {step.note ? <p className="mt-1 text-sm italic text-muted-foreground">{step.note}</p> : null}
+            <h3 className={css.stepTitle}>{step.title}</h3>
+            {step.note ? <p className={css.stepNote}>{step.note}</p> : null}
           </div>
 
-          <p className="whitespace-pre-line rounded-lg border border-border/60 bg-background/50 p-4 text-[15px] leading-relaxed">{step.text}</p>
+          <p className={css.prayerText}>{step.text}</p>
 
-          <div className="flex gap-2">
+          <div className={css.controls}>
             <Button type="button" variant="outline" onClick={back} disabled={stepIndex === 0 && bead === 0} aria-label="Previous bead">
-              <ChevronLeft className="h-4 w-4" />
+              <ChevronLeft />
             </Button>
-            <Button type="button" className="tap h-12 flex-1 text-base" onClick={advance}>
+            <Button type="button" className={`tap ${css.nextBead}`} onClick={advance}>
               {step.repeat > 1 ? `Next bead (${bead + 1} of ${step.repeat})` : "Next"}
             </Button>
           </div>
 
-          <div className="rounded-lg border border-border/60 bg-background/45 p-4">
-            <div className="flex items-start gap-3">
-              <Moon className="mt-0.5 h-5 w-5 shrink-0 text-muted-foreground" />
-              <div className="min-w-0">
-                <p className="text-sm font-semibold">Pray in the dark</p>
-                <p className="mt-1 text-sm leading-relaxed text-foreground">
-                  The screen goes fully black. Tap anywhere for each bead, and feel a firm pulse after the tenth Hail Mary
-                  of every decade. Hold for a second to leave; you pick up where you left off.
-                </p>
-              </div>
-            </div>
-            <Button type="button" variant="outline" className="mt-3 h-11 w-full" onClick={() => setDark(true)}>
-              <Moon className="mr-2 h-4 w-4" /> Begin in the dark
+          <div className={css.darkPanel}>
+            <p className={css.darkTitle}>Pray in the dark</p>
+            <p className={css.darkLine}>
+              The screen goes fully black. Tap anywhere for each bead, and feel a firm pulse after the tenth Hail Mary
+              of every decade. Hold for a second to leave; you pick up where you left off.
+            </p>
+            <Button type="button" variant="outline" className={css.darkButton} onClick={() => setDark(true)}>
+              Begin in the dark
             </Button>
           </div>
         </div>
@@ -270,11 +266,11 @@ function AngelusCard() {
   const parts = listen(reader, [marianAntiphonNarration(prayer)]);
 
   return (
-    <Card className="py-5">
-      <div className="flex flex-wrap items-start justify-between gap-3">
+    <Card className={css.card}>
+      <div className={css.header}>
         <div>
-          <h2 className="text-xl font-semibold tracking-tight">{name}</h2>
-          <p className="mt-1 text-sm text-muted-foreground">
+          <h2 className={css.title}>{name}</h2>
+          <p className={css.lead}>
             {easter
               ? "From Pascha to Pentecost this is said in place of the Angelus."
               : "Traditionally prayed morning, noon and evening, remembering the Incarnation."}
@@ -285,18 +281,17 @@ function AngelusCard() {
             type="button"
             variant="outline"
             size="sm"
-           
             onClick={() => (reading.title === name ? stopReadAloud() : startNarration(name, parts))}
           >
-            {reading.title === name ? <Square className="mr-1.5 h-4 w-4" /> : <Volume2 className="mr-1.5 h-4 w-4" />}
+            {reading.title === name ? <Stop /> : <Volume />}
             {reading.title === name ? "Stop" : "Read it to me"}
           </Button>
         ) : null}
       </div>
-      <Separator className="my-4" />
-      <div className="grid gap-2 text-[15px] leading-relaxed">
+      <Separator className={css.separator} />
+      <div className={css.antiphon}>
         {prayer.lines.map((line, index) => (
-          <p key={index} className={cn(line.startsWith("R.") && "font-semibold", line.startsWith("Let us pray") && "mt-2")}>
+          <p key={index} className={cn(line.startsWith("R.") && css.response, line.startsWith("Let us pray") && css.collect)}>
             {line}
           </p>
         ))}
@@ -308,7 +303,7 @@ function AngelusCard() {
 // Pray > Rosary: Western Rite devotions to the Mother of God.
 export function RosaryGuide() {
   return (
-    <div className="grid gap-4 sm:gap-5">
+    <div className={css.page}>
       <WesternRiteNote />
       <RosaryCounter />
       <AngelusCard />

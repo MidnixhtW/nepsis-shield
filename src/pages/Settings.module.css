@@ -1,0 +1,160 @@
+.grid {
+  margin-top: var(--space-5);
+  display: grid;
+  column-gap: var(--space-6);
+  row-gap: var(--space-6);
+}
+
+.card {
+  padding-block: var(--space-5);
+}
+
+/* Room for the sticky header when the page opens on #role. */
+.anchored {
+  scroll-margin-top: 6rem;
+}
+
+.cardHead {
+  margin-bottom: var(--space-4);
+}
+
+.cardHeadText {
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+
+.cardTitle {
+  font-size: var(--text-base);
+  line-height: 1.65rem;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+}
+
+.cardTitleSpaced {
+  margin-bottom: var(--space-4);
+}
+
+.help {
+  margin-top: var(--space-1);
+  font-size: var(--text-sm);
+  line-height: 1.4rem;
+  color: hsl(var(--muted-foreground));
+}
+
+.note {
+  font-size: var(--text-sm);
+  line-height: 1.4rem;
+  color: hsl(var(--muted-foreground));
+}
+
+.field {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.fieldLabel {
+  font-size: var(--text-sm);
+  line-height: 1.4rem;
+  font-weight: 500;
+  color: hsl(var(--foreground));
+}
+
+.optionLabel {
+  font-size: var(--text-sm);
+  line-height: 1.4rem;
+  font-weight: 500;
+}
+
+.select {
+  height: var(--tap);
+  border-radius: var(--radius);
+}
+
+.selectSoft {
+  background: hsl(var(--background) / 0.7);
+}
+
+.pickerSlot {
+  margin-top: var(--space-4);
+}
+
+.toggleRow {
+  display: flex;
+  min-height: var(--tap);
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.toggleRowSplit {
+  margin-top: var(--space-4);
+  border-top: 1px solid hsl(var(--border) / 0.6);
+  padding-top: var(--space-3);
+}
+
+.stack {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.toggleList > * + * {
+  border-top: var(--hairline);
+}
+
+.toggleListItem {
+  padding-block: var(--space-3);
+}
+
+.inset {
+}
+
+.softButton {
+  margin-top: var(--space-3);
+  border-color: hsl(var(--border) / 0.6);
+}
+
+.advanced {
+  border-top: var(--hairline);
+}
+
+.advancedItem {
+  border-bottom: 0;
+}
+
+.advancedTrigger {
+  font-size: var(--text-base);
+  line-height: 1.65rem;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+}
+
+.advancedGrid {
+  display: grid;
+  gap: var(--space-4);
+  padding-bottom: var(--space-2);
+}
+
+.footer {
+  margin-top: var(--space-6);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: var(--space-4);
+  row-gap: var(--space-2);
+  border-top: var(--hairline);
+  padding-top: var(--space-5);
+}
+
+@media (min-width: 64rem) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .advanced {
+    grid-column: span 2 / span 2;
+  }
+
+  .advancedGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

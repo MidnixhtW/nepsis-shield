@@ -1,13 +1,12 @@
 import { useMemo, useState } from "react";
-import { BookOpen, CheckCircle2, Clock, Compass, Hand, Heart, MoonStar, ShieldAlert } from "lucide-react";
 import { Link } from "react-router";
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { getStoredItem, setStoredItem } from "@/lib/deviceStorage";
 import { toast } from "sonner";
+import css from "./PersonalizedPath.module.css";
 
 const STORE_KEY = "personalized-path:v1";
 
@@ -20,13 +19,13 @@ type PathPrefs = {
   savedAt: number;
 };
 
-const needs: Array<{ id: Need; label: string; icon: typeof Heart; line: string }> = [
-  { id: "peace", label: "Peace", icon: Heart, line: "Calm, prayer, and steadiness." },
-  { id: "discipline", label: "Discipline", icon: Compass, line: "A small daily rule." },
-  { id: "scripture", label: "Scripture", icon: BookOpen, line: "Read and reflect." },
-  { id: "temptation", label: "Temptation", icon: ShieldAlert, line: "Interrupt the spiral." },
-  { id: "sleep", label: "Sleep", icon: MoonStar, line: "Close the day with prayer." },
-  { id: "learn", label: "Learn", icon: BookOpen, line: "Understand the faith." },
+const needs: Array<{ id: Need; label: string; line: string }> = [
+  { id: "peace", label: "Peace", line: "Calm, prayer, and steadiness." },
+  { id: "discipline", label: "Discipline", line: "A small daily rule." },
+  { id: "scripture", label: "Scripture", line: "Read and reflect." },
+  { id: "temptation", label: "Temptation", line: "Interrupt the spiral." },
+  { id: "sleep", label: "Sleep", line: "Close the day with prayer." },
+  { id: "learn", label: "Learn", line: "Understand the faith." },
 ];
 
 const timeChoices: Array<{ id: TimeChoice; label: string }> = [
@@ -36,36 +35,36 @@ const timeChoices: Array<{ id: TimeChoice; label: string }> = [
   { id: "20", label: "20 min" },
 ];
 
-const routes: Record<Need, Array<{ label: string; line: string; to: string; icon: typeof Hand }>> = {
+const routes: Record<Need, Array<{ label: string; line: string; to: string }>> = {
   peace: [
-    { label: "Jesus Prayer", line: "Begin slowly, with attention to the words.", to: "/pray?tab=counter", icon: Hand },
-    { label: "Sleep Mode", line: "Use at night when your mind will not settle.", to: "/pray?tab=sleep", icon: MoonStar },
-    { label: "Journal", line: "Write one sentence and let it rest.", to: "/pray?tab=journal", icon: Compass },
+    { label: "Jesus Prayer", line: "Begin slowly, with attention to the words.", to: "/pray?tab=counter" },
+    { label: "Sleep Mode", line: "Use at night when your mind will not settle.", to: "/pray?tab=sleep" },
+    { label: "Journal", line: "Write one sentence and let it rest.", to: "/pray?tab=journal" },
   ],
   discipline: [
-    { label: "Daily Prayer", line: "The simplest repeatable rule.", to: "/pray?tab=daily", icon: Hand },
-    { label: "Guided paths", line: "Choose a 7 or 14 day path.", to: "/learn?tab=challenges", icon: CheckCircle2 },
-    { label: "Reading Plans", line: "Add Scripture without overload.", to: "/read?read=plans", icon: BookOpen },
+    { label: "Daily Prayer", line: "The simplest repeatable rule.", to: "/pray?tab=daily" },
+    { label: "Guided paths", line: "Choose a 7 or 14 day path.", to: "/learn?tab=challenges" },
+    { label: "Reading Plans", line: "Add Scripture without overload.", to: "/read?read=plans" },
   ],
   scripture: [
-    { label: "Daily Readings", line: "Start with what the Church gives today.", to: "/read?read=daily", icon: BookOpen },
-    { label: "Bible", line: "Browse a passage directly.", to: "/read?read=bible", icon: BookOpen },
-    { label: "Journal", line: "Save one phrase to carry.", to: "/pray?tab=journal", icon: Compass },
+    { label: "Daily Readings", line: "Start with what the Church gives today.", to: "/read?read=daily" },
+    { label: "Bible", line: "Browse a passage directly.", to: "/read?read=bible" },
+    { label: "Journal", line: "Save one phrase to carry.", to: "/pray?tab=journal" },
   ],
   temptation: [
-    { label: "Jesus Prayer", line: "A fast interruption for the moment.", to: "/pray?tab=counter", icon: Hand },
-    { label: "Prep", line: "Prepare for confession.", to: "/pray?tab=prep", icon: ShieldAlert },
-    { label: "Watchfulness path", line: "Train attention over time.", to: "/learn?tab=challenges", icon: CheckCircle2 },
+    { label: "Jesus Prayer", line: "A fast interruption for the moment.", to: "/pray?tab=counter" },
+    { label: "Prep", line: "Prepare for confession.", to: "/pray?tab=prep" },
+    { label: "Watchfulness path", line: "Train attention over time.", to: "/learn?tab=challenges" },
   ],
   sleep: [
-    { label: "Sleep Mode", line: "Night prayer, dim screen, timer.", to: "/pray?tab=sleep", icon: MoonStar },
-    { label: "Evening Prayer", line: "Use the daily prayer flow at night.", to: "/pray?tab=daily", icon: Hand },
-    { label: "Stillness", line: "A quiet timer if sleep is delayed.", to: "/pray?tab=counter", icon: Clock },
+    { label: "Sleep Mode", line: "Night prayer, dim screen, timer.", to: "/pray?tab=sleep" },
+    { label: "Evening Prayer", line: "Use the daily prayer flow at night.", to: "/pray?tab=daily" },
+    { label: "Stillness", line: "A quiet timer if sleep is delayed.", to: "/pray?tab=counter" },
   ],
   learn: [
-    { label: "Start Guide", line: "The simplest overview.", to: "/learn?tab=welcome", icon: Compass },
-    { label: "Q&A", line: "Search practical questions.", to: "/learn?tab=qa", icon: Compass },
-    { label: "Liturgy Help", line: "Understand worship step by step.", to: "/learn?tab=liturgy", icon: BookOpen },
+    { label: "Start Guide", line: "The simplest overview.", to: "/learn?tab=welcome" },
+    { label: "Q&A", line: "Search practical questions.", to: "/learn?tab=qa" },
+    { label: "Liturgy Help", line: "Understand worship step by step.", to: "/learn?tab=liturgy" },
   ],
 };
 
@@ -76,7 +75,6 @@ function readPrefs(): PathPrefs {
 export function PersonalizedPath() {
   const [prefs, setPrefs] = useState(readPrefs);
 
-  const selectedNeed = needs.find((need) => need.id === prefs.need) ?? needs[0];
   const recommendations = useMemo(() => routes[prefs.need], [prefs.need]);
   const minutes = Number(prefs.time);
   const main = recommendations[0];
@@ -89,75 +87,65 @@ export function PersonalizedPath() {
 
   function save() {
     setStoredItem(STORE_KEY, prefs);
-    toast.success("Your path was saved.");
+    toast.success("Path saved.");
   }
 
   return (
-    <div className="grid gap-4">
-      <Card className="py-5 sm:py-6">
-        <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
-          <div>
-            <p className="max-w-2xl text-sm leading-relaxed text-foreground">
-              Pick your main need and available time. The app will give you a simple starting path.
-            </p>
-          </div>
-          <Badge variant="secondary" className="w-fit text-xs font-semibold">
-            {selectedNeed.label}, {prefs.time} min
-          </Badge>
-        </div>
-      </Card>
+    <div className={css.page}>
+      <p className={css.intro}>
+        Choose what you need most and how much time you have. The path changes to match.
+      </p>
 
-      <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_20rem]">
-        <Card className="py-5 sm:py-6">
-          <p className="text-sm font-semibold">What do you need most right now?</p>
-          <div className="mt-3 grid gap-2 sm:grid-cols-2">
+      <div className={css.layout}>
+        <Card className={css.card}>
+          <p className={css.label}>What you need most</p>
+          <div className={css.needs}>
             {needs.map((need) => {
-              const Icon = need.icon;
               const active = prefs.need === need.id;
               return (
                 <button
                   key={need.id}
                   type="button"
-                  className={active ? "rounded-lg border border-border p-4 text-left shadow-sm" : "rounded-lg border border-border/60 bg-background/50 p-4 text-left hover:border-input"}
+                  aria-pressed={active}
+                  className={css.need}
+                  data-active={active || undefined}
                   onClick={() => update({ need: need.id })}
                 >
-                  <span className="flex items-center gap-2 text-sm font-semibold">
-                    <Icon className="h-4 w-4 text-muted-foreground" /> {need.label}
+                  <span className={css.needLabel}>
+                    {need.label}
                   </span>
-                  <span className="mt-1 block text-xs leading-relaxed text-muted-foreground">{need.line}</span>
+                  <span className={css.needLine}>{need.line}</span>
                 </button>
               );
             })}
           </div>
 
-          <Separator className="my-5" />
+          <Separator className={css.separator} />
 
-          <p className="text-sm font-semibold">How much time do you realistically have?</p>
-          <ToggleGroup type="single" value={prefs.time} onValueChange={(v) => v && update({ time: v as TimeChoice })} className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-4">
+          <p className={css.label}>Time you have each day</p>
+          <ToggleGroup type="single" value={prefs.time} onValueChange={(v) => v && update({ time: v as TimeChoice })} className={css.times}>
             {timeChoices.map((choice) => (
-              <ToggleGroupItem key={choice.id} value={choice.id} className="rounded-lg border border-border/60 data-[state=on]:bg-primary data-[state=on]:text-primary-foreground">
+              <ToggleGroupItem key={choice.id} value={choice.id} className={css.time}>
                 {choice.label}
               </ToggleGroupItem>
             ))}
           </ToggleGroup>
         </Card>
 
-        <Card className="py-5 sm:py-6">
-          <h3 className="text-xl font-semibold tracking-tight">Your {minutes}-minute path</h3>
-          <p className="mt-2 text-sm leading-relaxed text-foreground">
-            Start with {main.label.toLowerCase()}. Keep it small enough to do every day.
+        <Card className={css.card}>
+          <h3 className={css.pathTitle}>Your {minutes}-minute path</h3>
+          <p className={css.pathIntro}>
+            Start here: {main.label}. Keep it small enough to do every day.
           </p>
 
-          <div className="mt-4 grid gap-2">
+          <div className={css.steps}>
             {recommendations.map((item, index) => {
-              const Icon = item.icon;
               return (
-                <Button key={item.to} asChild variant={index === 0 ? "default" : "outline"} className="h-auto justify-start px-4 py-3 text-left">
+                <Button key={item.to} asChild variant={index === 0 ? "default" : "outline"} className={css.step}>
                   <Link to={item.to}>
-                    <Icon className="mr-3 h-4 w-4 shrink-0" />
-                    <span className="min-w-0 flex-1">
-                      <span className="block text-sm font-semibold">{item.label}</span>
-                      <span className="mt-0.5 block whitespace-normal text-xs font-normal opacity-80">{item.line}</span>
+                    <span className={css.stepText}>
+                      <span className={css.stepLabel}>{item.label}</span>
+                      <span className={css.stepLine}>{item.line}</span>
                     </span>
                   </Link>
                 </Button>
@@ -165,7 +153,7 @@ export function PersonalizedPath() {
             })}
           </div>
 
-          <Button type="button" variant="secondary" className="mt-4 w-full" onClick={save}>
+          <Button type="button" variant="secondary" className={css.save} onClick={save}>
             Save this path
           </Button>
         </Card>

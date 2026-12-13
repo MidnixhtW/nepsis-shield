@@ -1,0 +1,68 @@
+.rope {
+  position: relative;
+  display: block;
+  width: 100%;
+  max-width: 19rem;
+  margin-inline: auto;
+  border-radius: var(--radius);
+}
+
+.drawing {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .tug {
+    animation: tug 280ms ease-out;
+  }
+}
+
+/* A small pull down on the rope at each count. */
+@keyframes tug {
+  0% {
+    transform: translateY(0);
+  }
+  35% {
+    transform: translateY(3px);
+  }
+  100% {
+    transform: translateY(0);
+  }
+}
+
+/* Centred in the oval, not the whole drawing. */
+.readout {
+  pointer-events: none;
+  position: absolute;
+  inset-inline: 0;
+  top: 39.5%;
+  display: grid;
+  justify-items: center;
+  transform: translateY(-50%);
+}
+
+.count {
+  font-size: 2.25rem;
+  line-height: 2.5rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.025em;
+}
+
+.line {
+  margin-top: var(--space-1);
+  font-size: var(--text-sm);
+  line-height: 1.4rem;
+  color: hsl(var(--muted-foreground));
+}
+
+.goal {
+  font-weight: 600;
+}
+
+.round {
+  font-variant-numeric: tabular-nums;
+  color: hsl(var(--foreground) / 0.8);
+}

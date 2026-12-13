@@ -1,11 +1,11 @@
 import { useEffect, useState } from "react";
-import { Bell } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { getStoredItem, setStoredItem } from "@/lib/deviceStorage";
 import { turnOnPrayerReminder } from "@/lib/prayerReminderPrefs";
 import { getScheduledPrayerReminders, nativeRemindersAvailable } from "@/lib/systemPrayerReminders";
 import { toast } from "sonner";
+import css from "./ReminderOffer.module.css";
 
 const DISMISSED_KEY = "reminder-offer:dismissed";
 
@@ -53,21 +53,18 @@ export function ReminderOffer() {
   }
 
   return (
-    <Card className="py-4 sm:py-5" role="region" aria-label="Morning prayer reminder">
-      <div className="flex items-start gap-3">
-        <Bell aria-hidden className="mt-0.5 h-5 w-5 shrink-0 text-accent" />
-        <div className="min-w-0 flex-1">
-          <p className="font-semibold">A reminder for morning prayers?</p>
-          <p className="mt-0.5 text-sm text-muted-foreground">One notification a day, at the time you choose. Change it any time in Settings.</p>
-        </div>
+    <Card className={css.card} role="region" aria-label="Morning prayer reminder">
+      <div>
+        <p className={css.title}>A reminder for morning prayers?</p>
+        <p className={css.text}>One notification a day, at the time you choose. Change it any time in Settings.</p>
       </div>
-      <div className="mt-3 flex flex-wrap items-center justify-end gap-2">
+      <div className={css.actions}>
         <input
           type="time"
           value={time}
           aria-label="Reminder time"
           onChange={(event) => setTime(event.target.value || time)}
-          className="h-10 rounded-xl border border-input bg-background px-3 text-sm"
+          className={css.time}
         />
         <Button type="button" variant="ghost" size="sm" onClick={putAway}>
           No thanks

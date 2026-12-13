@@ -1,0 +1,37 @@
+@layer ui {
+.group {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-1);
+}
+
+.item {
+  display: inline-flex;
+  min-height: var(--tap);
+  min-width: var(--tap);
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius);
+  padding-inline: var(--space-3);
+  font-size: var(--text-sm);
+  line-height: 1.4rem;
+  font-weight: 500;
+}
+
+@media (hover: hover) {
+  .item:hover {
+    background-color: hsl(var(--hover));
+  }
+}
+
+.item:disabled {
+  pointer-events: none;
+  opacity: 0.5;
+}
+
+.item[data-state="on"] {
+  background-color: hsl(var(--hover));
+  color: hsl(var(--foreground));
+}
+}

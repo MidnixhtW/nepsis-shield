@@ -128,7 +128,7 @@ export const JOURNEY_STAGES: JourneyStage[] = [
 
 export type Background = { id: string; label: string; notes: string[] };
 
-// Gentle orientation for people arriving from different starting points. Respectful of where they come from.
+// Notes for people coming from another church or from none, starting from what they already know.
 export const BACKGROUNDS: Background[] = [
   {
     id: "protestant",

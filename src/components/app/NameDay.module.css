@@ -1,0 +1,142 @@
+.settings {
+  padding-block: var(--space-5);
+  /* Linked to from elsewhere by #patron-saint; clears the sticky header. */
+  scroll-margin-top: 6rem;
+}
+
+.settingsTitle {
+  font-size: var(--text-base);
+  line-height: 1.65rem;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+}
+
+.settingsNote,
+.cardSaint {
+  margin-top: var(--space-1);
+  font-size: var(--text-sm);
+  line-height: 1.4rem;
+  color: hsl(var(--muted-foreground));
+}
+
+.form {
+  display: grid;
+  gap: var(--space-3);
+  margin-top: var(--space-4);
+}
+
+@media (min-width: 40rem) {
+  .form {
+    grid-template-columns: 2fr 1.4fr 0.8fr auto;
+    align-items: end;
+  }
+}
+
+.field {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.suggestions {
+  display: grid;
+  gap: var(--space-1);
+  padding: var(--space-1);
+  border: var(--hairline);
+  border-radius: var(--radius);
+  background: hsl(var(--background));
+}
+
+.suggestion {
+  display: flex;
+  width: 100%;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius);
+  text-align: left;
+  font-size: var(--text-sm);
+  line-height: 1.4rem;
+}
+
+@media (hover: hover) {
+  .suggestion:hover {
+    background: hsl(var(--muted));
+  }
+}
+
+.suggestionName {
+  font-weight: 500;
+}
+
+.suggestionDate {
+  flex-shrink: 0;
+  font-size: var(--text-xs);
+  line-height: 1.15rem;
+  color: hsl(var(--muted-foreground));
+}
+
+.monthSelect {
+  height: 2.5rem;
+  padding-inline: var(--space-3);
+  border: 1px solid hsl(var(--input));
+  border-radius: var(--radius);
+  background: hsl(var(--background));
+  font-size: var(--text-sm);
+  line-height: 1.4rem;
+}
+
+@media (pointer: coarse) {
+  .monthSelect {
+    min-height: var(--tap);
+  }
+}
+
+.next {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  margin-top: var(--space-4);
+  font-size: var(--text-sm);
+  line-height: 1.4rem;
+}
+
+.nextLabel,
+.clear {
+  color: hsl(var(--muted-foreground));
+}
+
+.nextDate {
+  font-weight: 600;
+  color: hsl(var(--foreground));
+}
+
+.linkIcon {
+  margin-inline-start: var(--space-2);
+}
+
+.card {
+  padding-block: var(--space-5);
+}
+
+.cardTitle {
+  font-size: var(--text-lg);
+  line-height: var(--leading-tight);
+}
+
+.cardPrayer {
+  margin-top: var(--space-2);
+  font-size: 1.05rem;
+}
+
+.cardNote {
+  margin-top: var(--space-2);
+  font-size: var(--text-sm);
+  line-height: 1.4rem;
+  color: hsl(var(--muted-foreground));
+}
+
+.cardLink {
+  margin-top: var(--space-3);
+}

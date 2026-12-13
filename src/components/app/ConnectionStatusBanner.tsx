@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { Wifi, WifiOff } from "lucide-react";
+import css from "./ConnectionStatusBanner.module.css";
 
 type ConnectionState = "online" | "offline" | "reconnected";
 
@@ -15,14 +15,19 @@ export function ConnectionStatusBanner() {
   useEffect(() => {
     hasMounted.current = true;
     let hideTimer: number | undefined;
+    // Said once, then out of the way: the app keeps working offline, so the notice need not stay.
+    const OFFLINE_NOTICE_MS = 5000;
+    if (!navigator.onLine) hideTimer = window.setTimeout(() => setStatus("online"), OFFLINE_NOTICE_MS);
 
     function handleOffline() {
       if (hideTimer) window.clearTimeout(hideTimer);
       setStatus("offline");
+      hideTimer = window.setTimeout(() => setStatus("online"), OFFLINE_NOTICE_MS);
     }
 
     function handleOnline() {
       if (!hasMounted.current) return;
+      if (hideTimer) window.clearTimeout(hideTimer);
       setStatus("reconnected");
       hideTimer = window.setTimeout(() => setStatus("online"), 3200);
     }
@@ -42,25 +47,13 @@ export function ConnectionStatusBanner() {
   const isOffline = status === "offline";
 
   return (
-    <div className="pointer-events-none fixed inset-x-0 top-3 z-[100] flex justify-center px-4">
+    <div className={css.dock}>
       <div
         role="status"
         aria-live="polite"
-        className={
-          "pointer-events-auto flex max-w-md items-center gap-3 rounded-lg border px-4 py-3 text-sm font-medium shadow-lg " +
-          (isOffline
-            ? "border-border bg-secondary text-accent"
-            : "border-success/40 bg-card text-success")
-        }
+        className={`${css.banner} ${isOffline ? css.offline : css.reconnected}`}
       >
-        <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-white/10">
-          {isOffline ? <WifiOff className="h-4 w-4" /> : <Wifi className="h-4 w-4" />}
-        </span>
-        <span>
-          {isOffline
-            ? "You are currently using the app offline. Saved and local features still work."
-            : "Now connected."}
-        </span>
+        <span>{isOffline ? "Offline. Everything saved on this phone still works." : "Back online."}</span>
       </div>
     </div>
   );

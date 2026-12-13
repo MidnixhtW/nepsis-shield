@@ -1,0 +1,261 @@
+.card {
+  padding-block: var(--space-5);
+}
+
+.header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+.titleRow {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.title {
+  font-size: var(--text-base);
+  line-height: 1.65rem;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+}
+
+.count {
+  font-size: var(--text-xs);
+  line-height: 1.15rem;
+  font-weight: 600;
+  color: hsl(var(--foreground));
+}
+
+.intro {
+  margin-top: var(--space-1);
+  font-size: var(--text-sm);
+  line-height: 1.4rem;
+  color: hsl(var(--muted-foreground));
+}
+
+.separator {
+  margin-block: var(--space-4);
+}
+
+.body {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.modeBox {
+  border: var(--hairline);
+  border-radius: var(--radius);
+  padding: var(--space-4);
+}
+
+.modeLabel {
+  font-size: var(--text-sm);
+  line-height: 1.4rem;
+  font-weight: 600;
+}
+
+.modes {
+  margin-top: var(--space-3);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  gap: var(--space-2);
+}
+
+.mode {
+  border: var(--hairline);
+  border-radius: var(--radius);
+  padding-inline: var(--space-3);
+}
+
+.mode[data-state="on"] {
+  border-color: hsl(var(--foreground));
+  background-color: hsl(var(--hover));
+}
+
+.steps {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.step {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  border: var(--hairline);
+  border-radius: var(--radius);
+  background-color: hsl(var(--muted) / 0.2);
+  padding: var(--space-3) var(--space-4);
+}
+
+.stepLabel {
+  min-width: 0;
+  overflow-wrap: break-word;
+  font-size: var(--text-sm);
+  font-weight: 500;
+  line-height: var(--leading-snug);
+}
+
+.muted {
+  font-size: var(--text-sm);
+  line-height: 1.4rem;
+  color: hsl(var(--muted-foreground));
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.outlined {
+  border-color: hsl(var(--border));
+}
+
+.trailingIcon {
+  margin-left: var(--space-2);
+  width: 1rem;
+  height: 1rem;
+}
+
+.accordion {
+  width: 100%;
+}
+
+.accordionItem {
+  border-bottom: none;
+}
+
+.privacyItem {
+  margin-top: var(--space-3);
+}
+
+.customizeTrigger {
+  border: var(--hairline);
+  border-radius: var(--radius);
+  background-color: hsl(var(--muted) / 0.2);
+  padding-inline: var(--space-4);
+  text-align: left;
+  text-decoration-line: none;
+}
+
+.privacyTrigger {
+  text-align: left;
+}
+
+.panelBody {
+  padding-top: var(--space-3);
+}
+
+.panel {
+  display: grid;
+  gap: var(--space-3);
+  border: var(--hairline);
+  border-radius: var(--radius);
+  background-color: hsl(var(--background));
+  padding: var(--space-4);
+}
+
+.custom {
+  display: grid;
+  gap: var(--space-2);
+  border: var(--hairline);
+  border-radius: var(--radius);
+  background-color: hsl(var(--muted) / 0.2);
+  padding: var(--space-3);
+}
+
+.optionLabel {
+  font-size: var(--text-sm);
+  line-height: 1.4rem;
+  font-weight: 500;
+}
+
+.addRow {
+  display: flex;
+  gap: var(--space-2);
+}
+
+.addInput {
+  border-radius: var(--radius);
+}
+
+.customList {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.customStep {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  border: var(--hairline);
+  border-radius: var(--radius);
+  padding: var(--space-2) var(--space-3);
+}
+
+.customStepLabel {
+  min-width: 0;
+  font-size: var(--text-sm);
+  line-height: 1.4rem;
+}
+
+/* Keeps the icon button's 44px target. */
+.removeStep {
+  flex-shrink: 0;
+  color: hsl(var(--muted-foreground));
+}
+
+@media (hover: hover) {
+  .removeStep:hover {
+    color: hsl(var(--destructive));
+  }
+}
+
+.option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.links {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+@media (min-width: 40rem) {
+  .links {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+}
+
+.privacyBox {
+  border: var(--hairline);
+  border-radius: var(--radius);
+  background-color: hsl(var(--muted) / 0.2);
+  padding: var(--space-4);
+}
+
+.rememberRow {
+  margin-top: var(--space-3);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  border: var(--hairline);
+  border-radius: var(--radius);
+  background-color: hsl(var(--background));
+  padding: var(--space-3) var(--space-4);
+}
+
+.clear {
+  margin-top: var(--space-3);
+}

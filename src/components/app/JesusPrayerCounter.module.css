@@ -1,0 +1,227 @@
+.page {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.card {
+  padding-block: var(--space-5);
+}
+
+.top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-end;
+  gap: var(--space-3);
+}
+
+.dialog {
+  border-radius: var(--radius);
+}
+
+.ruleForm {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.ruleInput {
+  height: var(--tap);
+  border-radius: var(--radius);
+}
+
+.body {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.counter {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-4);
+  padding-top: var(--space-2);
+}
+
+.count {
+  font-size: var(--text-2xl);
+  line-height: 2.25rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.prayer {
+  max-width: 20rem;
+  text-wrap: balance;
+  text-align: center;
+  font-size: var(--text-lg);
+  line-height: var(--leading-snug);
+}
+
+.left {
+  font-size: var(--text-sm);
+  line-height: 1.4rem;
+  color: hsl(var(--muted-foreground));
+}
+
+.pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+}
+
+.big {
+  height: 3rem;
+}
+
+.outlined {
+  border-color: hsl(var(--border));
+  border-radius: var(--radius);
+}
+
+.add {
+  background-color: hsl(var(--primary));
+  color: hsl(var(--primary-foreground));
+}
+
+@media (hover: hover) {
+  .add:hover {
+    background-color: hsl(var(--primary) / 0.9);
+  }
+}
+
+.quiet {
+  color: hsl(var(--muted-foreground));
+}
+
+@media (hover: hover) {
+  .quiet:hover {
+    color: hsl(var(--foreground));
+  }
+}
+
+.settings {
+  max-height: 85dvh;
+  overflow-y: auto;
+}
+
+.settingsList {
+  display: grid;
+}
+
+.setting {
+  border-bottom: var(--hairline);
+  padding-block: var(--space-4);
+}
+
+.pulseRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.switchRow {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+.settingName {
+  font-size: var(--text-sm);
+  line-height: 1.4rem;
+  font-weight: 600;
+}
+
+.pulses {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.pulse {
+  height: 2rem;
+  border: var(--hairline);
+  border-radius: var(--radius);
+  padding-inline: var(--space-3);
+  font-size: var(--text-xs);
+  line-height: 1.15rem;
+}
+
+.pulse[data-state="on"] {
+  border-color: hsl(var(--foreground));
+  background-color: hsl(var(--hover));
+}
+
+.settingText {
+  min-width: 0;
+}
+
+.settingLabel {
+  display: block;
+  font-size: var(--text-sm);
+  line-height: 1.4rem;
+  font-weight: 600;
+}
+
+.settingHelp {
+  display: block;
+  margin-top: var(--space-1);
+  line-height: var(--leading-body);
+  color: hsl(var(--muted-foreground));
+}
+
+.settingHelpSmall {
+  font-size: var(--text-xs);
+}
+
+.settingHelpBody {
+  font-size: var(--text-sm);
+}
+
+.rememberRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.rememberTitle {
+  font-size: var(--text-sm);
+  line-height: 1.4rem;
+  font-weight: 500;
+}
+
+.rememberNote {
+  font-size: var(--text-sm);
+  line-height: 1.4rem;
+  color: hsl(var(--muted-foreground));
+}
+
+.clear {
+  margin-top: var(--space-3);
+}
+
+.tens {
+  padding-top: var(--space-4);
+}
+
+.reset {
+  height: var(--tap);
+  border-radius: var(--radius);
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap);
+  font-size: var(--text-sm);
+  line-height: 1.4rem;
+  color: hsl(var(--foreground));
+  text-decoration: underline;
+  text-decoration-color: hsl(var(--border));
+  text-underline-offset: 3px;
+}
+
+@media (hover: hover) {
+  .link:hover {
+    text-decoration-color: hsl(var(--foreground));
+  }
+}

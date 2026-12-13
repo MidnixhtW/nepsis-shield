@@ -1,28 +1,25 @@
-import { ExternalLink, Headphones, Mic2, Moon, Music, PlayCircle, Radio, ScrollText, Volume2 } from "lucide-react";
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
-import { Separator } from "@/components/ui/separator";
 import { useAudio } from "@/components/app/AudioProvider";
 import { getSanctuaryTrack } from "@/lib/audioTracks";
+import css from "./OrthodoxAudioLibrary.module.css";
+import { ExternalLink, Play } from "@/components/icons";
 
 type AudioShelf = {
   title: string;
   description: string;
-  icon: React.ReactNode;
   links: { label: string; href: string; note: string }[];
 };
 
 const shelves: AudioShelf[] = [
   {
     title: "Daily listening",
-    description: "Short Orthodox audio for commutes, chores, and quiet morning routines.",
-    icon: <Headphones className="h-5 w-5" />,
+    description: "Short Orthodox audio for the drive, the chores or a quiet morning.",
     links: [
       {
         label: "Ancient Faith Radio",
         href: "https://www.ancientfaith.com/",
-        note: "Podcasts, talks, interviews, and daily Orthodox formation.",
+        note: "Podcasts and talks from Orthodox clergy and teachers.",
       },
       {
         label: "Ancient Faith: Daily Orthodox Scriptures",
@@ -34,12 +31,11 @@ const shelves: AudioShelf[] = [
   {
     title: "Chant and hymnody",
     description: "Byzantine and Slavic musical traditions for prayerful listening.",
-    icon: <Music className="h-5 w-5" />,
     links: [
       {
         label: "AGES Digital Chant Stand",
         href: "https://dcs.goarch.org/goa/dcs/dcs.html",
-        note: "Daily hymns, propers, and chant resources.",
+        note: "The hymns and propers of each day, with chant.",
       },
       {
         label: "OCA: Liturgical music",
@@ -50,8 +46,7 @@ const shelves: AudioShelf[] = [
   },
   {
     title: "Prayers and Psalms",
-    description: "Audio-friendly prayer texts for stillness, repentance, and remembrance of God.",
-    icon: <ScrollText className="h-5 w-5" />,
+    description: "Prayer texts to read aloud or record for yourself.",
     links: [
       {
         label: "OCA: Prayers",
@@ -61,14 +56,13 @@ const shelves: AudioShelf[] = [
       {
         label: "GOARCH Online Chapel",
         href: "https://www.goarch.org/chapel",
-        note: "Daily readings, saints, and liturgical links.",
+        note: "The day's readings and saints.",
       },
     ],
   },
   {
     title: "Homilies and teaching",
-    description: "Catechesis, Scripture, liturgy, and practical Orthodox life.",
-    icon: <Mic2 className="h-5 w-5" />,
+    description: "Teaching on Scripture, the services and daily Orthodox life.",
     links: [
       {
         label: "OCA: The Orthodox Faith",
@@ -78,7 +72,7 @@ const shelves: AudioShelf[] = [
       {
         label: "Patristic Nectar Publications",
         href: "https://patristicnectar.org/",
-        note: "Orthodox lectures, homilies, and catechetical courses.",
+        note: "Lectures, homilies and courses for catechumens.",
       },
     ],
   },
@@ -103,94 +97,60 @@ export function OrthodoxAudioLibrary() {
   }
 
   return (
-    <div className="grid gap-6">
-      <Card className="overflow-hidden py-5 sm:py-7">
-        <div className="relative">
-          <div className="flex flex-wrap items-center gap-2">
-            <Badge variant="secondary" className="text-xs font-semibold">
-              Chant, homilies and readings
-            </Badge>
-
-          </div>
-          <div className="mt-5 grid gap-5 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end">
-            <div>
-              <h2 className="text-3xl font-semibold tracking-tight sm:text-4xl">Orthodox audio for the whole day</h2>
-              <p className="mt-3 max-w-3xl text-sm leading-relaxed text-foreground">
-                Listen to the morning, evening and night prayers read aloud, with the words on screen, or to Ancient Faith Radio live: chant and hymns day and night, or talks. Add a quiet ambient sound and a sleep timer.
-              </p>
-            </div>
-            <div className="flex flex-wrap gap-2">
-            <Button type="button" className="h-12 px-6 font-bold text-primary-foreground" onClick={openSanctuary}>
-              <PlayCircle className="mr-2 h-5 w-5" /> Open the player
-            </Button>
-            <Button type="button" variant="outline" className="h-12 px-6 font-bold" onClick={openRadio}>
-              <Radio className="mr-2 h-5 w-5" /> Live chant radio
-            </Button>
-            </div>
-          </div>
+    <div className={css.library}>
+      <Card>
+        <h2 className={css.title}>Orthodox audio for the whole day</h2>
+        <p className={css.lead}>
+          Listen to the morning, evening and night prayers read aloud, with the words on screen, or to Ancient Faith Radio live: chant and hymns day and night, or talks. Add a quiet ambient sound and a sleep timer.
+        </p>
+        <div className={css.actions}>
+          <Button type="button" variant="outline" className={css.action} onClick={openSanctuary}>
+            <Play className={css.actionIcon} /> Listen
+          </Button>
+          <Button type="button" variant="outline" className={css.action} onClick={openRadio}>
+            Live chant radio
+          </Button>
         </div>
       </Card>
 
-      <div className="grid gap-4 md:grid-cols-2">
+      <div className={css.shelves}>
         {shelves.map((shelf) => (
-          <Card key={shelf.title} className="py-5 hover:border-input">
-
-            <div className="flex items-start gap-3">
-              <span aria-hidden className="mt-0.5 shrink-0 text-muted-foreground">
-                {shelf.icon}
-              </span>
-
-              <div>
-                <h3 className="text-base font-semibold tracking-tight">{shelf.title}</h3>
-                <p className="mt-1 text-sm leading-relaxed text-foreground">{shelf.description}</p>
-              </div>
-            </div>
-
-            <Separator className="my-4" />
-
-            <div className="grid gap-2">
+          <section key={shelf.title}>
+            <h3 className={css.heading}>{shelf.title}</h3>
+            <p className={css.shelfNote}>{shelf.description}</p>
+            <ul className={css.links}>
               {shelf.links.map((link) => (
-                <Button key={link.href} asChild variant="outline" className="btn-wrap h-auto min-h-14 justify-between border-border/60 bg-background/50 py-3 hover:bg-background/70">
-                  <a href={link.href} target="_blank" rel="noopener noreferrer">
-                    <span className="min-w-0 text-left">
-                      <span className="block font-semibold">{link.label}</span>
-                      <span className="mt-0.5 block text-xs font-normal leading-relaxed text-muted-foreground">{link.note}</span>
+                <li key={link.href}>
+                  <a
+                    href={link.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={css.link}
+                  >
+                    <span className={css.linkBody}>
+                      <span className={css.linkLabel}>{link.label}</span>
+                      <span className={css.linkNote}>{link.note}</span>
                     </span>
-                    <ExternalLink className="ml-3 h-4 w-4 shrink-0" />
+                    <ExternalLink aria-hidden className={css.linkIcon} />
                   </a>
-                </Button>
+                </li>
               ))}
-            </div>
-          </Card>
+            </ul>
+          </section>
         ))}
       </div>
 
-      <Card className="py-5">
-        <div className="flex items-start justify-between gap-3">
-          <div>
-            <h3 className="text-base font-semibold tracking-tight">Listening rule</h3>
-            <p className="mt-1 text-sm text-muted-foreground">A simple way to keep audio from becoming noise.</p>
-          </div>
-          <Volume2 className="h-5 w-5 text-muted-foreground" />
-        </div>
-        <Separator className="my-4" />
-        <div className="grid gap-3 sm:grid-cols-2">
+      <section>
+        <h3 className={css.heading}>A rule for listening</h3>
+        <ul className={css.rules}>
           {listeningRules.map((rule) => (
-            <div key={rule} className="rounded-lg border border-border/60 bg-muted/20 p-4 text-sm leading-relaxed">
-              {rule}
-            </div>
+            <li key={rule}>{rule}</li>
           ))}
-        </div>
-      </Card>
-
-      <Card className="py-5">
-        <div className="flex items-start gap-3">
-          <Moon className="mt-0.5 h-5 w-5 text-muted-foreground" />
-          <p className="text-sm leading-relaxed text-foreground">
-            Sleep practice: play one quiet hymn or Psalm, then stop audio and pray the Jesus Prayer slowly until sleep comes.
-          </p>
-        </div>
-      </Card>
+        </ul>
+        <p className={css.closing}>
+          Before sleep, play one quiet hymn or Psalm, then stop the audio and pray the Jesus Prayer slowly until sleep comes.
+        </p>
+      </section>
     </div>
   );
 }

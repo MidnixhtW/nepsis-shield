@@ -1,0 +1,152 @@
+.root {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.card {
+  padding-block: var(--space-5);
+}
+
+.title {
+  font-size: var(--text-lg);
+  line-height: 1.75rem;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+}
+
+.groupTitle {
+  font-size: var(--text-base);
+  line-height: 1.65rem;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+}
+
+.meta,
+.count {
+  font-size: var(--text-sm);
+  line-height: 1.4rem;
+  color: hsl(var(--muted-foreground));
+}
+
+.meta {
+  margin-top: var(--space-1);
+}
+
+.questionTrigger {
+  text-align: left;
+}
+
+.question {
+  padding-right: var(--space-3);
+}
+
+.answer {
+  white-space: pre-line;
+  font-size: var(--text-sm);
+  line-height: var(--leading-body);
+  color: hsl(var(--foreground));
+}
+
+.answerActions {
+  margin-top: var(--space-3);
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.filters {
+  margin-top: var(--space-4);
+  display: grid;
+  gap: var(--space-3);
+}
+
+@media (min-width: 64rem) {
+  .filters {
+    grid-template-columns: 1.2fr 0.8fr;
+    align-items: end;
+  }
+}
+
+.field {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.label {
+  font-size: var(--text-sm);
+  line-height: 1.4rem;
+  font-weight: 500;
+  color: hsl(var(--foreground));
+}
+
+.searchBox {
+  position: relative;
+}
+
+.searchIcon {
+  font-size: 1rem;
+  position: absolute;
+  left: var(--space-3);
+  top: 50%;
+  transform: translateY(-50%);
+  color: hsl(var(--muted-foreground));
+}
+
+.searchInput {
+  height: var(--tap);
+  padding-left: 2.5rem;
+}
+
+.categoryRow {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+@media (min-width: 40rem) {
+  .categoryRow {
+    flex-direction: row;
+    align-items: center;
+  }
+}
+
+.categoryTrigger {
+  height: var(--tap);
+}
+
+.categoryMenu {
+  max-height: 60vh;
+}
+
+.summary {
+  margin-top: var(--space-3);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.allLink {
+  display: inline-flex;
+  min-height: var(--tap);
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--text-sm);
+  line-height: 1.4rem;
+  color: hsl(var(--foreground));
+  text-decoration-line: underline;
+  text-decoration-color: hsl(var(--border));
+  text-underline-offset: 3px;
+}
+
+@media (hover: hover) {
+  .allLink:hover {
+    text-decoration-color: hsl(var(--foreground));
+  }
+}
+
+.group {
+  margin-top: var(--space-2);
+  width: 100%;
+}

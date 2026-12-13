@@ -1,0 +1,128 @@
+.card {
+  padding-block: var(--space-5);
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+  align-items: start;
+  gap: var(--space-5);
+}
+
+/* Heads the whole card, so it takes the section size. */
+.title {
+  font-family: var(--font-heading);
+  font-weight: var(--heading-weight);
+  letter-spacing: var(--heading-tracking);
+  font-size: var(--text-xl);
+  line-height: var(--leading-tight);
+}
+
+.intro {
+  margin-top: var(--space-2);
+  font-size: var(--text-sm);
+  line-height: var(--leading-body);
+  color: hsl(var(--foreground));
+}
+
+.modes {
+  margin-top: var(--space-4);
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));
+  gap: var(--space-2);
+}
+
+.mode {
+  height: auto;
+  min-height: 4rem;
+  justify-content: flex-start;
+  white-space: normal;
+  padding: var(--space-2) var(--space-3);
+  text-align: left;
+  line-height: var(--leading-tight);
+}
+
+.mode[aria-pressed="true"] {
+  border-color: hsl(var(--foreground));
+  background-color: hsl(var(--hover));
+}
+
+.modeText {
+  min-width: 0;
+  flex: 1 1 0%;
+  overflow-wrap: break-word;
+}
+
+.modeLabel {
+  display: block;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  line-height: var(--leading-tight);
+}
+
+
+.brief {
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+
+.briefTitle {
+  font-family: var(--font-heading);
+  font-weight: var(--heading-weight);
+  letter-spacing: var(--heading-tracking);
+  font-size: var(--text-lg);
+  line-height: 1.75rem;
+}
+
+.focus {
+  margin-top: var(--space-3);
+  font-size: var(--text-sm);
+  line-height: var(--leading-body);
+}
+
+.prayer {
+  margin-top: var(--space-3);
+  border-left: 2px solid hsl(var(--border));
+  padding-left: var(--space-4);
+  line-height: var(--leading-body);
+}
+
+.steps {
+  margin-top: var(--space-4);
+  display: grid;
+  gap: var(--space-2);
+  font-size: var(--text-sm);
+  line-height: var(--leading-body);
+}
+
+.step {
+  display: flex;
+  gap: var(--space-3);
+}
+
+.stepNumber {
+  width: 1rem;
+  flex-shrink: 0;
+  text-align: right;
+  color: hsl(var(--muted-foreground));
+}
+
+.reset {
+  margin-top: var(--space-4);
+  font-size: var(--text-sm);
+  line-height: var(--leading-body);
+}
+
+.suited {
+  margin-top: var(--space-4);
+  font-size: var(--text-sm);
+  line-height: 1.4rem;
+  color: hsl(var(--muted-foreground));
+}
+
+.actions {
+  margin-top: var(--space-4);
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}

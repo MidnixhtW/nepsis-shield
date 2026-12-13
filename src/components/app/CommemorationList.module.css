@@ -1,0 +1,115 @@
+.page {
+  display: grid;
+  gap: var(--space-4);
+}
+
+@media (min-width: 40rem) {
+  .page {
+    gap: var(--space-5);
+  }
+}
+
+.card {
+  padding-block: var(--space-5);
+}
+
+.title {
+  font-size: var(--text-lg);
+  line-height: 1.75rem;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+}
+
+.listTitle {
+  font-size: var(--text-base);
+  line-height: 1.65rem;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+}
+
+.intro {
+  margin-top: var(--space-1);
+  font-size: var(--text-sm);
+  line-height: var(--leading-body);
+  color: hsl(var(--foreground));
+}
+
+.hint {
+  margin-top: var(--space-1);
+  font-size: var(--text-sm);
+  line-height: 1.4rem;
+  color: hsl(var(--muted-foreground));
+}
+
+.printAction {
+  margin-top: var(--space-4);
+}
+
+.form {
+  margin-top: var(--space-4);
+  display: grid;
+  gap: var(--space-2);
+}
+
+@media (min-width: 40rem) {
+  .form {
+    grid-template-columns: 1fr 1fr auto;
+  }
+
+  .formDeparted {
+    grid-template-columns: 1fr 1fr auto auto;
+  }
+}
+
+.names {
+  margin-top: var(--space-4);
+  display: grid;
+}
+
+.names > * + * {
+  border-top: 1px solid hsl(var(--border) / 0.6);
+}
+
+.name {
+  display: flex;
+  min-height: var(--tap);
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-1) var(--space-2) 2px;
+}
+
+.nameText {
+  min-width: 0;
+  flex: 1 1 0%;
+}
+
+.nameLabel {
+  display: block;
+  font-size: var(--text-base);
+  line-height: 1.65rem;
+}
+
+.note {
+  display: block;
+  font-size: var(--text-xs);
+  line-height: 1.15rem;
+  color: hsl(var(--muted-foreground));
+}
+
+.memorial {
+  display: block;
+  font-size: var(--text-xs);
+  line-height: 1.15rem;
+  color: hsl(var(--accent));
+}
+
+.remove {
+  flex-shrink: 0;
+}
+
+.empty {
+  margin-top: var(--space-4);
+  font-size: var(--text-sm);
+  line-height: 1.4rem;
+  color: hsl(var(--muted-foreground));
+}

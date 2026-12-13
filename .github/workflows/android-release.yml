@@ -95,7 +95,7 @@ jobs:
       - name: Patch Android package metadata
         run: npm run android:patch-build
 
-      - name: Apply OCP Orthodox launcher icon
+      - name: Apply the launcher icon
         run: npm run android:apply-icon
 
       - name: Add the Today home-screen widget

@@ -1,7 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router";
 import { format } from "date-fns";
-import { BellRing, Flame } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { COMMEMORATIONS_CHANGED_EVENT, getCommemorations } from "@/lib/commemorations";
@@ -11,6 +10,7 @@ import { createAllDayEventsIcs, downloadTextFile } from "@/lib/ics";
 import { daysUntil, memorialsFor, soulSaturdays, type Memorial } from "@/lib/memorials";
 import { isNativeReminderUnavailable, scheduleSeasonReminders } from "@/lib/systemPrayerReminders";
 import { toast } from "sonner";
+import css from "./MemorialsCard.module.css";
 
 /** Show the card when a memorial is this close. */
 const SOON_DAYS = 7;
@@ -91,22 +91,22 @@ export function MemorialsCard({ today }: { today: Date }) {
   }
 
   return (
-    <Card className="py-5" role="region" aria-label="Remembering the departed">
-      <p className="inline-flex items-center gap-1.5 text-xs font-semibold text-accent">
-        <Flame aria-hidden className="h-3.5 w-3.5" /> Remembering the departed
+    <Card className={css.card} role="region" aria-label="Remembering the departed">
+      <p className={css.eyebrow}>
+        Remembering the departed
       </p>
-      <ul className="mt-3 grid gap-2">
+      <ul className={css.list}>
         {soon.map((memorial) => (
-          <li key={`${memorialTitle(memorial)}-${memorial.date.toISOString()}`} className="text-sm">
-            <span className="font-semibold">{relativeDay(today, memorial.date)}</span>
-            <span className="text-muted-foreground">, {memorialTitle(memorial)}</span>
+          <li key={`${memorialTitle(memorial)}-${memorial.date.toISOString()}`} className={css.item}>
+            <span className={css.when}>{relativeDay(today, memorial.date)}</span>
+            <span className={css.what}>, {memorialTitle(memorial)}</span>
           </li>
         ))}
       </ul>
-      <p className="mt-3 text-sm leading-relaxed text-foreground">
+      <p className={css.text}>
         Pray for them by name: “Give rest, O Lord, to the soul of Thy servant.” Ask your priest about a memorial service, and bring kolyva if your parish keeps the custom.
       </p>
-      <div className="mt-4 flex flex-wrap gap-2">
+      <div className={css.actions}>
         <Button asChild variant="outline" size="sm">
           <Link to="/pray?tab=services&service=panikhida">Pray the Panikhida</Link>
         </Button>
@@ -114,12 +114,12 @@ export function MemorialsCard({ today }: { today: Date }) {
           <Link to="/pray?tab=names">Open names</Link>
         </Button>
         {nativeOn ? (
-          <span className="inline-flex items-center gap-1.5 text-xs text-muted-foreground">
-            <BellRing className="h-3.5 w-3.5 text-accent" /> Memorial reminders are on
+          <span className={css.status}>
+            Memorial reminders are on
           </span>
         ) : (
           <Button type="button" variant="ghost" size="sm" onClick={() => void remind()}>
-            <BellRing className="mr-2 h-4 w-4" /> Remind me of memorial days
+            Remind me of memorial days
           </Button>
         )}
       </div>

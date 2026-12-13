@@ -1,0 +1,24 @@
+.root {
+  display: grid;
+  place-items: center;
+  gap: var(--space-5);
+  padding-block: var(--space-6);
+  text-align: center;
+}
+
+.lamp {
+  width: 4rem;
+  height: 4rem;
+}
+
+.verse {
+  font-size: var(--text-lg);
+  line-height: 1.75rem;
+}
+
+.count {
+  font-size: var(--text-sm);
+  line-height: 1.4rem;
+  font-variant-numeric: tabular-nums;
+  color: hsl(var(--muted-foreground));
+}

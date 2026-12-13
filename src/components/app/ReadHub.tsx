@@ -4,6 +4,7 @@ import { OrthodoxBible } from "@/components/app/OrthodoxBible";
 import { ReadingPlans } from "@/components/app/ReadingPlans";
 import { LauncherIntro } from "@/components/app/SectionLauncher";
 import { t } from "@/i18n";
+import css from "./ReadHub.module.css";
 
 export type ReadTab = "daily" | "bible" | "plans";
 
@@ -13,21 +14,20 @@ export function ReadHub({
 }: {
   tab: ReadTab;
   onTabChange: (t: ReadTab) => void;
-  onHome?: () => void;
 }) {
   return (
-    <div className="grid min-w-0 gap-4 sm:gap-5 lg:gap-6">
+    <div className={css.hub}>
       <LauncherIntro title={t("read.title")} />
 
       <Tabs value={tab} onValueChange={(value) => onTabChange(value as ReadTab)}>
-        <TabsList className="w-full">
-          <TabsTrigger value="daily" className="flex-1">Daily</TabsTrigger>
-          <TabsTrigger value="bible" className="flex-1">Bible</TabsTrigger>
-          <TabsTrigger value="plans" className="flex-1">Plans</TabsTrigger>
+        <TabsList className={css.tabs}>
+          <TabsTrigger value="daily" className={css.tab}>Daily</TabsTrigger>
+          <TabsTrigger value="bible" className={css.tab}>Bible</TabsTrigger>
+          <TabsTrigger value="plans" className={css.tab}>Plans</TabsTrigger>
         </TabsList>
-        <TabsContent value="daily" className="mt-4 sm:mt-5"><DailyReadings /></TabsContent>
-        <TabsContent value="bible" className="mt-4 sm:mt-5"><OrthodoxBible /></TabsContent>
-        <TabsContent value="plans" className="mt-4 sm:mt-5"><ReadingPlans /></TabsContent>
+        <TabsContent value="daily" className={css.panel}><DailyReadings /></TabsContent>
+        <TabsContent value="bible" className={css.panel}><OrthodoxBible /></TabsContent>
+        <TabsContent value="plans" className={css.panel}><ReadingPlans /></TabsContent>
       </Tabs>
     </div>
   );

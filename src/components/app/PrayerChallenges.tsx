@@ -1,11 +1,13 @@
 import { useState } from "react";
-import { BookOpen, CheckCircle2, Hand, HeartHandshake, RotateCcw, ShieldCheck, type LucideIcon } from "lucide-react";
+import { Check } from "@/components/icons";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
 import { getStoredItem, setStoredItem } from "@/lib/deviceStorage";
 import { markHabitComplete } from "@/lib/dailyHabits";
 import { toast } from "sonner";
+import { cn } from "@/lib/utils";
+import css from "./PrayerChallenges.module.css";
 
 const STORE_KEY = "prayer-challenges:v1";
 
@@ -14,7 +16,6 @@ type Challenge = {
   title: string;
   subtitle: string;
   days: string[];
-  icon: LucideIcon;
   habit?: "prayer" | "reading" | "reflection" | "mercy";
 };
 
@@ -25,7 +26,6 @@ const challenges: Challenge[] = [
     id: "jesus-prayer-7",
     title: "7 Days of the Jesus Prayer",
     subtitle: "Short, repeatable practice for attention and mercy.",
-    icon: Hand,
     habit: "prayer",
     days: [
       "Say the Jesus Prayer slowly, with attention, for a few minutes.",
@@ -41,7 +41,6 @@ const challenges: Challenge[] = [
     id: "psalms-7",
     title: "7 Days with the Psalms",
     subtitle: "A simple way back into Scripture and prayer.",
-    icon: BookOpen,
     habit: "reading",
     days: [
       "Read Psalm 1 and choose one phrase to carry.",
@@ -57,7 +56,6 @@ const challenges: Challenge[] = [
     id: "watchfulness-14",
     title: "14 Days of Watchfulness",
     subtitle: "Small prompts for discipline without panic or shame.",
-    icon: ShieldCheck,
     habit: "reflection",
     days: Array.from({ length: 14 }, (_, index) => {
       const prompts = [
@@ -76,7 +74,6 @@ const challenges: Challenge[] = [
     id: "mercy-7",
     title: "7 Days of Mercy",
     subtitle: "Practice love in concrete, quiet ways.",
-    icon: HeartHandshake,
     habit: "mercy",
     days: [
       "Pray by name for someone who needs help.",
@@ -105,7 +102,6 @@ export function PrayerChallenges() {
   const selectedState = store[selected.id] ?? { completedDays: [] };
   const completedCount = selectedState.completedDays.length;
   const nextDay = Math.min(completedCount + 1, selected.days.length);
-  const Icon = selected.icon;
 
   function update(next: ChallengeStore) {
     setStore(next);
@@ -142,21 +138,20 @@ export function PrayerChallenges() {
   }
 
   return (
-    <div className="grid gap-4">
-      <Card className="py-5 sm:py-6">
-        <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
+    <div className={css.page}>
+      <Card className={css.card}>
+        <div className={css.head}>
           <div>
-            <p className="max-w-2xl text-sm leading-relaxed text-foreground">
+            <p className={css.intro}>
               Short Orthodox practice plans for prayer, Scripture, watchfulness, and mercy.
             </p>
           </div>
         </div>
       </Card>
 
-      <div className="grid gap-4 lg:grid-cols-[18rem_minmax(0,1fr)]">
-        <div className="grid content-start gap-2">
+      <div className={css.layout}>
+        <div className={css.picker}>
           {challenges.map((challenge) => {
-            const ChallengeIcon = challenge.icon;
             const count = store[challenge.id]?.completedDays.length ?? 0;
             const active = challenge.id === selected.id;
             return (
@@ -164,13 +159,12 @@ export function PrayerChallenges() {
                 key={challenge.id}
                 type="button"
                 variant={active ? "secondary" : "outline"}
-                className="h-auto justify-start border-border/60 p-4 text-left"
+                className={css.pick}
                 onClick={() => startChallenge(challenge)}
               >
-                <ChallengeIcon className="mr-3 h-5 w-5 shrink-0 text-muted-foreground" />
-                <span className="min-w-0">
-                  <span className="block text-sm font-semibold leading-tight">{challenge.title}</span>
-                  <span className="mt-1 block text-xs font-normal text-muted-foreground">
+                <span className={css.pickText}>
+                  <span className={css.pickTitle}>{challenge.title}</span>
+                  <span className={css.pickMeta}>
                     {count ? `Day ${Math.min(count + 1, challenge.days.length)} of ${challenge.days.length}` : `${challenge.days.length} days`}
                   </span>
                 </span>
@@ -179,39 +173,34 @@ export function PrayerChallenges() {
           })}
         </div>
 
-        <Card className="py-5 sm:py-6">
-          <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
-            <div className="flex gap-3">
-              <span aria-hidden className="mt-0.5 shrink-0 text-muted-foreground">
-                <Icon className="h-5 w-5" />
-              </span>
-              <div>
-                <h3 className="text-xl font-semibold tracking-tight">{selected.title}</h3>
-                <p className="mt-1 text-sm leading-relaxed text-foreground">{selected.subtitle}</p>
-              </div>
+        <Card className={css.card}>
+          <div className={css.head}>
+            <div>
+              <h3 className={css.title}>{selected.title}</h3>
+              <p className={css.subtitle}>{selected.subtitle}</p>
             </div>
             <Button type="button" variant="outline" onClick={resetSelected}>
-              <RotateCcw className="mr-2 h-4 w-4" /> Reset
+              Reset
             </Button>
           </div>
 
           {/* Where you are on the path, with no percent and no bar: a missed day just waits. */}
-          <p className="meta-label mt-5 text-muted-foreground">
+          <p className={cn("meta-label", css.progress)}>
             {completedCount >= selected.days.length ? "The path is finished. Begin again whenever you wish." : `Day ${completedCount + 1} of ${selected.days.length}`}
           </p>
 
-          <Separator className="my-5" />
+          <Separator className={css.separator} />
 
-          <div className="rounded-lg border border-border p-4">
-            <p className="flex items-center gap-2 text-sm font-semibold">
+          <div className={css.focus}>
+            <p className={css.focusLabel}>
               Today’s focus: Day {nextDay}
             </p>
-            <p className="mt-2 text-sm leading-relaxed text-foreground">
+            <p className={css.focusText}>
               {selected.days[nextDay - 1]}
             </p>
           </div>
 
-          <div className="mt-4 grid gap-2">
+          <div className={css.days}>
             {selected.days.map((day, index) => {
               const dayNumber = index + 1;
               const done = selectedState.completedDays.includes(dayNumber);
@@ -219,13 +208,13 @@ export function PrayerChallenges() {
                 <button
                   key={dayNumber}
                   type="button"
-                  className="tap flex gap-3 rounded-lg border border-border/60 bg-background/50 p-3 text-left hover:border-input"
+                  className={cn("tap", css.day)}
                   onClick={() => toggleDay(dayNumber)}
                 >
-                  <CheckCircle2 className={done ? "mt-0.5 h-5 w-5 shrink-0 text-foreground" : "mt-0.5 h-5 w-5 shrink-0 text-muted-foreground/40"} />
+                  <Check className={css.dayCheck} data-done={done || undefined} />
                   <span>
-                    <span className="block text-sm font-semibold">Day {dayNumber}</span>
-                    <span className="mt-0.5 block text-sm leading-relaxed text-muted-foreground">{day}</span>
+                    <span className={css.dayLabel}>Day {dayNumber}</span>
+                    <span className={css.dayText}>{day}</span>
                   </span>
                 </button>
               );

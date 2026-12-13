@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type KeyboardEvent, type PointerEvent } from "react";
-import { cn } from "@/lib/utils";
 import { WoodBead, WoolKnot } from "@/components/app/RopeArt";
+import css from "./RopeTrack.module.css";
 
 const SPACING = 52; // pixels of pull per knot
 const SHOWN = 3; // knots shown above and below the current one
@@ -87,7 +87,7 @@ export function RopeTrack({
       <div
         key={k}
         aria-hidden
-        className="absolute left-1/2 top-1/2"
+        className={css.knot}
         style={{ transform: `translate(-50%, -50%) translateY(${-(k - count) * SPACING}px)` }}
       >
         {/* Knots already prayed sit below the line and catch a little gold; a marker is an amber wood bead. */}
@@ -106,16 +106,14 @@ export function RopeTrack({
       onPointerUp={up}
       onPointerCancel={up}
       onKeyDown={key}
-      className={cn(
-        "relative h-72 w-full touch-none select-none overflow-hidden rounded-lg border border-border/60 bg-background/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
-        locked ? "cursor-default" : "cursor-grab active:cursor-grabbing",
-      )}
+      data-locked={locked || undefined}
+      className={css.track}
     >
       {/* The cord, and the gold line a knot crosses to count. */}
-      <div aria-hidden className="absolute inset-y-0 left-1/2 w-[3px] -translate-x-1/2 rounded-full bg-neutral-950" />
-      <div aria-hidden className="absolute inset-x-6 top-1/2 h-px bg-brass/60" />
+      <div aria-hidden className={css.cord} />
+      <div aria-hidden className={css.line} />
       <div
-        className="absolute inset-0"
+        className={css.knots}
         style={{
           transform: `translateY(${offset}px)`,
           transition: dragging ? "none" : "transform 360ms cubic-bezier(0.34, 1.56, 0.64, 1)",
@@ -123,7 +121,7 @@ export function RopeTrack({
       >
         {knots}
       </div>
-      <p aria-hidden className="pointer-events-none absolute inset-x-0 bottom-2 text-center text-sm text-muted-foreground">
+      <p aria-hidden className={css.hint}>
         {locked ? "" : "Pull down"}
       </p>
     </div>
@@ -155,7 +153,7 @@ export function HoldToContinue({ onDone }: { onDone: () => void }) {
 
   const circumference = 2 * Math.PI * 30;
   return (
-    <div className="grid justify-items-center gap-2 text-center">
+    <div className={css.hold}>
       <button
         type="button"
         aria-label="Hold to continue"
@@ -170,9 +168,9 @@ export function HoldToContinue({ onDone }: { onDone: () => void }) {
           }
         }}
         onContextMenu={(event) => event.preventDefault()}
-        className="relative grid h-20 w-20 touch-none select-none place-items-center rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+        className={css.holdButton}
       >
-        <svg viewBox="0 0 72 72" className="absolute inset-0 h-full w-full -rotate-90" aria-hidden>
+        <svg viewBox="0 0 72 72" className={css.holdRing} aria-hidden>
           <circle cx="36" cy="36" r="30" fill="none" stroke="hsl(var(--border))" strokeWidth="3" />
           <circle
             cx="36"
@@ -183,17 +181,19 @@ export function HoldToContinue({ onDone }: { onDone: () => void }) {
             strokeWidth="3"
             strokeLinecap="round"
             strokeDasharray={circumference}
+            data-holding={holding || undefined}
+            className={css.holdFill}
             style={{
               strokeDashoffset: holding ? 0 : circumference,
-              transition: holding ? `stroke-dashoffset ${HOLD_MS}ms linear` : "stroke-dashoffset 200ms ease-out",
+              transitionDuration: holding ? `${HOLD_MS}ms` : undefined,
             }}
           />
         </svg>
-        <svg viewBox="0 0 24 24" className="h-8 w-8 text-brass" fill="none" aria-hidden>
+        <svg viewBox="0 0 24 24" className={css.cross} fill="none" aria-hidden>
           <path d="M12 3v18M9 6h6M7 10h10M9 16l6 2" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
         </svg>
       </button>
-      <p className="text-sm text-muted-foreground">A marker. Hold the cross for one breath, then go on.</p>
+      <p className={css.holdHint}>A marker. Hold the cross for one breath, then go on.</p>
     </div>
   );
 }

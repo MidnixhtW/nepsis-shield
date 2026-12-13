@@ -1,16 +1,17 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router";
-import {
-  CalendarDays,
-  CheckCircle2,
-  Church,
-  Eye,
-  Globe,
-  MonitorSmartphone,
-  RotateCcw,
-  SlidersHorizontal,
-} from "lucide-react";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+  AlertDialogTrigger,
+} from "@/components/ui/alert-dialog";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Label } from "@/components/ui/label";
@@ -25,6 +26,7 @@ import { Switch } from "@/components/ui/switch";
 import { toast } from "sonner";
 import { useSettings } from "@/hooks/useSettings";
 import { PageContainer } from "@/components/app/PageContainer";
+import css from "./Settings.module.css";
 import { PrayerReminders } from "@/components/app/PrayerReminders";
 import { OtherReminders } from "@/components/app/OtherReminders";
 import { PatronSaintSettings } from "@/components/app/NameDay";
@@ -32,7 +34,7 @@ import { ReaderVoiceSettings } from "@/components/app/ReaderVoiceSettings";
 import { PageHead } from "@/components/app/PageHead";
 import { ThemeToggle } from "@/components/app/ThemeToggle";
 import { TraditionPicker } from "@/components/app/TraditionPicker";
-import { getTradition, isEasternCatholic } from "@/lib/tradition";
+import { getTradition, isEasternCatholic, traditionChosen } from "@/lib/tradition";
 import type { CalendarMode, Jurisdiction, LanguagePref } from "@/lib/settings";
 
 import { removeStoredItem } from "@/lib/deviceStorage";
@@ -127,34 +129,28 @@ export default function Settings() {
 
   return (
     <PageContainer>
-      <PageHead
-        title="Settings"
-        actions={<Button asChild variant="outline" size="sm"><Link to="/today">Back to app</Link></Button>}
-      />
+      <PageHead title="Settings" />
 
-      {/* Sections are told apart by space and their headings, not by rules. */}
-      <div className="mt-5 grid gap-x-8 gap-y-10 lg:grid-cols-2">
+      <div className={css.grid}>
 
         <PrayerReminders />
         <OtherReminders />
 
-        <Card id="role" className="scroll-mt-24 py-5">
-          <div className="mb-4 flex items-start justify-between gap-3">
-            <div className="min-w-0 break-words">
-              <h2 className="text-base font-semibold tracking-tight">Your role</h2>
-              <p id="role-help" className="mt-1 text-sm text-muted-foreground">
-                What you do day to day. It shapes Today, the guide and Ground Me Now.
+        <Card id="role" className={cn(css.card, css.anchored)}>
+          <div className={css.cardHead}>
+            <div className={css.cardHeadText}>
+              <h2 className={css.cardTitle}>Your role</h2>
+              <p id="role-help" className={css.help}>
+                What you do day to day. It shapes Today, the guide and the 60-second reset.
               </p>
-
             </div>
-            <SlidersHorizontal className="h-5 w-5 shrink-0 text-muted-foreground" />
           </div>
-          <div className="grid gap-2">
-            <Label htmlFor="responder-mode" className="text-sm font-medium text-foreground">
+          <div className={css.field}>
+            <Label htmlFor="responder-mode" className={css.fieldLabel}>
               Default role
             </Label>
             <Select value={responderMode} onValueChange={saveResponderMode}>
-              <SelectTrigger id="responder-mode" aria-describedby="role-help" className="h-11 rounded-lg bg-background/70">
+              <SelectTrigger id="responder-mode" aria-describedby="role-help" className={cn(css.select, css.selectSoft)}>
                 <SelectValue placeholder="Choose role" />
               </SelectTrigger>
               <SelectContent>
@@ -166,31 +162,32 @@ export default function Settings() {
           </div>
         </Card>
 
-        <Card className="py-5">
-          <div className="mb-4 flex items-start justify-between gap-3">
+        <Card className={css.card}>
+          <div className={css.cardHead}>
             <div>
-              <h2 className="text-base font-semibold tracking-tight">How you pray</h2>
-              <p className="mt-1 text-sm text-muted-foreground">Sets the prayers, fasting notes and church links. Your exact jurisdiction is under Advanced.</p>
+              <h2 className={css.cardTitle}>How you pray</h2>
+              <p className={css.help}>Sets the prayers, fasting notes and church links. Your exact jurisdiction is under Advanced.</p>
             </div>
-            <Church className="h-5 w-5 text-muted-foreground" />
           </div>
-          <div className="mt-4">
+          {!traditionChosen(settings) ? (
+            <p className={css.help}>Until you choose, the app follows Orthodox (OCA) usage.</p>
+          ) : null}
+          <div className={css.pickerSlot}>
             <TraditionPicker />
           </div>
         </Card>
 
-        <Card className="py-5">
-          <div className="mb-4 flex items-start justify-between gap-3">
+        <Card className={css.card}>
+          <div className={css.cardHead}>
             <div>
-              <h2 className="text-base font-semibold tracking-tight">Calendar</h2>
-              <p id="calendar-mode-help" className="mt-1 text-sm text-muted-foreground">Keep the calendar your parish keeps. If you are not sure, ask.</p>
+              <h2 className={css.cardTitle}>Calendar</h2>
+              <p id="calendar-mode-help" className={css.help}>Keep the calendar your parish keeps. If you are not sure, ask.</p>
             </div>
-            <CalendarDays className="h-5 w-5 text-muted-foreground" />
           </div>
-          <div className="grid gap-2">
-            <Label htmlFor="calendar-mode" className="text-sm font-medium text-foreground">Mode</Label>
+          <div className={css.field}>
+            <Label htmlFor="calendar-mode" className={css.fieldLabel}>Mode</Label>
             <Select value={settings.calendarMode} onValueChange={saveCalendarMode}>
-              <SelectTrigger id="calendar-mode" aria-describedby="calendar-mode-help" className="h-11 rounded-lg">
+              <SelectTrigger id="calendar-mode" aria-describedby="calendar-mode-help" className={css.select}>
                 <SelectValue placeholder="Choose calendar" />
               </SelectTrigger>
               <SelectContent>
@@ -203,10 +200,10 @@ export default function Settings() {
           {/* Western Rite Orthodox is a choice in "How you pray". A Melkite or Byzantine Catholic who also keeps Latin
               devotions turns them on here, without leaving the Byzantine rhythm. */}
           {isEasternCatholic(getTradition(settings)) ? (
-            <div className="mt-3 flex items-center justify-between gap-3 rounded-lg border border-border/60 bg-muted/20 px-4 py-3">
+            <div className={cn(css.toggleRow, css.toggleRowSplit)}>
               <div>
-                <Label htmlFor="western-rite" className="text-sm font-medium">Western devotions too</Label>
-                <p className="text-sm text-muted-foreground">Adds the Rosary, the Way of the Cross, Novenas and the Angelus to Pray.</p>
+                <Label htmlFor="western-rite" className={css.optionLabel}>Western devotions too</Label>
+                <p className={css.note}>Adds the Rosary, the Way of the Cross, Novenas and the Angelus to Pray.</p>
               </div>
               <Switch id="western-rite" checked={settings.westernRite} onCheckedChange={(checked) => updateSettings({ westernRite: checked })} />
             </div>
@@ -217,36 +214,29 @@ export default function Settings() {
 
         <ReaderVoiceSettings />
 
-        <Card className="py-5">
-          <div className="mb-4 flex items-start justify-between gap-3">
-            <div>
-              <h2 className="text-base font-semibold tracking-tight">Accessibility</h2>
-            </div>
-            <Eye className="h-5 w-5 text-muted-foreground" />
-          </div>
-          <div className="grid gap-3">
-            {/* The theme picker used to sit in every page header; it lives here and in the menu. */}
+        <Card className={css.card}>
+          <h2 className={cn(css.cardTitle, css.cardTitleSpaced)}>Accessibility</h2>
+          <div className={css.stack}>
             <ThemeToggle variant="row" />
-            {/* Switch rows are a grouped list: a hairline between rows, none around them. */}
-            <ul className="divide-y divide-border">
-              <li className="flex min-h-11 items-center justify-between gap-3 px-1 py-3">
+            <ul className={css.toggleList}>
+              <li className={cn(css.toggleRow, css.toggleListItem)}>
                 <div>
-                  <Label htmlFor="large-text" className="text-sm font-medium">Larger text</Label>
-                  <p className="text-sm text-muted-foreground">Increases the base reading size.</p>
+                  <Label htmlFor="large-text" className={css.optionLabel}>Larger text</Label>
+                  <p className={css.note}>Increases the base reading size.</p>
                 </div>
                 <Switch id="large-text" checked={settings.accessibility.largeText} onCheckedChange={(checked) => updateSettings({ accessibility: { largeText: checked } })} />
               </li>
-              <li className="flex min-h-11 items-center justify-between gap-3 px-1 py-3">
+              <li className={cn(css.toggleRow, css.toggleListItem)}>
                 <div>
-                  <Label htmlFor="high-contrast" className="text-sm font-medium">High contrast</Label>
-                  <p className="text-sm text-muted-foreground">Strengthens text and border contrast.</p>
+                  <Label htmlFor="high-contrast" className={css.optionLabel}>High contrast</Label>
+                  <p className={css.note}>Strengthens text and border contrast.</p>
                 </div>
                 <Switch id="high-contrast" checked={settings.accessibility.highContrast} onCheckedChange={(checked) => updateSettings({ accessibility: { highContrast: checked } })} />
               </li>
-              <li className="flex min-h-11 items-center justify-between gap-3 px-1 py-3">
+              <li className={cn(css.toggleRow, css.toggleListItem)}>
                 <div>
-                  <Label htmlFor="reduce-motion" className="text-sm font-medium">Reduce motion</Label>
-                  <p className="text-sm text-muted-foreground">Minimizes animations and transitions.</p>
+                  <Label htmlFor="reduce-motion" className={css.optionLabel}>Reduce motion</Label>
+                  <p className={css.note}>Minimizes animations and transitions.</p>
                 </div>
                 <Switch id="reduce-motion" checked={settings.accessibility.reduceMotion} onCheckedChange={(checked) => updateSettings({ accessibility: { reduceMotion: checked } })} />
               </li>
@@ -254,17 +244,13 @@ export default function Settings() {
           </div>
         </Card>
 
-        <Card className="py-5">
-          <div className="mb-4 flex items-start justify-between gap-3">
-            <div>
-              <h2 className="text-base font-semibold tracking-tight">Today screen</h2>
-            </div>
-          </div>
-          <div className="rounded-lg border border-border/60 bg-muted/20 px-4 py-3">
-            <div className="flex items-center justify-between gap-3">
+        <Card className={css.card}>
+          <h2 className={cn(css.cardTitle, css.cardTitleSpaced)}>Today screen</h2>
+          <div className={css.inset}>
+            <div className={css.toggleRow}>
               <div>
-                <Label htmlFor="show-grounding" className="text-sm font-medium">Show Ground Me Now on Today</Label>
-                <p className="text-sm text-muted-foreground">Keep the emergency reset visible on the dashboard.</p>
+                <Label htmlFor="show-grounding" className={css.optionLabel}>Show the 60-second reset on Today</Label>
+                <p className={css.note}>Keeps the reset in reach on the first screen.</p>
               </div>
               <Switch
                 id="show-grounding"
@@ -273,54 +259,51 @@ export default function Settings() {
               />
             </div>
           </div>
-          <Button type="button" variant="outline" className="mt-3 border-border/60" onClick={resetOnboarding}>
-            <RotateCcw className="mr-2 h-4 w-4" /> Reset onboarding
+          <Button type="button" variant="outline" className={css.softButton} onClick={resetOnboarding}>
+            Reset onboarding
           </Button>
         </Card>
 
-        <Accordion type="single" collapsible className="rounded-lg border border-border/60 bg-card px-5 shadow-sm lg:col-span-2">
-          <AccordionItem value="advanced" className="border-b-0">
-            <AccordionTrigger className="text-base font-semibold tracking-tight">Advanced: offline, jurisdiction, language</AccordionTrigger>
+        <Accordion type="single" collapsible className={css.advanced}>
+          <AccordionItem value="advanced" className={css.advancedItem}>
+            <AccordionTrigger className={css.advancedTrigger}>Advanced: offline, jurisdiction, language</AccordionTrigger>
             <AccordionContent>
-              <div className="grid gap-4 pb-2 lg:grid-cols-2">
-              <Card className="py-5">
-                <div className="mb-4 flex items-start justify-between gap-3">
+              <div className={css.advancedGrid}>
+              <Card className={css.card}>
+                <div className={css.cardHead}>
                   <div>
-                    <h2 className="text-base font-semibold tracking-tight">Works with no signal</h2>
-                    <p id="offline-help" className="mt-1 text-sm text-muted-foreground">
+                    <h2 className={css.cardTitle}>Works with no signal</h2>
+                    <p id="offline-help" className={css.help}>
                       Prayers and core pages can open on a flight or in the field.
                     </p>
                   </div>
-                  <MonitorSmartphone className="h-5 w-5 text-muted-foreground" />
                 </div>
-                <div className="rounded-lg border border-border/60 bg-muted/20 px-4 py-3">
-                  <div className="flex items-start gap-3">
-                    <CheckCircle2 className={cn("mt-0.5 h-4 w-4", offlineReady ? "text-foreground" : "text-muted-foreground")} />
+                <div className={css.inset}>
+                  <div>
                     <div>
-                      <p className="text-sm font-medium">{offlineReady ? "Ready offline" : "Not ready offline yet"}</p>
-                      <p className="mt-1 text-sm text-muted-foreground">
+                      <p className={css.optionLabel}>{offlineReady ? "Ready offline" : "Not ready offline yet"}</p>
+                      <p className={css.help}>
                         Open the installed app once with signal to get it ready. Daily readings and saints from the web still need signal.
                       </p>
                     </div>
                   </div>
-                  <Button type="button" variant="outline" className="mt-3 border-border/60" onClick={checkOffline}>
+                  <Button type="button" variant="outline" className={css.softButton} onClick={checkOffline}>
                     Check again
                   </Button>
                 </div>
               </Card>
 
-              <Card className="py-5">
-                <div className="mb-4 flex items-start justify-between gap-3">
+              <Card className={css.card}>
+                <div className={css.cardHead}>
                   <div>
-                    <h2 className="text-base font-semibold tracking-tight">Jurisdiction</h2>
-                    <p id="jurisdiction-help" className="mt-1 text-sm text-muted-foreground">Changes which church websites and parish finders the app links to. Melkite and most Byzantine Catholic parishes in the U.S. keep the New Calendar, so leave the calendar above on New unless your parish says otherwise.</p>
+                    <h2 className={css.cardTitle}>Jurisdiction</h2>
+                    <p id="jurisdiction-help" className={css.help}>Changes which church websites and parish finders the app links to. Melkite and most Byzantine Catholic parishes in the U.S. keep the New Calendar, so leave the calendar above on New unless your parish says otherwise.</p>
                   </div>
-                  <Church className="h-5 w-5 text-muted-foreground" />
                 </div>
-                <div className="grid gap-2">
-                  <Label htmlFor="jurisdiction" className="text-sm font-medium text-foreground">Preferred</Label>
+                <div className={css.field}>
+                  <Label htmlFor="jurisdiction" className={css.fieldLabel}>Preferred</Label>
                   <Select value={settings.jurisdiction} onValueChange={saveJurisdiction}>
-                    <SelectTrigger id="jurisdiction" aria-describedby="jurisdiction-help" className="h-11 rounded-lg">
+                    <SelectTrigger id="jurisdiction" aria-describedby="jurisdiction-help" className={css.select}>
                       <SelectValue placeholder="Choose jurisdiction" />
                     </SelectTrigger>
                     <SelectContent>
@@ -335,18 +318,17 @@ export default function Settings() {
                 </div>
               </Card>
 
-              <Card className="py-5">
-                <div className="mb-4 flex items-start justify-between gap-3">
+              <Card className={css.card}>
+                <div className={css.cardHead}>
                   <div>
-                    <h2 className="text-base font-semibold tracking-tight">Preferred content language</h2>
-                    <p id="language-help" className="mt-1 text-sm text-muted-foreground">Links to outside content in this language when it exists. The app itself stays in English.</p>
+                    <h2 className={css.cardTitle}>Preferred content language</h2>
+                    <p id="language-help" className={css.help}>Links to outside content in this language when it exists. The app itself stays in English.</p>
                   </div>
-                  <Globe className="h-5 w-5 text-muted-foreground" />
                 </div>
-                <div className="grid gap-2">
-                  <Label htmlFor="language" className="text-sm font-medium text-foreground">Preferred</Label>
+                <div className={css.field}>
+                  <Label htmlFor="language" className={css.fieldLabel}>Preferred</Label>
                   <Select value={settings.language} onValueChange={saveLanguage}>
-                    <SelectTrigger id="language" aria-describedby="language-help" className="h-11 rounded-lg">
+                    <SelectTrigger id="language" aria-describedby="language-help" className={css.select}>
                       <SelectValue placeholder="Choose language" />
                     </SelectTrigger>
                     <SelectContent>
@@ -364,9 +346,26 @@ export default function Settings() {
         </Accordion>
       </div>
 
-      <div className="mt-8 flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-border pt-5">
-        <Button type="button" variant="outline" onClick={reset}><RotateCcw className="h-4 w-4" /> Reset</Button>
-        <p className="text-sm text-muted-foreground">Settings are kept on this phone only.</p>
+      <div className={css.footer}>
+        <AlertDialog>
+          <AlertDialogTrigger asChild>
+            <Button type="button" variant="outline">Reset all settings</Button>
+          </AlertDialogTrigger>
+          <AlertDialogContent>
+            <AlertDialogHeader>
+              <AlertDialogTitle>Reset all settings?</AlertDialogTitle>
+              <AlertDialogDescription>
+                Reminder times, calendar, jurisdiction, language, text size and contrast go back to their defaults.
+                Your prayer list, journal and groups are kept.
+              </AlertDialogDescription>
+            </AlertDialogHeader>
+            <AlertDialogFooter>
+              <AlertDialogCancel>Keep my settings</AlertDialogCancel>
+              <AlertDialogAction onClick={reset}>Reset</AlertDialogAction>
+            </AlertDialogFooter>
+          </AlertDialogContent>
+        </AlertDialog>
+        <p className={css.note}>Settings are kept on this phone only.</p>
       </div>
     </PageContainer>
   );

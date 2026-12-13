@@ -1,0 +1,120 @@
+.stack {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.card {
+  padding-block: var(--space-5);
+}
+
+.header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+/* Heads the whole screen section. */
+.title {
+  font-size: var(--text-lg);
+  line-height: 1.75rem;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+}
+
+.separator {
+  margin-block: var(--space-4);
+}
+
+.body {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.dateRow {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+@media (min-width: 40rem) {
+  .dateRow {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+}
+
+.date {
+  font-size: var(--text-sm);
+  line-height: 1.4rem;
+  font-weight: 600;
+}
+
+.sourceField {
+  display: grid;
+  gap: var(--space-2);
+}
+
+@media (min-width: 40rem) {
+  .sourceField {
+    justify-items: end;
+  }
+}
+
+.sourceLabel {
+  font-size: var(--text-sm);
+  line-height: 1.4rem;
+  font-weight: 500;
+  color: hsl(var(--foreground));
+}
+
+.sourceTrigger {
+  width: 100%;
+  height: 2.5rem;
+  border-radius: var(--radius);
+}
+
+@media (min-width: 40rem) {
+  .sourceTrigger {
+    width: 220px;
+  }
+}
+
+.openIcon {
+  margin-inline-start: var(--space-2);
+}
+
+.links {
+  display: grid;
+  gap: var(--space-2);
+}
+
+@media (min-width: 40rem) {
+  .links {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.linkButton {
+  height: var(--tap);
+  justify-content: space-between;
+  border-color: hsl(var(--border));
+}
+
+@media (hover: hover) {
+  .linkButton:hover {
+    background: hsl(var(--hover));
+  }
+
+  .radioButton:hover {
+    border-color: hsl(var(--input));
+  }
+}
+
+.credit {
+  overflow-wrap: break-word;
+  font-size: var(--text-sm);
+  line-height: 1.4rem;
+  color: hsl(var(--muted-foreground));
+}

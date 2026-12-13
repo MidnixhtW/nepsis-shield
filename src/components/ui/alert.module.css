@@ -1,0 +1,36 @@
+@layer ui {
+.alert {
+  position: relative;
+  width: 100%;
+  border-radius: var(--radius);
+  border: var(--hairline);
+  background-color: hsl(var(--background));
+  padding: var(--space-4);
+  color: hsl(var(--foreground));
+}
+
+.alert > svg {
+  position: absolute;
+  left: var(--space-4);
+  top: var(--space-4);
+}
+
+.alert > svg ~ * {
+  padding-left: 1.75rem;
+}
+
+.title {
+  margin-bottom: var(--space-1);
+  font-weight: 500;
+  line-height: var(--leading-snug);
+}
+
+.description {
+  font-size: var(--text-sm);
+  line-height: 1.4rem;
+}
+
+.description p {
+  line-height: var(--leading-body);
+}
+}

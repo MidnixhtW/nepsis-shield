@@ -6,6 +6,7 @@ import { AppShell, type AppSection } from "@/components/app/AppShell";
 import { Skeleton } from "@/components/ui/skeleton";
 import type { LearnTab } from "@/components/app/LearnHub";
 import type { PrayerTab } from "@/components/app/PrayerHub";
+import { isPersonalTab } from "@/lib/personalTabs";
 import type { ReadTab } from "@/components/app/ReadHub";
 import { QuickStartDialog } from "@/components/app/QuickStartDialog";
 import { ChunkBoundary } from "@/components/app/ChunkBoundary";
@@ -14,6 +15,7 @@ import { TodayOverview } from "@/components/app/TodayOverview";
 import NotFound from "@/pages/NotFound";
 import { saveGlobalResume } from "@/lib/dailyHabits";
 import { recordVisit } from "@/lib/recentPlaces";
+import css from "./Index.module.css";
 
 const loadLearnHub = () => import("@/components/app/LearnHub");
 const loadPrayerHub = () => import("@/components/app/PrayerHub");
@@ -38,10 +40,10 @@ function preloadTabs() {
 // Shaped like the screen it stands in for, so the page never looks empty while a tab loads.
 function SectionPlaceholder() {
   return (
-    <div role="status" aria-label="Loading" className="mx-auto grid w-full max-w-4xl gap-5">
-      <Skeleton className="h-56 rounded-lg" />
-      <Skeleton className="h-36 rounded-lg" />
-      <Skeleton className="h-24 rounded-lg" />
+    <div role="status" aria-label="Loading" className={css.placeholder}>
+      <Skeleton className={css.placeholderLead} />
+      <Skeleton className={css.placeholderMiddle} />
+      <Skeleton className={css.placeholderFoot} />
     </div>
   );
 }
@@ -206,7 +208,11 @@ const Index = () => {
 
   return (
     <QuickStartDialog>
-    <AppShell header={<AppHeader compact={section !== "today"} />} section={section} onSectionChange={onSectionChange}>
+    <AppShell
+      header={<AppHeader compact={section !== "today"} />}
+      section={section === "pray" && isPersonalTab(prayerTab) ? "me" : section}
+      onSectionChange={onSectionChange}
+    >
       {/* The player loads on its own, so it never holds back the page behind the placeholder. */}
       <ChunkBoundary fallback={null}>
         <Suspense fallback={null}>
@@ -216,9 +222,9 @@ const Index = () => {
       <ChunkBoundary resetKey={section}>
       <Suspense fallback={<SectionPlaceholder />}>
 
-        <div className="grid gap-8 sm:gap-10 lg:gap-12">
+        <div className={css.sections}>
           {section === "today" ? (
-            <div className="mx-auto grid w-full max-w-4xl gap-5 sm:gap-6 lg:max-w-6xl">
+            <div className={css.today}>
               <TodayOverview onNavigate={navigateTo} onOpenRoute={(path) => navigate(path)} />
             </div>
           ) : null}
@@ -227,7 +233,7 @@ const Index = () => {
             <PrayerHub key={prayerTab ?? "home"} tab={prayerTab} />
           ) : null}
           {section === "read" ? (
-            <ReadHub tab={readTab} onTabChange={setReadTab} onHome={() => navigateTo({ section: "today" })} />
+            <ReadHub tab={readTab} onTabChange={setReadTab} />
           ) : null}
           {section === "learn" ? (
             <LearnHub key={learnTab ?? "home"} tab={learnTab} />

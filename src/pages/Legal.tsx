@@ -6,6 +6,7 @@ import { Card } from "@/components/ui/card";
 import { PageContainer } from "@/components/app/PageContainer";
 import { PageHead } from "@/components/app/PageHead";
 import { CONTACT_URL, OPERATOR_NAME, POLICIES_UPDATED, PUBLIC_SITE_URL } from "@/lib/publicSite";
+import css from "./Legal.module.css";
 
 export type LegalDoc = "privacy" | "terms" | "cookies";
 
@@ -31,7 +32,7 @@ const DOCS: Record<LegalDoc, { path: string; title: string; intro: string }> = {
 
 function A({ href, children }: { href: string; children: ReactNode }) {
   return (
-    <a href={href} target="_blank" rel="noopener noreferrer" className="font-semibold text-foreground underline underline-offset-2">
+    <a href={href} target="_blank" rel="noopener noreferrer" className={css.link}>
       {children}
       <span className="sr-only"> (opens in a new tab)</span>
     </a>
@@ -40,7 +41,7 @@ function A({ href, children }: { href: string; children: ReactNode }) {
 
 function L({ to, children }: { to: string; children: ReactNode }) {
   return (
-    <Link to={to} className="font-semibold text-foreground underline underline-offset-2">
+    <Link to={to} className={css.link}>
       {children}
     </Link>
   );
@@ -48,7 +49,7 @@ function L({ to, children }: { to: string; children: ReactNode }) {
 
 function List({ items }: { items: ReactNode[] }) {
   return (
-    <ul className="grid list-disc gap-1.5 pl-5">
+    <ul className={css.list}>
       {items.map((item, index) => (
         <li key={index}>{item}</li>
       ))}
@@ -107,7 +108,7 @@ const PRIVACY: Section[] = [
     body: (
       <>
         <p>
-          <span className="font-semibold text-foreground">Services that send us Church and Bible text.</span> To show the day's calendar,
+          <span className={css.term}>Services that send us Church and Bible text.</span> To show the day's calendar,
           readings and Scripture, your device asks these public services directly: <A href="https://orthocal.info">orthocal.info</A> (calendar,
           saints, fasting and readings), <A href="https://bible-api.com">bible-api.com</A> and <A href="https://bolls.life">bolls.life</A> (Bible
           text). The Download page asks <A href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement">GitHub</A>{" "}
@@ -116,7 +117,7 @@ const PRIVACY: Section[] = [
           asked twice. Their own privacy policies apply.
         </p>
         <p>
-          <span className="font-semibold text-foreground">Prayer groups (only if you use them).</span> When you create or join a group, you agree to
+          <span className={css.term}>Prayer groups (only if you use them).</span> When you create or join a group, you agree to
           this before anything is sent. Our server keeps the group's name; the first name you choose, but only next to a request you add or on
           the day you mark that you prayed; the text of your requests; and a random number that lets the group recognize your requests. Anyone with
           the group's link can read all of it. Requests are deleted after 30 days, daily prayer marks after 3 days, and a group left unused for 90
@@ -124,31 +125,31 @@ const PRIVACY: Section[] = [
           close the group, which deletes it at once.
         </p>
         <p>
-          <span className="font-semibold text-foreground">Prayer reminder notifications (only if you turn them on).</span> If you turn on prayer reminders in a browser or the web app, our server keeps what it needs to send them: the push address your browser gives us (it does not name you), your time zone, the reminder times you chose, and the date each reminder last went out. Turning every reminder off deletes it at once, and it is deleted automatically if you do not open the app for four months. The Android app's reminders never leave your phone. Notifications are
+          <span className={css.term}>Prayer reminder notifications (only if you turn them on).</span> If you turn on prayer reminders in a browser or the web app, our server keeps what it needs to send them: the push address your browser gives us (it does not name you), your time zone, the reminder times you chose, and the date each reminder last went out. Turning every reminder off deletes it at once, and it is deleted automatically if you do not open the app for four months. The Android app's reminders never leave your phone. Notifications are
           delivered through your browser's own push service (Google, Apple, Mozilla or Microsoft), which sees only an encrypted message.
         </p>
         <p>
-          <span className="font-semibold text-foreground">Keeping a fast together (only if you tap “I'm keeping it”).</span> The app sends which
+          <span className={css.term}>Keeping a fast together (only if you tap “I'm keeping it”).</span> The app sends which
           fast it is and a random number made on your device, tied to nothing about you. Only the total is ever shown. The numbers are deleted
           about four months later. If you keep the fasts with a parish, the app also sends that parish&rsquo;s code, a random string made when
           someone created the parish link, so the parish&rsquo;s own total can be shown. The parish&rsquo;s name is never sent to our server: it
           stays in the link and on the phones that open it.
         </p>
         <p>
-          <span className="font-semibold text-foreground">Our hosting.</span> The website and the server above run on{" "}
+          <span className={css.term}>Our hosting.</span> The website and the server above run on{" "}
           <A href="https://vercel.com/legal/privacy-policy">Vercel</A>, and group and fast data are stored with{" "}
           <A href="https://upstash.com/trust/privacy.pdf">Upstash</A>. Both process data for us and may do so in the United States. To stop abuse,
           the server counts requests from each IP address for one minute and then forgets them, and Vercel may keep short-lived technical logs.
         </p>
         <p>
-          <span className="font-semibold text-foreground">Visit counts on the website.</span> {PUBLIC_SITE_URL.replace("https://www.", "")} counts
+          <span className={css.term}>Visit counts on the website.</span> {PUBLIC_SITE_URL.replace("https://www.", "")} counts
           page visits with <A href="https://vercel.com/docs/analytics/privacy-policy">Vercel Web Analytics</A> so we know which parts are used. It
           records the page's path (never the part after "?" or "#", where group links live), the site you came from, your browser, operating
           system, device type and country. It uses no cookies and does not follow you to other sites. If your browser sends Do Not Track or
           Global Privacy Control, the visit is not counted at all. The Android app does not count visits.
         </p>
         <p>
-          <span className="font-semibold text-foreground">Read-aloud.</span> Recorded voices are files from our own site. If you choose your
+          <span className={css.term}>Read-aloud.</span> Recorded voices are files from our own site. If you choose your
           device's voice, your phone or browser reads the prayer text with its own speech engine, which on some systems is provided online by its
           maker (such as Google or Apple). Only the text being read is involved.
         </p>
@@ -255,7 +256,7 @@ const TERMS: Section[] = [
         <p>
           It is an independent project and is not an official app of, or endorsed by, the Orthodox Church in America or any other Church body.
         </p>
-        <p className="font-semibold text-foreground">
+        <p className={css.term}>
           If you or someone else is in danger, call your local emergency number (911 in the U.S.). In the U.S., you can call or text 988 to reach
           the Suicide & Crisis Lifeline; veterans and service members can press 1.
         </p>
@@ -348,19 +349,19 @@ const COOKIES: Section[] = [
         <List
           items={[
             <>
-              <span className="font-semibold text-foreground">Local storage:</span> settings, your prayer rule, progress, favorites, notes,
+              <span className={css.term}>Local storage:</span> settings, your prayer rule, progress, favorites, notes,
               prayers you are learning, and the prayer groups you belong to. It stays until you delete it.
             </>,
             <>
-              <span className="font-semibold text-foreground">Session storage:</span> short-lived copies of calendar and Bible text, so the same
+              <span className={css.term}>Session storage:</span> short-lived copies of calendar and Bible text, so the same
               thing is not downloaded twice. It is cleared when you close the tab.
             </>,
             <>
-              <span className="font-semibold text-foreground">IndexedDB:</span> the next two weeks of the Church calendar, so Today works without a
+              <span className={css.term}>IndexedDB:</span> the next two weeks of the Church calendar, so Today works without a
               signal, and the Bible chapters you have opened (the most recent few hundred, for up to 30 days), so they open again without one.
             </>,
             <>
-              <span className="font-semibold text-foreground">Cache storage:</span> the app's own files, and any recordings you save for offline
+              <span className={css.term}>Cache storage:</span> the app's own files, and any recordings you save for offline
               listening.
             </>,
           ]}
@@ -409,31 +410,27 @@ export default function Legal({ doc }: { doc: LegalDoc }) {
           </Button>
         }
       />
-      <nav aria-label="Policy pages" className="mx-1 flex flex-wrap gap-2">
+      <nav aria-label="Policy pages" className={css.tabs}>
         {(Object.keys(DOCS) as LegalDoc[]).map((key) => (
           <NavLink
             key={key}
             to={DOCS[key].path}
-            className={({ isActive }) =>
-              `rounded-full border px-3.5 py-1.5 text-sm font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
-                isActive ? "border-foreground bg-hover text-foreground" : "border-border/60 text-muted-foreground hover:text-foreground"
-              }`
-            }
+            className={css.tab}
           >
             {DOCS[key].title}
           </NavLink>
         ))}
       </nav>
-      <Card className="mt-5 py-5 sm:py-7">
-        <div className="grid gap-7">
-          <p className="text-base leading-relaxed text-foreground">{meta.intro}</p>
+      <Card className={css.card}>
+        <div className={css.body}>
+          <p className={css.intro}>{meta.intro}</p>
           {CONTENT[doc].map((section) => (
-            <section key={section.heading} className="grid gap-2.5 text-sm leading-relaxed text-foreground">
-              <h2 className="text-lg font-semibold tracking-tight text-foreground">{section.heading}</h2>
+            <section key={section.heading} className={css.section}>
+              <h2 className={css.sectionTitle}>{section.heading}</h2>
               {section.body}
             </section>
           ))}
-          <p className="text-sm text-muted-foreground">Last updated {POLICIES_UPDATED}.</p>
+          <p className={css.updated}>Last updated {POLICIES_UPDATED}.</p>
         </div>
       </Card>
     </PageContainer>

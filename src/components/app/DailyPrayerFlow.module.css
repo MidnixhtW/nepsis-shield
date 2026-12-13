@@ -1,0 +1,584 @@
+/* Intention picker */
+.intentionCompact {
+  margin-top: var(--space-5);
+}
+
+.muted {
+  font-size: var(--text-sm);
+  line-height: 1.4rem;
+  color: hsl(var(--muted-foreground));
+}
+
+.people {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.intentionForm {
+  display: flex;
+  gap: var(--space-2);
+}
+
+.spaced {
+  margin-top: var(--space-3);
+}
+
+.spacedTight {
+  margin-top: var(--space-2);
+}
+
+.person {
+  height: 2.5rem;
+}
+
+.intentionInput {
+  height: var(--tap);
+  min-width: 0;
+  flex: 1 1 0%;
+}
+
+.intentionOffer {
+  height: var(--tap);
+}
+
+/* Page layout */
+.page {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.card {
+  padding-block: var(--space-5);
+}
+
+.hours {
+  display: grid;
+  gap: var(--space-3);
+}
+
+@media (min-width: 48rem) {
+  .hours {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.hour {
+  padding: var(--space-3);
+  border: var(--hairline);
+  border-radius: var(--radius);
+  text-align: left;
+}
+
+@media (hover: hover) {
+  .hour:hover {
+    background: hsl(var(--hover));
+  }
+}
+
+.hour[aria-pressed="true"] {
+  border-color: hsl(var(--foreground));
+  background: hsl(var(--hover));
+}
+
+.hourInner {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.hourArt {
+  width: 54px;
+  height: 72px;
+  flex-shrink: 0;
+  object-fit: cover;
+  object-position: top;
+}
+
+.hourText {
+  min-width: 0;
+}
+
+.hourLabel {
+  display: block;
+  font-family: var(--font-heading);
+  font-weight: var(--heading-weight);
+  letter-spacing: var(--heading-tracking);
+  font-size: var(--text-base);
+  line-height: 1.65rem;
+}
+
+.hourHint {
+  margin-top: var(--space-1);
+  display: block;
+  font-size: var(--text-sm);
+  line-height: var(--leading-snug);
+  color: hsl(var(--muted-foreground));
+}
+
+.options {
+  margin-top: var(--space-3);
+}
+
+.optionsItem {
+  border: 0;
+}
+
+.optionsTrigger {
+  padding-block: var(--space-2);
+  border-radius: var(--radius);
+  text-align: left;
+  font-size: var(--text-sm);
+  line-height: 1.4rem;
+}
+
+@media (hover: hover) {
+  .optionsTrigger:hover {
+    text-decoration: none;
+  }
+}
+
+.optionsMode {
+  margin-left: var(--space-2);
+  font-weight: 400;
+  color: hsl(var(--muted-foreground));
+}
+
+.lengthRow {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+@media (min-width: 64rem) {
+  .lengthRow {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+}
+
+.strong {
+  font-size: var(--text-sm);
+  line-height: 1.4rem;
+  font-weight: 600;
+}
+
+.lengthNote {
+  margin-top: var(--space-1);
+}
+
+.switches {
+  margin-top: var(--space-4);
+  border-top: var(--hairline);
+}
+
+.switches > * + * {
+  border-top: var(--hairline);
+}
+
+.switchRow {
+  display: flex;
+  min-height: var(--tap);
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding-block: var(--space-3);
+}
+
+.switchLabel {
+  font-size: var(--text-sm);
+  line-height: 1.4rem;
+  font-weight: 500;
+}
+
+.switchText {
+  min-width: 0;
+}
+
+.switchTitle {
+  display: block;
+  font-size: var(--text-sm);
+  line-height: 1.4rem;
+  font-weight: 500;
+}
+
+.switchHint {
+  display: block;
+  font-size: var(--text-xs);
+  line-height: 1.15rem;
+  color: hsl(var(--muted-foreground));
+}
+
+.offerTitle {
+  font-size: var(--text-base);
+  line-height: 1.65rem;
+}
+
+.intentionNote {
+  margin-top: var(--space-3);
+}
+
+/* The step, in the page */
+.stepHeader {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+@media (min-width: 40rem) {
+  .stepHeader {
+    flex-direction: row;
+    align-items: flex-start;
+    justify-content: space-between;
+  }
+}
+
+/* Focus moves here after Next and Back. */
+.stepTitle {
+  margin-top: var(--space-1);
+  border-radius: var(--radius);
+  font-size: var(--text-lg);
+  line-height: 1.75rem;
+}
+
+.stepTitle:focus {
+  outline: 2px solid hsl(var(--ring));
+  outline-offset: 2px;
+}
+
+.stepCount {
+  margin-top: var(--space-1);
+  font-size: var(--text-sm);
+  line-height: 1.4rem;
+  color: hsl(var(--muted-foreground));
+  font-variant-numeric: tabular-nums;
+}
+
+.stepTools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.complete {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  font-size: var(--text-sm);
+  line-height: 1.4rem;
+  font-weight: 600;
+  color: hsl(var(--success));
+}
+
+.progressWrap {
+  margin-block: var(--space-4);
+}
+
+.progress {
+  height: 0.5rem;
+}
+
+.reader {
+  padding: var(--space-4);
+  border: 1px solid hsl(var(--border) / 0.6);
+  border-radius: var(--radius);
+  background: hsl(var(--muted) / 0.2);
+}
+
+.readerFocus {
+  border-color: hsl(var(--border) / 0.5);
+  background: hsl(var(--background));
+}
+
+.readerNight {
+  border-color: hsl(var(--border) / 0.72);
+  background: hsl(var(--card));
+}
+
+.lines {
+  font-size: var(--text-base);
+  line-height: 1.65rem;
+}
+
+.lines > * + * {
+  margin-top: var(--space-3);
+}
+
+.linesLarge {
+  font-size: var(--text-lg);
+  line-height: 1.75rem;
+}
+
+.linesLarge > * + * {
+  margin-top: var(--space-4);
+}
+
+.controls {
+  margin-top: var(--space-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+@media (min-width: 40rem) {
+  .controls {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+}
+
+.controlsMain {
+  display: flex;
+  gap: var(--space-2);
+}
+
+.tallButton {
+  min-height: 3.5rem;
+}
+
+.next {
+  height: 4rem;
+  padding-inline: var(--space-5);
+  font-size: var(--text-base);
+  line-height: 1.65rem;
+}
+
+.settingsLink {
+  color: hsl(var(--foreground));
+  text-decoration: underline;
+  text-decoration-color: hsl(var(--border));
+  text-underline-offset: 3px;
+}
+
+@media (hover: hover) {
+  .settingsLink:hover {
+    text-decoration-color: hsl(var(--foreground));
+  }
+}
+
+/* Full-screen prayer */
+.session {
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  display: flex;
+  height: 100dvh;
+  flex-direction: column;
+  color: hsl(var(--foreground));
+  background: hsl(var(--background));
+  /* Focus goes to the prayer's heading, not the sheet. */
+  outline: none;
+}
+
+.sessionNight {
+  background: hsl(var(--card));
+}
+
+.sessionHeader {
+  margin-inline: auto;
+  display: flex;
+  width: 100%;
+  max-width: 42rem;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding-inline: var(--space-5);
+  padding-top: max(1rem, env(safe-area-inset-top));
+}
+
+.close {
+  margin-left: calc(var(--space-2) * -1);
+}
+
+.sessionCount {
+  font-size: var(--text-sm);
+  line-height: 1.4rem;
+  font-variant-numeric: tabular-nums;
+  color: hsl(var(--muted-foreground));
+}
+
+.soundButton {
+  margin-right: calc(var(--space-2) * -1);
+  height: var(--tap);
+  padding-inline: var(--space-3);
+  font-size: var(--text-sm);
+  line-height: 1.4rem;
+  font-weight: 500;
+  color: hsl(var(--muted-foreground));
+}
+
+.column {
+  margin-inline: auto;
+  width: min(42rem, calc(100% - 2.5rem));
+}
+
+.sessionProgress {
+  margin-top: var(--space-3);
+  height: 2px;
+}
+
+.sound {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  border-bottom: 1px solid hsl(var(--border) / 0.6);
+  padding-block: var(--space-2);
+}
+
+.soundOption {
+  height: var(--tap);
+  border-radius: var(--radius);
+  font-size: var(--text-sm);
+  line-height: 1.4rem;
+  color: hsl(var(--muted-foreground));
+}
+
+.drone {
+  padding-inline: var(--space-2);
+  font-weight: 500;
+}
+
+.minutes {
+  padding-inline: var(--space-3);
+}
+
+.soundOptionOn {
+  color: hsl(var(--accent));
+}
+
+.voice {
+  height: var(--tap);
+  max-width: 6.5rem;
+  cursor: pointer;
+  appearance: none;
+  border: 0;
+  background: transparent;
+  padding-inline: var(--space-2);
+  font-size: var(--text-sm);
+  line-height: 1.4rem;
+  font-weight: 500;
+  color: hsl(var(--muted-foreground));
+  text-decoration: underline;
+  text-decoration-color: hsl(var(--border));
+  text-underline-offset: 4px;
+}
+
+.voiceOption {
+  background: hsl(var(--background));
+  color: hsl(var(--foreground));
+}
+
+.sleepTimer {
+  display: flex;
+  flex-basis: 100%;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.sleepLabel {
+  margin-right: var(--space-1);
+  font-size: var(--text-sm);
+  line-height: 1.4rem;
+  color: hsl(var(--muted-foreground));
+}
+
+.sessionScroll {
+  min-height: 0;
+  flex: 1 1 0%;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.sessionArt {
+  position: relative;
+  margin-top: var(--space-4);
+  height: min(22vh, 170px);
+  overflow: hidden;
+}
+
+.sessionArtImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 28%;
+}
+
+.sessionBody {
+  margin-inline: auto;
+  width: 100%;
+  max-width: 42rem;
+  padding: var(--space-5);
+}
+
+.sessionFor {
+  margin-bottom: var(--space-2);
+}
+
+.sessionTitle {
+  font-size: var(--text-2xl);
+  line-height: 2.25rem;
+  color: hsl(var(--rubric));
+}
+
+/* Focused on opening only so no ring lands on the close button; it is a heading, not a control. */
+.sessionTitle:focus {
+  outline: none;
+}
+
+.sessionLines {
+  margin-top: var(--space-5);
+  font-size: var(--text-lg);
+  line-height: 1.75rem;
+}
+
+.sessionLines > * + * {
+  margin-top: var(--space-5);
+}
+
+.sessionFooter {
+  flex-shrink: 0;
+  border-top: 1px solid hsl(var(--border) / 0.5);
+  padding-top: var(--space-3);
+  padding-bottom: max(1rem, env(safe-area-inset-bottom));
+}
+
+.sessionControls {
+  margin-inline: auto;
+  display: grid;
+  width: 100%;
+  max-width: 42rem;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: var(--space-3);
+  padding-inline: var(--space-5);
+}
+
+@media (min-width: 40rem) {
+  .sessionHeader,
+  .sessionControls {
+    padding-inline: var(--space-6);
+  }
+
+  .sessionBody {
+    padding: var(--space-6);
+  }
+}
+
+.sessionBack {
+  width: 3.5rem;
+  height: 3.5rem;
+  justify-self: start;
+}
+
+.sessionNext {
+  height: 3.5rem;
+  justify-self: end;
+  border-color: hsl(var(--border) / 0.7);
+  padding-inline: var(--space-5);
+}

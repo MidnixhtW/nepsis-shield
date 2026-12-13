@@ -1,10 +1,10 @@
 import { useEffect, useMemo, useState } from "react";
-import { Download, MonitorSmartphone, RefreshCw, Share2, ShieldCheck } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
 import { toast } from "sonner";
+import css from "./PwaInstallCard.module.css";
 
 export type BeforeInstallPromptEvent = Event & {
   prompt: () => Promise<void>;
@@ -119,48 +119,47 @@ export function PwaInstallCard() {
   }
 
   return (
-    <Card className="py-5">
-      <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
-        <div className="min-w-0">
-          <h2 className="flex items-center gap-2 text-xl font-semibold tracking-tight">
-            <MonitorSmartphone aria-hidden className="h-5 w-5 shrink-0 text-muted-foreground" /> Install the app
+    <Card className={css.card}>
+      <div className={css.head}>
+        <div className={css.headText}>
+          <h2 className={css.title}>
+            Install the app
           </h2>
           {/* Status is data, so it sits under the heading. */}
-          <div className="mt-2 flex flex-wrap items-center gap-2">
+          <div className={css.badges}>
             <Badge variant="secondary">{installStatus}</Badge>
             <Badge variant="secondary">{swReady ? "Works offline" : "Saving for offline…"}</Badge>
           </div>
-          <p className="mt-2 max-w-2xl text-sm leading-relaxed text-foreground">
+          <p className={css.intro}>
             Add Nepsis Shield to your home screen from the browser. If the install prompt is not available on this device, use the manual steps below.
           </p>
         </div>
-        <div className="flex flex-col gap-2 sm:flex-row lg:shrink-0">
+        <div className={css.actions}>
           {installed ? (
-            <div className="inline-flex min-h-10 items-center rounded-lg border border-border px-4 py-2 text-sm font-semibold text-foreground">
-              <Download className="mr-2 h-4 w-4" /> Installed
+            <div className={css.installed}>
+              Installed
             </div>
           ) : (
             <Button type="button" onClick={install}>
-              <Download className="mr-2 h-4 w-4" /> {installEvent ? "Install web app" : "Show install steps"}
+              {installEvent ? "Install web app" : "Show install steps"}
             </Button>
           )}
-          <Button type="button" variant="outline" className="border-border/60" onClick={refreshOfflineCache}>
-            <RefreshCw className="mr-2 h-4 w-4" /> Check offline
+          <Button type="button" variant="outline" className={css.outlined} onClick={refreshOfflineCache}>
+            Check offline
           </Button>
         </div>
-
       </div>
 
-      <Separator className="my-4" />
+      <Separator className={css.separator} />
 
-      <div className="grid gap-3 text-sm sm:grid-cols-2">
-        <div className="rounded-lg border border-border/60 bg-background/45 p-4">
-          <p className="flex items-center gap-2 font-semibold"><Share2 className="h-4 w-4 text-muted-foreground" /> Manual web install</p>
-          <p className="mt-1 text-sm leading-relaxed text-foreground">{browserHint}</p>
+      <div className={css.notes}>
+        <div className={css.note}>
+          <p className={css.noteTitle}>Manual web install</p>
+          <p className={css.noteText}>{browserHint}</p>
         </div>
-        <div className="rounded-lg border border-border/60 bg-background/45 p-4">
-          <p className="flex items-center gap-2 font-semibold"><ShieldCheck className="h-4 w-4 text-muted-foreground" /> Works offline</p>
-          <p className="mt-1 text-sm leading-relaxed text-foreground">
+        <div className={css.note}>
+          <p className={css.noteTitle}>Works offline</p>
+          <p className={css.noteText}>
             Install once with signal. After that, prayers and the next two weeks of readings open with no signal at all.
           </p>
         </div>

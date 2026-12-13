@@ -1,0 +1,113 @@
+.root {
+  display: grid;
+  gap: var(--space-4);
+}
+
+@media (min-width: 40rem) {
+  .root {
+    gap: var(--space-5);
+  }
+}
+
+.card {
+  padding-block: var(--space-5);
+}
+
+.title {
+  font-size: var(--text-lg);
+  line-height: 1.75rem;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+}
+
+.sectionTitle {
+  font-size: var(--text-base);
+  line-height: 1.65rem;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+}
+
+.hint {
+  margin-top: var(--space-1);
+  font-size: var(--text-sm);
+  line-height: 1.4rem;
+  color: hsl(var(--muted-foreground));
+}
+
+.intro {
+  margin-top: var(--space-1);
+  font-size: var(--text-sm);
+  line-height: var(--leading-body);
+  color: hsl(var(--foreground));
+}
+
+.prayers {
+  margin-top: var(--space-3);
+}
+
+.prayerTrigger {
+  text-align: left;
+}
+
+.prayerText {
+  display: grid;
+  gap: var(--space-3);
+  font-size: 1.05rem;
+}
+
+.checklist {
+  margin-top: var(--space-3);
+}
+
+.checklist > * + * {
+  border-top: var(--hairline);
+}
+
+.step {
+  display: flex;
+  min-height: var(--tap);
+  width: 100%;
+  align-items: flex-start;
+  gap: var(--space-3);
+  padding-block: var(--space-3);
+  text-align: left;
+  font-size: var(--text-sm);
+  line-height: 1.4rem;
+}
+
+@media (hover: hover) {
+  .step:hover {
+    background-color: hsl(var(--hover));
+  }
+}
+
+/* The row fills its divider-to-divider band, so the ring sits inside it. */
+.step:focus-visible {
+  outline-offset: -2px;
+}
+
+.box {
+  margin-top: 2px;
+  display: grid;
+  width: 1.25rem;
+  height: 1.25rem;
+  flex-shrink: 0;
+  place-items: center;
+  border: var(--hairline);
+  border-radius: var(--radius);
+}
+
+.boxChecked {
+  border-color: hsl(var(--accent));
+  background-color: hsl(var(--accent));
+  color: hsl(var(--accent-foreground));
+}
+
+.tick {
+  font-size: 0.875rem;
+}
+
+.stepDone {
+  color: hsl(var(--muted-foreground));
+  text-decoration-line: line-through;
+}

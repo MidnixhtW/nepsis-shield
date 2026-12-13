@@ -1,4 +1,3 @@
-import { Headphones, Square } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { ShareCardButton } from "@/components/app/ShareCardButton";
 import { SAINT_STORIES, type SaintStory } from "@/content/familyPrayer";
@@ -6,6 +5,9 @@ import { MONTH_NAMES } from "@/content/westernSaints";
 import { clipUrl, useReader } from "@/lib/narration";
 import { spokenText } from "@/lib/narrationText";
 import { canPlayItems, startNarration, stopReadAloud, useReadAloud } from "@/lib/readAloud";
+import { cn } from "@/lib/utils";
+import css from "./SaintStoriesFeed.module.css";
+import { Play, Stop } from "@/components/icons";
 
 // Days until a story's feast ("December 6"), so the nearest saint comes first.
 function daysUntil(day: string, from: Date) {
@@ -29,45 +31,44 @@ export function SaintStoriesFeed() {
   };
 
   return (
-    <div className="grid gap-3">
-      <p className="px-1 text-sm text-muted-foreground">One saint per screen, about a minute each. Swipe up for the next; the nearest feast comes first.</p>
+    <div className={css.feed}>
+      <p className={css.intro}>One saint per screen, about a minute each. Swipe up for the next; the nearest feast comes first.</p>
       <ol
         aria-label="Saint stories"
-        className="grid h-[calc(100dvh-15rem)] min-h-[26rem] snap-y snap-mandatory auto-rows-[100%] gap-3 overflow-y-auto overscroll-contain rounded-lg"
+        className={css.stories}
       >
         {stories.map((story, index) => {
           const playing = reading.title === story.title;
           const item = listen(story);
           return (
-            <li key={story.saint} className="snap-start">
+            <li key={story.saint} className={css.slide}>
               <article
                 aria-label={`${story.saint}: ${story.title}`}
-                className="relative flex h-full flex-col overflow-hidden rounded-lg border border-border bg-card p-5 sm:p-7"
+                className={css.story}
               >
-                <h2 className="text-2xl font-semibold leading-tight tracking-tight sm:text-3xl">{story.title}</h2>
-                <p className="mt-1 text-sm text-muted-foreground">
+                <h2 className={css.title}>{story.title}</h2>
+                <p className={css.saint}>
                   {story.saint}, {story.day}
                 </p>
-                <div tabIndex={0} role="region" aria-label={`${story.title}, full story`} className="mt-4 grid flex-1 content-start gap-3 overflow-y-auto pr-1 scripture-text text-[1.02rem] leading-relaxed">
+                <div tabIndex={0} role="region" aria-label={`${story.title}, full story`} className={cn("scripture-text", css.text)}>
                   {story.story.map((paragraph) => (
                     <p key={paragraph.slice(0, 32)}>{paragraph}</p>
                   ))}
-                  <p className="font-semibold text-accent">{story.lesson}</p>
+                  <p className={css.lesson}>{story.lesson}</p>
                 </div>
-                <div className="mt-4 flex flex-wrap items-center gap-2">
+                <div className={css.actions}>
                   {canPlayItems([item]) ? (
                     <Button
                       type="button"
-                     
                       aria-pressed={playing}
                       onClick={() => (playing ? stopReadAloud() : startNarration(story.title, [item]))}
                     >
-                      {playing ? <Square className="mr-2 h-4 w-4" /> : <Headphones className="mr-2 h-4 w-4" />}
+                      {playing ? <Stop className={css.listenIcon} /> : <Play className={css.listenIcon} />}
                       {playing ? "Stop" : "Listen"}
                     </Button>
                   ) : null}
                   <ShareCardButton card={{ context: `${story.saint}, ${story.day}`, text: story.lesson, attribution: story.title }} fileName="saint-story.png" />
-                  <span className="ml-auto text-xs text-muted-foreground">{index + 1} / {stories.length}</span>
+                  <span className={css.count}>{index + 1} / {stories.length}</span>
                 </div>
               </article>
             </li>

@@ -1,0 +1,229 @@
+.page {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.card {
+  padding-block: var(--space-5);
+}
+
+.intro {
+  font-size: var(--text-sm);
+  line-height: var(--leading-body);
+  color: hsl(var(--foreground));
+}
+
+.parts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-top: var(--space-4);
+}
+
+.part {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap);
+  border: 1px solid hsl(var(--border));
+  border-radius: var(--radius);
+  padding-inline: var(--space-4);
+  font-size: var(--text-sm);
+  line-height: 1.4rem;
+  font-weight: 600;
+  color: hsl(var(--muted-foreground));
+}
+
+@media (hover: hover) {
+  .part:hover {
+    color: hsl(var(--foreground));
+  }
+}
+
+.part[aria-pressed="true"] {
+  border-color: hsl(var(--foreground));
+  background-color: hsl(var(--hover));
+  color: hsl(var(--foreground));
+}
+
+.cardTitle {
+  font-size: var(--text-base);
+  line-height: 1.65rem;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+}
+
+.cardLead {
+  margin-top: var(--space-1);
+  font-size: var(--text-sm);
+  line-height: 1.4rem;
+  color: hsl(var(--muted-foreground));
+}
+
+.link {
+  font-weight: 600;
+  color: hsl(var(--foreground));
+  text-decoration: underline;
+  text-decoration-color: hsl(var(--border));
+  text-underline-offset: 3px;
+}
+
+@media (hover: hover) {
+  .link:hover {
+    text-decoration-color: hsl(var(--foreground));
+  }
+}
+
+.steps {
+  display: grid;
+  gap: var(--space-4);
+  margin-top: var(--space-4);
+}
+
+.step {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+}
+
+.stepNumber {
+  width: 1.25rem;
+  flex-shrink: 0;
+  text-align: right;
+  font-size: var(--text-base);
+  line-height: 1.65rem;
+  color: hsl(var(--muted-foreground));
+}
+
+.stepTitle {
+  font-weight: 600;
+}
+
+.stepWho {
+  font-size: var(--text-xs);
+  line-height: 1.15rem;
+  font-weight: 600;
+  color: hsl(var(--muted-foreground));
+}
+
+.stepNote {
+  margin-top: var(--space-1);
+  font-size: var(--text-sm);
+  line-height: var(--leading-body);
+  color: hsl(var(--foreground));
+}
+
+.stepSay {
+  margin-top: var(--space-2);
+  white-space: pre-line;
+  font-size: var(--text-base);
+  line-height: var(--leading-body);
+}
+
+.source {
+  margin-top: var(--space-5);
+  font-size: var(--text-sm);
+  line-height: var(--leading-body);
+  color: hsl(var(--foreground));
+}
+
+.prayerList {
+  margin-top: var(--space-3);
+}
+
+.prayerList > * + * {
+  border-top: var(--hairline);
+}
+
+.prayer {
+  padding-block: var(--space-4);
+}
+
+.prayerText {
+  font-size: var(--text-base);
+  line-height: var(--leading-body);
+}
+
+.prayerMeta {
+  margin-top: var(--space-1);
+  font-size: var(--text-sm);
+  line-height: 1.4rem;
+  color: hsl(var(--muted-foreground));
+}
+
+.practice {
+  display: inline-block;
+  margin-top: var(--space-2);
+  font-size: var(--text-sm);
+  line-height: 1.4rem;
+}
+
+.stories {
+  margin-top: var(--space-3);
+}
+
+.storyTrigger {
+  text-align: left;
+}
+
+.storyTitle {
+  display: block;
+  font-weight: 600;
+}
+
+.storyMeta {
+  display: block;
+  font-size: var(--text-xs);
+  line-height: 1.15rem;
+  font-weight: 400;
+  color: hsl(var(--muted-foreground));
+}
+
+.story {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.listen {
+  width: fit-content;
+}
+
+.storyText {
+  font-size: var(--text-base);
+  line-height: var(--leading-body);
+}
+
+.lesson {
+  font-size: var(--text-sm);
+  line-height: 1.4rem;
+  font-weight: 600;
+}
+
+.notes {
+  margin-top: var(--space-3);
+  list-style: disc;
+  padding-left: var(--space-5);
+  font-size: var(--text-sm);
+  line-height: var(--leading-body);
+}
+
+.notes > * + * {
+  margin-top: var(--space-2);
+}
+
+.notes > li::marker {
+  color: hsl(var(--muted-foreground));
+}
+
+.group {
+  margin-top: var(--space-5);
+}
+
+.groupTitle {
+  font-size: var(--text-sm);
+  line-height: 1.4rem;
+  font-weight: 600;
+}
+
+.groupButton {
+  margin-top: var(--space-3);
+}

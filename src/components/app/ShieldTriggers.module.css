@@ -1,0 +1,25 @@
+/* The chips wrap onto a second line, so every one of them is in sight on a phone. */
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.chip {
+  display: inline-flex;
+  min-height: var(--tap);
+  align-items: center;
+  padding-inline: var(--space-4);
+  border: 1px solid hsl(var(--border) / 0.6);
+  border-radius: var(--radius);
+  background: hsl(var(--background) / 0.6);
+  font-size: var(--text-sm);
+  line-height: 1.4rem;
+  font-weight: 600;
+}
+
+@media (hover: hover) {
+  .chip:hover {
+    background: hsl(var(--hover));
+  }
+}

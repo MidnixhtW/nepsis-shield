@@ -35,7 +35,7 @@ export const PUBLIC_ROUTES: RouteMeta[] = [
   },
   {
     path: "/field-manual",
-    title: `Life & Service Guide | ${SITE_NAME}`,
+    title: `Life and service guide | ${SITE_NAME}`,
     description: "Orthodox guidance for military, police, fire, EMS, dispatch and chaplains: stress, grief, travel, and keeping a rule on duty.",
   },
   { path: "/release-notes", title: `What's new | ${SITE_NAME}`, description: "Release notes for each version of Nepsis Shield." },

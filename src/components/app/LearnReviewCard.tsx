@@ -1,7 +1,7 @@
 import { Link } from "react-router";
-import { ScrollText } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { dueReviews, useLearnState } from "@/lib/learnByHeart";
+import css from "./LearnReviewCard.module.css";
 
 // Today: shown only when sections learned by heart are due for review.
 export function LearnReviewCard() {
@@ -11,11 +11,10 @@ export function LearnReviewCard() {
   const minutes = Math.max(1, Math.round(due.length / 2));
 
   return (
-    <section aria-label="Review today" className="flex flex-wrap items-center gap-3 rounded-lg border bg-card p-5">
-      <ScrollText aria-hidden className="h-5 w-5 shrink-0 text-muted-foreground" />
-      <div className="min-w-0 flex-1">
-        <p className="text-sm font-semibold">Review today, {due.length} section{due.length === 1 ? "" : "s"}, about {minutes} min</p>
-        <p className="truncate text-xs text-muted-foreground">{prayers.join(", ")}</p>
+    <section aria-label="Review today" className={css.card}>
+      <div className={css.body}>
+        <p className={css.title}>Review today, {due.length} section{due.length === 1 ? "" : "s"}, about {minutes} min</p>
+        <p className={css.prayers}>{prayers.join(", ")}</p>
       </div>
       <Button asChild size="sm">
         <Link to="/learn?tab=byheart&review=1">Review</Link>

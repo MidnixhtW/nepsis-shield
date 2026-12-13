@@ -1,0 +1,6 @@
+.ribbon {
+  width: 0.5rem;
+  height: 1.25rem;
+  flex-shrink: 0;
+  color: hsl(var(--season));
+}

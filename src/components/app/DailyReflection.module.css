@@ -1,0 +1,155 @@
+.card {
+  padding-block: var(--space-5);
+}
+
+.top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+.title {
+  font-size: var(--text-lg);
+  line-height: 1.75rem;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+}
+
+.muted {
+  font-size: var(--text-sm);
+  line-height: 1.4rem;
+  color: hsl(var(--muted-foreground));
+}
+
+.intro {
+  margin-top: var(--space-1);
+}
+
+.status {
+  flex-shrink: 0;
+  font-size: var(--text-sm);
+  line-height: 1.4rem;
+  font-weight: 500;
+}
+
+.statusOff {
+  color: hsl(var(--muted-foreground));
+}
+
+.statusLocked {
+  color: hsl(var(--accent));
+}
+
+.statusOn {
+  color: hsl(var(--success));
+}
+
+.separator {
+  margin-block: var(--space-4);
+}
+
+.body {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.prompt {
+  font-size: var(--text-base);
+  line-height: var(--leading-body);
+}
+
+.privacy {
+  width: 100%;
+}
+
+.privacyTrigger {
+  text-align: left;
+}
+
+.privacyNote {
+  font-size: var(--text-sm);
+  line-height: var(--leading-body);
+}
+
+.saveRow {
+  margin-top: var(--space-3);
+  display: flex;
+  min-height: var(--tap);
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  border-block: var(--hairline);
+  padding-block: var(--space-3);
+}
+
+.label {
+  font-size: var(--text-sm);
+  line-height: 1.4rem;
+  font-weight: 500;
+  color: hsl(var(--foreground));
+}
+
+.passphraseBlock {
+  margin-top: var(--space-4);
+}
+
+.legacy {
+  margin-bottom: var(--space-3);
+  font-size: var(--text-sm);
+  line-height: var(--leading-body);
+  color: hsl(var(--destructive));
+}
+
+.passphraseRow {
+  margin-top: var(--space-2);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+@media (min-width: 40rem) {
+  .passphraseRow {
+    flex-direction: row;
+    align-items: center;
+  }
+}
+
+.passphraseField {
+  flex: 1 1 0%;
+}
+
+.passphraseInput {
+  height: var(--tap);
+}
+
+.unlock {
+  height: var(--tap);
+}
+
+.meter {
+  margin-top: var(--space-3);
+}
+
+.spaced {
+  margin-top: var(--space-2);
+}
+
+.deleteRow {
+  margin-top: var(--space-4);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.journal {
+  margin-top: var(--space-2);
+  min-height: 8rem;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}

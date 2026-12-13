@@ -11,6 +11,9 @@ export type DayIcon = {
   sourceUrl: string;
   alt: string;
   credit: string;
+  /** The local file's size in pixels, so the page keeps the icon's space before it loads. */
+  width: number;
+  height: number;
 };
 
 /** The local copy's name: the Commons file name in lowercase words, e.g. "Chora Anastasis1.jpg" -> "chora-anastasis1". */
@@ -24,13 +27,34 @@ function localName(file: string) {
     .replace(/-$/, "");
 }
 
+/** Pixel sizes of the copies in public/icons/days (long side 900). */
+const SIZES: Record<string, [number, number]> = {
+  "1400-10-theophanes-the-greek-transfiguration-anagoria": [654, 900],
+  "annunciation-ustyuzhskoe": [536, 754],
+  "baptism-15th-c-annunciation-cathedral-in-moscow": [679, 900],
+  "chora-anastasis1": [900, 674],
+  "lamentation-icon-nerezi-mk": [480, 297],
+  "mikharkhangel": [741, 900],
+  "nativity-15th-c-annunciation-cathedral-in-moscow": [678, 900],
+  "novgorod-school-saint-nicholas-ng-m-02422-national-museum-of": [638, 900],
+  "saint-george-icon-novgorod-icon-painting-school-15th-cent-ve": [679, 900],
+  "spas-vsederzhitel-sinay": [482, 900],
+  "the-descent-of-the-holy-spirit-novgorod": [545, 727],
+  "the-ladder-of-divine-ascent-monastery-of-st-catherine-sinai": [628, 900],
+  "theofanus-uspenie": [721, 900],
+  "vladimirskaya": [456, 681],
+};
+
 function commons(file: string, alt: string, credit: string) {
+  const [width, height] = SIZES[localName(file)] ?? [600, 800];
   const name = encodeURIComponent(file.replace(/ /g, "_"));
   return {
     imageUrl: `/icons/days/${localName(file)}.jpg`,
     sourceUrl: `https://commons.wikimedia.org/wiki/File:${name}`,
     alt,
     credit,
+    width,
+    height,
   };
 }
 

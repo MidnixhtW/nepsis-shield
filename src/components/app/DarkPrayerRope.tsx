@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { knotHaptic, markerHaptic } from "@/lib/haptics";
+import { cn } from "@/lib/utils";
+import css from "./DarkPrayerRope.module.css";
 
 type WakeLockSentinelLike = { release: () => Promise<void> };
 
@@ -94,7 +96,7 @@ export function DarkPrayerRope({
       role="button"
       tabIndex={0}
       aria-label={`${name}, dark mode. ${count} ${unit}. Tap anywhere to count; hold to leave.`}
-      className="fixed inset-0 z-[100] select-none touch-none bg-black outline-none"
+      className={css.screen}
       style={{ WebkitTapHighlightColor: "transparent" }}
       onPointerDown={startHold}
       onPointerUp={endHold}
@@ -102,14 +104,14 @@ export function DarkPrayerRope({
       onPointerCancel={cancelHold}
       onContextMenu={(event) => event.preventDefault()}
     >
-      <div className="pointer-events-none flex h-full flex-col items-center justify-between py-[max(2rem,env(safe-area-inset-top))] text-center">
-        <p className="text-xs text-neutral-800">Tap anywhere. Hold to leave.</p>
-        <p aria-live="off" className="text-5xl font-light tabular-nums text-neutral-800">{showCount ? (shownLabel ?? count) : ""}</p>
-        <p className="text-sm text-neutral-800">{footer ?? `A pulse every ${every}`}</p>
+      <div className={css.layout}>
+        <p className={cn(css.hint, css.dim)}>Tap anywhere. Hold to leave.</p>
+        <p aria-live="off" className={cn(css.count, css.dim)}>{showCount ? (shownLabel ?? count) : ""}</p>
+        <p className={cn(css.footer, css.dim)}>{footer ?? `A pulse every ${every}`}</p>
       </div>
       <button
         type="button"
-        className="absolute right-3 top-[max(0.75rem,env(safe-area-inset-top))] rounded-lg px-3 py-2 text-xs text-neutral-800"
+        className={cn(css.toggle, css.dim)}
         onPointerDown={(event) => event.stopPropagation()}
         onPointerUp={(event) => {
           event.stopPropagation();

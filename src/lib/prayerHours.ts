@@ -20,7 +20,7 @@ export function prayerHourName(date: Date) {
   return [...hours].reverse().find((entry) => hour >= entry.from)!.name;
 }
 
-/** Roles used to 24-hour time see "0600" instead of "6:00 AM". */
+/** Roles used to 24-hour time see "06:00" instead of "6:00 AM". */
 const TWENTY_FOUR_HOUR_ROLES: ResponderMode[] = ["military", "law", "fire", "ems", "dispatch", "custody"];
 
 export function usesTwentyFourHourTime(role: ResponderMode) {
@@ -29,18 +29,39 @@ export function usesTwentyFourHourTime(role: ResponderMode) {
 
 /** Current time, refreshed each minute, for clock-based labels. */
 /**
- * The date as a line of data: "Sun, Dec 13", or "0600, Dec 13" for service roles, who read the clock in 24 hours.
- * `day` is the day being shown; the time comes from `now`.
+ * The date as a line of data: "Sun, Dec 13", and for service roles, who read the clock in 24 hours, the time after
+ * it: "Sun, Dec 13, 06:00". `day` is the day being shown; the time comes from `now`.
  */
 export function clockDate(now: Date, role: ResponderMode, day: Date = now) {
-  return usesTwentyFourHourTime(role) ? `${format(now, "HHmm")}, ${format(day, "MMM d")}` : format(day, "EEE, MMM d");
+  const date = format(day, "EEE, MMM d");
+  return usesTwentyFourHourTime(role) ? `${date}, ${format(now, "HH:mm")}` : date;
+}
+
+/** The time alone, for service roles on a day whose heading is already the date; empty for everyone else. */
+export function clockTime(now: Date, role: ResponderMode) {
+  return usesTwentyFourHourTime(role) ? format(now, "HH:mm") : "";
 }
 
 export function useNow() {
   const [now, setNow] = useState(() => new Date());
   useEffect(() => {
-    const timer = setInterval(() => setNow(new Date()), 60_000);
-    return () => clearInterval(timer);
+    // On the minute, and again on waking, so "15:30" never lags the phone's own clock.
+    let timer: ReturnType<typeof setTimeout>;
+    const tick = () => {
+      const current = new Date();
+      setNow(current);
+      clearTimeout(timer);
+      timer = setTimeout(tick, 60_000 - (current.getSeconds() * 1000 + current.getMilliseconds()) + 50);
+    };
+    const onVisible = () => {
+      if (document.visibilityState === "visible") tick();
+    };
+    timer = setTimeout(tick, 60_000 - (new Date().getSeconds() * 1000) + 50);
+    document.addEventListener("visibilitychange", onVisible);
+    return () => {
+      clearTimeout(timer);
+      document.removeEventListener("visibilitychange", onVisible);
+    };
   }, []);
   return now;
 }

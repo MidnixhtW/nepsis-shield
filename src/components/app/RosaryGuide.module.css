@@ -1,0 +1,197 @@
+.page {
+  display: grid;
+  gap: var(--space-4);
+}
+
+@media (min-width: 40rem) {
+  .page {
+    gap: var(--space-5);
+  }
+}
+
+.riteNote {
+  font-size: var(--text-sm);
+  line-height: var(--leading-body);
+  color: hsl(var(--foreground));
+}
+
+.card {
+  padding-block: var(--space-5);
+}
+
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.title {
+  font-size: var(--text-lg);
+  line-height: 1.75rem;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+}
+
+.lead {
+  margin-top: var(--space-1);
+  font-size: var(--text-sm);
+  line-height: 1.4rem;
+  color: hsl(var(--muted-foreground));
+}
+
+.sets {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  gap: var(--space-2);
+  margin-top: var(--space-4);
+}
+
+.choice {
+  border: var(--hairline);
+  border-radius: var(--radius);
+  padding-inline: var(--space-3);
+  font-size: var(--text-xs);
+  line-height: 1.15rem;
+}
+
+.choice[data-state="on"] {
+  border-color: hsl(var(--foreground));
+  background-color: hsl(var(--hover));
+}
+
+.setChoice {
+  font-weight: 600;
+}
+
+.patternChoice {
+  height: 2rem;
+}
+
+.patternRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  margin-top: var(--space-3);
+  font-size: var(--text-xs);
+  line-height: 1.15rem;
+  color: hsl(var(--muted-foreground));
+}
+
+.patterns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.separator {
+  margin-block: var(--space-4);
+}
+
+.finished {
+  display: grid;
+  gap: var(--space-3);
+  margin-top: var(--space-5);
+  text-align: center;
+}
+
+.amen {
+  font-size: var(--text-base);
+  line-height: 1.65rem;
+  font-weight: 600;
+}
+
+.finishedNote {
+  font-size: var(--text-sm);
+  line-height: 1.4rem;
+  color: hsl(var(--muted-foreground));
+}
+
+.again {
+  margin-inline: auto;
+}
+
+.praying {
+  display: grid;
+  gap: var(--space-4);
+  margin-top: var(--space-5);
+}
+
+.stepTitle {
+  font-size: var(--text-base);
+  line-height: 1.65rem;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+}
+
+.stepNote {
+  margin-top: var(--space-1);
+  font-size: var(--text-sm);
+  line-height: 1.4rem;
+  font-style: italic;
+  color: hsl(var(--muted-foreground));
+}
+
+.prayerText {
+  white-space: pre-line;
+  border: var(--hairline);
+  border-radius: var(--radius);
+  padding: var(--space-4);
+  font-size: var(--text-sm);
+  line-height: var(--leading-body);
+}
+
+.controls {
+  display: flex;
+  gap: var(--space-2);
+}
+
+.nextBead {
+  height: 3rem;
+  flex: 1 1 0%;
+  font-size: var(--text-base);
+  line-height: 1.65rem;
+}
+
+.darkPanel {
+  border: var(--hairline);
+  border-radius: var(--radius);
+  padding: var(--space-4);
+}
+
+.darkTitle {
+  font-size: var(--text-sm);
+  line-height: 1.4rem;
+  font-weight: 600;
+}
+
+.darkLine {
+  margin-top: var(--space-1);
+  font-size: var(--text-sm);
+  line-height: var(--leading-body);
+  color: hsl(var(--foreground));
+}
+
+.darkButton {
+  margin-top: var(--space-3);
+  height: var(--tap);
+  width: 100%;
+}
+
+.antiphon {
+  display: grid;
+  gap: var(--space-2);
+  font-size: var(--text-sm);
+  line-height: var(--leading-body);
+}
+
+.response {
+  font-weight: 600;
+}
+
+.collect {
+  margin-top: var(--space-2);
+}

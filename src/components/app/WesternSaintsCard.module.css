@@ -1,0 +1,74 @@
+.card {
+  scroll-margin-top: 6rem;
+  padding-block: var(--space-4);
+}
+
+@media (min-width: 40rem) {
+  .card {
+    padding-block: var(--space-5);
+  }
+}
+
+.summary {
+  cursor: pointer;
+  list-style: none;
+  border-radius: var(--radius);
+}
+
+.title {
+  font-size: var(--text-base);
+  line-height: 1.65rem;
+  font-weight: 600;
+}
+
+.lead {
+  margin-top: var(--space-1);
+  max-width: 42rem;
+  font-size: var(--text-sm);
+  line-height: var(--leading-body);
+  color: hsl(var(--foreground));
+}
+
+.list {
+  margin-top: var(--space-4);
+  border-block: 1px solid hsl(var(--border) / 0.6);
+}
+
+.list > * + * {
+  border-top: 1px solid hsl(var(--border) / 0.6);
+}
+
+.saint {
+  padding-block: var(--space-3);
+}
+
+.name {
+  font-size: var(--text-sm);
+  line-height: 1.4rem;
+  font-weight: 600;
+  color: hsl(var(--foreground));
+}
+
+.meta {
+  font-size: var(--text-xs);
+  line-height: 1.15rem;
+  color: hsl(var(--muted-foreground));
+}
+
+.line {
+  margin-top: var(--space-2);
+  font-size: var(--text-sm);
+  line-height: var(--leading-body);
+  color: hsl(var(--foreground));
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-top: var(--space-3);
+}
+
+.patronButton {
+  border-color: hsl(var(--border) / 0.6);
+}

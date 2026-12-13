@@ -1,0 +1,109 @@
+.track {
+  position: relative;
+  height: 18rem;
+  width: 100%;
+  touch-action: none;
+  user-select: none;
+  overflow: hidden;
+  border: var(--hairline);
+  border-radius: var(--radius);
+  cursor: grab;
+}
+
+.track:active {
+  cursor: grabbing;
+}
+
+.track[data-locked],
+.track[data-locked]:active {
+  cursor: default;
+}
+
+/* The black wool cord, the same in every theme like the knots on it (Tailwind neutral-950). */
+.cord {
+  position: absolute;
+  inset-block: 0;
+  left: 50%;
+  width: 3px;
+  transform: translateX(-50%);
+  border-radius: 9999px;
+  background-color: #0a0a0a;
+}
+
+.line {
+  position: absolute;
+  inset-inline: var(--space-5);
+  top: 50%;
+  height: 1px;
+  background-color: hsl(var(--brass) / 0.6);
+}
+
+.knots {
+  position: absolute;
+  inset: 0;
+}
+
+.knot {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+}
+
+.hint {
+  pointer-events: none;
+  position: absolute;
+  inset-inline: 0;
+  bottom: var(--space-2);
+  text-align: center;
+  font-size: var(--text-sm);
+  line-height: 1.4rem;
+  color: hsl(var(--muted-foreground));
+}
+
+.hold {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-2);
+  text-align: center;
+}
+
+.holdButton {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 5rem;
+  height: 5rem;
+  touch-action: none;
+  user-select: none;
+  border-radius: 9999px;
+}
+
+/* Turned so the ring fills from twelve o'clock. */
+.holdRing {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+
+/* Empties quickly on release; while held it fills over HOLD_MS, set inline. */
+.holdFill {
+  transition: stroke-dashoffset 200ms ease-out;
+}
+
+.holdFill[data-holding] {
+  transition-timing-function: linear;
+}
+
+.cross {
+  width: 2rem;
+  height: 2rem;
+  color: hsl(var(--brass));
+}
+
+.holdHint {
+  font-size: var(--text-sm);
+  line-height: 1.4rem;
+  color: hsl(var(--muted-foreground));
+}

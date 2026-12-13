@@ -1,0 +1,83 @@
+.ring {
+  position: relative;
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  border-radius: 9999px;
+  transition: transform 150ms var(--ease);
+}
+
+.ring:active {
+  transform: scale(0.95);
+}
+
+.ringLarge {
+  width: 68px;
+  height: 68px;
+  background-color: hsl(var(--primary));
+  color: hsl(var(--primary-foreground));
+}
+
+.ringSmall {
+  width: 52px;
+  height: 52px;
+  color: hsl(var(--foreground));
+}
+
+/* Turned so the ring fills from twelve o'clock. */
+.dial {
+  position: absolute;
+  inset: 0;
+  transform: rotate(-90deg);
+}
+
+/* No recording to measure: a short arc turns slowly instead. */
+.dialTurning {
+  animation: turn 3s linear infinite;
+}
+
+@keyframes turn {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.trackLarge {
+  stroke: transparent;
+}
+
+.trackSmall {
+  stroke: hsl(var(--border));
+}
+
+.progress {
+  transition: stroke-dashoffset 150ms var(--ease);
+}
+
+.progressLarge {
+  stroke: currentColor;
+  opacity: 0.7;
+}
+
+.progressSmall {
+  stroke: hsl(var(--accent));
+}
+
+.iconLarge {
+  width: 1.75rem;
+  height: 1.75rem;
+}
+
+.iconSmall {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+/* The play triangle sits a little right of centre so it looks centred. */
+.playLarge {
+  margin-left: var(--space-1);
+}
+
+.playSmall {
+  margin-left: 2px;
+}

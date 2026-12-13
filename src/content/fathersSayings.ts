@@ -122,7 +122,6 @@ export const SAYINGS: Saying[] = [
   { who: "The old men", text: "Let no monk do anything whatsoever without first of all trying his heart to see that what he is about to do will be done for God's sake." },
 ];
 
-/** The saying for a given day; the list repeats in order, a new saying each day. */
 /** A different saying after each prayer of the day, and never the one already on Today. */
 export function sayingAfterPrayer(day: Date, time: "morning" | "evening" | "night"): Saying {
   const offset = { morning: 37, evening: 59, night: 83 }[time];
@@ -130,6 +129,7 @@ export function sayingAfterPrayer(day: Date, time: "morning" | "evening" | "nigh
   return SAYINGS[(today + offset) % SAYINGS.length];
 }
 
+/** The saying for a given day; the list repeats in order, a new saying each day. */
 export function sayingForDay(day: Date): Saying {
   // Count calendar days in UTC so daylight-saving changes never repeat or skip a day.
   const dayOfYear = Math.round((Date.UTC(day.getFullYear(), day.getMonth(), day.getDate()) - Date.UTC(day.getFullYear(), 0, 0)) / 86_400_000);

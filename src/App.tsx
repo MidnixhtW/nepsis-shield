@@ -2,7 +2,6 @@ import { lazy, Suspense } from "react";
 import { ChunkBoundary } from "@/components/app/ChunkBoundary";
 import { OfflineDaysKeeper } from "@/components/app/OfflineDaysKeeper";
 import { Toaster } from "@/components/ui/sonner";
-import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route } from "react-router";
 import { Analytics, type BeforeSendEvent } from "@vercel/analytics/react";
@@ -19,6 +18,7 @@ import { IsonSync } from "@/components/app/IsonSync";
 import { RouteMetaSync } from "@/components/app/RouteMetaSync";
 
 import { isPhilokaliaUnlocked } from "@/lib/philokaliaUnlock";
+import { RouteShell } from "@/components/app/RouteShell";
 
 // Pages other than Today load on demand, keeping the first download small.
 // The landing page and the app are separate chunks, so a first visit downloads only what it shows.
@@ -82,49 +82,47 @@ const App = () => (
   <QueryClientProvider client={queryClient}>
     <ThemeProvider>
       <AccessibilityPreferences />
-      <TooltipProvider>
-        <AudioProvider>
-          <OfflineDaysKeeper />
-          <Toaster />
-          {countVisits ? <Analytics mode="production" beforeSend={pathOnly} /> : null}
-          <BrowserRouter>
-            <ConnectionStatusBanner />
-            <ScrollToTop />
-            <RouteMetaSync />
-            <ReminderTapRouter />
-            <WidgetRouteRouter />
-            <ParishLinkReceiver />
-            <IsonSync />
-            <ChunkBoundary>
-            <Suspense fallback={<div className="boot-shell" role="status" aria-label="Loading" />}>
-            <Routes>
-              <Route path="/" element={<Home />} />
-              <Route path="/privacy" element={<Privacy />} />
+      <AudioProvider>
+        <OfflineDaysKeeper />
+        <Toaster />
+        {countVisits ? <Analytics mode="production" beforeSend={pathOnly} /> : null}
+        <BrowserRouter>
+          <ConnectionStatusBanner />
+          <ScrollToTop />
+          <RouteMetaSync />
+          <ReminderTapRouter />
+          <WidgetRouteRouter />
+          <ParishLinkReceiver />
+          <IsonSync />
+          <ChunkBoundary>
+          <Suspense fallback={<div className="boot-shell" role="status" aria-label="Loading" />}>
+          <Routes>
+            <Route path="/" element={<Home />} />
+            <Route path="/privacy" element={<Privacy />} />
 
-              <Route path="/about" element={<About />} />
-              <Route path="/privacy-policy" element={<Legal doc="privacy" />} />
-              <Route path="/terms" element={<Legal doc="terms" />} />
-              <Route path="/cookies" element={<Legal doc="cookies" />} />
-              <Route path="/download" element={<Download />} />
-              <Route path="/field-manual" element={<FieldManual />} />
-              <Route path="/release-notes" element={<ReleaseNotes />} />
-              <Route path="/settings" element={<Settings />} />
-              <Route path="/saints" element={<Saints />} />
-              <Route path="/saints/:slug" element={<ChurchGuide />} />
-              <Route path="/feasts" element={<ChurchGuide />} />
-              <Route path="/feasts/:slug" element={<ChurchGuide />} />
-              <Route path="/fasts/:slug" element={<ChurchGuide />} />
-              <Route path="/saint-prayers" element={<ChurchGuide />} />
-              <Route path="/philokalia" element={<PhilokaliaRoute />} />
-              <Route path="/:section" element={<Index />} />
-              {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
-              <Route path="*" element={<NotFound />} />
-            </Routes>
-            </Suspense>
-            </ChunkBoundary>
-          </BrowserRouter>
-        </AudioProvider>
-      </TooltipProvider>
+            <Route path="/about" element={<About />} />
+            <Route path="/privacy-policy" element={<Legal doc="privacy" />} />
+            <Route path="/terms" element={<Legal doc="terms" />} />
+            <Route path="/cookies" element={<Legal doc="cookies" />} />
+            <Route path="/download" element={<Download />} />
+            <Route path="/field-manual" element={<RouteShell section="today"><FieldManual /></RouteShell>} />
+            <Route path="/release-notes" element={<ReleaseNotes />} />
+            <Route path="/settings" element={<RouteShell section="me"><Settings /></RouteShell>} />
+            <Route path="/saints" element={<RouteShell section="learn"><Saints /></RouteShell>} />
+            <Route path="/saints/:slug" element={<ChurchGuide />} />
+            <Route path="/feasts" element={<ChurchGuide />} />
+            <Route path="/feasts/:slug" element={<ChurchGuide />} />
+            <Route path="/fasts/:slug" element={<ChurchGuide />} />
+            <Route path="/saint-prayers" element={<ChurchGuide />} />
+            <Route path="/philokalia" element={<PhilokaliaRoute />} />
+            <Route path="/:section" element={<Index />} />
+            {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
+            <Route path="*" element={<NotFound />} />
+          </Routes>
+          </Suspense>
+          </ChunkBoundary>
+        </BrowserRouter>
+      </AudioProvider>
     </ThemeProvider>
   </QueryClientProvider>
 );

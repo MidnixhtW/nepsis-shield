@@ -1,0 +1,145 @@
+.stack {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.card {
+  padding-block: var(--space-5);
+}
+
+.title {
+  font-size: var(--text-lg);
+  line-height: 1.75rem;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+}
+
+.subtitle {
+  font-size: var(--text-base);
+  line-height: 1.65rem;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+}
+
+.note,
+.footnote {
+  margin-top: var(--space-1);
+  font-size: var(--text-sm);
+  line-height: 1.4rem;
+  color: hsl(var(--muted-foreground));
+}
+
+.footnote {
+  margin-top: var(--space-3);
+}
+
+.plans {
+  margin-top: var(--space-4);
+  border-block: var(--hairline);
+}
+
+.plans > * + * {
+  border-top: var(--hairline);
+}
+
+.plan {
+  padding-block: var(--space-4);
+}
+
+.planBody {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.planHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.planTitle {
+  font-size: var(--text-sm);
+  line-height: 1.4rem;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+}
+
+.done {
+  color: hsl(var(--success));
+}
+
+.planDescription {
+  margin-top: var(--space-1);
+  font-size: var(--text-sm);
+  line-height: var(--leading-body);
+  color: hsl(var(--foreground));
+}
+
+.planToday {
+  margin-top: var(--space-2);
+  font-size: var(--text-sm);
+  line-height: 1.4rem;
+  font-weight: 600;
+}
+
+.planActions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: var(--space-2);
+}
+
+.open {
+  height: var(--tap);
+}
+
+.markDone {
+  display: flex;
+  min-height: var(--tap);
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--text-sm);
+  line-height: 1.4rem;
+  color: hsl(var(--muted-foreground));
+}
+
+.startRow {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin-top: var(--space-4);
+}
+
+@media (min-width: 40rem) {
+  .startRow {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+}
+
+.startStatus {
+  font-size: var(--text-sm);
+  line-height: 1.4rem;
+}
+
+.startDate {
+  font-weight: 600;
+}
+
+.notStarted {
+  color: hsl(var(--muted-foreground));
+}
+
+.startActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.reset {
+  border-color: hsl(var(--border));
+}

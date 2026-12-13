@@ -1,0 +1,23 @@
+.pair {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.hub {
+  display: grid;
+  min-width: 0;
+  gap: var(--space-5);
+}
+
+.practice {
+  display: grid;
+  min-width: 0;
+  gap: var(--space-4);
+}
+
+@media (min-width: 40rem) {
+  .pair,
+  .practice {
+    gap: var(--space-5);
+  }
+}

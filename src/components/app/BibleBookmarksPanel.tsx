@@ -1,10 +1,9 @@
-import { Star } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
-import { Separator } from "@/components/ui/separator";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import type { BookmarkItem, BookmarkSort } from "@/lib/bible/reader";
+import css from "./BibleBookmarksPanel.module.css";
 
 // The Bible reader's Bookmarks tab: search, sort, open and remove saved chapters.
 export function BibleBookmarksPanel({
@@ -27,49 +26,42 @@ export function BibleBookmarksPanel({
   onRemove: (bookmark: BookmarkItem) => void;
 }) {
   return (
-    <Card className="py-5">
-      <div className="flex items-start justify-between gap-4">
-        <div>
-          <h3 className="text-base font-semibold tracking-tight">Bookmarks</h3>
-          <p className="mt-1 text-sm text-muted-foreground">
-            {saveEnabled ? "Saved on this device." : "Saving is off (in-session only)."}
-          </p>
-        </div>
-        <Star className="h-5 w-5 text-muted-foreground" />
-      </div>
+    <Card className={css.panel}>
+      <h3 className={css.title}>Bookmarks</h3>
+      <p className={css.note}>
+        {saveEnabled ? "Saved on this device." : "Saving is off, so these last until you close the app."}
+      </p>
 
-      <Separator className="my-4" />
-
-      <div className="grid gap-3 sm:grid-cols-2 sm:items-end">
-        <div className="grid gap-2">
-          <p className="text-sm font-medium text-foreground">Search</p>
+      <div className={css.controls}>
+        <div className={css.field}>
+          <p className={css.fieldLabel}>Search</p>
           <Input
             aria-label="Search Bible bookmarks"
             value={query}
             onChange={(e) => onQueryChange(e.target.value)}
-            placeholder="Filter bookmarks (e.g., John, Psalm, Tobit)"
-            className="h-11 rounded-lg"
+            placeholder="John, Psalm, Tobit"
+            className={css.search}
           />
         </div>
 
-        <div className="grid gap-2">
-          <p className="text-sm font-medium text-foreground">Sort</p>
+        <div className={css.field}>
+          <p className={css.fieldLabel}>Sort</p>
           <ToggleGroup
             type="single"
             aria-label="Bible bookmark sort order"
             value={sort}
             onValueChange={(v) => v && onSortChange(v as BookmarkSort)}
-            className="justify-start gap-2"
+            className={css.sortGroup}
           >
             <ToggleGroupItem
               value="recent"
-              className="h-11 rounded-lg border border-border/60 px-3 text-xs font-semibold data-[state=on]:border-foreground data-[state=on]:bg-hover"
+              className={css.sortItem}
             >
               Recent
             </ToggleGroupItem>
             <ToggleGroupItem
               value="alpha"
-              className="h-11 rounded-lg border border-border/60 px-3 text-xs font-semibold data-[state=on]:border-foreground data-[state=on]:bg-hover"
+              className={css.sortItem}
             >
               A to Z
             </ToggleGroupItem>
@@ -77,46 +69,37 @@ export function BibleBookmarksPanel({
         </div>
       </div>
 
-      <Separator className="my-4" />
-
       {bookmarks.length ? (
-        <div className="grid gap-2">
+        <ul className={css.list}>
           {bookmarks.map((b) => (
-            <div
+            <li
               key={`${b.base}:${b.ref}:${b.createdAt}`}
-              className="flex flex-col justify-between gap-2 rounded-lg border border-border/60 bg-muted/20 p-4 sm:flex-row sm:items-center"
+              className={css.row}
             >
               <div>
-                <p className="text-sm font-semibold">{b.ref}</p>
-                <p className="mt-1 text-sm text-muted-foreground">
+                <p className={css.rowRef}>{b.ref}</p>
+                <p className={css.rowMeta}>
                   {b.base.toUpperCase()}, saved {new Date(b.createdAt).toLocaleDateString()}
                 </p>
               </div>
-              <div className="flex gap-2">
-                <Button
-                  variant="outline"
-                  aria-label={`Open bookmark ${b.ref}`}
-                  className="border-border/60"
-                  onClick={() => onOpen(b)}
-                >
+              <div className={css.rowActions}>
+                <Button variant="outline" aria-label={`Open bookmark ${b.ref}`} onClick={() => onOpen(b)}>
                   Open
                 </Button>
                 <Button
                   variant="ghost"
                   aria-label={`Remove bookmark ${b.ref}`}
-                  className="text-muted-foreground hover:text-foreground"
+                  className={css.remove}
                   onClick={() => onRemove(b)}
                 >
                   Remove
                 </Button>
               </div>
-            </div>
+            </li>
           ))}
-        </div>
+        </ul>
       ) : (
-        <p className="text-sm text-muted-foreground">
-          No bookmarks yet. Bookmark a chapter from Browse.
-        </p>
+        <p className={css.empty}>No bookmarks yet. Bookmark a chapter from Browse.</p>
       )}
     </Card>
   );

@@ -1,0 +1,24 @@
+.lamp {
+  display: grid;
+  height: var(--tap);
+  width: var(--tap);
+  flex-shrink: 0;
+  place-items: center;
+  border-radius: 9999px;
+}
+
+.unlit {
+  color: hsl(var(--muted-foreground));
+}
+
+@media (hover: hover) {
+  .unlit:hover {
+    background-color: hsl(var(--hover));
+    color: hsl(var(--foreground));
+  }
+}
+
+.icon {
+  width: 1.5rem;
+  height: 1.5rem;
+}

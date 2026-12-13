@@ -1,12 +1,9 @@
 import { useEffect, useMemo, useState } from "react";
 import { format } from "date-fns";
-import { ExternalLink, KeyRound, ShieldAlert } from "lucide-react";
-import { Badge } from "@/components/ui/badge";
+import { ExternalLink } from "@/components/icons";
 import { Card } from "@/components/ui/card";
-import { Separator } from "@/components/ui/separator";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Button } from "@/components/ui/button";
-
 import { Input } from "@/components/ui/input";
 import { Switch } from "@/components/ui/switch";
 import { Textarea } from "@/components/ui/textarea";
@@ -29,23 +26,25 @@ import { decryptJson, decryptString, encryptJson } from "@/lib/cryptoVault";
 import { isStrongPassphrase, strongPassphraseMessage } from "@/lib/passphraseStrength";
 import { toast } from "sonner";
 import { PassphraseMeter } from "@/components/app/PassphraseMeter";
+import { cn } from "@/lib/utils";
+import css from "./ConfessionPrep.module.css";
 
 type MapBool = Record<string, boolean>;
 type StoredPrep = { enc: 1; blob: EncryptedBlob };
 type ConfessionPrepPayload = { v: 1; checks: MapBool; note: string };
 
 const PROMPTS: Array<{ id: string; label: string }> = [
-  { id: "pride", label: "Pride / vanity / self-justification" },
-  { id: "anger", label: "Anger / harsh words / impatience" },
-  { id: "resent", label: "Resentment / keeping a record of wrongs" },
-  { id: "envy", label: "Envy / comparison" },
+  { id: "pride", label: "Pride, vanity, self-justification" },
+  { id: "anger", label: "Anger, harsh words, impatience" },
+  { id: "resent", label: "Resentment, keeping a record of wrongs" },
+  { id: "envy", label: "Envy, comparison" },
   { id: "impurity", label: "Impurity in thought or action" },
-  { id: "dishonesty", label: "Dishonesty / deceit / cutting corners" },
-  { id: "gossip", label: "Gossip / slander" },
-  { id: "negligence", label: "Negligence in prayer / inattentiveness" },
-  { id: "greed", label: "Greed / withholding mercy" },
-  { id: "gluttony", label: "Gluttony / intemperance" },
-  { id: "sloth", label: "Sloth / laziness in good" },
+  { id: "dishonesty", label: "Dishonesty, deceit, cutting corners" },
+  { id: "gossip", label: "Gossip, slander" },
+  { id: "negligence", label: "Negligence in prayer, inattention" },
+  { id: "greed", label: "Greed, withholding mercy" },
+  { id: "gluttony", label: "Gluttony, intemperance" },
+  { id: "sloth", label: "Sloth, laziness in doing good" },
 ];
 
 function weekKey() {
@@ -184,9 +183,9 @@ export function ConfessionPrep() {
       setLegacyPlaintextNote(null);
       setLegacyPlaintextChecks(null);
       setLocked(false);
-      toast.success("Legacy plaintext confession prep encrypted.");
+      toast.success("Older notes encrypted.");
     } catch {
-      toast.error("Couldn't migrate legacy confession prep.");
+      toast.error("Couldn't encrypt the older notes.");
     }
   }
 
@@ -240,36 +239,25 @@ export function ConfessionPrep() {
   const doneCount = PROMPTS.filter((p) => checks[p.id]).length;
   const isSavedLocked = saveEnabled && locked;
   const saveStatus = !saveEnabled ? "Not saved" : locked ? "Locked" : "Encrypted";
-  const saveStatusClass = !saveEnabled
-    ? "text-muted-foreground"
-    : locked
-      ? "text-accent"
-      : "text-success";
+  const saveStatusClass = !saveEnabled ? css.statusOff : locked ? css.statusLocked : css.statusSaved;
 
   return (
-    <Card className="py-5">
-      <div className="flex items-start justify-between gap-3">
+    <Card className={css.card}>
+      <div className={css.header}>
         <div>
-          <h3 className="text-base font-semibold tracking-tight">Confession preparation</h3>
-          <p className="mt-1 text-sm text-muted-foreground">A quiet weekly check + private notes.</p>
+          <h3 className={css.title}>Confession preparation</h3>
+          <p className={css.lead}>A short examination each week, with private notes.</p>
         </div>
-        <div className="flex shrink-0 items-center gap-2">
-          <Badge variant="secondary" className={`text-xs font-medium ${saveStatusClass}`}>
-            {saveStatus}
-          </Badge>
-          <KeyRound className="h-5 w-5 text-muted-foreground" />
-        </div>
+        <p className={cn(css.status, saveStatusClass)}>{saveStatus}</p>
       </div>
 
-      <Separator className="my-4" />
-
-      <div className="grid gap-2">
+      <div className={css.prompts}>
         {PROMPTS.map((p) => (
           <label
             key={p.id}
-            className="flex items-center justify-between gap-3 rounded-lg border border-border/60 bg-muted/20 px-4 py-3"
+            className={css.prompt}
           >
-            <span className="text-sm">{p.label}</span>
+            <span className={css.promptLabel}>{p.label}</span>
             <Checkbox
               checked={!!checks[p.id]}
               disabled={isSavedLocked}
@@ -277,21 +265,21 @@ export function ConfessionPrep() {
             />
           </label>
         ))}
-        <p className="text-sm text-muted-foreground">
-          {doneCount}/{PROMPTS.length} marked. This is only for your preparation.
+        <p className={css.hint}>
+          {doneCount} of {PROMPTS.length} marked. This is only for your preparation.
         </p>
       </div>
 
-      <div className="mt-4">
-        <p className="text-sm font-medium text-foreground">Notes (private)</p>
+      <div className={css.notes}>
+        <p className={css.fieldLabel}>Notes (private)</p>
         <Textarea
           value={note}
           onChange={(e) => setNote(e.target.value)}
-          placeholder="Keep notes short and concrete (names/details aren't required)."
-          className="mt-2 min-h-28 rounded-lg"
+          placeholder="Short and concrete. Names are not needed."
+          className={css.noteField}
           disabled={isSavedLocked}
         />
-        <p className="mt-2 text-sm text-muted-foreground">
+        <p className={css.hint}>
           {!saveEnabled
             ? "Not saved (clears on refresh)."
             : locked
@@ -300,11 +288,10 @@ export function ConfessionPrep() {
         </p>
       </div>
 
-      <div className="mt-4 flex flex-wrap gap-2">
+      <div className={css.actions}>
         <Button
           type="button"
           variant="outline"
-          className="border-border/60"
           onClick={() => {
             setChecks({});
             setNote("");
@@ -316,7 +303,7 @@ export function ConfessionPrep() {
         <Button
           type="button"
           variant="ghost"
-          className="text-muted-foreground hover:text-foreground"
+          className={css.quiet}
           onClick={() => {
             cleanupStoredByPrefix("confess:", 0);
             setChecks({});
@@ -331,52 +318,49 @@ export function ConfessionPrep() {
         </Button>
       </div>
 
-      <Accordion type="single" collapsible className="mt-4 w-full">
-        <AccordionItem value="privacy" className="border-none">
-          <AccordionTrigger className="rounded-lg border border-border/60 bg-muted/20 px-4 text-left hover:no-underline">
-            <span className="inline-flex items-center gap-2">
-              <ShieldAlert className="h-4 w-4 text-muted-foreground" /> Privacy & saving
-            </span>
-          </AccordionTrigger>
-          <AccordionContent className="pt-3">
-            <div className="grid gap-3 rounded-lg border border-border/60 bg-background p-4">
-              <div className="flex items-center justify-between gap-3">
+      <Accordion type="single" collapsible className={css.more}>
+        <AccordionItem value="privacy">
+          <AccordionTrigger className={css.trigger}>Privacy and saving</AccordionTrigger>
+          <AccordionContent>
+            <div className={css.privacy}>
+              <div className={css.switchRow}>
                 <div>
-                  <p className="text-sm font-medium">Save on this device (encrypted)</p>
-                  <p className="text-sm text-muted-foreground">
+                  <p className={css.switchLabel}>Save on this device (encrypted)</p>
+                  <p className={css.muted}>
                     Off by default. Checklist selections and notes are encrypted together when enabled.
                   </p>
                 </div>
-                <Switch checked={saveEnabled} onCheckedChange={setSaveEnabled} />
+                <Switch aria-label="Save confession preparation encrypted on this device" checked={saveEnabled} onCheckedChange={setSaveEnabled} />
               </div>
               {saveEnabled ? (
-                <div className="grid gap-2">
+                <div className={css.passphrase}>
                   {legacyPlaintextNote !== null && legacyPlaintextChecks !== null ? (
-                    <div className="rounded-lg border border-destructive/30 bg-destructive/10 p-3 text-xs leading-relaxed text-destructive">
-                      Legacy plaintext confession prep was found. It will stay hidden until you enter a strong passphrase and encrypt it.
-                    </div>
+                    <p className={css.warning}>
+                      Notes from an older version of the app were found unencrypted. They stay hidden until you enter a strong passphrase and encrypt them.
+                    </p>
                   ) : null}
-                  <p className="text-sm font-medium text-foreground">Passphrase (session-only)</p>
-                  <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
+                  <p className={css.fieldLabel}>Passphrase, kept only while the app is open</p>
+                  <div className={css.passRow}>
                     <Input
                       type="password"
                       value={pass}
                       onChange={(e) => setPass(e.target.value)}
+                      aria-label="Confession preparation passphrase"
                       placeholder="Enter a strong passphrase"
-                      className="h-11 rounded-lg"
+                      className={css.passControl}
                     />
                     <Button
                       type="button"
-                      className="h-11"
+                      className={css.passControl}
                       onClick={unlock}
                       disabled={!pass}
                     >
-                      {legacyPlaintextNote !== null ? "Encrypt legacy prep" : "Unlock"}
+                      {legacyPlaintextNote !== null ? "Encrypt older notes" : "Unlock"}
                     </Button>
                   </div>
                   <PassphraseMeter passphrase={pass} />
-                  <p className="text-sm text-muted-foreground">
-                    Use a strong 12+ character passphrase. Short or common passphrases are vulnerable if someone gets your device storage or an export.
+                  <p className={css.muted}>
+                    Use at least 12 characters. A short or common passphrase can be guessed by anyone who gets this phone's storage or a backup.
                   </p>
                 </div>
               ) : null}
@@ -384,28 +368,26 @@ export function ConfessionPrep() {
           </AccordionContent>
         </AccordionItem>
 
-        <AccordionItem value="links" className="mt-3 border-none">
-          <AccordionTrigger className="rounded-lg border border-border/60 bg-muted/20 px-4 text-left hover:no-underline">
-            Helpful OCA resources
-          </AccordionTrigger>
-          <AccordionContent className="pt-3">
-            <div className="grid gap-2 sm:grid-cols-2">
-              <Button asChild variant="outline" className="btn-wrap border-border/60">
+        <AccordionItem value="links" className={css.lastItem}>
+          <AccordionTrigger className={css.trigger}>From the OCA</AccordionTrigger>
+          <AccordionContent>
+            <div className={css.links}>
+              <Button asChild variant="outline" className="btn-wrap">
                 <a
                   href="https://www.oca.org/questions/sacramentconfession/confessing-in-the-presence-of-a-priest"
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  Confessing in the Presence of a Priest (Q&A) <ExternalLink className="ml-2 h-4 w-4" />
+                  Confessing in the presence of a priest <ExternalLink aria-hidden />
                 </a>
               </Button>
-              <Button asChild variant="outline" className="btn-wrap border-border/60">
+              <Button asChild variant="outline" className="btn-wrap">
                 <a
                   href="https://www.oca.org/questions/sevensacraments/questions-on-the-sacraments"
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  Questions on the Sacraments (Q&A) <ExternalLink className="ml-2 h-4 w-4" />
+                  Questions on the sacraments <ExternalLink aria-hidden />
                 </a>
               </Button>
             </div>

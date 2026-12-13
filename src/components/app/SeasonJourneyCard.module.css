@@ -1,0 +1,300 @@
+.remindersOn {
+  display: inline-flex;
+  align-items: center;
+  font-size: var(--text-sm);
+  line-height: 1.4rem;
+  color: hsl(var(--muted-foreground));
+}
+
+.together {
+  margin-top: var(--space-4);
+}
+
+.togetherRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.togetherLine {
+  min-width: 0;
+  flex: 1 1 0%;
+  font-size: var(--text-sm);
+  line-height: 1.4rem;
+}
+
+/* A link-style button that still keeps a full tap height. */
+.inlineAction {
+  height: auto;
+  min-height: var(--tap);
+  padding-inline: 0;
+}
+
+.parishForm {
+  margin-top: var(--space-2);
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.parishInput {
+  min-width: 0;
+  flex: 1 1 0%;
+}
+
+.card {
+  padding-block: var(--space-5);
+}
+
+@media (min-width: 40rem) {
+  .cardRoomy {
+    padding-block: var(--space-6);
+  }
+}
+
+.title {
+  font-size: var(--text-xl);
+  line-height: var(--leading-snug);
+}
+
+.titleStrong {
+  font-weight: 600;
+  letter-spacing: -0.025em;
+}
+
+.meta {
+  margin-top: var(--space-1);
+  font-size: var(--text-sm);
+  line-height: 1.4rem;
+  color: hsl(var(--muted-foreground));
+}
+
+.endNote {
+  margin-top: var(--space-3);
+  font-size: var(--text-sm);
+  line-height: 1.4rem;
+  color: hsl(var(--muted-foreground));
+}
+
+.dayBody {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.text {
+  font-size: var(--text-sm);
+  line-height: var(--leading-body);
+  color: hsl(var(--foreground));
+}
+
+.prayer {
+  border-left: 2px solid hsl(var(--border));
+  padding-left: var(--space-4);
+}
+
+.prayerText {
+  font-size: 1.05rem;
+  color: hsl(var(--foreground) / 0.95);
+}
+
+.accentLabel {
+  font-size: var(--text-xs);
+  line-height: 1.15rem;
+  font-weight: 600;
+  color: hsl(var(--accent));
+}
+
+.prayerSource {
+  margin-top: var(--space-2);
+}
+
+.practice {
+  margin-top: var(--space-1);
+  font-size: var(--text-sm);
+  line-height: var(--leading-body);
+  color: hsl(var(--foreground) / 0.9);
+}
+
+.link {
+  font-size: var(--text-sm);
+  line-height: 1.4rem;
+  font-weight: 600;
+  color: hsl(var(--foreground));
+  text-decoration: underline;
+  text-decoration-color: hsl(var(--border));
+  text-underline-offset: 3px;
+}
+
+@media (hover: hover) {
+  .link:hover {
+    text-decoration-color: hsl(var(--foreground));
+  }
+}
+
+.dayLink {
+  display: inline-flex;
+  width: fit-content;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.toggle {
+  display: inline-flex;
+  min-height: var(--tap);
+  align-items: center;
+  gap: var(--space-1);
+  border-radius: var(--radius);
+}
+
+.tapLink {
+  display: inline-flex;
+  min-height: var(--tap);
+  align-items: center;
+}
+
+.chevron {
+  width: 1rem;
+  height: 1rem;
+  transition: transform var(--fast) var(--ease);
+}
+
+.chevronOpen {
+  transform: rotate(180deg);
+}
+
+.list {
+  margin-top: var(--space-3);
+  display: grid;
+  max-height: 28rem;
+  gap: var(--space-1);
+  overflow-y: auto;
+  padding-right: var(--space-1);
+}
+
+.listDay {
+  display: flex;
+  min-height: var(--tap);
+  width: 100%;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius);
+  text-align: left;
+  font-size: var(--text-sm);
+  line-height: 1.4rem;
+  color: hsl(var(--muted-foreground));
+}
+
+@media (hover: hover) {
+  .listDay:hover {
+    background: hsl(var(--muted) / 0.5);
+  }
+}
+
+.listDayToday {
+  background: hsl(var(--hover));
+  color: hsl(var(--foreground));
+}
+
+.listDate {
+  width: 4rem;
+  flex-shrink: 0;
+  font-size: var(--text-xs);
+  line-height: 1.15rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.listTitle {
+  min-width: 0;
+  flex: 1 1 0%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+
+.listChevron {
+  flex-shrink: 0;
+}
+
+.listBody {
+  padding: var(--space-2) var(--space-3) var(--space-3);
+}
+
+.section {
+  padding-block: var(--space-6);
+}
+
+.body {
+  margin-top: var(--space-4);
+}
+
+.openBody {
+  margin-top: var(--space-2);
+}
+
+
+.fastingNote {
+  margin-top: var(--space-4);
+  font-size: var(--text-sm);
+  line-height: var(--leading-body);
+  color: hsl(var(--foreground));
+}
+
+.seeAll {
+  margin-top: var(--space-4);
+}
+
+.about {
+  margin-top: var(--space-1);
+}
+
+.shareRow {
+  margin-top: var(--space-4);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  border-top: var(--hairline);
+  padding-top: var(--space-4);
+}
+
+.summary {
+  margin-top: var(--space-2);
+  font-size: var(--text-sm);
+  line-height: var(--leading-body);
+  color: hsl(var(--foreground));
+}
+
+.upcomingRow {
+  margin-top: var(--space-3);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.upcomingActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.preview {
+  margin-top: var(--space-4);
+  display: grid;
+  gap: var(--space-4);
+}
+
+.firstDayTitle {
+  font-size: var(--text-lg);
+  line-height: 1.75rem;
+  font-weight: 600;
+}
+
+.firstDayBody {
+  margin-top: var(--space-3);
+}

@@ -1,0 +1,60 @@
+.wreath {
+  height: 5rem;
+  width: auto;
+}
+
+.card {
+  padding-block: var(--space-5);
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.heading {
+  min-width: 0;
+}
+
+.theme {
+  font-size: var(--text-lg);
+  line-height: 1.75rem;
+}
+
+.meta {
+  font-size: var(--text-sm);
+  line-height: 1.4rem;
+  color: hsl(var(--muted-foreground));
+}
+
+.week {
+  font-variant-numeric: tabular-nums;
+}
+
+.instruction {
+  margin-top: var(--space-1);
+}
+
+.collect {
+  margin-top: var(--space-5);
+}
+
+.collectTitle {
+  font-size: var(--text-sm);
+  line-height: 1.4rem;
+  font-weight: 600;
+}
+
+.collectText {
+  margin-top: var(--space-2);
+  font-size: var(--text-base);
+  line-height: var(--leading-body);
+}
+
+.note {
+  margin-top: var(--space-3);
+  font-size: var(--text-sm);
+  line-height: var(--leading-body);
+  color: hsl(var(--foreground));
+}

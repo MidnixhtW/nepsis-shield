@@ -13,7 +13,7 @@ test("Today shows the date and the hour of prayer, in 24-hour time for service r
     localStorage.setItem("nepsis:responder-mode", JSON.stringify({ __wrapped: 1, v: "military", ts: Date.now() })),
   );
   await page.reload();
-  await expect(clock).toContainText("1530");
+  await expect(clock).toContainText("15:30");
 });
 
 test("the Help panel offers Psalm 90", async ({ page }) => {

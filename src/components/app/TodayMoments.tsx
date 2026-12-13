@@ -1,6 +1,7 @@
 import { useLayoutEffect, useRef, useState, type ReactNode } from "react";
-import { ChevronDown } from "lucide-react";
+import { ChevronDown } from "@/components/icons";
 import { cn } from "@/lib/utils";
+import css from "./TodayMoments.module.css";
 
 /** At most this many of the day's occasional cards show before the rest fold away. */
 const MAX_VISIBLE = 2;
@@ -36,9 +37,9 @@ export function TodayMoments({ moments }: { moments: TodayMoment[] }) {
   const foldedLabels = moments.filter((moment) => folded.includes(moment.id)).map((moment) => moment.label);
 
   return (
-    <div ref={container} className="contents">
+    <div ref={container} className={css.moments}>
       {moments.map((moment) => (
-        <div key={moment.id} data-moment={moment.id} className={folded.includes(moment.id) && !open ? "hidden" : "contents"}>
+        <div key={moment.id} data-moment={moment.id} className={folded.includes(moment.id) && !open ? css.slotFolded : css.slot}>
           {moment.node}
         </div>
       ))}
@@ -47,13 +48,13 @@ export function TodayMoments({ moments }: { moments: TodayMoment[] }) {
           type="button"
           aria-expanded={open}
           onClick={() => setOpen((value) => !value)}
-          className="flex w-full items-center justify-between gap-3 rounded-lg border border-border/60 bg-card/60 px-4 py-3 text-left text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          className={css.more}
         >
-          <span className="min-w-0">
-            <span className="font-semibold">{open ? "Show less" : "Also today"}</span>
-            {open ? null : <span className="text-muted-foreground">, {foldedLabels.join(", ")}</span>}
+          <span className={css.moreText}>
+            <span className={css.moreLabel}>{open ? "Show less" : "Also today"}</span>
+            {open ? null : <span className={css.moreList}>, {foldedLabels.join(", ")}</span>}
           </span>
-          <ChevronDown aria-hidden className={cn("h-4 w-4 shrink-0 transition-transform", open && "rotate-180")} />
+          <ChevronDown className={cn(css.chevron, open && css.chevronOpen)} />
         </button>
       ) : null}
     </div>

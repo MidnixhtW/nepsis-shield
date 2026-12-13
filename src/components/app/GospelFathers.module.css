@@ -1,0 +1,114 @@
+.section {
+  border-block: 1px solid hsl(var(--border) / 0.6);
+}
+
+.toggle {
+  display: flex;
+  min-height: 3.5rem;
+  width: 100%;
+  align-items: center;
+  gap: var(--space-3);
+  padding-block: var(--space-3);
+  text-align: left;
+}
+
+/* The row runs edge to edge, so the focus ring sits inside it. */
+.toggle:focus-visible {
+  outline-offset: -2px;
+}
+
+@media (hover: hover) {
+  .toggle:hover {
+    background: hsl(var(--hover));
+  }
+}
+
+.toggleText {
+  min-width: 0;
+  flex: 1 1 0%;
+}
+
+.toggleTitle {
+  display: block;
+  font-family: var(--font-heading);
+  font-weight: var(--heading-weight);
+  letter-spacing: var(--heading-tracking);
+  font-size: var(--text-base);
+  line-height: 1.65rem;
+}
+
+.toggleMeta {
+  display: block;
+  font-size: var(--text-sm);
+  line-height: 1.4rem;
+  color: hsl(var(--muted-foreground));
+}
+
+.chevron {
+  width: 1.25rem;
+  height: 1.25rem;
+  flex-shrink: 0;
+  color: hsl(var(--muted-foreground));
+  transition: transform var(--fast) var(--ease);
+}
+
+.chevronOpen {
+  transform: rotate(180deg);
+}
+
+.panel {
+  display: grid;
+  gap: var(--space-4);
+  border-top: 1px solid hsl(var(--border) / 0.6);
+  padding-block: var(--space-4);
+}
+
+.father {
+  font-size: var(--text-sm);
+  line-height: 1.4rem;
+  font-weight: 600;
+}
+
+.where {
+  font-weight: 400;
+  color: hsl(var(--muted-foreground));
+}
+
+.quote {
+  margin-top: var(--space-1);
+  font-size: var(--text-base);
+  line-height: var(--leading-body);
+  color: hsl(var(--foreground));
+}
+
+.source {
+  margin-top: var(--space-1);
+  font-size: var(--text-xs);
+  line-height: 1.15rem;
+  color: hsl(var(--muted-foreground));
+}
+
+.more {
+  min-height: var(--tap);
+  justify-self: start;
+  border-radius: var(--radius);
+  font-size: var(--text-sm);
+  line-height: 1.4rem;
+  font-weight: 600;
+  color: hsl(var(--foreground));
+  text-decoration: underline;
+  text-decoration-color: hsl(var(--border));
+  text-underline-offset: 3px;
+}
+
+@media (hover: hover) {
+  .more:hover {
+    text-decoration-color: hsl(var(--foreground));
+  }
+}
+
+.credit {
+  font-size: var(--text-sm);
+  line-height: 1.4rem;
+  color: hsl(var(--muted-foreground));
+}

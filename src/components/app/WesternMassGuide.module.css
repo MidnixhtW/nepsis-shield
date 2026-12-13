@@ -1,0 +1,63 @@
+.guide {
+  display: grid;
+  gap: var(--space-6);
+}
+
+.intro {
+  font-size: var(--text-base);
+  line-height: var(--leading-body);
+  color: hsl(var(--foreground) / 0.9);
+}
+
+.section {
+  padding-top: var(--space-5);
+}
+
+.sectionTitle {
+  font-size: var(--text-xl);
+  line-height: var(--leading-tight);
+}
+
+.parts {
+  display: grid;
+  gap: var(--space-5);
+  margin-top: var(--space-4);
+}
+
+.partTitle {
+  font-size: var(--text-base);
+  line-height: 1.65rem;
+  font-weight: 600;
+}
+
+.partBody {
+  margin-top: var(--space-1);
+  font-size: var(--text-base);
+  line-height: var(--leading-body);
+  color: hsl(var(--foreground) / 0.85);
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  width: fit-content;
+  min-height: var(--tap);
+  font-size: var(--text-sm);
+  line-height: 1.4rem;
+  color: hsl(var(--foreground));
+  text-decoration: underline;
+  text-decoration-color: hsl(var(--border));
+  text-underline-offset: 3px;
+}
+
+@media (hover: hover) {
+  .link:hover {
+    text-decoration-color: hsl(var(--foreground));
+  }
+}
+
+.linkIcon {
+  width: 1rem;
+  height: 1rem;
+}

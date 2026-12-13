@@ -1,16 +1,18 @@
 import type { ReactNode } from "react";
 import { Link } from "react-router";
-import { ArrowLeft } from "lucide-react";
+import { ArrowLeft } from "@/components/icons";
 import { Button } from "@/components/ui/button";
 import { LOOK_AROUND_STATE } from "@/lib/appEvents";
 import { CURRENT_VERSION } from "@/lib/releaseInfo";
 import { CONTACT_URL } from "@/lib/publicSite";
+import { cn } from "@/lib/utils";
+import css from "./About.module.css";
 
 function Section({ id, title, children }: { id: string; title: string; children: ReactNode }) {
   return (
-    <section aria-labelledby={id} className="pt-4">
-      <h2 id={id} className="text-2xl">{title}</h2>
-      <div className="scripture-text mt-4 grid gap-4 text-base text-foreground/90">{children}</div>
+    <section aria-labelledby={id} className={css.section}>
+      <h2 id={id} className={css.sectionTitle}>{title}</h2>
+      <div className={cn("scripture-text", css.sectionBody)}>{children}</div>
     </section>
   );
 }
@@ -18,11 +20,11 @@ function Section({ id, title, children }: { id: string; title: string; children:
 function Source({ name, href, children }: { name: string; href: string; children: ReactNode }) {
   return (
     <li>
-      <a href={href} target="_blank" rel="noopener noreferrer" className="font-semibold text-foreground underline underline-offset-4">
+      <a href={href} target="_blank" rel="noopener noreferrer" className={cn(css.link, css.sourceLink)}>
         {name}
         <span className="sr-only"> (opens in a new tab)</span>
       </a>
-      <span className="text-muted-foreground">. {children}</span>
+      <span className={css.quiet}>. {children}</span>
     </li>
   );
 }
@@ -31,18 +33,17 @@ function Source({ name, href, children }: { name: string; href: string; children
 // from sits folded at the end, for anyone who wants it.
 export default function About() {
   return (
-    <div className="min-h-dvh bg-background text-foreground">
-      <header className="mx-auto flex max-w-2xl items-center px-3 pt-[max(0.75rem,env(safe-area-inset-top))]">
-        <Button asChild variant="ghost" className="px-3">
+    <div className={css.page}>
+      <header className={css.header}>
+        <Button asChild variant="ghost" className={css.back}>
           <Link to="/today" state={LOOK_AROUND_STATE}>
-            <ArrowLeft aria-hidden className="h-4 w-4" /> Today
+            <ArrowLeft /> Today
           </Link>
         </Button>
       </header>
 
-      <main id="main-content" className="mx-auto grid max-w-2xl gap-12 px-5 pb-20 pt-8 sm:pt-12">
-        {/* The page's name alone; what the app is and what the word means open the first section. */}
-        <h1 className="pt-1 text-balance font-display text-3xl leading-[1.1]">About Nepsis Shield</h1>
+      <main id="main-content" className={css.main}>
+        <h1 className={css.title}>About Nepsis Shield</h1>
 
         <Section id="what-it-is" title="What it is">
           <p>
@@ -76,7 +77,7 @@ export default function About() {
             If you may harm yourself or someone else, call emergency services or a crisis line now (988 in the U.S.), or tell a
             trusted leader, chaplain or clinician.
           </p>
-          <p className="text-muted-foreground">
+          <p className={css.quiet}>
             Nepsis Shield is independent. It is not an official app of the Orthodox Church in America (OCA) and is not endorsed by or
             affiliated with it. &ldquo;Orthodox Church in America&rdquo; and &ldquo;OCA&rdquo; are trademarks of their owners and are
             named only to identify sources. Provided as is, without warranties.
@@ -86,48 +87,46 @@ export default function About() {
         <Section id="who-made-it" title="Who made it">
           <p>
             Made by Empathik, free, with no ads, purchases or accounts. For questions, corrections and privacy requests, write on{" "}
-            <a href={CONTACT_URL} target="_blank" rel="noopener noreferrer" className="font-semibold underline underline-offset-4">
+            <a href={CONTACT_URL} target="_blank" rel="noopener noreferrer" className={css.link}>
               the project&rsquo;s GitHub page<span className="sr-only"> (opens in a new tab)</span>
             </a>
             .
           </p>
-          <p className="flex flex-wrap gap-x-5 font-sans text-sm">
-            <Link to="/release-notes" className="inline-flex min-h-11 items-center underline underline-offset-4">What&rsquo;s new in {CURRENT_VERSION}</Link>
-            <Link to="/privacy-policy" className="inline-flex min-h-11 items-center underline underline-offset-4">Privacy Policy</Link>
-            <Link to="/terms" className="inline-flex min-h-11 items-center underline underline-offset-4">Terms of Use</Link>
-            <Link to="/cookies" className="inline-flex min-h-11 items-center underline underline-offset-4">Cookie Policy</Link>
-            <Link to="/download" className="inline-flex min-h-11 items-center underline underline-offset-4">Install</Link>
+          <p className={css.pageLinks}>
+            <Link to="/release-notes" className={css.pageLink}>What&rsquo;s new in {CURRENT_VERSION}</Link>
+            <Link to="/privacy-policy" className={css.pageLink}>Privacy Policy</Link>
+            <Link to="/terms" className={css.pageLink}>Terms of Use</Link>
+            <Link to="/cookies" className={css.pageLink}>Cookie Policy</Link>
+            <Link to="/download" className={css.pageLink}>Install</Link>
           </p>
         </Section>
 
         <Section id="how-it-is-made" title="How this app is made">
           <p>
-            Prayers, Scripture and titles are set in Alegreya, a book face with Greek and Cyrillic letters, so Greek and Church
-            Slavonic words appear in the same type as the English around them. Buttons, labels and settings are set in Atkinson
-            Hyperlegible Next, a face drawn for readers with low vision, which also helps in bright sun or when you are tired. Section
-            numbers and timers use the numerals of Barlow Condensed.
+            Prayers and Scripture are set in Alegreya, which has Greek and Cyrillic letters, so Greek and Slavonic words sit in the
+            same type as the English. Buttons and settings are set in Atkinson Hyperlegible Next, a face drawn for readers with low
+            vision. Timers use Barlow Condensed.
           </p>
           <p>
             The icons are public-domain works from{" "}
-            <a href="https://commons.wikimedia.org" target="_blank" rel="noopener noreferrer" className="font-semibold underline underline-offset-4">
+            <a href="https://commons.wikimedia.org" target="_blank" rel="noopener noreferrer" className={css.link}>
               Wikimedia Commons<span className="sr-only"> (opens in a new tab)</span>
             </a>
-            . Copies are kept on this site, so loading one sends nothing to another site. The icon on Today is shown whole, with no
-            words over it, and its caption links to its Commons page.
+            . Copies are kept on this site, and each caption links to the icon&rsquo;s Commons page.
           </p>
           <p>
-            The mark is the round shield that soldier-saints such as George, Demetrius and Theodore carry in their icons. On it are an
-            equal-armed Greek cross and the letters IC XC NIKA, &ldquo;Jesus Christ conquers&rdquo;, the inscription stamped on the
-            prosphora seal in every Byzantine-rite church. The icons on the tabs, a censer, a Gospel book, a church dome and a figure for you, are drawn for this app.
+            The mark is the round shield the soldier saints George, Demetrius and Theodore carry in their icons, with the three-bar
+            eight-pointed cross, its footrest raised toward the penitent thief, and IC XC NIKA, &ldquo;Jesus Christ conquers&rdquo;, as on the prosphora seal. The shield, the tab icons and the prayer
+            rope drawings were made with ElevenLabs image generation.
           </p>
         </Section>
 
-        <details className="group border-t border-border/80 pt-6">
-          <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between text-lg font-display [&::-webkit-details-marker]:hidden">
+        <details className={css.sources}>
+          <summary className={css.sourcesSummary}>
             Where the texts come from
-            <span aria-hidden className="text-muted-foreground transition-transform duration-300 group-open:rotate-45">+</span>
+            <span aria-hidden className={css.sourcesToggle}>+</span>
           </summary>
-          <ul className="scripture-text mt-4 grid gap-3 text-base">
+          <ul className={cn("scripture-text", css.sourceList)}>
             <Source name="orthocal.info" href="https://orthocal.info">
               The Church calendar: saints, fasts, tones and the day&rsquo;s readings, New and Old Calendar. The next two weeks are kept
               on your phone, so Today opens with no signal.
@@ -141,7 +140,7 @@ export default function About() {
             <Source name="Wikimedia Commons" href="https://commons.wikimedia.org">
               The icons on Today, public-domain works kept on this site, each linked to its Commons page.
             </Source>
-            <li className="text-muted-foreground">
+            <li className={css.quiet}>
               New King James Version® copyright © 1982 by Thomas Nelson. Brenton&rsquo;s Septuagint, the KJV, the WEB and the
               Douay-Rheims are in the public domain. Prayers are credited where they appear.
             </li>

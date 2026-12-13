@@ -1,7 +1,6 @@
-/* Nepsis Shield tokens. Two pages (Day, Night) and three variants (Field, Black & Red, Night watch).
-   Legacy theme ids stay valid: parchment, blue-cream, paschal, seasonal-light use Day; seasonal, midnight, lenten use Night;
-   red-dark keeps its Black & Red look. night-watch is new.
-   The liturgical season only sets --season (the ribbon). */
+/* Theme tokens. Two pages, Day and Night, plus three variants: Field, Black & Red and Night watch.
+   Older theme ids map onto them: parchment, blue-cream, paschal and seasonal-light are Day; seasonal, midnight and
+   lenten are Night. The liturgical season sets only --season (the ribbon). */
 @layer base {
   :root,
   html:is(.seasonal-light, .parchment, .blue-cream, .paschal) {
@@ -34,15 +33,6 @@
     --success: 140 40% 25%;
     --season: 215 34% 34%;
     --shadow-pop: 0 1px 2px hsl(24 16% 10% / 0.08), 0 8px 24px -8px hsl(24 16% 10% / 0.22);
-
-    --sidebar-background: var(--background);
-    --sidebar-foreground: var(--foreground);
-    --sidebar-primary: var(--primary);
-    --sidebar-primary-foreground: var(--primary-foreground);
-    --sidebar-accent: var(--hover);
-    --sidebar-accent-foreground: var(--foreground);
-    --sidebar-border: var(--border);
-    --sidebar-ring: var(--ring);
   }
 
   /* Night. .dark is added to every dark theme by ThemeClassSync after hydration; the explicit ids cover first paint.
@@ -92,7 +82,7 @@
     --primary-foreground: 78 30% 8%;
   }
 
-  /* Black & Red (theme id "red-dark"): Night on neutral black, crimson actions. Same look its users chose. */
+  /* Black & Red (theme id "red-dark"): Night on neutral black, crimson actions. */
   html.red-dark {
     --background: 0 0% 3%;
     --card: 0 0% 7%;
@@ -167,7 +157,7 @@
   /* Night watch keeps everything red */
   html.night-watch[data-season] { --season: 6 85% 64%; }
 
-  /* Accessibility: high contrast wins over every theme: the light block by coming later at equal specificity, the dark one at (0,2,1). */
+  /* High contrast beats every theme: the light block by source order, the dark block by specificity. */
   html.a11y-high-contrast {
     --background: 0 0% 100%;
     --foreground: 0 0% 4%;

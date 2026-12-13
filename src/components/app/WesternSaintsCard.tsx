@@ -1,11 +1,11 @@
-import { ExternalLink, Star } from "lucide-react";
-import { Badge } from "@/components/ui/badge";
+import { ExternalLink } from "@/components/icons";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { MONTH_NAMES, WESTERN_SAINTS, type WesternSaint } from "@/content/westernSaints";
 import { setPatronSaint } from "@/lib/patronSaint";
 import { ocaSaintSearchUrl } from "@/lib/patronSaints";
 import { toast } from "sonner";
+import css from "./WesternSaintsCard.module.css";
 
 function choose(saint: WesternSaint) {
   setPatronSaint({ name: saint.name.replace(/^Saint /, "St. ").replace(/,.*$/, ""), month: saint.month, day: saint.day });
@@ -15,36 +15,29 @@ function choose(saint: WesternSaint) {
 // Saints page: the Western saints of the undivided Church, in feast order, with name days.
 export function WesternSaintsCard() {
   return (
-    <Card id="west" className="scroll-mt-24 py-4 sm:py-5">
+    <Card id="west" className={css.card}>
       <details>
-        <summary className="cursor-pointer list-none rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
-          <div className="flex flex-wrap items-end justify-between gap-2">
-            <div>
-              <h2 className="text-lg font-semibold tracking-tight">Saints of the West</h2>
-              <p className="mt-1 max-w-2xl text-sm leading-relaxed text-foreground">
-                Orthodox saints of Britain, Ireland, Gaul and Rome from before 1054, honoured East and West. Dear to Western Rite parishes, and to anyone with one of their names.
-              </p>
-            </div>
-            <Badge variant="outline" className="border-border/60">
-              {WESTERN_SAINTS.length} saints
-            </Badge>
-          </div>
+        <summary className={css.summary}>
+          <h2 className={css.title}>Saints of the West</h2>
+          <p className={css.lead}>
+            Orthodox saints of Britain, Ireland, Gaul and Rome from before 1054, honoured East and West. Dear to Western Rite parishes, and to anyone with one of their names.
+          </p>
         </summary>
-        <ul className="mt-4 grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
+        <ul className={css.list}>
           {WESTERN_SAINTS.map((saint) => (
-            <li key={saint.name} className="rounded-xl border border-border/50 bg-background/45 p-3 shadow-sm sm:p-4">
-              <h3 className="text-sm font-semibold tracking-tight text-foreground">{saint.name}</h3>
-              <p className="text-xs text-muted-foreground">
+            <li key={saint.name} className={css.saint}>
+              <h3 className={css.name}>{saint.name}</h3>
+              <p className={css.meta}>
                 {MONTH_NAMES[saint.month - 1]} {saint.day}, {saint.region}
               </p>
-              <p className="mt-1.5 text-sm leading-relaxed text-foreground">{saint.line}</p>
-              <div className="mt-3 flex flex-wrap gap-2">
-                <Button type="button" variant="outline" size="sm" className="border-border/60" onClick={() => choose(saint)} aria-label={`Make ${saint.name} my patron saint`}>
-                  <Star className="mr-1.5 h-4 w-4" /> My patron
+              <p className={css.line}>{saint.line}</p>
+              <div className={css.actions}>
+                <Button type="button" variant="outline" size="sm" className={css.patronButton} onClick={() => choose(saint)} aria-label={`Make ${saint.name} my patron saint`}>
+                  My patron
                 </Button>
                 <Button asChild variant="ghost" size="sm">
                   <a href={ocaSaintSearchUrl(saint.search)} target="_blank" rel="noopener noreferrer">
-                    Read life <ExternalLink className="ml-1.5 h-4 w-4" /><span className="sr-only"> (opens in a new tab)</span>
+                    Read life <ExternalLink /><span className="sr-only"> (opens in a new tab)</span>
                   </a>
                 </Button>
               </div>

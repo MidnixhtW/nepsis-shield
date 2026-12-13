@@ -1,12 +1,16 @@
-import type { ReactNode } from "react";
+import { createContext, useContext, type ReactNode } from "react";
 import { cn } from "@/lib/utils";
 import { ReadAloudBar } from "@/components/app/ReadAloudBar";
 import { PolicyLinks } from "@/components/app/PolicyLinks";
+import css from "./PageContainer.module.css";
+
+/** True inside RouteShell, which already draws the page margins, the main landmark and the read-aloud bar. */
+export const InShell = createContext(false);
 
 const widths = {
-  compact: "max-w-4xl",
-  default: "max-w-5xl",
-  wide: "max-w-6xl",
+  compact: css.compact,
+  default: css.default,
+  wide: css.wide,
 } as const;
 
 export function PageContainer({
@@ -18,19 +22,29 @@ export function PageContainer({
   className?: string;
   width?: keyof typeof widths;
 }) {
+  const inShell = useContext(InShell);
+  if (inShell) {
+    return (
+      <div className={cn(css.inShell, widths[width], className)}>
+        {children}
+        <PolicyLinks className={css.policies} />
+      </div>
+    );
+  }
   return (
     <main
       className={cn(
-        "app-page mx-auto min-h-dvh w-full pb-[calc(2.5rem+env(safe-area-inset-bottom))] pl-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))] pt-[max(1.25rem,env(safe-area-inset-top))] sm:pb-12 sm:pl-[max(1.5rem,env(safe-area-inset-left))] sm:pr-[max(1.5rem,env(safe-area-inset-right))] sm:pt-[max(1.75rem,env(safe-area-inset-top))] lg:px-8 lg:pt-9",
+        "app-page",
+        css.page,
         widths[width],
         className,
       )}
     >
       {children}
-      <PolicyLinks className="mt-10" />
+      <PolicyLinks className={css.policies} />
       {/* Pages outside the main tabs still show the read-aloud player while something is playing. */}
-      <div className="pointer-events-none fixed inset-x-0 bottom-[max(1rem,env(safe-area-inset-bottom))] z-40 mx-auto w-full max-w-md px-4">
-        <ReadAloudBar className="pointer-events-auto" />
+      <div className={css.player}>
+        <ReadAloudBar className={css.playerBar} />
       </div>
     </main>
   );

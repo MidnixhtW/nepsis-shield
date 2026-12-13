@@ -1,0 +1,273 @@
+.launcher {
+  display: grid;
+  gap: var(--space-6);
+}
+
+.groupTitle {
+  margin-bottom: var(--space-3);
+  font-size: var(--text-lg);
+  line-height: 1.75rem;
+}
+
+.groupTitleList {
+  margin-bottom: var(--space-2);
+}
+
+/* Art shelf: a swipeable row of icons that bleeds to the screen edge on a phone. */
+.shelf {
+  margin-inline: calc(var(--space-4) * -1);
+  display: flex;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--space-4);
+  gap: var(--space-3);
+  overflow-x: auto;
+  padding: 0 var(--space-4) var(--space-2);
+  scrollbar-width: none;
+}
+
+.shelf::-webkit-scrollbar {
+  display: none;
+}
+
+@media (min-width: 40rem) {
+  .shelf {
+    margin-inline: 0;
+    scroll-padding-inline: 0;
+    padding-inline: 0;
+  }
+}
+
+.shelfItem {
+  width: 9.5rem;
+  flex-shrink: 0;
+  scroll-snap-align: start;
+}
+
+@media (min-width: 40rem) {
+  .shelfItem {
+    width: 11rem;
+  }
+}
+
+.tile {
+  display: block;
+  border-radius: calc(var(--radius) / 2);
+}
+
+.tileFrame {
+  position: relative;
+  display: block;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  background-color: hsl(var(--muted));
+}
+
+.tileArt {
+  height: 100%;
+  width: 100%;
+  object-fit: cover;
+  transition: transform var(--medium) var(--ease);
+}
+
+.tile:active .tileArt {
+  transform: scale(0.985);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tileArt {
+    transition: none;
+  }
+}
+
+.tileName {
+  margin-top: var(--space-3);
+  display: block;
+  padding-inline: 2px;
+  font-family: var(--font-heading);
+  font-weight: var(--heading-weight);
+  letter-spacing: var(--heading-tracking);
+  font-size: var(--text-base);
+  line-height: var(--leading-snug);
+}
+
+.tileDuration {
+  margin-top: 2px;
+  display: block;
+  padding-inline: 2px;
+  color: hsl(var(--muted-foreground));
+}
+
+/* List group */
+.list {
+  display: grid;
+  border-top: 1px solid hsl(var(--border) / 0.8);
+}
+
+@media (min-width: 40rem) {
+  .list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.listItem {
+  border-bottom: 1px solid hsl(var(--border) / 0.8);
+}
+
+.row {
+  display: flex;
+  min-height: 3.5rem;
+  align-items: center;
+  gap: var(--space-3);
+  padding-block: var(--space-3);
+}
+
+/* Drawn inside the row, so neighbouring rows do not cover it. */
+.row:focus-visible {
+  outline-offset: -2px;
+}
+
+@media (hover: hover) {
+  .row:hover {
+    background-color: hsl(var(--hover));
+  }
+}
+
+/* The name, and under it the one line that says what is inside. */
+.rowText {
+  display: flex;
+  min-width: 0;
+  flex: 1 1 0%;
+  flex-direction: column;
+  gap: 0.125rem;
+}
+
+.rowHint {
+  font-size: var(--text-sm);
+  line-height: var(--leading-snug);
+  color: hsl(var(--muted-foreground));
+}
+
+.rowLabel {
+  font-family: var(--font-heading);
+  font-weight: var(--heading-weight);
+  letter-spacing: var(--heading-tracking);
+  font-size: var(--text-base);
+  line-height: var(--leading-tight);
+}
+
+.rowDuration {
+  flex-shrink: 0;
+  color: hsl(var(--muted-foreground));
+}
+
+.chevron {
+  width: 1rem;
+  height: 1rem;
+  flex-shrink: 0;
+  color: hsl(var(--muted-foreground));
+}
+
+/* Lead card */
+.lead {
+  display: block;
+}
+
+/* No mat: the icon sets its own width, in the same thin brass mount as Today's icon. */
+.leadArt {
+  display: flex;
+  justify-content: center;
+  padding-block: var(--space-2);
+}
+
+.leadImage {
+  display: block;
+  height: auto;
+  max-height: 36vh;
+  width: auto;
+  max-width: 100%;
+  box-shadow:
+    0 0 0 3px hsl(var(--background)),
+    0 0 0 4px hsl(var(--brass) / 0.45);
+}
+
+@media (max-width: 39.99rem) and (max-height: 760px) {
+  .leadImage {
+    max-height: 28vh;
+  }
+}
+
+.leadCaption {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-4);
+  border-bottom: var(--hairline);
+  padding-block: var(--space-4);
+}
+
+.leadCaptionRuled {
+  border-top: var(--hairline);
+}
+
+.leadText {
+  min-width: 0;
+}
+
+.leadTitle {
+  display: block;
+  font-family: var(--font-heading);
+  font-weight: var(--heading-weight);
+  letter-spacing: var(--heading-tracking);
+  font-size: var(--text-2xl);
+  line-height: var(--leading-tight);
+}
+
+.leadMeta {
+  margin-top: var(--space-1);
+  display: block;
+  font-size: var(--text-xs);
+  line-height: 1.15rem;
+  color: hsl(var(--muted-foreground));
+}
+
+/* Back bar */
+.backBar {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.backButton {
+  flex-shrink: 0;
+  padding-inline: var(--space-3);
+}
+
+.crumb {
+  width: 1rem;
+  height: 1rem;
+  flex-shrink: 0;
+  color: hsl(var(--muted-foreground) / 0.6);
+}
+
+.backTitle {
+  min-width: 0;
+  flex: 1 1 0%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: var(--text-base);
+  line-height: 1.65rem;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+}
+
+.intro {
+  margin-bottom: 0;
+}
+
+@media (min-width: 40rem) {
+  .intro {
+    margin-bottom: 0;
+  }
+}

@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router";
-import { ArrowLeft } from "lucide-react";
+import { ArrowLeft } from "@/components/icons";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { clearInstallPrompt, isStandalone, subscribeToInstallPrompt, type BeforeInstallPromptEvent } from "@/components/app/PwaInstallCard";
@@ -8,6 +8,8 @@ import { LOOK_AROUND_STATE } from "@/lib/appEvents";
 import { APK_DOWNLOAD_IS_DIRECT, APK_DOWNLOAD_URL } from "@/lib/apkDownload";
 import { INSTALL_PAGE_URL } from "@/lib/publicSite";
 import { toast } from "sonner";
+import { cn } from "@/lib/utils";
+import css from "./Download.module.css";
 
 type Device = "iphone" | "android" | "desktop";
 
@@ -76,63 +78,63 @@ export default function Download() {
   }
 
   return (
-    <div className="min-h-dvh bg-background text-foreground">
-      <header className="mx-auto flex max-w-2xl items-center px-3 pt-[max(0.75rem,env(safe-area-inset-top))]">
-        <Button asChild variant="ghost" className="px-3">
+    <div className={css.page}>
+      <header className={css.header}>
+        <Button asChild variant="ghost" className={css.back}>
           <Link to="/today" state={LOOK_AROUND_STATE}>
-            <ArrowLeft aria-hidden className="h-4 w-4" /> Today
+            <ArrowLeft /> Today
           </Link>
         </Button>
       </header>
 
-      <main id="main-content" className="mx-auto max-w-2xl px-5 pb-20">
-        <section className="pt-10 text-center sm:pt-16">
-          <h1 className="text-balance text-4xl leading-tight sm:text-5xl">Keep Nepsis Shield on your phone</h1>
-          <p className="mx-auto mt-4 text-base leading-relaxed text-foreground">
+      <main id="main-content" className={css.main}>
+        <section className={css.intro}>
+          <h1 className={css.title}>Keep Nepsis Shield on your phone</h1>
+          <p className={css.lead}>
             It opens from your home screen like any app, and the prayers and the next two weeks of the calendar are there with no signal.
           </p>
 
-          <div className="mt-9 flex flex-col items-center gap-2">
+          <div className={css.actions}>
             {installed ? (
               <>
-                <Button asChild className="h-14 px-9 text-base font-semibold">
+                <Button asChild className={css.primary}>
                   <Link to="/today">Open today&rsquo;s prayers</Link>
                 </Button>
-                <p className="text-sm text-muted-foreground">It is already on this device.</p>
+                <p className={css.note}>It is already on this device.</p>
               </>
             ) : (
-              <Button type="button" onClick={() => void install()} className="h-14 rounded-lg px-9 text-base font-semibold">
+              <Button type="button" onClick={() => void install()} className={css.primary}>
                 {actionLabel}
               </Button>
             )}
             {APK_DOWNLOAD_IS_DIRECT && device !== "iphone" ? (
-              <a href={APK_DOWNLOAD_URL} className="inline-flex min-h-11 items-center text-sm text-muted-foreground underline-offset-4 hover:text-foreground hover:underline">
+              <a href={APK_DOWNLOAD_URL} className={css.quietLink}>
                 Or download the Android app
               </a>
             ) : null}
           </div>
         </section>
 
-        <section aria-labelledby="share-title" className="mt-16 pt-10">
-          <h2 id="share-title" className="text-2xl">Give it to someone</h2>
-          <p className="scripture-text mt-2 text-base text-foreground">
+        <section aria-labelledby="share-title" className={css.share}>
+          <h2 id="share-title" className={css.shareTitle}>Give it to someone</h2>
+          <p className={cn("scripture-text", css.shareText)}>
             Send the link, or let them scan the code from your screen. It opens this page on their phone.
           </p>
-          <div className="mt-6 grid items-center gap-6 sm:grid-cols-[1fr_auto]">
-            <div className="flex flex-col items-start gap-2">
-              <Button type="button" variant="outline" onClick={() => void share()} className="h-12 rounded-lg px-6">
+          <div className={css.shareBody}>
+            <div className={css.shareActions}>
+              <Button type="button" variant="outline" onClick={() => void share()} className={css.shareButton}>
                 Share the link
               </Button>
-              <a href="/install-qr.svg" download="nepsis-shield-install-qr.svg" className="inline-flex min-h-11 items-center text-sm text-muted-foreground underline-offset-4 hover:text-foreground hover:underline">
+              <a href="/install-qr.svg" download="nepsis-shield-install-qr.svg" className={css.quietLink}>
                 Save the code to print
               </a>
             </div>
-            <img src="/install-qr.svg" alt="Code that opens the Nepsis Shield install page" className="h-36 w-36 rounded-xl bg-white p-2" />
+            <img src="/install-qr.svg" alt="QR code that opens the Nepsis Shield install page" className={css.qr} />
           </div>
         </section>
 
         {APK_DOWNLOAD_IS_DIRECT ? (
-          <p className="mt-14 border-t border-border/80 pt-6 text-sm leading-relaxed text-foreground">
+          <p className={css.apkNote}>
             The Android app comes straight from the project, outside the Play Store, so Android asks once to allow installs from your
             browser. You can turn that back off afterward.
           </p>
@@ -140,20 +142,20 @@ export default function Download() {
       </main>
 
       <Dialog open={stepsOpen} onOpenChange={setStepsOpen}>
-        <DialogContent className="sm:max-w-md">
+        <DialogContent className={css.dialog}>
           <DialogHeader>
-            <DialogTitle className="text-2xl">{device === "desktop" ? "Install on this computer" : "Add to Home Screen"}</DialogTitle>
-            <DialogDescription>Three taps, once.</DialogDescription>
+            <DialogTitle className={css.dialogTitle}>{device === "desktop" ? "Install on this computer" : "Add to Home Screen"}</DialogTitle>
+            <DialogDescription>You only need to do this once.</DialogDescription>
           </DialogHeader>
-          <ol className="grid gap-4">
+          <ol className={css.steps}>
             {STEPS[device].map((step, index) => (
-              <li key={step} className="flex gap-4">
-                <span className="font-display text-2xl leading-none text-accent tabular-nums">{index + 1}</span>
-                <span className="scripture-text text-base">{step}</span>
+              <li key={step} className={css.step}>
+                <span className={css.stepNumber}>{index + 1}</span>
+                <span className={cn("scripture-text", css.stepText)}>{step}</span>
               </li>
             ))}
           </ol>
-          <Button type="button" variant="outline" className="mt-2 h-12" onClick={() => setStepsOpen(false)}>
+          <Button type="button" variant="outline" className={css.done} onClick={() => setStepsOpen(false)}>
             Done
           </Button>
         </DialogContent>

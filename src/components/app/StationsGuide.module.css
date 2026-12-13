@@ -1,0 +1,109 @@
+.page {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.card {
+  padding-block: var(--space-5);
+}
+
+.noteText {
+  font-size: var(--text-sm);
+  line-height: var(--leading-body);
+  color: hsl(var(--muted-foreground));
+}
+
+.noteName {
+  font-weight: 600;
+  color: hsl(var(--foreground));
+}
+
+.progress {
+  height: 0.375rem;
+}
+
+.done {
+  padding-block: var(--space-6);
+  text-align: center;
+}
+
+.stepTitle {
+  font-size: var(--text-xl);
+  line-height: var(--leading-tight);
+}
+
+/* Focus moves here on each station so screen readers announce it; it is not a control, so no ring. */
+.stepTitle:focus {
+  outline: none;
+}
+
+.doneText {
+  max-width: 28rem;
+  margin-inline: auto;
+  margin-top: var(--space-4);
+  font-size: var(--text-base);
+  line-height: var(--leading-body);
+}
+
+.again {
+  margin-top: var(--space-5);
+}
+
+.stepBody {
+  margin-top: var(--space-5);
+}
+
+.stepMeta {
+  margin-top: var(--space-1);
+  font-size: var(--text-sm);
+  line-height: 1.4rem;
+  color: hsl(var(--muted-foreground));
+}
+
+.count {
+  font-variant-numeric: tabular-nums;
+}
+
+.reading {
+  margin-top: var(--space-5);
+  font-size: var(--text-base);
+  line-height: var(--leading-body);
+}
+
+.reading > * + * {
+  margin-top: var(--space-3);
+}
+
+.versicle {
+  font-weight: 600;
+  color: hsl(var(--rubric));
+}
+
+.close {
+  color: hsl(var(--foreground) / 0.85);
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-top: var(--space-5);
+}
+
+.back {
+  height: 3rem;
+  padding-inline: var(--space-5);
+}
+
+.next {
+  height: 3rem;
+  flex: 1 1 0%;
+}
+
+@media (min-width: 40rem) {
+  .next {
+    flex: none;
+    padding-inline: var(--space-6);
+  }
+}

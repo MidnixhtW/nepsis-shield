@@ -1,0 +1,119 @@
+@layer ui {
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  background-color: rgb(0 0 0 / 0.7);
+}
+
+.overlay[data-state="open"] {
+  animation: fadeIn 150ms;
+}
+
+.overlay[data-state="closed"] {
+  animation: fadeOut 150ms;
+}
+
+.content {
+  position: fixed;
+  inset-block: 0;
+  right: 0;
+  z-index: 50;
+  height: 100%;
+  width: 75%;
+  gap: var(--space-4);
+  border-left: var(--hairline);
+  background-color: hsl(var(--background));
+  padding: var(--space-5);
+  box-shadow: var(--shadow-pop);
+}
+
+.content[data-state="open"] {
+  animation: slideIn 300ms cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+.content[data-state="closed"] {
+  animation: slideOut 200ms cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+/* Reduced motion: the menu fades in place instead of sliding. */
+@media (prefers-reduced-motion: reduce) {
+  .content[data-state="open"] {
+    animation-name: fadeIn;
+  }
+  .content[data-state="closed"] {
+    animation-name: fadeOut;
+  }
+}
+
+@media (min-width: 40rem) {
+  .content {
+    max-width: 24rem;
+  }
+}
+
+.close {
+  position: absolute;
+  right: var(--space-2);
+  top: var(--space-2);
+  display: grid;
+  height: var(--tap);
+  width: var(--tap);
+  place-items: center;
+  border-radius: var(--radius);
+  color: hsl(var(--muted-foreground));
+}
+
+.close:disabled {
+  pointer-events: none;
+}
+
+@media (hover: hover) {
+  .close:hover {
+    background-color: hsl(var(--hover));
+    color: hsl(var(--foreground));
+  }
+}
+
+.closeIcon {
+  width: 1rem;
+  height: 1rem;
+}
+
+.header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.title {
+  font-family: var(--font-heading);
+  font-weight: var(--heading-weight);
+  letter-spacing: var(--heading-tracking);
+  font-size: var(--text-lg);
+  line-height: var(--leading-snug);
+  color: hsl(var(--foreground));
+}
+
+.description {
+  font-size: var(--text-sm);
+  line-height: 1.4rem;
+  color: hsl(var(--muted-foreground));
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+}
+
+@keyframes fadeOut {
+  to { opacity: 0; }
+}
+
+@keyframes slideIn {
+  from { transform: translateX(100%); }
+}
+
+@keyframes slideOut {
+  to { transform: translateX(100%); }
+}
+}

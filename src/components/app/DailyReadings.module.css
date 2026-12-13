@@ -1,0 +1,239 @@
+.skeleton {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.reading {
+  border-top: 1px solid hsl(var(--border) / 0.6);
+  padding-top: var(--space-4);
+}
+
+.skeletonName {
+  height: 1.25rem;
+  width: 6rem;
+  border: 0;
+  border-radius: calc(var(--radius) / 2);
+}
+
+.skeletonRef {
+  margin-top: var(--space-2);
+  height: 0.875rem;
+  width: 8rem;
+  border: 0;
+  border-radius: calc(var(--radius) / 2);
+}
+
+.skeletonText {
+  margin-top: var(--space-4);
+}
+
+.readingHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.readingName {
+  min-width: 0;
+}
+
+.readingTitle {
+  font-size: var(--text-base);
+  line-height: var(--leading-snug);
+}
+
+.reference {
+  font-size: var(--text-sm);
+  line-height: 1.4rem;
+  color: hsl(var(--muted-foreground));
+}
+
+/* Font size comes from the reader's saved preference, inline. */
+.text {
+  margin-top: var(--space-3);
+  white-space: pre-wrap;
+  color: hsl(var(--foreground));
+}
+
+.missing {
+  margin-top: var(--space-3);
+  display: grid;
+  gap: var(--space-2);
+}
+
+.muted {
+  font-size: var(--text-sm);
+  line-height: 1.4rem;
+  color: hsl(var(--muted-foreground));
+}
+
+.fit {
+  width: fit-content;
+}
+
+.card {
+  padding-block: var(--space-5);
+}
+
+.top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+.title {
+  font-size: var(--text-lg);
+  line-height: 1.75rem;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+}
+
+.day {
+  margin-top: var(--space-1);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1);
+  font-size: var(--text-sm);
+  line-height: 1.4rem;
+  color: hsl(var(--muted-foreground));
+}
+
+/* The day shown reads as the current value; the buttons beside it are quieter. */
+.day > span {
+  font-weight: 600;
+  color: hsl(var(--foreground));
+}
+
+.dayButton {
+  padding-inline: var(--space-2);
+  font-weight: 400;
+  color: hsl(var(--muted-foreground));
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.listen {
+  flex-shrink: 0;
+}
+
+.gospelLine {
+  margin-top: var(--space-5);
+}
+
+.gospelQuote {
+  font-size: var(--text-lg);
+  line-height: var(--leading-snug);
+}
+
+.gospelRef {
+  margin-top: var(--space-2);
+  color: hsl(var(--muted-foreground));
+}
+
+.size {
+  margin-top: var(--space-4);
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  color: hsl(var(--muted-foreground));
+}
+
+.sizeLabel {
+  margin-right: var(--space-1);
+  font-size: var(--text-sm);
+  line-height: 1.4rem;
+}
+
+.sizeSmaller,
+.sizeLarger {
+  font-family: var(--font-heading);
+  font-weight: var(--heading-weight);
+  letter-spacing: var(--heading-tracking);
+}
+
+.sizeSmaller {
+  font-size: var(--text-sm);
+  line-height: 1.4rem;
+}
+
+.sizeLarger {
+  font-size: var(--text-lg);
+  line-height: 1.75rem;
+}
+
+.separator {
+  margin-block: var(--space-4);
+}
+
+.readings {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.others {
+  width: 100%;
+}
+
+.othersTrigger {
+  text-align: left;
+}
+
+.otherList > * + * {
+  border-top: var(--hairline);
+}
+
+.other {
+  padding-block: var(--space-3);
+}
+
+.other:first-child {
+  padding-top: 0;
+}
+
+.otherName {
+  font-size: var(--text-sm);
+  font-weight: 600;
+  line-height: var(--leading-snug);
+}
+
+.otherText {
+  margin-top: var(--space-2);
+  white-space: pre-wrap;
+  font-size: var(--text-sm);
+  line-height: 1.4rem;
+  color: hsl(var(--foreground));
+}
+
+.otherButton {
+  margin-top: var(--space-2);
+  width: fit-content;
+}
+
+.otherMissing {
+  margin-top: var(--space-2);
+  font-size: var(--text-sm);
+  line-height: 1.4rem;
+  color: hsl(var(--muted-foreground));
+}
+
+.oca {
+  display: inline-flex;
+  min-height: var(--tap);
+  align-items: center;
+  gap: var(--space-2);
+  align-self: start;
+  font-size: var(--text-sm);
+  line-height: 1.4rem;
+  color: hsl(var(--muted-foreground));
+  text-underline-offset: 4px;
+}
+
+@media (hover: hover) {
+  .oca:hover {
+    color: hsl(var(--foreground));
+    text-decoration: underline;
+  }
+}

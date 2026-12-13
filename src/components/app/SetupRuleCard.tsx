@@ -1,9 +1,9 @@
 import { useState } from "react";
-import { Compass } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { ONBOARDING_KEY, START_TUTORIAL_EVENT } from "@/components/app/QuickStartDialog";
 import { getStoredItem } from "@/lib/deviceStorage";
+import css from "./SetupRuleCard.module.css";
 
 const HIDDEN_KEY = "onboarding:setup-card-hidden";
 
@@ -35,13 +35,12 @@ export function SetupRuleCard() {
   }
 
   return (
-    <Card className="flex flex-wrap items-center gap-3 py-4 sm:py-5" role="region" aria-label="Set up your daily rule">
-      <Compass aria-hidden className="h-5 w-5 shrink-0 text-accent" />
-      <div className="min-w-0 flex-1">
-        <p className="text-sm font-semibold">Set up your daily rule</p>
-        <p className="mt-0.5 text-sm leading-relaxed text-muted-foreground">Three short questions shape a small rule of prayer you can keep.</p>
+    <Card className={css.card} role="region" aria-label="Set up your daily rule">
+      <div className={css.body}>
+        <p className={css.title}>Set up your daily rule</p>
+        <p className={css.text}>Three short questions shape a small rule of prayer you can keep.</p>
       </div>
-      <div className="flex basis-full justify-end gap-2 sm:basis-auto">
+      <div className={css.actions}>
         <Button type="button" variant="ghost" size="sm" onClick={hide}>
           Not now
         </Button>

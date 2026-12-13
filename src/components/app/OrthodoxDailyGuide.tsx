@@ -1,15 +1,6 @@
-import type { ComponentType } from "react";
 import { useSettings } from "@/hooks/useSettings";
 import { churchWord, getTradition } from "@/lib/tradition";
-import {
-  BookOpen,
-  ExternalLink,
-  HandCoins,
-  HeartHandshake,
-  HelpingHand,
-  ScrollText,
-  ShieldCheck,
-} from "lucide-react";
+import { ExternalLink } from "@/components/icons";
 import {
   Accordion,
   AccordionContent,
@@ -19,6 +10,8 @@ import {
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
+import { cn } from "@/lib/utils";
+import css from "./OrthodoxDailyGuide.module.css";
 
 type Topic = {
   key: string;
@@ -27,7 +20,6 @@ type Topic = {
   bullets: string[];
   sourceLabel: string;
   sourceUrl: string;
-  icon: ComponentType<{ className?: string }>;
 };
 
 const TOPICS: Topic[] = [
@@ -44,7 +36,6 @@ const TOPICS: Topic[] = [
     sourceLabel: "OCA: Prayer",
     sourceUrl:
       "https://www.oca.org/orthodoxy/the-orthodox-faith/worship/the-daily-cycles-of-prayer/prayer",
-    icon: BookOpen,
   },
   {
     key: "fasting",
@@ -57,7 +48,6 @@ const TOPICS: Topic[] = [
     ],
     sourceLabel: "OCA: Orthodox fasting",
     sourceUrl: "https://www.oca.org/questions/dailylife/orthodox-fasting",
-    icon: ShieldCheck,
   },
   {
     key: "almsgiving",
@@ -70,7 +60,6 @@ const TOPICS: Topic[] = [
     sourceLabel: "OCA: Almsgiving",
     sourceUrl:
       "https://www.oca.org/orthodoxy/the-orthodox-faith/spirituality/prayer-fasting-and-almsgiving/almsgiving",
-    icon: HandCoins,
   },
   {
     key: "scripture",
@@ -82,7 +71,6 @@ const TOPICS: Topic[] = [
     ],
     sourceLabel: "OCA: Bible (Q&A)",
     sourceUrl: "https://www.oca.org/questions/scripture/bible",
-    icon: BookOpen,
   },
   {
     key: "liturgy",
@@ -94,7 +82,6 @@ const TOPICS: Topic[] = [
     ],
     sourceLabel: "OCA: The Divine Liturgy (Q&A)",
     sourceUrl: "https://www.oca.org/questions/divineliturgy/the-divine-liturgy",
-    icon: HeartHandshake,
   },
   {
     key: "confession",
@@ -108,7 +95,6 @@ const TOPICS: Topic[] = [
     sourceLabel: "OCA: Confessing in the Presence of a Priest (Q&A)",
     sourceUrl:
       "https://www.oca.org/questions/sacramentconfession/confessing-in-the-presence-of-a-priest",
-    icon: HelpingHand,
   },
 ];
 
@@ -116,67 +102,62 @@ export function OrthodoxDailyGuide() {
   const { settings } = useSettings();
   const church = churchWord(getTradition(settings));
   return (
-    <div className="grid gap-4">
-      <Card className="py-5">
-        <div className="flex items-start justify-between gap-4">
+    <div className={css.root}>
+      <Card className={css.card}>
+        <div className={css.header}>
           <div>
-            <h2 className="text-xl font-semibold tracking-tight">Daily {church} life</h2>
-            <p className="mt-1 text-sm text-muted-foreground">
-              A simple rhythm, with official OCA sources.
+            <h2 className={css.title}>Daily {church} life</h2>
+            <p className={css.lead}>
+              A simple daily rhythm, drawn from the OCA.
             </p>
           </div>
-          <HeartHandshake className="h-5 w-5 text-muted-foreground" />
         </div>
 
-        <Separator className="my-4" />
+        <Separator className={css.separator} />
 
-        <div className="grid gap-3 sm:grid-cols-2">
-          <div className="rounded-lg border border-border/60 bg-muted/20 p-4">
-            <h3 className="text-base font-semibold text-foreground">Morning</h3>
-            <p className="mt-1 text-sm">Pray briefly, then read the day's Scripture.</p>
+        <div className={css.rhythm}>
+          <div className={css.moment}>
+            <h3 className={css.momentTitle}>Morning</h3>
+            <p className={css.momentText}>Pray briefly, then read the day's Scripture.</p>
           </div>
-          <div className="rounded-lg border border-border/60 bg-muted/20 p-4">
-            <h3 className="text-base font-semibold text-foreground">Day</h3>
-            <p className="mt-1 text-sm">Keep attention: “Lord Jesus Christ, Son of God, have mercy on me, a sinner,” small mercy.</p>
+          <div className={css.moment}>
+            <h3 className={css.momentTitle}>Day</h3>
+            <p className={css.momentText}>Keep attention: “Lord Jesus Christ, Son of God, have mercy on me, a sinner,” small mercy.</p>
           </div>
-          <div className="rounded-lg border border-border/60 bg-muted/20 p-4">
-            <h3 className="text-base font-semibold text-foreground">Meals</h3>
-            <p className="mt-1 text-sm">Give thanks; follow the fast as you're able.</p>
+          <div className={css.moment}>
+            <h3 className={css.momentTitle}>Meals</h3>
+            <p className={css.momentText}>Give thanks; follow the fast as you're able.</p>
           </div>
-          <div className="rounded-lg border border-border/60 bg-muted/20 p-4">
-            <h3 className="text-base font-semibold text-foreground">Evening</h3>
-            <p className="mt-1 text-sm">Thank God, repent simply, forgive.</p>
+          <div className={css.moment}>
+            <h3 className={css.momentTitle}>Evening</h3>
+            <p className={css.momentText}>Thank God, repent simply, forgive.</p>
           </div>
         </div>
       </Card>
 
-      <Card className="py-5">
-        <div className="flex items-start justify-between gap-4">
+      <Card className={css.card}>
+        <div className={css.header}>
           <div>
-            <h3 className="text-base font-semibold tracking-tight">Topics</h3>
-            <p className="mt-1 text-sm text-muted-foreground">
-              Tap a section to expand.
+            <h3 className={css.sectionTitle}>Topics</h3>
+            <p className={css.lead}>
+              Open a section to read it.
             </p>
           </div>
-          <ScrollText className="h-5 w-5 text-muted-foreground" />
         </div>
 
-        <Separator className="my-4" />
+        <Separator className={css.separator} />
 
-        <Accordion type="single" collapsible className="w-full">
+        <Accordion type="single" collapsible className={css.topics}>
           {TOPICS.map((t) => {
-            const Icon = t.icon;
             return (
-              <AccordionItem key={t.key} value={t.key} className="border-none">
-                <AccordionTrigger className="rounded-lg border border-border/60 bg-muted/20 px-4 text-left hover:no-underline">
-                  <span className="inline-flex items-center gap-2">
-                    <Icon className="h-4 w-4 text-muted-foreground" /> {t.title}
-                  </span>
+              <AccordionItem key={t.key} value={t.key} className={css.topic}>
+                <AccordionTrigger className={css.topicTrigger}>
+                  {t.title}
                 </AccordionTrigger>
-                <AccordionContent className="pt-3">
-                  <div className="grid gap-3 rounded-lg border border-border/60 bg-background p-4">
-                    <p className="text-sm text-muted-foreground">{t.description}</p>
-                    <ul className="list-disc space-y-2 pl-5 text-sm leading-relaxed">
+                <AccordionContent className={css.topicContent}>
+                  <div className={css.topicBody}>
+                    <p className={css.muted}>{t.description}</p>
+                    <ul className={css.bullets}>
                       {t.bullets.map((b) => (
                         <li key={b}>{b}</li>
                       ))}
@@ -184,31 +165,26 @@ export function OrthodoxDailyGuide() {
                     <Button
                       asChild
                       variant="outline"
-                      className="btn-wrap border-border/60"
+                      className={cn("btn-wrap", css.outline)}
                     >
                       <a href={t.sourceUrl} target="_blank" rel="noopener noreferrer">
-                        {t.sourceLabel} <ExternalLink className="ml-2 h-4 w-4" />
+                        {t.sourceLabel} <ExternalLink className={css.linkIcon} />
                       </a>
                     </Button>
-                    <p className="break-words text-sm text-muted-foreground">
-                      Source: “{t.sourceUrl}”
-                    </p>
                   </div>
                 </AccordionContent>
               </AccordionItem>
             );
           })}
 
-          <AccordionItem value="catechism" className="mt-3 border-none">
-            <AccordionTrigger className="rounded-lg border border-border/60 bg-muted/20 px-4 text-left hover:no-underline">
-              <span className="inline-flex items-center gap-2">
-                <ScrollText className="h-4 w-4 text-muted-foreground" /> Catechism (PDF)
-              </span>
+          <AccordionItem value="catechism" className={cn(css.topic, css.catechism)}>
+            <AccordionTrigger className={css.topicTrigger}>
+              Catechism (PDF)
             </AccordionTrigger>
-            <AccordionContent className="pt-3">
-              <div className="grid gap-3 rounded-lg border border-border/60 bg-background p-4">
-                <p className="text-sm text-muted-foreground">
-                  A longer-format manual for adult instruction (OCA PDF).
+            <AccordionContent className={css.topicContent}>
+              <div className={css.topicBody}>
+                <p className={css.muted}>
+                  A longer catechism for adults, published by the OCA as a PDF.
                 </p>
                 <Button asChild className="btn-wrap">
                   <a
@@ -216,12 +192,9 @@ export function OrthodoxDailyGuide() {
                     target="_blank"
                     rel="noopener noreferrer"
                   >
-                    Open catechism PDF <ExternalLink className="ml-2 h-4 w-4" />
+                    Open catechism PDF <ExternalLink className={css.linkIcon} />
                   </a>
                 </Button>
-                <p className="break-words text-sm text-muted-foreground">
-                  Source: “https://www.oca.org/cdn/PDFs/2023-0609-EOCB.pdf”
-                </p>
               </div>
             </AccordionContent>
           </AccordionItem>

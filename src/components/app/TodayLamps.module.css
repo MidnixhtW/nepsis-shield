@@ -1,0 +1,74 @@
+.card {
+  padding-block: var(--space-4);
+}
+
+@media (min-width: 40rem) {
+  .card {
+    padding-block: var(--space-5);
+  }
+}
+
+.header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.title {
+  font-size: var(--text-lg);
+  line-height: 1.75rem;
+}
+
+.count {
+  font-size: var(--text-sm);
+  line-height: 1.4rem;
+  color: hsl(var(--muted-foreground));
+}
+
+.names {
+  margin-top: var(--space-2);
+  display: grid;
+  column-gap: var(--space-4);
+}
+
+@media (min-width: 40rem) {
+  .names {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.name {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.nameText {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: var(--text-base);
+  line-height: 1.65rem;
+}
+
+.edit {
+  margin-top: var(--space-2);
+  display: inline-flex;
+  min-height: var(--tap);
+  align-items: center;
+  font-size: var(--text-sm);
+  line-height: 1.4rem;
+  font-weight: 600;
+  color: hsl(var(--foreground));
+  text-decoration: underline;
+  text-decoration-color: hsl(var(--border));
+  text-underline-offset: 3px;
+}
+
+@media (hover: hover) {
+  .edit:hover {
+    text-decoration-color: hsl(var(--foreground));
+  }
+}

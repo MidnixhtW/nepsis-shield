@@ -1,5 +1,4 @@
 import { useEffect, useState } from "react";
-import { Download, Trash2, Volume2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
@@ -11,6 +10,7 @@ import { onOfflineAudioChange, readerClipUrls, removeReaderOffline, saveReaderOf
 import { cn } from "@/lib/utils";
 import { Switch } from "@/components/ui/switch";
 import { setIsonEnabled, useIsonEnabled } from "@/lib/ison";
+import css from "./ReaderVoiceSettings.module.css";
 
 // The opening of the daily prayers, as a sample of each reader.
 const SAMPLE = shortFlows.morning[0].body;
@@ -49,26 +49,25 @@ function OfflineReader({ reader, name }: { reader: ReaderId; name: string }) {
   }
 
   return (
-    <div className="mt-4 rounded-lg border border-border/60 bg-background/45 p-4">
-      <p className="text-sm font-semibold">Listen with no signal</p>
-      <p className="mt-1 text-sm leading-relaxed text-foreground">
+    <div className={css.offline}>
+      <p className={css.offlineTitle}>Listen with no signal</p>
+      <p className={css.offlineNote}>
         {complete
           ? `${name}'s ${total} recordings are on this device and play offline.`
           : `Save ${name}'s ${total} recordings (about 25 MB) so the prayers play on a flight or in the field.${saved ? ` ${saved} saved so far.` : ""}`}
       </p>
-      <div className="mt-3 flex flex-wrap gap-2">
+      <div className={css.offlineActions}>
         {complete ? (
           <Button type="button" variant="outline" size="sm" onClick={() => void removeReaderOffline(reader)}>
-            <Trash2 className="mr-1.5 h-4 w-4" /> Remove from device
+            Remove from device
           </Button>
         ) : (
           <Button type="button" size="sm" disabled={progress !== null} onClick={() => void save()}>
-            <Download className="mr-1.5 h-4 w-4" />
             {progress !== null ? `Saving ${progress} of ${total}…` : `Save ${name} for offline`}
           </Button>
         )}
       </div>
-      {error ? <p role="alert" className="mt-2 text-sm text-destructive">{error}</p> : null}
+      {error ? <p role="alert" className={css.error}>{error}</p> : null}
     </div>
   );
 }
@@ -83,18 +82,17 @@ export function ReaderVoiceSettings() {
   }
 
   return (
-    <Card id="reader" className="scroll-mt-24 py-5">
-      <div className="flex items-start justify-between gap-3">
+    <Card id="reader" className={css.card}>
+      <div className={css.header}>
         <div>
-          <h2 className="text-base font-semibold tracking-tight">Reader</h2>
-          <p className="mt-1 text-sm text-muted-foreground">
+          <h2 className={css.title}>Reader</h2>
+          <p className={css.note}>
             Who reads the prayers and saint stories aloud. Anything not yet recorded is read by your device's voice.
           </p>
         </div>
-        <Volume2 className="h-5 w-5 text-muted-foreground" />
       </div>
-      <Separator className="my-4" />
-      <div role="radiogroup" aria-label="Reader" className="grid gap-2">
+      <Separator className={css.separator} />
+      <div role="radiogroup" aria-label="Reader" className={css.readers}>
         {READERS.map((item) => {
           const selected = reader === item.id;
           // "Hear" only where that reader can be heard: a recorded sample, or the device's own voice.
@@ -102,39 +100,36 @@ export function ReaderVoiceSettings() {
           return (
             <div
               key={item.id}
-              className={cn(
-                "flex items-center gap-3 rounded-lg border px-4 py-3",
-                selected ? "border-foreground bg-hover" : "border-border",
-              )}
+              className={cn(css.reader, selected && css.readerSelected)}
             >
               <button
                 type="button"
                 role="radio"
                 aria-checked={selected}
                 onClick={() => setReader(item.id)}
-                className="flex min-h-11 min-w-0 flex-1 items-center gap-3 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-lg"
+                className={css.readerButton}
               >
-                <span aria-hidden className={cn("grid h-4 w-4 shrink-0 place-items-center rounded-full border", selected ? "border-accent" : "border-muted-foreground")}>
-                  {selected ? <span className="h-2 w-2 rounded-full bg-accent" /> : null}
+                <span aria-hidden className={cn(css.radio, selected && css.radioSelected)}>
+                  {selected ? <span className={css.radioDot} /> : null}
                 </span>
-                <span className="min-w-0">
-                  <span className="block text-sm font-semibold">{item.name}</span>
-                  <span className="block text-xs text-muted-foreground">{item.note}</span>
+                <span className={css.readerText}>
+                  <span className={css.readerName}>{item.name}</span>
+                  <span className={css.readerNote}>{item.note}</span>
                 </span>
               </button>
               {playable ? (
-                <Button type="button" variant="ghost" size="sm" className="shrink-0" onClick={() => sample(item.id)} aria-label={`Hear ${item.name}`}>
-                  <Volume2 className="mr-1.5 h-4 w-4" /> Hear
+                <Button type="button" variant="ghost" size="sm" className={css.hear} onClick={() => sample(item.id)} aria-label={`Hear ${item.name}`}>
+                  Hear
                 </Button>
               ) : null}
             </div>
           );
         })}
       </div>
-      <label className="mt-4 flex items-start justify-between gap-4 rounded-lg border border-border/60 bg-background/45 p-4">
-        <span className="min-w-0">
-          <span className="block text-sm font-semibold">Ison under the reading</span>
-          <span className="mt-0.5 block text-sm text-muted-foreground">
+      <label className={css.ison}>
+        <span className={css.readerText}>
+          <span className={css.readerName}>Ison under the reading</span>
+          <span className={css.isonNote}>
             A quiet held note beneath the prayers read aloud, as in Byzantine chant. Made on your phone; nothing to download.
           </span>
         </span>

@@ -1,0 +1,48 @@
+.picker {
+  display: grid;
+  gap: var(--space-2);
+}
+
+@media (min-width: 40rem) {
+  .picker {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.option {
+  border: 1px solid hsl(var(--border));
+  border-radius: var(--radius);
+  padding: var(--space-3);
+  text-align: left;
+}
+
+.option[data-selected] {
+  border-color: hsl(var(--foreground));
+  background-color: hsl(var(--hover));
+}
+
+@media (hover: hover) {
+  .option:hover {
+    background-color: hsl(var(--hover));
+  }
+}
+
+.label {
+  display: block;
+  font-size: var(--text-sm);
+  line-height: 1.4rem;
+  font-weight: 600;
+  color: hsl(var(--foreground));
+}
+
+.option[data-selected] .label {
+  color: hsl(var(--accent));
+}
+
+.description {
+  margin-top: 2px;
+  display: block;
+  font-size: var(--text-xs);
+  line-height: var(--leading-snug);
+  color: hsl(var(--muted-foreground));
+}

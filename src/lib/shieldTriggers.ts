@@ -1,4 +1,3 @@
-import { BookOpen, Church, Crown, Flame, Heart, Moon, MoonStar, ShieldAlert, Smartphone, Users, Wind } from "lucide-react";
 import type { AppSection } from "@/components/app/AppShell";
 import { saveGlobalResume, setQuickState, type QuickStateKey } from "@/lib/dailyHabits";
 
@@ -11,7 +10,6 @@ export type HelpItem = {
   label: string;
   line: string;
   target: HelpTarget;
-  icon: typeof ShieldAlert;
 };
 
 export const helpItems: HelpItem[] = [
@@ -20,77 +18,66 @@ export const helpItems: HelpItem[] = [
     label: "Anxious",
     line: "Breathe. Jesus Prayer.",
     target: { section: "pray", tab: "counter" },
-    icon: Wind,
   },
   {
     key: "tempted",
     label: "Tempted",
     line: "Interrupt the spiral.",
     target: { section: "pray", tab: "prep" },
-    icon: ShieldAlert,
   },
   {
     key: "angry",
     label: "Angry",
     line: "Pause before acting.",
     target: { section: "pray", tab: "prayers", for: "angry" },
-    icon: Flame,
   },
   {
     key: "away",
     label: "Missing church",
     line: "Pray with the Church from where you are.",
     target: { section: "pray", tab: "prayers", for: "away" },
-    icon: Church,
   },
   {
     key: "proud",
     label: "Proud",
     line: "Ask for humility.",
     target: { section: "pray", tab: "prayers", for: "proud" },
-    icon: Crown,
   },
   {
     key: "tired",
     label: "Tired",
     line: "Use the short rule.",
     target: { section: "pray", tab: "daily" },
-    icon: MoonStar,
   },
   {
     key: "lonely",
     label: "Lonely",
     line: "Pray for someone else.",
     target: { section: "pray", tab: "groups" },
-    icon: Users,
   },
   {
     key: "sleepless",
     label: "Can't sleep",
     line: "Quiet prayers for the night.",
     target: { section: "pray", tab: "sleep" },
-    icon: Moon,
   },
   {
     key: "scrolling",
     label: "Stuck scrolling",
     line: "Put it down for one minute.",
     target: { section: "pray", tab: "counter" },
-    icon: Smartphone,
   },
   {
     key: "dry",
     label: "Dry",
     line: "Read one passage.",
     target: { section: "read", read: "daily" },
-    icon: BookOpen,
   },
   {
     key: "grateful",
     label: "Grateful",
     line: "Write thanks.",
     target: { section: "pray", tab: "journal" },
-    icon: Heart,
   },
 ];
 

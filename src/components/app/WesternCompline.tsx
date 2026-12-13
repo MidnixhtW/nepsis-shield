@@ -1,11 +1,13 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { ChevronLeft, RotateCcw, Square, Volume2 } from "lucide-react";
+import { Stop, Volume } from "@/components/icons";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Progress } from "@/components/ui/progress";
 import { WESTERN_COMPLINE, type ComplineStep } from "@/content/westernCompline";
 import { WESTERN_EVENING, WESTERN_MORNING } from "@/content/westernOffice";
 import { softHaptic } from "@/lib/haptics";
+import { cn } from "@/lib/utils";
+import css from "./WesternCompline.module.css";
 import { westernOfficeNarration } from "@/content/westernOffice";
 import { clipUrl, useReader } from "@/lib/narration";
 import { spokenText } from "@/lib/narrationText";
@@ -77,40 +79,40 @@ function WesternOffice({ steps, intro, endTitle, endLine, label }: OfficeProps) 
   const part = steps[Math.min(step, steps.length - 1)];
 
   return (
-    <div className="grid gap-4">
-      <div className="flex flex-wrap items-center justify-between gap-3 px-1">
-        <p className="min-w-0 flex-1 text-sm leading-relaxed text-muted-foreground">{intro}</p>
+    <div className={css.page}>
+      <div className={css.header}>
+        <p className={css.intro}>{intro}</p>
         {canPlayItems(narration) ? (
           reading.title === label ? (
             <Button type="button" variant="outline" size="sm" onClick={stopReadAloud}>
-              <Square aria-hidden className="mr-1.5 h-4 w-4" /> Stop
+              <Stop /> Stop
             </Button>
           ) : (
             <Button type="button" variant="outline" size="sm" onClick={() => startNarration(label, narration)}>
-              <Volume2 aria-hidden className="mr-1.5 h-4 w-4" /> Read it to me
+              <Volume /> Read it to me
             </Button>
           )
         ) : null}
       </div>
 
 
-      <Card className="py-5 sm:py-6">
-        <Progress value={((done ? steps.length : step + 1) / steps.length) * 100} aria-label={done ? `${label} complete` : `Part ${step + 1} of ${steps.length}`} className="h-1.5" />
+      <Card className={css.card}>
+        <Progress value={((done ? steps.length : step + 1) / steps.length) * 100} aria-label={done ? `${label} complete` : `Part ${step + 1} of ${steps.length}`} className={css.progress} />
         {done ? (
-          <div className="py-8 text-center">
-            <h2 ref={headingRef} tabIndex={-1} className="text-3xl focus:outline-none">{endTitle}</h2>
-            <p className="scripture-text mx-auto mt-4 max-w-md text-lg leading-relaxed">
+          <div className={css.done}>
+            <h2 ref={headingRef} tabIndex={-1} className={css.stepTitle}>{endTitle}</h2>
+            <p className={`scripture-text ${css.doneText}`}>
               {endLine}
             </p>
-            <Button type="button" variant="outline" className="mt-6" onClick={() => go(0)}>
-              <RotateCcw aria-hidden className="mr-2 h-4 w-4" /> Begin again
+            <Button type="button" variant="outline" className={css.again} onClick={() => go(0)}>
+              Begin again
             </Button>
           </div>
         ) : (
-          <div className="mt-5">
-            <h2 ref={headingRef} tabIndex={-1} className="text-2xl focus:outline-none sm:text-3xl">{part.title}</h2>
-            <p className="mt-1 text-sm text-muted-foreground tabular-nums">Part {step + 1} of {steps.length}</p>
-            <div className="scripture-text mt-4 space-y-3 text-lg leading-relaxed">
+          <div className={css.stepBody}>
+            <h2 ref={headingRef} tabIndex={-1} className={css.stepTitle}>{part.title}</h2>
+            <p className={cn(css.stepMeta, css.count)}>Part {step + 1} of {steps.length}</p>
+            <div className={`scripture-text ${css.reading}`}>
               {part.lines.map((line, index) => (
                 <p key={index}>{line}</p>
               ))}
@@ -118,11 +120,11 @@ function WesternOffice({ steps, intro, endTitle, endLine, label }: OfficeProps) 
           </div>
         )}
         {!done ? (
-          <div className="mt-6 flex items-center justify-between gap-3">
-            <Button type="button" variant="outline" className="h-12 px-5" disabled={step === 0} onClick={() => go(step - 1)}>
-              <ChevronLeft aria-hidden className="mr-1 h-4 w-4" /> Back
+          <div className={css.nav}>
+            <Button type="button" variant="outline" className={css.back} disabled={step === 0} onClick={() => go(step - 1)}>
+              Back
             </Button>
-            <Button type="button" className="h-12 flex-1 sm:flex-none sm:px-10" onClick={() => go(step + 1)}>
+            <Button type="button" className={css.next} onClick={() => go(step + 1)}>
               {step === steps.length - 1 ? "Finish" : "Next"}
             </Button>
           </div>

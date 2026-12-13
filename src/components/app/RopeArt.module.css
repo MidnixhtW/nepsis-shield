@@ -1,0 +1,22 @@
+/* The gold of the photographed rope, the same as the ring in PrayerRopeLoop; it is art, not a theme colour. */
+.here {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  border-radius: 9999px;
+  background-color: rgb(216 178 106 / 0.25);
+  box-shadow: 0 0 0 1.5px #d8b26a;
+}
+
+.unit {
+  position: relative;
+  display: grid;
+  place-items: center;
+}
+
+.picture {
+  position: relative;
+  display: block;
+  user-select: none;
+}

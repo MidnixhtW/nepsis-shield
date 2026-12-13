@@ -1,3 +1,5 @@
+import { SHIELDS } from "@/components/app/drawings";
+
 // Story-sized (1080 x 1920) share images for Instagram, TikTok and messages, drawn on a canvas in the
 // current theme's colours. The image is made on the device from the app's own files.
 
@@ -16,8 +18,8 @@ const WIDTH = 1080;
 const HEIGHT = 1920;
 const MARGIN = 110;
 const FOOTER = 300;
-// The seal from BrandMark (32-unit viewBox): a solid disc with the Greek cross knocked out.
-const SEAL_PATH = "M16 .5a15.5 15.5 0 1 1 0 31a15.5 15.5 0 1 1 0-31ZM14 5.5V14H5.5v4H14v8.5h4V18h8.5v-4H18V5.5Z";
+// The seal from BrandMark (1024-unit viewBox): a solid disc with the three-bar cross knocked out.
+const SEAL_PATH = SHIELDS.seal;
 
 function themeColor(name: string, fallback: string, alpha = 1) {
   const value = getComputedStyle(document.documentElement).getPropertyValue(name).trim();
@@ -142,7 +144,7 @@ export async function renderShareCard(input: ShareCardInput): Promise<Blob> {
   const sealY = HEIGHT - 170;
   ctx.save();
   ctx.translate(MARGIN, sealY);
-  ctx.scale(sealSize / 32, sealSize / 32);
+  ctx.scale(sealSize / 1024, sealSize / 1024);
   ctx.fillStyle = foreground;
   ctx.fill(new Path2D(SEAL_PATH), "evenodd");
   ctx.restore();

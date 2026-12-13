@@ -1,0 +1,126 @@
+.library {
+  display: grid;
+  gap: var(--space-6);
+}
+
+.title {
+  font-size: var(--text-xl);
+  line-height: var(--leading-tight);
+}
+
+.lead {
+  max-width: 48rem;
+  margin-top: var(--space-2);
+  font-size: var(--text-sm);
+  line-height: var(--leading-body);
+  color: hsl(var(--foreground));
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-top: var(--space-4);
+}
+
+.action {
+  height: 3rem;
+  padding-inline: var(--space-5);
+  font-weight: 700;
+}
+
+.actionIcon {
+  margin-inline-end: var(--space-2);
+}
+
+.shelves {
+  display: grid;
+  gap: var(--space-6);
+}
+
+@media (min-width: 48rem) {
+  .shelves {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.heading {
+  font-size: var(--text-base);
+  line-height: var(--leading-snug);
+}
+
+.shelfNote {
+  margin-top: var(--space-1);
+  font-size: var(--text-sm);
+  line-height: var(--leading-body);
+  color: hsl(var(--muted-foreground));
+}
+
+.links {
+  margin-top: var(--space-2);
+  border-block: var(--hairline);
+}
+
+.links > * + * {
+  border-top: var(--hairline);
+}
+
+.link {
+  display: flex;
+  min-height: 3.5rem;
+  align-items: center;
+  gap: var(--space-3);
+  padding-block: var(--space-3);
+  /* Inside the row's hairlines, so the outline is not clipped. */
+  outline-offset: -2px;
+}
+
+@media (hover: hover) {
+  .link:hover {
+    background: hsl(var(--hover));
+  }
+}
+
+.linkBody {
+  flex: 1 1 0%;
+  min-width: 0;
+}
+
+.linkLabel {
+  display: block;
+  font-weight: 600;
+}
+
+.linkNote {
+  display: block;
+  margin-top: 2px;
+  font-size: var(--text-sm);
+  line-height: var(--leading-body);
+  color: hsl(var(--muted-foreground));
+}
+
+.linkIcon {
+  flex-shrink: 0;
+  font-size: 1rem;
+  color: hsl(var(--muted-foreground));
+}
+
+.rules {
+  margin-top: var(--space-2);
+  padding-inline-start: var(--space-5);
+  list-style: disc;
+  font-size: var(--text-sm);
+  line-height: var(--leading-body);
+  color: hsl(var(--foreground));
+}
+
+.rules > * + * {
+  margin-top: var(--space-2);
+}
+
+.closing {
+  margin-top: var(--space-4);
+  font-size: var(--text-sm);
+  line-height: var(--leading-body);
+  color: hsl(var(--foreground));
+}

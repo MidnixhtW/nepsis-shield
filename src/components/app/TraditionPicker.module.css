@@ -1,0 +1,73 @@
+.list > * + * {
+  border-top: 1px solid hsl(var(--border) / 0.8);
+}
+
+.option {
+  display: flex;
+  min-height: 3.5rem;
+  width: 100%;
+  align-items: center;
+  gap: var(--space-3);
+  padding-block: var(--space-3);
+  text-align: left;
+}
+
+.option:active {
+  background-color: hsl(var(--muted) / 0.4);
+}
+
+.optionText {
+  min-width: 0;
+  flex: 1 1 0%;
+}
+
+.title {
+  display: block;
+  font-family: var(--font-heading);
+  font-weight: var(--heading-weight);
+  letter-spacing: var(--heading-tracking);
+  font-size: var(--text-base);
+  line-height: 1.65rem;
+}
+
+.titleSelected {
+  color: hsl(var(--accent));
+}
+
+.description {
+  display: block;
+  font-size: var(--text-sm);
+  line-height: 1.4rem;
+  color: hsl(var(--muted-foreground));
+}
+
+.check {
+  font-size: 1.25rem;
+  flex-shrink: 0;
+  color: hsl(var(--accent));
+  opacity: 0;
+}
+
+.checkSelected {
+  opacity: 1;
+}
+
+.prompt {
+  text-align: left;
+}
+
+.promptTitle {
+  font-size: var(--text-xl);
+  line-height: var(--leading-tight);
+}
+
+.promptLead {
+  margin-top: var(--space-1);
+  font-size: var(--text-sm);
+  line-height: 1.4rem;
+  color: hsl(var(--muted-foreground));
+}
+
+.promptBody {
+  margin-top: var(--space-3);
+}

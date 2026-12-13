@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState, type FormEvent } from "react";
-import { Check, ChevronRight, HandHeart, Send } from "lucide-react";
+import { Check, ChevronRight } from "@/components/icons";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -15,6 +15,7 @@ import {
   type SavedGroup,
 } from "@/lib/prayerGroups";
 import { toast } from "sonner";
+import css from "./PrayerPartner.module.css";
 
 // A prayer partner is a prayer group of two, named so both phones recognise it. It uses the same private link,
 // first names only, and the same three-day "prayed today" marks as any group.
@@ -71,26 +72,26 @@ function PartnerRow({ group }: { group: SavedGroup }) {
 
   const friends = view?.prayedToday.filter((name) => name !== group.memberName) ?? [];
   return (
-    <div className="grid gap-3 rounded-lg border border-border/60 p-4">
-      <p className="text-sm font-semibold">{group.name.slice(PARTNER_PREFIX.length)}</p>
-      {error ? <p className="text-sm text-muted-foreground">{error}</p> : null}
+    <div className={css.partner}>
+      <p className={css.partnerName}>{group.name.slice(PARTNER_PREFIX.length)}</p>
+      {error ? <p className={css.muted}>{error}</p> : null}
       {view ? (
-        <p role="status" className="text-sm text-muted-foreground">
+        <p role="status" className={css.muted}>
           {friends.length ? `${friends.join(" and ")} prayed for you today.` : "Your partner hasn't marked prayer yet today."}
         </p>
       ) : null}
-      <div className="flex flex-wrap gap-2">
+      <div className={css.actions}>
         {view?.youPrayedToday ? (
-          <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-accent">
-            <Check className="h-4 w-4" /> You prayed for them today
+          <span className={css.done}>
+            <Check className={css.icon} /> You prayed for them today
           </span>
         ) : (
           <Button type="button" disabled={busy || !view} onClick={() => void prayed()}>
-            <HandHeart className="mr-2 h-4 w-4" /> I prayed for you
+            I prayed for you
           </Button>
         )}
         <Button type="button" variant="ghost" onClick={() => void sendInvite(group)}>
-          <Send className="mr-2 h-4 w-4" /> Send invite again
+          Send invite again
         </Button>
       </div>
     </div>
@@ -129,37 +130,37 @@ export function PrayerPartner() {
       <button
         type="button"
         onClick={() => setOpen(true)}
-        className="flex min-h-14 w-full items-center gap-3 border-y border-border/80 py-3 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+        className={css.openRow}
       >
-        <span className="min-w-0 flex-1">
-          <span className="block font-display text-lg">Pray with a friend</span>
-          <span className="block text-sm text-muted-foreground">Each of you prays for the other every day</span>
+        <span className={css.openText}>
+          <span className={css.openTitle}>Pray with a friend</span>
+          <span className={css.openHint}>Each of you prays for the other every day</span>
         </span>
-        <ChevronRight aria-hidden className="h-4 w-4 shrink-0 text-muted-foreground" />
+        <ChevronRight aria-hidden className={css.chevron} />
       </button>
     );
   }
 
   return (
-    <section aria-labelledby="partner-title" className="border-y border-border/80 py-5">
-      <h3 id="partner-title" className="font-display text-lg">Pray with a friend</h3>
-      <p className="mt-1 text-sm leading-relaxed text-foreground">
+    <section aria-labelledby="partner-title" className={css.section}>
+      <h3 id="partner-title" className={css.title}>Pray with a friend</h3>
+      <p className={css.intro}>
         Pray for one friend every day. Each of you taps “I prayed for you”, and the other sees it. First names only, no account.
       </p>
       {partners.length ? (
-        <div className="mt-4 grid gap-3">
+        <div className={css.partners}>
           {partners.map((group) => (
             <PartnerRow key={group.id} group={group} />
           ))}
         </div>
       ) : (
-        <form className="mt-4 grid gap-3" onSubmit={(event) => void start(event)}>
-          <div className="grid gap-1.5">
+        <form className={css.form} onSubmit={(event) => void start(event)}>
+          <div className={css.field}>
             <Label htmlFor="partner-name">Your first name</Label>
             <Input id="partner-name" value={name} maxLength={30} required autoComplete="given-name" autoFocus onChange={(event) => setName(event.target.value)} />
           </div>
-          <Button type="submit" variant="outline" className="w-fit" disabled={busy || !name.trim()}>
-            <Send className="mr-2 h-4 w-4" /> Invite a friend
+          <Button type="submit" variant="outline" className={css.invite} disabled={busy || !name.trim()}>
+            Invite a friend
           </Button>
         </form>
       )}

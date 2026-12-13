@@ -11,10 +11,8 @@ export type BibleBook = {
   deuterocanon?: boolean;
 };
 
-// NOTE:
-// - The Orthodox Study Bible (OSB) uses a Septuagint-based OT and the NKJV for the NT (copyrighted).
-// - This app aligns to the OSB *book list* and uses public sources for text.
-// - For the additional Orthodox books, we attempt to use the Douay-Rheims (DRA) where available.
+// The book list follows the Orthodox Study Bible, but its text (LXX-based OT, NKJV NT) is under copyright, so the
+// text comes from public sources. The extra Orthodox books use the Douay-Rheims where bible-api.com has it.
 
 export const BIBLE_BOOKS: BibleBook[] = [
   // Pentateuch

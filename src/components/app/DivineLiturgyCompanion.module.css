@@ -1,0 +1,171 @@
+.root {
+  display: grid;
+  gap: var(--space-5);
+}
+
+.title {
+  font-size: var(--text-xl);
+  line-height: var(--leading-tight);
+  font-weight: 600;
+  letter-spacing: -0.025em;
+}
+
+.intro {
+  margin-top: var(--space-2);
+  max-width: 65ch;
+  font-size: var(--text-sm);
+  line-height: var(--leading-body);
+  color: hsl(var(--foreground));
+}
+
+.actions {
+  margin-top: var(--space-4);
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.columns {
+  display: grid;
+  gap: var(--space-5);
+}
+
+@media (min-width: 64rem) {
+  .columns {
+    grid-template-columns: minmax(0, 1.25fr) minmax(280px, 0.75fr);
+  }
+}
+
+.card {
+  padding-block: var(--space-5);
+}
+
+.partsTitle {
+  font-size: var(--text-base);
+  line-height: 1.65rem;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+}
+
+.parts {
+  margin-top: var(--space-3);
+}
+
+.parts > * + *,
+.sources > * + * {
+  border-top: var(--hairline);
+}
+
+.part {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  padding-block: var(--space-4);
+}
+
+.partNumber {
+  width: 1.25rem;
+  flex-shrink: 0;
+  text-align: right;
+  font-size: var(--text-base);
+  line-height: 1.65rem;
+  color: hsl(var(--muted-foreground));
+}
+
+.partTitle {
+  font-size: var(--text-sm);
+  line-height: 1.4rem;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+}
+
+.partCue {
+  margin-top: var(--space-1);
+  font-size: var(--text-sm);
+  line-height: var(--leading-body);
+  color: hsl(var(--foreground));
+}
+
+.partPractice {
+  margin-top: var(--space-2);
+  font-size: var(--text-sm);
+  line-height: var(--leading-body);
+}
+
+.strong {
+  font-weight: 600;
+}
+
+.aside {
+  display: grid;
+  align-content: start;
+  gap: var(--space-5);
+}
+
+.cardTitle {
+  font-size: var(--text-base);
+  line-height: 1.65rem;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+}
+
+.cues {
+  margin-top: var(--space-3);
+  display: grid;
+  gap: var(--space-2);
+  list-style: disc;
+  padding-left: var(--space-5);
+  font-size: var(--text-sm);
+  line-height: var(--leading-body);
+  color: hsl(var(--foreground));
+}
+
+.cues li::marker {
+  color: hsl(var(--muted-foreground));
+}
+
+.cardText {
+  margin-top: var(--space-2);
+  font-size: var(--text-sm);
+  line-height: var(--leading-body);
+  color: hsl(var(--foreground));
+}
+
+.sources {
+  margin-top: var(--space-2);
+}
+
+.source {
+  display: flex;
+  min-height: var(--tap);
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding-block: var(--space-3);
+  font-size: var(--text-sm);
+  line-height: 1.4rem;
+  font-weight: 500;
+}
+
+@media (hover: hover) {
+  .source:hover {
+    background-color: hsl(var(--hover));
+  }
+}
+
+/* The row fills its divider-to-divider band, so the ring sits inside it. */
+.source:focus-visible {
+  outline-offset: -2px;
+}
+
+.sourceIcon {
+  font-size: 1rem;
+  flex-shrink: 0;
+  color: hsl(var(--muted-foreground));
+}
+
+.note {
+  font-size: var(--text-sm);
+  line-height: var(--leading-body);
+  color: hsl(var(--muted-foreground));
+}

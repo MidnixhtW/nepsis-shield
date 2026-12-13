@@ -218,7 +218,8 @@ export function AudioProvider({ children }: { children: React.ReactNode }) {
     if (ambientAudioRef.current.src !== ambientTrack.url) {
       ambientAudioRef.current.src = ambientTrack.url;
     }
-    ambientAudioRef.current.play().catch((err) => console.log("Ambient play blocked", err));
+    // The browser may block autoplay; choosing the sound again after a tap starts it.
+    ambientAudioRef.current.play().catch(() => undefined);
   }, [ambientTrack, ambientVolume]);
 
   const playTrack = (track: AudioTrack) => {

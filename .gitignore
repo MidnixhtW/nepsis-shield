@@ -24,7 +24,6 @@ test-results
 *.njsproj
 *.sln
 *.sw?
-.dyad/
 
 # Playwright test artifacts
 /test-results/

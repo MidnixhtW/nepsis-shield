@@ -6,6 +6,7 @@ import { Switch } from "@/components/ui/switch";
 import { APP_REMINDER_OPTIONS, getAppReminderPrefs, setAppReminder, type AppReminderKey } from "@/lib/appReminders";
 import { nativeRemindersAvailable } from "@/lib/systemPrayerReminders";
 import { toast } from "sonner";
+import css from "./OtherReminders.module.css";
 
 // Settings: the reminders beyond the prayer times. Each is off until turned on; at most one of them comes in a day.
 export function OtherReminders() {
@@ -30,21 +31,21 @@ export function OtherReminders() {
   }
 
   return (
-    <Card id="other-reminders" className="scroll-mt-24 py-5">
-      <h2 className="text-xl">Other reminders</h2>
-      <p className="mt-1 text-sm text-muted-foreground">
+    <Card id="other-reminders" className={css.card}>
+      <h2 className={css.title}>Other reminders</h2>
+      <p className={css.intro}>
         For days that matter in the Church. At most one of these comes in a day, besides your prayer reminders.
       </p>
-      <Separator className="my-4" />
+      <Separator className={css.separator} />
       {native ? (
-        <ul className="grid gap-4">
+        <ul className={css.list}>
           {APP_REMINDER_OPTIONS.map((option) => (
-            <li key={option.key} className="flex items-start justify-between gap-4">
-              <div className="min-w-0">
-                <Label htmlFor={`reminder-${option.key}`} className="text-base font-semibold">
+            <li key={option.key} className={css.row}>
+              <div className={css.rowText}>
+                <Label htmlFor={`reminder-${option.key}`} className={css.rowLabel}>
                   {option.label}
                 </Label>
-                <p className="mt-0.5 text-sm text-muted-foreground">{option.hint}</p>
+                <p className={css.rowHint}>{option.hint}</p>
               </div>
               <Switch
                 id={`reminder-${option.key}`}
@@ -56,7 +57,7 @@ export function OtherReminders() {
           ))}
         </ul>
       ) : (
-        <p className="text-sm text-muted-foreground">
+        <p className={css.unavailable}>
           These reminders work in the Android app. On this device, the fast, memorial and name-day cards on Today can still
           add their dates to your calendar.
         </p>

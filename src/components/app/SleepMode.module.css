@@ -1,0 +1,162 @@
+.card {
+  padding-block: var(--space-5);
+}
+
+.cardDimmed {
+  color: hsl(var(--foreground));
+}
+
+.top {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+@media (min-width: 40rem) {
+  .top {
+    flex-direction: row;
+    align-items: flex-start;
+    justify-content: space-between;
+  }
+}
+
+.intro {
+  max-width: 42rem;
+  font-size: var(--text-sm);
+  line-height: var(--leading-body);
+  color: hsl(var(--muted-foreground));
+}
+
+.topActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.separator {
+  margin-block: var(--space-5);
+}
+
+.separatorDimmed {
+  background: hsl(var(--card));
+}
+
+.layout {
+  display: grid;
+  gap: var(--space-4);
+}
+
+@media (min-width: 64rem) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr) 18rem;
+  }
+}
+
+.stepTitle {
+  font-size: var(--text-lg);
+  line-height: 1.75rem;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+}
+
+.stepCount {
+  margin-top: var(--space-1);
+  font-size: var(--text-sm);
+  line-height: 1.4rem;
+  color: hsl(var(--muted-foreground));
+  font-variant-numeric: tabular-nums;
+}
+
+.stepBody {
+  margin-top: var(--space-4);
+  font-size: var(--text-base);
+  line-height: var(--leading-body);
+}
+
+.stepActions {
+  margin-top: var(--space-5);
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.stepButton {
+  min-height: 3.5rem;
+  padding-inline: var(--space-5);
+}
+
+.side {
+  display: grid;
+  align-content: start;
+  gap: var(--space-4);
+}
+
+.label {
+  font-size: var(--text-xs);
+  line-height: 1.15rem;
+  font-weight: 600;
+  color: hsl(var(--muted-foreground));
+}
+
+.lengths {
+  margin-top: var(--space-2);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-2);
+}
+
+.length {
+  border: 1px solid hsl(var(--border) / 0.6);
+  border-radius: var(--radius);
+}
+
+.length[data-state="on"] {
+  background: hsl(var(--primary));
+  color: hsl(var(--primary-foreground));
+}
+
+.clock {
+  border-top: 1px solid hsl(var(--border) / 0.6);
+  padding-top: var(--space-4);
+}
+
+.remaining {
+  font-size: var(--text-2xl);
+  line-height: 2.25rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.progress {
+  margin-top: var(--space-3);
+  height: 0.5rem;
+}
+
+.controls {
+  margin-top: var(--space-4);
+  display: flex;
+  gap: var(--space-2);
+}
+
+.start {
+  height: 4rem;
+  flex: 1 1 0%;
+  font-size: var(--text-base);
+  line-height: 1.65rem;
+}
+
+.reset {
+  height: 4rem;
+  width: 4rem;
+}
+
+.recent {
+  font-size: var(--text-sm);
+  line-height: 1.4rem;
+  color: hsl(var(--muted-foreground));
+}
+
+/* Dimmed, the screen is darker, so quiet text moves up to full ink to stay readable. */
+.dimmedText {
+  color: hsl(var(--foreground));
+}

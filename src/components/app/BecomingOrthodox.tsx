@@ -1,11 +1,12 @@
 import { useState } from "react";
-import { Check, Send } from "lucide-react";
+import { Check } from "@/components/icons";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { BACKGROUNDS, GLOSSARY, JOURNEY_STAGES } from "@/content/becomingOrthodox";
 import { getStoredItem, setStoredItem } from "@/lib/deviceStorage";
 import { cn } from "@/lib/utils";
+import css from "./BecomingOrthodox.module.css";
 import { toast } from "sonner";
 
 const KEY = "journey:becoming-orthodox:v1";
@@ -54,13 +55,13 @@ export function BecomingOrthodox() {
   }
 
   return (
-    <div className="grid gap-4">
-      <Card className="py-5 sm:py-6">
-        <h2 className="text-2xl font-semibold tracking-tight">Where are you on the way?</h2>
-        <p className="mt-2 text-sm leading-relaxed text-foreground">
+    <div className={css.root}>
+      <Card className={css.card}>
+        <h2 className={css.sectionTitle}>Where you are on the way</h2>
+        <p className={css.intro}>
           Pick the step you are on. Parishes do things a little differently, so where your priest says something different, follow your priest. What you mark here stays on this device.
         </p>
-        <ol className="mt-4 grid grid-cols-3 gap-2 sm:grid-cols-6" aria-label="Steps into the Church">
+        <ol className={css.stages} aria-label="Steps into the Church">
           {JOURNEY_STAGES.map((item, itemIndex) => {
             const active = item.id === stage.id;
             const past = itemIndex < index;
@@ -70,15 +71,12 @@ export function BecomingOrthodox() {
                   type="button"
                   aria-current={active ? "step" : undefined}
                   onClick={() => save({ ...store, stage: item.id })}
-                  className={cn(
-                    "flex h-full w-full flex-col items-start gap-1 rounded-lg border px-3 py-2.5 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
-                    active ? "border-foreground bg-hover" : "border-border hover:bg-hover",
-                  )}
+                  className={cn(css.stage, active && css.stageActive)}
                 >
-                  <span className={cn("grid h-6 w-6 place-items-center rounded-full text-xs font-bold", active || past ? "bg-accent text-accent-foreground" : "bg-muted text-muted-foreground")}>
-                    {past ? <Check aria-hidden className="h-3.5 w-3.5" /> : itemIndex + 1}
+                  <span className={cn(css.stageNumber, (active || past) && css.stageNumberReached)}>
+                    {past ? <Check aria-hidden className={css.tick} /> : itemIndex + 1}
                   </span>
-                  <span className="text-sm font-semibold leading-tight">{item.title}</span>
+                  <span className={css.stageTitle}>{item.title}</span>
                 </button>
               </li>
             );
@@ -86,23 +84,20 @@ export function BecomingOrthodox() {
         </ol>
       </Card>
 
-      <Card className="py-5 sm:py-6">
-        <h3 className="text-xl font-semibold tracking-tight">{stage.title}</h3>
-        <p className="mt-1 text-sm text-muted-foreground">Step {index + 1} of {JOURNEY_STAGES.length}, {stage.short}</p>
-        <p className="mt-2 text-sm leading-relaxed text-foreground/90">{stage.about}</p>
+      <Card className={css.card}>
+        <h3 className={css.stageHeading}>{stage.title}</h3>
+        <p className={css.stageMeta}>Step {index + 1} of {JOURNEY_STAGES.length}, {stage.short}</p>
+        <p className={css.about}>{stage.about}</p>
 
-        <h4 className="mt-5 text-xs font-semibold text-muted-foreground">What to expect</h4>
-        <ul className="mt-2 grid gap-2">
+        <h4 className={css.subhead}>What to expect</h4>
+        <ul className={css.expect}>
           {stage.expect.map((line) => (
-            <li key={line} className="flex gap-2.5 text-sm leading-relaxed">
-              <span aria-hidden className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" />
-              <span>{line}</span>
-            </li>
+            <li key={line}>{line}</li>
           ))}
         </ul>
 
-        <h4 className="mt-5 text-xs font-semibold text-muted-foreground">Next steps</h4>
-        <ul className="mt-2 grid gap-2">
+        <h4 className={css.subhead}>Next steps</h4>
+        <ul className={css.steps}>
           {stage.steps.map((step) => {
             const checked = store.done.includes(`${stage.id}:${step}`);
             return (
@@ -112,26 +107,26 @@ export function BecomingOrthodox() {
                   role="checkbox"
                   aria-checked={checked}
                   onClick={() => toggleStep(step)}
-                  className="flex w-full items-start gap-3 rounded-lg border border-border/60 px-3.5 py-3 text-left text-sm hover:bg-muted/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                  className={css.step}
                 >
-                  <span className={cn("mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-md border", checked ? "border-accent bg-accent text-accent-foreground" : "border-border")}>
-                    {checked ? <Check aria-hidden className="h-3.5 w-3.5" /> : null}
+                  <span className={cn(css.box, checked && css.boxChecked)}>
+                    {checked ? <Check aria-hidden className={css.tick} /> : null}
                   </span>
-                  <span className={cn(checked && "text-muted-foreground line-through")}>{step}</span>
+                  <span className={cn(checked && css.stepDone)}>{step}</span>
                 </button>
               </li>
             );
           })}
         </ul>
 
-        <div className="mt-5 flex flex-wrap gap-2">
+        <div className={css.actions}>
           {index < JOURNEY_STAGES.length - 1 ? (
             <Button type="button" onClick={() => save({ ...store, stage: JOURNEY_STAGES[index + 1].id })}>
               I'm ready for: {JOURNEY_STAGES[index + 1].title}
             </Button>
           ) : null}
           <Button type="button" variant="outline" onClick={() => void shareWithSponsor()}>
-            <Send className="mr-2 h-4 w-4" /> Share with my sponsor
+            Share with my sponsor
           </Button>
         </div>
       </Card>
@@ -139,19 +134,16 @@ export function BecomingOrthodox() {
       <Card>
         <Accordion type="multiple">
           <AccordionItem value="from">
-            <AccordionTrigger className="text-base font-semibold">Where you're coming from</AccordionTrigger>
+            <AccordionTrigger className={css.groupTrigger}>Where you're coming from</AccordionTrigger>
             <AccordionContent>
-              <Accordion type="single" collapsible className="rounded-lg border px-4">
+              <Accordion type="single" collapsible>
                 {BACKGROUNDS.map((background) => (
-                  <AccordionItem key={background.id} value={background.id} className="last:border-b-0">
-                    <AccordionTrigger className="text-sm font-semibold">{background.label}</AccordionTrigger>
+                  <AccordionItem key={background.id} value={background.id} className={css.background}>
+                    <AccordionTrigger className={css.backgroundTrigger}>{background.label}</AccordionTrigger>
                     <AccordionContent>
-                      <ul className="grid gap-2">
+                      <ul className={css.notes}>
                         {background.notes.map((note) => (
-                          <li key={note} className="flex gap-2.5 text-sm leading-relaxed">
-                            <span aria-hidden className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" />
-                            <span>{note}</span>
-                          </li>
+                          <li key={note}>{note}</li>
                         ))}
                       </ul>
                     </AccordionContent>
@@ -160,14 +152,14 @@ export function BecomingOrthodox() {
               </Accordion>
             </AccordionContent>
           </AccordionItem>
-          <AccordionItem value="words" className="border-b-0">
-            <AccordionTrigger className="text-base font-semibold">Words you'll hear</AccordionTrigger>
+          <AccordionItem value="words" className={css.lastGroup}>
+            <AccordionTrigger className={css.groupTrigger}>Words you'll hear</AccordionTrigger>
             <AccordionContent>
-              <dl className="grid gap-3 sm:grid-cols-2">
+              <dl className={css.glossary}>
                 {GLOSSARY.map(([term, meaning]) => (
                   <div key={term}>
-                    <dt className="text-sm font-semibold">{term}</dt>
-                    <dd className="text-sm leading-relaxed text-foreground">{meaning}</dd>
+                    <dt className={css.term}>{term}</dt>
+                    <dd className={css.meaning}>{meaning}</dd>
                   </div>
                 ))}
               </dl>

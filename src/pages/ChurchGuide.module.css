@@ -1,0 +1,263 @@
+.page {
+  min-height: 100dvh;
+  background: hsl(var(--background));
+  color: hsl(var(--foreground));
+}
+
+.header {
+  margin-inline: auto;
+  display: flex;
+  max-width: 56rem;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding-inline: var(--space-5);
+  padding-top: max(1rem, env(safe-area-inset-top));
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  border-radius: var(--radius);
+}
+
+.brandMark {
+  width: 2.25rem;
+  height: 2.25rem;
+  color: hsl(var(--foreground));
+}
+
+.brandName {
+  font-family: var(--font-heading);
+  letter-spacing: var(--heading-tracking);
+  font-size: var(--text-base);
+  line-height: 1.65rem;
+  font-weight: 600;
+}
+
+.main {
+  margin-inline: auto;
+  max-width: 48rem;
+  padding: var(--space-6) var(--space-5) 5rem;
+}
+
+.footer {
+  border-top: 1px solid hsl(var(--border) / 0.5);
+}
+
+.footerNav {
+  margin-inline: auto;
+  display: flex;
+  max-width: 56rem;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: var(--space-5);
+  row-gap: var(--space-2);
+  padding: var(--space-6) var(--space-5);
+  font-size: var(--text-sm);
+  line-height: 1.4rem;
+  color: hsl(var(--foreground) / 0.75);
+}
+
+@media (hover: hover) {
+  .footerLink:hover {
+    color: hsl(var(--foreground));
+  }
+}
+
+.section {
+  padding-block: var(--space-6);
+}
+
+.sectionTitle {
+  font-size: var(--text-xl);
+  line-height: var(--leading-tight);
+}
+
+.sectionBody {
+  margin-top: var(--space-3);
+  display: grid;
+  gap: var(--space-3);
+  font-size: var(--text-base);
+  line-height: var(--leading-body);
+}
+
+.keep {
+  padding-block: var(--space-6);
+}
+
+.keepLine {
+  max-width: 32rem;
+  font-size: var(--text-base);
+  line-height: 1.65rem;
+}
+
+.keepActions {
+  margin-top: var(--space-5);
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+.keepPrimary {
+  height: 3rem;
+  padding-inline: var(--space-6);
+  font-size: var(--text-base);
+  line-height: 1.65rem;
+  font-weight: 600;
+}
+
+.keepSecondary {
+  height: 3rem;
+  padding-inline: var(--space-5);
+}
+
+.keepNote {
+  margin-top: var(--space-3);
+  font-size: var(--text-sm);
+  line-height: 1.4rem;
+  color: hsl(var(--foreground) / 0.75);
+}
+
+.breadcrumb {
+  font-size: var(--text-sm);
+  line-height: 1.4rem;
+  font-weight: 600;
+  color: hsl(var(--foreground));
+  text-decoration: underline;
+  text-decoration-color: hsl(var(--border));
+  text-underline-offset: 3px;
+}
+
+.title {
+  margin-top: var(--space-3);
+  text-wrap: balance;
+  font-size: var(--text-title);
+  line-height: 1.1;
+}
+
+.indexTitle {
+  text-wrap: balance;
+  font-size: var(--text-title);
+  line-height: 1.1;
+}
+
+.lead {
+  margin-top: var(--space-3);
+  font-size: var(--text-base);
+  line-height: 1.65rem;
+  color: hsl(var(--foreground) / 0.85);
+}
+
+.greeting {
+  margin-top: var(--space-4);
+  font-size: var(--text-base);
+  line-height: 1.65rem;
+}
+
+.greetingWords {
+  color: hsl(var(--rubric));
+}
+
+.leadGap {
+  height: var(--space-5);
+}
+
+.dates {
+  display: grid;
+  gap: var(--space-1);
+}
+
+.external {
+  display: inline-flex;
+  width: fit-content;
+  align-items: center;
+  gap: var(--space-2);
+  font-weight: 600;
+  color: hsl(var(--foreground));
+  text-decoration: underline;
+  text-decoration-color: hsl(var(--border));
+  text-underline-offset: 3px;
+}
+
+@media (hover: hover) {
+  .breadcrumb:hover,
+  .external:hover {
+    text-decoration-color: hsl(var(--foreground));
+  }
+}
+
+.advice {
+  color: hsl(var(--foreground) / 0.8);
+}
+
+.days {
+  display: grid;
+  gap: var(--space-5);
+}
+
+.dayDate {
+  font-size: var(--text-sm);
+  line-height: 1.4rem;
+  color: hsl(var(--foreground) / 0.75);
+}
+
+.dayTitle {
+  font-weight: 600;
+}
+
+.dayPrayer {
+  margin-top: var(--space-1);
+}
+
+.dayPractice {
+  margin-top: var(--space-1);
+  color: hsl(var(--foreground) / 0.85);
+}
+
+.prayer {
+  font-size: var(--text-lg);
+  line-height: var(--leading-body);
+}
+
+.entries {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.saintEntries {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.entryLink {
+  font-weight: 600;
+  text-underline-offset: 2px;
+}
+
+@media (hover: hover) {
+  .entryLink:hover {
+    text-decoration: underline;
+  }
+}
+
+.entryNote {
+  color: hsl(var(--foreground) / 0.75);
+}
+
+@media (min-width: 40rem) {
+  .header {
+    padding-inline: var(--space-6);
+    padding-top: var(--space-5);
+  }
+
+  .main {
+    padding-inline: var(--space-6);
+    padding-top: 4rem;
+  }
+
+  .footerNav {
+    padding-inline: var(--space-6);
+  }
+}

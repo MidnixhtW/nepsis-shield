@@ -1,5 +1,4 @@
 import { useEffect, useState } from "react";
-import { Bell, CalendarPlus } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
@@ -16,6 +15,7 @@ import { toast } from "sonner";
 import { REMINDER_PREFS_KEY } from "@/lib/prayerReminderPrefs";
 import { useSettings } from "@/hooks/useSettings";
 import { syncWebPush, webPushActive, webPushSupported, type PushReminders, type PushResult } from "@/lib/webPush";
+import css from "./PrayerReminders.module.css";
 
 type PrayerTime = "morning" | "evening" | "night" | "scroll" | "angelus";
 type ReminderPrefs = Record<PrayerTime, { enabled: boolean; time: string }>;
@@ -224,24 +224,23 @@ export function PrayerReminders() {
   }
 
   return (
-    <Card id="prayer-reminders" className="scroll-mt-24 py-5">
-      <div className="flex items-start justify-between gap-3">
+    <Card id="prayer-reminders" className={css.card}>
+      <div className={css.header}>
         <div>
-          <h2 className="text-lg font-semibold tracking-tight">Prayer reminders</h2>
-          <p className="mt-1 text-sm text-muted-foreground">
+          <h2 className={css.title}>Prayer reminders</h2>
+          <p className={css.intro}>
             {native || push
               ? "A reminder at the time you choose, every day."
               : "In a browser, reminders go in your calendar app. Turn one on, then add it to your calendar. The Android app sends them as notifications."}
             {push ? " On iPhone, add the app to your Home Screen first." : ""}
           </p>
         </div>
-        <Bell className="h-5 w-5 text-muted-foreground" />
       </div>
-      <Separator className="my-4" />
-      <div className="grid gap-3">
+      <Separator className={css.separator} />
+      <div className={css.list}>
         {(Object.keys(prayerLabels) as PrayerTime[]).filter((key) => key !== "angelus" || settings.westernRite).map((key) => (
-          <div key={key} className="grid gap-3 rounded-lg border border-border/60 bg-muted/20 p-4 sm:grid-cols-[1fr_auto] sm:items-center">
-            <div className="flex items-center gap-3">
+          <div key={key} className={css.row}>
+            <div className={css.rowMain}>
               <Switch
                 aria-label={`${prayerLabels[key]} reminder`}
                 checked={isOn(key)}
@@ -249,28 +248,28 @@ export function PrayerReminders() {
                 onCheckedChange={(checked) => void toggle(key, checked)}
               />
               <div>
-                <p className="text-sm font-semibold">{prayerLabels[key]}</p>
-                {prayerHints[key] ? <p className="text-sm text-muted-foreground">{prayerHints[key]}</p> : null}
-                <p role="status" className="text-sm text-muted-foreground">{statusLine(key)}</p>
+                <p className={css.rowLabel}>{prayerLabels[key]}</p>
+                {prayerHints[key] ? <p className={css.rowHint}>{prayerHints[key]}</p> : null}
+                <p role="status" className={css.rowHint}>{statusLine(key)}</p>
               </div>
             </div>
-            <div className="flex flex-wrap gap-2 sm:justify-end">
+            <div className={css.rowControls}>
               <input
                 type="time"
                 value={reminders[key].time}
                 disabled={busy !== null}
                 onChange={(event) => void changeTime(key, event.target.value)}
-                className="h-10 touch:min-h-11 rounded-lg border border-input bg-background px-3 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+                className={css.time}
                 aria-label={`${prayerLabels[key]} reminder time`}
               />
               {!native && reminders[key].enabled && !(push && pushOn) ? (
                 <Button
                   type="button"
                   variant="outline"
-                  className="border-border/60"
+                  className={css.calendarButton}
                   onClick={() => addToCalendar(key)}
                 >
-                  <CalendarPlus className="mr-2 h-4 w-4" /> Add to calendar
+                  Add to calendar
                 </Button>
               ) : null}
             </div>
