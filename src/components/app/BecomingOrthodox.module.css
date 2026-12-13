@@ -147,7 +147,7 @@
   width: 100%;
   align-items: flex-start;
   gap: var(--space-3);
-  padding: var(--space-3) var(--space-1);
+  padding-block: var(--space-3);
   text-align: left;
   font-size: var(--text-sm);
   line-height: 1.4rem;

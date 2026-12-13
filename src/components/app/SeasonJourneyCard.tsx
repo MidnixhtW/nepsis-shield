@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState, type FormEvent } from "react";
 import { format } from "date-fns";
 import { Link } from "react-router";
-import { Check, ChevronDown, ExternalLink } from "@/components/icons";
+import { ChevronDown, ExternalLink } from "@/components/icons";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { getStoredItem, setStoredItem } from "@/lib/deviceStorage";
@@ -28,7 +28,6 @@ import { Input } from "@/components/ui/input";
 import { toast } from "sonner";
 import css from "./SeasonJourneyCard.module.css";
 
-const STORE_KEY = "fasting-journeys:v1";
 /** True once native fast reminders are on, so they can be rolled forward each time the app opens. */
 const FAST_REMINDERS_KEY = "fasting-journeys:native-reminders";
 
@@ -252,7 +251,7 @@ function KeepingTogether({ season }: { season: SeasonInstance }) {
 
 // For the first days after a fast: the feast it led to, and the journey kept, without a score. The feast's own greeting
 // ("Christ is born!") is on the feast-greeting card, so it is not repeated here.
-function FastEnding({ season, kept }: { season: SeasonInstance; kept: number[] }) {
+function FastEnding({ season }: { season: SeasonInstance }) {
   return (
     <Card className={cn(css.card, css.cardRoomy)} aria-labelledby="season-ending-title">
       <h2 id="season-ending-title" className={css.title}>
@@ -268,12 +267,6 @@ function FastEnding({ season, kept }: { season: SeasonInstance; kept: number[] }
 
 /** Show the next season on Today once it is this close. */
 const UPCOMING_WINDOW_DAYS = 30;
-
-type JourneyStore = Record<string, number[]>;
-
-function readStore(): JourneyStore {
-  return getStoredItem<JourneyStore>(STORE_KEY) ?? {};
-}
 
 function DayBody({ day }: { day: JourneyDay }) {
   return (
@@ -312,12 +305,10 @@ function JourneyList({
   season,
   calendar,
   todayIndex,
-  kept,
 }: {
   season: SeasonInstance;
   calendar: ChurchCalendar;
   todayIndex: number;
-  kept: number[];
 }) {
   const [open, setOpen] = useState<number | null>(null);
   return (
@@ -336,7 +327,6 @@ function JourneyList({
             >
               <span className={css.listDate}>{format(addDays(season.start, index), "EEE d MMM")}</span>
               <span className={css.listTitle}>{day.title}</span>
-              {kept.includes(index) ? <Check role="img" aria-hidden={false} aria-label="Kept" className={css.keptIcon} /> : null}
               <ChevronDown className={cn(css.chevron, css.listChevron, expanded && css.chevronOpen)} />
             </button>
             {expanded ? (
@@ -351,9 +341,9 @@ function JourneyList({
   );
 }
 
-// The current fasting season's day, with a gentle "kept today" mark; or the next season when it is close.
+// The current fasting season's day, or the next season when it is close. There is no per-day mark of a fast kept:
+// fasting is between the person and God (Mt 6:16-18), so only the anonymous count of those keeping it together shows.
 export function SeasonJourneyCard({ today, calendar }: { today: Date; calendar: ChurchCalendar }) {
-  const [store, setStore] = useState<JourneyStore>(readStore);
   const [showAll, setShowAll] = useState(false);
   const [bodyOpen, setBodyOpen] = useState(startsOpenOnWideScreen);
   const active = useMemo(() => currentSeason(today, calendar), [today, calendar]);
@@ -363,15 +353,6 @@ export function SeasonJourneyCard({ today, calendar }: { today: Date; calendar: 
   if (active) {
     const { season, index } = active;
     const day = journeyDay(season, index, calendar);
-    const kept = store[season.key] ?? [];
-    const keptToday = kept.includes(index);
-
-    function toggleKept() {
-      const next = keptToday ? kept.filter((value) => value !== index) : [...kept, index].sort((a, b) => a - b);
-      const updated = { ...store, [season.key]: next };
-      setStoredItem(STORE_KEY, updated);
-      setStore(updated);
-    }
 
     return (
       <section className={css.section} aria-labelledby="season-journey-title">
@@ -381,7 +362,7 @@ export function SeasonJourneyCard({ today, calendar }: { today: Date; calendar: 
             <DayBody day={day} />
           </div>
         ) : (
-          // On a phone the day's verse and practice start folded, so the kept mark sits close to the title.
+          // On a phone the day's verse and practice start folded.
           <button
             type="button"
             aria-expanded={false}
@@ -393,17 +374,6 @@ export function SeasonJourneyCard({ today, calendar }: { today: Date; calendar: 
           </button>
         )}
 
-        <div className={css.keptRow}>
-          <Button
-            type="button"
-            variant="outline"
-            aria-pressed={keptToday}
-            onClick={toggleKept}
-          >
-            {keptToday ? "Kept today" : "Mark today as kept"}
-          </Button>
-          {keptToday ? <span className={css.meta}>Glory to God.</span> : null}
-        </div>
 
         <p className={css.fastingNote}>
           {season.fastingNote}
@@ -424,7 +394,7 @@ export function SeasonJourneyCard({ today, calendar }: { today: Date; calendar: 
             <Link to={`/fasts/${season.id}`} className={cn(css.link, css.tapLink, css.about)}>
               About the {season.name}: dates and how it is kept
             </Link>
-            <JourneyList season={season} calendar={calendar} todayIndex={index} kept={kept} />
+            <JourneyList season={season} calendar={calendar} todayIndex={index} />
             <div className={css.shareRow}>
               <ShareSeasonButton season={season} />
               <FastRemindersButton today={today} calendar={calendar} />
@@ -436,7 +406,7 @@ export function SeasonJourneyCard({ today, calendar }: { today: Date; calendar: 
   }
 
   if (ended) {
-    return <FastEnding season={ended.season} kept={store[ended.season.key] ?? []} />;
+    return <FastEnding season={ended.season} />;
   }
 
   if (upcoming && upcoming.daysUntil <= UPCOMING_WINDOW_DAYS) {
@@ -473,7 +443,7 @@ export function SeasonJourneyCard({ today, calendar }: { today: Date; calendar: 
                 <DayBody day={firstDay} />
               </div>
             </div>
-            <JourneyList season={season} calendar={calendar} todayIndex={-1} kept={[]} />
+            <JourneyList season={season} calendar={calendar} todayIndex={-1} />
           </div>
         ) : null}
       </Card>

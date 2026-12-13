@@ -28,6 +28,8 @@ import { t } from "@/i18n";
 import { prayerMinutes } from "@/lib/prayerLength";
 import { artAvoidingToday } from "@/lib/hourArt";
 import css from "./PrayerHub.module.css";
+import { isPersonalTab } from "@/lib/personalTabs";
+import { recommendedTime } from "@/content/dailyPrayerSteps";
 
 export type PrayerTab = "daily" | "rule" | "family" | "prayers" | "names" | "services" | "groups" | "counter" | "prep" | "communion" | "journal" | "sleep" | "rosary" | "stations" | "lectio" | "compline-west" | "lauds-west" | "vespers-west" | "novena";
 
@@ -89,13 +91,11 @@ function withoutTodaysIcon(tile: LauncherTile, now: Date, calendar: ChurchCalend
   return tile.art ? { ...tile, art: artAvoidingToday(tile.art, now, calendar) } : tile;
 }
 
-/** Morning until noon, evening until eight, then night prayers. */
+/** The same hours as Today: morning until noon, evening until nine, then night prayers. */
 function prayerForHour(now: Date, tiles: LauncherTile[] = launcher[0].tiles) {
   const [morning, evening, night] = tiles;
-  const hour = now.getHours();
-  if (hour >= 4 && hour < 12) return morning;
-  if (hour >= 12 && hour < 20) return evening;
-  return night;
+  const time = recommendedTime(now);
+  return time === "morning" ? morning : time === "evening" ? evening : night;
 }
 
 // On one of the Twelve Great Feasts (or Pascha), the feast leads Pray instead of the prayers for the hour.
@@ -118,8 +118,6 @@ function feastTile(now: Date, calendar: ChurchCalendar): LauncherTile | null {
   return { to: `/feasts/${feast.slug}`, art: FEAST_ART[feast.slug], label: feast.name, hint: "Today's feast", cta: "Open" };
 }
 
-// These open from Me, so their back link returns there.
-const PERSONAL_TABS: PrayerTab[] = ["rule", "names", "groups", "journal"];
 
 const titles: Record<PrayerTab, string> = {
   daily: "Daily prayer",
@@ -200,7 +198,7 @@ export function PrayerHub({ tab }: { tab: PrayerTab | null }) {
     );
   }
 
-  const personal = PERSONAL_TABS.includes(tab);
+  const personal = isPersonalTab(tab);
   return (
     <div className={css.practice}>
       <SectionBackBar backTo={personal ? "/me" : "/pray"} backLabel={personal ? "Me" : "Pray"} title={titles[tab]} favoriteTo={`/pray?tab=${tab}`} />

@@ -101,8 +101,18 @@
   color: hsl(var(--muted-foreground));
 }
 
+/* The day shown reads as the current value; the buttons beside it are quieter. */
+.day > span {
+  font-weight: 600;
+  color: hsl(var(--foreground));
+}
+
 .dayButton {
   padding-inline: var(--space-2);
+  font-weight: 400;
+  color: hsl(var(--muted-foreground));
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
 }
 
 .listen {

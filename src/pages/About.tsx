@@ -116,7 +116,7 @@ export default function About() {
           </p>
           <p>
             The mark is the round shield the soldier saints George, Demetrius and Theodore carry in their icons, with the three-bar
-            Byzantine cross and IC XC NIKA, &ldquo;Jesus Christ conquers&rdquo;, as on the prosphora seal. The shield, the tab icons and the prayer
+            eight-pointed cross, its footrest raised toward the penitent thief, and IC XC NIKA, &ldquo;Jesus Christ conquers&rdquo;, as on the prosphora seal. The shield, the tab icons and the prayer
             rope drawings were made with ElevenLabs image generation.
           </p>
         </Section>

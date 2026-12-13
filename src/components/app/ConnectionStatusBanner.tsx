@@ -15,14 +15,19 @@ export function ConnectionStatusBanner() {
   useEffect(() => {
     hasMounted.current = true;
     let hideTimer: number | undefined;
+    // Said once, then out of the way: the app keeps working offline, so the notice need not stay.
+    const OFFLINE_NOTICE_MS = 5000;
+    if (!navigator.onLine) hideTimer = window.setTimeout(() => setStatus("online"), OFFLINE_NOTICE_MS);
 
     function handleOffline() {
       if (hideTimer) window.clearTimeout(hideTimer);
       setStatus("offline");
+      hideTimer = window.setTimeout(() => setStatus("online"), OFFLINE_NOTICE_MS);
     }
 
     function handleOnline() {
       if (!hasMounted.current) return;
+      if (hideTimer) window.clearTimeout(hideTimer);
       setStatus("reconnected");
       hideTimer = window.setTimeout(() => setStatus("online"), 3200);
     }

@@ -9,14 +9,10 @@ test("before the Nativity Fast, Today shows the countdown and a preview", async 
   await expect(page.getByRole("heading", { name: "The Nativity Fast begins" })).toBeVisible();
 });
 
-test("during the fast, today's day can be marked kept and stays kept", async ({ page }) => {
+test("during the fast, Today shows the day with no per-day tally of fasting", async ({ page }) => {
   await page.clock.setFixedTime(new Date(2026, 10, 21, 10, 0)); // November 21, 2026
   await page.goto("/today");
   await expect(page.getByRole("heading", { name: "Entrance of the Theotokos into the Temple" })).toBeVisible();
-
-  await page.getByRole("button", { name: "Mark today as kept" }).click();
-  await expect(page.getByRole("button", { name: "Kept today" })).toBeVisible();
-  await page.reload();
-  await expect(page.getByRole("button", { name: "Kept today" })).toBeVisible();
-  await expect(page.getByText("1 of 40 days kept", { exact: false })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Mark today as kept" })).toHaveCount(0);
+  await expect(page.getByText("days kept", { exact: false })).toHaveCount(0);
 });

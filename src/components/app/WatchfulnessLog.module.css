@@ -1,12 +1,10 @@
 .title {
-  padding-inline: var(--space-1);
   font-size: var(--text-lg);
   line-height: 1.75rem;
 }
 
 .line {
   margin-top: var(--space-1);
-  padding-inline: var(--space-1);
   font-size: var(--text-base);
   line-height: 1.65rem;
 }

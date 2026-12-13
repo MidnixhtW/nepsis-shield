@@ -2,7 +2,8 @@
 import { useNavigate } from "react-router";
 import { Button } from "@/components/ui/button";
 import { CrisisResources } from "@/components/app/CrisisResources";
-import { GroundResetButton } from "@/components/app/GroundMeNow";
+import { GroundResetButton, groundingLine } from "@/components/app/GroundMeNow";
+import { useResponderMode } from "@/lib/responderMode";
 import { helpItems, rememberHelpChoice, targetPath, type HelpTarget } from "@/lib/shieldTriggers";
 import { cn } from "@/lib/utils";
 import css from "./NeedHelpNow.module.css";
@@ -16,6 +17,7 @@ export function NeedHelpNow({
   onChoose?: () => void;
 }) {
   const navigate = useNavigate();
+  const [mode] = useResponderMode();
 
   return (
     <div className={css.root}>
@@ -23,7 +25,9 @@ export function NeedHelpNow({
         <h2 className={css.title}>Take sixty seconds</h2>
         <p className={cn("scripture-text", css.lead)}>Breathe, pray, then choose what is happening.</p>
       </div>
-      <GroundResetButton className={css.reset}>Start a 60-second reset</GroundResetButton>
+      <CrisisResources />
+      <GroundResetButton className={css.reset}>Start the 60-second reset</GroundResetButton>
+      <p className={css.roleLine}>{groundingLine(mode)}</p>
 
       <div className={css.choices}>
         {helpItems.map((item) => {
@@ -48,7 +52,6 @@ export function NeedHelpNow({
           );
         })}
       </div>
-      <CrisisResources />
     </div>
   );
 }

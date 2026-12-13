@@ -28,7 +28,8 @@ import { TodayFold } from "@/components/app/TodayFold";
 import { WesternAdventCard } from "@/components/app/WesternAdventCard";
 import { ShieldTriggers } from "@/components/app/ShieldTriggers";
 import { TraditionPrompt } from "@/components/app/TraditionPicker";
-import { fastingAdvice, getTradition, traditionChosen, westernSeasonLine } from "@/lib/tradition";
+import { fastingAdvice, getTradition, isEasternCatholic, traditionChosen, westernSeasonLine } from "@/lib/tradition";
+import { orthodoxPascha, westernPascha } from "@/lib/fastingSeasons";
 import { buildOcaDailyUrl, readingText } from "@/lib/orthocal";
 import { isWarriorSaint } from "@/lib/warriorSaints";
 import { saveWidgetSnapshot } from "@/lib/widgetSnapshot";
@@ -44,6 +45,13 @@ export function TodayOverview({ onNavigate, onOpenRoute }: {
   const showSkeleton = useDelayed(q.isLoading);
   const tradition = getTradition(settings);
   const western = tradition === "western-rite";
+  // Melkite and Ruthenian parishes keep Pascha with Rome, but the daily readings come from the Orthodox Paschal cycle.
+  // In a year when the two Paschas differ, say so and leave out the tone, which would be the Orthodox one.
+  const parishPascha = westernPascha(today.getFullYear());
+  const cycleDiffers =
+    isEasternCatholic(tradition) &&
+    settings.calendarMode === "western" &&
+    parishPascha.getTime() !== orthodoxPascha(today.getFullYear()).getTime();
   // One invitation at a time: "How do you pray?" first, then setting up a rule.
   const [askTradition, setAskTradition] = useState(() => !traditionChosen(settings));
   const sourceUrl = settings.jurisdiction === "goarch"
@@ -70,7 +78,7 @@ export function TodayOverview({ onNavigate, onOpenRoute }: {
             today={today}
             calendar={settings.calendarMode}
             saints={q.data?.saints}
-            tone={western ? undefined : q.data?.tone?.value}
+            tone={western || cycleDiffers ? undefined : q.data?.tone?.value}
             fasting={q.data?.fasting}
             westernSeason={western ? westernSeasonLine(today, settings.calendarMode) : undefined}
           />
@@ -102,6 +110,13 @@ export function TodayOverview({ onNavigate, onOpenRoute }: {
           <section aria-labelledby="today-readings" className={css.section}>
             <h2 id="today-readings" className={css.sectionTitle}>Today&rsquo;s readings</h2>
             {western ? <p className={css.note}>The Byzantine readings for today. Your parish reads the Western propers at Mass.</p> : null}
+            {cycleDiffers ? (
+              <p className={css.note}>
+                These readings follow the Orthodox Paschal cycle. This year your parish keeps Pascha on{" "}
+                {format(parishPascha, "MMMM d")}, so Sunday readings and fasting days may differ. Your eparchy&rsquo;s
+                calendar has the readings for your parish.
+              </p>
+            ) : null}
             <DailyContentStatus date={today} data={q.data} failed={q.isError} refreshing={q.isFetching} onRetry={retry} />
             {q.isLoading ? (
               showSkeleton ? <TextSkeleton heading lines={3} className={css.skeleton} /> : null
@@ -209,11 +224,11 @@ export function TodayOverview({ onNavigate, onOpenRoute }: {
             <section aria-label="Help now" className={css.help}>
               <div id="ground" className={css.helpRow}>
                 <div className={css.helpText}>
-                  <p className={css.helpTitle}>A minute to steady yourself</p>
+                  <p className={css.helpTitle}>60-second reset</p>
                   <p className={css.helpLine}>Four steps of breath and prayer.</p>
                 </div>
                 <GroundResetButton variant="outline" size="sm" defaultOpen={groundOnLoad}>
-                  Start reset
+                  Start
                 </GroundResetButton>
               </div>
             </section>

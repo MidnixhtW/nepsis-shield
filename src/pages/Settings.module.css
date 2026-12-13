@@ -89,7 +89,6 @@
 .toggleRowSplit {
   margin-top: var(--space-4);
   border-top: 1px solid hsl(var(--border) / 0.6);
-  padding-inline: var(--space-1);
   padding-top: var(--space-3);
 }
 
@@ -103,11 +102,10 @@
 }
 
 .toggleListItem {
-  padding: var(--space-3) var(--space-1);
+  padding-block: var(--space-3);
 }
 
 .inset {
-  padding-inline: var(--space-1);
 }
 
 .softButton {

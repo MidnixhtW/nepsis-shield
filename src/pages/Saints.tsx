@@ -188,7 +188,7 @@ export default function Saints() {
           ) : null}
 
           <p className={css.care}>
-            If you may harm yourself or someone else, seek immediate help from emergency services, a trusted person, clergy, or a qualified clinician. Prayer and treatment are not enemies.
+            If you may harm yourself or someone else, seek immediate help from emergency services, a trusted person, clergy, or a qualified clinician. In the U.S., call or text <a href="tel:988">988</a>. Prayer and treatment are not enemies.
           </p>
         </Card>
 

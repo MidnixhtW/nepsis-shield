@@ -1,6 +1,17 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+  AlertDialogTrigger,
+} from "@/components/ui/alert-dialog";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Label } from "@/components/ui/label";
@@ -23,7 +34,7 @@ import { ReaderVoiceSettings } from "@/components/app/ReaderVoiceSettings";
 import { PageHead } from "@/components/app/PageHead";
 import { ThemeToggle } from "@/components/app/ThemeToggle";
 import { TraditionPicker } from "@/components/app/TraditionPicker";
-import { getTradition, isEasternCatholic } from "@/lib/tradition";
+import { getTradition, isEasternCatholic, traditionChosen } from "@/lib/tradition";
 import type { CalendarMode, Jurisdiction, LanguagePref } from "@/lib/settings";
 
 import { removeStoredItem } from "@/lib/deviceStorage";
@@ -118,10 +129,7 @@ export default function Settings() {
 
   return (
     <PageContainer>
-      <PageHead
-        title="Settings"
-        actions={<Button asChild variant="outline" size="sm"><Link to="/today">Back to app</Link></Button>}
-      />
+      <PageHead title="Settings" />
 
       <div className={css.grid}>
 
@@ -133,7 +141,7 @@ export default function Settings() {
             <div className={css.cardHeadText}>
               <h2 className={css.cardTitle}>Your role</h2>
               <p id="role-help" className={css.help}>
-                What you do day to day. It shapes Today, the guide and Ground Me Now.
+                What you do day to day. It shapes Today, the guide and the 60-second reset.
               </p>
             </div>
           </div>
@@ -161,6 +169,9 @@ export default function Settings() {
               <p className={css.help}>Sets the prayers, fasting notes and church links. Your exact jurisdiction is under Advanced.</p>
             </div>
           </div>
+          {!traditionChosen(settings) ? (
+            <p className={css.help}>Until you choose, the app follows Orthodox (OCA) usage.</p>
+          ) : null}
           <div className={css.pickerSlot}>
             <TraditionPicker />
           </div>
@@ -238,7 +249,7 @@ export default function Settings() {
           <div className={css.inset}>
             <div className={css.toggleRow}>
               <div>
-                <Label htmlFor="show-grounding" className={css.optionLabel}>Show Ground Me Now on Today</Label>
+                <Label htmlFor="show-grounding" className={css.optionLabel}>Show the 60-second reset on Today</Label>
                 <p className={css.note}>Keeps the reset in reach on the first screen.</p>
               </div>
               <Switch
@@ -336,7 +347,24 @@ export default function Settings() {
       </div>
 
       <div className={css.footer}>
-        <Button type="button" variant="outline" onClick={reset}>Reset</Button>
+        <AlertDialog>
+          <AlertDialogTrigger asChild>
+            <Button type="button" variant="outline">Reset all settings</Button>
+          </AlertDialogTrigger>
+          <AlertDialogContent>
+            <AlertDialogHeader>
+              <AlertDialogTitle>Reset all settings?</AlertDialogTitle>
+              <AlertDialogDescription>
+                Reminder times, calendar, jurisdiction, language, text size and contrast go back to their defaults.
+                Your prayer list, journal and groups are kept.
+              </AlertDialogDescription>
+            </AlertDialogHeader>
+            <AlertDialogFooter>
+              <AlertDialogCancel>Keep my settings</AlertDialogCancel>
+              <AlertDialogAction onClick={reset}>Reset</AlertDialogAction>
+            </AlertDialogFooter>
+          </AlertDialogContent>
+        </AlertDialog>
         <p className={css.note}>Settings are kept on this phone only.</p>
       </div>
     </PageContainer>

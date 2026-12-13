@@ -264,15 +264,16 @@ function RuleSoFar({ rule }: { rule: RuleOfVigilance }) {
   );
 }
 
+// Who each choice is for, in plain words, so people can find themselves in the list.
 const roleDescriptions: Record<ResponderMode, string> = {
-  military: "Mission with restraint",
-  law: "Firm without anger",
-  fire: "Courage with crew discipline",
-  ems: "Clinical calm",
-  dispatch: "Voice in the storm",
-  custody: "Order with restraint",
-  chaplain: "Presence before answers",
-  civilian: "Everyday faithfulness",
+  military: "Active duty, Guard, reserve and veterans",
+  law: "Police, deputies and security",
+  fire: "Firefighters and rescue crews",
+  ems: "Medics, nurses and emergency care",
+  dispatch: "911 and emergency communications",
+  custody: "Corrections and detention",
+  chaplain: "Chaplains and pastoral care",
+  civilian: "Home, work and school",
 };
 
 export function QuickStartDialog({ children }: { children: ReactNode }) {

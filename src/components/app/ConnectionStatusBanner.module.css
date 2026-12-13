@@ -10,7 +10,8 @@
 }
 
 .banner {
-  pointer-events: auto;
+  /* A notice, never a lid: taps go through to Help and the menu under it. */
+  pointer-events: none;
   display: flex;
   max-width: 28rem;
   align-items: center;

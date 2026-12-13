@@ -53,7 +53,7 @@
   justify-content: space-between;
   gap: var(--space-3);
   border-bottom: var(--hairline);
-  padding: var(--space-3) var(--space-1);
+  padding-block: var(--space-3);
 }
 
 .promptLabel {

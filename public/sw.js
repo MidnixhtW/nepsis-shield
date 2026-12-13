@@ -1,4 +1,5 @@
-const CACHE_NAME = "nepsis-shield-pwa-v21";
+const CACHE_NAME = "nepsis-shield-pwa-v22";
+const NAVIGATION_TIMEOUT_MS = 4000;
 const APP_SHELL = [
   "/",
   "/today",
@@ -66,20 +67,24 @@ self.addEventListener("fetch", (event) => {
   if (url.pathname.startsWith("/audio/")) return;
 
   if (request.mode === "navigate") {
+    const saved = async () =>
+      (await caches.match(request, { ignoreVary: true })) || (await caches.match("/today")) || caches.match("/offline.html");
+    const network = fetch(request).then((response) => {
+      // An error page must never replace a good copy that would be served offline.
+      if (response.ok) {
+        const copy = response.clone();
+        caches.open(CACHE_NAME).then((cache) => cache.put(request, copy));
+      }
+      return response;
+    });
+    // One bar of signal can hold a request for half a minute. After four seconds, open the saved copy of this page if
+    // there is one; the network answer still refreshes the cache when it comes.
+    const slow = new Promise((resolve) => setTimeout(resolve, NAVIGATION_TIMEOUT_MS)).then(() =>
+      caches.match(request, { ignoreVary: true }),
+    );
+    event.waitUntil(network.catch(() => undefined));
     event.respondWith(
-      fetch(request)
-        .then((response) => {
-          // An error page must never replace a good copy that would be served offline.
-          if (response.ok) {
-            const copy = response.clone();
-            caches.open(CACHE_NAME).then((cache) => cache.put(request, copy));
-          }
-          return response;
-        })
-        .catch(async () => {
-          const cached = await caches.match(request, { ignoreVary: true });
-          return cached || caches.match("/today") || caches.match("/offline.html");
-        }),
+      Promise.race([network.catch(saved), slow.then((cached) => cached || network.catch(saved))]),
     );
     return;
   }

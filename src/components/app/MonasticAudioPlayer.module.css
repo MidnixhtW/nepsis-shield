@@ -382,7 +382,6 @@
 }
 
 .choicesTitle {
-  padding-inline: var(--space-1);
   font-size: var(--text-sm);
   line-height: 1.4rem;
   font-weight: 600;
@@ -452,7 +451,6 @@
 
 .footnote {
   margin-top: var(--space-3);
-  padding-inline: var(--space-1);
   font-size: var(--text-sm);
   line-height: 1.4rem;
   color: hsl(var(--muted-foreground));

@@ -22,7 +22,7 @@
   display: grid;
   max-width: 42rem;
   gap: var(--space-6);
-  padding: var(--space-6) var(--space-5) 5rem;
+  padding: var(--space-6) var(--space-4) 5rem;
 }
 
 .title {

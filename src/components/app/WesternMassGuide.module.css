@@ -1,7 +1,6 @@
 .guide {
   display: grid;
   gap: var(--space-6);
-  padding-inline: var(--space-1);
 }
 
 .intro {

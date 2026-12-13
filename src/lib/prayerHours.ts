@@ -45,8 +45,23 @@ export function clockTime(now: Date, role: ResponderMode) {
 export function useNow() {
   const [now, setNow] = useState(() => new Date());
   useEffect(() => {
-    const timer = setInterval(() => setNow(new Date()), 60_000);
-    return () => clearInterval(timer);
+    // On the minute, and again on waking, so "15:30" never lags the phone's own clock.
+    let timer: ReturnType<typeof setTimeout>;
+    const tick = () => {
+      const current = new Date();
+      setNow(current);
+      clearTimeout(timer);
+      timer = setTimeout(tick, 60_000 - (current.getSeconds() * 1000 + current.getMilliseconds()) + 50);
+    };
+    const onVisible = () => {
+      if (document.visibilityState === "visible") tick();
+    };
+    timer = setTimeout(tick, 60_000 - (new Date().getSeconds() * 1000) + 50);
+    document.addEventListener("visibilitychange", onVisible);
+    return () => {
+      clearTimeout(timer);
+      document.removeEventListener("visibilitychange", onVisible);
+    };
   }, []);
   return now;
 }

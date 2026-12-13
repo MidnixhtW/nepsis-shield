@@ -64,6 +64,8 @@ export type HabitStore = {
 export type DailyRhythm = {
   todayKey: string;
   today: DailyRecord;
+  /** Before four in the morning, last night's record, so night prayers said before midnight still count. */
+  lastNight?: DailyRecord;
   intentions: Intention[];
   prayerResume?: PrayerResume;
   globalResume?: GlobalResume;
@@ -96,6 +98,12 @@ function dayKey(date = new Date()) {
   const month = String(date.getMonth() + 1).padStart(2, "0");
   const day = String(date.getDate()).padStart(2, "0");
   return `${year}-${month}-${day}`;
+}
+
+/** Before four in the morning, night prayers still belong to the night before. */
+function prayerDayKey(time: string, date = new Date()) {
+  if (time !== "night" || date.getHours() >= 4) return dayKey(date);
+  return dayKey(addDays(date, -1));
 }
 
 function addDays(date: Date, days: number) {
@@ -191,6 +199,7 @@ function buildRhythm(): DailyRhythm {
   return {
     todayKey: today,
     today: todayRecord,
+    lastNight: new Date().getHours() < 4 ? store.records[prayerDayKey("night")] : undefined,
     intentions: store.intentions,
     prayerResume: store.prayerResume?.date === today ? store.prayerResume : undefined,
     globalResume: store.globalResume,
@@ -234,7 +243,7 @@ export function markHabitComplete(habit: DailyHabitKey, completed = true) {
 
 export function markPrayerComplete(time: PrayerTimeKey, mode: PrayerModeKey) {
   mutateStore((store) => {
-    const today = dayKey();
+    const today = prayerDayKey(mode === "personal" ? "personal" : time);
     const record = store.records[today] ?? emptyRecord(today);
     record.habits = { ...EMPTY_HABITS, ...record.habits, prayer: true };
     record.prayers = { ...record.prayers, [mode === "personal" ? "personal" : time]: true };

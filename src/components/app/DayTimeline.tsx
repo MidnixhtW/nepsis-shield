@@ -1,5 +1,5 @@
 import { Link } from "react-router";
-import { recommendedTime } from "@/content/dailyPrayerSteps";
+import { currentPrayerHour } from "@/content/dailyPrayerSteps";
 import { useDailyRhythm } from "@/lib/dailyHabits";
 import { useNow } from "@/lib/prayerHours";
 import css from "./DayTimeline.module.css";
@@ -9,13 +9,14 @@ import css from "./DayTimeline.module.css";
 // carries over to the next day, so there is no streak to keep or lose.
 export function DayTimeline() {
   const now = useNow();
-  const { today } = useDailyRhythm();
-  const hour = recommendedTime(now);
+  const { today, lastNight } = useDailyRhythm();
+  const hour = currentPrayerHour(now);
+  const nightSaid = !!(lastNight?.prayers.night ?? today.prayers.night);
   const steps = [
     { key: "morning", label: "Morning prayers", to: "/pray?tab=daily&begin=morning", done: !!today.prayers.morning, current: hour === "morning" },
     { key: "readings", label: "The day's readings", to: "/read?read=daily", done: !!today.habits.reading, current: false },
     { key: "evening", label: "Evening prayers", to: "/pray?tab=daily&begin=evening", done: !!today.prayers.evening, current: hour === "evening" },
-    { key: "night", label: "Night prayers", to: "/pray?tab=daily&begin=night", done: !!today.prayers.night, current: hour === "night" },
+    { key: "night", label: "Night prayers", to: "/pray?tab=daily&begin=night", done: nightSaid, current: hour === "night" },
   ];
   const doneCount = steps.filter((step) => step.done).length;
 
@@ -28,7 +29,7 @@ export function DayTimeline() {
             <li key={step.key}>
               <Link
                 to={step.to}
-                aria-label={`${step.label}: ${step.done ? "done" : "not yet"}`}
+                aria-label={`${step.label}: ${step.done ? "said" : step.current ? "now" : "not yet"}`}
                 className={css.row}
                 data-current={step.current && !step.done ? "" : undefined}
                 data-done={step.done ? "" : undefined}

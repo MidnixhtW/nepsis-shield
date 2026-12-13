@@ -80,7 +80,7 @@
   min-height: 3rem;
   justify-content: space-between;
   border-radius: 0;
-  padding: var(--space-3) var(--space-1);
+  padding-block: var(--space-3);
 }
 
 .rowCompact {
@@ -243,7 +243,6 @@
 }
 
 .closing {
-  padding-inline: var(--space-1);
   font-size: var(--text-sm);
   line-height: var(--leading-body);
   color: hsl(var(--foreground));

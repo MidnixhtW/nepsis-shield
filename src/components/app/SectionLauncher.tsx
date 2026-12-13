@@ -75,13 +75,16 @@ function ListGroup({ group }: { group: LauncherGroup }) {
         {group.title}
       </h2>
       <ul className={css.list}>
-        {group.tiles.map(({ to, label, duration }) => (
+        {group.tiles.map(({ to, label, hint, duration }) => (
           <li key={to} className={css.listItem}>
             <Link
               to={to}
               className={css.row}
             >
-              <span className={css.rowLabel}>{label}</span>
+              <span className={css.rowText}>
+                <span className={css.rowLabel}>{label}</span>
+                {hint ? <span className={css.rowHint}>{hint}</span> : null}
+              </span>
               {duration ? <span className={`meta-label ${css.rowDuration}`}>{duration}</span> : null}
               <ChevronRight aria-hidden className={css.chevron} />
             </Link>

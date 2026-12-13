@@ -1,7 +1,6 @@
 .intro {
   margin-bottom: var(--space-5);
   max-width: 65ch;
-  padding-inline: var(--space-1);
   font-size: var(--text-base);
   line-height: var(--leading-body);
 }

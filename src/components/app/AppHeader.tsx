@@ -13,7 +13,6 @@ import {
   SheetTrigger,
 } from "@/components/ui/sheet";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
-import { GroundMeNow } from "@/components/app/GroundMeNow";
 import { NeedHelpNow } from "@/components/app/NeedHelpNow";
 import { ProtectionPsalm } from "@/components/app/ProtectionPsalm";
 import { BrandMark } from "@/components/app/BrandMark";
@@ -168,10 +167,6 @@ function HelpNowButton() {
         <div className={css.helpBody}>
           <NeedHelpNow onChoose={() => setOpen(false)} />
           <Accordion type="single" collapsible className={css.helpAccordion}>
-            <AccordionItem value="ground">
-              <AccordionTrigger>Ground me now, guided reset</AccordionTrigger>
-              <AccordionContent><GroundMeNow /></AccordionContent>
-            </AccordionItem>
             <AccordionItem value="psalm" className={css.lastItem}>
               <AccordionTrigger>Psalm 90, prayer of protection</AccordionTrigger>
               <AccordionContent><ProtectionPsalm /></AccordionContent>

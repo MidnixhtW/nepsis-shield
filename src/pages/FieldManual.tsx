@@ -1,8 +1,6 @@
 import { Link } from "react-router";
-import { LOOK_AROUND_STATE } from "@/lib/appEvents";
 import { useState } from "react";
 import { Search } from "@/components/icons";
-import { DutyModeCard } from "@/components/app/DutyModeCard";
 import { CrisisResources } from "@/components/app/CrisisResources";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
@@ -171,10 +169,7 @@ export default function FieldManual() {
       <PageHead
         title="Life and Service Guide"
         actions={
-          <>
-            <Button asChild variant="outline" size="sm"><Link to="/today" state={LOOK_AROUND_STATE}>Back to app</Link></Button>
-            <Button asChild variant="outline" size="sm"><Link to="/pray?tab=prayers">Open prayer book</Link></Button>
-          </>
+          <Button asChild variant="outline" size="sm"><Link to="/pray?tab=prayers">Open prayer book</Link></Button>
         }
       />
 
@@ -270,8 +265,6 @@ export default function FieldManual() {
             </Accordion>
           </Card>
         ) : null}
-
-        {!q ? <DutyModeCard /> : null}
 
         <Card className={css.card}>
           <h2 className={css.cardTitle}>Prayer and care together</h2>

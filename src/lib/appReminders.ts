@@ -14,13 +14,12 @@ export type AppReminderKey = "fastFeast" | "feasts" | "liturgy" | "lamps";
 export type AppReminderPrefs = Record<AppReminderKey, boolean>;
 
 export const APP_REMINDERS_KEY = "app-reminders:v1";
-const JOURNEYS_KEY = "fasting-journeys:v1";
 const DAYS_AHEAD = 30;
 const FIRST_ID = 7300;
 
 export const APP_REMINDER_OPTIONS: Array<{ key: AppReminderKey; label: string; hint: string }> = [
   { key: "feasts", label: "Great feasts", hint: "The morning of Pascha and the Twelve Great Feasts, at 8:00." },
-  { key: "fastFeast", label: "When a fast ends", hint: "On its feast, with the days you kept, at 8:00." },
+  { key: "fastFeast", label: "When a fast ends", hint: "On its feast, at 8:00." },
   { key: "liturgy", label: "Saturday before Liturgy", hint: "A reminder to prepare for Communion, Saturday at 19:00." },
   { key: "lamps", label: "Lamps for your names", hint: "Each evening at 20:30, if your prayer list has names." },
 ];
@@ -51,11 +50,10 @@ function candidates(day: Date, calendar: ChurchCalendar, names: number): Partial
   const out: Partial<Record<AppReminderKey, Omit<Planned, "key" | "at">>> = {};
   const ended = recentlyEndedFast(day, calendar, 1);
   if (ended) {
-    const kept = (getStoredItem<Record<string, number[]>>(JOURNEYS_KEY) ?? {})[ended.season.key]?.length ?? 0;
     const greeting = feastGreeting(day, calendar);
     out.fastFeast = {
       title: greeting ? `${greeting.greeting} ${greeting.response}` : FEAST_AFTER_FAST[ended.season.id] ?? ended.season.name,
-      body: kept ? `The ${ended.season.name} is complete. You kept ${kept} of its ${ended.season.length} days.` : `The ${ended.season.name} is complete.`,
+      body: `The ${ended.season.name} is complete.`,
       to: "/today",
     };
   }

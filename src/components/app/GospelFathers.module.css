@@ -8,7 +8,7 @@
   width: 100%;
   align-items: center;
   gap: var(--space-3);
-  padding: var(--space-3) var(--space-1);
+  padding-block: var(--space-3);
   text-align: left;
 }
 
@@ -60,7 +60,7 @@
   display: grid;
   gap: var(--space-4);
   border-top: 1px solid hsl(var(--border) / 0.6);
-  padding: var(--space-4) var(--space-1);
+  padding-block: var(--space-4);
 }
 
 .father {
@@ -91,7 +91,6 @@
 .more {
   min-height: var(--tap);
   justify-self: start;
-  padding-inline: var(--space-1);
   border-radius: var(--radius);
   font-size: var(--text-sm);
   line-height: 1.4rem;

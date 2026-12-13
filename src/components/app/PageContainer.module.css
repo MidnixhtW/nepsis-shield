@@ -24,6 +24,11 @@
   }
 }
 
+.inShell {
+  margin-inline: auto;
+  width: 100%;
+}
+
 .compact {
   max-width: 56rem;
 }

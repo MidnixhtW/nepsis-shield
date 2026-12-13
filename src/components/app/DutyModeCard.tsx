@@ -7,7 +7,6 @@ import css from "./DutyModeCard.module.css";
 
 type ResponderBrief = {
   label: string;
-  badge: string;
   focus: string;
   prayer: string;
   steps: string[];
@@ -18,7 +17,6 @@ type ResponderBrief = {
 const responderModes: Record<ResponderMode, ResponderBrief> = {
   civilian: {
     label: "Everyday life",
-    badge: "Everyday faithfulness",
     focus: "Build watchfulness in ordinary life: home, work, school, family, stress, rest, and the next faithful step.",
     prayer:
       "Lord Jesus Christ, steady my heart in the ordinary duties of this day. Teach me to pray simply, act faithfully, and return to peace without fear. Amen.",
@@ -32,7 +30,6 @@ const responderModes: Record<ResponderMode, ResponderBrief> = {
   },
   law: {
     label: "Law enforcement",
-    badge: "Firm without anger",
     focus: "Protect life, preserve truth, and keep command presence without contempt.",
     prayer:
       "Lord Jesus Christ, guard my mind, my words, and my hands. Make me watchful without fear, firm without anger, and merciful without weakness. Amen.",
@@ -46,7 +43,6 @@ const responderModes: Record<ResponderMode, ResponderBrief> = {
   },
   military: {
     label: "Military",
-    badge: "Mission with restraint",
     focus: "Stay mission-ready while guarding humility, discipline, lawful obedience, and the souls entrusted to your left and right.",
     prayer:
       "Lord Jesus Christ, guard me in danger, steady me under orders, and keep my strength obedient to mercy, truth, and lawful duty. Protect my unit and those we are sent to defend. Amen.",
@@ -60,7 +56,6 @@ const responderModes: Record<ResponderMode, ResponderBrief> = {
   },
   fire: {
     label: "Fire & rescue",
-    badge: "Courage with crew discipline",
     focus: "Move fast, stay humble, protect the crew, and serve the person in front of you.",
     prayer:
       "Lord of mercy, give me courage without recklessness, speed without panic, and love for every soul we are sent to protect. Amen.",
@@ -74,7 +69,6 @@ const responderModes: Record<ResponderMode, ResponderBrief> = {
   },
   ems: {
     label: "EMS / medical",
-    badge: "Clinical calm",
     focus: "Treat the patient as an icon of God while your training keeps the scene moving.",
     prayer:
       "Christ the Physician, steady my hands and clear my mind. Help me treat this person, not only the problem, with skill, patience, and mercy. Amen.",
@@ -88,7 +82,6 @@ const responderModes: Record<ResponderMode, ResponderBrief> = {
   },
   dispatch: {
     label: "Dispatch / comms",
-    badge: "Voice in the storm",
     focus: "Be the calm line between panic and help, even when no one sees the weight you carry.",
     prayer:
       "Lord Jesus Christ, make my voice calm, my listening sharp, and my heart protected from despair. Guide the responders I cannot see. Amen.",
@@ -102,7 +95,6 @@ const responderModes: Record<ResponderMode, ResponderBrief> = {
   },
   custody: {
     label: "Corrections / custody",
-    badge: "Order with restraint",
     focus: "Keep order without cruelty and remember that every confined person remains a person.",
     prayer:
       "Lord, set a guard over my mouth and my temper. Help me keep order with justice, restraint, and remembrance of every person’s dignity. Amen.",
@@ -116,7 +108,6 @@ const responderModes: Record<ResponderMode, ResponderBrief> = {
   },
   chaplain: {
     label: "Chaplain / peer support",
-    badge: "Presence before answers",
     focus: "Bring prayerful presence without forcing words, fixing grief, or carrying everything alone.",
     prayer:
       "Holy Spirit, teach me when to speak, when to be silent, and when to simply remain. Make me a servant of peace and not the center of the moment. Amen.",
@@ -184,7 +175,6 @@ export function DutyModeCard({ onOpenFieldManual }: { onOpenFieldManual?: () => 
                 >
                   <span className={css.modeText}>
                     <span className={css.modeLabel}>{item.label}</span>
-                    <span className={css.modeBadge}>{item.badge}</span>
                   </span>
                 </Button>
               );

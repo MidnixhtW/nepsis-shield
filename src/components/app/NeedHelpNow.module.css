@@ -19,6 +19,13 @@
   color: hsl(var(--foreground));
 }
 
+.roleLine {
+  margin-top: var(--space-2);
+  font-size: var(--text-sm);
+  line-height: var(--leading-snug);
+  color: hsl(var(--muted-foreground));
+}
+
 .reset {
   margin-top: var(--space-4);
   height: 3rem;

@@ -292,7 +292,6 @@
 }
 
 .groupTitle {
-  padding-inline: var(--space-1);
   font-size: var(--text-xs);
   line-height: 1.15rem;
   font-weight: 600;

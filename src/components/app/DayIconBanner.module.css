@@ -63,17 +63,14 @@
 
 .words {
   margin-top: var(--space-3);
-  padding-inline: var(--space-1);
 }
 
 .wordsAlone {
-  padding-inline: var(--space-1);
 }
 
 /* Share sits under the day's facts, left aligned with them, not floating alone at the far edge. */
 .shareAlone {
   margin-top: var(--space-3);
-  padding-inline: var(--space-1);
 }
 
 /* The page title. */

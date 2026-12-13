@@ -135,7 +135,7 @@ export function PersonalizedPath() {
         <Card className={css.card}>
           <h3 className={css.pathTitle}>Your {minutes}-minute path</h3>
           <p className={css.pathIntro}>
-            Start with {main.label.toLowerCase()}. Keep it small enough to do every day.
+            Start here: {main.label}. Keep it small enough to do every day.
           </p>
 
           <div className={css.steps}>

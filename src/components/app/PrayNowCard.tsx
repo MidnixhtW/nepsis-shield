@@ -46,7 +46,7 @@ export function PrayNowCard() {
   const favorites = useFavorites();
   const time = recommendedTime(now);
   const mode = savedPrayerMode();
-  const done = !!rhythm.today.prayers[time];
+  const done = time === "night" ? !!(rhythm.lastNight?.prayers.night ?? rhythm.today.prayers.night) : !!rhythm.today.prayers[time];
   const next = NEXT[time];
   const { settings } = useSettings();
   const western = getTradition(settings) === "western-rite";
@@ -63,7 +63,7 @@ export function PrayNowCard() {
           </h2>
           {done ? (
             <p className={css.meta}>
-              {next ? `Said. ${LABELS[next].title} come later today.` : "Said."}
+              {next ? `Said. ${(western ? WESTERN : LABELS)[next].title} come later today.` : "Said."}
             </p>
           ) : western ? null : (
             <p className={css.meta}>

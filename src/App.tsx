@@ -18,6 +18,7 @@ import { IsonSync } from "@/components/app/IsonSync";
 import { RouteMetaSync } from "@/components/app/RouteMetaSync";
 
 import { isPhilokaliaUnlocked } from "@/lib/philokaliaUnlock";
+import { RouteShell } from "@/components/app/RouteShell";
 
 // Pages other than Today load on demand, keeping the first download small.
 // The landing page and the app are separate chunks, so a first visit downloads only what it shows.
@@ -104,10 +105,10 @@ const App = () => (
             <Route path="/terms" element={<Legal doc="terms" />} />
             <Route path="/cookies" element={<Legal doc="cookies" />} />
             <Route path="/download" element={<Download />} />
-            <Route path="/field-manual" element={<FieldManual />} />
+            <Route path="/field-manual" element={<RouteShell section="today"><FieldManual /></RouteShell>} />
             <Route path="/release-notes" element={<ReleaseNotes />} />
-            <Route path="/settings" element={<Settings />} />
-            <Route path="/saints" element={<Saints />} />
+            <Route path="/settings" element={<RouteShell section="me"><Settings /></RouteShell>} />
+            <Route path="/saints" element={<RouteShell section="learn"><Saints /></RouteShell>} />
             <Route path="/saints/:slug" element={<ChurchGuide />} />
             <Route path="/feasts" element={<ChurchGuide />} />
             <Route path="/feasts/:slug" element={<ChurchGuide />} />

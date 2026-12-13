@@ -1,6 +1,5 @@
 import { useState, type ElementType } from "react";
 import { Button, type ButtonProps } from "@/components/ui/button";
-import { Card } from "@/components/ui/card";
 import { CrisisResources } from "@/components/app/CrisisResources";
 import {
   Dialog,
@@ -8,7 +7,7 @@ import {
   DialogDescription,
   DialogTitle,
 } from "@/components/ui/dialog";
-import { useResponderMode, type ResponderMode } from "@/lib/responderMode";
+import { type ResponderMode } from "@/lib/responderMode";
 import { BreathingRing } from "@/components/app/BreathingRing";
 import css from "./GroundMeNow.module.css";
 
@@ -127,24 +126,7 @@ export function GroundResetButton({
   );
 }
 
-// The reset as a section of its own, with a line for the person's service role and the crisis line under it.
-export function GroundMeNow() {
-  const [mode] = useResponderMode();
-
-  return (
-    <Card id="ground" className={css.card}>
-      <div className={css.cardRow}>
-        <div className={css.cardText}>
-          <h2 className={css.cardTitle}>Ground me now</h2>
-          <p className={css.cardLine}>
-            {groundingLines[mode]}
-          </p>
-        </div>
-        <GroundResetButton className={css.start}>
-          Start 60-second reset
-        </GroundResetButton>
-      </div>
-      <CrisisResources />
-    </Card>
-  );
+/** The one line for the person's service role, said under the reset button. */
+export function groundingLine(mode: ResponderMode) {
+  return groundingLines[mode];
 }

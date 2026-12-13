@@ -6,6 +6,7 @@ import { AppShell, type AppSection } from "@/components/app/AppShell";
 import { Skeleton } from "@/components/ui/skeleton";
 import type { LearnTab } from "@/components/app/LearnHub";
 import type { PrayerTab } from "@/components/app/PrayerHub";
+import { isPersonalTab } from "@/lib/personalTabs";
 import type { ReadTab } from "@/components/app/ReadHub";
 import { QuickStartDialog } from "@/components/app/QuickStartDialog";
 import { ChunkBoundary } from "@/components/app/ChunkBoundary";
@@ -207,7 +208,11 @@ const Index = () => {
 
   return (
     <QuickStartDialog>
-    <AppShell header={<AppHeader compact={section !== "today"} />} section={section} onSectionChange={onSectionChange}>
+    <AppShell
+      header={<AppHeader compact={section !== "today"} />}
+      section={section === "pray" && isPersonalTab(prayerTab) ? "me" : section}
+      onSectionChange={onSectionChange}
+    >
       {/* The player loads on its own, so it never holds back the page behind the placeholder. */}
       <ChunkBoundary fallback={null}>
         <Suspense fallback={null}>

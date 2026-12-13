@@ -39,12 +39,11 @@
 }
 
 .western {
-  padding-inline: var(--space-1);
   padding-bottom: var(--space-5);
 }
 
 .section {
-  padding: var(--space-6) var(--space-1);
+  padding-block: var(--space-6);
 }
 
 .saintsFast {
@@ -192,7 +191,6 @@
 }
 
 .ruleTitle {
-  padding-inline: var(--space-1);
 }
 
 .ruleGrid {
@@ -214,11 +212,9 @@
   gap: var(--space-5);
 }
 
+/* A ruled row like the rest of Today, not a box. */
 .help {
-  border: var(--hairline);
-  border-radius: var(--radius);
-  background: hsl(var(--card));
-  padding-inline: var(--space-5);
+  border-block: var(--hairline);
 }
 
 .helpRow {

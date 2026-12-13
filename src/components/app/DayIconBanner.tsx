@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { format } from "date-fns";
-import { currentSeason, type ChurchCalendar } from "@/lib/fastingSeasons";
+import { currentSeason, journeyDay, type ChurchCalendar } from "@/lib/fastingSeasons";
 import { dayIcon } from "@/lib/dayIcon";
 import { SeasonRibbon } from "@/components/app/SeasonRibbon";
 import { ShareCardButton } from "@/components/app/ShareCardButton";
@@ -37,9 +37,12 @@ export function DayIconBanner({
   const [failed, setFailed] = useState(false);
   const firstSaint = saints?.find(Boolean);
   const ordinary = icon.title === "Today";
-  const heading = ordinary && firstSaint ? firstSaint : ordinary ? format(today, "EEEE, MMMM d") : icon.title;
-
   const active = currentSeason(today, calendar);
+  // A named day inside a season (the Sunday of the Forefathers, Palm Sunday) leads the heading; the season and its
+  // day move to the line under it. Plain days are titled "Nativity Fast, day 12" and keep the season as the heading.
+  const seasonDay = active && icon.title === active.season.name ? journeyDay(active.season, active.index, calendar).title : "";
+  const namedDay = active && seasonDay && !seasonDay.startsWith(active.season.name) ? seasonDay : "";
+  const heading = namedDay || (ordinary && firstSaint ? firstSaint : ordinary ? format(today, "EEEE, MMMM d") : icon.title);
   const fast = fasting ? fastBadge(fasting) : null;
   // One line of facts under the heading: the date (moved here from the app header), the season's day, and the saint
   // when the heading is a feast. When the heading is already the date, it is not said twice.
@@ -50,7 +53,7 @@ export function DayIconBanner({
     headingIsDate ? clockTime(now, role) : clockDate(now, role, today),
     westernSeason ?? "",
     active
-      ? icon.title === active.season.name
+      ? icon.title === active.season.name && !namedDay
         ? `day ${active.index + 1} of ${active.season.length}`
         : `${active.season.name}, day ${active.index + 1} of ${active.season.length}`
       : "",
@@ -107,6 +110,12 @@ export function DayIconBanner({
             <img
               src={icon.imageUrl}
               alt={icon.alt}
+              width={icon.width}
+              height={icon.height}
+              decoding="async"
+              // A definite height before the file arrives, so the words below do not jump when it loads: 40% of the
+              // screen, or less where the phone is too narrow for the icon's proportions.
+              style={{ height: `min(40vh, calc((100vw - 2rem) * ${(icon.height / icon.width).toFixed(4)}))` }}
               onError={() => setFailed(true)}
               className={cn("icon-panel", css.icon)}
             />

@@ -10,7 +10,6 @@
 }
 
 .riteNote {
-  padding-inline: var(--space-1);
   font-size: var(--text-sm);
   line-height: var(--leading-body);
   color: hsl(var(--foreground));

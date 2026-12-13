@@ -307,7 +307,13 @@ export function DailyPrayerFlow() {
   const nextDisabled = silent && silenceLeft > 0;
   // Shorter words in the session footer, where the play button sits between Back and Next.
   const sessionNextLabel = stepIndex >= steps.length - 1 ? "Amen" : stepIndex === 0 ? "Begin" : "Next";
-  const nextLabel = stepIndex >= steps.length - 1 ? "Mark complete" : stepIndex === 0 ? "Begin prayer" : "Next";
+  // Once the prayer is said, the last step offers to begin again instead of marking it a second time.
+  const prayAgain = done && stepIndex >= steps.length - 1;
+  const nextLabel = prayAgain ? "Pray again" : stepIndex >= steps.length - 1 ? "Mark complete" : stepIndex === 0 ? "Begin prayer" : "Next";
+  function startOver() {
+    setStepIndex(0);
+    clearPrayerResume();
+  }
 
   return (
     <div className={css.page}>
@@ -472,7 +478,7 @@ export function DailyPrayerFlow() {
             <Button type="button" variant="outline" className={css.tallButton} onClick={goBack} disabled={stepIndex === 0}>
               Back
             </Button>
-            <Button type="button" className={css.next} onClick={goNext} disabled={nextDisabled}>
+            <Button type="button" className={css.next} onClick={prayAgain ? startOver : goNext} disabled={nextDisabled}>
               {nextLabel}
             </Button>
             {nextDisabled ? (
@@ -481,17 +487,11 @@ export function DailyPrayerFlow() {
               </Button>
             ) : null}
           </div>
-          <Button
-            type="button"
-            variant="ghost"
-            onClick={() => {
-              setStepIndex(0);
-              setCompleted((prev) => ({ ...prev, [progressKey]: false }));
-              clearPrayerResume();
-            }}
-          >
-            Reset flow
-          </Button>
+          {prayAgain || stepIndex === 0 ? null : (
+            <Button type="button" variant="ghost" onClick={startOver}>
+              Start over
+            </Button>
+          )}
         </div>
       </Card>
 

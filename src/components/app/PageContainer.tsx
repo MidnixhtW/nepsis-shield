@@ -1,8 +1,11 @@
-import type { ReactNode } from "react";
+import { createContext, useContext, type ReactNode } from "react";
 import { cn } from "@/lib/utils";
 import { ReadAloudBar } from "@/components/app/ReadAloudBar";
 import { PolicyLinks } from "@/components/app/PolicyLinks";
 import css from "./PageContainer.module.css";
+
+/** True inside RouteShell, which already draws the page margins, the main landmark and the read-aloud bar. */
+export const InShell = createContext(false);
 
 const widths = {
   compact: css.compact,
@@ -19,6 +22,15 @@ export function PageContainer({
   className?: string;
   width?: keyof typeof widths;
 }) {
+  const inShell = useContext(InShell);
+  if (inShell) {
+    return (
+      <div className={cn(css.inShell, widths[width], className)}>
+        {children}
+        <PolicyLinks className={css.policies} />
+      </div>
+    );
+  }
   return (
     <main
       className={cn(

@@ -11,11 +11,12 @@ function vibrate(pattern: number | number[]) {
 /** The lightest touch, for turning a page of the prayers or lighting a lamp. */
 export function softHaptic() {
   if (Capacitor.isNativePlatform()) {
-    Haptics.impact({ style: ImpactStyle.Light }).catch(() => vibrate(20));
+    Haptics.impact({ style: ImpactStyle.Light }).catch(() => vibrate(30));
     return;
   }
   // Shorter than about 20 ms and most motors never spin up.
-  vibrate(20);
+  // Under about 30 ms the bump is lost through a glove or a case.
+  vibrate(30);
 }
 
 /** A firm, silent bump for a choice that changes the app, like picking your church. */

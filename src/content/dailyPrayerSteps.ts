@@ -353,10 +353,17 @@ export function buildFlow(time: PrayerTime, mode: PrayerMode, extras: FlowExtras
   return [...flow.slice(0, -1), humilityStep, flow[flow.length - 1]];
 }
 
+/** The prayers to offer next. On the same clock as the services (prayerHours.ts): Vespers near 18:00, Compline near
+ *  21:00. From noon the evening prayers come next; before four in the morning is still the night before. */
 export function recommendedTime(now = new Date()): PrayerTime {
-  // The same hours as the Pray tab: before four in the morning is still the night before.
   const hour = now.getHours();
   if (hour >= 4 && hour < 12) return "morning";
-  if (hour >= 12 && hour < 20) return "evening";
+  if (hour >= 12 && hour < 21) return "evening";
   return "night";
+}
+
+/** The prayers whose hour it is, or null at midday: the evening set ends with a prayer for the night's sleep. */
+export function currentPrayerHour(now = new Date()): PrayerTime | null {
+  const hour = now.getHours();
+  return hour >= 12 && hour < 17 ? null : recommendedTime(now);
 }

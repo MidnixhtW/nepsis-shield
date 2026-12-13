@@ -30,7 +30,7 @@
   min-height: var(--tap);
   align-items: center;
   gap: var(--space-3);
-  padding: var(--space-3) var(--space-1);
+  padding-block: var(--space-3);
 }
 
 .link:focus-visible {

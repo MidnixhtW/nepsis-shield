@@ -16,7 +16,7 @@ export function ShieldTriggers() {
     <ul aria-label="What is happening right now" className={css.row}>
       {items.map((item) => {
         return (
-          <li key={item.key} className={css.item}>
+          <li key={item.key}>
             <button
               type="button"
               className={css.chip}
@@ -31,7 +31,7 @@ export function ShieldTriggers() {
           </li>
         );
       })}
-      <li className={css.item}>
+      <li>
         <button type="button" className={css.chip} onClick={openHelpPanel}>
           More
         </button>
