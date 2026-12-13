@@ -1,6 +1,6 @@
 import { type ComponentType, type ReactNode, useMemo } from "react";
-import { UserRound } from "lucide-react";
 import { BrandSeal } from "@/components/app/BrandMark";
+import { MeIcon } from "@/components/app/MeIcon";
 import { CenserIcon, ChurchDomeIcon, GospelBookIcon } from "@/components/app/OrthodoxMotifs";
 import { cn } from "@/lib/utils";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
@@ -20,7 +20,7 @@ const sectionMeta: Record<AppSection, SectionItem[1]> = {
   pray: { label: "nav.pray", icon: CenserIcon, aria: "nav.pray.aria" },
   read: { label: "nav.read", icon: GospelBookIcon, aria: "nav.read.aria" },
   learn: { label: "nav.learn", icon: ChurchDomeIcon, aria: "nav.learn.aria" },
-  me: { label: "nav.me", icon: UserRound, aria: "nav.me.aria" },
+  me: { label: "nav.me", icon: MeIcon, aria: "nav.me.aria" },
 };
 
 function ShellNavigation({
@@ -124,10 +124,11 @@ export function AppShell({
         </div>
       </div>
 
+      {/* No entrance animation here: switching tabs is the most frequent act in the app, and native tabs switch at once. */}
       <main
         id="main-content"
         tabIndex={-1}
-        className={cn("water-page relative z-10 mx-auto w-full max-w-6xl pb-[calc(7.5rem+env(safe-area-inset-bottom))] pl-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))] pt-5 sm:pl-[max(1.5rem,env(safe-area-inset-left))] sm:pr-[max(1.5rem,env(safe-area-inset-right))] sm:pt-7 lg:px-8 lg:pt-9 min-[1120px]:pb-12", reading && "pb-[calc(11.5rem+env(safe-area-inset-bottom))] min-[1120px]:pb-28")}
+        className={cn("relative z-10 mx-auto w-full max-w-6xl pb-[calc(7.5rem+env(safe-area-inset-bottom))] pl-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))] pt-5 sm:pl-[max(1.5rem,env(safe-area-inset-left))] sm:pr-[max(1.5rem,env(safe-area-inset-right))] sm:pt-7 lg:px-8 lg:pt-9 min-[1120px]:pb-12", reading && "pb-[calc(11.5rem+env(safe-area-inset-bottom))] min-[1120px]:pb-28")}
       >
         {children}
       </main>

@@ -105,21 +105,26 @@ function LeadCard({ tile }: { tile: LauncherTile }) {
   const meta = tile.duration;
   return (
     <Link to={tile.to} className="group block focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring">
-      {tile.art ? (
-        <img
-          src={tileArt(tile.art)}
-          alt=""
-          decoding="async"
-          className="aspect-[4/3] w-full object-cover object-[50%_22%] ring-1 ring-foreground/15 sm:aspect-[16/7]"
-        />
-      ) : null}
-      <span className={"flex items-end justify-between gap-4 border-b border-border py-4" + (tile.art ? "" : " border-t")}>
-        <span className="min-w-0">
-          <span className="block font-display text-3xl leading-tight">{tile.label}</span>
-          {meta ? <span className="mt-1 block text-xs text-muted-foreground">{meta}</span> : null}
-        </span>
-        <span className={buttonVariants({ size: "lg" })}>{tile.cta ?? "Begin"}</span>
-      </span>
+      {/* The icon whole, at its own proportions, never cropped; the name under it is its caption. */}
+      <figure>
+        {tile.art ? (
+          <div className="flex justify-center bg-muted/60 px-4 py-4">
+            <img
+              src={tileArt(tile.art)}
+              alt=""
+              decoding="async"
+              className="icon-panel block h-auto max-h-[36vh] w-auto max-w-full shortphone:max-h-[28vh]"
+            />
+          </div>
+        ) : null}
+        <figcaption className={"flex items-end justify-between gap-4 border-b border-border py-4" + (tile.art ? "" : " border-t")}>
+          <span className="min-w-0">
+            <span className="block font-display text-3xl leading-tight">{tile.label}</span>
+            {meta ? <span className="mt-1 block text-xs text-muted-foreground">{meta}</span> : null}
+          </span>
+          <span className={buttonVariants({ size: "lg" })}>{tile.cta ?? "Begin"}</span>
+        </figcaption>
+      </figure>
     </Link>
   );
 }

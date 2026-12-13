@@ -12,6 +12,8 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
 import { Skeleton } from "@/components/ui/skeleton";
+import { TextSkeleton } from "@/components/app/TextSkeleton";
+import { useDelayed } from "@/hooks/useDelayed";
 import { readingText } from "@/lib/orthocal";
 
 import { useNavigate } from "react-router";
@@ -23,30 +25,18 @@ import { prefsKey, type ReadPrefs } from "@/lib/bible/reader";
 import { markHabitComplete } from "@/lib/dailyHabits";
 import { GospelFathers } from "@/components/app/GospelFathers";
 
+// Shaped like the two readings that replace it: a name, the reference, then lines of text. Shown only after a delay.
 function ReadingsSkeleton() {
   return (
-    <div className="grid gap-3" aria-label="Loading readings">
+    <div role="status" className="grid gap-3">
+      <span className="sr-only">Loading readings</span>
       {Array.from({ length: 2 }).map((_, index) => (
-        <div key={index} className="rounded-lg border border-border/60 bg-muted/20 p-4">
-          <div className="flex items-center justify-between gap-3">
-            <div className="grid flex-1 gap-2">
-              <Skeleton className="h-3 w-16 rounded-full" />
-              <Skeleton className="h-5 w-40 rounded-full" />
-            </div>
-            <Skeleton className="h-7 w-14 rounded-full" />
-          </div>
-          <div className="mt-4 grid gap-2">
-            <Skeleton className="h-4 w-full rounded-full" />
-            <Skeleton className="h-4 w-11/12 rounded-full" />
-            <Skeleton className="h-4 w-10/12 rounded-full" />
-            <Skeleton className="h-4 w-8/12 rounded-full" />
-          </div>
+        <div key={index} className="border-t border-border/60 pt-4 sm:rounded-lg sm:border sm:border-border/60 sm:p-4">
+          <Skeleton className="h-5 w-24 rounded-sm border-0" />
+          <Skeleton className="mt-1.5 h-3.5 w-32 rounded-sm border-0" />
+          <TextSkeleton lines={4} className="mt-4" />
         </div>
       ))}
-      <div className="flex items-center justify-between gap-3 rounded-lg border border-border/60 bg-background/50 p-3">
-        <Skeleton className="h-3 w-44 rounded-full" />
-        <Skeleton className="h-9 w-28 rounded-lg" />
-      </div>
     </div>
   );
 }
@@ -128,6 +118,8 @@ export function DailyReadings() {
   // Up to a week back, for a day that was missed; markHabitComplete only counts today's readings.
   const [offset, setOffset] = useState(0);
   const { today, query: q, retry } = useDailyCalendar(offset);
+  // Placeholders only for a slow first load: cached days render at once, and a quick fetch shows nothing in between.
+  const showSkeleton = useDelayed(q.isLoading);
   // Opening today's readings fills the Readings step of the day on Today.
   const loaded = !!q.data;
   useEffect(() => {
@@ -213,7 +205,7 @@ export function DailyReadings() {
         <DailyContentStatus date={today} data={q.data} failed={q.isError} refreshing={q.isFetching} onRetry={retry} />
 
         {q.isLoading ? (
-          <ReadingsSkeleton />
+          showSkeleton ? <ReadingsSkeleton /> : null
         ) : q.data ? (
 
           <div className="grid gap-3">

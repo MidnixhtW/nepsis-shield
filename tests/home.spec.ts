@@ -1,14 +1,14 @@
 // Uses the plain Playwright test (not ./fixtures) because a first visit must not have finished setup.
 import { expect, test } from "@playwright/test";
 
-test("a first visit lands on the homepage, and Start opens setup", async ({ page }) => {
+test("a first visit lands on the homepage, and its button opens setup", async ({ page }) => {
   await page.addInitScript(() => {
     sessionStorage.setItem("nepsis-shield:st-michael-intro-seen:historic-icon-v1", "true");
   });
   await page.goto("/");
-  await expect(page.getByRole("heading", { name: "Orthodox prayer for every day" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "A prayer book for those who serve" })).toBeVisible();
 
-  await page.getByRole("link", { name: /Start now/ }).first().click();
+  await page.getByRole("link", { name: /Open today.s prayers/ }).first().click();
   await expect(page).toHaveURL(/\/today$/);
   await expect(page.getByRole("heading", { name: "A small rule of prayer you can keep" })).toBeVisible();
 });
