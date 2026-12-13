@@ -83,11 +83,11 @@ Capacitor is configured with:
 
 ## App icon assets
 
-Military Orthodox cross source assets are included for web and Android preparation:
+The mark is a round shield with a Greek cross and IC XC NI KA. Its sources:
 
-- `public/military-orthodox-cross.svg` for favicon/PWA use.
-- `resources/android/icon-foreground.svg` for Android adaptive icon foreground artwork.
-- `resources/android/icon-background.svg` for Android adaptive icon background artwork.
+- `public/brand-mark.svg`, `public/app-icon.svg` and `public/favicon.svg` for the web, PWA and store icons.
+  `node scripts/generate-web-icons.mjs` renders the PNG icons, `favicon.ico` and `og-image.png` from them.
+- `resources/android/icon-foreground.svg` and `resources/android/icon-background.svg` for the Android adaptive icon.
 
 The automated APK workflow:
 

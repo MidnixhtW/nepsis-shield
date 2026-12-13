@@ -1,4 +1,4 @@
-const CACHE_NAME = "nepsis-shield-pwa-v16";
+const CACHE_NAME = "nepsis-shield-pwa-v17";
 const APP_SHELL = [
   "/",
   "/today",
@@ -17,7 +17,7 @@ const APP_SHELL = [
   "/about",
   "/privacy",
   "/manifest.webmanifest",
-  "/military-orthodox-cross.svg",
+  "/favicon.svg",
   "/icons/icon-192.png",
   "/icons/apple-touch-icon.png",
   "/favicon.ico",
