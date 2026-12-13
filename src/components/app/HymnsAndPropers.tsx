@@ -48,7 +48,7 @@ export function HymnsAndPropers() {
 
   return (
     <div className="grid gap-4">
-      <Card className="rounded-3xl border-border/60 bg-card p-5 shadow-sm">
+      <Card className="py-5">
         <div className="flex items-start justify-between gap-3">
           <div>
             <h2 className="text-xl font-semibold tracking-tight">Hymns & propers</h2>

@@ -34,14 +34,14 @@ export function ServicesLibrary() {
 
   return (
     <div className="grid gap-4">
-      <Card className="rounded-3xl border p-5 sm:p-6">
+      <Card className="py-5 sm:py-6">
         <p className="text-sm leading-relaxed text-muted-foreground">
           The services below are the Church's own prayer, said in monasteries and parishes every day. At home, read the parts marked for the Reader and the Choir, and leave out the priest's blessings. Your parish may use a different translation.
         </p>
       </Card>
       <div className="grid gap-3 sm:grid-cols-2">
         {SERVICES.map((service) => (
-          <Card key={service.id} className="flex flex-col rounded-3xl border p-5">
+          <Card key={service.id} className="flex flex-col py-5">
             <h3 className="text-lg font-semibold tracking-tight">{service.title}</h3>
             <p className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-semibold text-accent">
               <span>{service.when}</span>
@@ -121,7 +121,7 @@ function ServiceReader({ service, onBack }: { service: ServiceInfo; onBack: () =
           <ArrowLeft className="mr-2 h-4 w-4" /> All services
         </Button>
       </div>
-      <Card className="rounded-3xl border p-5 sm:p-6">
+      <Card className="py-5 sm:py-6">
         <div className="flex items-start justify-between gap-2">
           <h2 id="service-title" className="text-2xl font-semibold tracking-tight">{service.title}</h2>
           <FavoriteStar to={`/pray?tab=services&service=${service.id}`} label={service.title} />
@@ -157,7 +157,7 @@ function ServiceReader({ service, onBack }: { service: ServiceInfo; onBack: () =
         ) : null}
       </Card>
 
-      <Card className="rounded-3xl border p-5 sm:p-8">
+      <Card className="py-5 sm:py-8">
         {failed ? (
           <p className="text-sm text-muted-foreground">This service could not be opened. Check your connection and try again.</p>
         ) : !blocks ? (

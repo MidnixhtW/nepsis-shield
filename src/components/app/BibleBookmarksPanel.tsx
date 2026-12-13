@@ -27,7 +27,7 @@ export function BibleBookmarksPanel({
   onRemove: (bookmark: BookmarkItem) => void;
 }) {
   return (
-    <Card className="rounded-3xl border-border/60 bg-card p-5 shadow-sm">
+    <Card className="py-5">
       <div className="flex items-start justify-between gap-4">
         <div>
           <h3 className="text-base font-semibold tracking-tight">Bookmarks</h3>

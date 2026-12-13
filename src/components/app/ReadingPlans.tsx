@@ -127,7 +127,7 @@ export function ReadingPlans() {
 
   return (
     <div className="grid gap-4">
-      <Card className="rounded-3xl border-border/60 bg-card p-5 shadow-sm">
+      <Card className="py-5">
         <div className="flex items-start justify-between gap-3">
           <div>
             <h2 className="text-xl font-semibold tracking-tight">Reading plans</h2>
@@ -145,10 +145,10 @@ export function ReadingPlans() {
           <div className="rounded-2xl border border-border/60 bg-muted/20 p-4">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="flex flex-wrap items-center gap-2">
-                <Badge className="rounded-full bg-primary/10 px-3 py-1 text-xs font-semibold text-primary">
+                <Badge className="text-xs font-semibold text-primary">
                   {format(today, "MMMM d")}
                 </Badge>
-                <Badge className="rounded-full bg-muted/40 px-3 py-1 text-xs font-semibold text-muted-foreground">
+                <Badge className="text-xs font-semibold text-muted-foreground">
                   Tap "Open" to read
                 </Badge>
               </div>
@@ -171,7 +171,7 @@ export function ReadingPlans() {
                     <div className="flex flex-wrap items-center gap-2">
                       <p className="text-sm font-semibold tracking-tight">{p.title}</p>
                       {done ? (
-                        <Badge className="rounded-full bg-success/[0.14] px-3 py-1 text-xs font-semibold text-success dark:text-success">
+                        <Badge className="text-xs font-semibold text-success dark:text-success">
                           Done
                         </Badge>
                       ) : null}
@@ -208,7 +208,7 @@ export function ReadingPlans() {
         </div>
       </Card>
 
-      <Card className="rounded-3xl border-border/60 bg-card p-5 shadow-sm">
+      <Card className="py-5">
         <div className="flex items-start justify-between gap-3">
           <div>
             <h3 className="text-base font-semibold tracking-tight">Gospel plan start date</h3>

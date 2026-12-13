@@ -175,10 +175,10 @@ export function DailyReflection() {
 
   const saveStatus = !saveEnabled ? "Not saved" : locked ? "Locked" : "Encrypted";
   const saveStatusClass = !saveEnabled
-    ? "bg-muted text-muted-foreground"
+    ? "text-muted-foreground"
     : locked
-      ? "bg-secondary/[0.58] text-liturgical-warm dark:text-liturgical-warm"
-      : "bg-success/[0.14] text-success dark:text-success";
+      ? "text-accent"
+      : "text-success";
 
   const prompt = useMemo(() => {
 
@@ -194,7 +194,7 @@ export function DailyReflection() {
 
   return (
     <div className="grid gap-4">
-      <Card className="rounded-3xl border-border/60 bg-card p-5 shadow-sm">
+      <Card className="py-5">
         <div className="flex items-start justify-between gap-4">
           <div>
             <h2 className="text-xl font-semibold tracking-tight">Reflection</h2>
@@ -204,7 +204,7 @@ export function DailyReflection() {
             </p>
           </div>
           <div className="flex shrink-0 items-center gap-2">
-            <Badge variant="secondary" className={`rounded-full px-3 py-1 text-xs font-medium ${saveStatusClass}`}>
+            <Badge variant="secondary" className={`text-xs font-medium ${saveStatusClass}`}>
               {saveStatus}
             </Badge>
           </div>

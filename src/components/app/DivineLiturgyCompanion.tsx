@@ -87,16 +87,16 @@ export function DivineLiturgyCompanion() {
 
   return (
     <div className="grid gap-4">
-      <Card className="overflow-hidden rounded-3xl border-border/60 bg-card shadow-sm">
+      <Card className="overflow-hidden">
         <div className="relative p-5 sm:p-6">
           <div className="absolute inset-0 bg-gradient-to-br from-primary/10 via-transparent to-icon-gold/10" />
 
           <div className="relative">
             <div className="flex flex-wrap items-center gap-2">
-              <Badge className="rounded-full bg-primary/10 px-3 py-1 text-xs font-semibold text-primary">
+              <Badge className="text-xs font-semibold text-primary">
                 <Church className="mr-1 h-3.5 w-3.5" /> Liturgy mode
               </Badge>
-              <Badge variant="secondary" className="rounded-full px-3 py-1 text-xs font-semibold">
+              <Badge variant="secondary" className="text-xs font-semibold">
                 Follow along • Learn responses • Stay prayerful
               </Badge>
             </div>
@@ -125,7 +125,7 @@ export function DivineLiturgyCompanion() {
 
       <div className="grid gap-4 lg:grid-cols-[minmax(0,1.25fr)_minmax(280px,0.75fr)]">
 
-        <Card className="rounded-3xl border-border/60 bg-card p-5 shadow-sm">
+        <Card className="py-5">
           <div className="flex items-start justify-between gap-3">
             <div>
               <h3 className="text-lg font-semibold tracking-tight">Service flow</h3>
@@ -159,7 +159,7 @@ export function DivineLiturgyCompanion() {
         </Card>
 
         <div className="grid gap-4 content-start">
-          <Card className="rounded-3xl border-border/60 bg-card p-5 shadow-sm">
+          <Card className="py-5">
             <div className="flex items-start gap-3">
               <Hand className="mt-0.5 h-5 w-5 text-primary" />
               <div>
@@ -173,7 +173,7 @@ export function DivineLiturgyCompanion() {
             </div>
           </Card>
 
-          <Card className="rounded-3xl border-border/60 bg-card p-5 shadow-sm">
+          <Card className="py-5">
             <div className="flex items-start gap-3">
               <ListChecks className="mt-0.5 h-5 w-5 text-primary" />
               <div>
@@ -185,7 +185,7 @@ export function DivineLiturgyCompanion() {
             </div>
           </Card>
 
-          <Card className="rounded-3xl border-border/60 bg-card p-5 shadow-sm">
+          <Card className="py-5">
             <div className="flex items-start gap-3">
               <BookOpen className="mt-0.5 h-5 w-5 text-primary" />
               <div className="min-w-0 flex-1">
@@ -203,7 +203,7 @@ export function DivineLiturgyCompanion() {
             </div>
           </Card>
 
-          <Card className="rounded-3xl border-border/60 bg-muted/20 p-5 shadow-sm">
+          <Card className="py-5">
             <div className="flex items-start gap-3">
               <Info className="mt-0.5 h-5 w-5 text-muted-foreground" />
               <p className="text-sm leading-relaxed text-muted-foreground">

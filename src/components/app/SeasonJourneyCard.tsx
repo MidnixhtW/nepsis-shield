@@ -255,7 +255,7 @@ function KeepingTogether({ season }: { season: SeasonInstance }) {
 // ("Christ is born!") is on the feast-greeting card, so it is not repeated here.
 function FastEnding({ season, kept }: { season: SeasonInstance; kept: number[] }) {
   return (
-    <Card className="candlelight-card rounded-[2rem] border p-5 text-center sm:p-7" aria-labelledby="season-ending-title">
+    <Card className="py-5 text-center sm:py-7" aria-labelledby="season-ending-title">
       <h2 id="season-ending-title" className="text-3xl">
         {FEAST_AFTER_FAST[season.id] ?? season.name}
       </h2>
@@ -448,7 +448,7 @@ export function SeasonJourneyCard({ today, calendar }: { today: Date; calendar: 
     const { season, daysUntil } = upcoming;
     const firstDay = journeyDay(season, 0, calendar);
     return (
-      <Card className="rounded-[2rem] border p-5 sm:p-6" aria-labelledby="season-journey-title">
+      <Card className="py-5 sm:py-6" aria-labelledby="season-journey-title">
         <h2 id="season-journey-title" className="text-2xl font-semibold tracking-tight">
           {season.name} begins {format(season.start, "EEEE, MMMM d")}
         </h2>

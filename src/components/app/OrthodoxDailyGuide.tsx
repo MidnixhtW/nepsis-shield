@@ -117,7 +117,7 @@ export function OrthodoxDailyGuide() {
   const church = churchWord(getTradition(settings));
   return (
     <div className="grid gap-4">
-      <Card className="rounded-3xl border-border/60 bg-card p-5 shadow-sm">
+      <Card className="py-5">
         <div className="flex items-start justify-between gap-4">
           <div>
             <h2 className="text-xl font-semibold tracking-tight">Daily {church} life</h2>
@@ -150,7 +150,7 @@ export function OrthodoxDailyGuide() {
         </div>
       </Card>
 
-      <Card className="rounded-3xl border-border/60 bg-card p-5 shadow-sm">
+      <Card className="py-5">
         <div className="flex items-start justify-between gap-4">
           <div>
             <h3 className="text-base font-semibold tracking-tight">Topics</h3>

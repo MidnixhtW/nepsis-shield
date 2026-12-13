@@ -91,7 +91,7 @@ export function MemorialsCard({ today }: { today: Date }) {
   }
 
   return (
-    <Card className="rounded-[1.5rem] border p-5" role="region" aria-label="Remembering the departed">
+    <Card className="py-5" role="region" aria-label="Remembering the departed">
       <p className="inline-flex items-center gap-1.5 text-xs font-semibold text-accent">
         <Flame aria-hidden className="h-3.5 w-3.5" /> Remembering the departed
       </p>

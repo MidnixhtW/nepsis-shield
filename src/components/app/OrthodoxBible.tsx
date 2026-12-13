@@ -388,7 +388,7 @@ export function OrthodoxBible() {
 
   return (
     <div className="grid gap-4">
-      <Card className="rounded-3xl border-border/60 bg-card p-5 shadow-sm">
+      <Card className="py-5">
         <div className="flex items-start justify-between gap-4">
           <div>
             <h2 className="text-xl font-semibold tracking-tight">Bible</h2>
@@ -529,7 +529,7 @@ export function OrthodoxBible() {
         </div>
       </Card>
 
-      <Card className="rounded-3xl border-border/60 bg-card p-5 shadow-sm">
+      <Card className="py-5">
         <div className="flex items-start justify-between gap-3">
           <div>
             <h3 className="text-base font-semibold tracking-tight">Privacy</h3>
@@ -601,7 +601,7 @@ export function OrthodoxBible() {
 
         <TabsContent value="browse" className="mt-4">
           <div className="grid gap-4">
-            <Card className="rounded-3xl border-border/60 bg-card p-5 shadow-sm">
+            <Card className="py-5">
               <div className="grid gap-3 sm:grid-cols-[1fr_auto] sm:items-end">
                 <div className="grid gap-2 sm:grid-cols-2">
                   <div className="grid gap-2">
@@ -727,23 +727,23 @@ export function OrthodoxBible() {
               </div>
             </Card>
 
-            <Card className="rounded-3xl border-border/60 bg-card p-5 shadow-sm">
+            <Card className="py-5">
               <div className="flex items-start justify-between gap-3">
                 <div>
                   <div className="flex flex-wrap items-center gap-2">
                     <h3 className="text-base font-semibold tracking-tight">{browseTitle}</h3>
                     <Badge
                       className={
-                        "rounded-full px-3 py-1 text-xs font-semibold " +
+                        "text-xs font-semibold " +
                         (browseSource === "bolls"
-                          ? "bg-accent/[0.14] text-accent dark:text-accent"
-                          : "bg-success/[0.14] text-success dark:text-success")
+                          ? "text-accent dark:text-accent"
+                          : "text-success dark:text-success")
                       }
                     >
                       {browseSource === "bolls" ? "Source: bolls.life" : "Source: bible-api.com"}
                     </Badge>
                     {book?.deuterocanon ? (
-                      <Badge className="rounded-full bg-primary/10 px-3 py-1 text-xs font-semibold text-primary">
+                      <Badge className="text-xs font-semibold text-primary">
                         Orthodox book
                       </Badge>
                     ) : null}
@@ -811,7 +811,7 @@ export function OrthodoxBible() {
 
         <TabsContent value="reference" className="mt-4">
           <div className="grid gap-4">
-            <Card className="rounded-3xl border-border/60 bg-card p-5 shadow-sm">
+            <Card className="py-5">
               <div className="grid gap-3 sm:grid-cols-[1fr_auto] sm:items-end">
                 <div className="grid gap-2">
                   <p className="text-sm font-medium text-foreground">
@@ -840,7 +840,7 @@ export function OrthodoxBible() {
               </div>
             </Card>
 
-            <Card className="rounded-3xl border-border/60 bg-card p-5 shadow-sm">
+            <Card className="py-5">
               <div className="flex flex-wrap items-start justify-between gap-3">
                 <div>
                   <div className="flex flex-wrap items-center gap-2">
@@ -849,10 +849,10 @@ export function OrthodoxBible() {
                     </h3>
                     <Badge
                       className={
-                        "rounded-full px-3 py-1 text-xs font-semibold " +
+                        "text-xs font-semibold " +
                         (refSource === "bolls"
-                          ? "bg-accent/[0.14] text-accent dark:text-accent"
-                          : "bg-success/[0.14] text-success dark:text-success")
+                          ? "text-accent dark:text-accent"
+                          : "text-success dark:text-success")
                       }
                     >
                       {refSource === "bolls" ? "Source: bolls.life" : "Source: bible-api.com"}
@@ -962,7 +962,7 @@ export function OrthodoxBible() {
         </TabsContent>
       </Tabs>
 
-      <Card className="rounded-3xl border-border/60 bg-card p-5 shadow-sm">
+      <Card className="py-5">
         <h3 className="text-base font-semibold tracking-tight">Orthodox note</h3>
         <p className="mt-2 text-sm text-muted-foreground">
           The OSB uses a Septuagint-based Old Testament and the NKJV for the New Testament.

@@ -241,20 +241,20 @@ export function ConfessionPrep() {
   const isSavedLocked = saveEnabled && locked;
   const saveStatus = !saveEnabled ? "Not saved" : locked ? "Locked" : "Encrypted";
   const saveStatusClass = !saveEnabled
-    ? "bg-muted text-muted-foreground"
+    ? "text-muted-foreground"
     : locked
-      ? "bg-secondary/[0.58] text-liturgical-warm dark:text-liturgical-warm"
-      : "bg-success/[0.14] text-success dark:text-success";
+      ? "text-accent"
+      : "text-success";
 
   return (
-    <Card className="rounded-3xl border-border/60 bg-card p-5 shadow-sm">
+    <Card className="py-5">
       <div className="flex items-start justify-between gap-3">
         <div>
           <h3 className="text-base font-semibold tracking-tight">Confession preparation</h3>
           <p className="mt-1 text-sm text-muted-foreground">A quiet weekly check + private notes.</p>
         </div>
         <div className="flex shrink-0 items-center gap-2">
-          <Badge variant="secondary" className={`rounded-full px-3 py-1 text-xs font-medium ${saveStatusClass}`}>
+          <Badge variant="secondary" className={`text-xs font-medium ${saveStatusClass}`}>
             {saveStatus}
           </Badge>
           <KeyRound className="h-5 w-5 text-muted-foreground" />

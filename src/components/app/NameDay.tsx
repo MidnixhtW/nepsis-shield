@@ -93,7 +93,7 @@ export function PatronSaintSettings() {
   }
 
   return (
-    <Card id="patron-saint" className="scroll-mt-24 rounded-3xl border-border/60 bg-card p-5 shadow-sm">
+    <Card id="patron-saint" className="scroll-mt-24 py-5">
       <h2 className="text-base font-semibold tracking-tight">Your patron saint</h2>
       <p className="mt-1 text-sm text-muted-foreground">
         The saint whose name you bear. On your name day, Today greets you and asks their prayers. Type a name and pick your saint, or enter the feast date yourself. The app adjusts it for the Old Calendar.
@@ -190,7 +190,7 @@ export function NameDayCard({ today }: { today: Date }) {
   if (!patron || !status) return null;
 
   return (
-    <Card className="candlelight-card rounded-[1.5rem] border p-5" role="region" aria-label="Your name day">
+    <Card className="py-5" role="region" aria-label="Your name day">
       <h2 className="font-display text-2xl leading-tight">{status === "today" ? "Your name day" : "Your name day is tomorrow"}</h2>
       <p className="mt-1 text-sm text-muted-foreground">{patron.name}</p>
       <p className="scripture-text mt-2 text-[1.05rem]">Holy {patron.name.replace(/^St\.?\s+/i, "")}, pray to God for me.</p>

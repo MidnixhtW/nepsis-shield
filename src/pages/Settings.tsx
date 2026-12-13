@@ -38,7 +38,6 @@ import type { CalendarMode, Jurisdiction, LanguagePref } from "@/lib/settings";
 
 import { removeStoredItem } from "@/lib/deviceStorage";
 import {
-  responderModeAccentClasses,
   responderModeLabels,
   responderModeOrder,
   useResponderMode,
@@ -127,8 +126,6 @@ export default function Settings() {
     toast("Settings reset", { description: "Preferences are back to their defaults." });
   }
 
-  const roleTheme = responderModeAccentClasses[responderMode];
-
   return (
     <PageContainer>
       <PageHead
@@ -141,7 +138,7 @@ export default function Settings() {
         <PrayerReminders />
         <OtherReminders />
 
-        <Card id="role" className={cn("scroll-mt-24 rounded-3xl p-5 shadow-sm", roleTheme.card)}>
+        <Card id="role" className="scroll-mt-24 py-5">
           <div className="flex items-start justify-between gap-3">
             <div className="min-w-0 break-words">
               <h2 className="text-base font-semibold tracking-tight">Your role</h2>
@@ -170,7 +167,7 @@ export default function Settings() {
           </div>
         </Card>
 
-        <Card className="rounded-3xl border-border/60 bg-card p-5 shadow-sm">
+        <Card className="py-5">
           <div className="flex items-start justify-between gap-3">
             <div>
               <h2 className="text-base font-semibold tracking-tight">How you pray</h2>
@@ -183,7 +180,7 @@ export default function Settings() {
           </div>
         </Card>
 
-        <Card className="rounded-3xl border-border/60 bg-card p-5 shadow-sm">
+        <Card className="py-5">
           <div className="flex items-start justify-between gap-3">
             <div>
               <h2 className="text-base font-semibold tracking-tight">Calendar</h2>
@@ -222,7 +219,7 @@ export default function Settings() {
 
         <ReaderVoiceSettings />
 
-        <Card className="rounded-3xl border-border/60 bg-card p-5 shadow-sm">
+        <Card className="py-5">
           <div className="flex items-start justify-between gap-3">
             <div>
               <h2 className="text-base font-semibold tracking-tight">Accessibility</h2>
@@ -257,7 +254,7 @@ export default function Settings() {
           </div>
         </Card>
 
-        <Card className="rounded-3xl border-border/60 bg-card p-5 shadow-sm">
+        <Card className="py-5">
           <div className="flex items-start justify-between gap-3">
             <div>
               <h2 className="text-base font-semibold tracking-tight">Today screen</h2>
@@ -287,7 +284,7 @@ export default function Settings() {
             <AccordionTrigger className="text-base font-semibold tracking-tight">Advanced: offline, jurisdiction, language</AccordionTrigger>
             <AccordionContent>
               <div className="grid gap-4 pb-2 lg:grid-cols-2">
-              <Card className="rounded-3xl border-border/60 bg-card p-5 shadow-sm">
+              <Card className="py-5">
                 <div className="flex items-start justify-between gap-3">
                   <div>
                     <h2 className="text-base font-semibold tracking-tight">Works with no signal</h2>
@@ -314,7 +311,7 @@ export default function Settings() {
                 </div>
               </Card>
 
-              <Card className="rounded-3xl border-border/60 bg-card p-5 shadow-sm">
+              <Card className="py-5">
                 <div className="flex items-start justify-between gap-3">
                   <div>
                     <h2 className="text-base font-semibold tracking-tight">Jurisdiction</h2>
@@ -341,7 +338,7 @@ export default function Settings() {
                 </div>
               </Card>
 
-              <Card className="rounded-3xl border-border/60 bg-card p-5 shadow-sm">
+              <Card className="py-5">
                 <div className="flex items-start justify-between gap-3">
                   <div>
                     <h2 className="text-base font-semibold tracking-tight">Preferred content language</h2>

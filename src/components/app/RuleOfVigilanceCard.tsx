@@ -82,7 +82,7 @@ export function RuleOfVigilanceCard({
 
   if (compact && !expanded) {
     return (
-      <Card className="flex flex-wrap items-center gap-3 rounded-[1.5rem] border p-4 sm:p-5">
+      <Card className="flex flex-wrap items-center gap-3 py-4 sm:py-5">
         <Compass className="h-5 w-5 shrink-0 text-accent" />
         <p className="min-w-0 flex-1 text-sm">
           <span className="text-muted-foreground">Your prayer plan: </span>
@@ -98,7 +98,7 @@ export function RuleOfVigilanceCard({
   }
 
   return (
-    <Card className="candlelight-card rounded-[2rem] border p-5 sm:p-7">
+    <Card className="py-5 sm:py-7">
       <div className="grid gap-6 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:items-start">
         <div className="min-w-0">
           <h2 className="font-display text-3xl leading-tight">Daily prayer plan</h2>

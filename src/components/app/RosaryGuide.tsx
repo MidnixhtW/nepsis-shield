@@ -137,7 +137,7 @@ function RosaryCounter() {
   }
 
   return (
-    <Card className="rounded-3xl border-border/60 bg-card p-5 shadow-sm">
+    <Card className="py-5">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
           <h2 className="text-xl font-semibold tracking-tight">The Rosary</h2>
@@ -270,7 +270,7 @@ function AngelusCard() {
   const parts = listen(reader, [marianAntiphonNarration(prayer)]);
 
   return (
-    <Card className="rounded-3xl border-border/60 bg-card p-5 shadow-sm">
+    <Card className="py-5">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
           <h2 className="text-xl font-semibold tracking-tight">{name}</h2>

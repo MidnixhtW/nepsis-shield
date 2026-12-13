@@ -258,7 +258,7 @@ function PrayerPractice({ prayer }: { prayer: PrayerToLearn }) {
       <Link to={LIST_URL} className="inline-flex w-fit items-center gap-1 text-sm font-semibold text-primary">
         <ChevronLeft className="h-4 w-4" />All prayers
       </Link>
-      <Card className="rounded-3xl border p-5 sm:p-6">
+      <Card className="py-5 sm:py-6">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div className="min-w-0">
             <h2 className="text-2xl font-semibold tracking-tight">{prayer.title}</h2>
@@ -272,7 +272,7 @@ function PrayerPractice({ prayer }: { prayer: PrayerToLearn }) {
         <Progress value={(known / total) * 100} className="mt-4 h-2" aria-label={`${known} of ${total} sections known`} />
       </Card>
 
-      <Card className="rounded-3xl border p-5 sm:p-6">
+      <Card className="py-5 sm:py-6">
         <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
           <p className="text-xs font-semibold text-primary">Section {section + 1} of {total}</p>
           {total > 1 ? (
@@ -323,7 +323,7 @@ function ReviewSession() {
 
   if (!current) {
     return (
-      <Card className="grid gap-3 rounded-3xl border p-5 sm:p-6">
+      <Card className="grid gap-3 py-5 sm:py-6">
         <h2 className="text-xl font-semibold">{queue.length ? "Review done." : "Nothing to review today."}</h2>
         <p className="text-sm text-muted-foreground">Each section comes back a little later every time you remember it.</p>
         <Button asChild className="w-fit"><Link to={LIST_URL}>All prayers</Link></Button>
@@ -336,7 +336,7 @@ function ReviewSession() {
       <Link to={LIST_URL} className="inline-flex w-fit items-center gap-1 text-sm font-semibold text-primary">
         <ChevronLeft className="h-4 w-4" />All prayers
       </Link>
-      <Card className="grid gap-4 rounded-3xl border p-5 sm:p-6">
+      <Card className="grid gap-4 py-5 sm:py-6">
         <div>
           <h2 className="text-xl font-semibold">
             {current.prayer.title}
@@ -378,7 +378,7 @@ function PrayerList() {
 
   return (
     <div className="grid min-w-0 gap-4">
-      <Card className="rounded-3xl border p-5 sm:p-6">
+      <Card className="py-5 sm:py-6">
         <h2 className="text-2xl font-semibold tracking-tight">Learn by heart.</h2>
         <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
           One short section at a time: read it, then say it as the words fade, then from first letters, then tap it in order.

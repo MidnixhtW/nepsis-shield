@@ -15,7 +15,7 @@ function choose(saint: WesternSaint) {
 // Saints page: the Western saints of the undivided Church, in feast order, with name days.
 export function WesternSaintsCard() {
   return (
-    <Card id="west" className="scroll-mt-24 rounded-2xl border-border/50 bg-card/85 p-4 shadow-sm sm:p-5">
+    <Card id="west" className="scroll-mt-24 py-4 sm:py-5">
       <details>
         <summary className="cursor-pointer list-none rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
           <div className="flex flex-wrap items-end justify-between gap-2">
@@ -25,7 +25,7 @@ export function WesternSaintsCard() {
                 Orthodox saints of Britain, Ireland, Gaul and Rome from before 1054, honoured East and West. Dear to Western Rite parishes, and to anyone with one of their names.
               </p>
             </div>
-            <Badge variant="outline" className="rounded-full border-border/60 bg-background/50">
+            <Badge variant="outline" className="border-border/60">
               {WESTERN_SAINTS.length} saints
             </Badge>
           </div>

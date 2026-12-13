@@ -13,7 +13,6 @@ import { Card } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
 import { Skeleton } from "@/components/ui/skeleton";
 import { readingText } from "@/lib/orthocal";
-import { hallowCardClass, hallowGlowClass } from "@/components/app/hallowCard";
 
 import { useNavigate } from "react-router";
 import { canReadAloud, startReadAloud, stopReadAloud, useReadAloud } from "@/lib/readAloud";
@@ -163,8 +162,7 @@ export function DailyReadings() {
 
   return (
     <div className="grid gap-4">
-      <Card className={hallowCardClass + " max-sm:px-4"}>
-        <div className={hallowGlowClass} />
+      <Card className="relative overflow-hidden py-5 sm:py-6">
 
         <div className="flex items-start justify-between gap-4">
           <div>

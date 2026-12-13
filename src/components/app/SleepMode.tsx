@@ -116,7 +116,7 @@ export function SleepMode() {
   const recentCount = useMemo(() => store.completedDates.slice(0, 7).length, [store.completedDates]);
 
   return (
-    <Card className={dimmed ? "rounded-3xl border-primary/20 bg-black p-5 text-foreground shadow-sm sm:p-6" : "rounded-3xl border-border/60 bg-card p-5 shadow-sm sm:p-6"}>
+    <Card className={dimmed ? "py-5 text-foreground sm:py-6" : "py-5 sm:py-6"}>
       <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
         <div>
           <p className={dimmed ? "max-w-2xl text-sm leading-relaxed text-foreground" : "max-w-2xl text-sm leading-relaxed text-muted-foreground"}>

@@ -151,13 +151,13 @@ export function PrayerRule() {
   }
 
   return (
-    <Card className="rounded-3xl border-border/60 bg-card p-5 shadow-sm">
+    <Card className="py-5">
       <div className="flex items-start justify-between gap-4">
 
         <div>
           <div className="flex items-center gap-2">
             <h2 className="text-base font-semibold tracking-tight">My prayer rule</h2>
-            <Badge className="rounded-full bg-primary/10 px-3 py-1 text-xs font-semibold text-primary">
+            <Badge className="text-xs font-semibold text-primary">
               {doneCount}/{steps.length}
             </Badge>
           </div>

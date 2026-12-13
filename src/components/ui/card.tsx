@@ -14,18 +14,12 @@ const Card = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivElemen
           ? "rounded-lg border border-border bg-card p-4 text-card-foreground sm:p-5"
           : "border-t border-border pt-5 text-foreground",
         className,
-        // Until the class sweep removes them, many callers still pass box styles (rounded-3xl, bg-card, a gradient,
-        // a full border). An open section drops them, so it stays a rule above the content and not a box.
-        surface ? null : OPEN_SECTION_RESET,
       )}
       {...props}
     />
   ),
 );
 Card.displayName = "Card";
-
-const OPEN_SECTION_RESET =
-  "rounded-none border-0 border-t border-border bg-transparent bg-none shadow-none px-0 sm:px-0 from-transparent via-transparent to-transparent";
 
 const CardHeader = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivElement>>(
   ({ className, ...props }, ref) => (

@@ -60,7 +60,7 @@ export function NovenaTracker() {
 
   return (
     <div className="grid gap-4">
-      <Card className="rounded-3xl border-primary/25 bg-gradient-to-br from-primary/10 via-card to-card p-5 shadow-sm">
+      <Card className="py-5">
         <div className="flex items-start gap-3">
           <Info aria-hidden className="mt-0.5 h-5 w-5 shrink-0 text-primary" />
           <p className="text-sm leading-relaxed text-muted-foreground">
@@ -76,7 +76,7 @@ export function NovenaTracker() {
         const complete = count >= DAYS;
         const prayedToday = novena.days.includes(todayKey());
         return (
-          <Card key={novena.id} className="rounded-3xl p-5">
+          <Card key={novena.id} className="py-5">
             <h2 className="text-xl">{novena.intention}</h2>
             <p className="mt-1 text-sm text-muted-foreground tabular-nums">
               {complete ? "Completed" : `Day ${Math.min(count + (prayedToday ? 0 : 1), DAYS)} of ${DAYS}`}, begun {format(new Date(`${novena.startedAt}T12:00:00`), "MMM d")}
@@ -104,7 +104,7 @@ export function NovenaTracker() {
       })}
 
       {novenas.length < MAX ? (
-        <Card className="rounded-3xl p-5">
+        <Card className="py-5">
           <h2 className="text-xl">Begin a novena</h2>
           <form
             className="mt-3 grid gap-3"

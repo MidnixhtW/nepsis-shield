@@ -30,7 +30,7 @@ export function OtherReminders() {
   }
 
   return (
-    <Card id="other-reminders" className="scroll-mt-24 rounded-3xl border-border/60 bg-card p-5 shadow-sm">
+    <Card id="other-reminders" className="scroll-mt-24 py-5">
       <h2 className="text-xl">Other reminders</h2>
       <p className="mt-1 text-sm text-muted-foreground">
         For days that matter in the Church. At most one of these comes in a day, besides your prayer reminders.

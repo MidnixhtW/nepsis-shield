@@ -424,7 +424,7 @@ export default function Legal({ doc }: { doc: LegalDoc }) {
           </NavLink>
         ))}
       </nav>
-      <Card className="mt-5 rounded-3xl border-border/60 bg-card p-5 shadow-sm sm:p-7">
+      <Card className="mt-5 py-5 sm:py-7">
         <div className="grid gap-7">
           <p className="text-base leading-relaxed text-foreground">{meta.intro}</p>
           {CONTENT[doc].map((section) => (

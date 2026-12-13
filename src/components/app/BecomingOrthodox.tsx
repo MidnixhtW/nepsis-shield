@@ -55,7 +55,7 @@ export function BecomingOrthodox() {
 
   return (
     <div className="grid gap-4">
-      <Card className="rounded-3xl border p-5 sm:p-6">
+      <Card className="py-5 sm:py-6">
         <h2 className="text-2xl font-semibold tracking-tight">Where are you on the way?</h2>
         <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
           Pick the step you are on. Parishes do things a little differently, so where your priest says something different, follow your priest. What you mark here stays on this device.
@@ -86,7 +86,7 @@ export function BecomingOrthodox() {
         </ol>
       </Card>
 
-      <Card className="rounded-3xl border p-5 sm:p-6">
+      <Card className="py-5 sm:py-6">
         <h3 className="text-xl font-semibold tracking-tight">{stage.title}</h3>
         <p className="mt-1 text-sm text-muted-foreground">Step {index + 1} of {JOURNEY_STAGES.length}, {stage.short}</p>
         <p className="mt-2 text-sm leading-relaxed text-foreground/90">{stage.about}</p>
@@ -136,7 +136,7 @@ export function BecomingOrthodox() {
         </div>
       </Card>
 
-      <Card className="rounded-3xl border px-5">
+      <Card className="">
         <Accordion type="multiple">
           <AccordionItem value="from">
             <AccordionTrigger className="text-base font-semibold">Where you're coming from</AccordionTrigger>

@@ -151,7 +151,7 @@ export function JesusPrayerCounter() {
 
   return (
     <div className="grid gap-4">
-      <Card className="rounded-3xl border-border/60 bg-card p-5 shadow-sm">
+      <Card className="py-5">
         {/* The page's own title is above (Jesus Prayer); here only the rule, then the rope, then the prayer itself. */}
         <div className="flex items-start justify-end gap-3">
           <Dialog open={ruleOpen} onOpenChange={setRuleOpen}>

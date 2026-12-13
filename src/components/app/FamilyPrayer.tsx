@@ -25,7 +25,7 @@ export function FamilyPrayer() {
 
   return (
     <div className="grid gap-4">
-      <Card className="rounded-3xl border p-5 sm:p-6">
+      <Card className="py-5 sm:py-6">
         <p className="text-sm leading-relaxed text-muted-foreground">
           The home is a little church. A few minutes before the icons each evening, with simple prayers your children can say with you, is how faith is passed on.
         </p>
@@ -57,7 +57,7 @@ export function FamilyPrayer() {
 
 function TonightPrayer() {
   return (
-    <Card className="rounded-3xl border p-5 sm:p-6">
+    <Card className="py-5 sm:py-6">
       <h3 className="text-lg font-semibold tracking-tight">Evening prayer together, about 5 minutes</h3>
       <ol className="mt-4 grid gap-4">
         {EVENING_PRAYER.map((step, index) => (
@@ -83,7 +83,7 @@ function TonightPrayer() {
 
 function PrayersToLearn() {
   return (
-    <Card className="rounded-3xl border p-5 sm:p-6">
+    <Card className="py-5 sm:py-6">
       <h3 className="text-lg font-semibold tracking-tight">Short prayers children can learn</h3>
       <p className="mt-1 text-sm text-muted-foreground">
         Learn one at a time. Say it together until your child can say it alone. Older children can practice the longer ones, and the Creed and Our Father, in{" "}
@@ -116,7 +116,7 @@ function SaintStories() {
     return { text: spokenText(lines), audio: clipUrl(reader, lines) };
   };
   return (
-    <Card className="rounded-3xl border p-5 sm:p-6">
+    <Card className="py-5 sm:py-6">
       <h3 className="text-lg font-semibold tracking-tight">Saint stories for children</h3>
       <p className="mt-1 text-sm text-muted-foreground">Short enough for bedtime. Read one, then ask what your child noticed.</p>
       <Accordion type="single" collapsible className="mt-3">
@@ -158,7 +158,7 @@ function SaintStories() {
 
 function ParentNotes() {
   return (
-    <Card className="rounded-3xl border p-5 sm:p-6">
+    <Card className="py-5 sm:py-6">
       <h3 className="text-lg font-semibold tracking-tight">For parents</h3>
       <ul className="mt-3 grid gap-2">
         {PARENT_NOTES.map((note) => (

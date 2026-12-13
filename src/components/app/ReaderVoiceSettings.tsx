@@ -83,7 +83,7 @@ export function ReaderVoiceSettings() {
   }
 
   return (
-    <Card id="reader" className="scroll-mt-24 rounded-3xl border-border/60 bg-card p-5 shadow-sm">
+    <Card id="reader" className="scroll-mt-24 py-5">
       <div className="flex items-start justify-between gap-3">
         <div>
           <h2 className="text-base font-semibold tracking-tight">Reader</h2>

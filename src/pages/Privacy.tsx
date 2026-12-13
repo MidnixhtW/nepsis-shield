@@ -378,7 +378,7 @@ export default function Privacy() {
 
       <div className="grid gap-4 mt-5">
 
-        <Card className="rounded-3xl border-border/60 bg-card p-5 shadow-sm">
+        <Card className="py-5">
           <div className="flex items-start justify-between gap-4">
             <div>
               <h2 className="text-base font-semibold tracking-tight">Third-party sources & privacy</h2>
@@ -462,7 +462,7 @@ export default function Privacy() {
           </div>
         </Card>
 
-        <Card id="backup" className="scroll-mt-24 rounded-3xl border-border/60 bg-card p-5 shadow-sm">
+        <Card id="backup" className="scroll-mt-24 py-5">
           <div className="flex items-start justify-between gap-4">
             <div>
               <h2 className="text-base font-semibold tracking-tight">Encrypted export / import</h2>

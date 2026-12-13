@@ -36,7 +36,7 @@ export function StationsGuide() {
 
   return (
     <div className="grid gap-4">
-      <Card className="rounded-3xl border-primary/25 bg-gradient-to-br from-primary/10 via-card to-card p-5 shadow-sm">
+      <Card className="py-5">
         <div className="flex items-start gap-3">
           <Info aria-hidden className="mt-0.5 h-5 w-5 shrink-0 text-primary" />
           <p className="text-sm leading-relaxed text-muted-foreground">
@@ -47,7 +47,7 @@ export function StationsGuide() {
         </div>
       </Card>
 
-      <Card className="rounded-3xl p-5 sm:p-6">
+      <Card className="py-5 sm:py-6">
         <Progress
           value={((done ? STATIONS.length : index + 1) / STATIONS.length) * 100}
           aria-label={done ? "Way of the Cross complete" : `Station ${index + 1} of ${STATIONS.length}`}

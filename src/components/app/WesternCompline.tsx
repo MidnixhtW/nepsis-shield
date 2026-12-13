@@ -94,7 +94,7 @@ function WesternOffice({ steps, intro, endTitle, endLine, label }: OfficeProps) 
       </div>
 
 
-      <Card className="rounded-3xl p-5 sm:p-6">
+      <Card className="py-5 sm:py-6">
         <Progress value={((done ? steps.length : step + 1) / steps.length) * 100} aria-label={done ? `${label} complete` : `Part ${step + 1} of ${steps.length}`} className="h-1.5" />
         {done ? (
           <div className="py-8 text-center">

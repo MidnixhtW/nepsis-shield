@@ -143,7 +143,7 @@ export function PrayerChallenges() {
 
   return (
     <div className="grid gap-4">
-      <Card className="rounded-3xl border-primary/20 bg-gradient-to-br from-primary/10 via-card to-card p-5 shadow-sm sm:p-6">
+      <Card className="py-5 sm:py-6">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
           <div>
             <p className="max-w-2xl text-sm leading-relaxed text-muted-foreground">
@@ -179,7 +179,7 @@ export function PrayerChallenges() {
           })}
         </div>
 
-        <Card className="rounded-3xl border-border/60 bg-card p-5 shadow-sm sm:p-6">
+        <Card className="py-5 sm:py-6">
           <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
             <div className="flex gap-3">
               <span className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-primary/10 text-primary">

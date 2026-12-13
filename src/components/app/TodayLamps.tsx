@@ -23,7 +23,7 @@ export function TodayLamps() {
   const litCount = names.filter((entry) => lit.has(entry.id)).length;
 
   return (
-    <Card className="rounded-[1.5rem] border p-4 sm:p-5" aria-labelledby="today-lamps-title">
+    <Card className="py-4 sm:py-5" aria-labelledby="today-lamps-title">
       <div className="flex items-baseline justify-between gap-3">
         <h2 id="today-lamps-title" className="text-xl">
           Names to remember

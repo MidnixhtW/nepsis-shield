@@ -14,7 +14,7 @@ const links = [
 
 export function ForThoseWhoServe() {
   return (
-    <Card className="rounded-3xl border-border/60 bg-card p-5 shadow-sm">
+    <Card className="py-5">
       <div className="flex items-start justify-between gap-3">
         <div>
           <h2 className="text-xl font-semibold tracking-tight">For those who keep watch over others</h2>

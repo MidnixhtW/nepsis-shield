@@ -119,7 +119,7 @@ export function PwaInstallCard() {
   }
 
   return (
-    <Card className="rounded-3xl border-border/60 bg-card p-5 shadow-sm">
+    <Card className="py-5">
       <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
         <div className="min-w-0">
           <h2 className="flex items-center gap-2 text-xl font-semibold tracking-tight">

@@ -71,7 +71,7 @@ export default function Saints() {
       <div className="grid gap-4">
         <DailyContentStatus date={today} data={q.data} failed={q.isError} refreshing={q.isFetching} onRetry={retry} />
 
-        <Card className="rounded-2xl border-primary/15 bg-card/90 p-4 shadow-sm sm:p-5">
+        <Card className="py-4 sm:py-5">
           <div className="flex items-start gap-3">
             <div className="hidden h-10 w-10 shrink-0 place-items-center rounded-xl bg-primary/10 text-primary sm:grid">
               <Search className="h-5 w-5" />
@@ -110,13 +110,13 @@ export default function Saints() {
         </Card>
 
         {saintSearch ? (
-          <Card className="rounded-2xl border-border/50 bg-card/80 p-4 shadow-sm sm:p-5">
+          <Card className="py-4 sm:py-5">
             <div className="flex flex-wrap items-end justify-between gap-2">
               <div>
                 <h2 className="text-lg font-semibold tracking-tight">Saint name matches</h2>
                 <p className="mt-1 text-sm text-muted-foreground">From today, saved daily updates, and the patron guide.</p>
               </div>
-              <Badge variant="outline" className="rounded-full border-border/60 bg-background/50">
+              <Badge variant="outline" className="border-border/60">
                 {matchingSaintNames.length} found
               </Badge>
             </div>
@@ -154,7 +154,7 @@ export default function Saints() {
           </Card>
         ) : null}
 
-        <Card className="rounded-2xl border-border/50 bg-card/85 p-4 shadow-sm sm:p-5">
+        <Card className="py-4 sm:py-5">
           <div className="flex flex-wrap items-end justify-between gap-2">
             <div>
               <h2 className="text-lg font-semibold tracking-tight">Patron saints and prayers</h2>
@@ -166,7 +166,7 @@ export default function Saints() {
                 .
               </p>
             </div>
-            <Badge variant="outline" className="rounded-full border-border/60 bg-background/50">
+            <Badge variant="outline" className="border-border/60">
               {matchingPatronNeeds.length} entries
             </Badge>
           </div>
@@ -227,7 +227,7 @@ export default function Saints() {
 
         <WesternSaintsCard />
 
-        <Card className="rounded-2xl border-border/50 bg-card/70 p-4 shadow-sm sm:p-5">
+        <Card className="py-4 sm:py-5">
           <details>
             <summary className="cursor-pointer list-none">
               <div className="flex flex-wrap items-center justify-between gap-2">

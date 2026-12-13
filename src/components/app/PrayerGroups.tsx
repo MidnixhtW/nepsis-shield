@@ -118,7 +118,7 @@ export function PrayerGroups() {
 
   return (
     <div className="grid gap-4">
-      <Card className="rounded-3xl border p-5 sm:p-6">
+      <Card className="py-5 sm:py-6">
         <p className="text-sm leading-relaxed text-muted-foreground">
           Make a small group for your family, parish, unit or friends. Share prayer requests, and see who has prayed today. There are no accounts and no feed.
         </p>
@@ -127,7 +127,7 @@ export function PrayerGroups() {
       {groups.length ? (
         <div className="grid gap-3 sm:grid-cols-2">
           {groups.map((group) => (
-            <Card key={group.id} className="flex flex-col rounded-3xl border p-5">
+            <Card key={group.id} className="flex flex-col py-5">
               <h3 className="text-lg font-semibold tracking-tight">{group.name}</h3>
               <p className="mt-1 text-sm text-muted-foreground">You pray here as {group.memberName}{group.adminKey ? ", you started this group" : ""}</p>
               <Button type="button" variant="outline" className="mt-4 w-fit rounded-full" onClick={() => setParam("group", group.id)}>
@@ -166,7 +166,7 @@ function CreateGroup({ onCreated }: { onCreated: (group: SavedGroup) => void }) 
   }
 
   return (
-    <Card className="rounded-3xl border p-5 sm:p-6">
+    <Card className="py-5 sm:py-6">
       <h3 className="text-lg font-semibold tracking-tight">Start a group</h3>
       <form className="mt-3 grid gap-3 sm:grid-cols-2" onSubmit={(event) => void submit(event)}>
         <div className="grid gap-1.5">
@@ -207,7 +207,7 @@ function JoinGroup({ id, onJoined, onCancel }: { id: string; onJoined: (id: stri
   }
 
   return (
-    <Card className="grid gap-4 rounded-3xl border p-5 sm:p-6">
+    <Card className="grid gap-4 py-5 sm:py-6">
       <div>
         <h2 className="text-2xl font-semibold tracking-tight">Join a prayer group</h2>
         <p className="mt-2 text-sm leading-relaxed text-muted-foreground">Someone invited you to pray with them. Choose the first name the group will see.</p>
@@ -286,7 +286,7 @@ function GroupDetail({ group, onBack }: { group: SavedGroup; onBack: () => void 
           <ArrowLeft className="mr-2 h-4 w-4" /> All groups
         </Button>
       </div>
-      <Card className="rounded-3xl border p-5 sm:p-6">
+      <Card className="py-5 sm:py-6">
         <h2 id="group-title" className="text-2xl font-semibold tracking-tight">{view?.name ?? group.name}</h2>
         <p className="mt-1 text-sm text-muted-foreground">You pray here as {group.memberName}.</p>
         {problem ? <p className="mt-3 text-sm text-destructive" role="alert">{problem}</p> : null}
@@ -317,7 +317,7 @@ function GroupDetail({ group, onBack }: { group: SavedGroup; onBack: () => void 
       </Card>
 
       {view ? (
-        <Card className="rounded-3xl border p-5 sm:p-6">
+        <Card className="py-5 sm:py-6">
           <h3 className="text-lg font-semibold tracking-tight">Prayer requests</h3>
           <form className="mt-3 grid gap-2" onSubmit={(event) => void submit(event)}>
             <Label htmlFor="group-request">Ask the group to pray</Label>

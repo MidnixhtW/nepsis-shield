@@ -94,21 +94,21 @@ export function PersonalizedPath() {
 
   return (
     <div className="grid gap-4">
-      <Card className="rounded-3xl border-primary/20 bg-gradient-to-br from-primary/10 via-card to-card p-5 shadow-sm sm:p-6">
+      <Card className="py-5 sm:py-6">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
           <div>
             <p className="max-w-2xl text-sm leading-relaxed text-muted-foreground">
               Pick your main need and available time. The app will give you a simple starting path.
             </p>
           </div>
-          <Badge variant="secondary" className="w-fit rounded-full px-3 py-1 text-xs font-semibold">
+          <Badge variant="secondary" className="w-fit text-xs font-semibold">
             {selectedNeed.label}, {prefs.time} min
           </Badge>
         </div>
       </Card>
 
       <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_20rem]">
-        <Card className="rounded-3xl border-border/60 bg-card p-5 shadow-sm sm:p-6">
+        <Card className="py-5 sm:py-6">
           <p className="text-sm font-semibold">What do you need most right now?</p>
           <div className="mt-3 grid gap-2 sm:grid-cols-2">
             {needs.map((need) => {
@@ -142,7 +142,7 @@ export function PersonalizedPath() {
           </ToggleGroup>
         </Card>
 
-        <Card className="rounded-3xl border-border/60 bg-card p-5 shadow-sm sm:p-6">
+        <Card className="py-5 sm:py-6">
           <h3 className="text-xl font-semibold tracking-tight">Your {minutes}-minute path</h3>
           <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
             Start with {main.label.toLowerCase()}. Keep it small enough to do every day.

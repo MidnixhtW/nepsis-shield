@@ -145,7 +145,7 @@ export function CatechesisQA() {
 
   return (
     <div className="grid gap-4">
-      <Card className="rounded-3xl border-border/60 bg-card p-5 shadow-sm">
+      <Card className="py-5">
         <div className="flex items-start justify-between gap-4">
           <div>
             <h2 className="text-xl font-semibold tracking-tight">Catechesis (Q&A)</h2>
@@ -250,7 +250,7 @@ export function CatechesisQA() {
             if (!items.length) return null;
 
             return (
-              <Card key={c} className="rounded-3xl border-border/60 bg-card p-5 shadow-sm">
+              <Card key={c} className="py-5">
                 <div className="min-w-0">
                   <h3 className="text-base font-semibold tracking-tight">{c}</h3>
                   <p className="mt-1 text-sm text-muted-foreground">
@@ -303,7 +303,7 @@ export function CatechesisQA() {
           })}
         </div>
       ) : (
-        <Card className="rounded-3xl border-border/60 bg-card p-5 shadow-sm">
+        <Card className="py-5">
           <div>
             <h3 className="text-base font-semibold tracking-tight">{category}</h3>
             <p className="mt-1 text-sm text-muted-foreground">

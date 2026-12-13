@@ -337,7 +337,7 @@ export function DailyPrayerFlow() {
 
   return (
     <div className="grid gap-4">
-      <Card className="rounded-3xl border-border/60 bg-card p-5 shadow-sm">
+      <Card className="py-5">
         <div className="grid gap-3 md:grid-cols-3">
           {(Object.keys(prayerMeta) as PrayerTime[]).map((key) => (
             <button
@@ -458,7 +458,7 @@ export function DailyPrayerFlow() {
       </Card>
 
       {stepIndex === 0 && !done ? (
-        <Card className="rounded-3xl border-border/60 bg-card p-5 shadow-sm">
+        <Card className="py-5">
           <h3 className="text-lg">Offer this prayer for</h3>
           <IntentionPicker names={names} intention={intention} setIntention={setIntention} text={intentionText} setText={setIntentionText} />
           {intention ? (
@@ -472,12 +472,12 @@ export function DailyPrayerFlow() {
 
       <Card
         className={
-          "rounded-3xl border-border/60 p-5 shadow-sm transition-colors " +
+          "py-5 transition-colors " +
           (readerPrefs.night
-            ? "bg-card text-foreground"
+            ? "text-foreground"
             : readerPrefs.focus
-              ? "bg-background"
-              : "bg-card")
+              ? ""
+              : "")
         }
       >
         <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
@@ -487,7 +487,7 @@ export function DailyPrayerFlow() {
           </div>
           <div className="flex flex-wrap items-center gap-2">
             {done ? (
-              <Badge className="w-fit rounded-full bg-success/[0.14] px-3 py-1 text-xs font-semibold text-success dark:text-success">
+              <Badge className="w-fit text-xs font-semibold text-success dark:text-success">
                 <Check className="mr-1 h-3.5 w-3.5" /> Complete
               </Badge>
             ) : null}

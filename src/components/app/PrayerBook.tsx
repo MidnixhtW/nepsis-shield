@@ -150,7 +150,7 @@ export function PrayerBook({ showRule = true }: { showRule?: boolean }) {
   return (
     <div className="grid gap-4">
       {forNow ? (
-        <Card aria-labelledby="for-now-title" className="candlelight-card rounded-3xl border p-5">
+        <Card aria-labelledby="for-now-title" className="py-5">
           <h2 id="for-now-title" className="text-2xl font-semibold tracking-tight">{forNow.title}</h2>
           <p className="mt-2 text-base leading-relaxed text-foreground/85">{forNow.first}</p>
           <div className="mt-4 grid gap-3">
@@ -162,7 +162,7 @@ export function PrayerBook({ showRule = true }: { showRule?: boolean }) {
       ) : null}
       {showRule && !forNow ? <PrayerRule /> : null}
 
-      <Card className="rounded-3xl border-border/60 bg-card p-5 shadow-sm">
+      <Card className="py-5">
         <div className="flex items-start justify-between gap-4">
           <div>
             <h2 className="text-xl font-semibold tracking-tight">Pinned prayers</h2>
@@ -200,7 +200,7 @@ export function PrayerBook({ showRule = true }: { showRule?: boolean }) {
         ) : null}
       </Card>
 
-      <Card className="rounded-3xl border-border/60 bg-card p-5 shadow-sm">
+      <Card className="py-5">
         <div className="flex items-start justify-between gap-4">
           <div>
             <h2 className="text-xl font-semibold tracking-tight">Prayers</h2>

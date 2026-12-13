@@ -13,7 +13,7 @@ export function EmptyState({
   action?: ReactNode;
 }) {
   return (
-    <Card className="candlelight-card rounded-[2rem] border p-8 text-center sm:p-10">
+    <Card className="py-8 text-center sm:py-10">
       <div className="mx-auto grid h-14 w-14 place-items-center rounded-2xl border border-primary/20 bg-primary/10 text-primary">
         {icon}
       </div>

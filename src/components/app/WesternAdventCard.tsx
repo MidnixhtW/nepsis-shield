@@ -34,7 +34,7 @@ export function WesternAdventCard({ today }: { today: Date }) {
   const sunday = new Date(adventStart(today.getFullYear()).getTime() + (week - 1) * 7 * 86_400_000);
 
   return (
-    <Card className="rounded-3xl p-5">
+    <Card className="py-5">
       <div className="flex items-center gap-4">
         <Wreath lit={week} />
         <div className="min-w-0">
