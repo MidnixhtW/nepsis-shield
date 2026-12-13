@@ -1,5 +1,4 @@
 import { type ReactNode, useEffect, useRef, useState } from "react";
-import { format } from "date-fns";
 import {
   ArrowRight,
   HelpCircle,
@@ -28,13 +27,13 @@ import { START_TUTORIAL_EVENT } from "@/components/app/QuickStartDialog";
 import { ThemeToggle } from "@/components/app/ThemeToggle";
 
 import { unlockPhilokaliaGuide } from "@/lib/philokaliaUnlock";
-import { prayerHourName, useNow, usesTwentyFourHourTime } from "@/lib/prayerHours";
 import { OPEN_HELP_EVENT, OPEN_MENU_EVENT } from "@/lib/appEvents";
 import { searchDestinations } from "@/lib/destinations";
 import { CURRENT_VERSION } from "@/lib/releaseInfo";
-import { useResponderMode } from "@/lib/responderMode";
 import { useSettings } from "@/hooks/useSettings";
-import { getTradition, traditionWord } from "@/lib/tradition";
+import { currentSeason } from "@/lib/fastingSeasons";
+import { liturgicalSeason, SEASON_LABELS } from "@/lib/liturgicalSeason";
+import { SeasonRibbon } from "@/components/app/SeasonRibbon";
 import { toast } from "sonner";
 import { t } from "@/i18n";
 
@@ -84,6 +83,22 @@ function MenuSection({ title, children }: { title: string; children: ReactNode }
   );
 }
 
+// Where the Church year stands, behind the season's ribbon: "Nativity Fast, day 29 of 40".
+function SeasonLine() {
+  const { settings } = useSettings();
+  const today = new Date();
+  const active = currentSeason(today, settings.calendarMode);
+  const line = active
+    ? `${active.season.name}, day ${active.index + 1} of ${active.season.length}`
+    : SEASON_LABELS[liturgicalSeason(today, settings.calendarMode)];
+  return (
+    <p className="flex items-center gap-2.5 px-3 text-sm text-foreground">
+      <SeasonRibbon />
+      <span className="tabular-nums">{line}</span>
+    </p>
+  );
+}
+
 // The menu: a "Go to" search across every part of the app, then a few places that are not in the tab bar.
 function MenuLinks() {
   const [query, setQuery] = useState("");
@@ -116,6 +131,10 @@ function MenuLinks() {
       ) : (
         <>
           {/* Everything else has one home in the tabs: prayer in Pray, your own lists and Settings in Me. */}
+          <MenuSection title="Church year">
+            <SeasonLine />
+          </MenuSection>
+
           <MenuSection title="Appearance">
             <div className="px-1">
               <ThemeToggle variant="row" />
@@ -200,19 +219,12 @@ function HelpNowButton({ compact = false }: { compact?: boolean }) {
 export function AppHeader({ compact = false }: { compact?: boolean }) {
   const navigate = useNavigate();
   const secretTaps = useRef<number[]>([]);
-  const now = useNow();
-  const [role] = useResponderMode();
   const [menuOpen, setMenuOpen] = useState(false);
-  const { settings } = useSettings();
   useEffect(() => {
     const show = () => setMenuOpen(true);
     window.addEventListener(OPEN_MENU_EVENT, show);
     return () => window.removeEventListener(OPEN_MENU_EVENT, show);
   }, []);
-  const hourName = prayerHourName(now);
-  // Service roles read the clock as 0600; everyone else sees the date with the hour of prayer.
-  // On phones the hour name drops out so the date never gets cut off; it returns from the sm breakpoint up.
-  const clockDate = usesTwentyFourHourTime(role) ? `${format(now, "HHmm")}, ${format(now, "MMM d")}` : format(now, "EEE, MMM d");
 
   function handleSecretTap() {
     const now = Date.now();
@@ -229,18 +241,10 @@ export function AppHeader({ compact = false }: { compact?: boolean }) {
   return (
     <header className="flex min-w-0 items-center justify-between gap-3">
       <Link to="/today" className="group flex min-h-11 min-w-0 items-center gap-3 rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
+        {/* The mark and the wordmark on one line, with nothing under the name. The date is on Today. */}
         <BrandMark detail="simple" className="h-9 w-9 text-foreground" />
         <span className="sr-only">{compact ? "Nepsis Shield, go to Today" : ""}</span>
-        <div className={compact ? "hidden" : "min-w-0"}>
-          <p className="truncate font-display text-base font-semibold tracking-[-0.02em] text-foreground">Nepsis Shield</p>
-          <p
-            className="truncate text-xs font-bold text-muted-foreground tabular-nums max-[340px]:hidden"
-            title={t("header.hourTitle", { hour: hourName })}
-          >
-            {clockDate}
-            <span className="hidden sm:inline">, {hourName}</span>
-          </p>
-        </div>
+        <span className={compact ? "hidden" : "truncate font-display text-base font-semibold text-foreground"}>Nepsis Shield</span>
       </Link>
 
       <div className="ml-auto flex shrink-0 items-center gap-2">
@@ -270,9 +274,8 @@ export function AppHeader({ compact = false }: { compact?: boolean }) {
                 <span>Nepsis Shield</span>
               </button>
             </SheetTitle>
-            <SheetDescription className="max-w-[17rem] text-xs leading-relaxed">
-              Prayer, Scripture, the saints, and a quiet {traditionWord(getTradition(settings))} rhythm for every day.
-            </SheetDescription>
+            {/* Radix wants a description; the tagline that was here is gone. */}
+            <SheetDescription className="sr-only">Menu</SheetDescription>
           </SheetHeader>
 
             <div className="min-h-0 flex-1 overflow-y-auto px-3 py-4">

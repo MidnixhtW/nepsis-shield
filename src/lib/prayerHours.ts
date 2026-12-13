@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { format } from "date-fns";
 import type { ResponderMode } from "@/lib/responderMode";
 
 // The Church's daily cycle of services, mapped to the clock hours they traditionally fall near.
@@ -27,6 +28,14 @@ export function usesTwentyFourHourTime(role: ResponderMode) {
 }
 
 /** Current time, refreshed each minute, for clock-based labels. */
+/**
+ * The date as a line of data: "Sun, Dec 13", or "0600, Dec 13" for service roles, who read the clock in 24 hours.
+ * `day` is the day being shown; the time comes from `now`.
+ */
+export function clockDate(now: Date, role: ResponderMode, day: Date = now) {
+  return usesTwentyFourHourTime(role) ? `${format(now, "HHmm")}, ${format(day, "MMM d")}` : format(day, "EEE, MMM d");
+}
+
 export function useNow() {
   const [now, setNow] = useState(() => new Date());
   useEffect(() => {

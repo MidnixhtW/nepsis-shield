@@ -10,13 +10,14 @@ import { DayTimeline } from "@/components/app/DayTimeline";
 import { useSettings } from "@/hooks/useSettings";
 import { getTradition } from "@/lib/tradition";
 
-const LABELS: Record<PrayerTime, { title: string; line: string }> = {
-  morning: { title: "Morning prayers", line: "Offer the day to God before the noise begins." },
-  evening: { title: "Evening prayers", line: "Give thanks, look back on the day, and ask forgiveness." },
-  night: { title: "Night prayers", line: "Commit sleep, body and soul into God's hands." },
+const LABELS: Record<PrayerTime, { title: string }> = {
+  morning: { title: "Morning prayers" },
+  evening: { title: "Evening prayers" },
+  night: { title: "Night prayers" },
 };
 
-// For a Western Rite user, Today leads to the Western office for the hour.
+// For a Western Rite user, Today leads to the Western office for the hour. `line` is the office's opening versicle;
+// it opens the office itself and is not shown on the card.
 const WESTERN: Record<PrayerTime, { title: string; line: string; to: string }> = {
   morning: { title: "Morning prayer", line: "O Lord, open thou our lips.", to: "/pray?tab=lauds-west" },
   evening: { title: "Evening prayer", line: "Let my prayer be set forth before thee as incense.", to: "/pray?tab=vespers-west" },
@@ -55,15 +56,25 @@ export function PrayNowCard() {
 
   return (
     <section aria-labelledby="pray-now-title" className="px-1">
-      {/* The prayer for this hour and its Begin share one row, low on the screen where the thumb rests. */}
+      {/* The prayer for this hour and its Begin share one row, low on the screen where the thumb rests. Under the
+          title, only data: the length and a way to change it, or that it has been said. */}
       <div className="flex items-end justify-between gap-4">
         <div className="min-w-0">
           <h2 id="pray-now-title" className="text-2xl leading-tight sm:text-3xl">
             {label.title}
           </h2>
-          <p className="scripture-text mt-1 text-base text-foreground/85">
-            {done ? (next ? `Glory to God. ${LABELS[next].title} come later today.` : "Glory to God. Rest in peace tonight.") : label.line}
-          </p>
+          {done ? (
+            <p className="mt-1 text-sm text-muted-foreground">
+              {next ? `Said. ${LABELS[next].title} come later today.` : "Said."}
+            </p>
+          ) : western ? null : (
+            <p className="mt-1 text-sm text-muted-foreground">
+              {MODE_NAMES[mode]}, {lengthFor(time, mode).replace(/^About/, "about").replace(/\.$/, "")}.{" "}
+              <Link to="/pray?tab=daily" className="inline-flex min-h-11 items-center font-semibold text-accent underline-offset-2 hover:underline">
+                Change length
+              </Link>
+            </p>
+          )}
         </div>
         <Button asChild className="h-12 shrink-0 rounded-full px-7 text-base font-semibold" variant={done ? "outline" : "default"}>
           <Link to={to}>
@@ -72,12 +83,6 @@ export function PrayNowCard() {
           </Link>
         </Button>
       </div>
-      {western ? null : <p className="mt-2 text-sm text-foreground/75">
-        {MODE_NAMES[mode]}, {lengthFor(time, mode).replace(/^About/, "about").replace(/\.$/, "")}.{" "}
-        <Link to="/pray?tab=daily" className="inline-flex min-h-11 items-center font-semibold text-accent underline-offset-2 hover:underline">
-          Change length
-        </Link>
-      </p>}
       <DayTimeline />
       {favorites.length ? (
         <nav aria-label="Favorites" className="mt-4 flex flex-wrap gap-2 border-t border-border/50 pt-4">

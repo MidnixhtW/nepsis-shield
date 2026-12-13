@@ -5,6 +5,8 @@ import { dayIcon } from "@/lib/dayIcon";
 import { SeasonRibbon } from "@/components/app/SeasonRibbon";
 import { ShareCardButton } from "@/components/app/ShareCardButton";
 import type { DailyData } from "@/lib/orthocal";
+import { clockDate, prayerHourName, useNow, usesTwentyFourHourTime } from "@/lib/prayerHours";
+import { useResponderMode } from "@/lib/responderMode";
 
 // The top of Today: the day's icon across the full width, framed like a panel on an iconostasis. Nothing is written on
 // the icon itself, so no word covers a holy face. Under it, left aligned, the feast or season in ink behind the season's
@@ -37,18 +39,23 @@ export function DayIconBanner({
 
   const active = currentSeason(today, calendar);
   const fast = fasting ? fastBadge(fasting) : null;
+  // One line of facts under the heading: the date (moved here from the app header), the season's day, and the saint
+  // when the heading is a feast. When the heading is already the date, it is not said twice.
+  const now = useNow();
+  const [role] = useResponderMode();
+  const headingIsDate = ordinary && !firstSaint;
   const line = [
+    headingIsDate ? (usesTwentyFourHourTime(role) ? format(now, "HHmm") : "") : clockDate(now, role, today),
     westernSeason ?? "",
     active
       ? icon.title === active.season.name
-        ? `Day ${active.index + 1} of ${active.season.length}`
+        ? `day ${active.index + 1} of ${active.season.length}`
         : `${active.season.name}, day ${active.index + 1} of ${active.season.length}`
       : "",
     !ordinary && firstSaint ? `We remember ${firstSaint}` : "",
   ]
     .filter(Boolean)
-    .map((part) => `${part}.`)
-    .join(" ");
+    .join(" · ");
 
   const words = (
     <>
@@ -57,7 +64,13 @@ export function DayIconBanner({
         <SeasonRibbon className="mt-[0.3em] h-[0.8em] w-[0.32em] shrink-0 text-season" />
         <span className="min-w-0">{heading}</span>
       </Heading>
-      {line ? <p className="scripture-text mt-1 text-balance text-base text-foreground/90">{line}</p> : null}
+      {line ? (
+        <p className="mt-1 text-balance text-base text-muted-foreground tabular-nums">
+          {line}
+          {/* The hour of prayer, as the header used to show it on wider screens. */}
+          <span className="hidden sm:inline"> · {prayerHourName(now)}</span>
+        </p>
+      ) : null}
       {fast || tone ? (
         <ul aria-label="At a glance" className="mt-2 flex flex-wrap items-center gap-x-5 gap-y-1 text-foreground/75">
           {fast ? (
