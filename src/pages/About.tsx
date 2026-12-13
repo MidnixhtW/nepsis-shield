@@ -118,7 +118,7 @@ export default function About() {
           <p>
             The mark is the round shield that soldier-saints such as George, Demetrius and Theodore carry in their icons. On it are an
             equal-armed Greek cross and the letters IC XC NIKA, &ldquo;Jesus Christ conquers&rdquo;, the inscription stamped on the
-            prosphora seal in every Byzantine-rite church. The icons on the tabs, a censer, a Gospel book, a church dome and a figure for you, are drawn for this app.
+            prosphora seal in every Byzantine-rite church. The shield, the small line icons on the tabs and the knots and beads of the prayer rope and rosary were made with ElevenLabs image generation for this app.
           </p>
         </Section>
 

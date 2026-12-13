@@ -1,7 +1,6 @@
 import { type ComponentType, type ReactNode, useMemo } from "react";
 import { BrandSeal } from "@/components/app/BrandMark";
-import { MeIcon } from "@/components/app/MeIcon";
-import { CenserIcon, ChurchDomeIcon, GospelBookIcon } from "@/components/app/OrthodoxMotifs";
+import { CenserIcon, ChurchDomeIcon, GospelBookIcon, MeIcon } from "@/components/app/OrthodoxMotifs";
 import { cn } from "@/lib/utils";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { ReadAloudBar } from "@/components/app/ReadAloudBar";
