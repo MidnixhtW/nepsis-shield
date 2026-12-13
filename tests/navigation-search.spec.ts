@@ -17,15 +17,16 @@ test("the menu's Go to search finds sections by name or keyword", async ({ page 
 });
 
 test("every theme can be chosen, including the new ones", async ({ page }) => {
-  // Patterns, since "Church Year" also begins "Church Year, light". Light themes carry no "dark" class.
-  for (const [label, cls] of [["^Olive & Brass", "dark"], ["^Lenten Violet", "lenten"], ["^Midnight", "midnight"], ["^Paschal White", "paschal"], ["^Church Year, light", "seasonal-light"], ["^Church Year(?!,)", "seasonal"]] as const) {
+  // Patterns, since "Night" also begins "Night watch". Light themes carry no "dark" class. The test browser is in
+  // light mode, so Match my phone picks the light Church Year theme.
+  for (const [label, cls] of [["^Olive & Brass", "dark"], ["^Day", "parchment"], ["^Night(?! watch)", "midnight"], ["^Black & Red", "red-dark"], ["^Night watch", "night-watch"], ["^Match my phone", "seasonal-light"]] as const) {
     await page.goto("/today");
     await page.getByRole("button", { name: "Open menu" }).click();
     await page.getByRole("button", { name: /^Theme: / }).click();
     await page.getByRole("menuitem", { name: new RegExp(label) }).click();
     const classes = async () => ((await page.locator("html").getAttribute("class")) ?? "").split(" ");
     await expect.poll(classes).toContain(cls);
-    if (cls !== "paschal" && cls !== "seasonal-light") await expect.poll(classes).toContain("dark");
+    if (cls !== "parchment" && cls !== "seasonal-light") await expect.poll(classes).toContain("dark");
     else await expect.poll(classes).not.toContain("dark");
   }
 });
@@ -41,7 +42,7 @@ test("Match my phone follows the phone's light or dark setting until a palette i
   // Picking a palette stops following the phone.
   await page.getByRole("button", { name: "Open menu" }).click();
   await page.getByRole("button", { name: /^Theme: Match my phone/ }).click();
-  await page.getByRole("menuitem", { name: /^Midnight/ }).click();
+  await page.getByRole("menuitem", { name: /^Night(?! watch)/ }).click();
   await page.emulateMedia({ colorScheme: "light" });
   await expect.poll(classes).toContain("midnight");
 });

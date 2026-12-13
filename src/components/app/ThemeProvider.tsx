@@ -7,7 +7,7 @@ import { liturgicalSeason } from "@/lib/liturgicalSeason";
 import { useResponderMode } from "@/lib/responderMode";
 import { getStoredItem } from "@/lib/deviceStorage";
 
-export const APP_THEMES = ["seasonal", "seasonal-light", "dark", "parchment", "red-dark", "blue-cream", "lenten", "midnight", "paschal"] as const;
+export const APP_THEMES = ["seasonal", "seasonal-light", "dark", "parchment", "red-dark", "blue-cream", "lenten", "midnight", "paschal", "night-watch"] as const;
 
 /** New installs follow the Church year; a Military role starts on Olive & Brass (see first-time setup). */
 export const DEFAULT_THEME: AppTheme = "seasonal";

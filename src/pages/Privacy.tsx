@@ -120,7 +120,7 @@ const RAW_APP_KEYS: Record<string, (raw: string) => boolean> = {
     return !!parsed && typeof parsed === "object" && Array.isArray(parsed.completedLines);
   },
   "nepsis-shield:philokalia-guide-unlocked": (raw) => raw === "true",
-  "ortho-companion:tactical-appearance": (raw) => ["seasonal", "dark", "parchment", "red-dark", "blue-cream", "lenten", "midnight", "paschal"].includes(raw),
+  "ortho-companion:tactical-appearance": (raw) => ["seasonal", "seasonal-light", "dark", "parchment", "red-dark", "blue-cream", "lenten", "midnight", "paschal", "night-watch"].includes(raw),
 };
 // Value schema validation
 
