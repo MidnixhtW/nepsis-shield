@@ -10,7 +10,7 @@ test("Me holds the prayer log and Settings, and the header menu holds search and
   await expect(page.getByRole("link", { name: /^Settings/ }).first()).toBeVisible();
   await page.getByRole("button", { name: "Open menu" }).click();
   const menu = page.getByRole("dialog");
-  await expect(menu.getByRole("searchbox", { name: "Go to a part of the app" })).toBeVisible();
+  await expect(menu.getByRole("searchbox", { name: "Find a prayer or a part of the app" })).toBeVisible();
   await expect(menu.getByRole("button", { name: /Theme: Match my phone/ })).toBeVisible();
 });
 

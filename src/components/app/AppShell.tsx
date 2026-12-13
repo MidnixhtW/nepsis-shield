@@ -1,6 +1,6 @@
 import { type ComponentType, type ReactNode, useMemo } from "react";
 import { BrandSeal } from "@/components/app/BrandMark";
-import { CenserIcon, ChurchDomeIcon, GospelBookIcon, MeIcon } from "@/components/app/OrthodoxMotifs";
+import { CenserIcon, ChurchDomeIcon, GospelBookIcon, VigilLampIcon } from "@/components/app/OrthodoxMotifs";
 import { cn } from "@/lib/utils";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { ReadAloudBar } from "@/components/app/ReadAloudBar";
@@ -20,7 +20,8 @@ const sectionMeta: Record<AppSection, SectionItem[1]> = {
   pray: { label: "nav.pray", icon: CenserIcon, aria: "nav.pray.aria" },
   read: { label: "nav.read", icon: GospelBookIcon, aria: "nav.read.aria" },
   learn: { label: "nav.learn", icon: ChurchDomeIcon, aria: "nav.learn.aria" },
-  me: { label: "nav.me", icon: MeIcon, aria: "nav.me.aria" },
+  // Me holds your own rule, names and journal: the lamp kept burning in the icon corner at home.
+  me: { label: "nav.me", icon: VigilLampIcon, aria: "nav.me.aria" },
 };
 
 function ShellNavigation({

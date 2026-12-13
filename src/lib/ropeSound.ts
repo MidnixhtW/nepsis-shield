@@ -1,4 +1,5 @@
 import { getStoredItem, setStoredItem } from "@/lib/deviceStorage";
+import { silentOn } from "@/lib/silent";
 
 // A soft wooden click for each knot, for phones that cannot vibrate from a web page (iPhone). Made on the phone with
 // the Web Audio API, so there is no sound file to download. Off unless chosen on the Jesus Prayer page.
@@ -15,6 +16,7 @@ export function setRopeClick(on: boolean) {
 let ctx: AudioContext | null = null;
 
 function audio() {
+  if (silentOn()) return null;
   if (typeof window === "undefined" || !("AudioContext" in window)) return null;
   ctx ??= new window.AudioContext();
   if (ctx.state === "suspended") void ctx.resume();
@@ -54,4 +56,16 @@ export function markerClick() {
 export function ruleDoneClick() {
   if (!ropeClickOn()) return;
   [0, 0.14, 0.28].forEach((at) => tick(at, 700, 1.1));
+}
+
+// The end of a timed silence. iPhone Safari cannot vibrate, so this sounds even when knot clicks are off: two low taps,
+// then a third a little later. The Silent switch in Settings turns it off with everything else.
+export function timerDoneSound() {
+  [0, 0.22, 0.7].forEach((at) => tick(at, 640, 1.2));
+}
+
+// iPhone only lets a page make sound after a tap has woken the audio. Call this from the tap that starts a timer, so
+// the chime can play when the time is up.
+export function primeSound() {
+  audio();
 }

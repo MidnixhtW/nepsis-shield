@@ -38,6 +38,7 @@ import { getTradition, isEasternCatholic, traditionChosen } from "@/lib/traditio
 import type { CalendarMode, Jurisdiction, LanguagePref } from "@/lib/settings";
 
 import { removeStoredItem } from "@/lib/deviceStorage";
+import { setSilent, silentOn } from "@/lib/silent";
 import {
   responderModeLabels,
   responderModeOrder,
@@ -68,6 +69,7 @@ function isResponder(value: string): value is ResponderMode {
 
 export default function Settings() {
   const { settings, updateSettings, resetSettings } = useSettings();
+  const [silent, setSilentState] = useState(silentOn);
   const [responderMode, setResponderMode] = useResponderMode();
   const [offlineReady, setOfflineReady] = useState(false);
   useEffect(() => {
@@ -239,6 +241,20 @@ export default function Settings() {
                   <p className={css.note}>Minimizes animations and transitions.</p>
                 </div>
                 <Switch id="reduce-motion" checked={settings.accessibility.reduceMotion} onCheckedChange={(checked) => updateSettings({ accessibility: { reduceMotion: checked } })} />
+              </li>
+              <li className={cn(css.toggleRow, css.toggleListItem)}>
+                <div>
+                  <Label htmlFor="silent" className={css.optionLabel}>Silent</Label>
+                  <p className={css.note}>No vibration and no clicks or chimes anywhere in the app. Read-aloud still plays when you start it.</p>
+                </div>
+                <Switch
+                  id="silent"
+                  checked={silent}
+                  onCheckedChange={(checked) => {
+                    setSilent(checked);
+                    setSilentState(checked);
+                  }}
+                />
               </li>
             </ul>
           </div>

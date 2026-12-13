@@ -28,10 +28,6 @@
     gap: 3.5rem;
   }
 
-  .lead {
-    position: sticky;
-    top: 7rem;
-  }
 }
 
 .rest {
@@ -182,15 +178,24 @@
   gap: var(--space-2);
 }
 
+.hard {
+  min-width: 0;
+}
+
+/* Each band of Today opens on a rule and a plain title: The Church today, Your rule. */
+.bandTitle {
+  padding-top: var(--space-4);
+  border-top: var(--hairline);
+  font-size: var(--text-2xl);
+  line-height: var(--leading-snug);
+}
+
 .triggers {
   margin-top: var(--space-3);
 }
 
 .rule {
   padding-top: var(--space-6);
-}
-
-.ruleTitle {
 }
 
 .ruleGrid {
@@ -212,12 +217,10 @@
   gap: var(--space-5);
 }
 
-/* A ruled row like the rest of Today, not a box. */
-.help {
-  border-block: var(--hairline);
-}
-
+/* The reset sits under the prayers for the moment as a ruled row, not a box. */
 .helpRow {
+  margin-top: var(--space-4);
+  border-block: var(--hairline);
   display: flex;
   flex-wrap: wrap;
   align-items: center;

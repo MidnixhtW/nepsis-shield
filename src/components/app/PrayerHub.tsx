@@ -23,6 +23,7 @@ import { GREAT_FEASTS } from "@/content/greatFeasts";
 import { feastDate } from "@/lib/churchGuide";
 import { isoDate, type ChurchCalendar } from "@/lib/fastingSeasons";
 import { NovenaTracker } from "@/components/app/NovenaTracker";
+import { PrayerSearch } from "@/components/app/PrayerSearch";
 import { LauncherIntro, SectionBackBar, SectionLauncher, type LauncherGroup, type LauncherTile } from "@/components/app/SectionLauncher";
 import { t } from "@/i18n";
 import { prayerMinutes } from "@/lib/prayerLength";
@@ -190,6 +191,7 @@ export function PrayerHub({ tab }: { tab: PrayerTab | null }) {
     return (
       <div className={css.hub}>
         <LauncherIntro title={t("pray.title")} />
+        <PrayerSearch />
         <SectionLauncher
           groups={withDurations(groups.map((group) => ({ ...group, tiles: group.tiles.filter((tile) => tile.to !== lead.to).map((tile) => withoutTodaysIcon(tile, now, settings.calendarMode)) })))}
           lead={withDurations([{ title: "", tiles: [lead] }])[0].tiles[0]}

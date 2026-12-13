@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { getStoredItem, setStoredItem } from "@/lib/deviceStorage";
 import { DESTINATIONS, type Destination } from "@/lib/destinations";
+import { takeLegacyPinnedPrayerIds } from "@/lib/dailyHabits";
 
 // Places in the app the person starred, kept on this device. Each favorite is a link inside the app.
 export const FAVORITES_KEY = "favorites:v1";
@@ -15,9 +16,53 @@ function isFavorite(value: unknown): value is Favorite {
   return typeof item.to === "string" && item.to.startsWith("/") && typeof item.label === "string" && typeof item.area === "string";
 }
 
-export function getFavorites(): Favorite[] {
+function readFavorites(): Favorite[] {
   const saved = getStoredItem<unknown>(FAVORITES_KEY);
   return Array.isArray(saved) ? saved.filter(isFavorite).slice(0, MAX_FAVORITES) : [];
+}
+
+// A prayer from the prayer book's list, as a link that opens the prayer book with that prayer shown first.
+export const PRAYER_FAVORITE_AREA = "Prayer texts";
+
+export function prayerFavoriteLink(id: string) {
+  return `/pray?tab=prayers&prayer=${encodeURIComponent(id)}`;
+}
+
+// Titles of the prayers that could be pinned in the prayer book, so old pins get their names
+// without loading the prayer texts here. They match favoritePrayerOptions in prayerBookTexts.
+const PINNABLE_PRAYER_TITLES: Record<string, string> = {
+  basics: "Common starting prayers",
+  jesus: "Jesus Prayer",
+  repentance: "Repentance",
+  thanksgiving: "Thanksgiving",
+  mercy: "Mercy today",
+  "st-michael": "St. Michael",
+  "before-sleep": "Before sleep",
+  theotokos: "Theotokos",
+  "litany-of-humility": "Litany of Humility",
+  "absent-from-liturgy": "When I cannot be at Liturgy",
+  "st-ephrem": "Prayer of St. Ephrem",
+};
+
+// Pinned prayers became Favorites. The first time favorites are read, the old pins are added
+// (skipping any already there) and removed from where they were kept. Written without a change
+// event because this runs while a component renders.
+let pinsMigrated = false;
+function migratePinnedPrayers() {
+  if (pinsMigrated) return;
+  pinsMigrated = true;
+  const pinned = takeLegacyPinnedPrayerIds().filter((id) => id in PINNABLE_PRAYER_TITLES);
+  if (!pinned.length) return;
+  const list = readFavorites();
+  const added = pinned
+    .map((id) => ({ to: prayerFavoriteLink(id), label: PINNABLE_PRAYER_TITLES[id], area: PRAYER_FAVORITE_AREA }))
+    .filter((item, index, all) => !list.some((favorite) => favorite.to === item.to) && all.findIndex((other) => other.to === item.to) === index);
+  if (added.length) setStoredItem(FAVORITES_KEY, [...list, ...added].slice(0, MAX_FAVORITES));
+}
+
+export function getFavorites(): Favorite[] {
+  migratePinnedPrayers();
+  return readFavorites();
 }
 
 function save(list: Favorite[]) {

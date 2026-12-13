@@ -19,24 +19,26 @@ export const CREED_SECTIONS = [
   "In one, holy, catholic, and apostolic Church. I acknowledge one baptism for the remission of sins. I look for the resurrection of the dead, and the life of the age to come. Amen.",
 ];
 
-// Psalm 90 in the Septuagint numbering (Psalm 91 in most English Bibles), public-domain King James text.
+// Psalm 90 in the Septuagint numbering (Psalm 91 in most English Bibles), from Brenton's public-domain
+// translation of the Septuagint (1851, text from eBible.org), with the pronouns for God capitalized as in
+// Psalm 50 below. Brenton's supplied words (printed in italics there) are kept as plain text.
 export const PSALM_90_VERSES = [
-  "He that dwelleth in the secret place of the most High shall abide under the shadow of the Almighty.",
-  "I will say of the LORD, He is my refuge and my fortress: my God; in him will I trust.",
-  "Surely he shall deliver thee from the snare of the fowler, and from the noisome pestilence.",
-  "He shall cover thee with his feathers, and under his wings shalt thou trust: his truth shall be thy shield and buckler.",
-  "Thou shalt not be afraid for the terror by night; nor for the arrow that flieth by day;",
-  "Nor for the pestilence that walketh in darkness; nor for the destruction that wasteth at noonday.",
+  "He that dwells in the help of the Highest, shall sojourn under the shelter of the God of heaven.",
+  "He shall say to the Lord, Thou art my helper and my refuge: my God; I will hope in Him.",
+  "For He shall deliver thee from the snare of the hunters, from every troublesome matter.",
+  "He shall overshadow thee with His shoulders, and thou shalt trust under His wings: His truth shall cover thee with a shield.",
+  "Thou shalt not be afraid of terror by night; nor of the arrow flying by day;",
+  "nor of the evil thing that walks in darkness; nor of calamity, and the evil spirit at noon-day.",
   "A thousand shall fall at thy side, and ten thousand at thy right hand; but it shall not come nigh thee.",
-  "Only with thine eyes shalt thou behold and see the reward of the wicked.",
-  "Because thou hast made the LORD, which is my refuge, even the most High, thy habitation;",
-  "There shall no evil befall thee, neither shall any plague come nigh thy dwelling.",
-  "For he shall give his angels charge over thee, to keep thee in all thy ways.",
-  "They shall bear thee up in their hands, lest thou dash thy foot against a stone.",
-  "Thou shalt tread upon the lion and adder: the young lion and the dragon shalt thou trample under feet.",
-  "Because he hath set his love upon me, therefore will I deliver him: I will set him on high, because he hath known my name.",
-  "He shall call upon me, and I will answer him: I will be with him in trouble; I will deliver him, and honour him.",
-  "With long life will I satisfy him, and shew him my salvation.",
+  "Only with thine eyes shalt thou observe and see the reward of sinners.",
+  "For Thou, O Lord, art my hope: thou, my soul, hast made the Most High thy refuge.",
+  "No evils shall come upon thee, and no scourge shall draw nigh to thy dwelling.",
+  "For He shall give His angels charge concerning thee, to keep thee in all thy ways.",
+  "They shall bear thee up on their hands, lest at any time thou dash thy foot against a stone.",
+  "Thou shalt tread on the asp and basilisk: and thou shalt trample on the lion and dragon.",
+  "For he has hoped in Me, and I will deliver him: I will protect him, because he has known My name.",
+  "He shall call upon Me, and I will hearken to him: I am with him in affliction; and I will deliver him, and glorify him.",
+  "I will satisfy him with length of days, and shew him My salvation.",
 ];
 
 // Psalm 50 in the Septuagint numbering (Psalm 51 in most English Bibles), from Brenton's public-domain

@@ -1,4 +1,5 @@
 import { timerDoneHaptic } from "@/lib/haptics";
+import { primeSound } from "@/lib/ropeSound";
 import { useEffect, useRef, useState } from "react";
 import { Pause, Play } from "@/components/icons";
 import { Card } from "@/components/ui/card";
@@ -123,7 +124,10 @@ export function StillnessTimer() {
                   type="button"
                   variant={running ? "secondary" : "default"}
                   className={css.start}
-                  onClick={() => setRunning((r) => !r)}
+                  onClick={() => {
+                    primeSound();
+                    setRunning((r) => !r);
+                  }}
                 >
                   {running ? (
                     <Pause />

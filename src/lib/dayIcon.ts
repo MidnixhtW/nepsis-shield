@@ -75,14 +75,22 @@ const ICONS = {
   nicholas: commons("Novgorod School - Saint Nicholas - NG.M.02422 - National Museum of Art, Architecture and Design.jpg", "Novgorod icon of Saint Nicholas the Wonderworker", "Saint Nicholas, Novgorod school"),
 } as const;
 
+// Great Feasts counted from Pascha.
+const MOVABLE_ICON: Record<"palm" | "ascension", keyof typeof ICONS> = {
+  palm: "pantocrator",
+  ascension: "anastasis",
+};
+
 // Fixed feasts by church date (month-day).
 const FIXED: Record<string, { title: string; icon: keyof typeof ICONS }> = {
   "1-6": { title: "Theophany", icon: "theophany" },
+  "2-2": { title: "The Meeting of the Lord", icon: "vladimir" },
   "3-25": { title: "The Annunciation", icon: "annunciation" },
   "4-23": { title: "Great Martyr George", icon: "george" },
   "8-6": { title: "The Transfiguration", icon: "transfiguration" },
   "8-15": { title: "The Dormition of the Theotokos", icon: "dormition" },
   "9-8": { title: "The Nativity of the Theotokos", icon: "vladimir" },
+  "9-14": { title: "The Exaltation of the Cross", icon: "pantocrator" },
   "11-8": { title: "Synaxis of the Archangels", icon: "michael" },
   "11-21": { title: "The Entry of the Theotokos", icon: "vladimir" },
   "12-6": { title: "Saint Nicholas", icon: "nicholas" },
@@ -93,6 +101,8 @@ export function dayIcon(day: Date, calendar: ChurchCalendar): DayIcon {
   const fromPascha = daysBetween(paschaFor(day.getFullYear(), calendar), day);
   if (fromPascha === 0) return { title: "Pascha: Christ is risen!", ...ICONS.anastasis };
   if (fromPascha === -2 || fromPascha === -1) return { title: fromPascha === -2 ? "Holy Friday" : "Holy Saturday", ...ICONS.lamentation };
+  if (fromPascha === -7) return { title: "The Entry into Jerusalem", ...ICONS[MOVABLE_ICON.palm] };
+  if (fromPascha === 39) return { title: "The Ascension", ...ICONS[MOVABLE_ICON.ascension] };
   if (fromPascha === 49) return { title: "Pentecost", ...ICONS.pentecost };
 
   const church = churchDate(day, calendar);

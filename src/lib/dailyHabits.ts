@@ -57,7 +57,6 @@ export type HabitStore = {
   intentions: Intention[];
   prayerResume?: PrayerResume;
   globalResume?: GlobalResume;
-  favoritePrayerIds: string[];
   customRuleSteps: CustomRuleStep[];
 };
 
@@ -69,7 +68,6 @@ export type DailyRhythm = {
   intentions: Intention[];
   prayerResume?: PrayerResume;
   globalResume?: GlobalResume;
-  favoritePrayerIds: string[];
   customRuleSteps: CustomRuleStep[];
   weekActiveDays: number;
   /** The last seven days, oldest first, for a quiet row of dots (no streak to protect). */
@@ -123,7 +121,7 @@ function emptyRecord(date = dayKey()): DailyRecord {
 
 function getStore(): HabitStore {
   if (!canUseBrowserStorage()) {
-    return { records: {}, intentions: [], favoritePrayerIds: [], customRuleSteps: [] };
+    return { records: {}, intentions: [], customRuleSteps: [] };
   }
 
   const saved = getStoredItem<Partial<HabitStore>>(STORE_KEY);
@@ -132,15 +130,25 @@ function getStore(): HabitStore {
     intentions: saved?.intentions ?? [],
     prayerResume: saved?.prayerResume,
     globalResume: saved?.globalResume,
-    favoritePrayerIds: saved?.favoritePrayerIds ?? [],
     customRuleSteps: saved?.customRuleSteps ?? [],
   };
+}
+
+// Prayers pinned before pins became Favorites, kept as `favoritePrayerIds` in this store until
+// takeLegacyPinnedPrayerIds hands them over. Saves keep them so no pin is lost before that.
+function legacyPinnedPrayerIds(): string[] | null {
+  const saved = getStoredItem<Record<string, unknown>>(STORE_KEY);
+  if (!saved || typeof saved !== "object" || !("favoritePrayerIds" in saved)) return null;
+  return Array.isArray(saved.favoritePrayerIds)
+    ? saved.favoritePrayerIds.filter((id): id is string => typeof id === "string")
+    : [];
 }
 
 function saveStore(store: HabitStore) {
   if (!canUseBrowserStorage()) return;
 
-  setStoredItem(STORE_KEY, store);
+  const pins = legacyPinnedPrayerIds();
+  setStoredItem(STORE_KEY, pins ? { ...store, favoritePrayerIds: pins } : store);
   window.dispatchEvent(new Event(CHANGE_EVENT));
 }
 
@@ -203,7 +211,6 @@ function buildRhythm(): DailyRhythm {
     intentions: store.intentions,
     prayerResume: store.prayerResume?.date === today ? store.prayerResume : undefined,
     globalResume: store.globalResume,
-    favoritePrayerIds: store.favoritePrayerIds,
     customRuleSteps: store.customRuleSteps,
     weekActiveDays,
     week,
@@ -321,12 +328,17 @@ export function removeIntention(id: string) {
   });
 }
 
-export function toggleFavoritePrayer(id: string) {
-  mutateStore((store) => {
-    store.favoritePrayerIds = store.favoritePrayerIds.includes(id)
-      ? store.favoritePrayerIds.filter((item) => item !== id)
-      : [id, ...store.favoritePrayerIds].slice(0, 24);
-  });
+/**
+ * Returns the prayers pinned in the old prayer book once, then rewrites the store without the
+ * `favoritePrayerIds` field. No change event: nothing on screen reads that field, and this can
+ * run while a component renders.
+ */
+export function takeLegacyPinnedPrayerIds(): string[] {
+  if (!canUseBrowserStorage()) return [];
+  const pins = legacyPinnedPrayerIds();
+  if (!pins) return [];
+  setStoredItem(STORE_KEY, getStore());
+  return pins;
 }
 
 export function addCustomRuleStep(label: string) {
