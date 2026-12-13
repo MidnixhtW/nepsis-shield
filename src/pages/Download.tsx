@@ -88,7 +88,7 @@ export default function Download() {
       <main id="main-content" className="mx-auto max-w-2xl px-5 pb-20">
         <section className="pt-10 text-center sm:pt-16">
           <h1 className="text-balance text-4xl leading-tight sm:text-5xl">Keep Nepsis Shield on your phone</h1>
-          <p className="scripture-text mx-auto mt-4 text-lg text-muted-foreground">
+          <p className="mx-auto mt-4 text-base leading-relaxed text-foreground">
             It opens from your home screen like any app, and the prayers and the next two weeks of the calendar are there with no signal.
           </p>
 

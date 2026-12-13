@@ -44,7 +44,7 @@ function HeroStatement() {
   return (
     <div className="mx-auto max-w-2xl px-5 pb-12 pt-12 text-center sm:pt-20">
       <h1 className="text-balance text-4xl leading-[1.1] sm:text-6xl">Orthodox prayer for every day</h1>
-      <p className="scripture-text mx-auto mt-5 text-lg text-muted-foreground">
+      <p className="mx-auto mt-5 text-base leading-relaxed text-foreground">
         Morning, evening and night prayers, the day&rsquo;s readings and saints, and the fasts of the Church year.
       </p>
     </div>
