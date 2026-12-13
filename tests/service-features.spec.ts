@@ -20,7 +20,7 @@ test("the Help panel offers Psalm 90", async ({ page }) => {
   await page.goto("/today");
   await page.getByRole("button", { name: "Need help now" }).click();
   await page.getByRole("button", { name: "Psalm 90, prayer of protection" }).click();
-  await expect(page.getByText("He that dwelleth in the secret place of the most High")).toBeVisible();
+  await expect(page.getByText("He that dwells in the help of the Highest")).toBeVisible();
 });
 
 test("St. Seraphim's rule is a prayer length", async ({ page }) => {

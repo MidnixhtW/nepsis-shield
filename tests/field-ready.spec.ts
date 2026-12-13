@@ -33,7 +33,7 @@ test("the Watchfulness Log counts days a rule was kept, privately", async ({ pag
     for (const offset of [1, 2, 3]) {
       records[day(offset)] = { date: day(offset), habits: { prayer: true, reading: false, reflection: false, mercy: false }, prayers: { morning: true }, updatedAt: 1 };
     }
-    localStorage.setItem("daily_rhythm:v1", JSON.stringify({ __wrapped: 1, v: { records, intentions: [], favoritePrayerIds: [], customRuleSteps: [] }, ts: Date.now() }));
+    localStorage.setItem("daily_rhythm:v1", JSON.stringify({ __wrapped: 1, v: { records, intentions: [], customRuleSteps: [] }, ts: Date.now() }));
   });
   await page.goto("/me");
   // Me says how many days this week a rule was prayed, with no streak to keep.

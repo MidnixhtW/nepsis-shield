@@ -1,6 +1,6 @@
 import { type ReactNode, useEffect, useRef, useState } from "react";
 import { Menu, Search } from "@/components/icons";
-import { Link, useNavigate } from "react-router";
+import { Link, useNavigate, useSearchParams } from "react-router";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import {
@@ -21,7 +21,7 @@ import { ThemeToggle } from "@/components/app/ThemeToggle";
 
 import { unlockPhilokaliaGuide } from "@/lib/philokaliaUnlock";
 import { OPEN_HELP_EVENT, OPEN_MENU_EVENT } from "@/lib/appEvents";
-import { searchDestinations } from "@/lib/destinations";
+import { searchIndex, useSearchIndex } from "@/lib/prayerSearch";
 import { CURRENT_VERSION } from "@/lib/releaseInfo";
 import { useSettings } from "@/hooks/useSettings";
 import { currentSeason } from "@/lib/fastingSeasons";
@@ -75,10 +75,14 @@ function SeasonLine() {
   );
 }
 
-// The menu: a "Go to" search across every part of the app, then a few places that are not in the tab bar.
+// The menu: a search across every part of the app and its prayers (the same one as on Pray), then a few places that
+// are not in the tab bar.
 function MenuLinks() {
   const [query, setQuery] = useState("");
-  const results = searchDestinations(query);
+  const { entries, load } = useSearchIndex();
+  const { settings } = useSettings();
+  const results = searchIndex(entries, query, { westernRite: settings.westernRite });
+  const count = results.length === 1 ? "1 result" : `${results.length} results`;
 
   return (
     <div className={css.links}>
@@ -88,20 +92,24 @@ function MenuLinks() {
           type="search"
           value={query}
           onChange={(event) => setQuery(event.target.value)}
-          placeholder="Go to… Compline, Creed, groups"
-          aria-label="Go to a part of the app"
+          onFocus={load}
+          placeholder="Find a prayer or page"
+          aria-label="Find a prayer or a part of the app"
           className={css.searchInput}
         />
       </div>
+      <p aria-live="polite" className="sr-only">{query.trim() ? (results.length ? count : "No results") : ""}</p>
 
       {query.trim() ? (
         <MenuSection title={results.length ? `Found ${results.length}` : "Nothing found"}>
           {results.length ? (
-            results.slice(0, 12).map((destination) => (
-              <MenuLink key={destination.to} to={destination.to} label={destination.label} description={destination.area} />
-            ))
+            results.map((entry) => <MenuLink key={entry.id} to={entry.to} label={entry.title} description={entry.where} />)
           ) : (
-            <p className={css.empty}>Try another word, such as prayer, fast, saints or Bible.</p>
+            <>
+              <p className={css.empty}>Try another word, such as prayer, fast or Bible, or look here.</p>
+              <MenuLink to="/saints" label="Search the saints" description="Lives and patron saints" />
+              <MenuLink to="/field-manual" label="Search the Life and Service Guide" description="Prayers for duty, stress, grief and more" />
+            </>
           )}
         </MenuSection>
       ) : (
@@ -140,14 +148,37 @@ function MenuLinks() {
 // Always-visible entry to the "Need help now?" choices, so nobody has to scroll Today to find them.
 function HelpNowButton() {
   const [open, setOpen] = useState(false);
+  const [psalm, setPsalm] = useState("");
+  const [params, setParams] = useSearchParams();
   useEffect(() => {
     const show = () => setOpen(true);
     window.addEventListener(OPEN_HELP_EVENT, show);
     return () => window.removeEventListener(OPEN_HELP_EVENT, show);
   }, []);
+  // ?help=psalm-90 (from the prayer search) opens this panel with Psalm 90 shown, then leaves the address as it was.
+  const helpParam = params.get("help");
+  useEffect(() => {
+    if (helpParam !== "psalm-90") return;
+    setOpen(true);
+    setPsalm("psalm");
+    setParams(
+      (current) => {
+        const next = new URLSearchParams(current);
+        next.delete("help");
+        return next;
+      },
+      { replace: true },
+    );
+  }, [helpParam, setParams]);
 
   return (
-    <Sheet open={open} onOpenChange={setOpen}>
+    <Sheet
+      open={open}
+      onOpenChange={(next) => {
+        setOpen(next);
+        if (!next) setPsalm("");
+      }}
+    >
       <SheetTrigger asChild>
         <Button
           type="button"
@@ -165,8 +196,13 @@ function HelpNowButton() {
           <SheetDescription>Choose what is happening. One small step, then the next.</SheetDescription>
         </SheetHeader>
         <div className={css.helpBody}>
-          <NeedHelpNow onChoose={() => setOpen(false)} />
-          <Accordion type="single" collapsible className={css.helpAccordion}>
+          <NeedHelpNow
+            onChoose={() => {
+              setOpen(false);
+              setPsalm("");
+            }}
+          />
+          <Accordion type="single" collapsible value={psalm} onValueChange={setPsalm} className={css.helpAccordion}>
             <AccordionItem value="psalm" className={css.lastItem}>
               <AccordionTrigger>Psalm 90, prayer of protection</AccordionTrigger>
               <AccordionContent><ProtectionPsalm /></AccordionContent>

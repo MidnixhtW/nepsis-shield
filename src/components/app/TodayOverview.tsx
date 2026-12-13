@@ -29,7 +29,8 @@ import { WesternAdventCard } from "@/components/app/WesternAdventCard";
 import { ShieldTriggers } from "@/components/app/ShieldTriggers";
 import { TraditionPrompt } from "@/components/app/TraditionPicker";
 import { fastingAdvice, getTradition, isEasternCatholic, traditionChosen, westernSeasonLine } from "@/lib/tradition";
-import { orthodoxPascha, westernPascha } from "@/lib/fastingSeasons";
+import { churchDate, orthodoxPascha, westernPascha } from "@/lib/fastingSeasons";
+import { nameDaySaints } from "@/content/nameDaySaints";
 import { buildOcaDailyUrl, readingText } from "@/lib/orthocal";
 import { isWarriorSaint } from "@/lib/warriorSaints";
 import { saveWidgetSnapshot } from "@/lib/widgetSnapshot";
@@ -67,6 +68,14 @@ export function TodayOverview({ onNavigate, onOpenRoute }: {
   // The "Ground Me Now" app shortcut links to /today#ground, so open the reset straight away when that is the target.
   const groundOnLoad = typeof window !== "undefined" && window.location.hash === "#ground";
 
+  // With no signal and nothing saved for today, the bundled name-day list still knows some of the day's saints.
+  // The list is Orthodox (St. Seraphim, St. Xenia and others are not on Eastern Catholic calendars), so it is left out
+  // for Melkite and Byzantine Catholic users.
+  const church = churchDate(today, settings.calendarMode);
+  const bundledSaints = isEasternCatholic(tradition) ? [] : nameDaySaints
+    .filter((saint) => saint.month === church.getMonth() + 1 && saint.day === church.getDate())
+    .map((saint) => saint.name);
+
   const gospel = q.data ? readingText(q.data.readings.gospel, 220) : "";
   // The rule in plain words ("Fish, wine and oil allowed"), the same as under the day's feast at the top.
   const fastRule = q.data ? (q.data.fasting.exception ? fastBadge(q.data.fasting).label : q.data.fasting.description) : "";
@@ -83,6 +92,23 @@ export function TodayOverview({ onNavigate, onOpenRoute }: {
             westernSeason={western ? westernSeasonLine(today, settings.calendarMode) : undefined}
           />
           <PrayNowCard />
+          <section aria-labelledby="when-hard" className={css.hard}>
+            <h2 id="when-hard" className={css.sectionTitle}>When it&rsquo;s hard</h2>
+            <p className={css.note}>One tap to the prayer for the moment.</p>
+            <div className={css.triggers}>
+              <ShieldTriggers />
+            </div>
+            {/* Help is in the top bar on every screen, so Today keeps the prayers for the moment and the reset. */}
+            <div id="ground" className={css.helpRow}>
+              <div className={css.helpText}>
+                <p className={css.helpTitle}>60-second reset</p>
+                <p className={css.helpLine}>Four steps of breath and prayer.</p>
+              </div>
+              <GroundResetButton variant="outline" size="sm" defaultOpen={groundOnLoad}>
+                Start
+              </GroundResetButton>
+            </div>
+          </section>
           {/* Before setup, the setup card (whose first screen asks how they pray). After it, the church question alone,
               for anyone who skipped it there. */}
           {!isRuleSetUp() ? <SetupRuleCard /> : askTradition ? <TraditionPrompt onAnswered={() => setAskTradition(false)} /> : null}
@@ -90,7 +116,8 @@ export function TodayOverview({ onNavigate, onOpenRoute }: {
           {isRuleSetUp() ? <ReminderOffer /> : null}
         </div>
 
-        <div className={css.rest}>
+        <section aria-labelledby="church-today" className={css.rest}>
+          <h2 id="church-today" className={css.bandTitle}>The Church today</h2>
           <ChurchYearLookBack today={today} calendar={settings.calendarMode} />
           <TodayMoments
             moments={[
@@ -108,7 +135,7 @@ export function TodayOverview({ onNavigate, onOpenRoute }: {
           ) : null}
 
           <section aria-labelledby="today-readings" className={css.section}>
-            <h2 id="today-readings" className={css.sectionTitle}>Today&rsquo;s readings</h2>
+            <h3 id="today-readings" className={css.sectionTitle}>Today&rsquo;s readings</h3>
             {western ? <p className={css.note}>The Byzantine readings for today. Your parish reads the Western propers at Mass.</p> : null}
             {cycleDiffers ? (
               <p className={css.note}>
@@ -142,7 +169,7 @@ export function TodayOverview({ onNavigate, onOpenRoute }: {
           </section>
 
           <section id="saints-fast" aria-labelledby="saints-fast-title" className={cn(css.section, css.saintsFast)}>
-            <h2 id="saints-fast-title" className={css.sectionTitle}>Saints and fast</h2>
+            <h3 id="saints-fast-title" className={css.sectionTitle}>Saints and fast</h3>
             {q.isLoading ? (
               showSkeleton ? <TextSkeleton lines={4} className={css.skeleton} /> : null
             ) : q.data ? (
@@ -184,6 +211,15 @@ export function TodayOverview({ onNavigate, onOpenRoute }: {
                   </p>
                 ) : null}
               </div>
+            ) : bundledSaints.length ? (
+              <div className={css.saints}>
+                <ul className={css.saintList}>
+                  {bundledSaints.map((saint) => (
+                    <li key={saint}>{saint}</li>
+                  ))}
+                </ul>
+                <p className={css.note}>Among today&rsquo;s saints, from the list kept on this device. The full day loads with a signal.</p>
+              </div>
             ) : (
               <p className={css.unavailable}>Check today&rsquo;s calendar at the trusted source.</p>
             )}
@@ -195,22 +231,14 @@ export function TodayOverview({ onNavigate, onOpenRoute }: {
             </div>
           </section>
 
-          <section aria-labelledby="when-hard" className={css.section}>
-            <h2 id="when-hard" className={css.sectionTitle}>When it&rsquo;s hard</h2>
-            <p className={css.note}>One tap to the prayer for the moment.</p>
-            <div className={css.triggers}>
-              <ShieldTriggers />
-            </div>
-          </section>
-
           <TodayFold title="A word from the Fathers" hint="A short saying for today. Tap to read.">
             <FathersSayingCard today={today} />
           </TodayFold>
-        </div>
+        </section>
       </div>
 
       <section aria-labelledby="your-rule" className={css.rule}>
-        <h2 id="your-rule" className={cn(css.sectionTitle, css.ruleTitle)}>Your rule</h2>
+        <h2 id="your-rule" className={css.bandTitle}>Your rule</h2>
         <div className={css.ruleGrid}>
           <div className={css.ruleColumn}>
             <WeekDots />
@@ -220,18 +248,6 @@ export function TodayOverview({ onNavigate, onOpenRoute }: {
             <LearnReviewCard />
           </div>
           <div className={css.ruleColumn}>
-            {/* Help is in the top bar on every screen, so Today keeps only a short pointer and the reset. */}
-            <section aria-label="Help now" className={css.help}>
-              <div id="ground" className={css.helpRow}>
-                <div className={css.helpText}>
-                  <p className={css.helpTitle}>60-second reset</p>
-                  <p className={css.helpLine}>Four steps of breath and prayer.</p>
-                </div>
-                <GroundResetButton variant="outline" size="sm" defaultOpen={groundOnLoad}>
-                  Start
-                </GroundResetButton>
-              </div>
-            </section>
             <BackupReminderCard />
           </div>
         </div>

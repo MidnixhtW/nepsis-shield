@@ -21,6 +21,8 @@
   border: var(--hairline);
   border-radius: var(--radius);
   padding: var(--space-4);
+  /* A favorite's link scrolls its prayer into view below the sticky header. */
+  scroll-margin-top: 6rem;
 }
 
 .tinted {

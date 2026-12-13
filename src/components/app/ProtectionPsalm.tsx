@@ -4,7 +4,7 @@ import { cn } from "@/lib/utils";
 import css from "./ProtectionPsalm.module.css";
 
 // Psalm 90 in the Septuagint numbering used by the Orthodox Church (Psalm 91 in most English Bibles),
-// the traditional psalm of protection, in the public-domain King James text. Bundled so it works offline.
+// the traditional psalm of protection, in Brenton's public-domain Septuagint. Bundled so it works offline.
 export function ProtectionPsalm() {
   return (
     <div className={css.root}>
@@ -19,7 +19,7 @@ export function ProtectionPsalm() {
           </li>
         ))}
       </ol>
-      <p className={css.source}>Psalm 90 (Psalm 91 in most English Bibles), King James Version</p>
+      <p className={css.source}>Psalm 90 (Psalm 91 in most English Bibles), Septuagint, tr. Brenton (1851)</p>
       <Link to="/learn?tab=byheart&prayer=psalm-90" className={css.learn}>
         Learn it by heart
       </Link>

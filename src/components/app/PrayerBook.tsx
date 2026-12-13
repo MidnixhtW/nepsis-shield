@@ -1,9 +1,9 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useSettings } from "@/hooks/useSettings";
 import { Link, useSearchParams } from "react-router";
 import { SHARED_PRAYERS, WESTERN_PRAYERS, type SharedPrayer } from "@/content/sharedPrayers";
 import { litanyOfHumility, LITANY_OF_HUMILITY_NOTE } from "@/content/litanyOfHumility";
-import { ExternalLink, Stop, Volume } from "@/components/icons";
+import { ExternalLink, Star, Stop, Volume } from "@/components/icons";
 import { prayerNarration } from "@/content/services/narration";
 import { clipUrl, useReader } from "@/lib/narration";
 import { spokenText } from "@/lib/narrationText";
@@ -21,20 +21,21 @@ import { Card } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
 import { PrayerRule } from "@/components/app/PrayerRule";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
-import { toggleFavoritePrayer, useDailyRhythm } from "@/lib/dailyHabits";
+import { PRAYER_FAVORITE_AREA, prayerFavoriteLink, toggleFavorite, useFavorites } from "@/lib/favorites";
 import { cn } from "@/lib/utils";
+import { prayerAnchor } from "@/lib/prayerSearch";
 import css from "./PrayerBook.module.css";
 import { morningTrinity, morningFather, morningTheotokos, morningAngel, morningPatron, eveningIntro, eveningFather, eveningChrist, eveningSpirit, eveningTheotokos, nightPrayer, theotokosShort, stMichaelInvocation, stMichaelBeforeWatch, stMichaelProtection, SAINT_PRAYERS, SAINT_FILTERS, sharedPrayerBasics, repentancePrayer, griefPrayer, absentFromLiturgyPrayer, thanksgivingPrayer, mercyPrayer, beforeMeals, afterMeals, ocaOccasions, favoritePrayerOptions, prayerSources } from "@/content/prayerBookTexts";
 
 // Each prayer can be read aloud on its own, from the chosen reader's recording or the phone's voice.
-function PrayerBlock({ title, lines }: { title: string; lines: string[] }) {
+function PrayerBlock({ id, title, lines }: { id?: string; title: string; lines: string[] }) {
   const [reader] = useReader();
   const reading = useReadAloud();
   const spoken = prayerNarration(title, lines);
   const part = { text: spokenText(spoken), audio: clipUrl(reader, spoken) };
   const playing = reading.title === title;
   return (
-    <div className={cn(css.panel, css.tinted)}>
+    <div id={id} className={cn(css.panel, css.tinted)} data-prayer={prayerAnchor(title)}>
       <div className={css.panelHeader}>
         <h3 className={css.panelTitle}>{title}</h3>
         {canPlayItems([part]) ? (
@@ -62,7 +63,7 @@ function PrayerBlock({ title, lines }: { title: string; lines: string[] }) {
 
 function SharedPrayerBlock({ prayer }: { prayer: SharedPrayer }) {
   return (
-    <div className={cn(css.panel, css.tinted)}>
+    <div className={cn(css.panel, css.tinted)} data-prayer={prayer.id}>
       <p className={css.sharedTitle}>{prayer.title}</p>
       <p className={css.origin}>{prayer.origin}</p>
       <div className={`scripture-text ${css.lines} ${css.linesAfterNote}`}>
@@ -133,24 +134,44 @@ export function PrayerBook({ showRule = true }: { showRule?: boolean }) {
   const [searchParams] = useSearchParams();
   const { settings } = useSettings();
   const forNowBase = FOR_NOW[searchParams.get("for") ?? ""];
+  // ?section= opens one part of the book and ?find= scrolls to one prayer in it, as the prayer search links to them.
+  const section = searchParams.get("section") ?? undefined;
+  const find = searchParams.get("find") ?? "";
+  useEffect(() => {
+    if (!section) return;
+    const frame = requestAnimationFrame(() => {
+      const part = document.getElementById(`prayer-section-${section}`);
+      const target = (find && part?.querySelector(`[data-prayer="${CSS.escape(find)}"]`)) || part;
+      target?.scrollIntoView({ block: "start" });
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [section, find]);
   // Latin devotions such as the Litany of Humility appear only for those who pray the Western Rite.
   const forNow =
     forNowBase && !settings.westernRite
       ? { ...forNowBase, prayers: forNowBase.prayers.filter((prayer) => prayer.id !== "litany-of-humility") }
       : forNowBase;
-  const rhythm = useDailyRhythm();
+  const favorites = useFavorites();
   const allowedCats =
     SAINT_FILTERS.find((f) => f.id === saintFilter)?.cats ??
     SAINT_FILTERS[0].cats;
   const filteredSaints = SAINT_PRAYERS.filter((p) => allowedCats.includes(p.category));
-  const favoritePrayers = favoritePrayerOptions.filter((prayer) =>
-    rhythm.favoritePrayerIds.includes(prayer.id),
-  );
+  // Prayers starred as Favorites, most recent first. A favorite's link (?prayer=id) shows that prayer first.
+  const isFavoritePrayer = (id: string) => favorites.some((favorite) => favorite.to === prayerFavoriteLink(id));
+  const openedId = searchParams.get("prayer");
+  const opened = favoritePrayerOptions.find((prayer) => prayer.id === openedId);
+  const favoritePrayers = favorites
+    .map((favorite) => favoritePrayerOptions.find((prayer) => prayerFavoriteLink(prayer.id) === favorite.to))
+    .filter((prayer): prayer is (typeof favoritePrayerOptions)[number] => !!prayer && prayer !== opened);
+  const shownPrayers = opened ? [opened, ...favoritePrayers] : favoritePrayers;
+  useEffect(() => {
+    if (opened) document.getElementById(`favorite-prayer-${opened.id}`)?.scrollIntoView({ block: "start" });
+  }, [opened]);
 
   return (
     <div className={css.page}>
       {forNow ? (
-        <Card aria-labelledby="for-now-title" className={css.card}>
+        <Card role="region" aria-labelledby="for-now-title" className={css.card}>
           <h2 id="for-now-title" className={css.forNowTitle}>{forNow.title}</h2>
           <p className={css.forNowLead}>{forNow.first}</p>
           <div className={cn(css.stack, css.spaced)}>
@@ -162,19 +183,19 @@ export function PrayerBook({ showRule = true }: { showRule?: boolean }) {
       ) : null}
       {showRule && !forNow ? <PrayerRule /> : null}
 
-      <Card className={css.card}>
+      <Card role="region" aria-labelledby="prayer-favorites-title" className={css.card}>
         <div className={css.header}>
           <div>
-            <h2 className={css.sectionTitle}>Pinned prayers</h2>
+            <h2 id="prayer-favorites-title" className={css.sectionTitle}>Favorites</h2>
             <p className={css.lead}>
-              Pin a few prayers to keep their full text one tap away.
+              Star a prayer to keep its full text here. It also appears in Favorites on Me and Today.
             </p>
           </div>
         </div>
         <Separator className={css.separator} />
         <div className={css.pins}>
           {favoritePrayerOptions.map((prayer) => {
-            const active = rhythm.favoritePrayerIds.includes(prayer.id);
+            const active = isFavoritePrayer(prayer.id);
             return (
               <Button
                 key={prayer.id}
@@ -182,18 +203,23 @@ export function PrayerBook({ showRule = true }: { showRule?: boolean }) {
                 variant={active ? "default" : "outline"}
                 size="sm"
                 aria-pressed={active}
+                aria-label={active ? `Remove ${prayer.title} from favorites` : `Add ${prayer.title} to favorites`}
+                title={active ? "In your favorites" : "Add to favorites"}
                 className={css.outlined}
-                onClick={() => toggleFavoritePrayer(prayer.id)}
+                onClick={() =>
+                  toggleFavorite({ to: prayerFavoriteLink(prayer.id), label: prayer.title, area: PRAYER_FAVORITE_AREA })
+                }
               >
+                <Star aria-hidden fill={active ? "currentColor" : "none"} />
                 {prayer.title}
               </Button>
             );
           })}
         </div>
-        {favoritePrayers.length ? (
+        {shownPrayers.length ? (
           <div className={cn(css.stack, css.spaced)}>
-            {favoritePrayers.map((prayer) => (
-              <PrayerBlock key={prayer.id} title={prayer.title} lines={prayer.lines} />
+            {shownPrayers.map((prayer) => (
+              <PrayerBlock key={prayer.id} id={`favorite-prayer-${prayer.id}`} title={prayer.title} lines={prayer.lines} />
             ))}
           </div>
         ) : null}
@@ -212,8 +238,8 @@ export function PrayerBook({ showRule = true }: { showRule?: boolean }) {
 
         <Separator className={css.separator} />
 
-        <Accordion type="single" collapsible className={css.accordion}>
-          <AccordionItem value="shared" className={css.item}>
+        <Accordion type="single" collapsible className={css.accordion} defaultValue={section} key={section ?? "book"}>
+          <AccordionItem value="shared" id="prayer-section-shared" className={css.item}>
             <AccordionTrigger className={cn(css.trigger, css.tinted)}>
               <span>Shared Christian basics</span>
             </AccordionTrigger>
@@ -234,7 +260,7 @@ export function PrayerBook({ showRule = true }: { showRule?: boolean }) {
             </AccordionContent>
           </AccordionItem>
 
-          <AccordionItem value="catholic-orthodox" className={cn(css.item, css.itemSpaced)}>
+          <AccordionItem value="catholic-orthodox" id="prayer-section-catholic-orthodox" className={cn(css.item, css.itemSpaced)}>
             <AccordionTrigger className={cn(css.trigger, css.tinted)}>
               <span>Shared by Catholics and Orthodox</span>
             </AccordionTrigger>
@@ -251,7 +277,7 @@ export function PrayerBook({ showRule = true }: { showRule?: boolean }) {
           </AccordionItem>
 
           {settings.westernRite ? (
-          <AccordionItem value="western" className={cn(css.item, css.itemSpaced)}>
+          <AccordionItem value="western" id="prayer-section-western" className={cn(css.item, css.itemSpaced)}>
             <AccordionTrigger className={cn(css.trigger, css.tinted)}>
               <span>Western prayers and the Western Rite</span>
             </AccordionTrigger>
@@ -283,7 +309,7 @@ export function PrayerBook({ showRule = true }: { showRule?: boolean }) {
           </AccordionItem>
           ) : null}
 
-          <AccordionItem value="st-michael" className={cn(css.item, css.itemSpaced)}>
+          <AccordionItem value="st-michael" id="prayer-section-st-michael" className={cn(css.item, css.itemSpaced)}>
             <AccordionTrigger className={css.trigger}>
               <span>St. Michael the Archangel</span>
             </AccordionTrigger>
@@ -326,7 +352,7 @@ export function PrayerBook({ showRule = true }: { showRule?: boolean }) {
             </AccordionContent>
           </AccordionItem>
 
-          <AccordionItem value="morning" className={cn(css.item, css.itemSpaced)}>
+          <AccordionItem value="morning" id="prayer-section-morning" className={cn(css.item, css.itemSpaced)}>
             <AccordionTrigger className={cn(css.trigger, css.tinted)}>
               <span>Morning</span>
             </AccordionTrigger>
@@ -355,7 +381,7 @@ export function PrayerBook({ showRule = true }: { showRule?: boolean }) {
             </AccordionContent>
           </AccordionItem>
 
-          <AccordionItem value="evening" className={cn(css.item, css.itemSpaced)}>
+          <AccordionItem value="evening" id="prayer-section-evening" className={cn(css.item, css.itemSpaced)}>
             <AccordionTrigger className={cn(css.trigger, css.tinted)}>
               <span>Evening</span>
             </AccordionTrigger>
@@ -384,7 +410,7 @@ export function PrayerBook({ showRule = true }: { showRule?: boolean }) {
             </AccordionContent>
           </AccordionItem>
 
-          <AccordionItem value="night" className={cn(css.item, css.itemSpaced)}>
+          <AccordionItem value="night" id="prayer-section-night" className={cn(css.item, css.itemSpaced)}>
             <AccordionTrigger className={cn(css.trigger, css.tinted)}>
               <span>Night / before sleep</span>
             </AccordionTrigger>
@@ -408,7 +434,7 @@ export function PrayerBook({ showRule = true }: { showRule?: boolean }) {
             </AccordionContent>
           </AccordionItem>
 
-          <AccordionItem value="occasions" className={cn(css.item, css.itemSpaced)}>
+          <AccordionItem value="occasions" id="prayer-section-occasions" className={cn(css.item, css.itemSpaced)}>
             <AccordionTrigger className={cn(css.trigger, css.tinted)}>
               <span>OCA: Occasions</span>
             </AccordionTrigger>
@@ -428,7 +454,7 @@ export function PrayerBook({ showRule = true }: { showRule?: boolean }) {
             </AccordionContent>
           </AccordionItem>
 
-          <AccordionItem value="communion" className={cn(css.item, css.itemSpaced)}>
+          <AccordionItem value="communion" id="prayer-section-communion" className={cn(css.item, css.itemSpaced)}>
             <AccordionTrigger className={cn(css.trigger, css.tinted)}>
               <span>More sources</span>
             </AccordionTrigger>
@@ -453,7 +479,7 @@ export function PrayerBook({ showRule = true }: { showRule?: boolean }) {
             </AccordionContent>
           </AccordionItem>
 
-          <AccordionItem value="meals" className={cn(css.item, css.itemSpaced)}>
+          <AccordionItem value="meals" id="prayer-section-meals" className={cn(css.item, css.itemSpaced)}>
             <AccordionTrigger className={cn(css.trigger, css.tinted)}>
               <span>Meals</span>
             </AccordionTrigger>
@@ -479,7 +505,7 @@ export function PrayerBook({ showRule = true }: { showRule?: boolean }) {
             </AccordionContent>
           </AccordionItem>
 
-          <AccordionItem value="saints" className={cn(css.item, css.itemSpaced)}>
+          <AccordionItem value="saints" id="prayer-section-saints" className={cn(css.item, css.itemSpaced)}>
             <AccordionTrigger className={cn(css.trigger, css.tinted)}>
               <span>Saints & intercessions</span>
             </AccordionTrigger>
@@ -546,6 +572,7 @@ export function PrayerBook({ showRule = true }: { showRule?: boolean }) {
                     <div
                       key={p.id}
                       className={cn(css.panel, css.tinted)}
+                      data-prayer={p.id}
                     >
                       <div className={css.saintHeader}>
                         <div className={css.saintText}>

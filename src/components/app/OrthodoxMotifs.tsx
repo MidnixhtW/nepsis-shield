@@ -23,5 +23,3 @@ export const PrayerRopeIcon = (props: MotifProps) => <Glyph {...props} name="rop
 export const ChaliceIcon = (props: MotifProps) => <Glyph {...props} name="chalice" />;
 export const ThreeBarCrossIcon = (props: MotifProps) => <Glyph {...props} name="cross" />;
 export const IconPanelIcon = (props: MotifProps) => <Glyph {...props} name="icon-panel" />;
-/** The Me tab: a head and shoulders from the same sheet. */
-export const MeIcon = (props: MotifProps) => <Glyph {...props} name="person" />;

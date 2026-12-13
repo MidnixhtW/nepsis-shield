@@ -1,0 +1,99 @@
+.search {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.field {
+  position: relative;
+}
+
+.icon {
+  pointer-events: none;
+  position: absolute;
+  left: var(--space-3);
+  top: 50%;
+  width: 1rem;
+  height: 1rem;
+  transform: translateY(-50%);
+  color: hsl(var(--muted-foreground));
+}
+
+.input {
+  height: var(--tap);
+  padding-left: var(--space-6);
+}
+
+.status {
+  font-size: var(--text-xs);
+  line-height: 1.15rem;
+  color: hsl(var(--muted-foreground));
+}
+
+/* Hairline rows, the same as the lists on Pray's starting screen. */
+.list {
+  display: grid;
+  border-top: 1px solid hsl(var(--border) / 0.8);
+}
+
+.item {
+  border-bottom: 1px solid hsl(var(--border) / 0.8);
+}
+
+.row {
+  display: flex;
+  min-height: 3.5rem;
+  align-items: center;
+  gap: var(--space-3);
+  padding-block: var(--space-3);
+}
+
+/* Drawn inside the row, so neighbouring rows do not cover it. */
+.row:focus-visible {
+  outline-offset: -2px;
+}
+
+@media (hover: hover) {
+  .row:hover {
+    background-color: hsl(var(--hover));
+  }
+}
+
+.rowText {
+  display: flex;
+  min-width: 0;
+  flex: 1 1 0%;
+  flex-direction: column;
+  gap: 0.125rem;
+}
+
+.rowLabel {
+  font-family: var(--font-heading);
+  font-weight: var(--heading-weight);
+  letter-spacing: var(--heading-tracking);
+  font-size: var(--text-base);
+  line-height: var(--leading-tight);
+}
+
+.rowHint {
+  font-size: var(--text-sm);
+  line-height: var(--leading-snug);
+  color: hsl(var(--muted-foreground));
+}
+
+.chevron {
+  width: 1rem;
+  height: 1rem;
+  flex-shrink: 0;
+  color: hsl(var(--muted-foreground));
+}
+
+.empty {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.emptyText {
+  font-size: var(--text-sm);
+  line-height: var(--leading-body);
+  color: hsl(var(--muted-foreground));
+}

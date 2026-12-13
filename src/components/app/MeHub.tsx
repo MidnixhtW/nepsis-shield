@@ -95,7 +95,6 @@ export function MeHub() {
           <Row to="/pray?tab=names" label="Prayer list" hint="Names of the living and the departed" />
           <Row to="/pray?tab=journal" label="Journal" hint="Reflections and the day's examen" />
           <Row to="/pray?tab=groups" label="Prayer groups" hint="Groups you have joined" />
-          <Row to="/pray?tab=prayers" label="Pinned prayers" hint="Prayer texts you pinned" />
         </ul>
       </Section>
 
