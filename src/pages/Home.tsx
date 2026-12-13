@@ -24,7 +24,7 @@ function shouldSkipHome() {
 
 function StartButton() {
   return (
-    <Button asChild className="h-14 rounded-full px-8 text-base font-bold text-primary-foreground">
+    <Button asChild className="h-14 px-8 text-base font-bold text-primary-foreground">
       <Link to="/today">Start now, it&rsquo;s free</Link>
     </Button>
   );
@@ -83,7 +83,7 @@ export default function Home() {
           <BrandMark detail="simple" className="h-9 w-9 text-foreground" />
           <span className="font-display text-base font-semibold">Nepsis Shield</span>
         </Link>
-        <Button asChild variant="ghost" className="rounded-full">
+        <Button asChild variant="ghost">
           <Link to="/today" state={LOOK_AROUND_STATE}>Open the app</Link>
         </Button>
       </header>

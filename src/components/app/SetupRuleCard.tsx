@@ -42,10 +42,10 @@ export function SetupRuleCard() {
         <p className="mt-0.5 text-sm leading-relaxed text-muted-foreground">Three short questions shape a small rule of prayer you can keep.</p>
       </div>
       <div className="flex basis-full justify-end gap-2 sm:basis-auto">
-        <Button type="button" variant="ghost" size="sm" className="rounded-full" onClick={hide}>
+        <Button type="button" variant="ghost" size="sm" onClick={hide}>
           Not now
         </Button>
-        <Button type="button" variant="outline" size="sm" className="rounded-full" onClick={() => window.dispatchEvent(new Event(START_TUTORIAL_EVENT))}>
+        <Button type="button" variant="outline" size="sm" onClick={() => window.dispatchEvent(new Event(START_TUTORIAL_EVENT))}>
           Set up <ChevronRight aria-hidden className="ml-1 h-4 w-4" />
         </Button>
       </div>

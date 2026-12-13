@@ -88,8 +88,7 @@ export function DivineLiturgyCompanion() {
   return (
     <div className="grid gap-4">
       <Card className="overflow-hidden">
-        <div className="relative p-5 sm:p-6">
-          <div className="absolute inset-0 bg-gradient-to-br from-primary/10 via-transparent to-icon-gold/10" />
+        <div className="relative">
 
           <div className="relative">
             <div className="flex flex-wrap items-center gap-2">
@@ -109,12 +108,12 @@ export function DivineLiturgyCompanion() {
                 </p>
               </div>
               <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-1">
-                <Button asChild className="btn-wrap rounded-2xl">
+                <Button asChild className="btn-wrap">
                   <a href="https://www.oca.org/orthodoxy/the-orthodox-faith/worship/the-divine-liturgy" target="_blank" rel="noopener noreferrer">
                     Read full guide <ExternalLink className="ml-2 h-4 w-4" />
                   </a>
                 </Button>
-                <Button type="button" variant="outline" className="btn-wrap rounded-2xl border-border/60 bg-background/55 hover:border-primary/35 hover:bg-background/75" onClick={() => playTrack(getSanctuaryTrack("afr-music"))}>
+                <Button type="button" variant="outline" className="btn-wrap border-border/60 bg-background/55 hover:border-input hover:bg-background/75" onClick={() => playTrack(getSanctuaryTrack("afr-music"))}>
                   Live chant radio <Music className="ml-2 h-4 w-4" />
                 </Button>
               </div>
@@ -140,9 +139,9 @@ export function DivineLiturgyCompanion() {
 
           <div className="grid gap-3">
             {liturgyFlow.map((step, index) => (
-              <div key={step.title} className="rounded-2xl border border-border/60 bg-background/50 p-4">
+              <div key={step.title} className="rounded-lg border border-border/60 bg-background/50 p-4">
                 <div className="flex items-start gap-3">
-                  <span className="grid h-8 w-8 shrink-0 place-items-center rounded-xl bg-primary/10 text-xs font-bold text-primary">
+                  <span className="numeral w-5 shrink-0 text-right text-base text-muted-foreground">
                     {index + 1}
                   </span>
                   <div>
@@ -192,7 +191,7 @@ export function DivineLiturgyCompanion() {
                 <h3 className="text-base font-semibold tracking-tight">Trusted sources</h3>
                 <div className="mt-3 grid gap-2">
                   {sourceLinks.map((link) => (
-                    <Button key={link.href} asChild variant="outline" className="btn-wrap justify-between rounded-2xl border-border/60">
+                    <Button key={link.href} asChild variant="outline" className="btn-wrap justify-between border-border/60">
                       <a href={link.href} target="_blank" rel="noopener noreferrer">
                         {link.label} <ExternalLink className="h-4 w-4" />
                       </a>

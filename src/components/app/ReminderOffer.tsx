@@ -69,10 +69,10 @@ export function ReminderOffer() {
           onChange={(event) => setTime(event.target.value || time)}
           className="h-10 rounded-xl border border-input bg-background px-3 text-sm"
         />
-        <Button type="button" variant="ghost" size="sm" className="rounded-full" onClick={putAway}>
+        <Button type="button" variant="ghost" size="sm" onClick={putAway}>
           No thanks
         </Button>
-        <Button type="button" size="sm" className="rounded-full" disabled={busy} onClick={() => void turnOn()}>
+        <Button type="button" size="sm" disabled={busy} onClick={() => void turnOn()}>
           Turn on
         </Button>
       </div>

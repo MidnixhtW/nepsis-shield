@@ -37,8 +37,8 @@ export function FamilyPrayer() {
               aria-pressed={part === id}
               onClick={() => setPart(id)}
               className={cn(
-                "inline-flex items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
-                part === id ? "border-accent/50 bg-accent/15 text-foreground" : "border-border/60 text-muted-foreground hover:text-foreground",
+                "inline-flex items-center gap-1.5 rounded-lg border px-3.5 py-1.5 text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+                part === id ? "border-foreground bg-hover text-foreground" : "border-border/60 text-muted-foreground hover:text-foreground",
               )}
             >
               <Icon aria-hidden className="h-4 w-4" /> {label}
@@ -62,7 +62,7 @@ function TonightPrayer() {
       <ol className="mt-4 grid gap-4">
         {EVENING_PRAYER.map((step, index) => (
           <li key={step.title} className="grid grid-cols-[2rem_1fr] gap-3">
-            <span aria-hidden className="flex h-8 w-8 items-center justify-center rounded-full border border-accent/40 text-sm font-semibold text-accent">
+            <span aria-hidden className="flex h-8 w-8 items-center justify-center rounded-full border border-border text-sm font-semibold text-accent">
               {index + 1}
             </span>
             <div>
@@ -91,7 +91,7 @@ function PrayersToLearn() {
       </p>
       <ul className="mt-4 grid gap-3">
         {CHILD_PRAYERS.map((prayer) => (
-          <li key={prayer.text} className="rounded-2xl border border-border/60 bg-background/45 p-4">
+          <li key={prayer.text} className="rounded-lg border border-border/60 bg-background/45 p-4">
             <p className="scripture-text text-[1.08rem] leading-relaxed">{prayer.text}</p>
             <p className="mt-1 text-sm text-muted-foreground">{prayer.when}</p>
             {prayer.source ? <p className="mt-1 text-sm text-muted-foreground">From {prayer.source}</p> : null}
@@ -135,7 +135,7 @@ function SaintStories() {
                     type="button"
                     variant="outline"
                     size="sm"
-                    className="w-fit rounded-full"
+                    className="w-fit"
                     aria-pressed={reading.title === story.title}
                     onClick={() => (reading.title === story.title ? stopReadAloud() : startNarration(story.title, [listen(story)]))}
                   >
@@ -146,7 +146,7 @@ function SaintStories() {
                 {story.story.map((paragraph) => (
                   <p key={paragraph.slice(0, 24)} className="scripture-text text-[1.05rem] leading-relaxed">{paragraph}</p>
                 ))}
-                <p className="rounded-2xl border border-accent/30 bg-accent/10 p-3 text-sm font-semibold">{story.lesson}</p>
+                <p className="text-sm font-semibold">{story.lesson}</p>
               </div>
             </AccordionContent>
           </AccordionItem>
@@ -168,10 +168,10 @@ function ParentNotes() {
           </li>
         ))}
       </ul>
-      <div className="mt-5 rounded-2xl border border-border/60 bg-background/45 p-4">
+      <div className="mt-5 rounded-lg border border-border/60 bg-background/45 p-4">
         <p className="text-sm font-semibold">Pray for each other during the day</p>
         <p className="mt-1 text-sm text-muted-foreground">A family prayer group lets everyone share requests and see who has prayed, even when you are apart.</p>
-        <Button asChild variant="outline" size="sm" className="mt-3 rounded-full">
+        <Button asChild variant="outline" size="sm" className="mt-3">
           <Link to="/pray?tab=groups"><Users className="mr-2 h-4 w-4" /> Start a family group</Link>
         </Button>
       </div>

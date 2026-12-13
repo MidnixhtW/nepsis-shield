@@ -62,7 +62,7 @@ export function StationsGuide() {
             <p className="scripture-text mx-auto mt-4 max-w-md text-lg leading-relaxed">
               Glory to Thy long-suffering, O Lord, glory to Thee. Keep vigil with us until the third day.
             </p>
-            <Button type="button" variant="outline" className="mt-6 rounded-2xl" onClick={() => go(0)}>
+            <Button type="button" variant="outline" className="mt-6" onClick={() => go(0)}>
               <RotateCcw aria-hidden className="mr-2 h-4 w-4" /> Begin again
             </Button>
           </div>
@@ -87,10 +87,10 @@ export function StationsGuide() {
 
         {!done ? (
           <div className="mt-6 flex items-center justify-between gap-3">
-            <Button type="button" variant="outline" className="h-12 rounded-2xl px-5" disabled={index === 0} onClick={() => go(index - 1)}>
+            <Button type="button" variant="outline" className="h-12 px-5" disabled={index === 0} onClick={() => go(index - 1)}>
               <ChevronLeft aria-hidden className="mr-1 h-4 w-4" /> Back
             </Button>
-            <Button type="button" className="h-12 flex-1 rounded-2xl sm:flex-none sm:px-10" onClick={() => go(index + 1)}>
+            <Button type="button" className="h-12 flex-1 sm:flex-none sm:px-10" onClick={() => go(index + 1)}>
               {index === STATIONS.length - 1 ? "Finish" : "Next station"} <ChevronRight aria-hidden className="ml-1 h-4 w-4" />
             </Button>
           </div>

@@ -30,9 +30,9 @@ export function ForThoseWhoServe() {
           <li key={to}>
             <Link
               to={to}
-              className="tap flex items-center gap-3 rounded-2xl border border-border/60 bg-background/50 px-4 py-3 hover:bg-background/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              className="tap flex items-center gap-3 rounded-lg border border-border/60 bg-background/50 px-4 py-3 hover:bg-background/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
-              <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-primary/10 text-primary">
+              <span aria-hidden className="shrink-0 text-muted-foreground">
                 <Icon className="h-4 w-4" />
               </span>
               <span className="min-w-0 flex-1">

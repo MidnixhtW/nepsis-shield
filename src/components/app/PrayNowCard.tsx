@@ -70,13 +70,13 @@ export function PrayNowCard() {
           ) : western ? null : (
             <p className="mt-1 text-sm text-muted-foreground">
               {MODE_NAMES[mode]}, {lengthFor(time, mode).replace(/^About/, "about").replace(/\.$/, "")}.{" "}
-              <Link to="/pray?tab=daily" className="inline-flex min-h-11 items-center font-semibold text-accent underline-offset-2 hover:underline">
+              <Link to="/pray?tab=daily" className="inline-flex min-h-11 items-center font-semibold text-primary underline-offset-2 underline decoration-1 hover:decoration-2">
                 Change length
               </Link>
             </p>
           )}
         </div>
-        <Button asChild className="h-12 shrink-0 rounded-full px-7 text-base font-semibold" variant={done ? "outline" : "default"}>
+        <Button asChild className="h-12 shrink-0 px-7 text-base font-semibold" variant={done ? "outline" : "default"}>
           <Link to={to}>
             {done ? <Check className="mr-2 h-4 w-4" /> : null}
             {done ? "Pray again" : "Begin"}
@@ -90,7 +90,7 @@ export function PrayNowCard() {
             <Link
               key={favorite.to}
               to={favorite.to}
-              className="inline-flex items-center gap-1.5 rounded-full border border-border/60 px-3 py-1.5 text-sm font-semibold hover:border-accent/50 hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-border/60 px-3 py-1.5 text-sm font-semibold hover:bg-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
               <Star aria-hidden className="h-3.5 w-3.5 fill-current text-accent" /> {favorite.label}
             </Link>

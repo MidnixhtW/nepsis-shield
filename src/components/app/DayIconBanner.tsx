@@ -119,7 +119,7 @@ export function DayIconBanner({
 // The day's fast in a word, the way the printed Church calendars mark it: crimson for a strict fast, gold when the
 // fast is relaxed (wine and oil, fish), green when there is no fast. The label also says it, so the colour is a help only.
 type FastKind = "strict" | "relaxed" | "free";
-const FAST_DOT: Record<FastKind, string> = { strict: "bg-[#B23A4A]", relaxed: "bg-[#C5A059]", free: "bg-[#3F8F78]" };
+const FAST_DOT: Record<FastKind, string> = { strict: "bg-destructive", relaxed: "bg-brass", free: "bg-success" };
 
 export function fastBadge(fasting: DailyData["fasting"]): { label: string; kind: FastKind } {
   if (!fasting.level) return { label: "No fast today", kind: "free" };

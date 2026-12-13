@@ -28,8 +28,8 @@ export function RuleVariantPicker({
             aria-checked={selected}
             onClick={() => onChange(variant.id)}
             className={cn(
-              "rounded-2xl border px-3 py-2.5 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
-              selected ? "border-accent/60 bg-accent/10" : "border-border/60 bg-background/40 hover:border-accent/35",
+              "rounded-lg border px-3 py-2.5 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+              selected ? "border-foreground bg-hover" : "border-border hover:bg-hover",
             )}
           >
             <span className={cn("block text-sm font-semibold", selected ? "text-accent" : "text-foreground")}>{variant.label}</span>

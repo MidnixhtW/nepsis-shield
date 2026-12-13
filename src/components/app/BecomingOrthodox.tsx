@@ -71,8 +71,8 @@ export function BecomingOrthodox() {
                   aria-current={active ? "step" : undefined}
                   onClick={() => save({ ...store, stage: item.id })}
                   className={cn(
-                    "flex h-full w-full flex-col items-start gap-1 rounded-2xl border px-3 py-2.5 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
-                    active ? "border-accent bg-accent/15" : past ? "border-accent/30 bg-accent/5" : "border-border/60 hover:bg-muted/40",
+                    "flex h-full w-full flex-col items-start gap-1 rounded-lg border px-3 py-2.5 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+                    active ? "border-foreground bg-hover" : "border-border hover:bg-hover",
                   )}
                 >
                   <span className={cn("grid h-6 w-6 place-items-center rounded-full text-xs font-bold", active || past ? "bg-accent text-accent-foreground" : "bg-muted text-muted-foreground")}>
@@ -112,7 +112,7 @@ export function BecomingOrthodox() {
                   role="checkbox"
                   aria-checked={checked}
                   onClick={() => toggleStep(step)}
-                  className="flex w-full items-start gap-3 rounded-2xl border border-border/60 px-3.5 py-3 text-left text-sm hover:bg-muted/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                  className="flex w-full items-start gap-3 rounded-lg border border-border/60 px-3.5 py-3 text-left text-sm hover:bg-muted/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                 >
                   <span className={cn("mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-md border", checked ? "border-accent bg-accent text-accent-foreground" : "border-border")}>
                     {checked ? <Check aria-hidden className="h-3.5 w-3.5" /> : null}
@@ -126,22 +126,22 @@ export function BecomingOrthodox() {
 
         <div className="mt-5 flex flex-wrap gap-2">
           {index < JOURNEY_STAGES.length - 1 ? (
-            <Button type="button" className="rounded-full" onClick={() => save({ ...store, stage: JOURNEY_STAGES[index + 1].id })}>
+            <Button type="button" onClick={() => save({ ...store, stage: JOURNEY_STAGES[index + 1].id })}>
               I'm ready for: {JOURNEY_STAGES[index + 1].title}
             </Button>
           ) : null}
-          <Button type="button" variant="outline" className="rounded-full" onClick={() => void shareWithSponsor()}>
+          <Button type="button" variant="outline" onClick={() => void shareWithSponsor()}>
             <Send className="mr-2 h-4 w-4" /> Share with my sponsor
           </Button>
         </div>
       </Card>
 
-      <Card className="">
+      <Card>
         <Accordion type="multiple">
           <AccordionItem value="from">
             <AccordionTrigger className="text-base font-semibold">Where you're coming from</AccordionTrigger>
             <AccordionContent>
-              <Accordion type="single" collapsible className="rounded-2xl border px-4">
+              <Accordion type="single" collapsible className="rounded-lg border px-4">
                 {BACKGROUNDS.map((background) => (
                   <AccordionItem key={background.id} value={background.id} className="last:border-b-0">
                     <AccordionTrigger className="text-sm font-semibold">{background.label}</AccordionTrigger>

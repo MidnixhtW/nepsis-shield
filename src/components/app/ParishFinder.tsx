@@ -153,7 +153,7 @@ function LocatorButtons({ items }: { items: Locator[] }) {
           key={l.url}
           asChild
           variant="outline"
-          className="btn-wrap h-11 justify-between rounded-2xl border-border/60 bg-background/50 hover:bg-background/70"
+          className="btn-wrap h-11 justify-between border-border/60 bg-background/50 hover:bg-background/70"
         >
           <a href={l.url} target="_blank" rel="noopener noreferrer">
             <span className="min-w-0">
@@ -213,7 +213,7 @@ export function ParishFinder() {
           </div>
         </div>
 
-        <div className="mt-4 rounded-2xl border border-border/60 bg-muted/20 p-4">
+        <div className="mt-4 rounded-lg border border-border/60 bg-muted/20 p-4">
           <div className="flex items-start gap-3">
             <Church className="mt-0.5 h-4 w-4 text-muted-foreground" />
             <p className="text-sm text-muted-foreground">

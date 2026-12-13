@@ -26,7 +26,7 @@ function defaultRule() {
 
 function RuleRow({ icon, label, body }: { icon: React.ReactNode; label: string; body: string }) {
   return (
-    <div className="rounded-3xl bg-background/45 p-4 shadow-[inset_0_1px_0_hsl(42_92%_58%/0.10)]">
+    <div className="rounded-lg bg-background/45 p-4">
       <div className="flex items-center gap-2 text-primary">
         {icon}
         <p className="text-xs font-semibold">{label}</p>
@@ -90,7 +90,7 @@ export function RuleOfVigilanceCard({
           <span className="text-muted-foreground">, {rule.variantLabel}</span>
         </p>
         {/* Pray now above already begins the prayers, so this line only opens the rule. */}
-        <Button type="button" variant="outline" size="sm" className="rounded-full" aria-expanded={false} onClick={() => setExpanded(true)}>
+        <Button type="button" variant="outline" size="sm" aria-expanded={false} onClick={() => setExpanded(true)}>
           Show rule
         </Button>
       </Card>
@@ -107,7 +107,7 @@ export function RuleOfVigilanceCard({
             type="button"
             aria-expanded={choosingVersion}
             onClick={() => setChoosingVersion((open) => !open)}
-            className="mt-2 inline-flex items-center gap-1 rounded-md text-sm font-semibold text-accent hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            className="mt-2 inline-flex items-center gap-1 rounded-md text-sm font-semibold text-primary underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring decoration-1 hover:decoration-2"
           >
             Change version ({rule.variantLabel})
             <ChevronDown className={"h-4 w-4 transition-transform " + (choosingVersion ? "rotate-180" : "")} />
@@ -117,11 +117,11 @@ export function RuleOfVigilanceCard({
           ) : null}
           <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{rule.pastoralNote}</p>
           {onNavigate ? (
-            <Button type="button" className="mt-6 h-12 rounded-full px-6 font-bold text-primary-foreground" onClick={begin}>
+            <Button type="button" className="mt-6 h-12 px-6 font-bold text-primary-foreground" onClick={begin}>
               {rule.primaryAction}
             </Button>
           ) : (
-            <div className="mt-6 inline-flex min-h-12 items-center rounded-full border border-dashed border-border/70 bg-muted/30 px-6 text-sm font-semibold text-muted-foreground">
+            <div className="mt-6 inline-flex min-h-12 items-center rounded-lg border border-dashed border-border/70 bg-muted/30 px-6 text-sm font-semibold text-muted-foreground">
               {rule.primaryAction}
             </div>
           )}

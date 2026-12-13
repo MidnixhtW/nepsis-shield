@@ -67,7 +67,7 @@ export function HymnsAndPropers() {
             <div className="grid gap-2 sm:justify-items-end">
               <p className="text-sm font-medium text-foreground">Daily source</p>
               <Select value={source} onValueChange={(v) => setSource(v as DailySource)}>
-                <SelectTrigger aria-label="Daily hymn source" className="h-10 w-full rounded-2xl sm:w-[220px]">
+                <SelectTrigger aria-label="Daily hymn source" className="h-10 w-full rounded-lg sm:w-[220px]">
                   <SelectValue placeholder="Choose" />
                 </SelectTrigger>
                 <SelectContent>
@@ -79,7 +79,7 @@ export function HymnsAndPropers() {
             </div>
           </div>
 
-          <Button asChild className="btn-wrap rounded-2xl">
+          <Button asChild className="btn-wrap">
             <a href={openUrl} target="_blank" rel="noopener noreferrer"><span className="sr-only"> (opens in a new tab) </span>
               Open daily texts <ExternalLink className="ml-2 h-4 w-4" />
             </a>
@@ -89,7 +89,7 @@ export function HymnsAndPropers() {
             <Button
               asChild
               variant="outline"
-              className="btn-wrap h-11 justify-between rounded-2xl border-border/60 bg-background/50 hover:bg-background/70"
+              className="btn-wrap h-11 justify-between border-border/60 bg-background/50 hover:bg-background/70"
             >
               <a
                 href="https://www.oca.org/saints/troparia"
@@ -103,7 +103,7 @@ export function HymnsAndPropers() {
             <Button
               type="button"
               variant="outline"
-              className="btn-wrap h-11 justify-between rounded-2xl border-border/60 bg-background/50 hover:border-primary/35 hover:bg-background/70"
+              className="btn-wrap h-11 justify-between border-border/60 bg-background/50 hover:border-input hover:bg-background/70"
               onClick={() => playTrack(getSanctuaryTrack("afr-music"))}
             >
               Play live chant radio <PlayCircle className="h-4 w-4" />

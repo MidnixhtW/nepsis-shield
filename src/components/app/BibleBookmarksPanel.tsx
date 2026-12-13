@@ -48,7 +48,7 @@ export function BibleBookmarksPanel({
             value={query}
             onChange={(e) => onQueryChange(e.target.value)}
             placeholder="Filter bookmarks (e.g., John, Psalm, Tobit)"
-            className="h-11 rounded-2xl"
+            className="h-11 rounded-lg"
           />
         </div>
 
@@ -63,13 +63,13 @@ export function BibleBookmarksPanel({
           >
             <ToggleGroupItem
               value="recent"
-              className="h-11 rounded-2xl border border-border/60 px-3 text-xs font-semibold data-[state=on]:border-primary/30 data-[state=on]:bg-primary/10"
+              className="h-11 rounded-lg border border-border/60 px-3 text-xs font-semibold data-[state=on]:border-foreground data-[state=on]:bg-hover"
             >
               Recent
             </ToggleGroupItem>
             <ToggleGroupItem
               value="alpha"
-              className="h-11 rounded-2xl border border-border/60 px-3 text-xs font-semibold data-[state=on]:border-primary/30 data-[state=on]:bg-primary/10"
+              className="h-11 rounded-lg border border-border/60 px-3 text-xs font-semibold data-[state=on]:border-foreground data-[state=on]:bg-hover"
             >
               A–Z
             </ToggleGroupItem>
@@ -84,7 +84,7 @@ export function BibleBookmarksPanel({
           {bookmarks.map((b) => (
             <div
               key={`${b.base}:${b.ref}:${b.createdAt}`}
-              className="flex flex-col justify-between gap-2 rounded-2xl border border-border/60 bg-muted/20 p-4 sm:flex-row sm:items-center"
+              className="flex flex-col justify-between gap-2 rounded-lg border border-border/60 bg-muted/20 p-4 sm:flex-row sm:items-center"
             >
               <div>
                 <p className="text-sm font-semibold">{b.ref}</p>
@@ -96,7 +96,7 @@ export function BibleBookmarksPanel({
                 <Button
                   variant="outline"
                   aria-label={`Open bookmark ${b.ref}`}
-                  className="rounded-2xl border-border/60"
+                  className="border-border/60"
                   onClick={() => onOpen(b)}
                 >
                   Open
@@ -104,7 +104,7 @@ export function BibleBookmarksPanel({
                 <Button
                   variant="ghost"
                   aria-label={`Remove bookmark ${b.ref}`}
-                  className="rounded-2xl text-muted-foreground hover:text-foreground"
+                  className="text-muted-foreground hover:text-foreground"
                   onClick={() => onRemove(b)}
                 >
                   Remove

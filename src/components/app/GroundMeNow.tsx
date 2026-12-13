@@ -94,11 +94,11 @@ export function GroundResetPanel({ onExit, inDialog = false }: { onExit: () => v
       </div>
 
       <div className="mt-5 flex flex-col gap-2 sm:flex-row sm:justify-between">
-        <Button type="button" variant="outline" className="rounded-2xl" onClick={onExit}>
+        <Button type="button" variant="outline" onClick={onExit}>
           Exit reset
         </Button>
         <div className="flex flex-col gap-2 sm:flex-row">
-          <Button type="button" variant="outline" className="rounded-2xl" onClick={() => setStepIndex(0)}>
+          <Button type="button" variant="outline" onClick={() => setStepIndex(0)}>
             <AlertTriangle className="mr-2 h-4 w-4" /> Restart
           </Button>
           <Button
@@ -116,7 +116,7 @@ export function GroundResetPanel({ onExit, inDialog = false }: { onExit: () => v
 export function GroundResetDialog({ open, onOpenChange }: { open: boolean; onOpenChange: (open: boolean) => void }) {
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-h-[calc(100dvh-2rem)] overflow-y-auto rounded-3xl p-0 sm:max-w-[32rem]">
+      <DialogContent className="max-h-[calc(100dvh-2rem)] overflow-y-auto rounded-lg p-0 sm:max-w-[32rem]">
         {/* The content unmounts on close, so every reset starts again at Breathe. */}
         <GroundResetPanel inDialog onExit={() => onOpenChange(false)} />
       </DialogContent>

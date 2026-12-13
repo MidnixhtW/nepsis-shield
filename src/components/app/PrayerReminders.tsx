@@ -240,7 +240,7 @@ export function PrayerReminders() {
       <Separator className="my-4" />
       <div className="grid gap-3">
         {(Object.keys(prayerLabels) as PrayerTime[]).filter((key) => key !== "angelus" || settings.westernRite).map((key) => (
-          <div key={key} className="grid gap-3 rounded-2xl border border-border/60 bg-muted/20 p-4 sm:grid-cols-[1fr_auto] sm:items-center">
+          <div key={key} className="grid gap-3 rounded-lg border border-border/60 bg-muted/20 p-4 sm:grid-cols-[1fr_auto] sm:items-center">
             <div className="flex items-center gap-3">
               <Switch
                 aria-label={`${prayerLabels[key]} reminder`}
@@ -260,14 +260,14 @@ export function PrayerReminders() {
                 value={reminders[key].time}
                 disabled={busy !== null}
                 onChange={(event) => void changeTime(key, event.target.value)}
-                className="h-10 touch:min-h-11 rounded-2xl border border-input bg-background px-3 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+                className="h-10 touch:min-h-11 rounded-lg border border-input bg-background px-3 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
                 aria-label={`${prayerLabels[key]} reminder time`}
               />
               {!native && reminders[key].enabled && !(push && pushOn) ? (
                 <Button
                   type="button"
                   variant="outline"
-                  className="rounded-2xl border-border/60"
+                  className="border-border/60"
                   onClick={() => addToCalendar(key)}
                 >
                   <CalendarPlus className="mr-2 h-4 w-4" /> Add to calendar

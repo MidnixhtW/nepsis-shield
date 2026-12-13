@@ -89,13 +89,13 @@ export function NovenaTracker() {
             </ol>
             <div className="mt-4 flex flex-wrap items-center gap-2">
               {!complete ? (
-                <Button type="button" className="rounded-2xl" disabled={prayedToday} onClick={() => pray(novena.id)}>
+                <Button type="button" disabled={prayedToday} onClick={() => pray(novena.id)}>
                   <Check aria-hidden className="mr-2 h-4 w-4" /> {prayedToday ? "Prayed today" : "I prayed today"}
                 </Button>
               ) : (
                 <p className="scripture-text text-base">Nine days kept. Thanks be to God.</p>
               )}
-              <Button type="button" variant="ghost" className="rounded-2xl" aria-label={`Remove novena: ${novena.intention}`} onClick={() => remove(novena.id)}>
+              <Button type="button" variant="ghost" aria-label={`Remove novena: ${novena.intention}`} onClick={() => remove(novena.id)}>
                 <Trash2 aria-hidden className="h-4 w-4" />
               </Button>
             </div>
@@ -121,7 +121,7 @@ export function NovenaTracker() {
               <Label htmlFor="novena-prayer">Prayer (optional)</Label>
               <Input id="novena-prayer" value={prayer} maxLength={80} placeholder="Troparion to St. George" onChange={(event) => setPrayer(event.target.value)} />
             </div>
-            <Button type="submit" className="h-12 rounded-2xl" disabled={!intention.trim()}>
+            <Button type="submit" className="h-12" disabled={!intention.trim()}>
               Begin nine days
             </Button>
           </form>

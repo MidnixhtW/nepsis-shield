@@ -194,7 +194,7 @@ function StepDots({ index }: { index: number }) {
           key={step}
           className={cn(
             "h-1.5 rounded-full transition",
-            i <= index ? "w-7 bg-primary" : "w-2.5 bg-primary/20",
+            i <= index ? "w-7 bg-primary" : "w-2.5",
           )}
         />
       ))}
@@ -226,19 +226,19 @@ function SelectionCard({
       onClick={onClick}
       aria-pressed={multiple ? selected : undefined}
       className={cn(
-        "group relative min-h-32 rounded-[1.75rem] border p-4 text-left transition duration-200",
-        "bg-card/60 hover:border-primary/45 hover:bg-card/80",
-        selected ? "border-primary/60 ring-1 ring-primary/45" : "border-primary/15",
+        "group relative min-h-32 rounded-lg border p-4 text-left transition duration-200",
+        "bg-card/60 hover:border-input hover:bg-card/80",
+        selected ? "border-primary/60 ring-1 ring-primary/45" : "border-border",
       )}
     >
       <span className="relative flex items-start justify-between gap-3">
-        <span className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl border border-primary/20 bg-primary/10 text-primary">
+        <span aria-hidden className="mt-0.5 shrink-0 text-muted-foreground">
           {icon}
         </span>
         <span
           className={cn(
             "grid h-7 w-7 shrink-0 place-items-center rounded-full border transition",
-            selected ? "bg-primary border-primary/50 text-primary-foreground" : "border-primary/20 bg-background/70 text-transparent",
+            selected ? "bg-primary border-primary/50 text-primary-foreground" : "border-border bg-background/70 text-transparent",
           )}
         >
           {order ? <span className="text-sm font-bold">{order}</span> : <Check className="h-4 w-4" />}
@@ -266,7 +266,7 @@ function RulePreview({ rule, onVariantChange }: { rule: RuleOfVigilance; onVaria
   ];
 
   return (
-    <div className="candlelight-card rounded-[2rem] border p-5 sm:p-6">
+    <div className="rounded-lg border border-border bg-card p-5 sm:p-6">
       <h2 id="onboarding-title" className="font-display text-3xl leading-tight sm:text-4xl">Your daily prayer plan</h2>
       <p className="mt-1 text-sm text-muted-foreground">{rule.title}</p>
       <p className="mt-3 max-w-2xl text-sm leading-relaxed text-muted-foreground">{rule.pastoralNote}</p>
@@ -274,7 +274,7 @@ function RulePreview({ rule, onVariantChange }: { rule: RuleOfVigilance; onVaria
       <RuleVariantPicker need={rule.need} value={rule.variant} onChange={onVariantChange} className="mt-2" />
       <div className="mt-6 grid gap-3">
         {rows.map(([label, body]) => (
-          <div key={label} className="rounded-3xl bg-background/45 p-4 shadow-[inset_0_1px_0_hsl(42_92%_58%/0.10)]">
+          <div key={label} className="rounded-lg bg-background/45 p-4">
             <p className="text-xs font-semibold text-primary">{label}</p>
             <p className="mt-1 text-sm leading-relaxed text-foreground/90">{body}</p>
           </div>
@@ -292,12 +292,12 @@ function RuleSoFar({ rule }: { rule: RuleOfVigilance }) {
     ["Under pressure", withoutLabel(rule.underPressure)],
   ];
   return (
-    <aside aria-label="Your rule so far" aria-live="polite" className="rounded-[1.75rem] border border-primary/20 bg-card/50 p-4 sm:p-5">
+    <aside aria-label="Your rule so far" aria-live="polite" className="rounded-lg border border-border bg-card/50 p-4 sm:p-5">
       <p className="text-xs font-semibold text-primary">Your rule so far</p>
       <p className="mt-1 text-lg font-semibold tracking-tight">{rule.title}</p>
       <dl className="mt-3 grid gap-2 sm:grid-cols-3">
         {rows.map(([label, body]) => (
-          <div key={label} className="rounded-2xl bg-background/45 p-3">
+          <div key={label} className="rounded-lg bg-background/45 p-3">
             <dt className="text-xs font-semibold text-muted-foreground">{label}</dt>
             <dd className="mt-1 text-sm leading-snug text-foreground/90">{body}</dd>
           </div>
@@ -460,7 +460,7 @@ export function QuickStartDialog({ children }: { children: ReactNode }) {
                 type="button"
                 variant="ghost"
                 size="icon"
-                className="rounded-full"
+               
                 onClick={() => setStepIndex((current) => current - 1)}
               >
                 <ArrowLeft className="h-5 w-5" />
@@ -472,11 +472,11 @@ export function QuickStartDialog({ children }: { children: ReactNode }) {
           <div className="flex items-center gap-1">
             {/* One way out per screen: on the welcome screen it is "Look around first"; once questions start, "Begin later". */}
             {stepIndex === 0 ? (
-              <Button type="button" variant="ghost" className="rounded-full text-muted-foreground" onClick={lookAround}>
+              <Button type="button" variant="ghost" className="text-muted-foreground" onClick={lookAround}>
                 Look around first
               </Button>
             ) : (
-              <Button type="button" variant="ghost" className="rounded-full text-muted-foreground" onClick={skip}>
+              <Button type="button" variant="ghost" className="text-muted-foreground" onClick={skip}>
                 Begin later
               </Button>
             )}
@@ -499,7 +499,7 @@ export function QuickStartDialog({ children }: { children: ReactNode }) {
               <button
                 type="button"
                 onClick={helpNow}
-                className="tap mx-auto mt-8 flex w-full max-w-md items-center gap-3 rounded-2xl border border-accent/45 bg-card/80 px-4 py-3 text-left shadow-sm transition-colors hover:border-accent/70 hover:bg-accent/10"
+                className="tap mx-auto mt-8 flex w-full max-w-md items-center gap-3 rounded-lg border border-border bg-card/80 px-4 py-3 text-left shadow-sm transition-colors hover:bg-hover"
               >
                 <LifeBuoy className="h-5 w-5 shrink-0 text-accent" />
                 <span className="min-w-0 flex-1">
@@ -632,7 +632,7 @@ export function QuickStartDialog({ children }: { children: ReactNode }) {
                 ))}
               </div>
               {canRemind ? (
-                <div className="mt-6 flex flex-wrap items-center gap-3 rounded-2xl border border-border/60 bg-card/70 px-4 py-3">
+                <div className="mt-6 flex flex-wrap items-center gap-3 rounded-lg border border-border/60 bg-card/70 px-4 py-3">
                   <Switch id="setup-remind" checked={remind} onCheckedChange={setRemind} />
                   <label htmlFor="setup-remind" className="text-sm font-semibold">
                     Remind me for {reminderKey === "night" ? "night prayers" : "morning prayers"} at
@@ -660,7 +660,7 @@ export function QuickStartDialog({ children }: { children: ReactNode }) {
         </div>
       </div>
 
-      <div className="relative z-[71] shrink-0 border-t border-primary/15 bg-background p-4 pb-[max(1rem,env(safe-area-inset-bottom))] sm:p-5">
+      <div className="relative z-[71] shrink-0 border-t border-border bg-background p-4 pb-[max(1rem,env(safe-area-inset-bottom))] sm:p-5">
         <div className="mx-auto flex max-w-5xl items-center gap-3">
           <div className="hidden min-w-0 flex-1 sm:block">
             <p className="truncate text-sm text-muted-foreground">
@@ -669,7 +669,7 @@ export function QuickStartDialog({ children }: { children: ReactNode }) {
           </div>
           <Button
             type="button"
-            className="h-14 flex-1 rounded-full text-base font-bold text-primary-foreground disabled:opacity-50 sm:max-w-sm"
+            className="h-14 flex-1 text-base font-bold text-primary-foreground disabled:opacity-50 sm:max-w-sm"
             onClick={next}
             disabled={step === "need" && selectedNeeds.length === 0}
           >

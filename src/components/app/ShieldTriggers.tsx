@@ -9,8 +9,8 @@ import { helpItems, rememberHelpChoice, targetPath } from "@/lib/shieldTriggers"
 const ON_TODAY = ["angry", "anxious", "tempted", "tired", "proud"];
 
 const chip =
-  "inline-flex min-h-11 items-center gap-2 rounded-full border border-border/60 bg-background/60 px-4 text-sm font-semibold " +
-  "hover:border-accent/50 hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring";
+  "inline-flex min-h-11 items-center gap-2 rounded-lg border border-border/60 bg-background/60 px-4 text-sm font-semibold " +
+  "hover:bg-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring";
 
 export function ShieldTriggers() {
   const navigate = useNavigate();

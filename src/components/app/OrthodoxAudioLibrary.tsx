@@ -123,10 +123,10 @@ export function OrthodoxAudioLibrary() {
               </p>
             </div>
             <div className="flex flex-wrap gap-2">
-            <Button type="button" className="h-12 rounded-full px-6 font-bold text-primary-foreground transition-transform duration-200 active:scale-[0.985]" onClick={openSanctuary}>
+            <Button type="button" className="h-12 px-6 font-bold text-primary-foreground transition-transform duration-200 active:scale-[0.985]" onClick={openSanctuary}>
               <PlayCircle className="mr-2 h-5 w-5" /> Enter sanctuary
             </Button>
-            <Button type="button" variant="outline" className="h-12 rounded-full px-6 font-bold" onClick={openRadio}>
+            <Button type="button" variant="outline" className="h-12 px-6 font-bold" onClick={openRadio}>
               <Radio className="mr-2 h-5 w-5" /> Live chant radio
             </Button>
             </div>
@@ -136,10 +136,10 @@ export function OrthodoxAudioLibrary() {
 
       <div className="grid gap-4 md:grid-cols-2">
         {shelves.map((shelf) => (
-          <Card key={shelf.title} className="py-5 hover:border-primary/25">
+          <Card key={shelf.title} className="py-5 hover:border-input">
 
             <div className="flex items-start gap-3">
-              <span className="grid h-10 w-10 shrink-0 place-items-center rounded-2xl bg-primary/10 text-primary shadow-inner">
+              <span aria-hidden className="mt-0.5 shrink-0 text-muted-foreground">
                 {shelf.icon}
               </span>
 
@@ -153,7 +153,7 @@ export function OrthodoxAudioLibrary() {
 
             <div className="grid gap-2">
               {shelf.links.map((link) => (
-                <Button key={link.href} asChild variant="outline" className="btn-wrap h-auto min-h-14 justify-between rounded-2xl border-border/60 bg-background/50 py-3 hover:bg-background/70">
+                <Button key={link.href} asChild variant="outline" className="btn-wrap h-auto min-h-14 justify-between border-border/60 bg-background/50 py-3 hover:bg-background/70">
                   <a href={link.href} target="_blank" rel="noopener noreferrer">
                     <span className="min-w-0 text-left">
                       <span className="block font-semibold">{link.label}</span>
@@ -179,7 +179,7 @@ export function OrthodoxAudioLibrary() {
         <Separator className="my-4" />
         <div className="grid gap-3 sm:grid-cols-2">
           {listeningRules.map((rule) => (
-            <div key={rule} className="rounded-2xl border border-border/60 bg-muted/20 p-4 text-sm leading-relaxed">
+            <div key={rule} className="rounded-lg border border-border/60 bg-muted/20 p-4 text-sm leading-relaxed">
               {rule}
             </div>
           ))}

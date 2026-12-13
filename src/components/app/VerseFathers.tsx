@@ -19,14 +19,14 @@ export function VerseFathers({ book, chapter, verse }: { book?: string; chapter?
         aria-expanded={open}
         aria-controls={panelId}
         onClick={() => setOpen((value) => !value)}
-        className="ml-1 inline-flex min-h-11 items-center gap-1 rounded-full px-2 align-middle font-sans text-xs font-semibold text-accent hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+        className="ml-1 inline-flex min-h-11 items-center gap-1 rounded-lg px-2 align-middle font-sans text-xs font-semibold text-primary underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring decoration-1 hover:decoration-2"
       >
         <ScrollText aria-hidden className="h-3.5 w-3.5" />
         Fathers ({quotes.length})
         <span className="sr-only"> on {book} {chapter}:{verse}</span>
       </button>
       {open ? (
-        <div id={panelId} className="my-2 grid gap-3 rounded-2xl border border-border/60 bg-muted/20 p-4">
+        <div id={panelId} className="my-2 grid gap-3 rounded-lg border border-border/60 bg-muted/20 p-4">
           {quotes.map((quote, index) => (
             <figure key={index}>
               <figcaption className="font-sans text-sm font-semibold">

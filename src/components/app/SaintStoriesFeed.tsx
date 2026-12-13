@@ -33,7 +33,7 @@ export function SaintStoriesFeed() {
       <p className="px-1 text-sm text-muted-foreground">One saint per screen, about a minute each. Swipe up for the next; the nearest feast comes first.</p>
       <ol
         aria-label="Saint stories"
-        className="grid h-[calc(100dvh-15rem)] min-h-[26rem] snap-y snap-mandatory auto-rows-[100%] gap-3 overflow-y-auto overscroll-contain rounded-3xl"
+        className="grid h-[calc(100dvh-15rem)] min-h-[26rem] snap-y snap-mandatory auto-rows-[100%] gap-3 overflow-y-auto overscroll-contain rounded-lg"
       >
         {stories.map((story, index) => {
           const playing = reading.title === story.title;
@@ -42,7 +42,7 @@ export function SaintStoriesFeed() {
             <li key={story.saint} className="snap-start">
               <article
                 aria-label={`${story.saint}: ${story.title}`}
-                className="relative flex h-full flex-col overflow-hidden rounded-3xl border border-accent/25 bg-gradient-to-b from-primary/15 via-card to-card p-5 sm:p-7"
+                className="relative flex h-full flex-col overflow-hidden rounded-lg border border-border bg-card p-5 sm:p-7"
               >
                 <h2 className="text-2xl font-semibold leading-tight tracking-tight sm:text-3xl">{story.title}</h2>
                 <p className="mt-1 text-sm text-muted-foreground">
@@ -58,7 +58,7 @@ export function SaintStoriesFeed() {
                   {canPlayItems([item]) ? (
                     <Button
                       type="button"
-                      className="rounded-full"
+                     
                       aria-pressed={playing}
                       onClick={() => (playing ? stopReadAloud() : startNarration(story.title, [item]))}
                     >

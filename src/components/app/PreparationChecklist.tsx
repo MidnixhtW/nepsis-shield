@@ -62,7 +62,7 @@ export function PreparationChecklist() {
         {ITEMS.map((i) => (
           <label
             key={i.id}
-            className="flex items-center justify-between gap-3 rounded-2xl border border-border/60 bg-muted/20 px-4 py-3"
+            className="flex items-center justify-between gap-3 rounded-lg border border-border/60 bg-muted/20 px-4 py-3"
           >
             <span className="text-sm font-medium">{i.label}</span>
             <Checkbox
@@ -79,7 +79,7 @@ export function PreparationChecklist() {
         <Button
           type="button"
           variant="outline"
-          className="rounded-2xl border-border/60"
+          className="border-border/60"
           onClick={() => setProgress({})}
         >
           Reset this week
@@ -87,14 +87,14 @@ export function PreparationChecklist() {
         <Button
           type="button"
           variant="ghost"
-          className="rounded-2xl text-muted-foreground hover:text-foreground"
+          className="text-muted-foreground hover:text-foreground"
           onClick={() => removeStoredItem(storageKey(weekKey))}
         >
           Clear saved data
         </Button>
       </div>
 
-      <div className="mt-4 rounded-2xl border border-border/60 bg-muted/20 p-4">
+      <div className="mt-4 rounded-lg border border-border/60 bg-muted/20 p-4">
         <div className="flex items-start justify-between gap-3">
           <div>
             <p className="text-sm font-semibold">Helpful texts</p>
@@ -105,7 +105,7 @@ export function PreparationChecklist() {
           <ShieldAlert className="h-5 w-5 text-muted-foreground" />
         </div>
         <div className="mt-3 grid gap-2 sm:grid-cols-2">
-          <Button asChild variant="outline" className="rounded-2xl border-border/60">
+          <Button asChild variant="outline" className="border-border/60">
             <a
               href="https://www.oca.org/orthodoxy/prayers/prayers-before-holy-communion"
               target="_blank"
@@ -114,7 +114,7 @@ export function PreparationChecklist() {
               Prayers before Communion <ExternalLink className="ml-2 h-4 w-4" />
             </a>
           </Button>
-          <Button asChild variant="outline" className="rounded-2xl border-border/60">
+          <Button asChild variant="outline" className="border-border/60">
             <a
               href="https://www.oca.org/orthodoxy/prayers/prayers-after-holy-communion"
               target="_blank"

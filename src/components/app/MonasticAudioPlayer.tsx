@@ -101,11 +101,11 @@ export function MonasticAudioPlayer() {
   if (!open) {
     return createPortal(
       <div className="fixed inset-x-3 bottom-[calc(6rem+env(safe-area-inset-bottom))] z-[45] mx-auto max-w-xl">
-        <div className="candlelight-card flex w-full items-center gap-2 rounded-full border py-2 pl-2 pr-2">
+        <div className="flex w-full items-center gap-2 rounded-lg border border-border bg-card py-2 pl-2 pr-2">
           <button
             type="button"
             onClick={togglePlay}
-            className="grid h-11 w-11 shrink-0 place-items-center rounded-full border border-primary/25 bg-primary/10 text-primary"
+            className="grid h-11 w-11 shrink-0 place-items-center rounded-lg border border-input text-foreground hover:bg-hover"
           >
             {isPlaying ? <Pause className="h-4 w-4" /> : <Play className="h-4 w-4" />}
             <span className="sr-only">{isPlaying ? "Pause" : "Play"}</span>
@@ -132,16 +132,15 @@ export function MonasticAudioPlayer() {
 
   return createPortal(
     <div role="dialog" aria-modal="true" aria-label="Vigil Sanctuary" className="fixed inset-0 z-[90] overflow-y-auto bg-background text-foreground">
-      <div className="pointer-events-none fixed inset-0 bg-[radial-gradient(circle_at_center,rgba(217,119,6,0.18)_0%,transparent_52%),radial-gradient(circle_at_70%_20%,rgba(245,158,11,0.10)_0%,transparent_30%),linear-gradient(135deg,rgba(4,8,18,1),rgba(12,10,9,1)_55%,rgba(25,18,8,1))]" />
 
       <div className="relative mx-auto flex min-h-dvh max-w-3xl flex-col px-5 py-5 sm:px-8 sm:py-8">
         <div className="flex items-center justify-between gap-3">
-          <Button type="button" variant="ghost" size="icon" className="h-11 w-11 rounded-full" onClick={() => setOpen(false)}>
+          <Button type="button" variant="ghost" size="icon" className="h-11 w-11" onClick={() => setOpen(false)}>
             <ChevronDown className="h-5 w-5" />
             <span className="sr-only">Minimize player</span>
           </Button>
           <p className="text-sm font-bold text-primary">Vigil Sanctuary</p>
-          <Button type="button" variant="ghost" size="icon" className="h-11 w-11 rounded-full" onClick={stopTrack}>
+          <Button type="button" variant="ghost" size="icon" className="h-11 w-11" onClick={stopTrack}>
             <X className="h-5 w-5" />
             <span className="sr-only">Stop and close</span>
           </Button>
@@ -149,11 +148,9 @@ export function MonasticAudioPlayer() {
 
         <div className="flex flex-1 flex-col items-center gap-6 py-6 sm:gap-8">
           <div className="relative mt-2">
-            <div className="absolute -inset-8 rounded-full bg-accent/20 blur-3xl" />
-            <div className={cn("absolute -inset-3 rounded-full border border-primary/20 shadow-[0_0_80px_hsl(42_92%_58%/0.22)]", isPlaying && !connecting && "motion-safe:animate-pulse")} />
-            <div className="relative grid h-[min(12rem,52vw)] w-[min(12rem,52vw)] place-items-center rounded-full border border-primary/35 bg-[radial-gradient(circle_at_50%_35%,hsl(42_92%_58%/0.18),transparent_48%),linear-gradient(135deg,hsl(var(--card)),hsl(var(--background)))]">
-              <div className="grid h-[62%] w-[62%] place-items-center rounded-full border border-primary/25 bg-background/70 text-primary shadow-inner">
-                {live ? <Radio className="h-12 w-12" /> : <BrandMark detail="simple" className="h-14 w-14" />}
+            <div className="relative grid h-[min(12rem,52vw)] w-[min(12rem,52vw)] place-items-center">
+              <div className="grid h-full w-full place-items-center text-foreground">
+                {live ? <Radio className="h-12 w-12" /> : <BrandMark detail="full" className="h-32 w-32" />}
               </div>
             </div>
           </div>
@@ -162,7 +159,7 @@ export function MonasticAudioPlayer() {
             <h1 className="mx-auto max-w-xl text-3xl font-semibold tracking-tight sm:text-4xl">{currentTrack.title}</h1>
             <p className="mt-2 text-base text-muted-foreground">{currentTrack.subtitle}</p>
             {live ? (
-              <p className="mt-2 inline-flex items-center gap-2 rounded-full border border-primary/40 px-3 py-1 text-sm font-bold text-primary">
+              <p className="mt-2 inline-flex items-center gap-2 rounded-lg border border-border px-3 py-1 text-sm font-bold text-primary">
                 <span aria-hidden className={cn("h-2 w-2 rounded-full bg-primary", isPlaying && !connecting && "motion-safe:animate-pulse")} /> Live
               </p>
             ) : null}
@@ -173,7 +170,7 @@ export function MonasticAudioPlayer() {
             ) : null}
           </section>
 
-          <section className="candlelight-card w-full rounded-[2rem] border p-5 sm:p-6">
+          <section className="w-full rounded-lg border border-border bg-card p-5 sm:p-6">
             {live ? null : (
               <div className="space-y-2">
                 <p className="text-sm font-semibold text-foreground">
@@ -199,17 +196,17 @@ export function MonasticAudioPlayer() {
 
             <div className="mt-5 flex items-center justify-center gap-6">
               {live ? null : (
-                <Button type="button" variant="ghost" size="icon" className="h-12 w-12 rounded-full" disabled={segmentIndex === 0} onClick={() => skipSegment(-1)}>
+                <Button type="button" variant="ghost" size="icon" className="h-12 w-12" disabled={segmentIndex === 0} onClick={() => skipSegment(-1)}>
                   <SkipBack className="h-5 w-5" />
                   <span className="sr-only">Previous part</span>
                 </Button>
               )}
-              <Button type="button" className="h-20 w-20 rounded-full text-primary-foreground" onClick={togglePlay}>
+              <Button type="button" className="h-20 w-20 text-primary-foreground" onClick={togglePlay}>
                 {isPlaying ? <Pause className="h-9 w-9" /> : <Play className="ml-1 h-9 w-9" />}
                 <span className="sr-only">{isPlaying ? "Pause" : failed ? "Try again" : "Play"}</span>
               </Button>
               {live ? null : (
-                <Button type="button" variant="ghost" size="icon" className="h-12 w-12 rounded-full" disabled={segmentIndex >= segments.length - 1} onClick={() => skipSegment(1)}>
+                <Button type="button" variant="ghost" size="icon" className="h-12 w-12" disabled={segmentIndex >= segments.length - 1} onClick={() => skipSegment(1)}>
                   <SkipForward className="h-5 w-5" />
                   <span className="sr-only">Next part</span>
                 </Button>
@@ -228,7 +225,7 @@ export function MonasticAudioPlayer() {
             </div>
 
             {showMixer ? (
-              <div className="mt-5 rounded-3xl bg-background/45 p-4">
+              <div className="mt-5 rounded-lg bg-background/45 p-4">
                 <p className="text-sm text-muted-foreground">A quiet sound under the prayer, made on your phone.</p>
                 <div className="mt-3 grid gap-2 sm:grid-cols-3">
                   {ambientTracks.map((option) => {
@@ -239,8 +236,8 @@ export function MonasticAudioPlayer() {
                         type="button"
                         aria-pressed={active}
                         className={cn(
-                          "min-h-11 rounded-2xl border px-3 py-2 text-sm font-semibold transition-colors",
-                          active ? "border-primary/50 bg-primary/15 text-primary" : "border-primary/15 text-muted-foreground hover:border-primary/35 hover:text-primary",
+                          "min-h-11 rounded-lg border px-3 py-2 text-sm font-semibold transition-colors",
+                          active ? "border-primary/50 text-primary" : "border-border text-muted-foreground hover:border-input hover:text-primary",
                         )}
                         onClick={() => setAmbientTrack(active ? null : option)}
                       >
@@ -267,7 +264,7 @@ export function MonasticAudioPlayer() {
             ) : null}
 
             {!live && showText && segment ? (
-              <div className="mt-5 rounded-3xl bg-background/45 p-5 text-left">
+              <div className="mt-5 rounded-lg bg-background/45 p-5 text-left">
                 <p className="text-sm font-semibold text-primary">{segment.title}</p>
                 <div className="scripture-text mt-3 max-h-72 space-y-3 overflow-y-auto text-lg leading-relaxed text-foreground/90">
                   {segment.lines.map((line, index) => (
@@ -280,7 +277,7 @@ export function MonasticAudioPlayer() {
 
           <section aria-labelledby="sanctuary-choices" className="w-full">
             <h2 id="sanctuary-choices" className="px-1 text-sm font-semibold text-muted-foreground">Listen to</h2>
-            <ul className="mt-2 grid overflow-hidden rounded-2xl border border-border/60 bg-card/70">
+            <ul className="mt-2 grid overflow-hidden rounded-lg border border-border/60 bg-card/70">
               {tracks.map((track) => {
                 const active = track.id === currentTrack.id;
                 return (
@@ -289,7 +286,7 @@ export function MonasticAudioPlayer() {
                       type="button"
                       aria-current={active ? "true" : undefined}
                       onClick={() => (active ? togglePlay() : playTrack(track))}
-                      className={cn("flex min-h-14 w-full items-center gap-3 px-4 py-2 text-left hover:bg-accent/5", active && "bg-primary/10")}
+                      className={cn("flex min-h-14 w-full items-center gap-3 px-4 py-2 text-left hover:bg-hover", active && "")}
                     >
                       {track.kind === "radio" ? <Radio aria-hidden className="h-5 w-5 shrink-0 text-accent" /> : <BrandMark detail="seal" className="h-5 w-5 shrink-0 text-accent" />}
                       <span className="min-w-0 flex-1">
@@ -320,8 +317,8 @@ function ToolButton({ active, icon, label, onClick }: { active: boolean; icon: R
       aria-pressed={active}
       onClick={onClick}
       className={cn(
-        "flex min-h-12 items-center justify-center gap-2 rounded-2xl border px-2 text-sm font-semibold transition-colors",
-        active ? "border-primary/50 bg-primary/15 text-primary" : "border-primary/15 bg-background/35 text-muted-foreground hover:border-primary/35 hover:text-primary",
+        "flex min-h-12 items-center justify-center gap-2 rounded-lg border px-2 text-sm font-semibold transition-colors",
+        active ? "border-primary/50 text-primary" : "border-border bg-background/35 text-muted-foreground hover:border-input hover:text-primary",
       )}
     >
       {icon}

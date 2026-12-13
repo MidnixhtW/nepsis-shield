@@ -82,11 +82,11 @@ function WesternOffice({ steps, intro, endTitle, endLine, label }: OfficeProps) 
         <p className="min-w-0 flex-1 text-sm leading-relaxed text-muted-foreground">{intro}</p>
         {canPlayItems(narration) ? (
           reading.title === label ? (
-            <Button type="button" variant="outline" size="sm" className="rounded-full" onClick={stopReadAloud}>
+            <Button type="button" variant="outline" size="sm" onClick={stopReadAloud}>
               <Square aria-hidden className="mr-1.5 h-4 w-4" /> Stop
             </Button>
           ) : (
-            <Button type="button" variant="outline" size="sm" className="rounded-full" onClick={() => startNarration(label, narration)}>
+            <Button type="button" variant="outline" size="sm" onClick={() => startNarration(label, narration)}>
               <Volume2 aria-hidden className="mr-1.5 h-4 w-4" /> Read it to me
             </Button>
           )
@@ -102,7 +102,7 @@ function WesternOffice({ steps, intro, endTitle, endLine, label }: OfficeProps) 
             <p className="scripture-text mx-auto mt-4 max-w-md text-lg leading-relaxed">
               {endLine}
             </p>
-            <Button type="button" variant="outline" className="mt-6 rounded-2xl" onClick={() => go(0)}>
+            <Button type="button" variant="outline" className="mt-6" onClick={() => go(0)}>
               <RotateCcw aria-hidden className="mr-2 h-4 w-4" /> Begin again
             </Button>
           </div>
@@ -119,10 +119,10 @@ function WesternOffice({ steps, intro, endTitle, endLine, label }: OfficeProps) 
         )}
         {!done ? (
           <div className="mt-6 flex items-center justify-between gap-3">
-            <Button type="button" variant="outline" className="h-12 rounded-2xl px-5" disabled={step === 0} onClick={() => go(step - 1)}>
+            <Button type="button" variant="outline" className="h-12 px-5" disabled={step === 0} onClick={() => go(step - 1)}>
               <ChevronLeft aria-hidden className="mr-1 h-4 w-4" /> Back
             </Button>
-            <Button type="button" className="h-12 flex-1 rounded-2xl sm:flex-none sm:px-10" onClick={() => go(step + 1)}>
+            <Button type="button" className="h-12 flex-1 sm:flex-none sm:px-10" onClick={() => go(step + 1)}>
               {step === steps.length - 1 ? "Finish" : "Next"} <ChevronRight aria-hidden className="ml-1 h-4 w-4" />
             </Button>
           </div>

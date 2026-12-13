@@ -147,11 +147,11 @@ function RosaryCounter() {
         </div>
         {canPlayItems(narration) ? (
           reading.title === title ? (
-            <Button type="button" variant="outline" size="sm" className="rounded-full" onClick={stopReadAloud}>
+            <Button type="button" variant="outline" size="sm" onClick={stopReadAloud}>
               <Square className="mr-1.5 h-4 w-4" /> Stop
             </Button>
           ) : (
-            <Button type="button" variant="outline" size="sm" className="rounded-full" onClick={readAll}>
+            <Button type="button" variant="outline" size="sm" onClick={readAll}>
               <Volume2 className="mr-1.5 h-4 w-4" /> Read it to me
             </Button>
           )
@@ -169,7 +169,7 @@ function RosaryCounter() {
           <ToggleGroupItem
             key={id}
             value={id}
-            className="rounded-2xl border border-border/60 px-3 text-xs font-semibold data-[state=on]:border-primary/30 data-[state=on]:bg-primary/10"
+            className="rounded-lg border border-border/60 px-3 text-xs font-semibold data-[state=on]:border-foreground data-[state=on]:bg-hover"
           >
             {mysterySets[id].label.replace(" Mysteries", "")}
           </ToggleGroupItem>
@@ -189,7 +189,7 @@ function RosaryCounter() {
             <ToggleGroupItem
               key={item.id}
               value={item.id}
-              className="h-8 rounded-full border border-border/60 px-3 text-xs data-[state=on]:border-primary/30 data-[state=on]:bg-primary/10"
+              className="h-8 rounded-lg border border-border/60 px-3 text-xs data-[state=on]:border-foreground data-[state=on]:bg-hover"
             >
               {item.label}
             </ToggleGroupItem>
@@ -205,7 +205,7 @@ function RosaryCounter() {
         <div className="mt-5 grid gap-3 text-center">
           <p className="text-lg font-semibold">Amen.</p>
           <p className="text-sm text-muted-foreground">You have prayed the {mysterySets[setId].label}.</p>
-          <Button type="button" variant="outline" className="mx-auto rounded-full" onClick={() => restart()}>
+          <Button type="button" variant="outline" className="mx-auto" onClick={() => restart()}>
             <RotateCcw className="mr-2 h-4 w-4" /> Pray again
           </Button>
         </div>
@@ -216,18 +216,18 @@ function RosaryCounter() {
             {step.note ? <p className="mt-1 text-sm italic text-muted-foreground">{step.note}</p> : null}
           </div>
 
-          <p className="whitespace-pre-line rounded-2xl border border-border/60 bg-background/50 p-4 text-[15px] leading-relaxed">{step.text}</p>
+          <p className="whitespace-pre-line rounded-lg border border-border/60 bg-background/50 p-4 text-[15px] leading-relaxed">{step.text}</p>
 
           <div className="flex gap-2">
-            <Button type="button" variant="outline" className="rounded-2xl" onClick={back} disabled={stepIndex === 0 && bead === 0} aria-label="Previous bead">
+            <Button type="button" variant="outline" onClick={back} disabled={stepIndex === 0 && bead === 0} aria-label="Previous bead">
               <ChevronLeft className="h-4 w-4" />
             </Button>
-            <Button type="button" className="tap h-12 flex-1 rounded-2xl text-base" onClick={advance}>
+            <Button type="button" className="tap h-12 flex-1 text-base" onClick={advance}>
               {step.repeat > 1 ? `Next bead (${bead + 1} of ${step.repeat})` : "Next"}
             </Button>
           </div>
 
-          <div className="rounded-2xl border border-border/60 bg-background/45 p-4">
+          <div className="rounded-lg border border-border/60 bg-background/45 p-4">
             <div className="flex items-start gap-3">
               <Moon className="mt-0.5 h-5 w-5 shrink-0 text-muted-foreground" />
               <div className="min-w-0">
@@ -238,7 +238,7 @@ function RosaryCounter() {
                 </p>
               </div>
             </div>
-            <Button type="button" variant="outline" className="mt-3 h-11 w-full rounded-2xl" onClick={() => setDark(true)}>
+            <Button type="button" variant="outline" className="mt-3 h-11 w-full" onClick={() => setDark(true)}>
               <Moon className="mr-2 h-4 w-4" /> Begin in the dark
             </Button>
           </div>
@@ -285,7 +285,7 @@ function AngelusCard() {
             type="button"
             variant="outline"
             size="sm"
-            className="rounded-full"
+           
             onClick={() => (reading.title === name ? stopReadAloud() : startNarration(name, parts))}
           >
             {reading.title === name ? <Square className="mr-1.5 h-4 w-4" /> : <Volume2 className="mr-1.5 h-4 w-4" />}

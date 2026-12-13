@@ -118,7 +118,7 @@ export function PersonalizedPath() {
                 <button
                   key={need.id}
                   type="button"
-                  className={active ? "rounded-3xl border border-primary/40 bg-primary/10 p-4 text-left shadow-sm" : "rounded-3xl border border-border/60 bg-background/50 p-4 text-left hover:border-primary/30"}
+                  className={active ? "rounded-lg border border-border p-4 text-left shadow-sm" : "rounded-lg border border-border/60 bg-background/50 p-4 text-left hover:border-input"}
                   onClick={() => update({ need: need.id })}
                 >
                   <span className="flex items-center gap-2 text-sm font-semibold">
@@ -135,7 +135,7 @@ export function PersonalizedPath() {
           <p className="text-sm font-semibold">How much time do you realistically have?</p>
           <ToggleGroup type="single" value={prefs.time} onValueChange={(v) => v && update({ time: v as TimeChoice })} className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-4">
             {timeChoices.map((choice) => (
-              <ToggleGroupItem key={choice.id} value={choice.id} className="rounded-2xl border border-border/60 data-[state=on]:bg-primary data-[state=on]:text-primary-foreground">
+              <ToggleGroupItem key={choice.id} value={choice.id} className="rounded-lg border border-border/60 data-[state=on]:bg-primary data-[state=on]:text-primary-foreground">
                 {choice.label}
               </ToggleGroupItem>
             ))}
@@ -152,7 +152,7 @@ export function PersonalizedPath() {
             {recommendations.map((item, index) => {
               const Icon = item.icon;
               return (
-                <Button key={item.to} asChild variant={index === 0 ? "default" : "outline"} className="h-auto justify-start rounded-2xl px-4 py-3 text-left">
+                <Button key={item.to} asChild variant={index === 0 ? "default" : "outline"} className="h-auto justify-start px-4 py-3 text-left">
                   <Link to={item.to}>
                     <Icon className="mr-3 h-4 w-4 shrink-0" />
                     <span className="min-w-0 flex-1">
@@ -165,7 +165,7 @@ export function PersonalizedPath() {
             })}
           </div>
 
-          <Button type="button" variant="secondary" className="mt-4 w-full rounded-2xl" onClick={save}>
+          <Button type="button" variant="secondary" className="mt-4 w-full" onClick={save}>
             Save this path
           </Button>
         </Card>

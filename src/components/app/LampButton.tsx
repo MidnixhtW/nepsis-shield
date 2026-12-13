@@ -17,7 +17,7 @@ export function LampButton({ id, name, lit, className }: { id: string; name: str
       }}
       className={cn(
         "grid h-11 w-11 shrink-0 place-items-center rounded-full transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
-        lit ? "" : "text-muted-foreground hover:bg-accent/10 hover:text-foreground",
+        lit ? "" : "text-muted-foreground hover:bg-hover hover:text-foreground",
         className,
       )}
     >

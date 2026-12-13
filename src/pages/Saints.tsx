@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { format } from "date-fns";
-import { Copy, ExternalLink, Search } from "lucide-react";
+import { Copy, ExternalLink } from "lucide-react";
 import { useDailyCalendar } from "@/hooks/useDailyCalendar";
 import { DailyContentStatus } from "@/components/app/DailyContentStatus";
 import { Button } from "@/components/ui/button";
@@ -73,9 +73,6 @@ export default function Saints() {
 
         <Card className="py-4 sm:py-5">
           <div className="flex items-start gap-3">
-            <div className="hidden h-10 w-10 shrink-0 place-items-center rounded-xl bg-primary/10 text-primary sm:grid">
-              <Search className="h-5 w-5" />
-            </div>
             <div className="min-w-0 flex-1">
               <h2 className="text-lg font-semibold tracking-tight">Search saints, patrons, and prayers</h2>
               <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
@@ -90,7 +87,7 @@ export default function Saints() {
                   className="h-11 rounded-xl bg-background/70"
                 />
                 {saintSearch ? (
-                  <Button asChild className="rounded-xl">
+                  <Button asChild>
                     <a href={ocaSaintSearchUrl(ocaSearchQuery)} target="_blank" rel="noopener noreferrer"><span className="sr-only"> (opens in a new tab) </span>
                       Search OCA lives <ExternalLink className="ml-2 h-4 w-4" />
                     </a>
@@ -128,7 +125,7 @@ export default function Saints() {
                     key={`${item.source}:${item.dateKey ?? "patron"}:${item.name}`}
                     asChild
                     variant="outline"
-                    className="btn-wrap h-auto min-h-12 justify-between rounded-xl border-border/60 bg-background/45 py-3"
+                    className="btn-wrap h-auto min-h-12 justify-between border-border/60 bg-background/45 py-3"
                   >
                     <a href={ocaSaintSearchUrl(item.name)} target="_blank" rel="noopener noreferrer"><span className="sr-only"> (opens in a new tab) </span>
                       <span className="min-w-0 text-left">
@@ -160,7 +157,7 @@ export default function Saints() {
               <h2 className="text-lg font-semibold tracking-tight">Patron saints and prayers</h2>
               <p className="mt-1 max-w-2xl text-sm leading-relaxed text-muted-foreground">
                 Compact guidance for common needs. Open a card to read and copy the prayer, or see{" "}
-                <Link to="/saint-prayers" className="inline-flex min-h-11 items-center font-semibold text-accent underline-offset-2 hover:underline">
+                <Link to="/saint-prayers" className="inline-flex min-h-11 items-center font-semibold text-primary underline-offset-2 underline decoration-1 hover:decoration-2">
                   every saint&rsquo;s prayer on its own page
                 </Link>
                 .
@@ -197,10 +194,10 @@ export default function Saints() {
                   <div className="mt-3 border-t border-border/50 pt-3">
                     <p className="text-sm leading-relaxed text-foreground/90">{item.prayer}</p>
                     <div className="mt-3 flex flex-wrap gap-2">
-                      <Button type="button" variant="outline" size="sm" className="rounded-xl border-border/60" onClick={() => void copyPrayer(item.need, item.prayer)}>
+                      <Button type="button" variant="outline" size="sm" className="border-border/60" onClick={() => void copyPrayer(item.need, item.prayer)}>
                         <Copy className="mr-2 h-4 w-4" /> Copy prayer
                       </Button>
-                      <Button asChild variant="ghost" size="sm" className="rounded-xl">
+                      <Button asChild variant="ghost" size="sm">
                         <a href={ocaSaintSearchUrl(item.search)} target="_blank" rel="noopener noreferrer"><span className="sr-only"> (opens in a new tab) </span>
                           Read life <ExternalLink className="ml-2 h-4 w-4" />
                         </a>
@@ -214,7 +211,7 @@ export default function Saints() {
 
           {hiddenPatronCount ? (
             <div className="mt-4 flex justify-center">
-              <Button type="button" variant="outline" className="rounded-xl border-border/60" onClick={() => setShowAllPatrons(true)}>
+              <Button type="button" variant="outline" className="border-border/60" onClick={() => setShowAllPatrons(true)}>
                 Show {hiddenPatronCount} more saints
               </Button>
             </div>
@@ -252,7 +249,7 @@ export default function Saints() {
                     key={s}
                     asChild
                     variant="ghost"
-                    className="btn-wrap h-auto min-h-11 justify-between rounded-xl px-3 py-2"
+                    className="btn-wrap h-auto min-h-11 justify-between px-3 py-2"
                   >
                     <a href={ocaSaintSearchUrl(s)} target="_blank" rel="noopener noreferrer"><span className="sr-only"> (opens in a new tab) </span>
                       <span className="font-medium">{s}</span>

@@ -81,7 +81,7 @@ function ListGroup({ group }: { group: LauncherGroup }) {
           <li key={to} className="border-b border-border/80">
             <Link
               to={to}
-              className="flex min-h-14 items-center gap-3 px-1 py-3 transition-colors hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
+              className="flex min-h-14 items-center gap-3 px-1 py-3 transition-colors hover:bg-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
             >
               <span className="min-w-0 flex-1 font-display text-lg leading-tight">{label}</span>
               {duration ? <span className="meta-label shrink-0 text-muted-foreground">{duration}</span> : null}
@@ -138,7 +138,7 @@ export function continueTile(groups: LauncherGroup[], recent: { to: string }[]):
 export function SectionBackBar({ backTo, backLabel, title, favoriteTo }: { backTo: string; backLabel: string; title: string; favoriteTo?: string }) {
   return (
     <div className="flex min-w-0 items-center gap-2">
-      <Button asChild variant="ghost" size="sm" className="shrink-0 rounded-full px-2.5">
+      <Button asChild variant="ghost" size="sm" className="shrink-0 px-2.5">
         <Link to={backTo}>
           <ArrowLeft className="mr-1.5 h-4 w-4" /> {backLabel}
         </Link>

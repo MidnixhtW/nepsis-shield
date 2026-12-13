@@ -155,7 +155,7 @@ export default function Settings() {
               Default role
             </Label>
             <Select value={responderMode} onValueChange={saveResponderMode}>
-              <SelectTrigger id="responder-mode" aria-describedby="role-help" className="h-11 rounded-2xl bg-background/70">
+              <SelectTrigger id="responder-mode" aria-describedby="role-help" className="h-11 rounded-lg bg-background/70">
                 <SelectValue placeholder="Choose role" />
               </SelectTrigger>
               <SelectContent>
@@ -192,7 +192,7 @@ export default function Settings() {
           <div className="grid gap-2">
             <Label htmlFor="calendar-mode" className="text-sm font-medium text-foreground">Mode</Label>
             <Select value={settings.calendarMode} onValueChange={saveCalendarMode}>
-              <SelectTrigger id="calendar-mode" aria-describedby="calendar-mode-help" className="h-11 rounded-2xl">
+              <SelectTrigger id="calendar-mode" aria-describedby="calendar-mode-help" className="h-11 rounded-lg">
                 <SelectValue placeholder="Choose calendar" />
               </SelectTrigger>
               <SelectContent>
@@ -205,7 +205,7 @@ export default function Settings() {
           {/* Western Rite Orthodox is a choice in "How you pray". A Melkite or Byzantine Catholic who also keeps Latin
               devotions turns them on here, without leaving the Byzantine rhythm. */}
           {isEasternCatholic(getTradition(settings)) ? (
-            <div className="mt-3 flex items-center justify-between gap-3 rounded-2xl border border-border/60 bg-muted/20 px-4 py-3">
+            <div className="mt-3 flex items-center justify-between gap-3 rounded-lg border border-border/60 bg-muted/20 px-4 py-3">
               <div>
                 <Label htmlFor="western-rite" className="text-sm font-medium">Western devotions too</Label>
                 <p className="text-sm text-muted-foreground">Adds the Rosary, the Way of the Cross, Novenas and the Angelus to Pray.</p>
@@ -230,21 +230,21 @@ export default function Settings() {
           <div className="grid gap-3">
             {/* The theme picker used to sit in every page header; it lives here and in the menu. */}
             <ThemeToggle variant="row" />
-            <div className="flex items-center justify-between gap-3 rounded-2xl border border-border/60 bg-muted/20 px-4 py-3">
+            <div className="flex items-center justify-between gap-3 rounded-lg border border-border/60 bg-muted/20 px-4 py-3">
               <div>
                 <Label htmlFor="large-text" className="text-sm font-medium">Larger text</Label>
                 <p className="text-sm text-muted-foreground">Increases the base reading size.</p>
               </div>
               <Switch id="large-text" checked={settings.accessibility.largeText} onCheckedChange={(checked) => updateSettings({ accessibility: { largeText: checked } })} />
             </div>
-            <div className="flex items-center justify-between gap-3 rounded-2xl border border-border/60 bg-muted/20 px-4 py-3">
+            <div className="flex items-center justify-between gap-3 rounded-lg border border-border/60 bg-muted/20 px-4 py-3">
               <div>
                 <Label htmlFor="high-contrast" className="text-sm font-medium">High contrast</Label>
                 <p className="text-sm text-muted-foreground">Strengthens text and border contrast.</p>
               </div>
               <Switch id="high-contrast" checked={settings.accessibility.highContrast} onCheckedChange={(checked) => updateSettings({ accessibility: { highContrast: checked } })} />
             </div>
-            <div className="flex items-center justify-between gap-3 rounded-2xl border border-border/60 bg-muted/20 px-4 py-3">
+            <div className="flex items-center justify-between gap-3 rounded-lg border border-border/60 bg-muted/20 px-4 py-3">
               <div>
                 <Label htmlFor="reduce-motion" className="text-sm font-medium">Reduce motion</Label>
                 <p className="text-sm text-muted-foreground">Minimizes animations and transitions.</p>
@@ -261,7 +261,7 @@ export default function Settings() {
             </div>
           </div>
           <Separator className="my-4" />
-          <div className="rounded-2xl border border-border/60 bg-muted/20 px-4 py-3">
+          <div className="rounded-lg border border-border/60 bg-muted/20 px-4 py-3">
             <div className="flex items-center justify-between gap-3">
               <div>
                 <Label htmlFor="show-grounding" className="text-sm font-medium">Show Ground Me Now on Today</Label>
@@ -274,12 +274,12 @@ export default function Settings() {
               />
             </div>
           </div>
-          <Button type="button" variant="outline" className="mt-3 rounded-2xl border-border/60" onClick={resetOnboarding}>
+          <Button type="button" variant="outline" className="mt-3 border-border/60" onClick={resetOnboarding}>
             <RotateCcw className="mr-2 h-4 w-4" /> Reset onboarding
           </Button>
         </Card>
 
-        <Accordion type="single" collapsible className="rounded-3xl border border-border/60 bg-card px-5 shadow-sm lg:col-span-2">
+        <Accordion type="single" collapsible className="rounded-lg border border-border/60 bg-card px-5 shadow-sm lg:col-span-2">
           <AccordionItem value="advanced" className="border-b-0">
             <AccordionTrigger className="text-base font-semibold tracking-tight">Advanced: offline, jurisdiction, language</AccordionTrigger>
             <AccordionContent>
@@ -295,7 +295,7 @@ export default function Settings() {
                   <MonitorSmartphone className="h-5 w-5 text-muted-foreground" />
                 </div>
                 <Separator className="my-4" />
-                <div className="rounded-2xl border border-border/60 bg-muted/20 px-4 py-3">
+                <div className="rounded-lg border border-border/60 bg-muted/20 px-4 py-3">
                   <div className="flex items-start gap-3">
                     <CheckCircle2 className={cn("mt-0.5 h-4 w-4", offlineReady ? "text-primary" : "text-muted-foreground")} />
                     <div>
@@ -305,7 +305,7 @@ export default function Settings() {
                       </p>
                     </div>
                   </div>
-                  <Button type="button" variant="outline" className="mt-3 rounded-2xl border-border/60" onClick={checkOffline}>
+                  <Button type="button" variant="outline" className="mt-3 border-border/60" onClick={checkOffline}>
                     Check again
                   </Button>
                 </div>
@@ -323,7 +323,7 @@ export default function Settings() {
                 <div className="grid gap-2">
                   <Label htmlFor="jurisdiction" className="text-sm font-medium text-foreground">Preferred</Label>
                   <Select value={settings.jurisdiction} onValueChange={saveJurisdiction}>
-                    <SelectTrigger id="jurisdiction" aria-describedby="jurisdiction-help" className="h-11 rounded-2xl">
+                    <SelectTrigger id="jurisdiction" aria-describedby="jurisdiction-help" className="h-11 rounded-lg">
                       <SelectValue placeholder="Choose jurisdiction" />
                     </SelectTrigger>
                     <SelectContent>
@@ -350,7 +350,7 @@ export default function Settings() {
                 <div className="grid gap-2">
                   <Label htmlFor="language" className="text-sm font-medium text-foreground">Preferred</Label>
                   <Select value={settings.language} onValueChange={saveLanguage}>
-                    <SelectTrigger id="language" aria-describedby="language-help" className="h-11 rounded-2xl">
+                    <SelectTrigger id="language" aria-describedby="language-help" className="h-11 rounded-lg">
                       <SelectValue placeholder="Choose language" />
                     </SelectTrigger>
                     <SelectContent>

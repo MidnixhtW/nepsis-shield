@@ -47,13 +47,13 @@ function PracticalToolLink({ item }: { item: QA }) {
   const tool = practicalToolFor(item);
 
   return (
-    <div className="rounded-2xl border border-primary/15 bg-primary/5 p-3">
+    <div className="rounded-lg border border-border p-3">
       <p className="text-xs font-semibold text-primary">Practice next</p>
       <div className="mt-2 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
         <p className="text-sm leading-relaxed text-muted-foreground">
           Connect this teaching to a concrete prayer or reading action inside the app.
         </p>
-        <Button asChild size="sm" className="shrink-0 rounded-2xl">
+        <Button asChild size="sm" className="shrink-0">
           <Link to={tool.to}>
             {tool.icon}
             <span className="ml-2">{tool.label}</span>
@@ -170,7 +170,7 @@ export function CatechesisQA() {
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder="Try: confession, icons, fasting, Bible…"
-                className="h-11 rounded-2xl pl-10"
+                className="h-11 rounded-lg pl-10"
               />
             </div>
           </div>
@@ -181,7 +181,7 @@ export function CatechesisQA() {
             </Label>
             <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
               <Select value={category} onValueChange={selectCategory}>
-                <SelectTrigger id="qa-category" className="h-11 rounded-2xl">
+                <SelectTrigger id="qa-category" className="h-11 rounded-lg">
                   <Filter className="mr-2 h-4 w-4 text-muted-foreground" />
                   <SelectValue placeholder="All" />
                 </SelectTrigger>
@@ -200,7 +200,7 @@ export function CatechesisQA() {
               <Button
                 type="button"
                 variant="outline"
-                className="h-11 rounded-2xl border-border/60"
+                className="h-11 border-border/60"
                 onClick={() => {
                   setQuery("");
                   setCategory("All");
@@ -216,7 +216,7 @@ export function CatechesisQA() {
           <p className="text-sm text-muted-foreground" aria-live="polite">
             Showing <span className="font-semibold text-foreground">{filtered.length}</span>.
           </p>
-          <Button asChild variant="outline" className="btn-wrap rounded-2xl border-border/60">
+          <Button asChild variant="outline" className="btn-wrap border-border/60">
             <a href="https://www.oca.org/questions" target="_blank" rel="noopener noreferrer">
               Full OCA Q&A index <ExternalLink className="ml-2 h-4 w-4" />
             </a>
@@ -233,7 +233,7 @@ export function CatechesisQA() {
             <Button
               type="button"
               variant="outline"
-              className="rounded-2xl border-border/60"
+              className="border-border/60"
               onClick={() => {
                 setQuery("");
                 setCategory("All");
@@ -267,7 +267,7 @@ export function CatechesisQA() {
                       value={`${c}:${idx}`}
                       className="border-none"
                     >
-                      <AccordionTrigger className="rounded-2xl border border-border/60 bg-muted/20 px-4 text-left hover:no-underline">
+                      <AccordionTrigger className="rounded-lg border border-border/60 bg-muted/20 px-4 text-left hover:no-underline">
                         <span className="pr-3">{item.q}</span>
                       </AccordionTrigger>
                       <AccordionContent className="pt-3">
@@ -282,7 +282,7 @@ export function CatechesisQA() {
                             <Button
                               asChild
                               variant="outline"
-                              className="btn-wrap rounded-2xl border-border/60"
+                              className="btn-wrap border-border/60"
 
                             >
                               <a href={item.sourceUrl} target="_blank" rel="noopener noreferrer">
@@ -320,7 +320,7 @@ export function CatechesisQA() {
                 value={`qa-${idx}`}
                 className="border-none"
               >
-                <AccordionTrigger className="rounded-2xl border border-border/60 bg-muted/20 px-4 text-left hover:no-underline">
+                <AccordionTrigger className="rounded-lg border border-border/60 bg-muted/20 px-4 text-left hover:no-underline">
                   <span className="pr-3">{item.q}</span>
                 </AccordionTrigger>
                 <AccordionContent className="pt-3">
@@ -336,7 +336,7 @@ export function CatechesisQA() {
                         asChild
                         variant="outline"
 
-                        className="btn-wrap rounded-2xl border-border/60"
+                        className="btn-wrap border-border/60"
                       >
                         <a href={item.sourceUrl} target="_blank" rel="noopener noreferrer">
                           {item.sourceLabel} <ExternalLink className="ml-2 h-4 w-4" />

@@ -103,13 +103,13 @@ export function DarkPrayerRope({
       onContextMenu={(event) => event.preventDefault()}
     >
       <div className="pointer-events-none flex h-full flex-col items-center justify-between py-[max(2rem,env(safe-area-inset-top))] text-center">
-        <p className="text-xs text-[#2a2a2a]">Tap anywhere. Hold to leave.</p>
-        <p aria-live="off" className="text-5xl font-light tabular-nums text-[#262626]">{showCount ? (shownLabel ?? count) : ""}</p>
-        <p className="text-sm text-[#2a2a2a]">{footer ?? `A pulse every ${every}`}</p>
+        <p className="text-xs text-neutral-800">Tap anywhere. Hold to leave.</p>
+        <p aria-live="off" className="text-5xl font-light tabular-nums text-neutral-800">{showCount ? (shownLabel ?? count) : ""}</p>
+        <p className="text-sm text-neutral-800">{footer ?? `A pulse every ${every}`}</p>
       </div>
       <button
         type="button"
-        className="absolute right-3 top-[max(0.75rem,env(safe-area-inset-top))] rounded-full px-3 py-2 text-xs text-[#2f2f2f]"
+        className="absolute right-3 top-[max(0.75rem,env(safe-area-inset-top))] rounded-lg px-3 py-2 text-xs text-neutral-800"
         onPointerDown={(event) => event.stopPropagation()}
         onPointerUp={(event) => {
           event.stopPropagation();

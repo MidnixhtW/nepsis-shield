@@ -111,7 +111,7 @@ function NextStep({ tab }: { tab: LearnTab }) {
             aria-current={view.tab === tab ? "page" : undefined}
             className={cn(
               "-mb-px inline-flex min-h-11 items-center border-b-2 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
-              view.tab === tab ? "border-accent text-foreground" : "border-transparent text-muted-foreground hover:text-foreground",
+              view.tab === tab ? "border-primary text-foreground" : "border-transparent text-muted-foreground hover:text-foreground",
             )}
           >
             {view.label}

@@ -267,7 +267,7 @@ export function ConfessionPrep() {
         {PROMPTS.map((p) => (
           <label
             key={p.id}
-            className="flex items-center justify-between gap-3 rounded-2xl border border-border/60 bg-muted/20 px-4 py-3"
+            className="flex items-center justify-between gap-3 rounded-lg border border-border/60 bg-muted/20 px-4 py-3"
           >
             <span className="text-sm">{p.label}</span>
             <Checkbox
@@ -288,7 +288,7 @@ export function ConfessionPrep() {
           value={note}
           onChange={(e) => setNote(e.target.value)}
           placeholder="Keep notes short and concrete (names/details aren't required)."
-          className="mt-2 min-h-28 rounded-2xl"
+          className="mt-2 min-h-28 rounded-lg"
           disabled={isSavedLocked}
         />
         <p className="mt-2 text-sm text-muted-foreground">
@@ -304,7 +304,7 @@ export function ConfessionPrep() {
         <Button
           type="button"
           variant="outline"
-          className="rounded-2xl border-border/60"
+          className="border-border/60"
           onClick={() => {
             setChecks({});
             setNote("");
@@ -316,7 +316,7 @@ export function ConfessionPrep() {
         <Button
           type="button"
           variant="ghost"
-          className="rounded-2xl text-muted-foreground hover:text-foreground"
+          className="text-muted-foreground hover:text-foreground"
           onClick={() => {
             cleanupStoredByPrefix("confess:", 0);
             setChecks({});
@@ -333,13 +333,13 @@ export function ConfessionPrep() {
 
       <Accordion type="single" collapsible className="mt-4 w-full">
         <AccordionItem value="privacy" className="border-none">
-          <AccordionTrigger className="rounded-2xl border border-border/60 bg-muted/20 px-4 text-left hover:no-underline">
+          <AccordionTrigger className="rounded-lg border border-border/60 bg-muted/20 px-4 text-left hover:no-underline">
             <span className="inline-flex items-center gap-2">
               <ShieldAlert className="h-4 w-4 text-primary" /> Privacy & saving
             </span>
           </AccordionTrigger>
           <AccordionContent className="pt-3">
-            <div className="grid gap-3 rounded-2xl border border-border/60 bg-background p-4">
+            <div className="grid gap-3 rounded-lg border border-border/60 bg-background p-4">
               <div className="flex items-center justify-between gap-3">
                 <div>
                   <p className="text-sm font-medium">Save on this device (encrypted)</p>
@@ -352,7 +352,7 @@ export function ConfessionPrep() {
               {saveEnabled ? (
                 <div className="grid gap-2">
                   {legacyPlaintextNote !== null && legacyPlaintextChecks !== null ? (
-                    <div className="rounded-2xl border border-destructive/30 bg-destructive/10 p-3 text-xs leading-relaxed text-destructive">
+                    <div className="rounded-lg border border-destructive/30 bg-destructive/10 p-3 text-xs leading-relaxed text-destructive">
                       Legacy plaintext confession prep was found. It will stay hidden until you enter a strong passphrase and encrypt it.
                     </div>
                   ) : null}
@@ -363,11 +363,11 @@ export function ConfessionPrep() {
                       value={pass}
                       onChange={(e) => setPass(e.target.value)}
                       placeholder="Enter a strong passphrase"
-                      className="h-11 rounded-2xl"
+                      className="h-11 rounded-lg"
                     />
                     <Button
                       type="button"
-                      className="h-11 rounded-2xl"
+                      className="h-11"
                       onClick={unlock}
                       disabled={!pass}
                     >
@@ -385,12 +385,12 @@ export function ConfessionPrep() {
         </AccordionItem>
 
         <AccordionItem value="links" className="mt-3 border-none">
-          <AccordionTrigger className="rounded-2xl border border-border/60 bg-muted/20 px-4 text-left hover:no-underline">
+          <AccordionTrigger className="rounded-lg border border-border/60 bg-muted/20 px-4 text-left hover:no-underline">
             Helpful OCA resources
           </AccordionTrigger>
           <AccordionContent className="pt-3">
             <div className="grid gap-2 sm:grid-cols-2">
-              <Button asChild variant="outline" className="btn-wrap rounded-2xl border-border/60">
+              <Button asChild variant="outline" className="btn-wrap border-border/60">
                 <a
                   href="https://www.oca.org/questions/sacramentconfession/confessing-in-the-presence-of-a-priest"
                   target="_blank"
@@ -399,7 +399,7 @@ export function ConfessionPrep() {
                   Confessing in the Presence of a Priest (Q&A) <ExternalLink className="ml-2 h-4 w-4" />
                 </a>
               </Button>
-              <Button asChild variant="outline" className="btn-wrap rounded-2xl border-border/60">
+              <Button asChild variant="outline" className="btn-wrap border-border/60">
                 <a
                   href="https://www.oca.org/questions/sevensacraments/questions-on-the-sacraments"
                   target="_blank"

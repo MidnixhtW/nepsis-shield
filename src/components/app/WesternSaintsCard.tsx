@@ -39,10 +39,10 @@ export function WesternSaintsCard() {
               </p>
               <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">{saint.line}</p>
               <div className="mt-3 flex flex-wrap gap-2">
-                <Button type="button" variant="outline" size="sm" className="rounded-xl border-border/60" onClick={() => choose(saint)} aria-label={`Make ${saint.name} my patron saint`}>
+                <Button type="button" variant="outline" size="sm" className="border-border/60" onClick={() => choose(saint)} aria-label={`Make ${saint.name} my patron saint`}>
                   <Star className="mr-1.5 h-4 w-4" /> My patron
                 </Button>
-                <Button asChild variant="ghost" size="sm" className="rounded-xl">
+                <Button asChild variant="ghost" size="sm">
                   <a href={ocaSaintSearchUrl(saint.search)} target="_blank" rel="noopener noreferrer">
                     Read life <ExternalLink className="ml-1.5 h-4 w-4" /><span className="sr-only"> (opens in a new tab)</span>
                   </a>

@@ -48,7 +48,7 @@ export function ServicesLibrary() {
               <span className="inline-flex items-center gap-1 text-muted-foreground"><Clock aria-hidden className="h-3.5 w-3.5" /> {service.minutes}</span>
             </p>
             <p className="mt-2 flex-1 text-sm leading-relaxed text-muted-foreground">{service.summary}</p>
-            <Button type="button" variant="outline" className="mt-4 w-fit rounded-full" onClick={() => open(service.id)} aria-label={`Pray ${service.title}`}>
+            <Button type="button" variant="outline" className="mt-4 w-fit" onClick={() => open(service.id)} aria-label={`Pray ${service.title}`}>
               <BookOpen className="mr-2 h-4 w-4" /> Pray
             </Button>
           </Card>
@@ -117,7 +117,7 @@ function ServiceReader({ service, onBack }: { service: ServiceInfo; onBack: () =
   return (
     <article className="grid gap-4" aria-labelledby="service-title">
       <div>
-        <Button type="button" variant="ghost" size="sm" className="rounded-full" onClick={onBack}>
+        <Button type="button" variant="ghost" size="sm" onClick={onBack}>
           <ArrowLeft className="mr-2 h-4 w-4" /> All services
         </Button>
       </div>
@@ -150,7 +150,7 @@ function ServiceReader({ service, onBack }: { service: ServiceInfo; onBack: () =
           </div>
         </div>
         {canSpeak && blocks ? (
-          <Button type="button" variant="outline" size="sm" className="mt-4 rounded-full" aria-pressed={speaking} onClick={() => toggleSpeech()}>
+          <Button type="button" variant="outline" size="sm" className="mt-4" aria-pressed={speaking} onClick={() => toggleSpeech()}>
             {speaking ? <Square className="mr-2 h-4 w-4" /> : <Volume2 className="mr-2 h-4 w-4" />}
             {speaking ? "Stop reading" : "Read aloud"}
           </Button>

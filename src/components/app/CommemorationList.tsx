@@ -99,7 +99,7 @@ function NameList({
             title="Date of repose (optional): adds the 3rd, 9th, and 40th days and anniversaries"
           />
         ) : null}
-        <Button type="submit" className="rounded-xl" disabled={!name.trim()}>
+        <Button type="submit" disabled={!name.trim()}>
           <Plus className="mr-1.5 h-4 w-4" /> Add
         </Button>
       </form>
@@ -107,14 +107,14 @@ function NameList({
       {entries.length ? (
         <ul className="mt-4 grid gap-2">
           {entries.map((entry) => (
-            <li key={entry.id} className="flex items-center gap-2 rounded-2xl border border-border/60 bg-background/40 py-1.5 pl-1.5 pr-3">
+            <li key={entry.id} className="flex items-center gap-2 rounded-lg border border-border/60 bg-background/40 py-1.5 pl-1.5 pr-3">
               <LampButton id={entry.id} name={entry.name} lit={lit.has(entry.id)} />
               <span className="min-w-0 flex-1">
                 <span className="scripture-text block text-base">{entry.name}</span>
                 {entry.note ? <span className="block text-xs text-muted-foreground">{entry.note}</span> : null}
                 {departed && entry.reposed ? <MemorialLine name={entry.name} reposed={entry.reposed} today={today} /> : null}
               </span>
-              <Button type="button" variant="ghost" size="icon" className="h-9 w-9 shrink-0 rounded-full" aria-label={`Remove ${entry.name}`} onClick={() => onRemove(entry.id)}>
+              <Button type="button" variant="ghost" size="icon" className="h-9 w-9 shrink-0" aria-label={`Remove ${entry.name}`} onClick={() => onRemove(entry.id)}>
                 <Trash2 className="h-4 w-4" />
               </Button>
             </li>
@@ -147,7 +147,7 @@ export function CommemorationList() {
           {traditionWord(getTradition(settings))} Christians pray by name for the living and the departed, and bring these names to the priest to be remembered at the Liturgy. Names you add here are prayed in the daily prayers. Light a lamp beside a name when you pray for them; it burns until morning. The list stays only on this device.
         </p>
         <div className="mt-4">
-          <Button type="button" variant="outline" className="rounded-xl" disabled={!hasNames} onClick={() => window.print()}>
+          <Button type="button" variant="outline" disabled={!hasNames} onClick={() => window.print()}>
             <Printer className="mr-2 h-4 w-4" /> Print for church
           </Button>
         </div>

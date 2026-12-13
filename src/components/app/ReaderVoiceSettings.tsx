@@ -49,7 +49,7 @@ function OfflineReader({ reader, name }: { reader: ReaderId; name: string }) {
   }
 
   return (
-    <div className="mt-4 rounded-2xl border border-border/60 bg-background/45 p-4">
+    <div className="mt-4 rounded-lg border border-border/60 bg-background/45 p-4">
       <p className="text-sm font-semibold">Listen with no signal</p>
       <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
         {complete
@@ -58,11 +58,11 @@ function OfflineReader({ reader, name }: { reader: ReaderId; name: string }) {
       </p>
       <div className="mt-3 flex flex-wrap gap-2">
         {complete ? (
-          <Button type="button" variant="outline" size="sm" className="rounded-full" onClick={() => void removeReaderOffline(reader)}>
+          <Button type="button" variant="outline" size="sm" onClick={() => void removeReaderOffline(reader)}>
             <Trash2 className="mr-1.5 h-4 w-4" /> Remove from device
           </Button>
         ) : (
-          <Button type="button" size="sm" className="rounded-full" disabled={progress !== null} onClick={() => void save()}>
+          <Button type="button" size="sm" disabled={progress !== null} onClick={() => void save()}>
             <Download className="mr-1.5 h-4 w-4" />
             {progress !== null ? `Saving ${progress} of ${total}…` : `Save ${name} for offline`}
           </Button>
@@ -103,8 +103,8 @@ export function ReaderVoiceSettings() {
             <div
               key={item.id}
               className={cn(
-                "flex items-center gap-3 rounded-2xl border px-4 py-3",
-                selected ? "border-accent/50 bg-accent/10" : "border-border/60 bg-muted/20",
+                "flex items-center gap-3 rounded-lg border px-4 py-3",
+                selected ? "border-foreground bg-hover" : "border-border",
               )}
             >
               <button
@@ -123,7 +123,7 @@ export function ReaderVoiceSettings() {
                 </span>
               </button>
               {playable ? (
-                <Button type="button" variant="ghost" size="sm" className="shrink-0 rounded-full" onClick={() => sample(item.id)} aria-label={`Hear ${item.name}`}>
+                <Button type="button" variant="ghost" size="sm" className="shrink-0" onClick={() => sample(item.id)} aria-label={`Hear ${item.name}`}>
                   <Volume2 className="mr-1.5 h-4 w-4" /> Hear
                 </Button>
               ) : null}
@@ -131,7 +131,7 @@ export function ReaderVoiceSettings() {
           );
         })}
       </div>
-      <label className="mt-4 flex items-start justify-between gap-4 rounded-2xl border border-border/60 bg-background/45 p-4">
+      <label className="mt-4 flex items-start justify-between gap-4 rounded-lg border border-border/60 bg-background/45 p-4">
         <span className="min-w-0">
           <span className="block text-sm font-semibold">Ison under the reading</span>
           <span className="mt-0.5 block text-sm text-muted-foreground">

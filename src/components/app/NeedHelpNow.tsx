@@ -21,7 +21,7 @@ export function NeedHelpNow({
         <h2 className="text-2xl leading-tight">Take sixty seconds</h2>
         <p className="scripture-text mt-1 text-base text-muted-foreground">Breathe, pray, then choose what is happening.</p>
       </div>
-      <GroundResetButton className="mt-4 h-12 w-full rounded-full text-base font-semibold">Start a 60-second reset</GroundResetButton>
+      <GroundResetButton className="mt-4 h-12 w-full text-base font-semibold">Start a 60-second reset</GroundResetButton>
 
       <div className="mt-4 grid min-w-0 gap-2 sm:grid-cols-2 xl:grid-cols-3">
 
@@ -32,7 +32,7 @@ export function NeedHelpNow({
               key={item.key}
               type="button"
               variant="outline"
-              className="h-auto max-w-full justify-start whitespace-normal rounded-2xl border-border/60 bg-background/65 px-3 py-3 text-left hover:border-primary/40"
+              className="h-auto max-w-full justify-start whitespace-normal border-border/60 bg-background/65 px-3 py-3 text-left hover:border-input"
               onClick={() => {
                 rememberHelpChoice(item);
                 if (onNavigate) onNavigate(item.target);

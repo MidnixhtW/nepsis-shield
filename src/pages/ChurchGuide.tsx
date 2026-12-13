@@ -49,7 +49,7 @@ function Shell({ children }: { children: ReactNode }) {
           <BrandMark detail="simple" className="h-9 w-9 text-foreground" />
           <span className="font-display text-base font-semibold">Nepsis Shield</span>
         </Link>
-        <Button asChild variant="ghost" className="rounded-full">
+        <Button asChild variant="ghost">
           <Link to="/today" state={LOOK_AROUND_STATE}>
             Open the app
           </Link>
@@ -84,10 +84,10 @@ function KeepItInTheApp({ line }: { line: string }) {
     <section className="border-t border-border/60 py-8 text-center">
       <p className="scripture-text mx-auto max-w-lg text-lg">{line}</p>
       <div className="mt-5 flex flex-wrap justify-center gap-3">
-        <Button asChild className="h-12 rounded-full px-7 text-base font-semibold">
+        <Button asChild className="h-12 px-7 text-base font-semibold">
           <Link to="/today">Open Nepsis Shield, free</Link>
         </Button>
-        <Button asChild variant="outline" className="h-12 rounded-full px-6">
+        <Button asChild variant="outline" className="h-12 px-6">
           <Link to="/download">Install on your phone</Link>
         </Button>
       </div>
@@ -98,7 +98,7 @@ function KeepItInTheApp({ line }: { line: string }) {
 
 function Breadcrumb({ to, label }: { to: string; label: string }) {
   return (
-    <Link to={to} className="text-sm font-semibold text-accent underline-offset-2 hover:underline">
+    <Link to={to} className="text-sm font-semibold text-primary underline-offset-2 underline decoration-1 hover:decoration-2">
       {label}
     </Link>
   );
@@ -142,7 +142,7 @@ function FeastPage({ slug }: { slug: string }) {
       </Section>
       <Section title="The services and hymns">
         <p>The day&rsquo;s readings, hymns and lives of the saints are on the Orthodox Church in America&rsquo;s calendar.</p>
-        <a href={ocaLivesUrl(next)} target="_blank" rel="noopener noreferrer" className="inline-flex w-fit items-center gap-1.5 font-semibold text-accent underline-offset-2 hover:underline">
+        <a href={ocaLivesUrl(next)} target="_blank" rel="noopener noreferrer" className="inline-flex w-fit items-center gap-1.5 font-semibold text-primary underline-offset-2 underline decoration-1 hover:decoration-2">
           The feast on the OCA calendar <ExternalLink aria-hidden className="h-4 w-4" />
           <span className="sr-only"> (opens in a new tab)</span>
         </a>
@@ -226,7 +226,7 @@ function SaintPage({ slug }: { slug: string }) {
         </Section>
       ) : null}
       <Section title="The life">
-        <a href={ocaSaintSearchUrl(saint.search)} target="_blank" rel="noopener noreferrer" className="inline-flex w-fit items-center gap-1.5 font-semibold text-accent underline-offset-2 hover:underline">
+        <a href={ocaSaintSearchUrl(saint.search)} target="_blank" rel="noopener noreferrer" className="inline-flex w-fit items-center gap-1.5 font-semibold text-primary underline-offset-2 underline decoration-1 hover:decoration-2">
           Read the life on the OCA website <ExternalLink aria-hidden className="h-4 w-4" />
           <span className="sr-only"> (opens in a new tab)</span>
         </a>

@@ -107,12 +107,12 @@ export function RopeTrack({
       onPointerCancel={up}
       onKeyDown={key}
       className={cn(
-        "relative h-72 w-full touch-none select-none overflow-hidden rounded-2xl border border-border/60 bg-background/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+        "relative h-72 w-full touch-none select-none overflow-hidden rounded-lg border border-border/60 bg-background/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
         locked ? "cursor-default" : "cursor-grab active:cursor-grabbing",
       )}
     >
       {/* The cord, and the gold line a knot crosses to count. */}
-      <div aria-hidden className="absolute inset-y-0 left-1/2 w-[3px] -translate-x-1/2 rounded-full bg-[#0e0e10]" />
+      <div aria-hidden className="absolute inset-y-0 left-1/2 w-[3px] -translate-x-1/2 rounded-full bg-neutral-950" />
       <div aria-hidden className="absolute inset-x-6 top-1/2 h-px bg-icon-gold/60" />
       <div
         className="absolute inset-0"

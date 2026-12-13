@@ -1,4 +1,4 @@
-import type { ComponentType, ReactNode } from "react";
+import type { ReactNode } from "react";
 import { Link } from "react-router";
 import { ChevronRight } from "lucide-react";
 import { FavoriteStar } from "@/components/app/FavoriteStar";
@@ -19,7 +19,7 @@ function Row({ to, label, hint, trailing }: { to: string; label: string; hint?: 
     <li className="relative border-b border-border/80">
       <Link
         to={to}
-        className="flex min-h-14 items-center gap-3 px-1 py-3 transition-colors hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
+        className="flex min-h-14 items-center gap-3 px-1 py-3 transition-colors hover:bg-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
       >
         <span className="min-w-0 flex-1">
           <span className="block truncate font-display text-lg leading-tight">{label}</span>

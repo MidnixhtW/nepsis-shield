@@ -217,7 +217,7 @@ export function DailyReflection() {
           <div className="text-sm text-muted-foreground">Loading today…</div>
         ) : q.data ? (
           <div className="grid gap-4">
-            <div className="rounded-2xl border border-border/60 bg-muted/20 p-4">
+            <div className="rounded-lg border border-border/60 bg-muted/20 p-4">
               <h3 className="text-base font-semibold text-foreground">
                 Prompt
               </h3>
@@ -227,19 +227,19 @@ export function DailyReflection() {
             {/* Collapsible privacy/settings to reduce visual clutter */}
             <Accordion type="single" collapsible className="w-full">
               <AccordionItem value="privacy" className="border-none">
-                <AccordionTrigger className="rounded-2xl border border-icon-gold/[0.58] bg-secondary/[0.58] px-4 text-left text-liturgical-warm hover:no-underline">
+                <AccordionTrigger className="rounded-lg border border-icon-gold/[0.58] bg-secondary/[0.58] px-4 text-left text-liturgical-warm hover:no-underline">
                   <span className="inline-flex items-center gap-2">
                     <ShieldAlert className="h-4 w-4 text-liturgical-warm" /> Privacy & saving
                   </span>
                 </AccordionTrigger>
                 <AccordionContent className="pt-3">
-                  <div className="rounded-2xl border border-icon-gold/[0.58] bg-secondary/[0.58] p-4 text-liturgical-warm">
+                  <div className="rounded-lg border border-icon-gold/[0.58] bg-secondary/[0.58] p-4 text-liturgical-warm">
                     <p className="text-sm leading-relaxed text-liturgical-warm">
                       Journal notes are highly sensitive. If you enable saving, notes are always encrypted and stored on this device. Your passphrase is required to read them and is never stored.
                     </p>
 
                     <div className="mt-3 grid gap-2">
-                      <div className="flex items-center justify-between gap-3 rounded-2xl border border-icon-gold/[0.58] bg-white/60 px-4 py-3">
+                      <div className="flex items-center justify-between gap-3 rounded-lg border border-icon-gold/[0.58] bg-white/60 px-4 py-3">
                         <div>
                           <p className="text-sm font-medium">Save on this device (encrypted)</p>
                           <p className="text-sm text-liturgical-warm">Off by default. Always encrypted when enabled.</p>
@@ -251,7 +251,7 @@ export function DailyReflection() {
                         <Button
                           type="button"
                           variant="outline"
-                          className="rounded-2xl border-icon-gold/[0.58] bg-white/70 text-liturgical-warm hover:bg-white"
+                          className="border-icon-gold/[0.58] bg-white/70 text-liturgical-warm hover:bg-white"
                           onClick={() => {
                             clearStoredByPrefix("reflection:");
                             setNote("");
@@ -267,9 +267,9 @@ export function DailyReflection() {
                     </div>
 
                     {saveEnabled ? (
-                      <div className="mt-3 rounded-2xl border border-icon-gold/[0.58] bg-white/60 p-4">
+                      <div className="mt-3 rounded-lg border border-icon-gold/[0.58] bg-white/60 p-4">
                         {legacyPlaintextNote !== null ? (
-                          <div className="mb-3 rounded-2xl border border-destructive/30 bg-destructive/10 p-3 text-xs leading-relaxed text-destructive">
+                          <div className="mb-3 rounded-lg border border-destructive/30 bg-destructive/10 p-3 text-xs leading-relaxed text-destructive">
                             A legacy plaintext journal note was found. It will stay hidden until you enter a passphrase and encrypt it.
                           </div>
                         ) : null}
@@ -285,13 +285,13 @@ export function DailyReflection() {
                               value={passphrase}
                               onChange={(e) => setPassphrase(e.target.value)}
                               placeholder="Enter a strong passphrase"
-                              className="h-11 rounded-2xl border-icon-gold/[0.58] bg-white/70 pl-10"
+                              className="h-11 rounded-lg border-icon-gold/[0.58] bg-white/70 pl-10"
                             />
 
                           </div>
                           <Button
                             type="button"
-                            className="h-11 rounded-2xl"
+                            className="h-11"
                             onClick={unlockAndLoad}
                             disabled={!passphrase}
                           >
@@ -319,7 +319,7 @@ export function DailyReflection() {
                 value={note}
                 onChange={(e) => setNote(e.target.value)}
                 placeholder="Two or three honest sentences is enough."
-                className="mt-2 min-h-32 rounded-2xl"
+                className="mt-2 min-h-32 rounded-lg"
                 disabled={saveEnabled && locked}
               />
               <p className="mt-2 text-sm text-muted-foreground">
@@ -334,13 +334,13 @@ export function DailyReflection() {
             <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
               <div className="text-xs text-muted-foreground">Source: OCA daily page.</div>
               <div className="flex gap-2">
-                <Button asChild variant="outline" className="rounded-2xl border-border/60">
+                <Button asChild variant="outline" className="border-border/60">
                   <a href={q.data.sources.ocaDailyUrl} target="_blank" rel="noopener noreferrer"><span className="sr-only"> (opens in a new tab) </span>
                     Open on OCA <ExternalLink className="ml-2 h-4 w-4" />
                   </a>
                 </Button>
                 <Button
-                  className="rounded-2xl"
+                 
                   onClick={() => {
                     if (legacyPlaintextNote !== null) {
                       toast.error("Encrypt the legacy plaintext note before editing.");

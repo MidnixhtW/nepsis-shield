@@ -83,7 +83,7 @@ export function PrayerRopeLoop({
       onClick={onTap}
       aria-label={`Prayer rope. Count a prayer. ${count} of ${goal} today.`}
       className={cn(
-        "relative mx-auto block w-full max-w-[19rem] rounded-[2rem] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+        "relative mx-auto block w-full max-w-[19rem] rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
         className,
       )}
       style={{ WebkitTapHighlightColor: "transparent" }}

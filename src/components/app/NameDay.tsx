@@ -147,21 +147,21 @@ export function PatronSaintSettings() {
           <Label htmlFor="patron-day">Day</Label>
           <Input id="patron-day" type="number" min={1} max={31} value={day} onChange={(event) => setDay(Number(event.target.value))} />
         </div>
-        <Button type="submit" className="rounded-xl" disabled={!name.trim()}>Save</Button>
+        <Button type="submit" disabled={!name.trim()}>Save</Button>
       </form>
       {patron ? (
         <div className="mt-4 flex flex-wrap items-center gap-2 text-sm">
           <span className="text-muted-foreground">
             Next name day: <span className="font-semibold text-foreground">{format(nextNameDay(patron, new Date(), settings.calendarMode), "EEEE, MMMM d, yyyy")}</span>
           </span>
-          <Button type="button" variant="ghost" size="sm" className="rounded-full" onClick={() => void remind()}>
+          <Button type="button" variant="ghost" size="sm" onClick={() => void remind()}>
             <BellRing className="mr-2 h-4 w-4" /> Remind me
           </Button>
           <Button
             type="button"
             variant="ghost"
             size="sm"
-            className="rounded-full text-muted-foreground"
+            className="text-muted-foreground"
             onClick={() => {
               setPatronSaint(null);
               setName("");
@@ -199,7 +199,7 @@ export function NameDayCard({ today }: { today: Date }) {
           ? "Many years! A good day to go to the Divine Liturgy or Vespers, and to read the life of your patron."
           : "Prepare to keep the feast: read the life of your patron and plan to attend the services."}
       </p>
-      <Button asChild variant="outline" size="sm" className="mt-3 rounded-full">
+      <Button asChild variant="outline" size="sm" className="mt-3">
         <a href={livesLink(patron.name)} target="_blank" rel="noopener noreferrer">
           Read their life <ExternalLink aria-hidden className="ml-2 h-3.5 w-3.5" />
           <span className="sr-only"> (opens in a new tab)</span>

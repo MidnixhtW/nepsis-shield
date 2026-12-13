@@ -12,7 +12,7 @@ export function ReadAloudBar({ className }: { className?: string }) {
     <div
       role="region"
       aria-label="Reading aloud"
-      className={cn("flex items-center gap-1 rounded-2xl border border-accent/35 bg-card py-1.5 pl-3 pr-1 shadow-xl", className)}
+      className={cn("flex items-center gap-1 rounded-lg border border-border bg-card py-1.5 pl-3 pr-1 shadow-xl", className)}
     >
       <Volume2 aria-hidden className="h-4 w-4 shrink-0 text-accent" />
       <div className="min-w-0 flex-1 px-1.5">
@@ -21,16 +21,16 @@ export function ReadAloudBar({ className }: { className?: string }) {
           {playing ? "Reading" : "Paused"}, {index + 1} of {parts.length}
         </p>
       </div>
-      <Button type="button" variant="ghost" size="icon" className="h-10 w-10 rounded-full" aria-label="Back one part" disabled={index === 0} onClick={() => skipReadAloud(-1)}>
+      <Button type="button" variant="ghost" size="icon" className="h-10 w-10" aria-label="Back one part" disabled={index === 0} onClick={() => skipReadAloud(-1)}>
         <SkipBack className="h-4 w-4" />
       </Button>
-      <Button type="button" variant="ghost" size="icon" className="h-10 w-10 rounded-full" aria-label={playing ? "Pause reading" : "Resume reading"} onClick={playing ? pauseReadAloud : resumeReadAloud}>
+      <Button type="button" variant="ghost" size="icon" className="h-10 w-10" aria-label={playing ? "Pause reading" : "Resume reading"} onClick={playing ? pauseReadAloud : resumeReadAloud}>
         {playing ? <Pause className="h-5 w-5" /> : <Play className="h-5 w-5" />}
       </Button>
-      <Button type="button" variant="ghost" size="icon" className="h-10 w-10 rounded-full" aria-label="Forward one part" disabled={index >= parts.length - 1} onClick={() => skipReadAloud(1)}>
+      <Button type="button" variant="ghost" size="icon" className="h-10 w-10" aria-label="Forward one part" disabled={index >= parts.length - 1} onClick={() => skipReadAloud(1)}>
         <SkipForward className="h-4 w-4" />
       </Button>
-      <Button type="button" variant="ghost" size="icon" className="h-10 w-10 rounded-full" aria-label="Stop reading" onClick={stopReadAloud}>
+      <Button type="button" variant="ghost" size="icon" className="h-10 w-10" aria-label="Stop reading" onClick={stopReadAloud}>
         <X className="h-4 w-4" />
       </Button>
     </div>

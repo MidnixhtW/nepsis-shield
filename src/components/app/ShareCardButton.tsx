@@ -21,7 +21,7 @@ export function ShareCardButton({ card, fileName, label = "Share" }: { card: Sha
   }
 
   return (
-    <Button type="button" variant="outline" size="sm" className="rounded-full" disabled={busy} onClick={() => void share()}>
+    <Button type="button" variant="outline" size="sm" disabled={busy} onClick={() => void share()}>
       <Share2 className="mr-1.5 h-4 w-4" /> {busy ? "Making image…" : label}
     </Button>
   );

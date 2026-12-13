@@ -164,7 +164,7 @@ export function PrayerChallenges() {
                 key={challenge.id}
                 type="button"
                 variant={active ? "secondary" : "outline"}
-                className="h-auto justify-start rounded-3xl border-border/60 p-4 text-left"
+                className="h-auto justify-start border-border/60 p-4 text-left"
                 onClick={() => startChallenge(challenge)}
               >
                 <ChallengeIcon className="mr-3 h-5 w-5 shrink-0 text-primary" />
@@ -182,7 +182,7 @@ export function PrayerChallenges() {
         <Card className="py-5 sm:py-6">
           <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
             <div className="flex gap-3">
-              <span className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-primary/10 text-primary">
+              <span aria-hidden className="mt-0.5 shrink-0 text-muted-foreground">
                 <Icon className="h-5 w-5" />
               </span>
               <div>
@@ -190,7 +190,7 @@ export function PrayerChallenges() {
                 <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{selected.subtitle}</p>
               </div>
             </div>
-            <Button type="button" variant="outline" className="rounded-2xl" onClick={resetSelected}>
+            <Button type="button" variant="outline" onClick={resetSelected}>
               <RotateCcw className="mr-2 h-4 w-4" /> Reset
             </Button>
           </div>
@@ -202,7 +202,7 @@ export function PrayerChallenges() {
 
           <Separator className="my-5" />
 
-          <div className="rounded-3xl border border-primary/20 bg-primary/5 p-4">
+          <div className="rounded-lg border border-border p-4">
             <p className="flex items-center gap-2 text-sm font-semibold">
               Today’s focus: Day {nextDay}
             </p>
@@ -219,7 +219,7 @@ export function PrayerChallenges() {
                 <button
                   key={dayNumber}
                   type="button"
-                  className="tap flex gap-3 rounded-2xl border border-border/60 bg-background/50 p-3 text-left hover:border-primary/40"
+                  className="tap flex gap-3 rounded-lg border border-border/60 bg-background/50 p-3 text-left hover:border-input"
                   onClick={() => toggleDay(dayNumber)}
                 >
                   <CheckCircle2 className={done ? "mt-0.5 h-5 w-5 shrink-0 text-primary" : "mt-0.5 h-5 w-5 shrink-0 text-muted-foreground/40"} />

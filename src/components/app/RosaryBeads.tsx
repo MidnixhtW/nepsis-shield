@@ -62,7 +62,7 @@ export function RosaryBeads({
       onClick={onTap}
       disabled={finished}
       aria-label={finished ? "Rosary complete" : `Rosary beads, ${current + 1} of ${units.length}. Tap to move to the next bead.`}
-      className={cn("tap mx-auto block w-full max-w-[240px] rounded-3xl outline-none focus-visible:ring-2 focus-visible:ring-ring", className)}
+      className={cn("tap mx-auto block w-full max-w-[240px] rounded-lg outline-none focus-visible:ring-2 focus-visible:ring-ring", className)}
       style={{ WebkitTapHighlightColor: "transparent" }}
     >
       <svg viewBox={`0 0 ${WIDTH} ${HEIGHT}`} className="h-auto w-full" aria-hidden="true">

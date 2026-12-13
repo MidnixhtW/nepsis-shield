@@ -51,7 +51,7 @@ export function ShareSelectionButton({
       type="button"
       variant="ghost"
       size="sm"
-      className="rounded-full"
+     
       disabled={busy}
       onMouseDown={(event) => event.preventDefault()}
       onClick={() => void share()}

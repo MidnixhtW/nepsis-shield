@@ -24,7 +24,7 @@ export function BackupReminderCard() {
           type="button"
           variant="ghost"
           size="sm"
-          className="rounded-full"
+         
           onClick={() => {
             snoozeBackupReminder();
             setDue(false);
@@ -32,7 +32,7 @@ export function BackupReminderCard() {
         >
           Remind me later
         </Button>
-        <Button asChild size="sm" className="rounded-full">
+        <Button asChild size="sm">
           <Link to="/privacy#backup">Back up now</Link>
         </Button>
       </div>

@@ -40,7 +40,7 @@ export function TodayLamps() {
           </li>
         ))}
       </ul>
-      <Link to="/pray?tab=names" className="mt-2 inline-flex min-h-11 items-center text-sm font-semibold text-accent hover:underline">
+      <Link to="/pray?tab=names" className="mt-2 inline-flex min-h-11 items-center text-sm font-semibold text-primary underline decoration-1 hover:decoration-2">
         {names.length > SHOWN ? `All ${names.length} names` : "Edit the list"}
       </Link>
     </Card>

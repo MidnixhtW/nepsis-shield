@@ -416,7 +416,7 @@ export default function Legal({ doc }: { doc: LegalDoc }) {
             to={DOCS[key].path}
             className={({ isActive }) =>
               `rounded-full border px-3.5 py-1.5 text-sm font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
-                isActive ? "border-accent/60 bg-accent/10 text-foreground" : "border-border/60 text-muted-foreground hover:text-foreground"
+                isActive ? "border-foreground bg-hover text-foreground" : "border-border/60 text-muted-foreground hover:text-foreground"
               }`
             }
           >

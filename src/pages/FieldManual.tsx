@@ -193,7 +193,7 @@ export default function FieldManual() {
               value={query}
               onChange={(event) => setQuery(event.target.value)}
               placeholder="Try: anger, fear, grief"
-              className="h-12 rounded-2xl pl-10 text-base"
+              className="h-12 rounded-lg pl-10 text-base"
               autoComplete="off"
             />
           </div>

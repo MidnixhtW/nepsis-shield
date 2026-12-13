@@ -40,21 +40,4 @@ export function dayInTheChurch(day: Date, calendar: ChurchCalendar) {
   };
 }
 
-export type SkyPhase = "dawn" | "day" | "dusk" | "night";
 
-/** The part of the day by the clock: dawn 4 to 9, day 9 to 16, dusk 16 to 20, night otherwise. */
-export function skyPhase(now: Date): SkyPhase {
-  const hour = now.getHours();
-  if (hour >= 4 && hour < 9) return "dawn";
-  if (hour >= 9 && hour < 16) return "day";
-  if (hour >= 16 && hour < 20) return "dusk";
-  return "night";
-}
-
-/** A soft light from above for each part of the day; kept faint so it reads on light and dark themes alike. */
-export const SKY_GRADIENT: Record<SkyPhase, string> = {
-  dawn: "radial-gradient(120% 80% at 50% -10%, hsl(18 85% 62% / 0.22), hsl(330 45% 55% / 0.08) 45%, transparent 75%)",
-  day: "radial-gradient(120% 80% at 50% -10%, hsl(45 90% 65% / 0.18), hsl(200 60% 60% / 0.06) 50%, transparent 75%)",
-  dusk: "radial-gradient(120% 80% at 50% -10%, hsl(28 90% 55% / 0.22), hsl(280 40% 45% / 0.12) 50%, transparent 78%)",
-  night: "radial-gradient(120% 80% at 50% -10%, hsl(228 55% 45% / 0.26), hsl(250 40% 30% / 0.10) 50%, transparent 78%)",
-};

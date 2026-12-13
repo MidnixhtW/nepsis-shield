@@ -30,7 +30,7 @@ export function FeastGreetingCard({ today, calendar }: { today: Date; calendar: 
       <p className="text-xs font-semibold text-accent">{greeting.feast}</p>
       <p className="mt-2 text-3xl font-semibold tracking-tight">{greeting.greeting}</p>
       <p className="scripture-text mt-1 text-lg text-muted-foreground">{greeting.response}</p>
-      <Button type="button" variant="outline" size="sm" className="mt-4 rounded-full" onClick={() => void share()}>
+      <Button type="button" variant="outline" size="sm" className="mt-4" onClick={() => void share()}>
         <Share2 className="mr-2 h-4 w-4" /> Send the greeting
       </Button>
     </Card>

@@ -198,7 +198,7 @@ function SectionCard({ title, children, icon }: { title: string; children: React
   return (
     <Card className="py-5 text-card-foreground">
       <div className="flex items-center gap-2">
-        <span className="grid h-9 w-9 place-items-center rounded-2xl bg-primary/10 text-primary">{icon}</span>
+        <span aria-hidden className="text-muted-foreground">{icon}</span>
         <h2 className="text-lg font-semibold tracking-tight">{title}</h2>
       </div>
       <Separator className="my-4" />
@@ -209,7 +209,7 @@ function SectionCard({ title, children, icon }: { title: string; children: React
 
 function CalmNote({ title, body }: { title: string; body: string }) {
   return (
-    <div className="rounded-2xl border border-border/60 bg-background/55 p-4">
+    <div className="rounded-lg border border-border/60 bg-background/55 p-4">
       <p className="font-semibold text-foreground">{title}</p>
       <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{body}</p>
     </div>
@@ -227,12 +227,12 @@ function PatronDetail({ patron, today }: { patron: MyPatron; today: Date }) {
   return (
     <div className="grid gap-3 text-sm leading-relaxed">
       <p className="text-muted-foreground">{patron.life}</p>
-      <blockquote className="rounded-2xl border border-primary/20 bg-primary/5 p-4">
+      <blockquote className="rounded-lg border border-border p-4">
         <p className="font-serif text-base italic">"{patron.line}"</p>
         <p className="mt-1 text-sm text-muted-foreground">{patron.lineSource}</p>
       </blockquote>
       <p><span className="font-semibold">Today: </span>{patron.practice}</p>
-      <p className="rounded-2xl border border-border/60 bg-background/55 p-4">{patron.prayer}</p>
+      <p className="rounded-lg border border-border/60 bg-background/55 p-4">{patron.prayer}</p>
       <a
         href={ocaLivesUrl(nextFeast(patron, today))}
         target="_blank"
@@ -401,7 +401,7 @@ export default function PhilokaliaGuide() {
                     {messages.map((message, index) => (
                       <div
                         key={`${message.role}-${index}`}
-                        className={message.role === "guide" ? "rounded-2xl border border-border/60 bg-muted/25 p-4" : "rounded-2xl border border-primary/20 bg-primary/10 p-4"}
+                        className={message.role === "guide" ? "rounded-lg border border-border/60 bg-muted/25 p-4" : "rounded-lg border border-border p-4"}
                       >
                         <p className="text-xs font-semibold text-muted-foreground">
                           {message.role === "guide" ? "Philokalia Guide" : "You"}
@@ -421,13 +421,13 @@ export default function PhilokaliaGuide() {
                       value={input}
                       onChange={(event) => setInput(event.target.value)}
                       placeholder="Ask about prayer, catechism, OCA sources, fasting, confession, parish life, or mercy..."
-                      className="min-h-28 rounded-2xl border-border/60 bg-background/70 text-foreground placeholder:text-muted-foreground"
+                      className="min-h-28 rounded-lg border-border/60 bg-background/70 text-foreground placeholder:text-muted-foreground"
                     />
                     <div className="flex flex-wrap gap-2">
-                      <Button type="button" className="rounded-2xl" onClick={() => void askGuide()} disabled={thinking}>
+                      <Button type="button" onClick={() => void askGuide()} disabled={thinking}>
                         <Send className="mr-2 h-4 w-4" /> Ask
                       </Button>
-                      <Button type="button" variant="outline" className="rounded-2xl border-border/60" onClick={listening ? stopVoice : startVoice}>
+                      <Button type="button" variant="outline" className="border-border/60" onClick={listening ? stopVoice : startVoice}>
                         {listening ? <MicOff className="mr-2 h-4 w-4" /> : <Mic className="mr-2 h-4 w-4" />}
                         {listening ? "Stop" : "Dictate"}
                       </Button>
@@ -439,7 +439,7 @@ export default function PhilokaliaGuide() {
                   {code ? (
                     <div className="flex flex-wrap items-center justify-between gap-3 text-sm text-muted-foreground">
                       <p>Questions go to Claude through your site. The access code is kept on this device only.</p>
-                      <Button type="button" variant="outline" size="sm" className="rounded-full" onClick={forgetCode}>Forget code</Button>
+                      <Button type="button" variant="outline" size="sm" onClick={forgetCode}>Forget code</Button>
                     </div>
                   ) : (
                     <form
@@ -458,9 +458,9 @@ export default function PhilokaliaGuide() {
                           onChange={(event) => setCodeDraft(event.target.value)}
                           placeholder="Access code"
                           aria-label="Guide access code"
-                          className="rounded-2xl"
+                          className="rounded-lg"
                         />
-                        <Button type="submit" className="rounded-2xl">Connect</Button>
+                        <Button type="submit">Connect</Button>
                       </div>
                     </form>
                   )}
@@ -473,7 +473,7 @@ export default function PhilokaliaGuide() {
                         key={card.title}
                         type="button"
                         onClick={() => void askGuide(card.body)}
-                        className="rounded-2xl border border-border/60 bg-background/55 p-4 text-left transition-colors hover:border-primary/30 hover:bg-primary/5"
+                        className="rounded-lg border border-border/60 bg-background/55 p-4 text-left transition-colors hover:border-input hover:bg-hover"
                       >
                         <span className="flex items-center gap-2 text-sm font-semibold">{card.icon}{card.title}</span>
                         <span className="mt-1 block text-xs leading-relaxed text-muted-foreground">{card.body}</span>
@@ -500,7 +500,7 @@ export default function PhilokaliaGuide() {
                       href={source.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="rounded-2xl border border-border/60 bg-background/55 p-4 transition-colors hover:border-primary/30 hover:bg-primary/5"
+                      className="rounded-lg border border-border/60 bg-background/55 p-4 transition-colors hover:border-input hover:bg-hover"
                     >
                       <span className="flex items-center justify-between gap-3 text-sm font-semibold">
                         {source.title}
@@ -534,7 +534,7 @@ export default function PhilokaliaGuide() {
                     href={source.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="rounded-2xl border border-border/60 bg-background/55 p-3 text-sm transition-colors hover:border-primary/30 hover:bg-primary/5"
+                    className="rounded-lg border border-border/60 bg-background/55 p-3 text-sm transition-colors hover:border-input hover:bg-hover"
                   >
                     <span className="font-semibold">{source.title}</span>
                     <span className="mt-1 block text-xs leading-relaxed text-muted-foreground">{source.note}</span>

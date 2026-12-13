@@ -71,7 +71,7 @@ function PartnerRow({ group }: { group: SavedGroup }) {
 
   const friends = view?.prayedToday.filter((name) => name !== group.memberName) ?? [];
   return (
-    <div className="grid gap-3 rounded-2xl border border-border/60 p-4">
+    <div className="grid gap-3 rounded-lg border border-border/60 p-4">
       <p className="text-sm font-semibold">{group.name.slice(PARTNER_PREFIX.length)}</p>
       {error ? <p className="text-sm text-muted-foreground">{error}</p> : null}
       {view ? (
@@ -85,11 +85,11 @@ function PartnerRow({ group }: { group: SavedGroup }) {
             <Check className="h-4 w-4" /> You prayed for them today
           </span>
         ) : (
-          <Button type="button" className="rounded-full" disabled={busy || !view} onClick={() => void prayed()}>
+          <Button type="button" disabled={busy || !view} onClick={() => void prayed()}>
             <HandHeart className="mr-2 h-4 w-4" /> I prayed for you
           </Button>
         )}
-        <Button type="button" variant="ghost" className="rounded-full" onClick={() => void sendInvite(group)}>
+        <Button type="button" variant="ghost" onClick={() => void sendInvite(group)}>
           <Send className="mr-2 h-4 w-4" /> Send invite again
         </Button>
       </div>
@@ -158,7 +158,7 @@ export function PrayerPartner() {
             <Label htmlFor="partner-name">Your first name</Label>
             <Input id="partner-name" value={name} maxLength={30} required autoComplete="given-name" autoFocus onChange={(event) => setName(event.target.value)} />
           </div>
-          <Button type="submit" variant="outline" className="w-fit rounded-full" disabled={busy || !name.trim()}>
+          <Button type="submit" variant="outline" className="w-fit" disabled={busy || !name.trim()}>
             <Send className="mr-2 h-4 w-4" /> Invite a friend
           </Button>
         </form>

@@ -51,12 +51,12 @@ export function PrayerFinished({ time, prayerName, onDone }: { time: PrayerTime;
       </div>
       <footer className="shrink-0 border-t border-border/50 pb-[max(1rem,env(safe-area-inset-bottom))] pt-3">
         <div className="mx-auto flex w-full max-w-xl items-center justify-between gap-3 px-5">
-          <Button asChild variant="outline" className="h-12 rounded-2xl border-border/60 px-5">
+          <Button asChild variant="outline" className="h-12 border-border/60 px-5">
             <Link to="/read?read=daily" onClick={onDone}>
               <BookOpen className="mr-2 h-4 w-4" /> Today's readings
             </Link>
           </Button>
-          <Button type="button" className="h-12 flex-1 rounded-2xl sm:flex-none sm:px-10" onClick={onDone}>
+          <Button type="button" className="h-12 flex-1 sm:flex-none sm:px-10" onClick={onDone}>
             Done
           </Button>
         </div>

@@ -136,15 +136,15 @@ export function PwaInstallCard() {
         </div>
         <div className="flex flex-col gap-2 sm:flex-row lg:shrink-0">
           {installed ? (
-            <div className="inline-flex min-h-10 items-center rounded-2xl border border-primary/20 bg-primary/10 px-4 py-2 text-sm font-semibold text-primary">
+            <div className="inline-flex min-h-10 items-center rounded-lg border border-border px-4 py-2 text-sm font-semibold text-primary">
               <Download className="mr-2 h-4 w-4" /> Installed
             </div>
           ) : (
-            <Button type="button" className="rounded-2xl" onClick={install}>
+            <Button type="button" onClick={install}>
               <Download className="mr-2 h-4 w-4" /> {installEvent ? "Install web app" : "Show install steps"}
             </Button>
           )}
-          <Button type="button" variant="outline" className="rounded-2xl border-border/60" onClick={refreshOfflineCache}>
+          <Button type="button" variant="outline" className="border-border/60" onClick={refreshOfflineCache}>
             <RefreshCw className="mr-2 h-4 w-4" /> Check offline
           </Button>
         </div>
@@ -154,11 +154,11 @@ export function PwaInstallCard() {
       <Separator className="my-4" />
 
       <div className="grid gap-3 text-sm sm:grid-cols-2">
-        <div className="rounded-2xl border border-border/60 bg-background/45 p-4">
+        <div className="rounded-lg border border-border/60 bg-background/45 p-4">
           <p className="flex items-center gap-2 font-semibold"><Share2 className="h-4 w-4 text-primary" /> Manual web install</p>
           <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{browserHint}</p>
         </div>
-        <div className="rounded-2xl border border-border/60 bg-background/45 p-4">
+        <div className="rounded-lg border border-border/60 bg-background/45 p-4">
           <p className="flex items-center gap-2 font-semibold"><ShieldCheck className="h-4 w-4 text-primary" /> Works offline</p>
           <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
             Install once with signal. After that, prayers and the next two weeks of readings open with no signal at all.

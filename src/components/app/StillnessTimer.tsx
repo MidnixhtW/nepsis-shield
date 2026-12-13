@@ -85,7 +85,7 @@ export function StillnessTimer() {
               <ToggleGroupItem
                 key={m}
                 value={String(m)}
-                className="h-9 rounded-2xl border border-border/60 px-3 data-[state=on]:border-primary/30 data-[state=on]:bg-primary/10"
+                className="h-9 rounded-lg border border-border/60 px-3 data-[state=on]:border-foreground data-[state=on]:bg-hover"
               >
                 {m} min
               </ToggleGroupItem>
@@ -93,14 +93,14 @@ export function StillnessTimer() {
           </ToggleGroup>
         </div>
 
-        <div className="rounded-2xl border border-border/60 bg-muted/20 p-4">
+        <div className="rounded-lg border border-border/60 bg-muted/20 p-4">
           <div className="flex items-center justify-between">
             <p className="text-2xl font-semibold tabular-nums">{fmt(remaining)}</p>
             <div className="flex gap-2">
               <Button
                 type="button"
                 variant={running ? "secondary" : "default"}
-                className="rounded-2xl"
+               
                 onClick={() => setRunning((r) => !r)}
               >
                 {running ? (
@@ -113,7 +113,7 @@ export function StillnessTimer() {
               <Button
                 type="button"
                 variant="outline"
-                className="rounded-2xl border-border/60"
+                className="border-border/60"
                 onClick={() => {
                   setRunning(false);
                   setRemaining(minutes * 60);

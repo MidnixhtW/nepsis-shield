@@ -124,10 +124,10 @@ export function SleepMode() {
           </p>
         </div>
         <div className="flex flex-wrap gap-2">
-          <Button type="button" variant={dimmed ? "secondary" : "outline"} className="rounded-2xl" onClick={() => setDimmed((v) => !v)}>
+          <Button type="button" variant={dimmed ? "secondary" : "outline"} onClick={() => setDimmed((v) => !v)}>
             <MoonStar className="mr-2 h-4 w-4" /> {dimmed ? "Brighten" : "Dim"}
           </Button>
-          <Button type="button" variant={completedToday ? "secondary" : "default"} className="rounded-2xl" onClick={completeNight}>
+          <Button type="button" variant={completedToday ? "secondary" : "default"} onClick={completeNight}>
             <CheckCircle2 className="mr-2 h-4 w-4" /> {completedToday ? "Done tonight" : "Mark done"}
           </Button>
         </div>
@@ -136,7 +136,7 @@ export function SleepMode() {
       <Separator className={dimmed ? "my-5 bg-card" : "my-5"} />
 
       <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_18rem]">
-        <div className={dimmed ? "rounded-3xl border border-border/[0.72] bg-card p-5" : "rounded-3xl border border-border/60 bg-muted/20 p-5"}>
+        <div className={dimmed ? "rounded-lg border border-border/[0.72] bg-card p-5" : "rounded-lg border border-border/60 bg-muted/20 p-5"}>
           <div className="flex items-start justify-between gap-3">
             <div>
               <h3 className="text-xl font-semibold tracking-tight">{step.title}</h3>
@@ -146,12 +146,12 @@ export function SleepMode() {
           </div>
           <p className={dimmed ? "mt-4 text-lg leading-relaxed text-foreground" : "mt-4 text-lg leading-relaxed"}>{step.body}</p>
           <div className="mt-5 flex flex-wrap gap-2">
-            <Button type="button" variant="outline" className="rounded-2xl" disabled={stepIndex === 0} onClick={() => setStepIndex((i) => i - 1)}>
+            <Button type="button" variant="outline" disabled={stepIndex === 0} onClick={() => setStepIndex((i) => i - 1)}>
               Back
             </Button>
             <Button
               type="button"
-              className="rounded-2xl"
+             
               onClick={() => {
                 if (stepIndex === steps.length - 1) {
                   completeNight();
@@ -170,28 +170,28 @@ export function SleepMode() {
             <p className={dimmed ? "text-xs font-semibold text-foreground" : "text-xs font-semibold text-muted-foreground"}>Timer length</p>
             <ToggleGroup type="single" value={String(minutes)} onValueChange={(v) => v && updateMinutes(Number(v) as typeof durations[number])} className="mt-2 grid grid-cols-2 gap-2">
               {durations.map((duration) => (
-                <ToggleGroupItem key={duration} value={String(duration)} className="rounded-2xl border border-border/60 data-[state=on]:bg-primary data-[state=on]:text-primary-foreground">
+                <ToggleGroupItem key={duration} value={String(duration)} className="rounded-lg border border-border/60 data-[state=on]:bg-primary data-[state=on]:text-primary-foreground">
                   {duration} min
                 </ToggleGroupItem>
               ))}
             </ToggleGroup>
           </div>
 
-          <div className={dimmed ? "rounded-3xl border border-border/[0.72] bg-card p-4" : "rounded-3xl border border-border/60 bg-background/50 p-4"}>
+          <div className={dimmed ? "rounded-lg border border-border/[0.72] bg-card p-4" : "rounded-lg border border-border/60 bg-background/50 p-4"}>
             <p className="text-4xl font-semibold tabular-nums">{formatTime(remaining)}</p>
             <Progress value={progress} aria-label="Sleep timer time passed" className="mt-3 h-2" />
             <div className="mt-4 flex gap-2">
-              <Button type="button" className="flex-1 rounded-2xl" onClick={() => setRunning((v) => !v)}>
+              <Button type="button" className="flex-1" onClick={() => setRunning((v) => !v)}>
                 {running ? <Pause className="mr-2 h-4 w-4" /> : <Play className="mr-2 h-4 w-4" />}
                 {running ? "Pause" : "Start"}
               </Button>
-              <Button type="button" variant="outline" className="rounded-2xl" onClick={resetTimer} aria-label="Reset timer">
+              <Button type="button" variant="outline" onClick={resetTimer} aria-label="Reset timer">
                 <RotateCcw className="h-4 w-4" />
               </Button>
             </div>
           </div>
 
-          <div className={dimmed ? "rounded-3xl border border-border/[0.72] bg-card p-4 text-sm text-foreground" : "rounded-3xl border border-border/60 bg-muted/20 p-4 text-sm text-muted-foreground"}>
+          <div className={dimmed ? "rounded-lg border border-border/[0.72] bg-card p-4 text-sm text-foreground" : "rounded-lg border border-border/60 bg-muted/20 p-4 text-sm text-muted-foreground"}>
             Completed {recentCount} night{recentCount === 1 ? "" : "s"} recently. If you fall asleep, that is okay.
           </div>
         </div>

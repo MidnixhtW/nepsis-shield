@@ -38,7 +38,7 @@ export function ChurchYearLookBack({ today, calendar }: { today: Date; calendar:
           <p key={line}>{line}</p>
         ))}
       </div>
-      <Button type="button" variant="ghost" size="sm" className="mt-2 rounded-full" onClick={hide}>
+      <Button type="button" variant="ghost" size="sm" className="mt-2" onClick={hide}>
         Put away
       </Button>
     </Card>

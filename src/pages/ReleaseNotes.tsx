@@ -35,7 +35,7 @@ export default function ReleaseNotes() {
 
             <Separator className="my-4" />
 
-            <div className="rounded-2xl border border-border/60 bg-muted/20 p-4">
+            <div className="rounded-lg border border-border/60 bg-muted/20 p-4">
               <div className="flex items-center gap-2">
                 <ListChecks className="h-4 w-4 text-primary" />
                 <p className="text-sm font-semibold">What changed</p>

@@ -107,10 +107,10 @@ export function MemorialsCard({ today }: { today: Date }) {
         Pray for them by name: “Give rest, O Lord, to the soul of Thy servant.” Ask your priest about a memorial service, and bring kolyva if your parish keeps the custom.
       </p>
       <div className="mt-4 flex flex-wrap gap-2">
-        <Button asChild variant="outline" size="sm" className="rounded-full">
+        <Button asChild variant="outline" size="sm">
           <Link to="/pray?tab=services&service=panikhida">Pray the Panikhida</Link>
         </Button>
-        <Button asChild variant="ghost" size="sm" className="rounded-full">
+        <Button asChild variant="ghost" size="sm">
           <Link to="/pray?tab=names">Open names</Link>
         </Button>
         {nativeOn ? (
@@ -118,7 +118,7 @@ export function MemorialsCard({ today }: { today: Date }) {
             <BellRing className="h-3.5 w-3.5 text-accent" /> Memorial reminders are on
           </span>
         ) : (
-          <Button type="button" variant="ghost" size="sm" className="rounded-full" onClick={() => void remind()}>
+          <Button type="button" variant="ghost" size="sm" onClick={() => void remind()}>
             <BellRing className="mr-2 h-4 w-4" /> Remind me of memorial days
           </Button>
         )}

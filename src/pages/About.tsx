@@ -33,7 +33,7 @@ export default function About() {
   return (
     <div className="min-h-dvh bg-background text-foreground">
       <header className="mx-auto flex max-w-2xl items-center px-3 pt-[max(0.75rem,env(safe-area-inset-top))]">
-        <Button asChild variant="ghost" className="rounded-full px-3">
+        <Button asChild variant="ghost" className="px-3">
           <Link to="/today" state={LOOK_AROUND_STATE}>
             <ArrowLeft aria-hidden className="h-4 w-4" /> Today
           </Link>

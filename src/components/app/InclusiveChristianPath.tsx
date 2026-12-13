@@ -36,9 +36,9 @@ function FeatureCard({
   items: string[];
 }) {
   return (
-    <div className="rounded-2xl border border-border/60 bg-background/50 p-4">
+    <div className="rounded-lg border border-border/60 bg-background/50 p-4">
       <div className="flex items-start gap-3">
-        <span className="grid h-10 w-10 shrink-0 place-items-center rounded-2xl bg-primary/10 text-primary">
+        <span aria-hidden className="mt-0.5 shrink-0 text-muted-foreground">
           {icon}
         </span>
         <div>
@@ -68,7 +68,7 @@ function PathButton({
     <Button
       asChild
       variant={variant}
-      className="tap h-auto min-h-11 justify-start whitespace-normal rounded-2xl border-border/60 px-4 py-3 text-left leading-snug"
+      className="tap h-auto min-h-11 justify-start whitespace-normal border-border/60 px-4 py-3 text-left leading-snug"
     >
       <Link to={to}>
         <span className="min-w-0 break-words">{children}</span>
@@ -113,8 +113,7 @@ export function InclusiveChristianPath({ compact = false }: { compact?: boolean 
   return (
     <Card className="overflow-hidden">
       <div className="relative">
-        <div className="absolute inset-0 bg-gradient-to-br from-primary/10 via-transparent to-accent/10" />
-        <div className="relative p-5 sm:p-6">
+        <div className="relative">
           <div className="flex flex-wrap items-center gap-2">
             <Badge className="text-xs font-semibold text-primary">
               <HeartHandshake className="mr-1 h-3.5 w-3.5" /> Welcome
@@ -199,7 +198,7 @@ export function InclusiveChristianPath({ compact = false }: { compact?: boolean 
                 />
               </div>
 
-              <div className="mt-3 rounded-3xl border border-border/60 bg-background/50 p-4">
+              <div className="mt-3 rounded-lg border border-border/60 bg-background/50 p-4">
                 <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
                   <div>
                     <div className="flex items-center gap-2">
@@ -216,19 +215,19 @@ export function InclusiveChristianPath({ compact = false }: { compact?: boolean 
                     onValueChange={(value) => value && setLens(value as CalendarLens)}
                     className="flex flex-wrap justify-start gap-2 sm:justify-end"
                   >
-                    <ToggleGroupItem value="orthodox" className="rounded-2xl border border-border/60 px-3 text-xs font-semibold data-[state=on]:border-primary/30 data-[state=on]:bg-primary/10">
+                    <ToggleGroupItem value="orthodox" className="rounded-lg border border-border/60 px-3 text-xs font-semibold data-[state=on]:border-foreground data-[state=on]:bg-hover">
                       Orthodox
                     </ToggleGroupItem>
-                    <ToggleGroupItem value="shared" className="rounded-2xl border border-border/60 px-3 text-xs font-semibold data-[state=on]:border-primary/30 data-[state=on]:bg-primary/10">
+                    <ToggleGroupItem value="shared" className="rounded-lg border border-border/60 px-3 text-xs font-semibold data-[state=on]:border-foreground data-[state=on]:bg-hover">
                       Shared
                     </ToggleGroupItem>
-                    <ToggleGroupItem value="both" className="rounded-2xl border border-border/60 px-3 text-xs font-semibold data-[state=on]:border-primary/30 data-[state=on]:bg-primary/10">
+                    <ToggleGroupItem value="both" className="rounded-lg border border-border/60 px-3 text-xs font-semibold data-[state=on]:border-foreground data-[state=on]:bg-hover">
                       Both
                     </ToggleGroupItem>
                   </ToggleGroup>
                 </div>
 
-                <div className="mt-4 rounded-2xl border border-border/60 bg-muted/20 p-4">
+                <div className="mt-4 rounded-lg border border-border/60 bg-muted/20 p-4">
                   <h4 className="text-sm font-semibold">{selected.title}</h4>
                   <ul className="mt-2 list-disc space-y-1.5 pl-5 text-sm leading-relaxed text-muted-foreground">
                     {selected.items.map((item) => (
@@ -240,7 +239,7 @@ export function InclusiveChristianPath({ compact = false }: { compact?: boolean 
 
               <div className="mt-3 grid gap-3 lg:grid-cols-3">
                 {easternCatholic ? null : (
-                <div className="rounded-2xl border border-border/60 bg-muted/20 p-4">
+                <div className="rounded-lg border border-border/60 bg-muted/20 p-4">
                   <Compass className="h-5 w-5 text-primary" />
                   <h3 className="mt-2 text-sm font-semibold">Respectful tone</h3>
                   <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
@@ -248,14 +247,14 @@ export function InclusiveChristianPath({ compact = false }: { compact?: boolean 
                   </p>
                 </div>
                 )}
-                <div className="rounded-2xl border border-border/60 bg-muted/20 p-4">
+                <div className="rounded-lg border border-border/60 bg-muted/20 p-4">
                   <Landmark className="h-5 w-5 text-primary" />
                   <h3 className="mt-2 text-sm font-semibold">Early Church roots</h3>
                   <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
                     Keep Scripture, the Fathers, Liturgy, icons, sacraments, repentance, and the Resurrection connected as one way of life.
                   </p>
                 </div>
-                <div className="rounded-2xl border border-border/60 bg-muted/20 p-4">
+                <div className="rounded-lg border border-border/60 bg-muted/20 p-4">
                   <Info className="h-5 w-5 text-primary" />
                   <h3 className="mt-2 text-sm font-semibold">Pastoral humility</h3>
                   <p className="mt-1 text-sm leading-relaxed text-muted-foreground">

@@ -99,7 +99,7 @@ export function CommunionPrep() {
                   type="button"
                   aria-pressed={checked}
                   onClick={() => setDone((current) => (checked ? current.filter((value) => value !== index) : [...current, index]))}
-                  className="flex w-full items-start gap-3 rounded-2xl border border-border/60 bg-background/40 px-4 py-3 text-left text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                  className="flex w-full items-start gap-3 rounded-lg border border-border/60 bg-background/40 px-4 py-3 text-left text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                 >
                   <span
                     className={cn(
