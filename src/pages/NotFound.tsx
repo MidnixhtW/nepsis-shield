@@ -1,6 +1,6 @@
 import { useLocation } from "react-router";
 import { Button } from "@/components/ui/button";
-import { OrthodoxCrossIcon } from "@/components/app/OrthodoxCrossIcon";
+import { BrandMark } from "@/components/app/BrandMark";
 import { PageContainer } from "@/components/app/PageContainer";
 import { PremiumSurface } from "@/components/app/PremiumSurface";
 
@@ -10,7 +10,7 @@ const NotFound = () => {
   return (
     <PageContainer width="compact" className="grid place-items-center py-10">
       <PremiumSurface className="w-full max-w-lg text-center sm:p-8">
-        <span className="premium-icon-mark mx-auto"><OrthodoxCrossIcon className="h-6 w-6" /></span>
+        <BrandMark detail="simple" className="mx-auto h-10 w-10 text-foreground" />
         <p className="premium-eyebrow mt-5">Lost path</p>
         <h1 className="mt-2 text-3xl font-semibold tracking-[-0.04em]">Page not found</h1>
         <p className="mt-3 text-sm leading-relaxed text-muted-foreground">

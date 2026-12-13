@@ -16,7 +16,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { useAudio } from "@/components/app/AudioProvider";
-import { OrthodoxCrossIcon } from "@/components/app/OrthodoxCrossIcon";
+import { BrandMark } from "@/components/app/BrandMark";
 import { ambientTracks, sanctuaryTracks } from "@/lib/audioTracks";
 
 const TIMERS = ["Off", "15 min", "30 min", "60 min"] as const;
@@ -153,7 +153,7 @@ export function MonasticAudioPlayer() {
             <div className={cn("absolute -inset-3 rounded-full border border-primary/20 shadow-[0_0_80px_hsl(42_92%_58%/0.22)]", isPlaying && !connecting && "motion-safe:animate-pulse")} />
             <div className="relative grid h-[min(12rem,52vw)] w-[min(12rem,52vw)] place-items-center rounded-full border border-primary/35 bg-[radial-gradient(circle_at_50%_35%,hsl(42_92%_58%/0.18),transparent_48%),linear-gradient(135deg,hsl(var(--card)),hsl(var(--background)))]">
               <div className="grid h-[62%] w-[62%] place-items-center rounded-full border border-primary/25 bg-background/70 text-primary shadow-inner">
-                {live ? <Radio className="h-12 w-12" /> : <OrthodoxCrossIcon className="h-14 w-14" />}
+                {live ? <Radio className="h-12 w-12" /> : <BrandMark detail="simple" className="h-14 w-14" />}
               </div>
             </div>
           </div>
@@ -293,7 +293,7 @@ export function MonasticAudioPlayer() {
                       onClick={() => (active ? togglePlay() : playTrack(track))}
                       className={cn("flex min-h-14 w-full items-center gap-3 px-4 py-2 text-left hover:bg-accent/5", active && "bg-primary/10")}
                     >
-                      {track.kind === "radio" ? <Radio aria-hidden className="h-5 w-5 shrink-0 text-accent" /> : <OrthodoxCrossIcon className="h-5 w-5 shrink-0 text-accent" />}
+                      {track.kind === "radio" ? <Radio aria-hidden className="h-5 w-5 shrink-0 text-accent" /> : <BrandMark detail="seal" className="h-5 w-5 shrink-0 text-accent" />}
                       <span className="min-w-0 flex-1">
                         <span className="block font-semibold leading-tight">{track.title}</span>
                         <span className="block text-sm text-muted-foreground">{track.subtitle}</span>

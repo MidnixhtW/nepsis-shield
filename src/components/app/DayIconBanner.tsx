@@ -2,13 +2,13 @@ import { useState } from "react";
 import { format } from "date-fns";
 import { currentSeason, type ChurchCalendar } from "@/lib/fastingSeasons";
 import { dayIcon } from "@/lib/dayIcon";
+import { SeasonRibbon } from "@/components/app/SeasonRibbon";
 import { ShareCardButton } from "@/components/app/ShareCardButton";
 import type { DailyData } from "@/lib/orthocal";
 
 // The top of Today: the day's icon across the full width, framed like a panel on an iconostasis. Nothing is written on
-// the icon itself, so no word covers a holy face. Under it, left aligned, the feast or season in red, as feasts are
-// printed in the Church's calendar, one sentence for the day, the fast and the tone, then the credit and Share.
-// The date itself is in the header.
+// the icon itself, so no word covers a holy face. Under it, left aligned, the feast or season in ink behind the season's
+// ribbon, one line of facts for the day, the fast and the tone, then the credit and Share.
 export function DayIconBanner({
   today,
   calendar,
@@ -52,7 +52,11 @@ export function DayIconBanner({
 
   const words = (
     <>
-      <Heading className={"text-balance text-3xl leading-tight shortphone:text-2xl sm:text-4xl " + (ordinary ? "" : "text-cinnabar")}>{heading}</Heading>
+      {/* The ribbon marks where the year stands, in the season's colour; the name itself is ink, as red means "do". */}
+      <Heading className="flex items-start gap-2.5 text-balance text-3xl leading-tight shortphone:text-2xl sm:text-4xl">
+        <SeasonRibbon className="mt-[0.3em] h-[0.8em] w-[0.32em] shrink-0 text-season" />
+        <span className="min-w-0">{heading}</span>
+      </Heading>
       {line ? <p className="scripture-text mt-1 text-balance text-base text-foreground/90">{line}</p> : null}
       {fast || tone ? (
         <ul aria-label="At a glance" className="mt-2 flex flex-wrap items-center gap-x-5 gap-y-1 text-foreground/75">

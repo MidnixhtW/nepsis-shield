@@ -3,7 +3,7 @@ import { Link, useLocation } from "react-router";
 import { format } from "date-fns";
 import { ExternalLink } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { OrthodoxCrossIcon } from "@/components/app/OrthodoxCrossIcon";
+import { BrandMark } from "@/components/app/BrandMark";
 import { GREAT_FEASTS } from "@/content/greatFeasts";
 import {
   GUIDE_FASTS,
@@ -46,9 +46,7 @@ function Shell({ children }: { children: ReactNode }) {
     <div className="min-h-dvh bg-background text-foreground">
       <header className="mx-auto flex max-w-4xl items-center justify-between gap-4 px-5 pt-[max(1rem,env(safe-area-inset-top))] sm:px-8 sm:pt-6">
         <Link to="/" className="flex items-center gap-3 rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
-          <span className="premium-icon-mark h-10 w-10">
-            <OrthodoxCrossIcon className="h-5 w-5" />
-          </span>
+          <BrandMark detail="simple" className="h-9 w-9 text-foreground" />
           <span className="font-display text-base font-semibold">Nepsis Shield</span>
         </Link>
         <Button asChild variant="ghost" className="rounded-full">

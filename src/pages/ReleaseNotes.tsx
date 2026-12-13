@@ -1,7 +1,7 @@
 import { Link } from "react-router";
 import { LOOK_AROUND_STATE } from "@/lib/appEvents";
 import { BadgeCheck, CalendarDays, ListChecks } from "lucide-react";
-import { OrthodoxCrossIcon } from "@/components/app/OrthodoxCrossIcon";
+import { BrandMark } from "@/components/app/BrandMark";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -18,7 +18,7 @@ export default function ReleaseNotes() {
         eyebrow="Release log"
         title="Release notes"
         description={`What is new in Nepsis Shield. You are on version ${CURRENT_VERSION} (build ${CURRENT_BUILD}).`}
-        icon={<OrthodoxCrossIcon className="h-6 w-6" />}
+        icon={<BrandMark detail="simple" className="h-6 w-6" />}
         actions={
           <>
             <Button asChild variant="outline" className="premium-action"><Link to="/today" state={LOOK_AROUND_STATE}>Back to app</Link></Button>

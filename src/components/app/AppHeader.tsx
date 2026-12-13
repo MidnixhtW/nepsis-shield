@@ -23,7 +23,7 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/
 import { GroundMeNow } from "@/components/app/GroundMeNow";
 import { NeedHelpNow } from "@/components/app/NeedHelpNow";
 import { ProtectionPsalm } from "@/components/app/ProtectionPsalm";
-import { OrthodoxCrossIcon } from "@/components/app/OrthodoxCrossIcon";
+import { BrandMark } from "@/components/app/BrandMark";
 import { START_TUTORIAL_EVENT } from "@/components/app/QuickStartDialog";
 import { ThemeToggle } from "@/components/app/ThemeToggle";
 
@@ -229,9 +229,7 @@ export function AppHeader({ compact = false }: { compact?: boolean }) {
   return (
     <header className="flex min-w-0 items-center justify-between gap-3">
       <Link to="/today" className="group flex min-h-11 min-w-0 items-center gap-3 rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
-        <div className={"premium-icon-mark transition-transform group-hover:scale-[1.04] " + (compact ? "h-9 w-9" : "h-10 w-10")}>
-          <OrthodoxCrossIcon className="h-5 w-5" />
-        </div>
+        <BrandMark detail="simple" className="h-9 w-9 text-foreground" />
         <span className="sr-only">{compact ? "Nepsis Shield, go to Today" : ""}</span>
         <div className={compact ? "hidden" : "min-w-0"}>
           <p className="truncate font-display text-base font-semibold tracking-[-0.02em] text-foreground">Nepsis Shield</p>
@@ -268,7 +266,7 @@ export function AppHeader({ compact = false }: { compact?: boolean }) {
                 className="inline-flex items-center gap-3 rounded-lg text-left text-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring"
                 onClick={handleSecretTap}
               >
-                <span className="premium-icon-mark h-9 w-9"><OrthodoxCrossIcon className="h-4 w-4" /></span>
+                <BrandMark detail="simple" className="h-9 w-9 text-foreground" />
                 <span>Nepsis Shield</span>
               </button>
             </SheetTitle>

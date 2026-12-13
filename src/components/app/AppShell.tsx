@@ -1,6 +1,6 @@
 import { type ComponentType, type ReactNode, useMemo } from "react";
 import { UserRound } from "lucide-react";
-import { OrthodoxCrossIcon } from "@/components/app/OrthodoxCrossIcon";
+import { BrandSeal } from "@/components/app/BrandMark";
 import { CenserIcon, ChurchDomeIcon, GospelBookIcon } from "@/components/app/OrthodoxMotifs";
 import { cn } from "@/lib/utils";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
@@ -16,7 +16,7 @@ type SectionItem = [
 ];
 
 const sectionMeta: Record<AppSection, SectionItem[1]> = {
-  today: { label: "nav.today", icon: OrthodoxCrossIcon, aria: "nav.today.aria" },
+  today: { label: "nav.today", icon: BrandSeal, aria: "nav.today.aria" },
   pray: { label: "nav.pray", icon: CenserIcon, aria: "nav.pray.aria" },
   read: { label: "nav.read", icon: GospelBookIcon, aria: "nav.read.aria" },
   learn: { label: "nav.learn", icon: ChurchDomeIcon, aria: "nav.learn.aria" },

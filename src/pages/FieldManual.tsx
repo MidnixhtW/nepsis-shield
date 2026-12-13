@@ -24,7 +24,6 @@ import {
 import { DutyModeCard } from "@/components/app/DutyModeCard";
 import { CrisisResources } from "@/components/app/CrisisResources";
 import { Input } from "@/components/ui/input";
-import { OrthodoxCrossIcon } from "@/components/app/OrthodoxCrossIcon";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";

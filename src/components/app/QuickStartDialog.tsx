@@ -41,7 +41,7 @@ import { Switch } from "@/components/ui/switch";
 import { nativeRemindersAvailable } from "@/lib/systemPrayerReminders";
 import { turnOnPrayerReminder } from "@/lib/prayerReminderPrefs";
 import { toast } from "sonner";
-import { OrthodoxCrossIcon } from "@/components/app/OrthodoxCrossIcon";
+import { BrandMark } from "@/components/app/BrandMark";
 import { useSettings } from "@/hooks/useSettings";
 import type { CalendarMode } from "@/lib/settings";
 import { TraditionPicker } from "@/components/app/TraditionPicker";
@@ -489,9 +489,7 @@ export function QuickStartDialog({ children }: { children: ReactNode }) {
           {step === "welcome" ? (
             <section className="mx-auto max-w-3xl text-center">
               {/* The same mark as the header, drawn in the active theme's colors, so it never clashes with the palette. */}
-              <div className="premium-icon-mark mx-auto !h-24 !w-24">
-                <OrthodoxCrossIcon className="h-12 w-12" strokeWidth={1.4} />
-              </div>
+              <BrandMark detail="full" className="mx-auto h-24 w-24 text-foreground" />
               <p className="mt-8 text-xs font-semibold text-primary">Nepsis Shield</p>
               <h1 id="onboarding-title" className="mt-3 text-4xl font-semibold tracking-tight sm:text-6xl">
                 A small rule of prayer you can keep
