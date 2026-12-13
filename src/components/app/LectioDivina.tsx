@@ -17,7 +17,7 @@ const STEPS = [
   { name: "Read", latin: "Lectio", line: "Read the passage slowly, twice. Aloud if you can. Listen for the word or phrase that stops you." },
   { name: "Reflect", latin: "Meditatio", line: "Stay with that word. Say it over quietly. Why this word, today? What is God showing you through it?" },
   { name: "Pray", latin: "Oratio", line: "Answer Him. Thank, confess, or ask, in your own words, about what the word showed you." },
-  { name: "Rest", latin: "Contemplatio", line: "Stop speaking. Rest in God's presence for a minute or two. When thoughts come, return gently to the word." },
+  { name: "Rest", latin: "Contemplatio", line: "Stop speaking. Rest in God's presence for a minute or two. When thoughts come, return to the word." },
 ];
 
 const REST_SECONDS = 120;

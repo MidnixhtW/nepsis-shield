@@ -134,7 +134,7 @@ const responderModes: Record<ResponderMode, ResponderBrief> = {
       "Use the least forceful lawful option that protects people and restores order.",
       "Watch for despair, manipulation, illness, and danger without becoming hard-hearted.",
     ],
-    reset: "After the shift: leave the unit at the gate, pray for those still inside, and do one gentle thing at home on purpose.",
+    reset: "After the shift: leave the unit at the gate, pray for those still inside, and do one kind thing at home on purpose.",
     suitedFor: ["Corrections", "Detention", "Jail staff", "Custody teams"],
   },
   chaplain: {

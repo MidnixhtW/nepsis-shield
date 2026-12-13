@@ -118,7 +118,7 @@ const needOptions: NeedOption[] = [
   {
     id: "discipline",
     title: "Discipline in prayer",
-    description: "A steady rhythm that is small enough to keep and strong enough to shape the day.",
+    description: "A daily rule small enough to keep.",
     icon: <ShieldCheck className="h-5 w-5" />,
   },
   {
@@ -154,7 +154,7 @@ const needOptions: NeedOption[] = [
   {
     id: "exploring",
     title: "Just exploring",
-    description: "A gentle first step into prayer, reading, and watchfulness (nepsis).",
+    description: "A first step into prayer, reading and watchfulness (nepsis).",
     icon: <Sun className="h-5 w-5" />,
   },
 ];
@@ -162,7 +162,7 @@ const needOptions: NeedOption[] = [
 const rhythmOptions: RhythmOption[] = [
   {
     id: "morning",
-    title: "Morning anchor",
+    title: "Morning prayer",
     description: "Begin before the noise gathers.",
     icon: <Sun className="h-5 w-5" />,
   },
@@ -174,7 +174,7 @@ const rhythmOptions: RhythmOption[] = [
   },
   {
     id: "evening",
-    title: "Evening sanctuary",
+    title: "Evening prayer",
     description: "Let the day settle into prayer before sleep.",
     icon: <MoonStar className="h-5 w-5" />,
   },

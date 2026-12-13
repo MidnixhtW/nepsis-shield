@@ -230,7 +230,7 @@ export function PrayerReminders() {
           <h2 className="text-lg font-semibold tracking-tight">Prayer reminders</h2>
           <p className="mt-1 text-sm text-muted-foreground">
             {native || push
-              ? "A gentle notification at the time you choose, every day."
+              ? "A reminder at the time you choose, every day."
               : "In a browser, reminders go in your calendar app. Turn one on, then add it to your calendar. The Android app sends them as notifications."}
             {push ? " On iPhone, add the app to your Home Screen first." : ""}
           </p>

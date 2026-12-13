@@ -162,7 +162,7 @@ export function PrayerRule() {
             </Badge>
           </div>
           <p className="mt-1 text-sm text-muted-foreground">
-            A sufficient daily anchor: prayer, Scripture, repentance, work, intercession, and mercy.
+            Enough for each day: prayer, Scripture, repentance, work, intercession and mercy.
           </p>
         </div>
         <ListChecks className="h-5 w-5 text-muted-foreground" />
@@ -342,14 +342,14 @@ export function PrayerRule() {
                       );
                       const ics = createSimpleIcs({
                         title: "Morning prayer (Nepsis Shield)",
-                        description: "A daily anchor: prayer, Scripture, repentance, work, intercession, and mercy.",
+                        description: "Prayer, Scripture, repentance, work, intercession and mercy.",
                         start,
                         end,
                       });
                       downloadTextFile("morning-prayer.ics", ics, "text/calendar");
                     }}
                   >
-                    <CalendarPlus className="mr-2 h-4 w-4" /> Add morning anchor
+                    <CalendarPlus className="mr-2 h-4 w-4" /> Add morning prayer to calendar
                   </Button>
 
                   <Button

@@ -428,7 +428,7 @@ export const QA_ITEMS: QA[] = [
     a: [
       "Pascha is the Feast of Feasts: the celebration of Christ's Resurrection.",
       "The OCA addresses questions about the word 'Easter' and reminds readers to focus on the Christian meaning of the feast.",
-      "A practical habit: treat Great Lent, Holy Week and Pascha as one journey.",
+      "A practical habit: treat Great Lent, Holy Week and Pascha as one season.",
     ].join("\n\n"),
     sourceLabel: "OCA: Is 'Easter' a pagan feast? (Q&A)",
     sourceUrl: "https://www.oca.org/questions/liturgicalyear/is-easter-a-pagan-feast",

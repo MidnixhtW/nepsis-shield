@@ -422,7 +422,7 @@ export function SeasonJourneyCard({ today, calendar }: { today: Date; calendar: 
           onClick={() => setShowAll((open) => !open)}
           className="mt-4 inline-flex min-h-11 items-center gap-1 rounded-md text-sm font-semibold text-primary underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring decoration-1 hover:decoration-2"
         >
-          See the whole journey <ChevronDown className={cn("h-4 w-4 transition-transform", showAll && "rotate-180")} />
+          See every day <ChevronDown className={cn("h-4 w-4 transition-transform", showAll && "rotate-180")} />
         </button>
         {showAll ? (
           <>
@@ -461,7 +461,7 @@ export function SeasonJourneyCard({ today, calendar }: { today: Date; calendar: 
             onClick={() => setShowAll((open) => !open)}
             className="inline-flex items-center gap-1 rounded-md text-sm font-semibold text-primary underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring decoration-1 hover:decoration-2"
           >
-            Preview the journey <ChevronDown className={cn("h-4 w-4 transition-transform", showAll && "rotate-180")} />
+            Preview the days <ChevronDown className={cn("h-4 w-4 transition-transform", showAll && "rotate-180")} />
           </button>
           <div className="flex flex-wrap items-center gap-2">
             <ShareSeasonButton season={season} />

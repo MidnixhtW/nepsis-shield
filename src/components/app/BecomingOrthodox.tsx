@@ -43,7 +43,7 @@ export function BecomingOrthodox() {
       "Please keep me in your prayers.",
     ].filter(Boolean).join("\n");
     try {
-      if (navigator.share) await navigator.share({ title: "My journey into Orthodoxy", text });
+      if (navigator.share) await navigator.share({ title: "Becoming Orthodox", text });
       else {
         await navigator.clipboard.writeText(text);
         toast.success("Copied. Paste it in a message to your sponsor or priest.");

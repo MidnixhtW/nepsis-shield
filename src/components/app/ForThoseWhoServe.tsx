@@ -19,7 +19,7 @@ export function ForThoseWhoServe() {
         <div>
           <h2 className="text-xl font-semibold tracking-tight">For those who keep watch over others</h2>
           <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-            Every Christian keeps watch over something. Some do it for a living: military, police, fire, EMS, dispatch, corrections and chaplains. St Michael the Archangel, the app's patron, stands with them. These pages add prayer and steady guidance for that work.
+            Every Christian keeps watch over something. Some do it for a living: military, police, fire, EMS, dispatch, corrections and chaplains. St Michael the Archangel, the app's patron, stands with them. These pages add prayers and guidance for that work.
           </p>
         </div>
         <Shield className="h-5 w-5 shrink-0 text-primary" />

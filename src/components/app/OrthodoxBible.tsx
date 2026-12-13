@@ -480,7 +480,7 @@ export function OrthodoxBible() {
               </h3>
               <div className="flex items-center gap-2 text-xs text-muted-foreground">
                 <Type className="h-4 w-4" /> {prefs.fontSize}px
-                <span className="mx-1">•</span>
+                <span aria-hidden className="mx-1">·</span>
                 <WrapText className="h-4 w-4" /> {prefs.lineWidth === "wide" ? "Wide" : "Comfort"}
               </div>
             </div>

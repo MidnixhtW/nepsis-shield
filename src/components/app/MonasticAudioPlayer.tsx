@@ -29,7 +29,7 @@ function clock(seconds: number) {
   return `${m}:${String(s).padStart(2, "0")}`;
 }
 
-// The Vigil Sanctuary: a full-screen player for the daily prayers read aloud (the app's own recordings) and for
+// The full-screen player for the daily prayers read aloud (the app's own recordings) and for
 // Ancient Faith Radio, live. Everything it shows comes from the audio itself: the real time, the real text being read,
 // "Connecting" while a station loads, and a plain message when it cannot be reached.
 export function MonasticAudioPlayer() {
@@ -131,7 +131,7 @@ export function MonasticAudioPlayer() {
   }
 
   return createPortal(
-    <div role="dialog" aria-modal="true" aria-label="Vigil Sanctuary" className="fixed inset-0 z-[90] overflow-y-auto bg-background text-foreground">
+    <div role="dialog" aria-modal="true" aria-label="Prayers read aloud and radio" className="fixed inset-0 z-[90] overflow-y-auto bg-background text-foreground">
 
       <div className="relative mx-auto flex min-h-dvh max-w-3xl flex-col px-5 py-5 sm:px-8 sm:py-8">
         <div className="flex items-center justify-between gap-3">
@@ -139,7 +139,7 @@ export function MonasticAudioPlayer() {
             <ChevronDown className="h-5 w-5" />
             <span className="sr-only">Minimize player</span>
           </Button>
-          <p className="text-sm font-bold text-primary">Vigil Sanctuary</p>
+          <p className="text-sm font-semibold">Listen</p>
           <Button type="button" variant="ghost" size="icon" className="h-11 w-11" onClick={stopTrack}>
             <X className="h-5 w-5" />
             <span className="sr-only">Stop and close</span>

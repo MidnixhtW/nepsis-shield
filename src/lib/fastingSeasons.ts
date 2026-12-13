@@ -326,7 +326,7 @@ function greatLentDay(index: number, civil: Date, calendar: ChurchCalendar): Jou
     },
     39: {
       title: "The forty days are completed",
-      theme: "The forty days end today. Tomorrow, Lazarus Saturday, begins the journey into Holy Week.",
+      theme: "The forty days end today. Tomorrow is Lazarus Saturday, and then Holy Week.",
       practice: "Give thanks for whatever you kept, and ask forgiveness for what you did not. Prepare to follow Christ to Jerusalem.",
     },
   };
@@ -457,7 +457,7 @@ function paschalDay(index: number): JourneyDay {
     28: {
       title: "Sunday of the Samaritan Woman",
       theme: "At the well, Christ offers living water to a woman others overlooked, and she runs to tell her town.",
-      practice: "Share something of your faith gently with one person this week.",
+      practice: "Share something of your faith with one person this week.",
     },
     35: {
       title: "Sunday of the Blind Man",
@@ -581,7 +581,7 @@ function nativityDay(index: number, civil: Date, calendar: ChurchCalendar): Jour
     return {
       title: "The Nativity Fast begins",
       theme: "Forty days to prepare for the birth of Christ. Also called St. Philip's Fast, it begins after his feast.",
-      practice: "Choose one simple, steady practice for these forty days: a prayer, a reading, or a gift.",
+      practice: "Choose one simple practice to keep for these forty days: a prayer, a reading, or a gift.",
       prayer: ISAIAH,
     };
   }
@@ -650,7 +650,7 @@ function nativityDay(index: number, civil: Date, calendar: ChurchCalendar): Jour
     };
   }
   const weekThemes = [
-    "Set a steady rhythm. A small rule kept every day is the best preparation.",
+    "Keep a daily rhythm. A small rule kept every day is the best preparation.",
     "Watch: guard your mind from the noise of the season so there is room for Christ.",
     "Give: the fast frees up time and money for those in need.",
     "Make peace with someone before the feast, if you can.",

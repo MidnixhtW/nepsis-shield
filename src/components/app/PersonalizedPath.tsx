@@ -25,7 +25,7 @@ const needs: Array<{ id: Need; label: string; icon: typeof Heart; line: string }
   { id: "discipline", label: "Discipline", icon: Compass, line: "A small daily rule." },
   { id: "scripture", label: "Scripture", icon: BookOpen, line: "Read and reflect." },
   { id: "temptation", label: "Temptation", icon: ShieldAlert, line: "Interrupt the spiral." },
-  { id: "sleep", label: "Sleep", icon: MoonStar, line: "End the day gently." },
+  { id: "sleep", label: "Sleep", icon: MoonStar, line: "Close the day with prayer." },
   { id: "learn", label: "Learn", icon: BookOpen, line: "Understand the faith." },
 ];
 
@@ -54,7 +54,7 @@ const routes: Record<Need, Array<{ label: string; line: string; to: string; icon
   ],
   temptation: [
     { label: "Jesus Prayer", line: "A fast interruption for the moment.", to: "/pray?tab=counter", icon: Hand },
-    { label: "Prep", line: "Examine patterns without despair.", to: "/pray?tab=prep", icon: ShieldAlert },
+    { label: "Prep", line: "Prepare for confession.", to: "/pray?tab=prep", icon: ShieldAlert },
     { label: "Watchfulness path", line: "Train attention over time.", to: "/learn?tab=challenges", icon: CheckCircle2 },
   ],
   sleep: [

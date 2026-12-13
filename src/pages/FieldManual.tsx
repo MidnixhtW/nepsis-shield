@@ -129,7 +129,7 @@ const entries: ManualEntry[] = [
     title: "For the departed",
     subtitle: "When remembering the dead and grieving with hope.",
     prayer: "O Lord, remember Your servants who have departed this life. Grant them rest where there is no pain, sorrow, or sighing, but life everlasting, and comfort all who mourn in the hope of the Resurrection. Amen.",
-    practice: ["Say their names before God.", "Grieve without despair; Christ is risen.", "Ask a priest or pastor about memorial prayers and services."],
+    practice: ["Say their names before God.", "Grieve, and remember that Christ is risen.", "Ask a priest or pastor about memorial prayers and services."],
   },
   {
     id: "after-danger",

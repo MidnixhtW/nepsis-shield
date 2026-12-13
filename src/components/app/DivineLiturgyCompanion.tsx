@@ -92,11 +92,8 @@ export function DivineLiturgyCompanion() {
 
           <div className="relative">
             <div className="flex flex-wrap items-center gap-2">
-              <Badge className="text-xs font-semibold text-primary">
-                <Church className="mr-1 h-3.5 w-3.5" /> Liturgy mode
-              </Badge>
               <Badge variant="secondary" className="text-xs font-semibold">
-                Follow along • Learn responses • Stay prayerful
+                The Liturgy, with the people's responses.
               </Badge>
             </div>
 

@@ -31,7 +31,7 @@ test("create a personalized daily rule during onboarding", async ({ page }) => {
 
   await onboarding.getByRole("button", { name: /Discipline in prayer/ }).click();
   // The rule takes shape on screen as choices are made.
-  await expect(onboarding.getByLabel("Your rule so far")).toContainText("Rule for Steady Prayer");
+  await expect(onboarding.getByLabel("Your rule so far")).toContainText("Rule for Daily Prayer");
   await onboarding.getByRole("button", { name: "Continue" }).click();
 
   await onboarding.getByRole("button", { name: /Two-minute rule/ }).click();
@@ -45,7 +45,7 @@ test("create a personalized daily rule during onboarding", async ({ page }) => {
   // Today shows the rule compactly; open it to see the whole rule.
   await page.getByRole("button", { name: "Show rule" }).click();
   await expect(page.getByRole("heading", { name: "Daily prayer plan" })).toBeVisible();
-  await expect(page.getByText("Rule for Steady Prayer", { exact: true })).toBeVisible();
+  await expect(page.getByText("Rule for Daily Prayer", { exact: true })).toBeVisible();
 });
 
 test("a first visit in a hard moment can skip setup and go straight to Help", async ({ page }) => {

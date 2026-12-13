@@ -107,11 +107,8 @@ export function OrthodoxAudioLibrary() {
       <Card className="overflow-hidden py-5 sm:py-7">
         <div className="relative">
           <div className="flex flex-wrap items-center gap-2">
-            <Badge className="text-xs font-semibold text-primary">
-              <Radio className="mr-1 h-3.5 w-3.5" /> Audio sanctuary
-            </Badge>
             <Badge variant="secondary" className="text-xs font-semibold">
-              Chant • prayers • homilies • Scripture
+              Chant, homilies and readings
             </Badge>
 
           </div>
@@ -123,8 +120,8 @@ export function OrthodoxAudioLibrary() {
               </p>
             </div>
             <div className="flex flex-wrap gap-2">
-            <Button type="button" className="h-12 px-6 font-bold text-primary-foreground transition-transform duration-200 active:scale-[0.985]" onClick={openSanctuary}>
-              <PlayCircle className="mr-2 h-5 w-5" /> Enter sanctuary
+            <Button type="button" className="h-12 px-6 font-bold text-primary-foreground" onClick={openSanctuary}>
+              <PlayCircle className="mr-2 h-5 w-5" /> Open the player
             </Button>
             <Button type="button" variant="outline" className="h-12 px-6 font-bold" onClick={openRadio}>
               <Radio className="mr-2 h-5 w-5" /> Live chant radio

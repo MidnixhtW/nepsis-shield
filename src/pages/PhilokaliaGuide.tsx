@@ -168,11 +168,11 @@ function guideResponse(input: string) {
   }
 
   if (includesAny(q, ["confession", "confess", "shame", "guilt", "repent"])) {
-    return `Prepare for confession simply: pray Psalm 50/51, ask God for truth without despair, and write a short plain list of sins without long explanations or self-defense.\n\nRepentance is not self-hatred. It is returning to Christ with honesty, humility, and hope. If you feel crushed by shame, keep the preparation shorter and more concrete: what happened, what pattern you see, and what mercy you need.\n\nStart with ${sourcesToCheck} for trustworthy Orthodox background on repentance, confession, and parish life.\n\n${priestReminder}`;
+    return `Prepare for confession simply: pray Psalm 50/51, ask God to show you the truth and do not despair, and write a short plain list of sins without long explanations or self-defense.\n\nRepentance is not self-hatred. It is returning to Christ with honesty, humility, and hope. If you feel crushed by shame, keep the preparation shorter and more concrete: what happened, what pattern you see, and what mercy you need.\n\nStart with ${sourcesToCheck} for trustworthy Orthodox background on repentance, confession, and parish life.\n\n${priestReminder}`;
   }
 
   if (includesAny(q, ["pray", "prayer", "rule", "jesus prayer", "distracted", "failing"])) {
-    return `Begin smaller than your ambition. A humble rule might be: the Trisagion prayers, the Lord’s Prayer, one short Psalm or Gospel reading, and a few minutes of the Jesus Prayer. Keep it steady.\n\nWhen distracted, return gently. Do not judge prayer by emotion, length, novelty, or intensity. What matters is faithfulness before God.\n\nFor grounding, start with ${sourcesToCheck}, especially the Church’s public prayers and basic catechesis.\n\n${priestReminder}`;
+    return `Begin smaller than your ambition. A humble rule might be: the Trisagion prayers, the Lord’s Prayer, one short Psalm or Gospel reading, and a few minutes of the Jesus Prayer. Keep it every day.\n\nWhen distracted, return to the prayer. Do not judge prayer by emotion, length, novelty, or intensity. What matters is faithfulness before God.\n\nFor grounding, start with ${sourcesToCheck}, especially the Church’s public prayers and basic catechesis.\n\n${priestReminder}`;
   }
 
   if (includesAny(q, ["fast", "fasting", "food", "lent", "wednesday", "friday"])) {

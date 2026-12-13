@@ -210,7 +210,7 @@ export function TodayOverview({ onNavigate, onOpenRoute }: {
                 <HeartPulse aria-hidden className="h-5 w-5 shrink-0 text-accent" />
                 <div className="min-w-0 flex-1">
                   <p className="text-sm font-semibold">Under pressure?</p>
-                  <p className="text-sm text-foreground/75">Breathe, orient, pray, act. Four steps, about a minute.</p>
+                  <p className="text-sm text-foreground/75">A one-minute reset, in four steps.</p>
                 </div>
                 <GroundResetButton variant="outline" size="sm" defaultOpen={groundOnLoad}>
                   Start reset

@@ -488,7 +488,7 @@ export default function Privacy() {
           <Alert className="rounded-lg border-border">
             <AlertTitle className="text-sm font-semibold">What's included in the encrypted backup</AlertTitle>
             <AlertDescription className="mt-1 text-xs text-muted-foreground">
-              • Journal notes • Confession prep (checks + notes) • "Lord Jesus Christ, Son of God, have mercy on me, a sinner" counter • Prayer Rule progress • Bible bookmarks • Reading plans • Save settings.
+              Journal notes, confession preparation (checks and notes), the Jesus Prayer counter, prayer rule progress, Bible bookmarks, reading plans and save settings.
               <br />
               Anything outside these sections is excluded. Avoid plaintext/manual backups (like copy/paste or screenshots) for sensitive notes.
             </AlertDescription>

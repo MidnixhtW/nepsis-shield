@@ -27,7 +27,7 @@ const steps = [
   },
   {
     title: "Jesus Prayer",
-    body: "Lord Jesus Christ, Son of God, have mercy on me, a sinner. Repeat gently until the timer ends or you fall asleep.",
+    body: "Lord Jesus Christ, Son of God, have mercy on me, a sinner. Repeat slowly until the timer ends or you fall asleep.",
   },
 ];
 

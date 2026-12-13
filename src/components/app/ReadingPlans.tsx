@@ -225,7 +225,7 @@ export function ReadingPlans() {
           <p className="text-sm">
             {gospelStart ? (
               <>
-                Started: <span className="font-semibold">{gospelStart}</span> • Day {gospelDayIndex + 1}
+                Started <span className="font-semibold">{gospelStart}</span>, day {gospelDayIndex + 1}
               </>
             ) : (
               <span className="text-muted-foreground">Not started yet.</span>

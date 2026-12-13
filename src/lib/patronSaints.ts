@@ -210,7 +210,7 @@ export const patronNeeds: PatronNeed[] = [
     need: "Animals and creation",
     saints: "Saint Mamas of Caesarea",
     search: "Mamas Caesarea",
-    note: "For animals, pets, livestock, and gentle care for God's creation.",
+    note: "For animals, pets, livestock, and care for God's creation.",
     keywords: ["animal", "animals", "pet", "pets", "livestock", "creation", "nature", "gentle", "care", "farm"],
     prayer:
       "Holy Martyr Mamas, pray to God for me. Ask the Lord to teach me gentleness, gratitude, and faithful care for every creature entrusted to me. Amen.",
@@ -543,7 +543,7 @@ export const patronNeeds: PatronNeed[] = [
     need: "Abuse survivors and wounded families",
     saints: "Saint Olga of Alaska",
     search: "Olga Alaska",
-    note: "For abuse survivors, women in pain, families carrying trauma, and gentle healing.",
+    note: "For abuse survivors, women in pain, families carrying trauma, and healing.",
     keywords: ["abuse", "survivor", "trauma", "women", "family", "wound", "healing", "gentle", "pain", "safety"],
     prayer:
       "Blessed Olga, pray to God for the wounded. Ask Christ to protect the vulnerable, heal trauma, and surround every sufferer with mercy and safety. Amen.",
@@ -837,10 +837,10 @@ export const patronNeeds: PatronNeed[] = [
       "Holy Patrick, pray to God for me. Ask Christ to free me from fear, teach me forgiveness, and make my life a witness to His light. Amen.",
   },
   {
-    need: "Gentle teaching and pastoral patience",
+    need: "Patient teaching and pastoral care",
     saints: "Saint Aidan of Lindisfarne",
     search: "Aidan Lindisfarne",
-    note: "For teachers, pastors, gentle evangelism, and patient formation.",
+    note: "For teachers, pastors, sharing the faith, and patient formation.",
     keywords: ["teacher", "pastor", "gentle", "evangelism", "patience", "formation", "mission", "student", "guide", "peace"],
     prayer:
       "Holy Aidan, pray to God for me. Ask Christ to make my words gentle, patient, and full of His peace. Amen.",
@@ -876,7 +876,7 @@ export const patronNeeds: PatronNeed[] = [
     need: "Order in work and prayer",
     saints: "Saint Benedict of Nursia",
     search: "Benedict Nursia",
-    note: "For a steady daily rhythm, balancing work and prayer, and keeping a rule of life.",
+    note: "For a daily rhythm, balancing work and prayer, and keeping a rule of life.",
     keywords: ["routine", "rule", "schedule", "discipline", "work", "balance", "order", "rhythm", "monastic", "habit"],
     prayer:
       "Holy Father Benedict, pray to God for me. Help me to pray and to work in good order, to listen with the ear of my heart, and to prefer nothing to the love of Christ. Amen.",

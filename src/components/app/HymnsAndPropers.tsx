@@ -111,8 +111,8 @@ export function HymnsAndPropers() {
           </div>
 
           <p className="break-words text-sm text-muted-foreground">
-            Sources: "{buildOcaDailyUrl(today)}" • "{formatGoarchChapelUrl(today)}" •
-            "https://www.oca.org/saints/troparia" • "https://dcs.goarch.org/goa/dcs/dcs.html"
+            Sources: {buildOcaDailyUrl(today)}, {formatGoarchChapelUrl(today)},
+            https://www.oca.org/saints/troparia and https://dcs.goarch.org/goa/dcs/dcs.html
           </p>
         </div>
       </Card>

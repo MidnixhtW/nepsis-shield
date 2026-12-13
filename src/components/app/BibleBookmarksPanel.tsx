@@ -71,7 +71,7 @@ export function BibleBookmarksPanel({
               value="alpha"
               className="h-11 rounded-lg border border-border/60 px-3 text-xs font-semibold data-[state=on]:border-foreground data-[state=on]:bg-hover"
             >
-              A–Z
+              A to Z
             </ToggleGroupItem>
           </ToggleGroup>
         </div>
@@ -89,7 +89,7 @@ export function BibleBookmarksPanel({
               <div>
                 <p className="text-sm font-semibold">{b.ref}</p>
                 <p className="mt-1 text-sm text-muted-foreground">
-                  Base: {b.base.toUpperCase()} • {new Date(b.createdAt).toLocaleDateString()}
+                  {b.base.toUpperCase()}, saved {new Date(b.createdAt).toLocaleDateString()}
                 </p>
               </div>
               <div className="flex gap-2">

@@ -115,11 +115,8 @@ export function InclusiveChristianPath({ compact = false }: { compact?: boolean 
       <div className="relative">
         <div className="relative">
           <div className="flex flex-wrap items-center gap-2">
-            <Badge className="text-xs font-semibold text-primary">
-              <HeartHandshake className="mr-1 h-3.5 w-3.5" /> Welcome
-            </Badge>
             <Badge className="text-xs font-semibold text-muted-foreground">
-              Orthodox • Every Christian welcome
+              Orthodox, and open to every Christian
             </Badge>
           </div>
 
@@ -142,7 +139,7 @@ export function InclusiveChristianPath({ compact = false }: { compact?: boolean 
                 <Hand className="mr-2 h-4 w-4" /> Start with prayer
               </PathButton>
               <PathButton to="/learn?tab=qa">
-                <MessageCircleQuestion className="mr-2 h-4 w-4" /> Learn Orthodoxy gently
+                <MessageCircleQuestion className="mr-2 h-4 w-4" /> Learn about Orthodoxy
               </PathButton>
 
             </div>

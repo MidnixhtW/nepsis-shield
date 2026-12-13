@@ -94,7 +94,7 @@
     {
       "name": "60-second reset",
       "short_name": "Reset",
-      "description": "Breathe, orient, pray, act.",
+      "description": "A one-minute reset.",
       "url": "/today#ground",
       "icons": [
         {
