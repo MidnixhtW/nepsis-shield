@@ -14,7 +14,7 @@
 
 /* In drawing units, so the label keeps its place inside the loop at any root font size. */
 .label {
-  fill: hsl(var(--muted-foreground));
+  fill: hsl(var(--ink-soft));
   font-size: 15px;
   font-weight: 500;
 }

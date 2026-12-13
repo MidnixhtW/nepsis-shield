@@ -17,7 +17,7 @@ export const en = {
 
   "header.help": "Help",
   "header.help.aria": "Need help now",
-  "header.reset.aria": "60-second reset",
+  "header.reset.aria": "Prayer in a hard moment",
   "header.menu": "Open menu",
 
   "pray.title": "Pray",

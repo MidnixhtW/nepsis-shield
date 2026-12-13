@@ -22,7 +22,7 @@
   margin-top: var(--space-1);
   font-size: var(--text-sm);
   line-height: 1.4rem;
-  color: hsl(var(--muted-foreground));
+  color: hsl(var(--ink-soft));
 }
 
 .change {
@@ -30,15 +30,15 @@
   min-height: var(--tap);
   align-items: center;
   font-weight: 600;
-  color: hsl(var(--foreground));
+  color: hsl(var(--ink));
   text-decoration: underline;
-  text-decoration-color: hsl(var(--border));
+  text-decoration-color: hsl(var(--rule));
   text-underline-offset: 3px;
 }
 
 @media (hover: hover) {
   .change:hover {
-    text-decoration-color: hsl(var(--foreground));
+    text-decoration-color: hsl(var(--ink));
   }
 }
 

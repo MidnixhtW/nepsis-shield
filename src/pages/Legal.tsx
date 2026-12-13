@@ -10,7 +10,7 @@ import css from "./Legal.module.css";
 
 export type LegalDoc = "privacy" | "terms" | "cookies";
 
-type Section = { heading: string; body: ReactNode };
+type Section = { heading: string; body: ReactNode; id?: string };
 
 const DOCS: Record<LegalDoc, { path: string; title: string; intro: string }> = {
   privacy: {
@@ -25,8 +25,8 @@ const DOCS: Record<LegalDoc, { path: string; title: string; intro: string }> = {
   },
   cookies: {
     path: "/cookies",
-    title: "Cookie Policy",
-    intro: "Nepsis Shield uses no cookies. This page explains what it stores on your device instead.",
+    title: "Cookies",
+    intro: "Nepsis Shield sets no cookies.",
   },
 };
 
@@ -98,7 +98,45 @@ const PRIVACY: Section[] = [
         </p>
         <p>
           You can delete all of it by clearing the site's data in your browser or the app's data in Android settings, or by uninstalling the app.
-          The <L to="/cookies">Cookie Policy</L> lists what is stored and why.
+          This deletes your notes and progress too, so make an encrypted backup on the <L to="/privacy#backup">Your data</L> page first if
+          you want to keep them.
+        </p>
+      </>
+    ),
+  },
+  {
+    heading: "Cookies and device storage",
+    id: "storage",
+    body: (
+      <>
+        <p>
+          Nepsis Shield sets no cookies, and no outside service sets cookies through it. Fonts and icons are served from our own site. To work
+          offline and remember your choices, the app uses your browser's or phone's own storage:
+        </p>
+        <List
+          items={[
+            <>
+              <span className={css.term}>Local storage:</span> settings, your prayer rule, progress, favorites, notes,
+              prayers you are learning, and the prayer groups you belong to. It stays until you delete it.
+            </>,
+            <>
+              <span className={css.term}>Session storage:</span> short-lived copies of calendar and Bible text, so the same
+              thing is not downloaded twice. It is cleared when you close the tab.
+            </>,
+            <>
+              <span className={css.term}>IndexedDB:</span> the next two weeks of the Church calendar, so Today works without a
+              signal, and the Bible chapters you have opened (the most recent few hundred, for up to 30 days), so they open again without one.
+            </>,
+            <>
+              <span className={css.term}>Cache storage:</span> the app's own files, and any recordings you save for offline
+              listening.
+            </>,
+          ]}
+        />
+        <p>
+          None of this is sent to us or used to track you. Laws such as the EU ePrivacy rules require consent only for storage that the service
+          you asked for does not need, such as advertising or tracking. Everything above is needed for the features you use, so the app shows no
+          cookie banner. If that ever changes, we will ask first.
         </p>
       </>
     ),
@@ -331,73 +369,22 @@ const TERMS: Section[] = [
   },
 ];
 
+// The old Cookie Policy address stays working and points to the storage section of the Privacy Policy.
 const COOKIES: Section[] = [
   {
     heading: "No cookies",
     body: (
       <p>
-        Nepsis Shield does not set cookies, and no outside service sets cookies through it. Fonts and icons are served from our own site, and
-        website visit counts use no cookies. The app has no advertising or cross-site tracking of any kind.
+        No outside service sets cookies through the app either. What Nepsis Shield keeps on your device, and why, is in the{" "}
+        <L to="/privacy-policy#storage">Privacy Policy</L>.
       </p>
     ),
-  },
-  {
-    heading: "What the app stores on your device instead",
-    body: (
-      <>
-        <p>To work offline and remember your choices, the app uses your browser's or phone's own storage:</p>
-        <List
-          items={[
-            <>
-              <span className={css.term}>Local storage:</span> settings, your prayer rule, progress, favorites, notes,
-              prayers you are learning, and the prayer groups you belong to. It stays until you delete it.
-            </>,
-            <>
-              <span className={css.term}>Session storage:</span> short-lived copies of calendar and Bible text, so the same
-              thing is not downloaded twice. It is cleared when you close the tab.
-            </>,
-            <>
-              <span className={css.term}>IndexedDB:</span> the next two weeks of the Church calendar, so Today works without a
-              signal, and the Bible chapters you have opened (the most recent few hundred, for up to 30 days), so they open again without one.
-            </>,
-            <>
-              <span className={css.term}>Cache storage:</span> the app's own files, and any recordings you save for offline
-              listening.
-            </>,
-          ]}
-        />
-        <p>None of this is sent to us or used to track you. It only does what you asked the app to do.</p>
-      </>
-    ),
-  },
-  {
-    heading: "Do you need to agree to anything?",
-    body: (
-      <p>
-        No. Laws such as the EU ePrivacy rules require consent for cookies and similar storage that are not needed for the service you asked for,
-        such as advertising or tracking. Everything above is needed for the features you use, so the app shows no cookie banner. If that ever
-        changes, we will ask first.
-      </p>
-    ),
-  },
-  {
-    heading: "How to clear it",
-    body: (
-      <p>
-        Clear the site's data in your browser's settings, or clear the app's storage or uninstall it on Android. This deletes your notes and
-        progress too, so make an encrypted backup on the <L to="/privacy#backup">Your data</L> page first if you want to keep them.
-      </p>
-    ),
-  },
-  {
-    heading: "Questions",
-    body: <p>{contact}</p>,
   },
 ];
 
 const CONTENT: Record<LegalDoc, Section[]> = { privacy: PRIVACY, terms: TERMS, cookies: COOKIES };
 
-/** The Privacy Policy, Terms of Use and Cookie Policy, in plain words. */
+/** The Privacy Policy and Terms of Use, in plain words, and the short page left at the old Cookie Policy address. */
 export default function Legal({ doc }: { doc: LegalDoc }) {
   const meta = DOCS[doc];
   return (
@@ -411,7 +398,7 @@ export default function Legal({ doc }: { doc: LegalDoc }) {
         }
       />
       <nav aria-label="Policy pages" className={css.tabs}>
-        {(Object.keys(DOCS) as LegalDoc[]).map((key) => (
+        {(["privacy", "terms"] as LegalDoc[]).map((key) => (
           <NavLink
             key={key}
             to={DOCS[key].path}
@@ -425,7 +412,7 @@ export default function Legal({ doc }: { doc: LegalDoc }) {
         <div className={css.body}>
           <p className={css.intro}>{meta.intro}</p>
           {CONTENT[doc].map((section) => (
-            <section key={section.heading} className={css.section}>
+            <section key={section.heading} id={section.id} className={css.section}>
               <h2 className={css.sectionTitle}>{section.heading}</h2>
               {section.body}
             </section>

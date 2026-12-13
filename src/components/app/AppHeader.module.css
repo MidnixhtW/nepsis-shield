@@ -18,7 +18,7 @@
 .mark {
   height: 2.25rem;
   width: 2.25rem;
-  color: hsl(var(--foreground));
+  color: hsl(var(--ink));
 }
 
 .name {
@@ -30,7 +30,7 @@
   letter-spacing: var(--heading-tracking);
   font-size: var(--text-base);
   line-height: 1.65rem;
-  color: hsl(var(--foreground));
+  color: hsl(var(--ink));
 }
 
 .actions {
@@ -47,7 +47,14 @@
 }
 
 .menuButton {
-  color: hsl(var(--foreground));
+  color: hsl(var(--ink));
+}
+
+/* Wide screens show the tabs in the header, and every menu item has a home in a tab, so the menu is for phones. */
+@media (min-width: 1120px) {
+  .actions .menuButton {
+    display: none;
+  }
 }
 
 /* Help now: a plain word, so it reads as type and not as a stock symbol. */
@@ -59,7 +66,7 @@
   font-size: var(--text-sm);
   line-height: 1.4rem;
   font-weight: 600;
-  color: hsl(var(--foreground));
+  color: hsl(var(--ink));
 }
 
 .panel {
@@ -68,8 +75,8 @@
   flex-direction: column;
   gap: 0;
   overflow: hidden;
-  border-left-color: hsl(var(--border));
-  background-color: hsl(var(--background));
+  border-left-color: hsl(var(--rule));
+  background-color: hsl(var(--page));
   padding: 0;
 }
 
@@ -101,7 +108,7 @@
 .helpAccordion {
   border-radius: var(--radius);
   border: var(--hairline);
-  background-color: hsl(var(--card));
+  background-color: hsl(var(--leaf));
   padding-inline: var(--space-5);
 }
 
@@ -123,7 +130,7 @@
   gap: var(--space-3);
   border-radius: var(--radius);
   text-align: left;
-  color: hsl(var(--foreground));
+  color: hsl(var(--ink));
 }
 
 .menuBody {
@@ -152,7 +159,7 @@
   width: 1rem;
   height: 1rem;
   transform: translateY(-50%);
-  color: hsl(var(--muted-foreground));
+  color: hsl(var(--ink-soft));
 }
 
 .searchInput {
@@ -161,7 +168,7 @@
 }
 
 .section {
-  border-top: 1px solid hsl(var(--border) / 0.35);
+  border-top: 1px solid hsl(var(--rule) / 0.35);
   padding-top: var(--space-4);
 }
 
@@ -175,7 +182,7 @@
   font-size: var(--text-xs);
   line-height: 1.15rem;
   font-weight: 600;
-  color: hsl(var(--muted-foreground));
+  color: hsl(var(--ink-soft));
 }
 
 .sectionBody {
@@ -219,7 +226,7 @@
   white-space: nowrap;
   font-weight: 600;
   line-height: var(--leading-tight);
-  color: hsl(var(--foreground));
+  color: hsl(var(--ink));
 }
 
 .rowLabelQuiet {
@@ -234,7 +241,7 @@
   white-space: nowrap;
   font-size: var(--text-xs);
   line-height: 1.15rem;
-  color: hsl(var(--muted-foreground));
+  color: hsl(var(--ink-soft));
 }
 
 .rowMetaTight {
@@ -248,7 +255,7 @@
   padding-inline: var(--space-3);
   font-size: var(--text-sm);
   line-height: 1.4rem;
-  color: hsl(var(--foreground));
+  color: hsl(var(--ink));
 }
 
 .seasonLine {
@@ -259,7 +266,7 @@
   padding-inline: var(--space-3);
   font-size: var(--text-sm);
   line-height: var(--leading-body);
-  color: hsl(var(--muted-foreground));
+  color: hsl(var(--ink-soft));
 }
 
 .inset {
@@ -267,9 +274,9 @@
 }
 
 .version {
-  border-top: 1px solid hsl(var(--border) / 0.45);
+  border-top: 1px solid hsl(var(--rule) / 0.45);
   padding: var(--space-3) var(--space-3) 0;
   font-size: var(--text-xs);
   line-height: 1.15rem;
-  color: hsl(var(--muted-foreground));
+  color: hsl(var(--ink-soft));
 }

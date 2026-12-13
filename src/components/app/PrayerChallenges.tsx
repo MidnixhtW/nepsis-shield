@@ -1,33 +1,23 @@
 import { useState } from "react";
-import { Check } from "@/components/icons";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
-import { getStoredItem, setStoredItem } from "@/lib/deviceStorage";
-import { markHabitComplete } from "@/lib/dailyHabits";
-import { toast } from "sonner";
-import { classes } from "@/lib/classes";
 import css from "./PrayerChallenges.module.css";
 
-const STORE_KEY = "prayer-challenges:v1";
-
-type Challenge = {
+// Short orders of prayer and reading, read in order. Nothing is ticked off or counted.
+type Order = {
   id: string;
   title: string;
   subtitle: string;
-  days: string[];
-  habit?: "prayer" | "reading" | "reflection" | "mercy";
+  items: string[];
 };
 
-type ChallengeStore = Record<string, { startedAt?: number; completedDays: number[] }>;
-
-const challenges: Challenge[] = [
+const orders: Order[] = [
   {
     id: "jesus-prayer-7",
-    title: "7 Days of the Jesus Prayer",
-    subtitle: "Short, repeatable practice for attention and mercy.",
-    habit: "prayer",
-    days: [
+    title: "The Jesus Prayer",
+    subtitle: "A short prayer to say slowly, with attention.",
+    items: [
       "Say the Jesus Prayer slowly, with attention, for a few minutes.",
       "Say the Jesus Prayer slowly, with attention, for a few minutes.",
       "Pray it for someone who frustrates you.",
@@ -39,10 +29,9 @@ const challenges: Challenge[] = [
   },
   {
     id: "psalms-7",
-    title: "7 Days with the Psalms",
+    title: "Seven Psalms",
     subtitle: "A simple way back into Scripture and prayer.",
-    habit: "reading",
-    days: [
+    items: [
       "Read Psalm 1 and choose one phrase to carry.",
       "Read Psalm 22/23 and pray for trust.",
       "Read Psalm 50/51 and ask for a clean heart.",
@@ -54,28 +43,23 @@ const challenges: Challenge[] = [
   },
   {
     id: "watchfulness-14",
-    title: "14 Days of Watchfulness",
-    subtitle: "Small prompts for discipline without panic or shame.",
-    habit: "reflection",
-    days: Array.from({ length: 14 }, (_, index) => {
-      const prompts = [
-        "Notice one thought before acting on it.",
-        "Pause before one reply; answer with peace.",
-        "Keep one meal simple and give thanks.",
-        "Put the phone away for ten quiet minutes.",
-        "Make a short examination before sleep.",
-        "Ask forgiveness quickly if you wound someone.",
-        "Do one hidden act of mercy.",
-      ];
-      return prompts[index % prompts.length];
-    }),
+    title: "Watchfulness",
+    subtitle: "Small acts of attention to keep through the day.",
+    items: [
+      "Notice one thought before acting on it.",
+      "Pause before one reply; answer with peace.",
+      "Keep one meal simple and give thanks.",
+      "Put the phone away for ten quiet minutes.",
+      "Make a short examination before sleep.",
+      "Ask forgiveness quickly if you wound someone.",
+      "Do one hidden act of mercy.",
+    ],
   },
   {
     id: "mercy-7",
-    title: "7 Days of Mercy",
+    title: "Works of mercy",
     subtitle: "Practice love in concrete, quiet ways.",
-    habit: "mercy",
-    days: [
+    items: [
       "Pray by name for someone who needs help.",
       "Send one encouraging message.",
       "Do one chore or task without announcing it.",
@@ -87,139 +71,47 @@ const challenges: Challenge[] = [
   },
 ];
 
-function readStore(): ChallengeStore {
-  return getStoredItem<ChallengeStore>(STORE_KEY) ?? {};
-}
-
-function saveStore(store: ChallengeStore) {
-  setStoredItem(STORE_KEY, store);
-}
-
 export function PrayerChallenges() {
-  const [store, setStore] = useState(readStore);
-  const [selectedId, setSelectedId] = useState(challenges[0].id);
-  const selected = challenges.find((challenge) => challenge.id === selectedId) ?? challenges[0];
-  const selectedState = store[selected.id] ?? { completedDays: [] };
-  const completedCount = selectedState.completedDays.length;
-  const nextDay = Math.min(completedCount + 1, selected.days.length);
-
-  function update(next: ChallengeStore) {
-    setStore(next);
-    saveStore(next);
-  }
-
-  function startChallenge(challenge: Challenge) {
-    update({
-      ...store,
-      [challenge.id]: store[challenge.id] ?? { startedAt: Date.now(), completedDays: [] },
-    });
-    setSelectedId(challenge.id);
-  }
-
-  function toggleDay(dayIndex: number) {
-    const current = store[selected.id] ?? { startedAt: Date.now(), completedDays: [] };
-    const exists = current.completedDays.includes(dayIndex);
-    const completedDays = exists
-      ? current.completedDays.filter((day) => day !== dayIndex)
-      : [...current.completedDays, dayIndex].sort((a, b) => a - b);
-
-    update({ ...store, [selected.id]: { ...current, completedDays } });
-
-    if (!exists) {
-      if (selected.habit) markHabitComplete(selected.habit, true);
-      toast.success("Noted. Glory to God.");
-    }
-  }
-
-  function resetSelected() {
-    const next = { ...store };
-    delete next[selected.id];
-    update(next);
-  }
+  const [selectedId, setSelectedId] = useState(orders[0].id);
+  const selected = orders.find((order) => order.id === selectedId) ?? orders[0];
 
   return (
     <div className={css.page}>
       <Card className={css.card}>
-        <div className={css.head}>
-          <div>
-            <p className={css.intro}>
-              Short Orthodox practice plans for prayer, Scripture, watchfulness, and mercy.
-            </p>
-          </div>
-        </div>
+        <p className={css.intro}>
+          Short Orthodox orders of prayer, Scripture, watchfulness and mercy.
+        </p>
       </Card>
 
       <div className={css.layout}>
         <div className={css.picker}>
-          {challenges.map((challenge) => {
-            const count = store[challenge.id]?.completedDays.length ?? 0;
-            const active = challenge.id === selected.id;
-            return (
-              <Button
-                key={challenge.id}
-                type="button"
-                variant={active ? "secondary" : "outline"}
-                className={css.pick}
-                onClick={() => startChallenge(challenge)}
-              >
-                <span className={css.pickText}>
-                  <span className={css.pickTitle}>{challenge.title}</span>
-                  <span className={css.pickMeta}>
-                    {count ? `Day ${Math.min(count + 1, challenge.days.length)} of ${challenge.days.length}` : `${challenge.days.length} days`}
-                  </span>
-                </span>
-              </Button>
-            );
-          })}
+          {orders.map((order) => (
+            <Button
+              key={order.id}
+              type="button"
+              variant={order.id === selected.id ? "secondary" : "outline"}
+              className={css.pick}
+              aria-pressed={order.id === selected.id}
+              onClick={() => setSelectedId(order.id)}
+            >
+              <span className={css.pickTitle}>{order.title}</span>
+            </Button>
+          ))}
         </div>
 
         <Card className={css.card}>
-          <div className={css.head}>
-            <div>
-              <h3 className={css.title}>{selected.title}</h3>
-              <p className={css.subtitle}>{selected.subtitle}</p>
-            </div>
-            <Button type="button" variant="outline" onClick={resetSelected}>
-              Reset
-            </Button>
-          </div>
-
-          {/* Where you are on the path, with no percent and no bar: a missed day just waits. */}
-          <p className={classes("meta-label", css.progress)}>
-            {completedCount >= selected.days.length ? "The path is finished. Begin again whenever you wish." : `Day ${completedCount + 1} of ${selected.days.length}`}
-          </p>
+          <h3 className={css.title}>{selected.title}</h3>
+          <p className={css.subtitle}>{selected.subtitle}</p>
 
           <Separator className={css.separator} />
 
-          <div className={css.focus}>
-            <p className={css.focusLabel}>
-              Today’s focus: Day {nextDay}
-            </p>
-            <p className={css.focusText}>
-              {selected.days[nextDay - 1]}
-            </p>
-          </div>
-
-          <div className={css.days}>
-            {selected.days.map((day, index) => {
-              const dayNumber = index + 1;
-              const done = selectedState.completedDays.includes(dayNumber);
-              return (
-                <button
-                  key={dayNumber}
-                  type="button"
-                  className={classes("tap", css.day)}
-                  onClick={() => toggleDay(dayNumber)}
-                >
-                  <Check className={css.dayCheck} data-done={done || undefined} />
-                  <span>
-                    <span className={css.dayLabel}>Day {dayNumber}</span>
-                    <span className={css.dayText}>{day}</span>
-                  </span>
-                </button>
-              );
-            })}
-          </div>
+          <ul className={css.items}>
+            {selected.items.map((item, index) => (
+              <li key={index} className={css.item}>
+                {item}
+              </li>
+            ))}
+          </ul>
         </Card>
       </div>
     </div>

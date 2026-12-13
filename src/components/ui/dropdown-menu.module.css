@@ -5,9 +5,9 @@
   overflow: hidden;
   border-radius: var(--radius);
   border: var(--hairline);
-  background-color: hsl(var(--popover));
+  background-color: hsl(var(--float));
   padding: var(--space-1);
-  color: hsl(var(--popover-foreground));
+  color: hsl(var(--float-ink));
   box-shadow: var(--shadow-pop);
 }
 
@@ -35,7 +35,7 @@
 
 .item:focus {
   background-color: hsl(var(--hover));
-  color: hsl(var(--foreground));
+  color: hsl(var(--ink));
 }
 
 .item[data-disabled] {
@@ -48,13 +48,13 @@
   font-size: var(--text-xs);
   line-height: 1.15rem;
   font-weight: 500;
-  color: hsl(var(--muted-foreground));
+  color: hsl(var(--ink-soft));
 }
 
 .separator {
   margin: var(--space-1) calc(var(--space-1) * -1);
   height: 1px;
-  background-color: hsl(var(--border));
+  background-color: hsl(var(--rule));
 }
 
 @keyframes fadeIn {

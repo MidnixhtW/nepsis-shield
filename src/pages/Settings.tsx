@@ -46,6 +46,7 @@ import {
   type ResponderMode,
 } from "@/lib/responderMode";
 import { classes } from "@/lib/classes";
+import { START_TUTORIAL_EVENT } from "@/components/app/QuickStartDialog";
 
 const calendarModes = ["gregorian", "julian", "western"] as const;
 const jurisdictions = ["oca", "goarch", "antiochian", "rocor", "melkite", "ruthenian"] as const;
@@ -80,25 +81,21 @@ export default function Settings() {
   function saveCalendarMode(value: string) {
     if (!isCalendarMode(value)) return;
     updateSettings({ calendarMode: value });
-    toast("Calendar updated", { description: "Today and the readings now follow this calendar." });
   }
 
   function saveJurisdiction(value: string) {
     if (!isJurisdiction(value)) return;
     updateSettings({ jurisdiction: value });
-    toast("Jurisdiction updated", { description: "Church links and parish finders now follow it." });
   }
 
   function saveLanguage(value: string) {
     if (!isLanguagePref(value)) return;
     updateSettings({ language: value });
-    toast("Content language updated", { description: "Link suggestions will prefer that language when available. The interface remains in English." });
   }
 
   function saveResponderMode(value: string) {
     if (!isResponder(value)) return;
     setResponderMode(value);
-    toast("Role updated", { description: `${responderModeLabels[value]} mode is now your default.` });
   }
 
   async function checkOffline() {
@@ -110,13 +107,11 @@ export default function Settings() {
     const registration = await navigator.serviceWorker.getRegistration();
     if (!registration) {
       setOfflineReady(false);
-      toast("Not ready yet", { description: "Open the installed app once while you have signal, then check again." });
       return;
     }
 
     await registration.update();
     setOfflineReady(true);
-    toast("Ready offline", { description: "Prayers and core pages will open with no signal." });
   }
 
   function resetOnboarding() {
@@ -126,7 +121,6 @@ export default function Settings() {
 
   function reset() {
     resetSettings();
-    toast("Settings reset", { description: "Preferences are back to their defaults." });
   }
 
   return (
@@ -143,7 +137,7 @@ export default function Settings() {
             <div className={css.cardHeadText}>
               <h2 className={css.cardTitle}>Your role</h2>
               <p id="role-help" className={css.help}>
-                What you do day to day. It shapes Today, the guide and the 60-second reset.
+                What you do day to day. It shapes Today, the guide and the prayer for a hard moment.
               </p>
             </div>
           </div>
@@ -224,21 +218,18 @@ export default function Settings() {
               <li className={classes(css.toggleRow, css.toggleListItem)}>
                 <div>
                   <Label htmlFor="large-text" className={css.optionLabel}>Larger text</Label>
-                  <p className={css.note}>Increases the base reading size.</p>
                 </div>
                 <Switch id="large-text" checked={settings.accessibility.largeText} onCheckedChange={(checked) => updateSettings({ accessibility: { largeText: checked } })} />
               </li>
               <li className={classes(css.toggleRow, css.toggleListItem)}>
                 <div>
                   <Label htmlFor="high-contrast" className={css.optionLabel}>High contrast</Label>
-                  <p className={css.note}>Strengthens text and border contrast.</p>
                 </div>
                 <Switch id="high-contrast" checked={settings.accessibility.highContrast} onCheckedChange={(checked) => updateSettings({ accessibility: { highContrast: checked } })} />
               </li>
               <li className={classes(css.toggleRow, css.toggleListItem)}>
                 <div>
                   <Label htmlFor="reduce-motion" className={css.optionLabel}>Reduce motion</Label>
-                  <p className={css.note}>Turns off animations.</p>
                 </div>
                 <Switch id="reduce-motion" checked={settings.accessibility.reduceMotion} onCheckedChange={(checked) => updateSettings({ accessibility: { reduceMotion: checked } })} />
               </li>
@@ -265,8 +256,7 @@ export default function Settings() {
           <div className={css.inset}>
             <div className={css.toggleRow}>
               <div>
-                <Label htmlFor="show-grounding" className={css.optionLabel}>Show the 60-second reset on Today</Label>
-                <p className={css.note}>Keeps the reset in reach on the first screen.</p>
+                <Label htmlFor="show-grounding" className={css.optionLabel}>Show the prayer for a hard moment on Today</Label>
               </div>
               <Switch
                 id="show-grounding"
@@ -275,9 +265,14 @@ export default function Settings() {
               />
             </div>
           </div>
-          <Button type="button" variant="outline" className={css.softButton} onClick={resetOnboarding}>
-            Reset onboarding
-          </Button>
+          <div className={css.buttonRow}>
+            <Button type="button" variant="outline" className={css.softButton} onClick={() => window.dispatchEvent(new Event(START_TUTORIAL_EVENT))}>
+              Take the tour again
+            </Button>
+            <Button type="button" variant="outline" className={css.softButton} onClick={resetOnboarding}>
+              Reset onboarding
+            </Button>
+          </div>
         </Card>
 
         <Accordion type="single" collapsible className={css.advanced}>

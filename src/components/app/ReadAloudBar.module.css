@@ -6,7 +6,7 @@
   padding-inline: var(--space-3) var(--space-2);
   border: var(--hairline);
   border-radius: var(--radius);
-  background: hsl(var(--card));
+  background: hsl(var(--leaf));
   box-shadow: var(--shadow-pop);
 }
 
@@ -28,7 +28,7 @@
   font-size: var(--text-xs);
   line-height: 1.15rem;
   font-variant-numeric: tabular-nums;
-  color: hsl(var(--muted-foreground));
+  color: hsl(var(--ink-soft));
 }
 
 /* Sized for gloves: 56px controls, 64px for pause and play. */

@@ -4,8 +4,8 @@
   height: var(--tap);
   width: 100%;
   border-radius: var(--radius);
-  border: 1px solid hsl(var(--input));
-  background-color: hsl(var(--background));
+  border: 1px solid hsl(var(--field-line));
+  background-color: hsl(var(--page));
   padding: var(--space-2) var(--space-3);
   font-size: var(--text-base);
   line-height: 1.65rem;
@@ -17,11 +17,11 @@
   font-size: var(--text-sm);
   line-height: 1.4rem;
   font-weight: 500;
-  color: hsl(var(--foreground));
+  color: hsl(var(--ink));
 }
 
 .input::placeholder {
-  color: hsl(var(--muted-foreground));
+  color: hsl(var(--ink-soft));
 }
 
 .input:disabled {

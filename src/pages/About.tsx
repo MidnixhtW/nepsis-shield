@@ -4,7 +4,7 @@ import { ArrowLeft } from "@/components/icons";
 import { Button } from "@/components/ui/button";
 import { LOOK_AROUND_STATE } from "@/lib/appEvents";
 import { CURRENT_VERSION } from "@/lib/releaseInfo";
-import { CONTACT_URL } from "@/lib/publicSite";
+import { CONTACT_URL, OPERATOR_NAME } from "@/lib/publicSite";
 import { classes } from "@/lib/classes";
 import css from "./About.module.css";
 
@@ -96,9 +96,9 @@ export default function About() {
             <Link to="/release-notes" className={css.pageLink}>What&rsquo;s new in {CURRENT_VERSION}</Link>
             <Link to="/privacy-policy" className={css.pageLink}>Privacy Policy</Link>
             <Link to="/terms" className={css.pageLink}>Terms of Use</Link>
-            <Link to="/cookies" className={css.pageLink}>Cookie Policy</Link>
             <Link to="/download" className={css.pageLink}>Install</Link>
           </p>
+          <p className={css.quiet}>© {new Date().getFullYear()} {OPERATOR_NAME}</p>
         </Section>
 
         <Section id="how-it-is-made" title="How this app is made">

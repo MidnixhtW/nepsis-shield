@@ -15,18 +15,18 @@
 .text {
   font-size: var(--text-sm);
   line-height: var(--leading-body);
-  color: hsl(var(--foreground));
+  color: hsl(var(--ink));
 }
 
 .privacy {
   font-size: var(--text-sm);
   line-height: var(--leading-body);
-  color: hsl(var(--foreground));
+  color: hsl(var(--ink));
 }
 
 .inlineLink {
   font-weight: 600;
-  color: hsl(var(--foreground));
+  color: hsl(var(--ink));
   text-decoration-line: underline;
   text-underline-offset: 2px;
 }
@@ -47,7 +47,7 @@
   font-size: var(--text-sm);
   font-weight: 400;
   line-height: var(--leading-body);
-  color: hsl(var(--foreground));
+  color: hsl(var(--ink));
 }
 
 .groups {
@@ -86,7 +86,7 @@
   margin-top: var(--space-1);
   font-size: var(--text-sm);
   line-height: 1.4rem;
-  color: hsl(var(--muted-foreground));
+  color: hsl(var(--ink-soft));
 }
 
 .openButton {
@@ -129,7 +129,7 @@
   margin-top: var(--space-2);
   font-size: var(--text-sm);
   line-height: var(--leading-body);
-  color: hsl(var(--foreground));
+  color: hsl(var(--ink));
 }
 
 .joinForm {
@@ -147,7 +147,7 @@
   margin-top: var(--space-3);
   font-size: var(--text-sm);
   line-height: 1.4rem;
-  color: hsl(var(--destructive));
+  color: hsl(var(--danger));
 }
 
 .status {
@@ -166,14 +166,14 @@
 .muted {
   font-size: var(--text-sm);
   line-height: 1.4rem;
-  color: hsl(var(--muted-foreground));
+  color: hsl(var(--ink-soft));
 }
 
 .opening {
   margin-top: var(--space-3);
   font-size: var(--text-sm);
   line-height: 1.4rem;
-  color: hsl(var(--muted-foreground));
+  color: hsl(var(--ink-soft));
 }
 
 .requestForm {
@@ -192,7 +192,7 @@
 .count {
   font-size: var(--text-xs);
   line-height: 1.15rem;
-  color: hsl(var(--muted-foreground));
+  color: hsl(var(--ink-soft));
 }
 
 .requests {
@@ -223,16 +223,16 @@
   font-size: var(--text-xs);
   line-height: 1.15rem;
   font-weight: 600;
-  color: hsl(var(--muted-foreground));
+  color: hsl(var(--ink-soft));
 }
 
 .empty {
   margin-top: var(--space-4);
   font-size: var(--text-sm);
   line-height: 1.4rem;
-  color: hsl(var(--muted-foreground));
+  color: hsl(var(--ink-soft));
 }
 
 .danger {
-  color: hsl(var(--destructive));
+  color: hsl(var(--danger));
 }

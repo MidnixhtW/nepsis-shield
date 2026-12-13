@@ -7,7 +7,6 @@ import { Separator } from "@/components/ui/separator";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { getStoredItem, setStoredItem } from "@/lib/deviceStorage";
 import { markHabitComplete } from "@/lib/dailyHabits";
-import { toast } from "sonner";
 import { classes } from "@/lib/classes";
 import css from "./SleepMode.module.css";
 
@@ -118,7 +117,6 @@ export function SleepMode() {
       : [today, ...store.completedDates].slice(0, 60);
     updateStore({ ...store, completedDates: nextDates, preferredMinutes: minutes });
     markHabitComplete("prayer", true);
-    toast.success("Sleep mode has ended. Good night.");
   }
 
   function resetTimer() {

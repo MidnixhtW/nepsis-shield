@@ -1,22 +1,22 @@
 @layer ui {
 .toast {
-  background-color: hsl(var(--background));
-  color: hsl(var(--foreground));
-  border-color: hsl(var(--border));
+  background-color: hsl(var(--page));
+  color: hsl(var(--ink));
+  border-color: hsl(var(--rule));
   box-shadow: var(--shadow-pop);
 }
 
 .description {
-  color: hsl(var(--muted-foreground));
+  color: hsl(var(--ink-soft));
 }
 
 .actionButton {
-  background-color: hsl(var(--primary));
-  color: hsl(var(--primary-foreground));
+  background-color: hsl(var(--action));
+  color: hsl(var(--on-action));
 }
 
 .cancelButton {
-  background-color: hsl(var(--muted));
-  color: hsl(var(--muted-foreground));
+  background-color: hsl(var(--wash));
+  color: hsl(var(--ink-soft));
 }
 }

@@ -230,7 +230,6 @@ export function ConfessionPrep() {
         setNote(migratedPayload.note);
       }
       setLocked(false);
-      toast.success("Confession prep unlocked for this session.");
     } catch {
       toast.error("Couldn't unlock. Check your passphrase.");
     }

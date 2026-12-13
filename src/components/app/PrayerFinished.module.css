@@ -38,7 +38,7 @@
   margin-top: var(--space-3);
   font-size: var(--text-base);
   line-height: 1.65rem;
-  color: hsl(var(--muted-foreground));
+  color: hsl(var(--ink-soft));
 }
 
 .church {
@@ -56,7 +56,7 @@
   font-size: var(--text-sm);
   line-height: 1.4rem;
   font-weight: 600;
-  color: hsl(var(--foreground));
+  color: hsl(var(--ink));
 }
 
 .saying {
@@ -69,26 +69,26 @@
   margin-top: var(--space-2);
   font-size: var(--text-sm);
   line-height: 1.4rem;
-  color: hsl(var(--muted-foreground));
+  color: hsl(var(--ink-soft));
 }
 
 .saint {
   margin-top: var(--space-6);
   font-size: var(--text-sm);
   line-height: 1.4rem;
-  color: hsl(var(--muted-foreground));
+  color: hsl(var(--ink-soft));
 }
 
 .saintName {
   font-weight: 600;
-  color: hsl(var(--foreground));
+  color: hsl(var(--ink));
 }
 
 .next {
   margin-top: var(--space-3);
   font-size: var(--text-sm);
   line-height: 1.4rem;
-  color: hsl(var(--muted-foreground));
+  color: hsl(var(--ink-soft));
 }
 
 .footer {
@@ -111,7 +111,7 @@
 
 .readings {
   height: 3rem;
-  border-color: hsl(var(--border));
+  border-color: hsl(var(--rule));
   padding-inline: var(--space-5);
 }
 

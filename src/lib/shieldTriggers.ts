@@ -8,6 +8,8 @@ export type HelpTarget = { section: AppSection; tab?: string; read?: string; /**
 export type HelpItem = {
   key: QuickStateKey;
   label: string;
+  /** The Fathers' name for the passion, shown on Today's chips ("Anger", not "Angry"). */
+  passion?: string;
   line: string;
   target: HelpTarget;
 };
@@ -16,18 +18,21 @@ export const helpItems: HelpItem[] = [
   {
     key: "anxious",
     label: "Anxious",
+    passion: "Fear",
     line: "Breathe slowly and say the Jesus Prayer.",
     target: { section: "pray", tab: "counter" },
   },
   {
     key: "tempted",
     label: "Tempted",
+    passion: "Temptation",
     line: "Interrupt the spiral.",
     target: { section: "pray", tab: "prep" },
   },
   {
     key: "angry",
     label: "Angry",
+    passion: "Anger",
     line: "Pause before acting.",
     target: { section: "pray", tab: "prayers", for: "angry" },
   },
@@ -40,12 +45,14 @@ export const helpItems: HelpItem[] = [
   {
     key: "proud",
     label: "Proud",
+    passion: "Pride",
     line: "Ask for humility.",
     target: { section: "pray", tab: "prayers", for: "proud" },
   },
   {
     key: "tired",
     label: "Tired",
+    passion: "Weariness",
     line: "Use the short rule.",
     target: { section: "pray", tab: "daily" },
   },

@@ -20,7 +20,7 @@
   margin-top: var(--space-1);
   font-size: var(--text-sm);
   line-height: 1.4rem;
-  color: hsl(var(--muted-foreground));
+  color: hsl(var(--ink-soft));
 }
 
 .separator {
@@ -39,7 +39,7 @@
   gap: var(--space-3);
   border: var(--hairline);
   border-radius: var(--radius);
-  background-color: hsl(var(--muted) / 0.2);
+  background-color: hsl(var(--wash) / 0.2);
   padding: var(--space-3) var(--space-4);
 }
 
@@ -57,16 +57,16 @@
 }
 
 .outline {
-  border-color: hsl(var(--border));
+  border-color: hsl(var(--rule));
 }
 
 .quiet {
-  color: hsl(var(--muted-foreground));
+  color: hsl(var(--ink-soft));
 }
 
 @media (hover: hover) {
   .quiet:hover {
-    color: hsl(var(--foreground));
+    color: hsl(var(--ink));
   }
 }
 
@@ -74,7 +74,7 @@
   margin-top: var(--space-4);
   border: var(--hairline);
   border-radius: var(--radius);
-  background-color: hsl(var(--muted) / 0.2);
+  background-color: hsl(var(--wash) / 0.2);
   padding: var(--space-4);
 }
 

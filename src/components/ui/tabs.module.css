@@ -9,7 +9,7 @@
   overscroll-behavior-x: contain;
   scroll-behavior: smooth;
   border-bottom: var(--hairline);
-  color: hsl(var(--muted-foreground));
+  color: hsl(var(--ink-soft));
   scrollbar-width: none;
 }
 
@@ -29,7 +29,7 @@
   padding-inline: var(--space-4);
   font-size: var(--text-sm);
   line-height: 1.4rem;
-  color: hsl(var(--muted-foreground));
+  color: hsl(var(--ink-soft));
 }
 
 /* Drawn inside, so the scrolling list does not clip it. */
@@ -43,8 +43,8 @@
 }
 
 .trigger[data-state="active"] {
-  border-bottom-color: hsl(var(--primary));
-  color: hsl(var(--foreground));
+  border-bottom-color: hsl(var(--action));
+  color: hsl(var(--ink));
 }
 
 .content {

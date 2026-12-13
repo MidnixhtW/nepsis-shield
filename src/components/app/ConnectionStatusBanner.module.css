@@ -25,13 +25,13 @@
 }
 
 .offline {
-  border-color: hsl(var(--border));
-  background-color: hsl(var(--secondary));
-  color: hsl(var(--accent));
+  border-color: hsl(var(--rule));
+  background-color: hsl(var(--quiet));
+  color: hsl(var(--gilt));
 }
 
 .reconnected {
   border-color: hsl(var(--success) / 0.4);
-  background-color: hsl(var(--card));
+  background-color: hsl(var(--leaf));
   color: hsl(var(--success));
 }

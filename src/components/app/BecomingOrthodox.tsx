@@ -7,6 +7,7 @@ import { BACKGROUNDS, GLOSSARY, JOURNEY_STAGES } from "@/content/becomingOrthodo
 import { getStoredItem, setStoredItem } from "@/lib/deviceStorage";
 import { classes } from "@/lib/classes";
 import css from "./BecomingOrthodox.module.css";
+import { useCopied } from "@/hooks/useCopied";
 import { toast } from "sonner";
 
 const KEY = "journey:becoming-orthodox:v1";
@@ -25,6 +26,7 @@ export function BecomingOrthodox() {
   const [store, setStore] = useState<JourneyStore>(load);
   const index = JOURNEY_STAGES.findIndex((item) => item.id === store.stage);
   const stage = JOURNEY_STAGES[index];
+  const [copied, markCopied] = useCopied();
 
   function save(next: JourneyStore) {
     setStore(next);
@@ -47,10 +49,10 @@ export function BecomingOrthodox() {
       if (navigator.share) await navigator.share({ title: "Becoming Orthodox", text });
       else {
         await navigator.clipboard.writeText(text);
-        toast.success("Copied. Paste it in a message to your sponsor or priest.");
+        markCopied();
       }
     } catch (error) {
-      if ((error as Error)?.name !== "AbortError") toast.error("Couldn't share. Please try again.");
+      if ((error as Error)?.name !== "AbortError") toast.error("Couldn't open sharing on this phone.");
     }
   }
 
@@ -126,7 +128,7 @@ export function BecomingOrthodox() {
             </Button>
           ) : null}
           <Button type="button" variant="outline" onClick={() => void shareWithSponsor()}>
-            Share with my sponsor
+            {copied ? "Copied" : "Share with my sponsor"}
           </Button>
         </div>
       </Card>

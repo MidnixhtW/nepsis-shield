@@ -413,8 +413,7 @@ export default function Privacy() {
 
             <p>
               Requests are sent with <span className={css.strong}>no-referrer</span>, and copies are kept on this device so the same thing is not asked twice. The full details are in the{" "}
-              <Link to="/privacy-policy" className={css.link}>Privacy Policy</Link> and{" "}
-              <Link to="/cookies" className={css.link}>Cookie Policy</Link>.
+              <Link to="/privacy-policy" className={css.link}>Privacy Policy</Link>.
             </p>
           </div>
         </Card>

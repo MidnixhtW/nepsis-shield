@@ -1,7 +1,7 @@
 @layer ui {
 .separator {
   flex-shrink: 0;
-  background-color: hsl(var(--border));
+  background-color: hsl(var(--rule));
 }
 
 .horizontal {

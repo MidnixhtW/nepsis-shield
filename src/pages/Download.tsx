@@ -7,6 +7,7 @@ import { clearInstallPrompt, isStandalone, subscribeToInstallPrompt, type Before
 import { LOOK_AROUND_STATE } from "@/lib/appEvents";
 import { APK_DOWNLOAD_IS_DIRECT, APK_DOWNLOAD_URL } from "@/lib/apkDownload";
 import { INSTALL_PAGE_URL } from "@/lib/publicSite";
+import { useCopied } from "@/hooks/useCopied";
 import { toast } from "sonner";
 import { classes } from "@/lib/classes";
 import css from "./Download.module.css";
@@ -34,6 +35,7 @@ export default function Download() {
   const [installed, setInstalled] = useState(false);
   const [prompt, setPrompt] = useState<BeforeInstallPromptEvent | null>(null);
   const [stepsOpen, setStepsOpen] = useState(false);
+  const [copied, markCopied] = useCopied();
 
   useEffect(() => {
     setDevice(detectDevice());
@@ -71,7 +73,7 @@ export default function Download() {
         return;
       }
       await navigator.clipboard.writeText(INSTALL_PAGE_URL);
-      toast.success("Link copied.");
+      markCopied();
     } catch {
       // Closing the share sheet is not an error.
     }
@@ -123,7 +125,7 @@ export default function Download() {
           <div className={css.shareBody}>
             <div className={css.shareActions}>
               <Button type="button" variant="outline" onClick={() => void share()} className={css.shareButton}>
-                Share the link
+                {copied ? "Copied" : "Share the link"}
               </Button>
               <a href="/install-qr.svg" download="nepsis-shield-install-qr.svg" className={css.quietLink}>
                 Save the code to print

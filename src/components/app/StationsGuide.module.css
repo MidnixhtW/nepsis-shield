@@ -10,12 +10,12 @@
 .noteText {
   font-size: var(--text-sm);
   line-height: var(--leading-body);
-  color: hsl(var(--muted-foreground));
+  color: hsl(var(--ink-soft));
 }
 
 .noteName {
   font-weight: 600;
-  color: hsl(var(--foreground));
+  color: hsl(var(--ink));
 }
 
 .progress {
@@ -57,7 +57,7 @@
   margin-top: var(--space-1);
   font-size: var(--text-sm);
   line-height: 1.4rem;
-  color: hsl(var(--muted-foreground));
+  color: hsl(var(--ink-soft));
 }
 
 .count {
@@ -80,7 +80,7 @@
 }
 
 .close {
-  color: hsl(var(--foreground) / 0.85);
+  color: hsl(var(--ink) / 0.85);
 }
 
 .nav {

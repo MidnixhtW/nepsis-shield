@@ -3,7 +3,7 @@
 }
 
 .cardDimmed {
-  color: hsl(var(--foreground));
+  color: hsl(var(--ink));
 }
 
 .top {
@@ -24,7 +24,7 @@
   max-width: 42rem;
   font-size: var(--text-sm);
   line-height: var(--leading-body);
-  color: hsl(var(--muted-foreground));
+  color: hsl(var(--ink-soft));
 }
 
 .topActions {
@@ -38,7 +38,7 @@
 }
 
 .separatorDimmed {
-  background: hsl(var(--card));
+  background: hsl(var(--leaf));
 }
 
 .layout {
@@ -63,7 +63,7 @@
   margin-top: var(--space-1);
   font-size: var(--text-sm);
   line-height: 1.4rem;
-  color: hsl(var(--muted-foreground));
+  color: hsl(var(--ink-soft));
   font-variant-numeric: tabular-nums;
 }
 
@@ -95,7 +95,7 @@
   font-size: var(--text-xs);
   line-height: 1.15rem;
   font-weight: 600;
-  color: hsl(var(--muted-foreground));
+  color: hsl(var(--ink-soft));
 }
 
 .lengths {
@@ -106,17 +106,17 @@
 }
 
 .length {
-  border: 1px solid hsl(var(--border) / 0.6);
+  border: 1px solid hsl(var(--rule) / 0.6);
   border-radius: var(--radius);
 }
 
 .length[data-state="on"] {
-  background: hsl(var(--primary));
-  color: hsl(var(--primary-foreground));
+  background: hsl(var(--action));
+  color: hsl(var(--on-action));
 }
 
 .clock {
-  border-top: 1px solid hsl(var(--border) / 0.6);
+  border-top: 1px solid hsl(var(--rule) / 0.6);
   padding-top: var(--space-4);
 }
 
@@ -153,10 +153,10 @@
 .recent {
   font-size: var(--text-sm);
   line-height: 1.4rem;
-  color: hsl(var(--muted-foreground));
+  color: hsl(var(--ink-soft));
 }
 
 /* Dimmed, the screen is darker, so quiet text moves up to full ink to stay readable. */
 .dimmedText {
-  color: hsl(var(--foreground));
+  color: hsl(var(--ink));
 }

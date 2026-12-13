@@ -1,6 +1,7 @@
 import type { ResponderMode } from "@/lib/responderMode";
 
 // The Life and Service Guide's situations and role briefs. Kept apart from the page so the prayer search can list them.
+// The one source for role briefs: Learn's "Prayers by calling" links to these on /field-manual.
 
 export type ManualEntry = {
   id: string;
@@ -17,6 +18,8 @@ export type RoleSection = {
   focus: string;
   prayer: string;
   checklist: string[];
+  /** What to do once the call, shift or watch is over. */
+  after: string;
 };
 
 export const roleSections: RoleSection[] = [
@@ -26,6 +29,7 @@ export const roleSections: RoleSection[] = [
     focus: "Ordinary life, family, work, school, stress, grief, decisions, and one faithful next step at a time.",
     prayer: "Lord Jesus Christ, steady my heart in ordinary life. Teach me to pray simply, speak truthfully, love patiently, and do the next right thing with peace. Amen.",
     checklist: ["Pause before reacting: breathe once and pray simply.", "Choose one faithful next step at home, work, school, or with family.", "Ask for pastoral, professional, or trusted help when burdens are too heavy."],
+    after: "Unclench your hands, thank God for one mercy, and return to one simple duty.",
   },
   {
     mode: "military",
@@ -34,6 +38,7 @@ export const roleSections: RoleSection[] = [
     focus: "Mission, lawful obedience, restraint, unit care, and returning home without hardening the heart.",
     prayer: "Lord Jesus Christ, guard me in danger, steady me under orders, and keep my strength obedient to mercy, truth, and lawful duty. Protect my unit and those we are sent to defend. Amen.",
     checklist: ["Check orders, gear, buddy, and conscience.", "Obey lawful command without surrendering mercy.", "Pray for your unit by name when possible."],
+    after: "Secure your gear, thank God for preservation, pray for your unit, and hand over what you cannot carry alone.",
   },
   {
     mode: "law",
@@ -41,6 +46,7 @@ export const roleSections: RoleSection[] = [
     focus: "Command presence without contempt; clear words, truthful reports, restrained force, and dignity where possible.",
     prayer: "Lord Jesus Christ, guard my mind, my words, and my hands. Make me watchful without fear, firm without anger, and merciful without weakness. Amen.",
     checklist: ["Lower your voice before contact.", "Scan hands, exits, partners, and bystanders.", "Choose the least forceful lawful option that protects life."],
+    after: "Unclench your jaw, thank God for any life preserved, and name one truthful thing before replaying the scene.",
   },
   {
     mode: "fire",
@@ -48,6 +54,7 @@ export const roleSections: RoleSection[] = [
     focus: "Courage with crew discipline; speed without panic; humility after the save.",
     prayer: "Lord of mercy, give me courage without recklessness, speed without panic, and love for every soul we are sent to protect. Amen.",
     checklist: ["Breathe before entry or action.", "Check assignment, air, exit, and crew.", "Afterward, offer the injured and rescued to God."],
+    after: "Wash up slowly, check on your crew, and offer the names of the injured and the rescued to God.",
   },
   {
     mode: "ems",
@@ -55,6 +62,7 @@ export const roleSections: RoleSection[] = [
     focus: "Clinical calm, truthful documentation, and seeing the patient as an icon of God under pressure.",
     prayer: "Christ the Physician, steady my hands and clear my mind. Help me treat this person, not only the problem, with skill, patience, and mercy. Amen.",
     checklist: ["Scene safe, gloves, first impression.", "Let the protocol carry what emotion cannot.", "Say one human sentence to patient or family when possible."],
+    after: "Drink water, document truthfully, and release what was never yours to command.",
   },
   {
     mode: "dispatch",
@@ -62,6 +70,7 @@ export const roleSections: RoleSection[] = [
     focus: "A calm voice between panic and help; location, danger, need, and a heart protected from despair.",
     prayer: "Lord Jesus Christ, make my voice calm, my listening sharp, and my heart protected from despair. Guide the responders I cannot see. Amen.",
     checklist: ["Lower your shoulders before answering.", "Clarify location, danger, and need.", "Let silence return between calls when possible."],
+    after: "Stand if you can, breathe out slowly, and pray for the caller and for the units by role if you do not know their names.",
   },
   {
     mode: "custody",
@@ -69,6 +78,7 @@ export const roleSections: RoleSection[] = [
     focus: "Order without cruelty; restraint, vigilance, and remembrance that every confined person remains a person.",
     prayer: "Lord, set a guard over my mouth and my temper. Help me keep order with justice, restraint, and remembrance of every person’s dignity. Amen.",
     checklist: ["Enter the unit with a settled face.", "Use fewer words when provoked.", "Leave the unit at the gate after shift."],
+    after: "Leave the unit at the gate, pray for those still inside, and do one kind thing at home on purpose.",
   },
   {
     mode: "chaplain",
@@ -76,6 +86,7 @@ export const roleSections: RoleSection[] = [
     focus: "Presence before answers; listening, permission, prayer when welcome, and healthy boundaries after trauma.",
     prayer: "Holy Spirit, teach me when to speak, when to be silent, and when to simply remain. Make me a servant of peace and not the center of the moment. Amen.",
     checklist: ["Arrive small and listen first.", "Ask permission before prayer or counsel.", "Consult support instead of carrying every sorrow alone."],
+    after: "Write down one boundary, one grief and one gratitude, and place all three before God.",
   },
 ];
 

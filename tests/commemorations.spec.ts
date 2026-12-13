@@ -12,7 +12,7 @@ test("names added to the list are prayed in the daily prayer flow", async ({ pag
   await expect(page.getByRole("button", { name: "Remove Helen" })).toBeVisible();
 
   await page.goto("/pray");
-  // The lead card can also name Morning prayers, so pick the row in the "Pray now" list.
+  // Pick the row in the "Pray now" list.
   await page.getByRole("region", { name: "Pray now" }).getByRole("link", { name: /Morning prayers/ }).click();
   const prayer = page.getByRole("dialog");
   // The session footer reads Begin, then Next, then Amen.

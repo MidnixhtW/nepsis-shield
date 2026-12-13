@@ -6,7 +6,7 @@
   padding: var(--space-5);
   border: var(--hairline);
   border-radius: var(--radius);
-  background: hsl(var(--card));
+  background: hsl(var(--leaf));
 }
 
 .body {
@@ -26,5 +26,5 @@
   white-space: nowrap;
   font-size: var(--text-xs);
   line-height: 1.15rem;
-  color: hsl(var(--muted-foreground));
+  color: hsl(var(--ink-soft));
 }

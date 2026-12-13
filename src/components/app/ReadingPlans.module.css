@@ -26,7 +26,7 @@
   margin-top: var(--space-1);
   font-size: var(--text-sm);
   line-height: 1.4rem;
-  color: hsl(var(--muted-foreground));
+  color: hsl(var(--ink-soft));
 }
 
 .footnote {
@@ -75,7 +75,7 @@
   margin-top: var(--space-1);
   font-size: var(--text-sm);
   line-height: var(--leading-body);
-  color: hsl(var(--foreground));
+  color: hsl(var(--ink));
 }
 
 .planToday {
@@ -103,7 +103,7 @@
   gap: var(--space-2);
   font-size: var(--text-sm);
   line-height: 1.4rem;
-  color: hsl(var(--muted-foreground));
+  color: hsl(var(--ink-soft));
 }
 
 .startRow {
@@ -131,7 +131,7 @@
 }
 
 .notStarted {
-  color: hsl(var(--muted-foreground));
+  color: hsl(var(--ink-soft));
 }
 
 .startActions {
@@ -141,5 +141,5 @@
 }
 
 .reset {
-  border-color: hsl(var(--border));
+  border-color: hsl(var(--rule));
 }

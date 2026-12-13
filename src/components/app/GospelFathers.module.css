@@ -1,5 +1,5 @@
 .section {
-  border-block: 1px solid hsl(var(--border) / 0.6);
+  border-block: 1px solid hsl(var(--rule) / 0.6);
 }
 
 .toggle {
@@ -41,14 +41,14 @@
   display: block;
   font-size: var(--text-sm);
   line-height: 1.4rem;
-  color: hsl(var(--muted-foreground));
+  color: hsl(var(--ink-soft));
 }
 
 .chevron {
   width: 1.25rem;
   height: 1.25rem;
   flex-shrink: 0;
-  color: hsl(var(--muted-foreground));
+  color: hsl(var(--ink-soft));
   transition: transform var(--fast) var(--ease);
 }
 
@@ -59,7 +59,7 @@
 .panel {
   display: grid;
   gap: var(--space-4);
-  border-top: 1px solid hsl(var(--border) / 0.6);
+  border-top: 1px solid hsl(var(--rule) / 0.6);
   padding-block: var(--space-4);
 }
 
@@ -71,21 +71,21 @@
 
 .where {
   font-weight: 400;
-  color: hsl(var(--muted-foreground));
+  color: hsl(var(--ink-soft));
 }
 
 .quote {
   margin-top: var(--space-1);
   font-size: var(--text-base);
   line-height: var(--leading-body);
-  color: hsl(var(--foreground));
+  color: hsl(var(--ink));
 }
 
 .source {
   margin-top: var(--space-1);
   font-size: var(--text-xs);
   line-height: 1.15rem;
-  color: hsl(var(--muted-foreground));
+  color: hsl(var(--ink-soft));
 }
 
 .more {
@@ -95,20 +95,20 @@
   font-size: var(--text-sm);
   line-height: 1.4rem;
   font-weight: 600;
-  color: hsl(var(--foreground));
+  color: hsl(var(--ink));
   text-decoration: underline;
-  text-decoration-color: hsl(var(--border));
+  text-decoration-color: hsl(var(--rule));
   text-underline-offset: 3px;
 }
 
 @media (hover: hover) {
   .more:hover {
-    text-decoration-color: hsl(var(--foreground));
+    text-decoration-color: hsl(var(--ink));
   }
 }
 
 .credit {
   font-size: var(--text-sm);
   line-height: 1.4rem;
-  color: hsl(var(--muted-foreground));
+  color: hsl(var(--ink-soft));
 }

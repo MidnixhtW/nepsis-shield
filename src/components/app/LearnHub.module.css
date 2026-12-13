@@ -42,16 +42,16 @@
   font-size: var(--text-sm);
   line-height: 1.4rem;
   font-weight: 500;
-  color: hsl(var(--muted-foreground));
+  color: hsl(var(--ink-soft));
 }
 
 @media (hover: hover) {
   .step:hover {
-    color: hsl(var(--foreground));
+    color: hsl(var(--ink));
   }
 }
 
 .step[aria-current="page"] {
-  border-bottom-color: hsl(var(--primary));
-  color: hsl(var(--foreground));
+  border-bottom-color: hsl(var(--action));
+  color: hsl(var(--ink));
 }

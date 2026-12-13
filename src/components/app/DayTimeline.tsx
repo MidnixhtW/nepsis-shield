@@ -5,7 +5,7 @@ import { useNow } from "@/lib/prayerHours";
 import css from "./DayTimeline.module.css";
 
 // The day's practice set out like the order of the day in a prayer book: four lines, each a place to go, with a
-// small word at the right when it is said or when its hour has come. At midnight the words clear again: nothing
+// plain lowercase word at the right when it is said or when its hour has come. At midnight the words clear again: nothing
 // carries over to the next day, so there is no streak to keep or lose.
 export function DayTimeline() {
   const now = useNow();
@@ -24,7 +24,7 @@ export function DayTimeline() {
     <nav aria-label={`Today's prayer: ${doneCount} of ${steps.length} said`} className={css.nav}>
       <ol className={css.order}>
         {steps.map((step) => {
-          const status = step.done ? "Said" : step.current ? "Now" : "";
+          const status = step.done ? "said" : step.current ? "now" : "";
           return (
             <li key={step.key}>
               <Link

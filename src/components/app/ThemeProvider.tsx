@@ -66,7 +66,7 @@ function ThemeClassSync() {
   // Keep the browser and Android status bar the colour of the page, read once the theme's classes are applied.
   useEffect(() => {
     const frame = requestAnimationFrame(() => {
-      const page = getComputedStyle(document.documentElement).getPropertyValue("--background").trim();
+      const page = getComputedStyle(document.documentElement).getPropertyValue("--page").trim();
       if (!page) return;
       for (const meta of document.querySelectorAll<HTMLMetaElement>('meta[name="theme-color"]')) meta.content = `hsl(${page})`;
     });

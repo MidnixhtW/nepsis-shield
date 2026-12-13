@@ -7,7 +7,7 @@
   max-width: 42rem;
   font-size: var(--text-sm);
   line-height: var(--leading-body);
-  color: hsl(var(--foreground));
+  color: hsl(var(--ink));
 }
 
 .layout {
@@ -44,20 +44,20 @@
 }
 
 .need {
-  border: 1px solid hsl(var(--border));
+  border: 1px solid hsl(var(--rule));
   border-radius: var(--radius);
   padding: var(--space-4);
   text-align: left;
 }
 
 .need[data-active] {
-  border-color: hsl(var(--foreground));
-  background-color: hsl(var(--muted));
+  border-color: hsl(var(--ink));
+  background-color: hsl(var(--wash));
 }
 
 @media (hover: hover) {
   .need:not([data-active]):hover {
-    border-color: hsl(var(--input));
+    border-color: hsl(var(--field-line));
   }
 }
 
@@ -73,7 +73,7 @@
   display: block;
   font-size: var(--text-xs);
   line-height: var(--leading-body);
-  color: hsl(var(--muted-foreground));
+  color: hsl(var(--ink-soft));
 }
 
 .separator {
@@ -94,13 +94,13 @@
 }
 
 .time {
-  border: 1px solid hsl(var(--border));
+  border: 1px solid hsl(var(--rule));
   border-radius: var(--radius);
 }
 
 .time[data-state="on"] {
-  background-color: hsl(var(--primary));
-  color: hsl(var(--primary-foreground));
+  background-color: hsl(var(--action));
+  color: hsl(var(--on-action));
 }
 
 .pathTitle {
@@ -114,7 +114,7 @@
   margin-top: var(--space-2);
   font-size: var(--text-sm);
   line-height: var(--leading-body);
-  color: hsl(var(--foreground));
+  color: hsl(var(--ink));
 }
 
 .steps {

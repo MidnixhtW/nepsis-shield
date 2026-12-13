@@ -29,7 +29,7 @@ test("create a personalized daily rule during onboarding", async ({ page }) => {
   await expect(html).toHaveAttribute("data-role", "ems");
   await onboarding.getByRole("button", { name: "Continue" }).click(); // calling and calendar (keep New Calendar)
 
-  await onboarding.getByRole("button", { name: /Discipline in prayer/ }).click();
+  await onboarding.getByRole("button", { name: /Morning and evening prayers/ }).click();
   // The rule takes shape on screen as choices are made.
   await expect(onboarding.getByLabel("Your rule so far")).toContainText("Rule for daily prayer");
   await onboarding.getByRole("button", { name: "Continue" }).click();
@@ -48,18 +48,24 @@ test("create a personalized daily rule during onboarding", async ({ page }) => {
   await expect(page.getByText("Rule for daily prayer", { exact: true })).toBeVisible();
 });
 
-test("a first visit in a hard moment can skip setup and go straight to Help", async ({ page }) => {
+test("the skip link opens the prayers of the hour and leaves a way back to setup", async ({ page }) => {
   await page.addInitScript(() => {
-    localStorage.clear();
+    if (!sessionStorage.getItem("test:cleared")) {
+      localStorage.clear();
+      sessionStorage.setItem("test:cleared", "1");
+    }
     sessionStorage.setItem("nepsis-shield:st-michael-intro-seen:historic-icon-v1", "true");
   });
-  // "/" is the homepage for a first visit; the app itself opens on Today.
+  await page.clock.setFixedTime(new Date(2026, 9, 1, 8, 0));
   await page.goto("/today");
-  const onboarding = page.getByRole("dialog", { name: /Set up your daily rule/ });
-  await onboarding.getByRole("button", { name: /Need a moment of quiet right now/ }).click();
-  await expect(onboarding).toBeHidden();
-  await expect(page).toHaveURL(/\/today$/);
-  await expect(page.getByRole("dialog", { name: "Need help now?" })).toBeVisible();
+  const setup = page.getByRole("dialog", { name: /Set up your daily rule/ });
+  await setup.getByRole("button", { name: "Skip to morning prayers" }).click();
+  await expect(setup).toHaveCount(0);
+  await expect(page).toHaveURL(/\/pray\?tab=daily&begin=morning$/);
+  // Still not set up, so Today stays open for the rest of this visit and the inline setup card waits there.
+  await page.goto("/today");
+  await expect(setup).toHaveCount(0);
+  await expect(page.getByRole("region", { name: "Set up your daily rule" }).getByRole("button", { name: "Set up", exact: true })).toBeVisible();
 });
 
 test("from a public page, Back to app opens Today to look around, and setup is one tap away", async ({ page }) => {
@@ -80,24 +86,6 @@ test("from a public page, Back to app opens Today to look around, and setup is o
   await expect(page.getByRole("dialog", { name: /Set up your daily rule/ })).toBeVisible();
 });
 
-test("Look around first closes setup for now and leaves a way back", async ({ page }) => {
-  await page.addInitScript(() => {
-    if (!sessionStorage.getItem("test:cleared")) {
-      localStorage.clear();
-      sessionStorage.setItem("test:cleared", "1");
-    }
-    sessionStorage.setItem("nepsis-shield:st-michael-intro-seen:historic-icon-v1", "true");
-  });
-  await page.goto("/today");
-  const setup = page.getByRole("dialog", { name: /Set up your daily rule/ });
-  await setup.getByRole("button", { name: "Look around first" }).click();
-  await expect(setup).toHaveCount(0);
-  // Still not set up, so a new visit to Today in this session stays open, and the inline setup card stays.
-  await page.reload();
-  await expect(setup).toHaveCount(0);
-  await expect(page.getByRole("region", { name: "Set up your daily rule" }).getByRole("button", { name: "Set up", exact: true })).toBeVisible();
-});
-
 test("a Melkite picks their church in setup, sees the calendar question with Pascha with Rome and is not asked again on Today", async ({ page }) => {
   await page.addInitScript(() => {
     if (!sessionStorage.getItem("test:cleared")) {
@@ -114,7 +102,7 @@ test("a Melkite picks their church in setup, sees the calendar question with Pas
   await expect(onboarding.getByRole("heading", { name: /calling/ })).toBeVisible();
   await expect(onboarding.getByText("Which calendar does your parish keep?")).toBeVisible();
   await expect(onboarding.getByRole("button", { name: /New Calendar, Pascha with Rome/ })).toBeVisible();
-  await onboarding.getByRole("button", { name: "Begin later" }).click();
+  await onboarding.getByRole("button", { name: /^Skip to (morning|evening|night) prayers$/ }).click();
   await expect(onboarding).toBeHidden();
   await expect(page.getByRole("heading", { name: "How do you pray?" })).toHaveCount(0);
 });

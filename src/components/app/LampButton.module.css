@@ -8,13 +8,13 @@
 }
 
 .unlit {
-  color: hsl(var(--muted-foreground));
+  color: hsl(var(--ink-soft));
 }
 
 @media (hover: hover) {
   .unlit:hover {
     background-color: hsl(var(--hover));
-    color: hsl(var(--foreground));
+    color: hsl(var(--ink));
   }
 }
 

@@ -1,10 +1,9 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import * as Dialog from "@radix-ui/react-dialog";
 import { useLocation, useNavigate } from "react-router";
-import { ArrowLeft, Check, ChevronRight } from "@/components/icons";
+import { ArrowLeft, Check } from "@/components/icons";
 import { Button } from "@/components/ui/button";
 import { classes } from "@/lib/classes";
-import { openHelpPanel } from "@/lib/appEvents";
 import { getStoredItem, setStoredItem } from "@/lib/deviceStorage";
 import {
   getStoredResponderMode,
@@ -17,6 +16,7 @@ import {
 import {
   MAX_VIGILANCE_NEEDS,
   buildRuleOfVigilance,
+  needLabels,
   setStoredRuleOfVigilance,
   type RuleOfVigilance,
   type VigilanceNeed,
@@ -32,10 +32,11 @@ import { useSettings } from "@/hooks/useSettings";
 import type { CalendarMode } from "@/lib/settings";
 import { TraditionPicker } from "@/components/app/TraditionPicker";
 import { getTradition, isEasternCatholic, traditionChosen } from "@/lib/tradition";
+import { recommendedTime } from "@/content/dailyPrayerSteps";
 import css from "./QuickStartDialog.module.css";
 
 export const ONBOARDING_KEY = "onboarding:quickstart_done";
-// "Look around first": setup waits until the next visit, and a small button on Today brings it back.
+// Skipping setup waits until the next visit, and SetupRuleCard on Today brings it back.
 const DEFERRED_KEY = "onboarding:deferred";
 
 function isDeferred() {
@@ -61,7 +62,6 @@ type OnboardingStep = "welcome" | "church" | "about" | "need" | "rhythm" | "rule
 
 type NeedOption = {
   id: VigilanceNeed;
-  title: string;
   description: string;
 };
 
@@ -94,46 +94,14 @@ const westernCalendarOption: { id: CalendarMode; title: string; description: str
 };
 
 const needOptions: NeedOption[] = [
-  {
-    id: "peace",
-    title: "Peace from anxiety",
-    description: "A quiet rule for returning to prayer when the heart is restless.",
-  },
-  {
-    id: "discipline",
-    title: "Discipline in prayer",
-    description: "A daily rule small enough to keep.",
-  },
-  {
-    id: "anger",
-    title: "Help with anger",
-    description: "Restraint and slower speech when you are pressed.",
-  },
-  {
-    id: "sleep",
-    title: "Sleep and evening stillness",
-    description: "Compline before bed, then rest without the phone.",
-  },
-  {
-    id: "scripture",
-    title: "Scripture habit",
-    description: "A short reading each day, read slowly.",
-  },
-  {
-    id: "confession",
-    title: "Confession preparation",
-    description: "Questions to bring to confession.",
-  },
-  {
-    id: "fasting",
-    title: "Fasting support",
-    description: "Practical help for keeping the fast with humility.",
-  },
-  {
-    id: "exploring",
-    title: "Just exploring",
-    description: "A first step into prayer, reading and watchfulness (nepsis).",
-  },
+  { id: "discipline", description: "From the prayer book, at the start and end of each day." },
+  { id: "peace", description: "Said slowly through the day, with attention to the words." },
+  { id: "sleep", description: "Small Compline, or part of it, before bed." },
+  { id: "scripture", description: "The readings the Church appoints for each day." },
+  { id: "confession", description: "An examination of conscience before you go." },
+  { id: "anger", description: "Restraint and slower speech when you are pressed." },
+  { id: "fasting", description: "The fasting rule for each day of the Church calendar." },
+  { id: "exploring", description: "A first prayer and a short reading each day." },
 ];
 
 const rhythmOptions: RhythmOption[] = [
@@ -280,7 +248,7 @@ export function QuickStartDialog({ children }: { children: ReactNode }) {
   const navigate = useNavigate();
   const location = useLocation();
   const done = () => Boolean(getStoredItem<boolean>(ONBOARDING_KEY));
-  // Opens by itself on a first visit unless setup was put off with "Look around first".
+  // Opens by itself on a first visit unless setup was skipped earlier in this visit.
   const [open, setOpen] = useState(() => {
     if (done()) return false;
     if ((location.state as { lookAround?: boolean } | null)?.lookAround) defer();
@@ -374,13 +342,6 @@ export function QuickStartDialog({ children }: { children: ReactNode }) {
     setOpen(false);
   }
 
-  // The header (and its Help panel) only mounts once the dialog closes, hence the wait.
-  function helpNow() {
-    skip();
-    navigate("/today");
-    window.requestAnimationFrame(() => window.setTimeout(openHelpPanel, 0));
-  }
-
   function next() {
     if (step === "rule") {
       finish();
@@ -389,10 +350,12 @@ export function QuickStartDialog({ children }: { children: ReactNode }) {
     setStepIndex((current) => Math.min(current + 1, steps.length - 1));
   }
 
-  // SetupRuleCard on Today brings setup back.
-  function lookAround() {
+  // The one way out of setup: go to the prayers of the hour. SetupRuleCard on Today brings setup back.
+  const prayerTime = recommendedTime();
+  function skipToPrayers() {
     defer();
     setOpen(false);
+    navigate(`/pray?tab=daily&begin=${prayerTime}`);
   }
 
   if (!open) return <>{children}</>;
@@ -424,15 +387,9 @@ export function QuickStartDialog({ children }: { children: ReactNode }) {
             <StepDots index={stepIndex} />
           </div>
           <div className={css.headerEnd}>
-            {stepIndex === 0 ? (
-              <Button type="button" variant="ghost" className={css.quiet} onClick={lookAround}>
-                Look around first
-              </Button>
-            ) : (
-              <Button type="button" variant="ghost" className={css.quiet} onClick={skip}>
-                Begin later
-              </Button>
-            )}
+            <Button type="button" variant="ghost" className={css.quiet} onClick={skipToPrayers}>
+              Skip to {prayerTime} prayers
+            </Button>
           </div>
         </header>
 
@@ -448,17 +405,6 @@ export function QuickStartDialog({ children }: { children: ReactNode }) {
                 Answer a few short questions and we&rsquo;ll set out morning and evening prayers that fit your day. You can change them any
                 time.
               </p>
-              <button
-                type="button"
-                onClick={helpNow}
-                className={classes("tap", css.helpNow)}
-              >
-                                <span className={css.helpText}>
-                  <span className={css.helpTitle}>Need a moment of quiet right now?</span>
-                  <span className={css.helpHint}>Skip setup and go straight to prayer. You can set up your rule later.</span>
-                </span>
-                <ChevronRight className={css.helpChevron} />
-              </button>
             </section>
           ) : null}
 
@@ -473,7 +419,7 @@ export function QuickStartDialog({ children }: { children: ReactNode }) {
                 </p>
               </div>
               <div className={css.traditions}>
-                <TraditionPicker quiet />
+                <TraditionPicker />
               </div>
             </section>
           ) : null}
@@ -546,7 +492,7 @@ export function QuickStartDialog({ children }: { children: ReactNode }) {
                       multiple
                       selected={position >= 0}
                       order={position >= 0 ? position + 1 : undefined}
-                      title={option.title}
+                      title={needLabels[option.id]}
                       description={option.description}
                       onClick={() => toggleNeed(option.id)}
                     />

@@ -130,7 +130,6 @@ export function DailyReflection() {
       const raw = await decryptString(stored.blob, passphrase);
       setNote(raw);
       setLocked(false);
-      toast.success("Journal unlocked for this session.");
     } catch {
       toast.error("Couldn't unlock. Check your passphrase.");
     }

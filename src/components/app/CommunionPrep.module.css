@@ -31,14 +31,14 @@
   margin-top: var(--space-1);
   font-size: var(--text-sm);
   line-height: 1.4rem;
-  color: hsl(var(--muted-foreground));
+  color: hsl(var(--ink-soft));
 }
 
 .intro {
   margin-top: var(--space-1);
   font-size: var(--text-sm);
   line-height: var(--leading-body);
-  color: hsl(var(--foreground));
+  color: hsl(var(--ink));
 }
 
 .prayers {
@@ -98,9 +98,9 @@
 }
 
 .boxChecked {
-  border-color: hsl(var(--accent));
-  background-color: hsl(var(--accent));
-  color: hsl(var(--accent-foreground));
+  border-color: hsl(var(--gilt));
+  background-color: hsl(var(--gilt));
+  color: hsl(var(--on-gilt));
 }
 
 .tick {
@@ -108,6 +108,6 @@
 }
 
 .stepDone {
-  color: hsl(var(--muted-foreground));
+  color: hsl(var(--ink-soft));
   text-decoration-line: line-through;
 }

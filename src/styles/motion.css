@@ -12,7 +12,7 @@
 
   /* Night watch keeps every colour red, the flame included, so the eyes stay adjusted to the dark. */
   html.night-watch .lamp-lit {
-    color: hsl(var(--foreground));
+    color: hsl(var(--ink));
   }
 
   /* Night watch prints every picture in dim red, so the gold leaf of an icon does not undo dark adaptation.

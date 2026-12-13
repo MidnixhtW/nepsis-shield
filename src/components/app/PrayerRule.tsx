@@ -7,7 +7,6 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Checkbox } from "@/components/ui/checkbox";
@@ -137,8 +136,6 @@ export function PrayerRule() {
     return [base[0], ...extras, ...custom, ...base.slice(1), ...modeExtras];
   }, [prefs, rhythm.customRuleSteps]);
 
-  const doneCount = steps.filter((s) => progress[s.id]).length;
-
   function addCustomStep() {
     if (!addCustomRuleStep(customStepText)) return;
     setCustomStepText("");
@@ -148,12 +145,7 @@ export function PrayerRule() {
     <Card className={css.card}>
       <div className={css.header}>
         <div>
-          <div className={css.titleRow}>
-            <h2 className={css.title}>My prayer rule</h2>
-            <Badge className={css.count}>
-              {doneCount}/{steps.length}
-            </Badge>
-          </div>
+          <h2 className={css.title}>My prayer rule</h2>
           <p className={css.intro}>
             Enough for each day: prayer, Scripture, repentance, work, intercession and mercy.
           </p>

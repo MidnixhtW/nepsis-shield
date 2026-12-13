@@ -22,7 +22,6 @@ import { TodayMoments } from "@/components/app/TodayMoments";
 import { FathersSayingCard } from "@/components/app/FathersSayingCard";
 import { PrayNowCard } from "@/components/app/PrayNowCard";
 import { DayIconBanner, fastBadge } from "@/components/app/DayIconBanner";
-import { WeekDots } from "@/components/app/WeekDots";
 import { LearnReviewCard } from "@/components/app/LearnReviewCard";
 import { TodayFold } from "@/components/app/TodayFold";
 import { WesternAdventCard } from "@/components/app/WesternAdventCard";
@@ -53,8 +52,9 @@ export function TodayOverview({ onNavigate, onOpenRoute }: {
     isEasternCatholic(tradition) &&
     settings.calendarMode === "western" &&
     parishPascha.getTime() !== orthodoxPascha(today.getFullYear()).getTime();
-  // One invitation at a time: "How do you pray?" first, then setting up a rule.
-  const [askTradition, setAskTradition] = useState(() => !traditionChosen(settings));
+  // "How do you pray?" shows only while no tradition is chosen. Answering stores the choice; this re-renders Today.
+  const [, setAnswered] = useState(false);
+  const askTradition = !traditionChosen(settings);
   const sourceUrl = settings.jurisdiction === "goarch"
     ? `https://www.goarch.org/chapel?date=${encodeURIComponent(format(today, "M/d/yyyy"))}`
     : q.data?.sources.ocaDailyUrl ?? buildOcaDailyUrl(today);
@@ -65,7 +65,7 @@ export function TodayOverview({ onNavigate, onOpenRoute }: {
     void saveWidgetSnapshot(today, settings.calendarMode, fastToday);
   }, [today, settings.calendarMode, fastToday]);
 
-  // The "Ground Me Now" app shortcut links to /today#ground, so open the reset straight away when that is the target.
+  // The "Ground Me Now" app shortcut links to /today#ground, so open the four steps straight away when that is the target.
   const groundOnLoad = typeof window !== "undefined" && window.location.hash === "#ground";
 
   // With no signal and nothing saved for today, the bundled name-day list still knows some of the day's saints.
@@ -98,11 +98,11 @@ export function TodayOverview({ onNavigate, onOpenRoute }: {
             <div className={css.triggers}>
               <ShieldTriggers />
             </div>
-            {/* Help is in the top bar on every screen, so Today keeps the prayers for the moment and the reset. */}
+            {/* Help is in the top bar on every screen, so Today keeps the prayers for the moment and the four steps. */}
             <div id="ground" className={css.helpRow}>
               <div className={css.helpText}>
-                <p className={css.helpTitle}>60-second reset</p>
-                <p className={css.helpLine}>Four steps of breath and prayer.</p>
+                <p className={css.helpTitle}>Prayer in a hard moment</p>
+                <p className={css.helpLine}>Four short steps with the Jesus Prayer.</p>
               </div>
               <GroundResetButton variant="outline" size="sm" defaultOpen={groundOnLoad}>
                 Start
@@ -111,7 +111,7 @@ export function TodayOverview({ onNavigate, onOpenRoute }: {
           </section>
           {/* Before setup, the setup card (whose first screen asks how they pray). After it, the church question alone,
               for anyone who skipped it there. */}
-          {!isRuleSetUp() ? <SetupRuleCard /> : askTradition ? <TraditionPrompt onAnswered={() => setAskTradition(false)} /> : null}
+          {!isRuleSetUp() ? <SetupRuleCard /> : askTradition ? <TraditionPrompt onAnswered={() => setAnswered(true)} /> : null}
           {/* Only once setup is done, so a newcomer sees one invitation at a time. */}
           {isRuleSetUp() ? <ReminderOffer /> : null}
         </div>
@@ -241,7 +241,6 @@ export function TodayOverview({ onNavigate, onOpenRoute }: {
         <h2 id="your-rule" className={css.bandTitle}>Your rule</h2>
         <div className={css.ruleGrid}>
           <div className={css.ruleColumn}>
-            <WeekDots />
             <TodayLamps />
             {/* Until setup is done the SetupRuleCard above stands in, so Today never names a plan the user hasn't chosen. */}
             {isRuleSetUp() ? <RuleOfVigilanceCard onNavigate={onNavigate} compact /> : null}

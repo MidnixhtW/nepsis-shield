@@ -4,8 +4,8 @@
   position: relative;
   min-height: 100dvh;
   min-width: 0;
-  background-color: hsl(var(--background));
-  color: hsl(var(--foreground));
+  background-color: hsl(var(--page));
+  color: hsl(var(--ink));
 }
 
 /* Hidden until focused from the keyboard. */
@@ -15,12 +15,12 @@
   top: var(--space-3);
   z-index: 50;
   border-radius: calc(var(--radius) / 2);
-  background-color: hsl(var(--primary));
+  background-color: hsl(var(--action));
   padding: var(--space-2) var(--space-4);
   font-size: var(--text-sm);
   line-height: 1.4rem;
   font-weight: 700;
-  color: hsl(var(--primary-foreground));
+  color: hsl(var(--on-action));
 }
 
 .skip:not(:focus) {
@@ -40,7 +40,7 @@
   top: 0;
   z-index: 30;
   border-bottom: var(--hairline);
-  background-color: hsl(var(--background));
+  background-color: hsl(var(--page));
 }
 
 .topBarInner {
@@ -109,8 +109,8 @@
   inset-inline: 0;
   bottom: 0;
   z-index: 40;
-  border-top: 1px solid hsl(var(--border) / 0.8);
-  background-color: hsl(var(--background));
+  border-top: 1px solid hsl(var(--rule) / 0.8);
+  background-color: hsl(var(--page));
   padding-bottom: calc(var(--space-1) + env(safe-area-inset-bottom));
   padding-left: max(var(--space-3), env(safe-area-inset-left));
   padding-right: max(var(--space-3), env(safe-area-inset-right));
@@ -193,7 +193,7 @@
   border-radius: 0;
   background-color: transparent;
   padding-inline: var(--space-1);
-  color: hsl(var(--muted-foreground));
+  color: hsl(var(--ink-soft));
 }
 
 .navDesktop .tab {
@@ -215,17 +215,17 @@
 @media (hover: hover) {
   .tab:hover {
     background-color: transparent;
-    color: hsl(var(--foreground));
+    color: hsl(var(--ink));
   }
 }
 
 .tab[data-state="on"] {
   background-color: transparent;
-  color: hsl(var(--foreground));
+  color: hsl(var(--ink));
 }
 
 .tab[data-state="on"]::before {
-  background-color: hsl(var(--accent));
+  background-color: hsl(var(--gilt));
 }
 
 .tabBody {
@@ -245,18 +245,18 @@
   width: 1.25rem;
   height: 1.25rem;
   flex-shrink: 0;
-  color: hsl(var(--muted-foreground));
+  color: hsl(var(--ink-soft));
 }
 
 .tab[data-state="on"] .tabIcon {
-  color: hsl(var(--accent));
+  color: hsl(var(--gilt));
 }
 
 .tabLabel {
   font-size: var(--text-xs);
   font-weight: 500;
   line-height: 1;
-  color: hsl(var(--muted-foreground));
+  color: hsl(var(--ink-soft));
 }
 
 .navDesktop .tabLabel {
@@ -264,5 +264,5 @@
 }
 
 .tab[data-state="on"] .tabLabel {
-  color: hsl(var(--foreground));
+  color: hsl(var(--ink));
 }

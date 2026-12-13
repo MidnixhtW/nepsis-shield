@@ -25,8 +25,10 @@ import { startsOpenOnWideScreen } from "@/lib/wideScreen";
 import { COUNTED_FASTS, getFastCount, keepFastTogether, keptOnThisDevice, type FastCounts } from "@/lib/fastCount";
 import { PARISH_CHANGED_EVENT, getParish, newParishCode, parishLink, setParish, type Parish } from "@/lib/parish";
 import { Input } from "@/components/ui/input";
+import { useCopied } from "@/hooks/useCopied";
 import { toast } from "sonner";
 import css from "./SeasonJourneyCard.module.css";
+import { dayIcon } from "@/lib/dayIcon";
 
 /** True once native fast reminders are on, so they can be rolled forward each time the app opens. */
 const FAST_REMINDERS_KEY = "fasting-journeys:native-reminders";
@@ -41,6 +43,7 @@ function fastReminders(today: Date, calendar: ChurchCalendar) {
 
 // Invite others into the season: the phone's share sheet where available, otherwise copy the text.
 function ShareSeasonButton({ season }: { season: SeasonInstance }) {
+  const [copied, markCopied] = useCopied();
   async function share() {
     const url = `${PUBLIC_SITE_URL}/today`;
     const text = `A free Orthodox companion for the ${season.name}: a short prayer and practice for each day.`;
@@ -50,7 +53,7 @@ function ShareSeasonButton({ season }: { season: SeasonInstance }) {
         return;
       }
       await navigator.clipboard.writeText(`${text} ${url}`);
-      toast.success("Invitation copied. Paste it anywhere to share.");
+      markCopied();
     } catch (error) {
       // Closing the share sheet is not an error worth reporting.
       if ((error as Error)?.name !== "AbortError") toast.error("Couldn't share right now.");
@@ -59,7 +62,7 @@ function ShareSeasonButton({ season }: { season: SeasonInstance }) {
 
   return (
     <Button type="button" variant="ghost" size="sm" onClick={() => void share()}>
-      Invite someone
+      {copied ? "Copied" : "Invite someone"}
     </Button>
   );
 }
@@ -129,6 +132,7 @@ function KeepingTogether({ season }: { season: SeasonInstance }) {
   const [parish, setParishState] = useState<Parish | null>(getParish);
   const [naming, setNaming] = useState(false);
   const [parishName, setParishName] = useState("");
+  const [copied, markCopied] = useCopied();
   const counted = COUNTED_FASTS.includes(season.id);
 
   useEffect(() => {
@@ -161,7 +165,7 @@ function KeepingTogether({ season }: { season: SeasonInstance }) {
     const next = await keepFastTogether(season);
     setBusy(false);
     if (next === null) {
-      toast.error("Couldn't add you right now. Please try again.");
+      toast.error("Couldn't add you. Check your signal and tap again.");
       return;
     }
     setCounts(next);
@@ -177,7 +181,7 @@ function KeepingTogether({ season }: { season: SeasonInstance }) {
         return;
       }
       await navigator.clipboard.writeText(`${text} ${url}`);
-      toast.success("Parish link copied. Send it to your parish group.");
+      markCopied();
     } catch (error) {
       if ((error as Error)?.name !== "AbortError") toast.error("Couldn't share right now.");
     }
@@ -224,7 +228,7 @@ function KeepingTogether({ season }: { season: SeasonInstance }) {
       </div>
       {parish ? (
         <Button type="button" variant="link" size="sm" className={css.inlineAction} onClick={() => void shareParish(parish)}>
-          Share the {parish.name} link
+          {copied ? "Copied" : `Share the ${parish.name} link`}
         </Button>
       ) : naming ? (
         <form onSubmit={startParish} className={css.parishForm}>
@@ -356,7 +360,11 @@ export function SeasonJourneyCard({ today, calendar }: { today: Date; calendar: 
 
     return (
       <section className={css.section} aria-labelledby="season-journey-title">
-        <h2 id="season-journey-title" className={css.title}>{day.title}</h2>
+        {/* On a plain season day the banner above takes a named day ("Sunday of the Forefathers") as Today's heading,
+            so the card does not repeat it. On a feast the banner names the feast and the card keeps the day's title. */}
+        <h2 id="season-journey-title" className={css.title}>
+          {!day.title.startsWith(season.name) && dayIcon(today, calendar).title === season.name ? "Verse and practice" : day.title}
+        </h2>
         {bodyOpen ? (
           <div id="season-day-body" className={css.body}>
             <DayBody day={day} />

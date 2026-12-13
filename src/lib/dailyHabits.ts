@@ -69,12 +69,8 @@ export type DailyRhythm = {
   prayerResume?: PrayerResume;
   globalResume?: GlobalResume;
   customRuleSteps: CustomRuleStep[];
-  weekActiveDays: number;
-  /** The last seven days, oldest first, for a quiet row of dots (no streak to protect). */
-  week: Array<{ key: string; weekday: string; active: boolean; isToday: boolean }>;
   /** The Watchfulness Log: the last twelve weeks, Monday-first columns, true where a prayer rule was kept. */
   log: Array<Array<{ key: string; kept: boolean; future: boolean }>>;
-  completedToday: number;
 };
 
 const STORE_KEY = "daily_rhythm:v1";
@@ -158,11 +154,6 @@ function mutateStore(mutator: (store: HabitStore) => void) {
   saveStore(store);
 }
 
-function activeRecord(record: DailyRecord | undefined) {
-  if (!record) return false;
-  return Object.values(record.habits).some(Boolean) || Object.values(record.prayers).some(Boolean);
-}
-
 function keptRule(record: DailyRecord | undefined) {
   return !!record && Object.values(record.prayers).some(Boolean);
 }
@@ -192,18 +183,6 @@ function buildRhythm(): DailyRhythm {
   const today = dayKey();
   const todayRecord = getTodayRecord(store);
 
-  const week = Array.from({ length: 7 }, (_, i) => {
-    const date = addDays(new Date(), i - 6);
-    const key = dayKey(date);
-    return {
-      key,
-      weekday: date.toLocaleDateString("en-US", { weekday: "short" }),
-      active: activeRecord(store.records[key]),
-      isToday: i === 6,
-    };
-  });
-  const weekActiveDays = week.filter((day) => day.active).length;
-
   return {
     todayKey: today,
     today: todayRecord,
@@ -212,10 +191,7 @@ function buildRhythm(): DailyRhythm {
     prayerResume: store.prayerResume?.date === today ? store.prayerResume : undefined,
     globalResume: store.globalResume,
     customRuleSteps: store.customRuleSteps,
-    weekActiveDays,
-    week,
     log: buildLog(store),
-    completedToday: Object.values(todayRecord.habits).filter(Boolean).length,
   };
 }
 

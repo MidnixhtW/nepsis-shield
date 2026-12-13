@@ -35,7 +35,7 @@
   top: 50%;
   font-size: 1rem;
   transform: translateY(-50%);
-  color: hsl(var(--muted-foreground));
+  color: hsl(var(--ink-soft));
 }
 
 .searchInput {
@@ -50,7 +50,7 @@
   margin-top: var(--space-2);
   font-size: var(--text-sm);
   line-height: 1.4rem;
-  color: hsl(var(--muted-foreground));
+  color: hsl(var(--ink-soft));
 }
 
 .cardTitle {
@@ -63,7 +63,7 @@
   margin-top: var(--space-1);
   font-size: var(--text-base);
   line-height: 1.65rem;
-  color: hsl(var(--muted-foreground));
+  color: hsl(var(--ink-soft));
 }
 
 .accordion {
@@ -96,14 +96,14 @@
   font-size: var(--text-sm);
   line-height: 1.4rem;
   font-weight: 600;
-  color: hsl(var(--muted-foreground));
+  color: hsl(var(--ink-soft));
 }
 
 .prayer {
   margin-top: var(--space-2);
   font-size: var(--text-base);
   line-height: var(--leading-body);
-  color: hsl(var(--foreground) / 0.9);
+  color: hsl(var(--ink) / 0.9);
 }
 
 .subheading {
@@ -117,7 +117,7 @@
   padding-left: var(--space-5);
   font-size: var(--text-base);
   line-height: var(--leading-body);
-  color: hsl(var(--foreground) / 0.85);
+  color: hsl(var(--ink) / 0.85);
 }
 
 .practice {
@@ -147,15 +147,25 @@
   margin-top: var(--space-1);
   font-size: var(--text-base);
   line-height: var(--leading-body);
-  color: hsl(var(--foreground) / 0.85);
+  color: hsl(var(--ink) / 0.85);
 }
 
 .briefPrayer {
   margin-top: var(--space-3);
-  border-left: 2px solid hsl(var(--border));
+  border-left: 2px solid hsl(var(--rule));
   padding-left: var(--space-4);
   font-size: var(--text-base);
   line-height: var(--leading-body);
+}
+
+.after {
+  margin-top: var(--space-3);
+  font-size: var(--text-base);
+  line-height: var(--leading-body);
+}
+
+.afterLabel {
+  font-weight: 600;
 }
 
 .copyBrief {
@@ -166,7 +176,7 @@
   margin-top: var(--space-2);
   font-size: var(--text-base);
   line-height: var(--leading-body);
-  color: hsl(var(--foreground) / 0.9);
+  color: hsl(var(--ink) / 0.9);
 }
 
 @media (min-width: 40rem) {

@@ -30,6 +30,7 @@ import {
   removeStoredItem,
   setStoredItem,
 } from "@/lib/deviceStorage";
+import { useCopied } from "@/hooks/useCopied";
 import { toast } from "sonner";
 import { fetchJsonCached } from "@/lib/privacyFetch";
 import { fetchBollsChapter, resolveBollsBookId } from "@/lib/bible/bolls";
@@ -327,10 +328,13 @@ export function OrthodoxBible() {
     return "Some OSB books are not available in all public-domain datasets; if a book/chapter fails to load, use the OCA canon link and an Orthodox Bible in print/app.";
   }, [book]);
 
-  async function copyText(text: string) {
+  // Copy buttons read "Copied" for two seconds; only a failure gets a toast.
+  const [copied, markCopied] = useCopied<string>();
+
+  async function copyText(text: string, key: string) {
     try {
       await navigator.clipboard.writeText(text);
-      toast.success("Copied to clipboard.");
+      markCopied(key);
     } catch {
       toast.error("Couldn't copy.");
     }
@@ -363,7 +367,7 @@ export function OrthodoxBible() {
       url.pathname = "/read";
       url.searchParams.set("read", "bible");
       await navigator.clipboard.writeText(url.toString());
-      toast.success("Link copied.");
+      markCopied("link");
     } catch {
       toast.error("Couldn't copy link.");
     }
@@ -436,7 +440,7 @@ export function OrthodoxBible() {
                 className={css.linkButton}
                 onClick={copyLinkToHere}
               >
-                Copy link
+                {copied === "link" ? "Copied" : "Copy link"}
               </Button>
 
               <Button
@@ -684,11 +688,11 @@ export function OrthodoxBible() {
                             : `${v.chapter}:${v.verse} ${v.text?.trim() ?? ""}`,
                         ),
                       ].join("\n");
-                      void copyText(text);
+                      void copyText(text, "browse");
                     }}
                     disabled={!browseVerses.length}
                   >
-                    Copy
+                    {copied === "browse" ? "Copied" : "Copy"}
                   </Button>
 
                   {browseSource === "bible-api" ? (
@@ -831,11 +835,11 @@ export function OrthodoxBible() {
                             : `${v.chapter}:${v.verse} ${v.text?.trim() ?? ""}`,
                         ),
                       ].join("\n");
-                      void copyText(text);
+                      void copyText(text, "ref");
                     }}
                     disabled={!(refQuery.data?.verses?.length ?? 0)}
                   >
-                    Copy
+                    {copied === "ref" ? "Copied" : "Copy"}
                   </Button>
                   {refSource === "bible-api" ? (
                     <Button asChild variant="outline" className={css.outline}>

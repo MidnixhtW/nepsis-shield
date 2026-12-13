@@ -1,7 +1,7 @@
 .page {
   min-height: 100dvh;
-  background: hsl(var(--background));
-  color: hsl(var(--foreground));
+  background: hsl(var(--page));
+  color: hsl(var(--ink));
 }
 
 .header {
@@ -25,7 +25,7 @@
 .brandMark {
   width: 2.25rem;
   height: 2.25rem;
-  color: hsl(var(--foreground));
+  color: hsl(var(--ink));
 }
 
 .brandName {
@@ -42,7 +42,7 @@
   font-size: var(--text-base);
   line-height: 1.65rem;
   font-weight: 700;
-  color: hsl(var(--primary-foreground));
+  color: hsl(var(--on-action));
 }
 
 .hero {
@@ -67,14 +67,14 @@
   margin-top: var(--space-5);
   font-size: var(--text-base);
   line-height: var(--leading-body);
-  color: hsl(var(--foreground));
+  color: hsl(var(--ink));
 }
 
 .readings {
   margin-top: var(--space-4);
   font-size: var(--text-base);
   line-height: 1.65rem;
-  color: hsl(var(--foreground));
+  color: hsl(var(--ink));
 }
 
 .about {
@@ -97,7 +97,7 @@
   margin-top: var(--space-5);
   font-size: var(--text-base);
   line-height: 1.65rem;
-  color: hsl(var(--foreground));
+  color: hsl(var(--ink));
 }
 
 .aboutText + .aboutText {
@@ -109,7 +109,7 @@
 }
 
 .excerpt {
-  border-top: 1px solid hsl(var(--border) / 0.6);
+  border-top: 1px solid hsl(var(--rule) / 0.6);
   padding-top: var(--space-6);
 }
 
@@ -127,11 +127,11 @@
   margin-top: var(--space-2);
   font-size: var(--text-base);
   line-height: 1.65rem;
-  color: hsl(var(--foreground) / 0.9);
+  color: hsl(var(--ink) / 0.9);
 }
 
 .footer {
-  border-top: 1px solid hsl(var(--border) / 0.5);
+  border-top: 1px solid hsl(var(--rule) / 0.5);
 }
 
 .footerNav {
@@ -145,12 +145,18 @@
   padding: var(--space-6) var(--space-4);
   font-size: var(--text-sm);
   line-height: 1.4rem;
-  color: hsl(var(--muted-foreground));
+  color: hsl(var(--ink-soft));
+}
+
+.footerLink {
+  display: inline-flex;
+  min-height: var(--tap);
+  align-items: center;
 }
 
 @media (hover: hover) {
   .footerLink:hover {
-    color: hsl(var(--foreground));
+    color: hsl(var(--ink));
   }
 }
 
@@ -202,7 +208,7 @@
 
   .excerpt {
     border-top: 0;
-    border-left: 1px solid hsl(var(--border) / 0.6);
+    border-left: 1px solid hsl(var(--rule) / 0.6);
     padding-top: 0;
     padding-left: 3rem;
   }

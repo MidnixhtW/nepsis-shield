@@ -1,6 +1,8 @@
 import { expect, test } from "./fixtures";
 
 test("the menu's Go to search finds sections by name or keyword", async ({ page }) => {
+  // The menu is for phones; wide screens reach these from the tabs.
+  await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/today");
   await page.getByRole("button", { name: "Open menu" }).click();
   const search = page.getByRole("searchbox", { name: "Find a prayer or a part of the app" });
@@ -17,6 +19,8 @@ test("the menu's Go to search finds sections by name or keyword", async ({ page 
 });
 
 test("every theme can be chosen, including the new ones", async ({ page }) => {
+  // The menu is for phones; wide screens reach these from the tabs.
+  await page.setViewportSize({ width: 390, height: 844 });
   await page.emulateMedia({ colorScheme: "light" });
   // Patterns, since "Night" also begins "Night watch". Light themes carry no "dark" class. The test browser is in
   // light mode, so Match my phone picks the light Church Year theme.
@@ -33,6 +37,8 @@ test("every theme can be chosen, including the new ones", async ({ page }) => {
 });
 
 test("Match my phone follows the phone's light or dark setting until a palette is picked", async ({ page }) => {
+  // The menu is for phones; wide screens reach these from the tabs.
+  await page.setViewportSize({ width: 390, height: 844 });
   await page.emulateMedia({ colorScheme: "light" });
   await page.goto("/today");
   const classes = async () => ((await page.locator("html").getAttribute("class")) ?? "").split(" ");

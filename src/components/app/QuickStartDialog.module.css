@@ -12,14 +12,14 @@
 
 .dot[data-reached] {
   width: 1.75rem;
-  background-color: hsl(var(--primary));
+  background-color: hsl(var(--action));
 }
 
 .choice {
   min-height: 8rem;
   border: var(--hairline);
   border-radius: var(--radius);
-  background-color: hsl(var(--card));
+  background-color: hsl(var(--leaf));
   padding: var(--space-4);
   text-align: left;
 }
@@ -32,8 +32,8 @@
 
 /* A 1px ring outside the border doubles it without moving the layout. */
 .choice[data-selected] {
-  border-color: hsl(var(--primary));
-  box-shadow: 0 0 0 1px hsl(var(--primary));
+  border-color: hsl(var(--action));
+  box-shadow: 0 0 0 1px hsl(var(--action));
 }
 
 /* Only the selection mark sits in the head, at the right. */
@@ -50,15 +50,15 @@
   place-items: center;
   border: var(--hairline);
   border-radius: 9999px;
-  background-color: hsl(var(--background));
+  background-color: hsl(var(--page));
   color: transparent;
   transition: background-color var(--fast) var(--ease), border-color var(--fast) var(--ease), color var(--fast) var(--ease);
 }
 
 .choice[data-selected] .choiceMark {
-  border-color: hsl(var(--primary));
-  background-color: hsl(var(--primary));
-  color: hsl(var(--primary-foreground));
+  border-color: hsl(var(--action));
+  background-color: hsl(var(--action));
+  color: hsl(var(--on-action));
 }
 
 .choiceOrder {
@@ -84,13 +84,13 @@
   display: block;
   font-size: var(--text-sm);
   line-height: var(--leading-body);
-  color: hsl(var(--muted-foreground));
+  color: hsl(var(--ink-soft));
 }
 
 .preview {
   border: var(--hairline);
   border-radius: var(--radius);
-  background-color: hsl(var(--card));
+  background-color: hsl(var(--leaf));
   padding: var(--space-5);
 }
 
@@ -106,7 +106,7 @@
   margin-top: var(--space-1);
   font-size: var(--text-sm);
   line-height: 1.4rem;
-  color: hsl(var(--muted-foreground));
+  color: hsl(var(--ink-soft));
 }
 
 .previewNote {
@@ -114,7 +114,7 @@
   max-width: 42rem;
   font-size: var(--text-sm);
   line-height: var(--leading-body);
-  color: hsl(var(--muted-foreground));
+  color: hsl(var(--ink-soft));
 }
 
 .previewLabel {
@@ -122,7 +122,7 @@
   font-size: var(--text-sm);
   line-height: 1.4rem;
   font-weight: 500;
-  color: hsl(var(--foreground));
+  color: hsl(var(--ink));
 }
 
 .previewPicker {
@@ -146,14 +146,14 @@
   font-size: var(--text-sm);
   line-height: 1.4rem;
   font-weight: 600;
-  color: hsl(var(--foreground));
+  color: hsl(var(--ink));
 }
 
 .previewRowBody {
   margin-top: var(--space-1);
   font-size: var(--text-sm);
   line-height: var(--leading-body);
-  color: hsl(var(--foreground));
+  color: hsl(var(--ink));
 }
 
 .soFarWrap {
@@ -163,7 +163,7 @@
 .soFar {
   border: var(--hairline);
   border-radius: var(--radius);
-  background-color: hsl(var(--card));
+  background-color: hsl(var(--leaf));
   padding: var(--space-4);
 }
 
@@ -171,7 +171,7 @@
   font-size: var(--text-xs);
   line-height: 1.15rem;
   font-weight: 600;
-  color: hsl(var(--foreground));
+  color: hsl(var(--ink));
 }
 
 .soFarTitle {
@@ -197,14 +197,14 @@
   font-size: var(--text-xs);
   line-height: 1.15rem;
   font-weight: 600;
-  color: hsl(var(--muted-foreground));
+  color: hsl(var(--ink-soft));
 }
 
 .soFarRowBody {
   margin-top: 2px;
   font-size: var(--text-sm);
   line-height: var(--leading-snug);
-  color: hsl(var(--foreground));
+  color: hsl(var(--ink));
 }
 
 .dialog {
@@ -215,8 +215,8 @@
   height: 100dvh;
   flex-direction: column;
   overflow: hidden;
-  background-color: hsl(var(--background));
-  color: hsl(var(--foreground));
+  background-color: hsl(var(--page));
+  color: hsl(var(--ink));
   outline: none;
 }
 
@@ -254,7 +254,7 @@
 }
 
 .quiet {
-  color: hsl(var(--muted-foreground));
+  color: hsl(var(--ink-soft));
 }
 
 .scroll {
@@ -283,7 +283,7 @@
 .brand {
   width: 4rem;
   height: 4rem;
-  color: hsl(var(--foreground));
+  color: hsl(var(--ink));
 }
 
 /* Each step is its own screen, so its h1 takes the page-title size. */
@@ -302,59 +302,14 @@
   margin-top: var(--space-4);
   font-size: var(--text-base);
   line-height: var(--leading-body);
-  color: hsl(var(--foreground));
+  color: hsl(var(--ink));
 }
 
 .lead {
   margin-top: var(--space-4);
   font-size: var(--text-sm);
   line-height: var(--leading-body);
-  color: hsl(var(--muted-foreground));
-}
-
-.helpNow {
-  margin-top: var(--space-6);
-  display: flex;
-  width: 100%;
-  max-width: 28rem;
-  align-items: center;
-  gap: var(--space-3);
-  border: var(--hairline);
-  border-radius: var(--radius);
-  background-color: hsl(var(--card));
-  padding: var(--space-3) var(--space-4);
-  text-align: left;
-}
-
-@media (hover: hover) {
-  .helpNow:hover {
-    background-color: hsl(var(--hover));
-  }
-}
-
-.helpText {
-  min-width: 0;
-  flex: 1 1 0%;
-}
-
-.helpTitle {
-  display: block;
-  font-size: var(--text-sm);
-  line-height: 1.4rem;
-  font-weight: 600;
-}
-
-.helpHint {
-  display: block;
-  font-size: var(--text-xs);
-  line-height: 1.15rem;
-  color: hsl(var(--muted-foreground));
-}
-
-.helpChevron {
-  font-size: 1rem;
-  flex-shrink: 0;
-  color: hsl(var(--muted-foreground));
+  color: hsl(var(--ink-soft));
 }
 
 .traditions {
@@ -385,7 +340,7 @@
   max-width: 42rem;
   font-size: var(--text-sm);
   line-height: var(--leading-body);
-  color: hsl(var(--muted-foreground));
+  color: hsl(var(--ink-soft));
 }
 
 .calendarChoices {
@@ -399,7 +354,7 @@
   font-size: var(--text-xs);
   line-height: 1.15rem;
   font-weight: 600;
-  color: hsl(var(--accent));
+  color: hsl(var(--gilt));
 }
 
 .remind {
@@ -410,7 +365,7 @@
   gap: var(--space-3);
   border: var(--hairline);
   border-radius: var(--radius);
-  background-color: hsl(var(--card));
+  background-color: hsl(var(--leaf));
   padding: var(--space-3) var(--space-4);
 }
 
@@ -422,9 +377,9 @@
 
 .time {
   height: var(--tap);
-  border: 1px solid hsl(var(--input));
+  border: 1px solid hsl(var(--field-line));
   border-radius: var(--radius);
-  background-color: hsl(var(--background));
+  background-color: hsl(var(--page));
   padding-inline: var(--space-3);
   font-size: var(--text-sm);
   line-height: 1.4rem;
@@ -445,7 +400,7 @@
   z-index: 71;
   flex-shrink: 0;
   border-top: var(--hairline);
-  background-color: hsl(var(--background));
+  background-color: hsl(var(--page));
   padding: var(--space-4);
   padding-bottom: max(var(--space-4), env(safe-area-inset-bottom));
 }
@@ -470,7 +425,7 @@
   white-space: nowrap;
   font-size: var(--text-sm);
   line-height: 1.4rem;
-  color: hsl(var(--muted-foreground));
+  color: hsl(var(--ink-soft));
 }
 
 .continue {
@@ -479,7 +434,7 @@
   font-size: var(--text-base);
   line-height: 1.65rem;
   font-weight: 700;
-  color: hsl(var(--primary-foreground));
+  color: hsl(var(--on-action));
 }
 
 .continue:disabled {

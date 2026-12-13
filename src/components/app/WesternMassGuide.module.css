@@ -6,7 +6,7 @@
 .intro {
   font-size: var(--text-base);
   line-height: var(--leading-body);
-  color: hsl(var(--foreground) / 0.9);
+  color: hsl(var(--ink) / 0.9);
 }
 
 .section {
@@ -34,7 +34,7 @@
   margin-top: var(--space-1);
   font-size: var(--text-base);
   line-height: var(--leading-body);
-  color: hsl(var(--foreground) / 0.85);
+  color: hsl(var(--ink) / 0.85);
 }
 
 .link {
@@ -45,15 +45,15 @@
   min-height: var(--tap);
   font-size: var(--text-sm);
   line-height: 1.4rem;
-  color: hsl(var(--foreground));
+  color: hsl(var(--ink));
   text-decoration: underline;
-  text-decoration-color: hsl(var(--border));
+  text-decoration-color: hsl(var(--rule));
   text-underline-offset: 3px;
 }
 
 @media (hover: hover) {
   .link:hover {
-    text-decoration-color: hsl(var(--foreground));
+    text-decoration-color: hsl(var(--ink));
   }
 }
 

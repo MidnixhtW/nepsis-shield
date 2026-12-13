@@ -19,7 +19,7 @@ export function isRuleSetUp() {
   return Boolean(getStoredItem<boolean>(ONBOARDING_KEY));
 }
 
-// For someone who chose "Look around first": an inline invitation on Today, in the place the prayer plan will live.
+// For someone who skipped setup: an inline invitation on Today, in the place the prayer plan will live.
 // It sits in the page flow, so it never covers other cards, and "Not now" hides it until the next visit.
 export function SetupRuleCard() {
   const [hidden, setHidden] = useState(hiddenThisVisit);

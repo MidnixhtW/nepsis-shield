@@ -32,6 +32,6 @@
 
 .item[data-state="on"] {
   background-color: hsl(var(--hover));
-  color: hsl(var(--foreground));
+  color: hsl(var(--ink));
 }
 }

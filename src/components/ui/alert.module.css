@@ -4,9 +4,9 @@
   width: 100%;
   border-radius: var(--radius);
   border: var(--hairline);
-  background-color: hsl(var(--background));
+  background-color: hsl(var(--page));
   padding: var(--space-4);
-  color: hsl(var(--foreground));
+  color: hsl(var(--ink));
 }
 
 .alert > svg {

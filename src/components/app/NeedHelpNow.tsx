@@ -26,7 +26,7 @@ export function NeedHelpNow({
         <p className={classes("scripture-text", css.lead)}>Breathe, pray, then choose what is happening.</p>
       </div>
       <CrisisResources />
-      <GroundResetButton className={css.reset}>Start the 60-second reset</GroundResetButton>
+      <GroundResetButton className={css.reset}>Prayer in a hard moment</GroundResetButton>
       <p className={css.roleLine}>{groundingLine(mode)}</p>
 
       <div className={css.choices}>
@@ -45,7 +45,7 @@ export function NeedHelpNow({
               }}
             >
               <span className={css.choiceText}>
-                <span className={css.choiceLabel}>{item.label}</span>
+                <span className={css.choiceLabel}>{item.passion ?? item.label}</span>
                 <span className={css.choiceLine}>{item.line}</span>
               </span>
             </Button>

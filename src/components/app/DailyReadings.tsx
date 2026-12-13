@@ -26,11 +26,12 @@ import { GospelFathers } from "@/components/app/GospelFathers";
 import { classes } from "@/lib/classes";
 import css from "./DailyReadings.module.css";
 
-// Shaped like the two readings that replace it: a name, the reference, then lines of text. Shown only after a delay.
-function ReadingsSkeleton() {
+// Shaped like the two readings that replace it: a name, the reference, then lines of text. Shown only after a delay,
+// under a line that says which day is loading.
+function ReadingsSkeleton({ date }: { date: Date }) {
   return (
     <div role="status" className={css.skeleton}>
-      <span className="sr-only">Loading readings</span>
+      <p className={css.loadingLine}>Loading the Epistle and Gospel for {format(date, "EEEE, MMMM d")}&hellip;</p>
       {Array.from({ length: 2 }).map((_, index) => (
         <div key={index} className={css.reading}>
           <Skeleton className={css.skeletonName} />
@@ -200,7 +201,7 @@ export function DailyReadings() {
       <DailyContentStatus date={today} data={q.data} failed={q.isError} refreshing={q.isFetching} onRetry={retry} />
 
       {q.isLoading ? (
-        showSkeleton ? <ReadingsSkeleton /> : null
+        showSkeleton ? <ReadingsSkeleton date={today} /> : null
       ) : q.data ? (
         <div className={css.readings}>
           <ReadingCard

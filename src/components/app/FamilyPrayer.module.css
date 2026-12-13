@@ -10,7 +10,7 @@
 .intro {
   font-size: var(--text-sm);
   line-height: var(--leading-body);
-  color: hsl(var(--foreground));
+  color: hsl(var(--ink));
 }
 
 .parts {
@@ -24,25 +24,25 @@
   display: inline-flex;
   align-items: center;
   min-height: var(--tap);
-  border: 1px solid hsl(var(--border));
+  border: 1px solid hsl(var(--rule));
   border-radius: var(--radius);
   padding-inline: var(--space-4);
   font-size: var(--text-sm);
   line-height: 1.4rem;
   font-weight: 600;
-  color: hsl(var(--muted-foreground));
+  color: hsl(var(--ink-soft));
 }
 
 @media (hover: hover) {
   .part:hover {
-    color: hsl(var(--foreground));
+    color: hsl(var(--ink));
   }
 }
 
 .part[aria-pressed="true"] {
-  border-color: hsl(var(--foreground));
+  border-color: hsl(var(--ink));
   background-color: hsl(var(--hover));
-  color: hsl(var(--foreground));
+  color: hsl(var(--ink));
 }
 
 .cardTitle {
@@ -56,20 +56,20 @@
   margin-top: var(--space-1);
   font-size: var(--text-sm);
   line-height: 1.4rem;
-  color: hsl(var(--muted-foreground));
+  color: hsl(var(--ink-soft));
 }
 
 .link {
   font-weight: 600;
-  color: hsl(var(--foreground));
+  color: hsl(var(--ink));
   text-decoration: underline;
-  text-decoration-color: hsl(var(--border));
+  text-decoration-color: hsl(var(--rule));
   text-underline-offset: 3px;
 }
 
 @media (hover: hover) {
   .link:hover {
-    text-decoration-color: hsl(var(--foreground));
+    text-decoration-color: hsl(var(--ink));
   }
 }
 
@@ -91,7 +91,7 @@
   text-align: right;
   font-size: var(--text-base);
   line-height: 1.65rem;
-  color: hsl(var(--muted-foreground));
+  color: hsl(var(--ink-soft));
 }
 
 .stepTitle {
@@ -102,14 +102,14 @@
   font-size: var(--text-xs);
   line-height: 1.15rem;
   font-weight: 600;
-  color: hsl(var(--muted-foreground));
+  color: hsl(var(--ink-soft));
 }
 
 .stepNote {
   margin-top: var(--space-1);
   font-size: var(--text-sm);
   line-height: var(--leading-body);
-  color: hsl(var(--foreground));
+  color: hsl(var(--ink));
 }
 
 .stepSay {
@@ -123,7 +123,7 @@
   margin-top: var(--space-5);
   font-size: var(--text-sm);
   line-height: var(--leading-body);
-  color: hsl(var(--foreground));
+  color: hsl(var(--ink));
 }
 
 .prayerList {
@@ -147,7 +147,7 @@
   margin-top: var(--space-1);
   font-size: var(--text-sm);
   line-height: 1.4rem;
-  color: hsl(var(--muted-foreground));
+  color: hsl(var(--ink-soft));
 }
 
 .practice {
@@ -175,7 +175,7 @@
   font-size: var(--text-xs);
   line-height: 1.15rem;
   font-weight: 400;
-  color: hsl(var(--muted-foreground));
+  color: hsl(var(--ink-soft));
 }
 
 .story {
@@ -211,7 +211,7 @@
 }
 
 .notes > li::marker {
-  color: hsl(var(--muted-foreground));
+  color: hsl(var(--ink-soft));
 }
 
 .group {

@@ -47,7 +47,7 @@ export default function FieldManual() {
   const q = query.trim().toLowerCase();
   const shownEntries = q ? entries.filter((e) => haystack(e.title, e.subtitle, e.prayer, e.practice).includes(q)) : entries;
   const shownRoles = q
-    ? roleSections.filter((r) => haystack(r.title, r.focus, r.prayer, r.checklist, responderModeLabels[r.mode]).includes(q))
+    ? roleSections.filter((r) => haystack(r.title, r.focus, r.prayer, r.checklist, r.after, responderModeLabels[r.mode]).includes(q))
     : roleSections;
   const nothing = q && !shownEntries.length && !shownRoles.length;
 
@@ -127,7 +127,7 @@ export default function FieldManual() {
             <p className={css.cardLead}>For daily use, before a shift or after a call. Your role is open.</p>
             <Accordion type="single" collapsible className={css.accordion} defaultValue={q && shownRoles.length === 1 ? shownRoles[0].mode : (openRole ?? mode)} key={`roles-${q}-${open}`}>
               {shownRoles.map((section) => {
-                const copy = `${section.title}\n${section.focus}\n\nPrayer:\n${section.prayer}\n\nChecklist:\n${section.checklist.map((item, i) => `${i + 1}. ${item}`).join("\n")}`;
+                const copy = `${section.title}\n${section.focus}\n\nPrayer:\n${section.prayer}\n\nChecklist:\n${section.checklist.map((item, i) => `${i + 1}. ${item}`).join("\n")}\n\nAfter:\n${section.after}`;
                 return (
                   <AccordionItem key={section.mode} value={section.mode} id={`manual-${section.mode}`}>
                     <AccordionTrigger className={css.trigger}>
@@ -141,6 +141,7 @@ export default function FieldManual() {
                         <ul className={classes(css.steps, css.checklist)}>
                           {section.checklist.map((item) => <li key={item}>{item}</li>)}
                         </ul>
+                        <p className={css.after}><span className={css.afterLabel}>After:</span> {section.after}</p>
                         <Button type="button" size="sm" variant="outline" className={css.copyBrief} onClick={() => copyText(section.title, copy)}>
                           Copy brief
                         </Button>

@@ -14,14 +14,14 @@
 .ringLarge {
   width: 68px;
   height: 68px;
-  background-color: hsl(var(--primary));
-  color: hsl(var(--primary-foreground));
+  background-color: hsl(var(--action));
+  color: hsl(var(--on-action));
 }
 
 .ringSmall {
   width: 52px;
   height: 52px;
-  color: hsl(var(--foreground));
+  color: hsl(var(--ink));
 }
 
 /* Turned so the ring fills from twelve o'clock. */
@@ -47,7 +47,7 @@
 }
 
 .trackSmall {
-  stroke: hsl(var(--border));
+  stroke: hsl(var(--rule));
 }
 
 .progress {
@@ -60,7 +60,7 @@
 }
 
 .progressSmall {
-  stroke: hsl(var(--accent));
+  stroke: hsl(var(--gilt));
 }
 
 .iconLarge {

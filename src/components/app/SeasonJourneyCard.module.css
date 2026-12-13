@@ -3,7 +3,7 @@
   align-items: center;
   font-size: var(--text-sm);
   line-height: 1.4rem;
-  color: hsl(var(--muted-foreground));
+  color: hsl(var(--ink-soft));
 }
 
 .together {
@@ -67,14 +67,14 @@
   margin-top: var(--space-1);
   font-size: var(--text-sm);
   line-height: 1.4rem;
-  color: hsl(var(--muted-foreground));
+  color: hsl(var(--ink-soft));
 }
 
 .endNote {
   margin-top: var(--space-3);
   font-size: var(--text-sm);
   line-height: 1.4rem;
-  color: hsl(var(--muted-foreground));
+  color: hsl(var(--ink-soft));
 }
 
 .dayBody {
@@ -85,24 +85,24 @@
 .text {
   font-size: var(--text-sm);
   line-height: var(--leading-body);
-  color: hsl(var(--foreground));
+  color: hsl(var(--ink));
 }
 
 .prayer {
-  border-left: 2px solid hsl(var(--border));
+  border-left: 2px solid hsl(var(--rule));
   padding-left: var(--space-4);
 }
 
 .prayerText {
   font-size: var(--text-base);
-  color: hsl(var(--foreground) / 0.95);
+  color: hsl(var(--ink) / 0.95);
 }
 
 .accentLabel {
   font-size: var(--text-xs);
   line-height: 1.15rem;
   font-weight: 600;
-  color: hsl(var(--accent));
+  color: hsl(var(--gilt));
 }
 
 .prayerSource {
@@ -113,22 +113,22 @@
   margin-top: var(--space-1);
   font-size: var(--text-sm);
   line-height: var(--leading-body);
-  color: hsl(var(--foreground) / 0.9);
+  color: hsl(var(--ink) / 0.9);
 }
 
 .link {
   font-size: var(--text-sm);
   line-height: 1.4rem;
   font-weight: 600;
-  color: hsl(var(--foreground));
+  color: hsl(var(--ink));
   text-decoration: underline;
-  text-decoration-color: hsl(var(--border));
+  text-decoration-color: hsl(var(--rule));
   text-underline-offset: 3px;
 }
 
 @media (hover: hover) {
   .link:hover {
-    text-decoration-color: hsl(var(--foreground));
+    text-decoration-color: hsl(var(--ink));
   }
 }
 
@@ -183,18 +183,18 @@
   text-align: left;
   font-size: var(--text-sm);
   line-height: 1.4rem;
-  color: hsl(var(--muted-foreground));
+  color: hsl(var(--ink-soft));
 }
 
 @media (hover: hover) {
   .listDay:hover {
-    background: hsl(var(--muted) / 0.5);
+    background: hsl(var(--wash) / 0.5);
   }
 }
 
 .listDayToday {
   background: hsl(var(--hover));
-  color: hsl(var(--foreground));
+  color: hsl(var(--ink));
 }
 
 .listDate {
@@ -239,7 +239,7 @@
   margin-top: var(--space-4);
   font-size: var(--text-sm);
   line-height: var(--leading-body);
-  color: hsl(var(--foreground));
+  color: hsl(var(--ink));
 }
 
 .seeAll {
@@ -264,7 +264,7 @@
   margin-top: var(--space-2);
   font-size: var(--text-sm);
   line-height: var(--leading-body);
-  color: hsl(var(--foreground));
+  color: hsl(var(--ink));
 }
 
 .upcomingRow {

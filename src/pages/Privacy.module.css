@@ -2,12 +2,12 @@
   margin-inline: var(--space-1);
   font-size: var(--text-sm);
   line-height: var(--leading-body);
-  color: hsl(var(--foreground));
+  color: hsl(var(--ink));
 }
 
 .strong {
   font-weight: 600;
-  color: hsl(var(--foreground));
+  color: hsl(var(--ink));
 }
 
 .cards {
@@ -35,18 +35,18 @@
   margin-top: var(--space-1);
   font-size: var(--text-sm);
   line-height: var(--leading-body);
-  color: hsl(var(--foreground));
+  color: hsl(var(--ink));
 }
 
 .sources {
   margin-top: var(--space-4);
-  border-block: 1px solid hsl(var(--border) / 0.6);
+  border-block: 1px solid hsl(var(--rule) / 0.6);
   font-size: var(--text-sm);
   line-height: 1.4rem;
 }
 
 .sources > * + * {
-  border-top: 1px solid hsl(var(--border) / 0.6);
+  border-top: 1px solid hsl(var(--rule) / 0.6);
 }
 
 .source {
@@ -60,7 +60,7 @@
 }
 
 .sourceUse {
-  color: hsl(var(--muted-foreground));
+  color: hsl(var(--ink-soft));
 }
 
 .details {
@@ -69,7 +69,7 @@
   gap: var(--space-5);
   font-size: var(--text-sm);
   line-height: var(--leading-body);
-  color: hsl(var(--foreground));
+  color: hsl(var(--ink));
 }
 
 .detailTitle {
@@ -86,7 +86,7 @@
 
 .link {
   font-weight: 600;
-  color: hsl(var(--foreground));
+  color: hsl(var(--ink));
   text-decoration: underline;
   text-underline-offset: 2px;
 }
@@ -94,8 +94,8 @@
 .warning {
   margin-top: var(--space-4);
   border-radius: var(--radius);
-  border-color: hsl(var(--destructive) / 0.3);
-  background: hsl(var(--destructive) / 0.1);
+  border-color: hsl(var(--danger) / 0.3);
+  background: hsl(var(--danger) / 0.1);
 }
 
 .warningTitle {
@@ -108,14 +108,14 @@
   margin-top: var(--space-1);
   font-size: var(--text-xs);
   line-height: 1.15rem;
-  color: hsl(var(--muted-foreground));
+  color: hsl(var(--ink-soft));
 }
 
 .advice {
   margin-top: var(--space-3);
   font-size: var(--text-sm);
   line-height: var(--leading-body);
-  color: hsl(var(--muted-foreground));
+  color: hsl(var(--ink-soft));
 }
 
 .backup {
@@ -123,7 +123,7 @@
   display: grid;
   column-gap: var(--space-6);
   row-gap: var(--space-5);
-  border-top: 1px solid hsl(var(--border) / 0.6);
+  border-top: 1px solid hsl(var(--rule) / 0.6);
   padding-top: var(--space-5);
 }
 
@@ -139,7 +139,7 @@
   margin-top: var(--space-1);
   font-size: var(--text-sm);
   line-height: 1.4rem;
-  color: hsl(var(--muted-foreground));
+  color: hsl(var(--ink-soft));
 }
 
 .form {
@@ -154,7 +154,7 @@
 }
 
 .softBorder {
-  border-color: hsl(var(--border) / 0.6);
+  border-color: hsl(var(--rule) / 0.6);
 }
 
 .importActions {
@@ -186,14 +186,14 @@
 .undoNote {
   font-size: var(--text-xs);
   line-height: 1.15rem;
-  color: hsl(var(--muted-foreground));
+  color: hsl(var(--ink-soft));
 }
 
 .footnote {
   margin-top: var(--space-5);
   font-size: var(--text-sm);
   line-height: 1.4rem;
-  color: hsl(var(--muted-foreground));
+  color: hsl(var(--ink-soft));
 }
 
 @media (min-width: 40rem) {

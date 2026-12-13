@@ -57,10 +57,10 @@ export type RuleOfVigilance = {
 };
 
 export const needTitles: Record<VigilanceNeed, string> = {
-  peace: "Rule for peace of heart",
+  peace: "Rule of the Jesus Prayer",
   discipline: "Rule for daily prayer",
   anger: "Rule for meek strength",
-  sleep: "Rule for night stillness",
+  sleep: "Rule of Compline",
   scripture: "Rule for reading Scripture",
   confession: "Rule for honest return",
   fasting: "Rule for fasting",
@@ -68,14 +68,14 @@ export const needTitles: Record<VigilanceNeed, string> = {
 };
 
 export const needLabels: Record<VigilanceNeed, string> = {
-  peace: "Peace from anxiety",
-  discipline: "Discipline in prayer",
-  anger: "Help with anger",
-  sleep: "Sleep and evening stillness",
-  scripture: "Scripture habit",
-  confession: "Confession preparation",
-  fasting: "Fasting support",
-  exploring: "Just exploring",
+  peace: "The Jesus Prayer",
+  discipline: "Morning and evening prayers",
+  anger: "Guarding against anger",
+  sleep: "Compline before sleep",
+  scripture: "The daily Epistle and Gospel",
+  confession: "Preparing for confession",
+  fasting: "Keeping the fast",
+  exploring: "Not sure yet",
 };
 
 // The first variant of each need keeps the original wording, so existing rules read the same.
@@ -83,8 +83,8 @@ export const ruleVariants: Record<VigilanceNeed, RuleVariant[]> = {
   peace: [
     {
       id: "gentle",
-      label: "Simple return",
-      description: "Short prayers whenever the heart grows restless.",
+      label: "Return after a lapse",
+      description: "Short prayers for beginning again after days away from prayer.",
       pastoralNote: "Begin small, and return to Christ one breath at a time.",
       practice: "When restless, pray the Jesus Prayer slowly, attending to the words. Leave any method of breathing to your spiritual father.",
       primaryAction: "Begin with one quiet prayer",

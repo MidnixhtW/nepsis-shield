@@ -6,8 +6,8 @@
   align-items: center;
   justify-content: space-between;
   border-radius: var(--radius);
-  border: 1px solid hsl(var(--input));
-  background-color: hsl(var(--background));
+  border: 1px solid hsl(var(--field-line));
+  background-color: hsl(var(--page));
   padding: var(--space-2) var(--space-3);
   font-size: var(--text-sm);
   line-height: 1.4rem;
@@ -52,8 +52,8 @@
   overflow: hidden;
   border-radius: var(--radius);
   border: var(--hairline);
-  background-color: hsl(var(--popover));
-  color: hsl(var(--popover-foreground));
+  background-color: hsl(var(--float));
+  color: hsl(var(--float-ink));
   box-shadow: var(--shadow-pop);
 }
 
@@ -108,7 +108,7 @@
 
 .item:focus {
   background-color: hsl(var(--hover));
-  color: hsl(var(--foreground));
+  color: hsl(var(--ink));
 }
 
 .item[data-disabled] {

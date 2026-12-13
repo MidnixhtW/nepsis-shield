@@ -302,7 +302,6 @@ export default function PhilokaliaGuide() {
     storeGuideCode(next);
     setCode(next);
     setCodeDraft("");
-    toast.success("Guide connected on this device.");
   }
 
   function forgetCode() {
@@ -342,7 +341,6 @@ export default function PhilokaliaGuide() {
 
   function hideGuide() {
     lockPhilokaliaGuide();
-    toast.success("Philokalia Guide hidden again.");
     navigate("/today");
   }
 

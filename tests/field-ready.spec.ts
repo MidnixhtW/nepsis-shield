@@ -22,7 +22,7 @@ test("the length chosen in the prayer is the one Today names and begins", async 
   await expect(dialog.getByText(/Holy God, Holy Mighty, Holy Immortal/).first()).toBeVisible({ timeout: 10_000 }).catch(() => {});
 });
 
-test("the Watchfulness Log counts days a rule was kept, privately", async ({ page }) => {
+test("Me keeps no tally of days prayed, even with days marked", async ({ page }) => {
   await page.addInitScript(() => {
     const day = (offset: number) => {
       const d = new Date();
@@ -36,9 +36,8 @@ test("the Watchfulness Log counts days a rule was kept, privately", async ({ pag
     localStorage.setItem("daily_rhythm:v1", JSON.stringify({ __wrapped: 1, v: { records, intentions: [], customRuleSteps: [] }, ts: Date.now() }));
   });
   await page.goto("/me");
-  const log = page.getByRole("region", { name: /Prayer log/ });
-  await expect(log).toContainText("3 days in a row");
-  await expect(log).toContainText("3 in 12 weeks");
+  await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+  await expect(page.getByText(/in a row|in 12 weeks|This week/)).toHaveCount(0);
 });
 
 test("Watchfulness mode turns the screen black and counts taps anywhere", async ({ page }) => {

@@ -1,15 +1,20 @@
 import { expect, test } from "./fixtures";
 
-test("the policies are linked from every page's footer", async ({ page }) => {
-  await page.goto("/about");
-  const policies = page.getByRole("navigation", { name: "Policies" }).last();
-  await policies.getByRole("link", { name: "Terms of Use" }).click();
+test("app pages link to the privacy policy, which links on to the terms", async ({ page }) => {
+  await page.goto("/settings");
+  await page.getByRole("navigation", { name: "Policies" }).getByRole("link", { name: "Privacy and what is stored" }).click();
+  await expect(page.getByRole("heading", { name: "What leaves your device, and who receives it" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Cookies and device storage" })).toBeVisible();
+  await page.getByRole("navigation", { name: "Policy pages" }).getByRole("link", { name: "Terms of Use" }).click();
   await expect(page.getByRole("heading", { name: "Terms of Use", level: 1 })).toBeVisible();
   await expect(page.getByText("there is nothing to refund")).toBeVisible();
-  await page.getByRole("navigation", { name: "Policies" }).first().getByRole("link", { name: "Cookie Policy" }).click();
+});
+
+test("the old cookie policy address points to the privacy policy", async ({ page }) => {
+  await page.goto("/cookies");
   await expect(page.getByRole("heading", { name: "No cookies" })).toBeVisible();
-  await page.getByRole("navigation", { name: "Policies" }).first().getByRole("link", { name: "Privacy Policy" }).click();
-  await expect(page.getByRole("heading", { name: "What leaves your device, and who receives it" })).toBeVisible();
+  await page.locator("section").filter({ hasText: "No cookies" }).getByRole("link", { name: "Privacy Policy" }).click();
+  await expect(page).toHaveURL(/\/privacy-policy#storage$/);
 });
 
 test("the icon of the day and the install QR code come from the site itself", async ({ page }) => {

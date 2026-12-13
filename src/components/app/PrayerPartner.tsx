@@ -14,6 +14,7 @@ import {
   type GroupView,
   type SavedGroup,
 } from "@/lib/prayerGroups";
+import { useCopied } from "@/hooks/useCopied";
 import { toast } from "sonner";
 import css from "./PrayerPartner.module.css";
 
@@ -25,17 +26,20 @@ function isPartner(group: SavedGroup) {
   return group.name.startsWith(PARTNER_PREFIX);
 }
 
+// Opens the share sheet, or copies the invite where there is none. True when it was copied.
 async function sendInvite(group: SavedGroup) {
   const url = inviteLink(group.id);
   const text = `Be my prayer partner? We'll each tap “I prayed for you” when we pray. First names only, no account.`;
   try {
-    if (navigator.share) await navigator.share({ title: "Pray with me", text, url });
-    else {
-      await navigator.clipboard.writeText(`${text} ${url}`);
-      toast.success("Invite copied. Send it to your friend.");
+    if (navigator.share) {
+      await navigator.share({ title: "Pray with me", text, url });
+      return false;
     }
+    await navigator.clipboard.writeText(`${text} ${url}`);
+    return true;
   } catch (error) {
     if ((error as Error)?.name !== "AbortError") toast.error("Couldn't share the invite.");
+    return false;
   }
 }
 
@@ -43,6 +47,7 @@ function PartnerRow({ group }: { group: SavedGroup }) {
   const [view, setView] = useState<GroupView | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+  const [copied, markCopied] = useCopied();
 
   const load = useCallback(async () => {
     try {
@@ -62,9 +67,8 @@ function PartnerRow({ group }: { group: SavedGroup }) {
     try {
       await markPrayed(group);
       await load();
-      toast.success("They'll see that you prayed for them today.");
     } catch (problem) {
-      toast.error(problem instanceof GroupServiceError ? problem.message : "Couldn't mark it. Please try again.");
+      toast.error(problem instanceof GroupServiceError ? problem.message : "Couldn't mark it. Check your signal and tap again.");
     } finally {
       setBusy(false);
     }
@@ -90,8 +94,8 @@ function PartnerRow({ group }: { group: SavedGroup }) {
             I prayed for you
           </Button>
         )}
-        <Button type="button" variant="ghost" onClick={() => void sendInvite(group)}>
-          Send invite again
+        <Button type="button" variant="ghost" onClick={() => void sendInvite(group).then((done) => done && markCopied())}>
+          {copied ? "Copied" : "Send invite again"}
         </Button>
       </div>
     </div>
@@ -116,9 +120,10 @@ export function PrayerPartner() {
     setBusy(true);
     try {
       const group = await createGroup(`${PARTNER_PREFIX}${name.trim()} & a friend`, name);
-      await sendInvite(group);
+      // The form closes once the partner row appears, so a copied invite is said in a toast.
+      if (await sendInvite(group)) toast.success("Invite copied. Send it to your friend.");
     } catch (problem) {
-      toast.error(problem instanceof GroupServiceError ? problem.message : "Couldn't start it. Please try again.");
+      toast.error(problem instanceof GroupServiceError ? problem.message : "Couldn't start it. Check your signal and tap again.");
     } finally {
       setBusy(false);
     }

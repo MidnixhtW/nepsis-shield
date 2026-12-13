@@ -14,15 +14,25 @@ import { PageHead } from "@/components/app/PageHead";
 import { WesternSaintsCard } from "@/components/app/WesternSaintsCard";
 import { Link } from "react-router";
 import { classes } from "@/lib/classes";
+import { useCopied } from "@/hooks/useCopied";
 import css from "./Saints.module.css";
 
-async function copyPrayer(label: string, prayer: string) {
-  try {
-    await navigator.clipboard.writeText(prayer);
-    toast.success(`${label} prayer copied.`);
-  } catch {
-    toast.error("Couldn't copy prayer.");
+// The button reads "Copied" for two seconds; only a failure gets a toast.
+function CopyPrayerButton({ prayer }: { prayer: string }) {
+  const [copied, markCopied] = useCopied();
+  async function copy() {
+    try {
+      await navigator.clipboard.writeText(prayer);
+      markCopied();
+    } catch {
+      toast.error("Couldn't copy prayer.");
+    }
   }
+  return (
+    <Button type="button" variant="outline" size="sm" className={css.softBorder} onClick={() => void copy()}>
+      {copied ? "Copied" : "Copy prayer"}
+    </Button>
+  );
 }
 
 export default function Saints() {
@@ -80,10 +90,10 @@ export default function Saints() {
               </p>
               <div className={css.searchRow}>
                 <Input
-                  aria-label="Search saints by need, name, or prayer"
+                  aria-label="Search saints by name or need"
                   value={search}
                   onChange={(event) => setSearch(event.target.value)}
-                  placeholder="Search by saint, need or prayer"
+                  placeholder="Search by saint or need"
                   className={css.searchInput}
                 />
                 {saintSearch ? (
@@ -147,7 +157,7 @@ export default function Saints() {
             <p className={classes(css.quiet, css.blockNote)}>
               {matchingPatronNeeds.length
                 ? `Saints and prayers for “${saintSearch}”.`
-                : `Nothing for “${saintSearch}”. Try grief, illness, family, work or travel.`}
+                : `Nothing for “${saintSearch}”. Try a need such as grief or travel.`}
             </p>
           ) : null}
 
@@ -166,9 +176,7 @@ export default function Saints() {
                   <div className={css.patronBody}>
                     <p className={classes("scripture-text", css.patronPrayer)}>{item.prayer}</p>
                     <div className={css.patronActions}>
-                      <Button type="button" variant="outline" size="sm" className={css.softBorder} onClick={() => void copyPrayer(item.need, item.prayer)}>
-                        Copy prayer
-                      </Button>
+                      <CopyPrayerButton prayer={item.prayer} />
                       <Button asChild variant="ghost" size="sm">
                         <a href={ocaSaintSearchUrl(item.search)} target="_blank" rel="noopener noreferrer"><span className="sr-only"> (opens in a new tab) </span>
                           Read life <ExternalLink className={css.iconAfter} />
@@ -188,7 +196,7 @@ export default function Saints() {
           ) : null}
 
           <p className={css.care}>
-            If you may harm yourself or someone else, seek immediate help from emergency services, a trusted person, clergy, or a qualified clinician. In the U.S., call or text <a href="tel:988">988</a>. Prayer and treatment are not enemies.
+            If you may harm yourself or someone else, call emergency services now or tell someone you trust. In the U.S., call or text <a href="tel:988">988</a>. Prayer and treatment are not enemies.
           </p>
         </Card>
 

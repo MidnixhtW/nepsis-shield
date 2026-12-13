@@ -1,14 +1,14 @@
 .invite {
   font-size: var(--text-base);
   line-height: 1.65rem;
-  color: hsl(var(--foreground));
+  color: hsl(var(--ink));
 }
 
 .inviteLink {
   display: inline-flex;
   min-height: var(--tap);
   align-items: center;
-  color: hsl(var(--foreground));
+  color: hsl(var(--ink));
   text-decoration: underline;
   text-underline-offset: 4px;
 }
@@ -37,5 +37,5 @@
 
 .nameDay {
   margin-top: var(--space-1);
-  color: hsl(var(--muted-foreground));
+  color: hsl(var(--ink-soft));
 }

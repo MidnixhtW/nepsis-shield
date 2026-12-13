@@ -3,8 +3,14 @@
   gap: var(--space-3);
 }
 
+.loadingLine {
+  font-size: var(--text-sm);
+  line-height: var(--leading-body);
+  color: hsl(var(--ink-soft));
+}
+
 .reading {
-  border-top: 1px solid hsl(var(--border) / 0.6);
+  border-top: 1px solid hsl(var(--rule) / 0.6);
   padding-top: var(--space-4);
 }
 
@@ -46,14 +52,14 @@
 .reference {
   font-size: var(--text-sm);
   line-height: 1.4rem;
-  color: hsl(var(--muted-foreground));
+  color: hsl(var(--ink-soft));
 }
 
 /* Font size comes from the reader's saved preference, inline. */
 .text {
   margin-top: var(--space-3);
   white-space: pre-wrap;
-  color: hsl(var(--foreground));
+  color: hsl(var(--ink));
 }
 
 .missing {
@@ -65,7 +71,7 @@
 .muted {
   font-size: var(--text-sm);
   line-height: 1.4rem;
-  color: hsl(var(--muted-foreground));
+  color: hsl(var(--ink-soft));
 }
 
 .fit {
@@ -98,19 +104,19 @@
   gap: var(--space-1);
   font-size: var(--text-sm);
   line-height: 1.4rem;
-  color: hsl(var(--muted-foreground));
+  color: hsl(var(--ink-soft));
 }
 
 /* The day shown reads as the current value; the buttons beside it are quieter. */
 .day > span {
   font-weight: 600;
-  color: hsl(var(--foreground));
+  color: hsl(var(--ink));
 }
 
 .dayButton {
   padding-inline: var(--space-2);
   font-weight: 400;
-  color: hsl(var(--muted-foreground));
+  color: hsl(var(--ink-soft));
   text-decoration: underline;
   text-underline-offset: 0.2em;
 }
@@ -130,7 +136,7 @@
 
 .gospelRef {
   margin-top: var(--space-2);
-  color: hsl(var(--muted-foreground));
+  color: hsl(var(--ink-soft));
 }
 
 .size {
@@ -138,7 +144,7 @@
   display: flex;
   align-items: center;
   gap: var(--space-1);
-  color: hsl(var(--muted-foreground));
+  color: hsl(var(--ink-soft));
 }
 
 .sizeLabel {
@@ -204,7 +210,7 @@
   white-space: pre-wrap;
   font-size: var(--text-sm);
   line-height: 1.4rem;
-  color: hsl(var(--foreground));
+  color: hsl(var(--ink));
 }
 
 .otherButton {
@@ -216,7 +222,7 @@
   margin-top: var(--space-2);
   font-size: var(--text-sm);
   line-height: 1.4rem;
-  color: hsl(var(--muted-foreground));
+  color: hsl(var(--ink-soft));
 }
 
 .oca {
@@ -227,13 +233,13 @@
   align-self: start;
   font-size: var(--text-sm);
   line-height: 1.4rem;
-  color: hsl(var(--muted-foreground));
+  color: hsl(var(--ink-soft));
   text-underline-offset: 4px;
 }
 
 @media (hover: hover) {
   .oca:hover {
-    color: hsl(var(--foreground));
+    color: hsl(var(--ink));
     text-decoration: underline;
   }
 }

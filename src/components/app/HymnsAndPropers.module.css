@@ -66,7 +66,7 @@
   font-size: var(--text-sm);
   line-height: 1.4rem;
   font-weight: 500;
-  color: hsl(var(--foreground));
+  color: hsl(var(--ink));
 }
 
 .sourceTrigger {
@@ -99,7 +99,7 @@
 .linkButton {
   height: var(--tap);
   justify-content: space-between;
-  border-color: hsl(var(--border));
+  border-color: hsl(var(--rule));
 }
 
 @media (hover: hover) {
@@ -108,7 +108,7 @@
   }
 
   .radioButton:hover {
-    border-color: hsl(var(--input));
+    border-color: hsl(var(--field-line));
   }
 }
 
@@ -116,5 +116,5 @@
   overflow-wrap: break-word;
   font-size: var(--text-sm);
   line-height: 1.4rem;
-  color: hsl(var(--muted-foreground));
+  color: hsl(var(--ink-soft));
 }

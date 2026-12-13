@@ -13,7 +13,7 @@
   margin-top: var(--space-1);
   font-size: var(--text-sm);
   line-height: 1.4rem;
-  color: hsl(var(--muted-foreground));
+  color: hsl(var(--ink-soft));
 }
 
 .body {
@@ -26,7 +26,7 @@
   font-size: var(--text-sm);
   line-height: 1.4rem;
   font-weight: 500;
-  color: hsl(var(--foreground));
+  color: hsl(var(--ink));
 }
 
 .presets {
@@ -40,17 +40,17 @@
 .preset {
   height: var(--tap);
   padding-inline: var(--space-3);
-  border: 1px solid hsl(var(--border) / 0.6);
+  border: 1px solid hsl(var(--rule) / 0.6);
   border-radius: var(--radius);
 }
 
 .preset[data-state="on"] {
-  border-color: hsl(var(--foreground));
+  border-color: hsl(var(--ink));
   background: hsl(var(--hover));
 }
 
 .clock {
-  border-top: 1px solid hsl(var(--border) / 0.6);
+  border-top: 1px solid hsl(var(--rule) / 0.6);
   padding-top: var(--space-4);
 }
 
@@ -66,7 +66,7 @@
   margin-top: var(--space-1);
   font-size: var(--text-sm);
   line-height: 1.4rem;
-  color: hsl(var(--muted-foreground));
+  color: hsl(var(--ink-soft));
   font-variant-numeric: tabular-nums;
 }
 
@@ -108,5 +108,5 @@
 
 .reset {
   min-height: 3.5rem;
-  border-color: hsl(var(--border) / 0.6);
+  border-color: hsl(var(--rule) / 0.6);
 }

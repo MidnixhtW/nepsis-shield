@@ -11,9 +11,9 @@ export function ShareCardButton({ card, fileName, label = "Share" }: { card: Sha
     setBusy(true);
     try {
       const result = await shareCard(card, fileName);
-      if (result === "saved") toast.success("Image saved. Post it to your story or send it to a friend.");
+      if (result === "saved") toast.success("Image saved.");
     } catch (error) {
-      if ((error as Error)?.name !== "AbortError") toast.error("Couldn't make the image. Please try again.");
+      if ((error as Error)?.name !== "AbortError") toast.error("Couldn't make the image on this phone.");
     } finally {
       setBusy(false);
     }

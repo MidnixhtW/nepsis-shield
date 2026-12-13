@@ -31,14 +31,14 @@
   margin-top: var(--space-1);
   font-size: var(--text-sm);
   line-height: var(--leading-body);
-  color: hsl(var(--foreground));
+  color: hsl(var(--ink));
 }
 
 .hint {
   margin-top: var(--space-1);
   font-size: var(--text-sm);
   line-height: 1.4rem;
-  color: hsl(var(--muted-foreground));
+  color: hsl(var(--ink-soft));
 }
 
 .printAction {
@@ -67,7 +67,7 @@
 }
 
 .names > * + * {
-  border-top: 1px solid hsl(var(--border) / 0.6);
+  border-top: 1px solid hsl(var(--rule) / 0.6);
 }
 
 .name {
@@ -93,14 +93,14 @@
   display: block;
   font-size: var(--text-xs);
   line-height: 1.15rem;
-  color: hsl(var(--muted-foreground));
+  color: hsl(var(--ink-soft));
 }
 
 .memorial {
   display: block;
   font-size: var(--text-xs);
   line-height: 1.15rem;
-  color: hsl(var(--accent));
+  color: hsl(var(--gilt));
 }
 
 .remove {
@@ -111,5 +111,5 @@
   margin-top: var(--space-4);
   font-size: var(--text-sm);
   line-height: 1.4rem;
-  color: hsl(var(--muted-foreground));
+  color: hsl(var(--ink-soft));
 }

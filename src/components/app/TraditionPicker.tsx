@@ -1,5 +1,4 @@
 import { Check } from "@/components/icons";
-import { toast } from "sonner";
 import { useSettings } from "@/hooks/useSettings";
 import { choiceHaptic } from "@/lib/haptics";
 import { classes } from "@/lib/classes";
@@ -9,8 +8,7 @@ import { getTradition, markTraditionChosen, traditionChosen, traditionPatch, TRA
 // "How do you pray?" One answer sets the jurisdiction, the Western Rite switch and the calendar for Melkite and
 // Byzantine Catholic parishes, so labels, fasting wording and church links follow it.
 // Until the person answers, nothing is checked: a Melkite should not open the question with "Orthodox" already chosen.
-// `quiet` skips the toast in the setup screens, where it would cover the Continue button.
-export function TraditionPicker({ onChosen, quiet = false }: { onChosen?: (tradition: Tradition) => void; quiet?: boolean }) {
+export function TraditionPicker({ onChosen }: { onChosen?: (tradition: Tradition) => void }) {
   const { settings, updateSettings } = useSettings();
   const current = traditionChosen(settings) ? getTradition(settings) : null;
   return (
@@ -27,7 +25,6 @@ export function TraditionPicker({ onChosen, quiet = false }: { onChosen?: (tradi
                 choiceHaptic();
                 updateSettings(traditionPatch(option.id, settings));
                 markTraditionChosen();
-                if (!selected && !quiet) toast(`Set to ${option.title}`, { description: "You can change this anytime in Settings." });
                 onChosen?.(option.id);
               }}
               className={css.option}
