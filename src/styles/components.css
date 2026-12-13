@@ -5,7 +5,6 @@
   @media (min-width: 640px) { .premium-surface { padding: 1.25rem; } }
   .ornate-card, .candlelight-card, .glass, .sacred-surface { border: 1px solid hsl(var(--border)); background: hsl(var(--card)); }
   .premium-page-header, .section-intro { display: flex; flex-direction: column; gap: 1rem; border-top: 2px solid hsl(var(--foreground)); padding-top: 0.75rem; }
-  .premium-eyebrow { color: hsl(var(--muted-foreground)); font-size: 0.8125rem; text-transform: none; letter-spacing: 0; }
   .premium-tabs { display: flex; overflow-x: auto; border-bottom: 1px solid hsl(var(--border)); }
   .premium-tabs > [role="tab"], .premium-tab { min-height: 2.75rem; padding: 0.5rem 0.875rem; margin-bottom: -1px; border-bottom: 2px solid transparent; border-radius: 0; color: hsl(var(--muted-foreground)); font: 500 0.9375rem/1.4 var(--font-ui); white-space: nowrap; }
   .premium-tabs > [role="tab"][data-state="active"], .premium-tab[data-state="active"] { color: hsl(var(--foreground)); border-bottom-color: hsl(var(--primary)); background: none; }

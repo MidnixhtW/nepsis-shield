@@ -180,7 +180,6 @@ export function ParishFinder() {
       <Card className="rounded-3xl border-border/60 bg-card p-5 shadow-sm">
         <div className="flex items-start justify-between gap-3">
           <div>
-            <p className="text-xs font-semibold tracking-wide text-muted-foreground">Parish</p>
             <h2 className="text-xl font-semibold tracking-tight">Parish finder</h2>
             <p className="mt-1 text-sm text-muted-foreground">
               Official directories (based on your preferred jurisdiction in Settings), plus more.
@@ -193,16 +192,16 @@ export function ParishFinder() {
 
         <div className="grid gap-4">
           <div>
-            <p className="text-xs font-semibold tracking-wide text-muted-foreground">
+            <h3 className="text-base font-semibold text-foreground">
               Recommended
-            </p>
+            </h3>
             <div className="mt-2">
               <LocatorButtons items={primary} />
             </div>
           </div>
 
           <div>
-            <p className="text-xs font-semibold tracking-wide text-muted-foreground">
+            <p className="text-sm font-medium text-foreground">
               More jurisdictions
             </p>
             <p className="mt-1 text-sm text-muted-foreground">

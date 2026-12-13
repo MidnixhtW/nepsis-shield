@@ -42,7 +42,7 @@ export function BibleBookmarksPanel({
 
       <div className="grid gap-3 sm:grid-cols-2 sm:items-end">
         <div className="grid gap-2">
-          <p className="text-xs font-semibold tracking-wide text-muted-foreground">Search</p>
+          <p className="text-sm font-medium text-foreground">Search</p>
           <Input
             aria-label="Search Bible bookmarks"
             value={query}
@@ -53,7 +53,7 @@ export function BibleBookmarksPanel({
         </div>
 
         <div className="grid gap-2">
-          <p className="text-xs font-semibold tracking-wide text-muted-foreground">Sort</p>
+          <p className="text-sm font-medium text-foreground">Sort</p>
           <ToggleGroup
             type="single"
             aria-label="Bible bookmark sort order"

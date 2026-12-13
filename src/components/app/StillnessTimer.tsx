@@ -69,7 +69,7 @@ export function StillnessTimer() {
 
       <div className="grid gap-4">
         <div>
-          <p className="text-xs font-semibold tracking-wide text-muted-foreground">
+          <p className="text-sm font-medium text-foreground">
             Duration
           </p>
           <ToggleGroup

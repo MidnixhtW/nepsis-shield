@@ -68,11 +68,10 @@ export function StationsGuide() {
           </div>
         ) : (
           <div className="mt-5">
-            <p className="text-sm font-semibold text-muted-foreground tabular-nums">Station {index + 1} of {STATIONS.length}</p>
-            <h2 ref={headingRef} tabIndex={-1} className="mt-1 text-2xl focus:outline-none sm:text-3xl">
+            <h2 ref={headingRef} tabIndex={-1} className="text-2xl focus:outline-none sm:text-3xl">
               {station.title}
             </h2>
-            <p className="mt-1 text-sm text-muted-foreground">{station.source}</p>
+            <p className="mt-1 text-sm text-muted-foreground"><span className="tabular-nums">Station {index + 1} of {STATIONS.length}</span> · {station.source}</p>
 
             <div className="scripture-text mt-5 space-y-3 text-lg leading-relaxed">
               <p>

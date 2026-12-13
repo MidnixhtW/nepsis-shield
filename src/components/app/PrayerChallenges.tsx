@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { BookOpen, CheckCircle2, Hand, HeartHandshake, RotateCcw, ShieldCheck, Sparkles } from "lucide-react";
+import { BookOpen, CheckCircle2, Hand, HeartHandshake, RotateCcw, ShieldCheck, type LucideIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
@@ -14,7 +14,7 @@ type Challenge = {
   title: string;
   subtitle: string;
   days: string[];
-  icon: typeof Sparkles;
+  icon: LucideIcon;
   habit?: "prayer" | "reading" | "reflection" | "mercy";
 };
 
@@ -146,9 +146,7 @@ export function PrayerChallenges() {
       <Card className="rounded-3xl border-primary/20 bg-gradient-to-br from-primary/10 via-card to-card p-5 shadow-sm sm:p-6">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
           <div>
-            <p className="text-xs font-semibold text-primary">Guided paths</p>
-            <h2 className="mt-1 text-2xl font-semibold tracking-tight">Choose a guided path.</h2>
-            <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted-foreground">
+            <p className="max-w-2xl text-sm leading-relaxed text-muted-foreground">
               Short Orthodox practice plans for prayer, Scripture, watchfulness, and mercy.
             </p>
           </div>

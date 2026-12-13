@@ -160,7 +160,7 @@ export function CatechesisQA() {
 
         <div className="grid gap-3 lg:grid-cols-[1.2fr_0.8fr] lg:items-end">
           <div className="grid gap-2">
-            <Label htmlFor="qa-search" className="text-xs font-semibold tracking-wide text-muted-foreground">
+            <Label htmlFor="qa-search" className="text-sm font-medium text-foreground">
               Search
             </Label>
             <div className="relative">
@@ -176,7 +176,7 @@ export function CatechesisQA() {
           </div>
 
           <div className="grid gap-2">
-            <Label htmlFor="qa-category" className="text-xs font-semibold tracking-wide text-muted-foreground">
+            <Label htmlFor="qa-category" className="text-sm font-medium text-foreground">
               Category
             </Label>
             <div className="flex flex-col gap-2 sm:flex-row sm:items-center">

@@ -19,11 +19,11 @@ function selectedWithin(container: HTMLElement | null) {
 export function ShareSelectionButton({
   container,
   attribution,
-  eyebrow,
+  context,
 }: {
   container: RefObject<HTMLElement | null>;
   attribution: string;
-  eyebrow: string;
+  context: string;
 }) {
   const [busy, setBusy] = useState(false);
 
@@ -36,7 +36,7 @@ export function ShareSelectionButton({
     setBusy(true);
     try {
       const clipped = text.length > MAX ? `${text.slice(0, MAX).replace(/\s+\S*$/, "")}…` : text;
-      const result = await shareCard({ eyebrow, text: clipped, attribution }, "verse.png");
+      const result = await shareCard({ context, text: clipped, attribution }, "verse.png");
       if (result === "saved") toast.success("Image saved. Send it to a friend or post it.");
     } catch (error) {
       if ((error as Error)?.name !== "AbortError") toast.error("Couldn't make the image. Please try again.");

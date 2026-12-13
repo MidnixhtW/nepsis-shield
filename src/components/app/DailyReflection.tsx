@@ -7,7 +7,6 @@ import {
   KeyRound,
   PenLine,
   ShieldAlert,
-  Sparkles,
   Trash2,
 } from "lucide-react";
 import {
@@ -208,7 +207,6 @@ export function DailyReflection() {
             <Badge variant="secondary" className={`rounded-full px-3 py-1 text-xs font-medium ${saveStatusClass}`}>
               {saveStatus}
             </Badge>
-            <Sparkles className="h-5 w-5 text-muted-foreground" />
           </div>
         </div>
 
@@ -220,9 +218,9 @@ export function DailyReflection() {
         ) : q.data ? (
           <div className="grid gap-4">
             <div className="rounded-2xl border border-border/60 bg-muted/20 p-4">
-              <p className="text-xs font-semibold tracking-wide text-muted-foreground">
+              <h3 className="text-base font-semibold text-foreground">
                 Prompt
-              </p>
+              </h3>
               <p className="mt-2 text-sm leading-relaxed">{prompt}</p>
             </div>
 
@@ -275,7 +273,7 @@ export function DailyReflection() {
                             A legacy plaintext journal note was found. It will stay hidden until you enter a passphrase and encrypt it.
                           </div>
                         ) : null}
-                        <p className="text-xs font-semibold tracking-wide text-liturgical-warm">
+                        <p className="text-sm font-medium text-foreground">
                           Passphrase (session-only)
                         </p>
                         <div className="mt-2 flex flex-col gap-2 sm:flex-row sm:items-center">
@@ -313,7 +311,7 @@ export function DailyReflection() {
             </Accordion>
 
             <div>
-              <p className="text-xs font-semibold tracking-wide text-muted-foreground">
+              <p className="text-sm font-medium text-foreground">
                 Journal
               </p>
               <Textarea

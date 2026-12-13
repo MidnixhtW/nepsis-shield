@@ -86,11 +86,6 @@
     border-left-color: hsl(var(--accent) / 0.6) !important;
   }
 
-  :root:where(:not(.red-dark):not(.blue-cream):not(.parchment):not(.paschal):not(.seasonal-light)) .premium-eyebrow,
-  :root:where(:not(.red-dark):not(.blue-cream):not(.parchment):not(.paschal):not(.seasonal-light)) .uppercase.text-primary {
-    color: hsl(var(--accent)) !important;
-  }
-
   :root:where(:not(.red-dark):not(.blue-cream):not(.parchment):not(.paschal):not(.seasonal-light)) .premium-icon-mark {
     border-color: hsl(var(--accent) / 0.32) !important;
     background: linear-gradient(145deg, hsl(var(--accent) / 0.1), hsl(var(--card) / 0.9)) !important;

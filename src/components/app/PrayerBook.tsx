@@ -3,7 +3,7 @@ import { useSettings } from "@/hooks/useSettings";
 import { Link, useSearchParams } from "react-router";
 import { SHARED_PRAYERS, WESTERN_PRAYERS, type SharedPrayer } from "@/content/sharedPrayers";
 import { litanyOfHumility, LITANY_OF_HUMILITY_NOTE } from "@/content/litanyOfHumility";
-import { BookOpen, ExternalLink, Hand, MoonStar, Pin, Shield, Sparkles, Square, Sun, Utensils, Volume2 } from "lucide-react";
+import { BookOpen, ExternalLink, Hand, MoonStar, Pin, Shield, Square, Sun, Utensils, Volume2 } from "lucide-react";
 import { prayerNarration } from "@/content/services/narration";
 import { clipUrl, useReader } from "@/lib/narration";
 import { spokenText } from "@/lib/narrationText";
@@ -35,7 +35,7 @@ function PrayerBlock({ title, lines }: { title: string; lines: string[] }) {
   return (
     <div className="rounded-2xl border border-border/60 bg-muted/20 p-4">
       <div className="flex items-center justify-between gap-2">
-        <p className="text-xs font-semibold tracking-wide text-muted-foreground">{title}</p>
+        <h3 className="text-base font-semibold text-foreground">{title}</h3>
         {canPlayItems([part]) ? (
           <Button
             type="button"
@@ -223,9 +223,6 @@ export function PrayerBook({ showRule = true }: { showRule?: boolean }) {
             <AccordionContent className="pt-3">
               <div className="grid gap-3">
                 <div className="rounded-2xl border border-border/60 bg-background/40 p-4">
-                  <p className="text-xs font-semibold tracking-wide text-muted-foreground">
-                    How to use this section
-                  </p>
                   <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
                     The Lord's Prayer, Jesus Prayer, and Scripture prayer here use standard Orthodox wording. The short repentance, grief, thanksgiving, mercy, and away-from-Liturgy prayers below are original devotional aids, not replacements for parish prayer books or services.
                   </p>
@@ -302,9 +299,9 @@ export function PrayerBook({ showRule = true }: { showRule?: boolean }) {
             <AccordionContent className="pt-3">
               <div className="grid gap-3">
                 <div className="rounded-2xl border border-primary/25 bg-background/50 p-4">
-                  <p className="text-xs font-semibold tracking-wide text-muted-foreground">
+                  <h3 className="text-base font-semibold text-foreground">
                     Patron of Nepsis Shield
-                  </p>
+                  </h3>
                   <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
                     These short prayers ask St. Michael's intercession and are written as devotional aids for watchfulness, duty, protection, and mercy. For full hymn texts, use the official Orthodox links below.
                   </p>
@@ -435,9 +432,9 @@ export function PrayerBook({ showRule = true }: { showRule?: boolean }) {
             <AccordionContent className="pt-3">
               <div className="grid gap-3">
                 <div className="rounded-2xl border border-border/60 bg-muted/20 p-4">
-                  <p className="text-xs font-semibold tracking-wide text-muted-foreground">
+                  <h3 className="text-base font-semibold text-foreground">
                     Official sources (OCA)
-                  </p>
+                  </h3>
                   <div className="mt-3 grid gap-2">
                     {ocaOccasions.map((x) => (
                       <LinkRow key={x.href} label={x.label} href={x.href} note={x.note} />
@@ -461,9 +458,9 @@ export function PrayerBook({ showRule = true }: { showRule?: boolean }) {
                     key={group.group}
                     className="rounded-2xl border border-border/60 bg-muted/20 p-4"
                   >
-                    <p className="text-xs font-semibold tracking-wide text-muted-foreground">
+                    <h3 className="text-base font-semibold text-foreground">
                       {group.group}
-                    </p>
+                    </h3>
                     <div className="mt-3 grid gap-2">
                       {group.items.map((x) => (
                         <LinkRow key={x.href} label={x.label} href={x.href} note={x.note} />
@@ -505,16 +502,11 @@ export function PrayerBook({ showRule = true }: { showRule?: boolean }) {
 
           <AccordionItem value="saints" className="mt-3 border-none">
             <AccordionTrigger className="rounded-2xl border border-border/60 bg-muted/20 px-4 text-left hover:no-underline">
-              <span className="inline-flex items-center gap-2">
-                <Sparkles className="h-4 w-4 text-primary" /> Saints & intercessions
-              </span>
+              <span>Saints & intercessions</span>
             </AccordionTrigger>
             <AccordionContent className="pt-3">
               <div className="grid gap-3">
                 <div className="rounded-2xl border border-border/60 bg-background/40 p-4">
-                  <p className="text-xs font-semibold tracking-wide text-muted-foreground">
-                    How to use this
-                  </p>
                   <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
                     These are Byzantine invocations and quick prayers you can say any time. For full hymn texts (troparia/kontakia) and lives, open the official OCA links.
                   </p>
@@ -546,7 +538,7 @@ export function PrayerBook({ showRule = true }: { showRule?: boolean }) {
                 <PrayerBlock title="Short prayers to the Theotokos" lines={theotokosShort} />
 
                 <div className="rounded-2xl border border-border/60 bg-muted/20 p-4">
-                  <p className="text-xs font-semibold tracking-wide text-muted-foreground">
+                  <p className="text-sm font-medium text-foreground">
                     Browse
                   </p>
                   <ToggleGroup
@@ -616,9 +608,6 @@ export function PrayerBook({ showRule = true }: { showRule?: boolean }) {
                 </div>
 
                 <div className="rounded-2xl border border-border/60 bg-background/40 p-4">
-                  <p className="text-xs font-semibold tracking-wide text-muted-foreground">
-                    Tip
-                  </p>
                   <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
                     For your patron saint, you can also use the "To one's Patron Saint" prayer in the Morning section and simply say the saint's name.
                   </p>

@@ -94,7 +94,7 @@ export function DayIconBanner({
         </a>
         <ShareCardButton
           card={{
-            eyebrow: format(today, "EEEE, MMMM d"),
+            context: format(today, "EEEE, MMMM d"),
             text: ordinary && firstSaint ? `Today we remember ${firstSaint}` : icon.title,
             imageUrl: icon.imageUrl,
           }}

@@ -33,10 +33,10 @@ export function WesternSaintsCard() {
         <ul className="mt-4 grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
           {WESTERN_SAINTS.map((saint) => (
             <li key={saint.name} className="rounded-xl border border-border/50 bg-background/45 p-3 shadow-sm sm:p-4">
-              <p className="text-xs font-medium text-muted-foreground">
+              <h3 className="text-sm font-semibold tracking-tight text-primary">{saint.name}</h3>
+              <p className="text-xs text-muted-foreground">
                 {MONTH_NAMES[saint.month - 1]} {saint.day}, {saint.region}
               </p>
-              <h3 className="mt-1 text-sm font-semibold tracking-tight text-primary">{saint.name}</h3>
               <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">{saint.line}</p>
               <div className="mt-3 flex flex-wrap gap-2">
                 <Button type="button" variant="outline" size="sm" className="rounded-xl border-border/60" onClick={() => choose(saint)} aria-label={`Make ${saint.name} my patron saint`}>

@@ -12,7 +12,6 @@ import {
   Landmark,
   ListChecks,
   MessageCircleQuestion,
-  Sparkles,
   UsersRound,
 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
@@ -270,7 +269,7 @@ export function InclusiveChristianPath({ compact = false }: { compact?: boolean 
                   <BookOpen className="mr-2 h-4 w-4" /> Reading plans
                 </PathButton>
                 <PathButton to="/pray?tab=counter">
-                  <Sparkles className="mr-2 h-4 w-4" /> Jesus Prayer
+                  Jesus Prayer
                 </PathButton>
                 <PathButton to="/pray?tab=journal">
                   <Heart className="mr-2 h-4 w-4" /> Reflection

@@ -91,11 +91,11 @@ function ReadingCard({
     <div className="border-t border-border/60 pt-4 sm:rounded-2xl sm:border sm:border-border/60 sm:bg-muted/20 sm:p-4">
       <div className="flex items-center justify-between gap-3">
         <div className="min-w-0">
-          <p className="text-xs font-semibold tracking-wide text-muted-foreground">{label}</p>
-          <p className="mt-1 text-sm font-semibold leading-snug">{display || ""}</p>
+          <h3 className="font-display text-lg leading-snug">{label}</h3>
+          {display ? <p className="text-sm text-muted-foreground">{display}</p> : null}
         </div>
         <div className="flex items-center gap-1">
-          {text ? <ShareSelectionButton container={textRef} attribution={display || label} eyebrow={label} /> : null}
+          {text ? <ShareSelectionButton container={textRef} attribution={display || label} context={label} /> : null}
         </div>
       </div>
 

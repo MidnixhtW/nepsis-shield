@@ -101,10 +101,8 @@ export function RuleOfVigilanceCard({
     <Card className="candlelight-card rounded-[2rem] border p-5 sm:p-7">
       <div className="grid gap-6 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:items-start">
         <div className="min-w-0">
-          <div className="inline-flex items-center rounded-full border border-primary/25 bg-primary/10 px-3 py-1 text-xs font-semibold text-primary">
-            <Compass className="mr-1.5 h-3.5 w-3.5" /> Daily prayer plan
-          </div>
-          <h2 className="mt-4 text-3xl font-semibold tracking-tight sm:text-4xl">{rule.title}</h2>
+          <h2 className="font-display text-3xl leading-tight">Daily prayer plan</h2>
+          <p className="mt-1 text-sm text-muted-foreground">{rule.title}</p>
           <button
             type="button"
             aria-expanded={choosingVersion}

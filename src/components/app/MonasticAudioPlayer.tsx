@@ -159,15 +159,13 @@ export function MonasticAudioPlayer() {
           </div>
 
           <section className="w-full min-w-0 text-center">
+            <h1 className="mx-auto max-w-xl text-3xl font-semibold tracking-tight sm:text-4xl">{currentTrack.title}</h1>
+            <p className="mt-2 text-base text-muted-foreground">{currentTrack.subtitle}</p>
             {live ? (
-              <p className="inline-flex items-center gap-2 rounded-full border border-primary/40 px-3 py-1 text-sm font-bold text-primary">
+              <p className="mt-2 inline-flex items-center gap-2 rounded-full border border-primary/40 px-3 py-1 text-sm font-bold text-primary">
                 <span aria-hidden className={cn("h-2 w-2 rounded-full bg-primary", isPlaying && !connecting && "motion-safe:animate-pulse")} /> Live
               </p>
-            ) : (
-              <p className="text-sm font-bold text-primary">Now praying</p>
-            )}
-            <h1 className="mx-auto mt-3 max-w-xl text-3xl font-semibold tracking-tight sm:text-4xl">{currentTrack.title}</h1>
-            <p className="mt-2 text-base text-muted-foreground">{currentTrack.subtitle}</p>
+            ) : null}
             {statusLine ? (
               <p role="status" className={cn("mx-auto mt-3 max-w-md text-base", failed ? "text-foreground" : "text-muted-foreground")}>
                 {statusLine}

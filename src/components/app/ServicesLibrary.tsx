@@ -35,9 +35,7 @@ export function ServicesLibrary() {
   return (
     <div className="grid gap-4">
       <Card className="rounded-3xl border p-5 sm:p-6">
-        <p className="text-xs font-semibold text-accent">Services</p>
-        <h2 className="mt-1 text-2xl font-semibold tracking-tight">Pray with the whole Church.</h2>
-        <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+        <p className="text-sm leading-relaxed text-muted-foreground">
           The services below are the Church's own prayer, said in monasteries and parishes every day. At home, read the parts marked for the Reader and the Choir, and leave out the priest's blessings. Your parish may use a different translation.
         </p>
       </Card>
@@ -124,11 +122,11 @@ function ServiceReader({ service, onBack }: { service: ServiceInfo; onBack: () =
         </Button>
       </div>
       <Card className="rounded-3xl border p-5 sm:p-6">
-        <p className="text-xs font-semibold text-accent">{service.when}</p>
-        <div className="mt-1 flex items-start justify-between gap-2">
+        <div className="flex items-start justify-between gap-2">
           <h2 id="service-title" className="text-2xl font-semibold tracking-tight">{service.title}</h2>
           <FavoriteStar to={`/pray?tab=services&service=${service.id}`} label={service.title} />
         </div>
+        <p className="text-sm text-muted-foreground">{service.when}</p>
         <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{service.summary}</p>
         <div className="mt-4 grid gap-3 sm:grid-cols-[1fr_minmax(0,14rem)] sm:items-end">
           {sections.length > 1 ? (

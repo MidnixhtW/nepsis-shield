@@ -283,7 +283,7 @@ export function ConfessionPrep() {
       </div>
 
       <div className="mt-4">
-        <p className="text-xs font-semibold tracking-wide text-muted-foreground">Notes (private)</p>
+        <p className="text-sm font-medium text-foreground">Notes (private)</p>
         <Textarea
           value={note}
           onChange={(e) => setNote(e.target.value)}
@@ -356,7 +356,7 @@ export function ConfessionPrep() {
                       Legacy plaintext confession prep was found. It will stay hidden until you enter a strong passphrase and encrypt it.
                     </div>
                   ) : null}
-                  <p className="text-xs font-semibold tracking-wide text-muted-foreground">Passphrase (session-only)</p>
+                  <p className="text-sm font-medium text-foreground">Passphrase (session-only)</p>
                   <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
                     <Input
                       type="password"

@@ -77,10 +77,10 @@ export function NovenaTracker() {
         const prayedToday = novena.days.includes(todayKey());
         return (
           <Card key={novena.id} className="rounded-3xl p-5">
-            <p className="text-sm font-semibold text-muted-foreground">
+            <h2 className="text-xl">{novena.intention}</h2>
+            <p className="mt-1 text-sm text-muted-foreground tabular-nums">
               {complete ? "Completed" : `Day ${Math.min(count + (prayedToday ? 0 : 1), DAYS)} of ${DAYS}`}, begun {format(new Date(`${novena.startedAt}T12:00:00`), "MMM d")}
             </p>
-            <h2 className="mt-1 text-xl">{novena.intention}</h2>
             {novena.prayer ? <p className="mt-1 text-sm text-muted-foreground">Praying: {novena.prayer}</p> : null}
             <ol className="mt-4 flex gap-1.5" aria-label={`${count} of ${DAYS} days prayed`}>
               {Array.from({ length: DAYS }, (_, index) => (

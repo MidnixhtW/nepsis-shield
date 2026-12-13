@@ -108,8 +108,8 @@ function WesternOffice({ steps, intro, endTitle, endLine, label }: OfficeProps) 
           </div>
         ) : (
           <div className="mt-5">
-            <p className="text-sm font-semibold text-muted-foreground tabular-nums">Part {step + 1} of {steps.length}</p>
-            <h2 ref={headingRef} tabIndex={-1} className="mt-1 text-2xl focus:outline-none sm:text-3xl">{part.title}</h2>
+            <h2 ref={headingRef} tabIndex={-1} className="text-2xl focus:outline-none sm:text-3xl">{part.title}</h2>
+            <p className="mt-1 text-sm text-muted-foreground tabular-nums">Part {step + 1} of {steps.length}</p>
             <div className="scripture-text mt-4 space-y-3 text-lg leading-relaxed">
               {part.lines.map((line, index) => (
                 <p key={index}>{line}</p>

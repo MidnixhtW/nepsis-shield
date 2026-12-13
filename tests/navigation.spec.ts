@@ -47,7 +47,7 @@ test("a starred practice shows on Me and Today, and Recently opened lists it", a
   await page.goto("/pray");
   // The star lives on the practice's own screen, beside its title.
   await page.getByRole("link", { name: /^Services/ }).click();
-  await expect(page.getByRole("heading", { name: "Pray with the whole Church." })).toBeVisible();
+  await expect(page.getByRole("heading", { level: 1, name: "Services" })).toBeVisible();
   await page.getByRole("button", { name: "Add Services to favorites" }).click();
   await page.goto("/me");
   await expect(page.getByRole("link", { name: /Services Pray$/ })).toBeVisible();

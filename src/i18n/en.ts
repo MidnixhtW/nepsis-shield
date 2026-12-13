@@ -22,9 +22,7 @@ export const en = {
   "header.hourTitle": "The hour of prayer: {hour}",
 
   "pray.title": "Pray",
-  "pray.lead": "For this hour",
   "learn.title": "Learn",
-  "learn.lead": "Continue",
   "me.title": "Your prayer life",
   "read.title": "Read",
 } as const;

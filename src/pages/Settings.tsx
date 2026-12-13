@@ -9,7 +9,6 @@ import {
   MonitorSmartphone,
   RotateCcw,
   SlidersHorizontal,
-  Sparkles,
 } from "lucide-react";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { Button } from "@/components/ui/button";
@@ -155,7 +154,7 @@ export default function Settings() {
           </div>
           <Separator className="my-4" />
           <div className="grid gap-2">
-            <Label htmlFor="responder-mode" className="text-xs font-semibold tracking-wide text-muted-foreground">
+            <Label htmlFor="responder-mode" className="text-sm font-medium text-foreground">
               Default role
             </Label>
             <Select value={responderMode} onValueChange={saveResponderMode}>
@@ -194,7 +193,7 @@ export default function Settings() {
           </div>
           <Separator className="my-4" />
           <div className="grid gap-2">
-            <Label htmlFor="calendar-mode" className="text-xs font-semibold tracking-wide text-muted-foreground">Mode</Label>
+            <Label htmlFor="calendar-mode" className="text-sm font-medium text-foreground">Mode</Label>
             <Select value={settings.calendarMode} onValueChange={saveCalendarMode}>
               <SelectTrigger id="calendar-mode" aria-describedby="calendar-mode-help" className="h-11 rounded-2xl">
                 <SelectValue placeholder="Choose calendar" />
@@ -227,9 +226,6 @@ export default function Settings() {
           <div className="flex items-start justify-between gap-3">
             <div>
               <h2 className="text-base font-semibold tracking-tight">Accessibility</h2>
-              <p id="accessibility-help" className="mt-1 text-sm text-muted-foreground">
-                Adjust readability and motion across the app.
-              </p>
             </div>
             <Eye className="h-5 w-5 text-muted-foreground" />
           </div>
@@ -265,11 +261,7 @@ export default function Settings() {
           <div className="flex items-start justify-between gap-3">
             <div>
               <h2 className="text-base font-semibold tracking-tight">Today screen</h2>
-              <p id="personalization-help" className="mt-1 text-sm text-muted-foreground">
-                Choose what appears on your main dashboard.
-              </p>
             </div>
-            <Sparkles className="h-5 w-5 text-muted-foreground" />
           </div>
           <Separator className="my-4" />
           <div className="rounded-2xl border border-border/60 bg-muted/20 px-4 py-3">
@@ -280,7 +272,6 @@ export default function Settings() {
               </div>
               <Switch
                 id="show-grounding"
-                aria-describedby="personalization-help"
                 checked={settings.personalization.showGroundingOnToday}
                 onCheckedChange={(checked) => updateSettings({ personalization: { showGroundingOnToday: checked } })}
               />
@@ -333,7 +324,7 @@ export default function Settings() {
                 </div>
                 <Separator className="my-4" />
                 <div className="grid gap-2">
-                  <Label htmlFor="jurisdiction" className="text-xs font-semibold tracking-wide text-muted-foreground">Preferred</Label>
+                  <Label htmlFor="jurisdiction" className="text-sm font-medium text-foreground">Preferred</Label>
                   <Select value={settings.jurisdiction} onValueChange={saveJurisdiction}>
                     <SelectTrigger id="jurisdiction" aria-describedby="jurisdiction-help" className="h-11 rounded-2xl">
                       <SelectValue placeholder="Choose jurisdiction" />
@@ -360,7 +351,7 @@ export default function Settings() {
                 </div>
                 <Separator className="my-4" />
                 <div className="grid gap-2">
-                  <Label htmlFor="language" className="text-xs font-semibold tracking-wide text-muted-foreground">Preferred</Label>
+                  <Label htmlFor="language" className="text-sm font-medium text-foreground">Preferred</Label>
                   <Select value={settings.language} onValueChange={saveLanguage}>
                     <SelectTrigger id="language" aria-describedby="language-help" className="h-11 rounded-2xl">
                       <SelectValue placeholder="Choose language" />

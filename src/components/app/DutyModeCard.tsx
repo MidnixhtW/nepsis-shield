@@ -378,8 +378,7 @@ export function DutyModeCard({ onOpenFieldManual }: { onOpenFieldManual?: () => 
                 <Icon className="h-5 w-5" />
               </span>
               <div className="min-w-0 break-words">
-                <p className="text-xs font-bold text-muted-foreground">{active.badge}</p>
-                <h3 className="mt-1 text-lg font-semibold tracking-tight">{active.label}</h3>
+                <h3 className="text-lg font-semibold tracking-tight">{active.label}</h3>
               </div>
             </div>
 

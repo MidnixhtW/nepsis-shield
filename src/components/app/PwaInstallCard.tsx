@@ -122,17 +122,14 @@ export function PwaInstallCard() {
     <Card className="rounded-3xl border-border/60 bg-card p-5 shadow-sm">
       <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
         <div className="min-w-0">
-          <div className="flex flex-wrap items-center gap-2">
-            <MonitorSmartphone className="h-5 w-5 text-primary" />
-            <p className="text-xs font-semibold text-muted-foreground">Web install</p>
-            <Badge variant="secondary" className="rounded-full bg-muted px-3 py-1 text-xs">
-              {installStatus}
-            </Badge>
-            <Badge variant="secondary" className="rounded-full bg-muted px-3 py-1 text-xs">
-              {swReady ? "Works offline" : "Saving for offline…"}
-            </Badge>
+          <h2 className="flex items-center gap-2 text-xl font-semibold tracking-tight">
+            <MonitorSmartphone aria-hidden className="h-5 w-5 shrink-0 text-primary" /> Install the app
+          </h2>
+          {/* Status is data, so it sits under the heading. */}
+          <div className="mt-2 flex flex-wrap items-center gap-2">
+            <Badge variant="secondary">{installStatus}</Badge>
+            <Badge variant="secondary">{swReady ? "Works offline" : "Saving for offline…"}</Badge>
           </div>
-          <h2 className="mt-2 text-xl font-semibold tracking-tight">Install App (Works Offline)</h2>
           <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted-foreground">
             Add Nepsis Shield to your home screen from the browser. If the install prompt is not available on this device, use the manual steps below.
           </p>

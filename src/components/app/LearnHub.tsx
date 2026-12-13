@@ -185,7 +185,7 @@ export function LearnHub({ tab }: { tab: LearnTab | null }) {
     return (
       <div className="grid min-w-0 gap-5">
         <LauncherIntro title={t("learn.title")} />
-        <SectionLauncher groups={groups} lead={lead ? { eyebrow: t("learn.lead"), tile: lead } : null} />
+        <SectionLauncher groups={groups} lead={lead ?? null} />
       </div>
     );
   }

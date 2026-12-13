@@ -26,9 +26,7 @@ export function FamilyPrayer() {
   return (
     <div className="grid gap-4">
       <Card className="rounded-3xl border p-5 sm:p-6">
-        <p className="text-xs font-semibold text-accent">Family</p>
-        <h2 className="mt-1 text-2xl font-semibold tracking-tight">Pray as a household.</h2>
-        <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+        <p className="text-sm leading-relaxed text-muted-foreground">
           The home is a little church. A few minutes before the icons each evening, with simple prayers your children can say with you, is how faith is passed on.
         </p>
         <div role="group" aria-label="Family sections" className="mt-4 flex flex-wrap gap-2">

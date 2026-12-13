@@ -261,8 +261,7 @@ function PrayerPractice({ prayer }: { prayer: PrayerToLearn }) {
       <Card className="rounded-3xl border p-5 sm:p-6">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div className="min-w-0">
-            <p className="text-xs font-semibold text-primary">Learn by heart</p>
-            <h2 className="mt-1 text-2xl font-semibold tracking-tight">{prayer.title}</h2>
+            <h2 className="text-2xl font-semibold tracking-tight">{prayer.title}</h2>
             <p className="mt-1 text-sm text-muted-foreground">{prayer.hint}</p>
           </div>
           <p className="rounded-2xl border border-primary/20 bg-primary/5 px-4 py-2 text-right">
@@ -339,11 +338,11 @@ function ReviewSession() {
       </Link>
       <Card className="grid gap-4 rounded-3xl border p-5 sm:p-6">
         <div>
-          <p className="text-xs font-semibold text-primary">Review {index + 1} of {queue.length}</p>
-          <h2 className="mt-1 text-xl font-semibold">
+          <h2 className="text-xl font-semibold">
             {current.prayer.title}
             {current.prayer.sections.length > 1 ? <span className="text-muted-foreground">, section {current.section + 1}</span> : null}
           </h2>
+          <p className="mt-1 text-sm text-muted-foreground tabular-nums">Review {index + 1} of {queue.length}</p>
         </div>
         {outcome === null ? (
           <TapInOrder

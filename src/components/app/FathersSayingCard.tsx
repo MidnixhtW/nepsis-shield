@@ -13,7 +13,7 @@ export function FathersSayingCard({ today }: { today: Date }) {
       </figure>
       <div className="mt-3 flex flex-wrap items-center justify-between gap-2">
         <p className="text-sm text-foreground/70">{SAYINGS_SOURCE}</p>
-        <ShareCardButton card={{ eyebrow: "A word from the Fathers", text: saying.text, attribution: saying.who }} fileName="word-from-the-fathers.png" />
+        <ShareCardButton card={{ context: "A word from the Fathers", text: saying.text, attribution: saying.who }} fileName="word-from-the-fathers.png" />
       </div>
     </section>
   );

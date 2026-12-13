@@ -1,4 +1,4 @@
-import { BookOpen, Church, ExternalLink, Hand, Info, ListChecks, Music, Sparkles } from "lucide-react";
+import { BookOpen, Church, ExternalLink, Hand, Info, ListChecks, Music } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -175,7 +175,7 @@ export function DivineLiturgyCompanion() {
 
           <Card className="rounded-3xl border-border/60 bg-card p-5 shadow-sm">
             <div className="flex items-start gap-3">
-              <Sparkles className="mt-0.5 h-5 w-5 text-primary" />
+              <ListChecks className="mt-0.5 h-5 w-5 text-primary" />
               <div>
                 <h3 className="text-base font-semibold tracking-tight">Communion preparation</h3>
                 <p className="mt-2 text-sm leading-relaxed text-muted-foreground">

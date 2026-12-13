@@ -16,7 +16,6 @@ import {
   Search,
   Send,
   ShieldCheck,
-  Sparkles,
   Sprout,
 } from "lucide-react";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
@@ -251,7 +250,7 @@ function PatronShelf() {
   const { patron, isFeast } = patronForDay(today);
   return (
     <div className="grid gap-4">
-      <SectionCard title={isFeast ? "Feast of your patron" : "Today's patron"} icon={<Sparkles className="h-4 w-4" />}>
+      <SectionCard title={isFeast ? "Feast of your patron" : "Today's patron"} icon={<Church className="h-4 w-4" />}>
         <p className="text-base font-semibold">{patron.name}</p>
         <p className="text-sm text-muted-foreground">{patron.title}, {feastLine(patron, today)}</p>
         <div className="mt-4">

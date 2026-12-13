@@ -9,7 +9,6 @@ import {
   HelpingHand,
   ScrollText,
   ShieldCheck,
-  Sparkles,
 } from "lucide-react";
 import {
   Accordion,
@@ -45,7 +44,7 @@ const TOPICS: Topic[] = [
     sourceLabel: "OCA: Prayer",
     sourceUrl:
       "https://www.oca.org/orthodoxy/the-orthodox-faith/worship/the-daily-cycles-of-prayer/prayer",
-    icon: Sparkles,
+    icon: BookOpen,
   },
   {
     key: "fasting",
@@ -133,19 +132,19 @@ export function OrthodoxDailyGuide() {
 
         <div className="grid gap-3 sm:grid-cols-2">
           <div className="rounded-2xl border border-border/60 bg-muted/20 p-4">
-            <p className="text-xs font-semibold tracking-wide text-muted-foreground">Morning</p>
+            <h3 className="text-base font-semibold text-foreground">Morning</h3>
             <p className="mt-1 text-sm">Pray briefly, then read the day's Scripture.</p>
           </div>
           <div className="rounded-2xl border border-border/60 bg-muted/20 p-4">
-            <p className="text-xs font-semibold tracking-wide text-muted-foreground">Day</p>
+            <h3 className="text-base font-semibold text-foreground">Day</h3>
             <p className="mt-1 text-sm">Keep attention: "Lord Jesus Christ, Son of God, have mercy on me, a sinner," small mercy.</p>
           </div>
           <div className="rounded-2xl border border-border/60 bg-muted/20 p-4">
-            <p className="text-xs font-semibold tracking-wide text-muted-foreground">Meals</p>
+            <h3 className="text-base font-semibold text-foreground">Meals</h3>
             <p className="mt-1 text-sm">Give thanks; follow the fast as you're able.</p>
           </div>
           <div className="rounded-2xl border border-border/60 bg-muted/20 p-4">
-            <p className="text-xs font-semibold tracking-wide text-muted-foreground">Evening</p>
+            <h3 className="text-base font-semibold text-foreground">Evening</h3>
             <p className="mt-1 text-sm">Thank God, repent simply, forgive.</p>
           </div>
         </div>

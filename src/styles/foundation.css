@@ -19,7 +19,7 @@ h1, h2, h3, h4, .font-display {
   letter-spacing: var(--heading-tracking);
 }
 
-:where(button, [role="button"], nav, .premium-eyebrow) {
+:where(button, [role="button"], nav) {
   font-family: var(--font-ui);
 }
 

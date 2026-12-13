@@ -1,9 +1,9 @@
 // Story-sized (1080 x 1920) share images for Instagram, TikTok and messages, drawn on a canvas in the
-// current theme's colors. The image is made on the device from the app's own files.
+// current theme's colours. The image is made on the device from the app's own files.
 
 export type ShareCardInput = {
-  /** Small line at the top, e.g. "A word from the Fathers". */
-  eyebrow: string;
+  /** Where the text comes from, e.g. "A word from the Fathers". Joined into the line under the text, never drawn above it. */
+  context: string;
   /** The main text: a saying, a verse, a saint's name. */
   text: string;
   /** Who said it, or the reference. */
@@ -16,6 +16,8 @@ const WIDTH = 1080;
 const HEIGHT = 1920;
 const MARGIN = 110;
 const FOOTER = 300;
+// The seal from BrandMark (32-unit viewBox): a solid disc with the Greek cross knocked out.
+const SEAL_PATH = "M16 .5a15.5 15.5 0 1 1 0 31a15.5 15.5 0 1 1 0-31ZM14 5.5V14H5.5v4H14v8.5h4V18h8.5v-4H18V5.5Z";
 
 function themeColor(name: string, fallback: string, alpha = 1) {
   const value = getComputedStyle(document.documentElement).getPropertyValue(name).trim();
@@ -73,24 +75,14 @@ export async function renderShareCard(input: ShareCardInput): Promise<Blob> {
   const ctx = canvas.getContext("2d");
   if (!ctx) throw new Error("Canvas unavailable");
 
-  const background = themeColor("--background", "#0c0f15");
-  const card = themeColor("--card", "#121722");
-  const foreground = themeColor("--foreground", "#ede6d6");
-  const muted = themeColor("--muted-foreground", "#a9a59b");
-  const accent = themeColor("--accent", "#d6b45e");
+  const background = themeColor("--background", "#F5F3EF");
+  const foreground = themeColor("--foreground", "#1E1915");
+  const rubric = themeColor("--rubric", "#A3301F");
+  const border = themeColor("--border", "#D6D0C6");
 
-  const gradient = ctx.createLinearGradient(0, 0, WIDTH * 0.4, HEIGHT);
-  gradient.addColorStop(0, card);
-  gradient.addColorStop(1, background);
-  ctx.fillStyle = gradient;
+  // A flat page, as in the app: no gradient, no glow.
+  ctx.fillStyle = background;
   ctx.fillRect(0, 0, WIDTH, HEIGHT);
-  for (const [x, y, color] of [[WIDTH * 0.85, 0, themeColor("--primary", "#6f9fd8", 0.25)], [0, HEIGHT * 0.8, themeColor("--accent", "#d6b45e", 0.12)]] as const) {
-    const glow = ctx.createRadialGradient(x, y, 0, x, y, 950);
-    glow.addColorStop(0, color);
-    glow.addColorStop(1, "rgba(0,0,0,0)");
-    ctx.fillStyle = glow;
-    ctx.fillRect(0, 0, WIDTH, HEIGHT);
-  }
 
   await document.fonts?.ready;
   const image = input.imageUrl ? await loadImage(input.imageUrl) : null;
@@ -99,8 +91,7 @@ export async function renderShareCard(input: ShareCardInput): Promise<Blob> {
   // Measure everything first so the whole block can sit in the middle of the card.
   const iconHeight = icon ? Math.min(640, (icon.height / icon.width) * (WIDTH - MARGIN * 2)) : 0;
   const iconWidth = icon ? (icon.width / icon.height) * iconHeight : 0;
-  const eyebrowGap = 80;
-  const textRoom = HEIGHT - FOOTER - 200 - (icon ? iconHeight + 90 : 0) - eyebrowGap;
+  const textRoom = HEIGHT - FOOTER - 200 - (icon ? iconHeight + 90 : 0);
   let size = 84;
   let lines: string[] = [];
   for (; size >= 40; size -= 4) {
@@ -108,25 +99,22 @@ export async function renderShareCard(input: ShareCardInput): Promise<Blob> {
     lines = wrap(ctx, input.text, WIDTH - MARGIN * 2);
     if (lines.length * size * 1.38 <= textRoom) break;
   }
-  ctx.font = '600 42px "Atkinson Hyperlegible Next Variable", system-ui, sans-serif';
-  const attribution = input.attribution ? wrap(ctx, input.attribution, WIDTH - MARGIN * 2) : [];
-  const blockHeight = (icon ? iconHeight + 90 : 0) + eyebrowGap + lines.length * size * 1.38 + (attribution.length ? 30 + attribution.length * 56 : 0);
+  // Under the text: who said it, then where it comes from, in the rubric's italic. Sentence case, no tracking.
+  const credit = [...new Set([input.attribution?.trim(), input.context.trim()].filter(Boolean))].join(". ");
+  ctx.font = 'italic 500 44px "Alegreya Variable", Georgia, serif';
+  const attribution = credit ? wrap(ctx, credit, WIDTH - MARGIN * 2) : [];
+  const blockHeight = (icon ? iconHeight + 90 : 0) + lines.length * size * 1.38 + (attribution.length ? 30 + attribution.length * 58 : 0);
   let y = Math.max(140, (HEIGHT - FOOTER - blockHeight) / 2);
 
   if (icon) {
-    ctx.save();
-    ctx.shadowColor = "rgba(0,0,0,0.55)";
-    ctx.shadowBlur = 70;
-    ctx.shadowOffsetY = 24;
-    ctx.drawImage(icon, (WIDTH - iconWidth) / 2, y, iconWidth, iconHeight);
-    ctx.restore();
+    // Square corners and a 1px keyline, as icons are shown in the app. Nothing is drawn over the icon.
+    const x = (WIDTH - iconWidth) / 2;
+    ctx.drawImage(icon, x, y, iconWidth, iconHeight);
+    ctx.strokeStyle = border;
+    ctx.lineWidth = 2;
+    ctx.strokeRect(x + 1, y + 1, iconWidth - 2, iconHeight - 2);
     y += iconHeight + 90;
   }
-
-  ctx.fillStyle = accent;
-  ctx.font = '600 40px "Barlow Condensed", "Arial Narrow", sans-serif';
-  ctx.fillText(input.eyebrow.toUpperCase().split("").join(String.fromCharCode(8202)), MARGIN, y);
-  y += eyebrowGap;
 
   ctx.fillStyle = foreground;
   ctx.font = `500 ${size}px "Alegreya Variable", Georgia, serif`;
@@ -138,23 +126,31 @@ export async function renderShareCard(input: ShareCardInput): Promise<Blob> {
 
   if (attribution.length) {
     y += 30;
-    ctx.fillStyle = muted;
-    ctx.font = '600 42px "Atkinson Hyperlegible Next Variable", system-ui, sans-serif';
+    ctx.fillStyle = rubric;
+    ctx.font = 'italic 500 44px "Alegreya Variable", Georgia, serif';
     for (const line of attribution) {
-      y += 42;
+      y += 44;
       ctx.fillText(line, MARGIN, y);
       y += 14;
     }
   }
 
-  ctx.fillStyle = accent;
-  ctx.fillRect(MARGIN, HEIGHT - 210, 80, 6);
+  // The foot: the seal and the wordmark on one line, in ink.
+  ctx.fillStyle = border;
+  ctx.fillRect(MARGIN, HEIGHT - 230, WIDTH - MARGIN * 2, 2);
+  const sealSize = 56;
+  const sealY = HEIGHT - 170;
+  ctx.save();
+  ctx.translate(MARGIN, sealY);
+  ctx.scale(sealSize / 32, sealSize / 32);
   ctx.fillStyle = foreground;
-  ctx.font = '700 48px "Barlow Condensed", "Arial Narrow", sans-serif';
-  ctx.fillText("Nepsis Shield", MARGIN, HEIGHT - 140);
-  ctx.fillStyle = muted;
-  ctx.font = '500 34px "Atkinson Hyperlegible Next Variable", system-ui, sans-serif';
-  ctx.fillText("Orthodox prayer, free and private", MARGIN, HEIGHT - 92);
+  ctx.fill(new Path2D(SEAL_PATH), "evenodd");
+  ctx.restore();
+  ctx.fillStyle = foreground;
+  ctx.font = '600 50px "Alegreya Variable", Georgia, serif';
+  ctx.textBaseline = "middle";
+  ctx.fillText("Nepsis Shield", MARGIN + sealSize + 24, sealY + sealSize / 2 + 2);
+  ctx.textBaseline = "alphabetic";
 
   return new Promise((resolve, reject) => canvas.toBlob((blob) => (blob ? resolve(blob) : reject(new Error("No image"))), "image/png"));
 }
@@ -164,7 +160,7 @@ export async function shareCard(input: ShareCardInput, fileName: string) {
   const blob = await renderShareCard(input);
   const file = new File([blob], fileName, { type: "image/png" });
   if (navigator.canShare?.({ files: [file] })) {
-    await navigator.share({ files: [file], title: input.eyebrow });
+    await navigator.share({ files: [file], title: input.context });
     return "shared" as const;
   }
   const url = URL.createObjectURL(blob);

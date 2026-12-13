@@ -194,13 +194,12 @@ export function PrayerHub({ tab }: { tab: PrayerTab | null }) {
     const now = new Date();
     const feast = feastTile(now, settings.calendarMode);
     const lead = feast ?? withoutTodaysIcon(prayerForHour(now, western ? WESTERN_OFFICE.tiles : undefined), now, settings.calendarMode);
-    const eyebrow = feast ? "Today's feast" : t("pray.lead");
     return (
       <div className="grid min-w-0 gap-5">
         <LauncherIntro title={t("pray.title")} />
         <SectionLauncher
           groups={withDurations(groups.map((group) => ({ ...group, tiles: group.tiles.filter((tile) => tile.to !== lead.to) })))}
-          lead={{ eyebrow, tile: withDurations([{ title: "", tiles: [lead] }])[0].tiles[0] }}
+          lead={withDurations([{ title: "", tiles: [lead] }])[0].tiles[0]}
         />
       </div>
     );

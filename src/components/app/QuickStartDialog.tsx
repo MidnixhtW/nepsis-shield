@@ -13,7 +13,6 @@ import {
   LifeBuoy,
   MoonStar,
   ShieldCheck,
-  Sparkles,
   Sun,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -144,7 +143,7 @@ const needOptions: NeedOption[] = [
     id: "confession",
     title: "Confession preparation",
     description: "Questions to bring to confession.",
-    icon: <Sparkles className="h-5 w-5" />,
+    icon: <Heart className="h-5 w-5" />,
   },
   {
     id: "fasting",
@@ -268,10 +267,10 @@ function RulePreview({ rule, onVariantChange }: { rule: RuleOfVigilance; onVaria
 
   return (
     <div className="candlelight-card rounded-[2rem] border p-5 sm:p-6">
-      <p className="text-xs font-semibold text-primary">Your daily prayer plan</p>
-      <h2 id="onboarding-title" className="mt-2 text-3xl font-semibold tracking-tight sm:text-4xl">{rule.title}</h2>
+      <h2 id="onboarding-title" className="font-display text-3xl leading-tight sm:text-4xl">Your daily prayer plan</h2>
+      <p className="mt-1 text-sm text-muted-foreground">{rule.title}</p>
       <p className="mt-3 max-w-2xl text-sm leading-relaxed text-muted-foreground">{rule.pastoralNote}</p>
-      <p className="mt-5 text-xs font-semibold text-muted-foreground">Choose a version</p>
+      <p className="mt-5 text-sm font-medium text-foreground">Choose a version</p>
       <RuleVariantPicker need={rule.need} value={rule.variant} onChange={onVariantChange} className="mt-2" />
       <div className="mt-6 grid gap-3">
         {rows.map(([label, body]) => (
@@ -489,9 +488,8 @@ export function QuickStartDialog({ children }: { children: ReactNode }) {
           {step === "welcome" ? (
             <section className="mx-auto max-w-3xl text-center">
               {/* The same mark as the header, drawn in the active theme's colors, so it never clashes with the palette. */}
-              <BrandMark detail="full" className="mx-auto h-24 w-24 text-foreground" />
-              <p className="mt-8 text-xs font-semibold text-primary">Nepsis Shield</p>
-              <h1 id="onboarding-title" className="mt-3 text-4xl font-semibold tracking-tight sm:text-6xl">
+              <BrandMark detail="full" title="Nepsis Shield" className="mx-auto h-24 w-24 text-foreground" />
+              <h1 id="onboarding-title" className="mt-8 text-4xl font-semibold tracking-tight sm:text-6xl">
                 A small rule of prayer you can keep
               </h1>
               <p className="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">
@@ -516,8 +514,7 @@ export function QuickStartDialog({ children }: { children: ReactNode }) {
           {step === "church" ? (
             <section>
               <div className="max-w-2xl">
-                <p className="text-xs font-semibold text-primary">Your church</p>
-                <h1 id="onboarding-title" className="mt-3 text-3xl font-semibold tracking-tight sm:text-5xl">
+                <h1 id="onboarding-title" className="text-3xl font-semibold tracking-tight sm:text-5xl">
                   How do you pray?
                 </h1>
                 <p className="mt-4 text-sm leading-relaxed text-muted-foreground sm:text-base">
@@ -533,8 +530,7 @@ export function QuickStartDialog({ children }: { children: ReactNode }) {
           {step === "about" ? (
             <section>
               <div className="max-w-2xl">
-                <p className="text-xs font-semibold text-primary">About you</p>
-                <h1 id="onboarding-title" className="mt-3 text-3xl font-semibold tracking-tight sm:text-5xl">
+                <h1 id="onboarding-title" className="text-3xl font-semibold tracking-tight sm:text-5xl">
                   Is there a calling the app should keep in mind?
                 </h1>
                 <p className="mt-4 text-sm leading-relaxed text-muted-foreground sm:text-base">
@@ -582,8 +578,7 @@ export function QuickStartDialog({ children }: { children: ReactNode }) {
           {step === "need" ? (
             <section>
               <div className="max-w-2xl">
-                <p className="text-xs font-semibold text-primary">What are you seeking?</p>
-                <h1 id="onboarding-title" className="mt-3 text-3xl font-semibold tracking-tight sm:text-5xl">
+                <h1 id="onboarding-title" className="text-3xl font-semibold tracking-tight sm:text-5xl">
                   Choose where you most need watchfulness.
                 </h1>
                 <p className="mt-4 text-sm leading-relaxed text-muted-foreground sm:text-base">
@@ -617,8 +612,7 @@ export function QuickStartDialog({ children }: { children: ReactNode }) {
           {step === "rhythm" ? (
             <section>
               <div className="max-w-2xl">
-                <p className="text-xs font-semibold text-primary">Daily rhythm</p>
-                <h1 id="onboarding-title" className="mt-3 text-3xl font-semibold tracking-tight sm:text-5xl">
+                <h1 id="onboarding-title" className="text-3xl font-semibold tracking-tight sm:text-5xl">
                   When can prayer realistically take root?
                 </h1>
                 <p className="mt-4 text-sm leading-relaxed text-muted-foreground sm:text-base">

@@ -51,11 +51,7 @@ export function HymnsAndPropers() {
       <Card className="rounded-3xl border-border/60 bg-card p-5 shadow-sm">
         <div className="flex items-start justify-between gap-3">
           <div>
-            <p className="text-xs font-semibold tracking-wide text-muted-foreground">Hymns</p>
             <h2 className="text-xl font-semibold tracking-tight">Hymns & propers</h2>
-            <p className="mt-1 text-sm text-muted-foreground">
-              Troparia/kontakia and daily texts from trusted sources.
-            </p>
           </div>
           <Music className="h-5 w-5 text-muted-foreground" />
         </div>
@@ -65,12 +61,11 @@ export function HymnsAndPropers() {
         <div className="grid gap-3">
           <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
             <div>
-              <p className="text-xs font-semibold tracking-wide text-muted-foreground">For</p>
               <p className="text-sm font-semibold">{format(today, "MMMM d")}</p>
             </div>
 
             <div className="grid gap-2 sm:justify-items-end">
-              <p className="text-xs font-semibold tracking-wide text-muted-foreground">Daily source</p>
+              <p className="text-sm font-medium text-foreground">Daily source</p>
               <Select value={source} onValueChange={(v) => setSource(v as DailySource)}>
                 <SelectTrigger aria-label="Daily hymn source" className="h-10 w-full rounded-2xl sm:w-[220px]">
                   <SelectValue placeholder="Choose" />

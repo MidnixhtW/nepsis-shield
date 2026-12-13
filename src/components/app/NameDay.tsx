@@ -1,7 +1,7 @@
 import type { CalendarMode } from "@/lib/settings";
 import { useEffect, useMemo, useState, type FormEvent } from "react";
 import { format } from "date-fns";
-import { BellRing, ExternalLink, Sparkles } from "lucide-react";
+import { BellRing, ExternalLink } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -191,10 +191,8 @@ export function NameDayCard({ today }: { today: Date }) {
 
   return (
     <Card className="candlelight-card rounded-[1.5rem] border p-5" role="region" aria-label="Your name day">
-      <p className="inline-flex items-center gap-1.5 text-xs font-semibold text-accent">
-        <Sparkles aria-hidden className="h-3.5 w-3.5" /> {status === "today" ? "Your name day" : "Tomorrow is your name day"}
-      </p>
-      <h2 className="mt-2 text-2xl font-semibold tracking-tight">{patron.name}</h2>
+      <h2 className="font-display text-2xl leading-tight">{status === "today" ? "Your name day" : "Your name day is tomorrow"}</h2>
+      <p className="mt-1 text-sm text-muted-foreground">{patron.name}</p>
       <p className="scripture-text mt-2 text-[1.05rem]">Holy {patron.name.replace(/^St\.?\s+/i, "")}, pray to God for me.</p>
       <p className="mt-2 text-sm text-muted-foreground">
         {status === "today"

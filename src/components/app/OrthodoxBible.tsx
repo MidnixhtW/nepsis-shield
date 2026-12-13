@@ -475,9 +475,9 @@ export function OrthodoxBible() {
 
           <div className="rounded-2xl border border-border/60 bg-muted/20 p-4">
             <div className="flex flex-wrap items-center justify-between gap-3">
-              <p className="text-xs font-semibold tracking-wide text-muted-foreground">
+              <h3 className="text-base font-semibold text-foreground">
                 Reading appearance
-              </p>
+              </h3>
               <div className="flex items-center gap-2 text-xs text-muted-foreground">
                 <Type className="h-4 w-4" /> {prefs.fontSize}px
                 <span className="mx-1">•</span>
@@ -605,7 +605,7 @@ export function OrthodoxBible() {
               <div className="grid gap-3 sm:grid-cols-[1fr_auto] sm:items-end">
                 <div className="grid gap-2 sm:grid-cols-2">
                   <div className="grid gap-2">
-                    <p className="text-xs font-semibold tracking-wide text-muted-foreground">
+                    <p className="text-sm font-medium text-foreground">
                       Book
                     </p>
                     <Select value={bookName} onValueChange={setBookName}>
@@ -634,7 +634,7 @@ export function OrthodoxBible() {
                   </div>
 
                   <div className="grid gap-2">
-                    <p className="text-xs font-semibold tracking-wide text-muted-foreground">
+                    <p className="text-sm font-medium text-foreground">
                       Chapter
                     </p>
                     <div className="flex gap-2">
@@ -814,7 +814,7 @@ export function OrthodoxBible() {
             <Card className="rounded-3xl border-border/60 bg-card p-5 shadow-sm">
               <div className="grid gap-3 sm:grid-cols-[1fr_auto] sm:items-end">
                 <div className="grid gap-2">
-                  <p className="text-xs font-semibold tracking-wide text-muted-foreground">
+                  <p className="text-sm font-medium text-foreground">
                     Reference
                   </p>
                   <div className="relative">

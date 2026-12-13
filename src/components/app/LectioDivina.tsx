@@ -91,10 +91,10 @@ export function LectioDivina() {
           </div>
         ) : (
           <div className="mt-5">
-            <p className="text-sm font-semibold text-muted-foreground">
+            <h2 ref={headingRef} tabIndex={-1} className="text-3xl focus:outline-none">{current.name}</h2>
+            <p className="mt-1 text-sm text-muted-foreground">
               Step {step + 1} of {STEPS.length}, <span lang="la">{current.latin}</span>
             </p>
-            <h2 ref={headingRef} tabIndex={-1} className="mt-1 text-3xl focus:outline-none">{current.name}</h2>
             <p className="mt-2 text-base leading-relaxed text-foreground/90">{current.line}</p>
 
             <figure className="mt-5 rounded-2xl border border-border/60 bg-muted/20 p-4">

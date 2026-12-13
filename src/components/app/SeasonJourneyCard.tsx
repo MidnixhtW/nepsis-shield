@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState, type FormEvent } from "react";
 import { format } from "date-fns";
 import { Link } from "react-router";
-import { BellRing, CalendarDays, Check, ChevronDown, ExternalLink, Leaf, Share2, Users } from "lucide-react";
+import { BellRing, Check, ChevronDown, ExternalLink, Leaf, Share2, Users } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { getStoredItem, setStoredItem } from "@/lib/deviceStorage";
@@ -379,8 +379,7 @@ export function SeasonJourneyCard({ today, calendar }: { today: Date; calendar: 
 
     return (
       <section className="border-t border-border/60 px-1 py-7" aria-labelledby="season-journey-title">
-        <p className="text-sm font-semibold text-muted-foreground">The fast</p>
-        <h2 id="season-journey-title" className="mt-1 text-2xl sm:text-3xl">{day.title}</h2>
+        <h2 id="season-journey-title" className="text-2xl sm:text-3xl">{day.title}</h2>
         {bodyOpen ? (
           <div id="season-day-body" className="mt-4">
             <DayBody day={day} />
@@ -450,12 +449,10 @@ export function SeasonJourneyCard({ today, calendar }: { today: Date; calendar: 
     const firstDay = journeyDay(season, 0, calendar);
     return (
       <Card className="rounded-[2rem] border p-5 sm:p-6" aria-labelledby="season-journey-title">
-        <p className="inline-flex items-center gap-1.5 text-xs font-semibold text-accent">
-          <CalendarDays className="h-3.5 w-3.5" /> Coming up, {daysUntil === 1 ? "tomorrow" : `in ${daysUntil} days`}
-        </p>
-        <h2 id="season-journey-title" className="mt-2 text-2xl font-semibold tracking-tight">
+        <h2 id="season-journey-title" className="text-2xl font-semibold tracking-tight">
           {season.name} begins {format(season.start, "EEEE, MMMM d")}
         </h2>
+        <p className="mt-1 text-sm text-muted-foreground">Coming up, {daysUntil === 1 ? "tomorrow" : `in ${daysUntil} days`}</p>
         <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{season.summary}</p>
         <div className="mt-3 flex flex-wrap items-center justify-between gap-3">
           <button
@@ -475,8 +472,8 @@ export function SeasonJourneyCard({ today, calendar }: { today: Date; calendar: 
         {showAll ? (
           <div className="mt-4 grid gap-4">
             <div>
-              <p className="text-xs font-semibold text-muted-foreground">Day 1</p>
-              <h3 className="mt-1 text-xl font-semibold">{firstDay.title}</h3>
+              <h3 className="text-xl font-semibold">{firstDay.title}</h3>
+              <p className="mt-1 text-sm text-muted-foreground">Day 1</p>
               <div className="mt-3">
                 <DayBody day={firstDay} />
               </div>

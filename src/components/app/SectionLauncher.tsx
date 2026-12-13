@@ -1,7 +1,7 @@
 import type { ComponentType } from "react";
 import { ArrowLeft, ChevronRight } from "lucide-react";
 import { Link } from "react-router";
-import { Button } from "@/components/ui/button";
+import { Button, buttonVariants } from "@/components/ui/button";
 import { FavoriteStar } from "@/components/app/FavoriteStar";
 import { PageHead } from "@/components/app/PageHead";
 
@@ -25,10 +25,10 @@ export type LauncherGroup = { title: string; tiles: LauncherTile[] };
 
 // The starting screen of Pray and Learn. One lead card (what fits now, or where you left off), then every practice as a
 // compact list in a few groups. Stars live on each practice's own screen, so the list stays quiet.
-export function SectionLauncher({ groups, lead }: { groups: LauncherGroup[]; lead?: { eyebrow: string; tile: LauncherTile } | null }) {
+export function SectionLauncher({ groups, lead }: { groups: LauncherGroup[]; lead?: LauncherTile | null }) {
   return (
     <div className="grid gap-9">
-      {lead ? <LeadCard eyebrow={lead.eyebrow} tile={lead.tile} /> : null}
+      {lead ? <LeadCard tile={lead} /> : null}
       {groups.map((group) =>
         group.tiles.every((tile) => tile.art) ? <ArtShelf key={group.title} group={group} /> : <ListGroup key={group.title} group={group} />,
       )}
@@ -99,34 +99,26 @@ function groupId(title: string) {
   return `launcher-${title.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`;
 }
 
-// The prayer for this hour (or where you left off), large: its icon across the top, its name, and one way in.
-function LeadCard({ eyebrow, tile }: { eyebrow: string; tile: LauncherTile }) {
-  if (!tile.art) {
-    return (
-      <Link to={tile.to} className="block border-y border-border/80 py-5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
-        <span className="meta-label block text-muted-foreground">{eyebrow}</span>
-        <span className="mt-1 block font-display text-3xl leading-tight">{tile.label}</span>
-      </Link>
-    );
-  }
+// The prayer for this hour (or where you left off), large: its icon, uncovered, with its name and one way in under
+// it, like the caption on a printed icon card. The only line under the name is how long it takes.
+function LeadCard({ tile }: { tile: LauncherTile }) {
+  const meta = tile.duration;
   return (
-    <Link
-      to={tile.to}
-      className="icon-panel group relative block overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
-    >
-      <span className="relative block aspect-[4/3] sm:aspect-[16/7]">
-        <img src={tileArt(tile.art)} alt="" decoding="async" className="h-full w-full object-cover object-[50%_22%]" />
-        <span aria-hidden className="absolute inset-0 bg-gradient-to-t from-[#0D0C0B] via-[#0D0C0B]/55 to-transparent" />
-      </span>
-      <span className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-5">
+    <Link to={tile.to} className="group block focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring">
+      {tile.art ? (
+        <img
+          src={tileArt(tile.art)}
+          alt=""
+          decoding="async"
+          className="aspect-[4/3] w-full object-cover object-[50%_22%] ring-1 ring-foreground/15 sm:aspect-[16/7]"
+        />
+      ) : null}
+      <span className={"flex items-end justify-between gap-4 border-b border-border py-4" + (tile.art ? "" : " border-t")}>
         <span className="min-w-0">
-          <span className="meta-label block text-[#F3EFEA]/80">{eyebrow}</span>
-          <span className="mt-1 block font-display text-3xl leading-tight text-[#F3EFEA]">{tile.label}</span>
-          {tile.duration ? <span className="meta-label mt-1 block text-[#F3EFEA]/80">{tile.duration}</span> : null}
+          <span className="block font-display text-3xl leading-tight">{tile.label}</span>
+          {meta ? <span className="mt-1 block text-xs text-muted-foreground">{meta}</span> : null}
         </span>
-        <span className="shrink-0 rounded-full bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground transition-transform duration-[240ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-active:scale-[0.985]">
-          {tile.cta ?? "Begin"}
-        </span>
+        <span className={buttonVariants({ size: "lg" })}>{tile.cta ?? "Begin"}</span>
       </span>
     </Link>
   );
