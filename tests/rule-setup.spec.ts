@@ -31,8 +31,11 @@ test("setup accepts several needs and a rule version that can be changed later",
   await expect(onboarding).toBeHidden();
 
   // Today shows the rule compactly; open it to see the whole rule.
+  // The band on Today is also headed "Rule of prayer"; opening the rule adds the card's own heading inside it.
+  const ruleBand = page.getByRole("region", { name: "Rule of prayer" });
+  await expect(ruleBand.getByRole("heading", { name: "Rule of prayer", exact: true })).toHaveCount(1);
   await page.getByRole("button", { name: "Show rule" }).click();
-  await expect(page.getByRole("heading", { name: "Rule of prayer", exact: true })).toBeVisible();
+  await expect(ruleBand.getByRole("heading", { name: "Rule of prayer", exact: true })).toHaveCount(2);
   await expect(page.getByText("Rule for honest return", { exact: true }).first()).toBeVisible();
   const changeVersion = page.getByRole("button", { name: /Change version \(Preparing for confession\)/ });
   await expect(changeVersion).toBeVisible();
