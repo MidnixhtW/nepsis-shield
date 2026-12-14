@@ -54,7 +54,7 @@ function PartnerRow({ group }: { group: SavedGroup }) {
       setView(await fetchGroup(group.id, group.memberId));
       setError(null);
     } catch (problem) {
-      setError(problem instanceof GroupServiceError ? problem.message : "Couldn't load your prayer partner.");
+      setError(problem instanceof GroupServiceError ? problem.message : "Couldn't reach the prayer partner list. It needs a signal.");
     }
   }, [group.id, group.memberId]);
 
@@ -68,7 +68,7 @@ function PartnerRow({ group }: { group: SavedGroup }) {
       await markPrayed(group);
       await load();
     } catch (problem) {
-      toast.error(problem instanceof GroupServiceError ? problem.message : "Couldn't mark it. Check your signal and tap again.");
+      toast.error(problem instanceof GroupServiceError ? problem.message : "Couldn't send “I prayed for you”. It needs a signal.");
     } finally {
       setBusy(false);
     }
@@ -123,7 +123,7 @@ export function PrayerPartner() {
       // The form closes once the partner row appears, so a copied invite is said in a toast.
       if (await sendInvite(group)) toast.success("Invite copied. Send it to your friend.");
     } catch (problem) {
-      toast.error(problem instanceof GroupServiceError ? problem.message : "Couldn't start it. Check your signal and tap again.");
+      toast.error(problem instanceof GroupServiceError ? problem.message : "Couldn't create the invite. It needs a signal.");
     } finally {
       setBusy(false);
     }
@@ -161,7 +161,7 @@ export function PrayerPartner() {
       ) : (
         <form className={css.form} onSubmit={(event) => void start(event)}>
           <div className={css.field}>
-            <Label htmlFor="partner-name">Your first name</Label>
+            <Label htmlFor="partner-name">First name</Label>
             <Input id="partner-name" value={name} maxLength={30} required autoComplete="given-name" autoFocus onChange={(event) => setName(event.target.value)} />
           </div>
           <Button type="submit" variant="outline" className={css.invite} disabled={busy || !name.trim()}>

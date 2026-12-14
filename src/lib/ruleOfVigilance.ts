@@ -83,11 +83,11 @@ export const ruleVariants: Record<VigilanceNeed, RuleVariant[]> = {
   peace: [
     {
       id: "gentle",
-      label: "Return after a lapse",
-      description: "Short prayers for beginning again after days away from prayer.",
+      label: "Beginning again",
+      description: "Short prayers after days away from prayer.",
       pastoralNote: "Begin small, and return to Christ one breath at a time.",
       practice: "When restless, pray the Jesus Prayer slowly, attending to the words. Leave any method of breathing to your spiritual father.",
-      primaryAction: "Begin with one quiet prayer",
+      primaryAction: "Open daily prayers",
       target: { section: "pray", tab: "daily" },
     },
     {
@@ -163,7 +163,7 @@ export const ruleVariants: Record<VigilanceNeed, RuleVariant[]> = {
       description: "Let the day end without lingering resentment.",
       pastoralNote: "Anger loosens its grip when we seek peace. “Let not the sun go down upon your wrath.”",
       practice: "Each evening, name anyone you are angry with, pray for them, and take one small step toward peace.",
-      primaryAction: "Begin evening examen",
+      primaryAction: "Begin the evening examination",
       target: { section: "pray", tab: "journal" },
     },
   ],
@@ -228,11 +228,11 @@ export const ruleVariants: Record<VigilanceNeed, RuleVariant[]> = {
   confession: [
     {
       id: "examen",
-      label: "Daily examen",
+      label: "Evening examination",
       description: "A short, hopeful look back at each day.",
       pastoralNote: "Prepare with hope. You are coming back to the Physician, so bring Him the truth and trust Him.",
       practice: "Each evening, name one thing to thank God for and one thing to bring to confession.",
-      primaryAction: "Begin examen",
+      primaryAction: "Begin the examination",
       target: { section: "pray", tab: "prep" },
     },
     {
@@ -260,7 +260,7 @@ export const ruleVariants: Record<VigilanceNeed, RuleVariant[]> = {
       label: "Today’s guidance",
       description: "Follow the Church calendar day by day.",
       pastoralNote: "Keep the fast without pride; if you break it, begin again. Let the body learn peace with the soul.",
-      practice: "Keep today’s fast as your priest blesses, with mercy for yourself and others.",
+      practice: "Keep today’s fast as your priest blesses, without judging others.",
       primaryAction: "Read today’s guidance",
       target: { section: "today" },
     },
@@ -289,8 +289,8 @@ export const ruleVariants: Record<VigilanceNeed, RuleVariant[]> = {
       label: "First steps",
       description: "A prayer, a short reading and an act of mercy each day.",
       pastoralNote: "You do not need to understand everything today. Start with one prayer, one reading, and one act of mercy.",
-      practice: "One prayer, one short reading, and one act of mercy, with no pressure.",
-      primaryAction: "Take the first step",
+      practice: "One prayer, one short reading and one act of mercy each day.",
+      primaryAction: "Open daily prayers",
       target: { section: "pray", tab: "daily" },
     },
     {
@@ -318,7 +318,7 @@ const rhythmCopy: Record<VigilanceRhythm, Pick<RuleOfVigilance, "morning" | "mid
   morning: {
     morning: "Morning Offering, 5 minutes: make the sign of the Cross, pray the Trisagion, and read the day’s Epistle or Gospel.",
     midday: "One-minute watchfulness pause: 12 Jesus Prayers before the next task.",
-    evening: "Brief examen: thank God for one mercy, confess one wound, and entrust tomorrow to Him.",
+    evening: "Brief evening examination of conscience: thank God for one mercy, confess one wound, and entrust tomorrow to Him.",
   },
   midday: {
     morning: "Short rising prayer: 'Lord, bless this day and teach me to be watchful.'",

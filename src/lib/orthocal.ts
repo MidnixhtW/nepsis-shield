@@ -148,7 +148,7 @@ export async function fetchDailyData(date: Date, mode: CalendarMode = "gregorian
     cache = { savedAt: stored.savedAt, stale: false };
   } else {
     try {
-      day = await fetchJsonCached<OrthocalDay>(orthocalApiUrl, { signal: AbortSignal.timeout(15000) });
+      day = await fetchJsonCached<OrthocalDay>(orthocalApiUrl, { signal: AbortSignal.timeout(6000) });
       void saveOfflineDay(mode, date, day);
     } catch (error) {
       const fallback = await readOfflineDay<OrthocalDay>(mode, date);

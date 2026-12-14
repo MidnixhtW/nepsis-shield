@@ -120,6 +120,9 @@ export type SaintPrayer = {
     | "other";
   lines: string[];
   ocaTroparionUrl?: string;
+  /** Set when a saint's veneration belongs to one Church only. Entries marked "orthodox" are hidden for Eastern
+   *  Catholics. Unset means every user sees the entry. */
+  churches?: Array<"orthodox">;
 };
 
 export const SAINT_PRAYERS: SaintPrayer[] = [
@@ -341,6 +344,7 @@ export const SAINT_PRAYERS: SaintPrayer[] = [
     title: "St. Alexis Toth",
     subtitle: "Defender of Orthodoxy in America",
     category: "north_america",
+    churches: ["orthodox"],
     lines: ["Righteous Father Alexis, pray to God for us."],
     ocaTroparionUrl:
       "https://www.oca.org/saints/troparia/2025/05/07/101300-repose-of-saint-alexis-toth-confessor-and-defender-of-orthodoxy",

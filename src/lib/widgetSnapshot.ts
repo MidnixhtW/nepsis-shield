@@ -4,6 +4,7 @@ import { Capacitor } from "@capacitor/core";
 import { SAYINGS_SOURCE, sayingForDay } from "@/content/fathersSayings";
 import { addDays, currentSeason, isoDate, nextSeason, type ChurchCalendar } from "@/lib/fastingSeasons";
 import { feastGreeting } from "@/lib/feastGreetings";
+import { seasonTimeLine } from "@/lib/dayIcon";
 
 export const WIDGET_KEY = "widget:today";
 const DAYS = 14;
@@ -18,7 +19,7 @@ export type WidgetDay = {
 
 function seasonLine(day: Date, calendar: ChurchCalendar) {
   const active = currentSeason(day, calendar);
-  if (active) return `${active.season.name}, day ${active.index + 1} of ${active.season.length}`;
+  if (active) return seasonTimeLine(day, calendar);
   const upcoming = nextSeason(day, calendar);
   if (upcoming && upcoming.daysUntil <= 7) {
     return upcoming.daysUntil === 1 ? `${upcoming.season.name} begins tomorrow` : `${upcoming.season.name} begins in ${upcoming.daysUntil} days`;

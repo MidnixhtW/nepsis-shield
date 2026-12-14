@@ -37,6 +37,7 @@ test("the moveable cycle moves with the chosen Pascha", () => {
 test("choosing a tradition sets the Pascha reckoning", () => {
   expect(traditionPatch("melkite", DEFAULT_SETTINGS).calendarMode).toBe("western");
   expect(traditionPatch("byzantine-catholic", DEFAULT_SETTINGS).calendarMode).toBe("western");
+  expect(traditionPatch("ukrainian-catholic", DEFAULT_SETTINGS).calendarMode).toBe("gregorian");
   expect(traditionPatch("orthodox", { ...DEFAULT_SETTINGS, calendarMode: "western" }).calendarMode).toBe("gregorian");
   expect(traditionPatch("orthodox", { ...DEFAULT_SETTINGS, calendarMode: "julian" }).calendarMode).toBe("julian");
 });

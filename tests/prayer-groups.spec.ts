@@ -35,7 +35,7 @@ test("create a group, share a request, and mark prayer", async ({ page }) => {
   await page.goto("/pray?tab=groups");
   await expect(page.getByRole("heading", { level: 1, name: "Prayer groups" })).toBeVisible();
   await page.getByLabel("Group name").fill("Our family");
-  await page.getByLabel("Your first name").fill("Anna");
+  await page.locator("#group-member-name").fill("Anna");
   await expect(page.getByRole("button", { name: "Create group" })).toBeDisabled();
   await page.getByRole("checkbox", { name: /I agree/ }).check();
   await page.getByRole("button", { name: "Create group" }).click();
@@ -51,7 +51,7 @@ test("create a group, share a request, and mark prayer", async ({ page }) => {
   await expect(page.getByRole("button", { name: "You prayed today" })).toBeDisabled();
 
   await page.getByRole("button", { name: "Remove the request from Anna" }).click();
-  await expect(page.getByText("No requests yet. Share the first one.")).toBeVisible();
+  await expect(page.getByText("When someone asks for prayer, it shows here.")).toBeVisible();
 });
 
 test("an invite link lets someone join under their own name", async ({ page }) => {
@@ -59,7 +59,7 @@ test("an invite link lets someone join under their own name", async ({ page }) =
   const group = await createGroup(store, { name: "St. Michael parish" });
   await page.goto(`/pray?tab=groups&join=${group.id}`);
   await expect(page.getByRole("heading", { name: "Join a prayer group" })).toBeVisible();
-  await page.getByLabel("Your first name").fill("Peter");
+  await page.locator("#join-member-name").fill("Peter");
   await page.getByRole("checkbox", { name: /I agree/ }).check();
   await page.getByRole("button", { name: "Join group" }).click();
   await expect(page.getByRole("heading", { name: "St. Michael parish", level: 2 })).toBeVisible();
@@ -71,7 +71,7 @@ test("groups explain when the service is not switched on", async ({ page }) => {
   await page.route("**/api/groups**", (route) => route.fulfill({ status: 503, contentType: "application/json", body: JSON.stringify({ error: "Prayer groups are not switched on yet." }) }));
   await page.goto("/pray?tab=groups");
   await page.getByLabel("Group name").fill("Our family");
-  await page.getByLabel("Your first name").fill("Anna");
+  await page.locator("#group-member-name").fill("Anna");
   await expect(page.getByRole("button", { name: "Create group" })).toBeDisabled();
   await page.getByRole("checkbox", { name: /I agree/ }).check();
   await page.getByRole("button", { name: "Create group" }).click();

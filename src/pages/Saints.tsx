@@ -14,6 +14,7 @@ import { PageHead } from "@/components/app/PageHead";
 import { WesternSaintsCard } from "@/components/app/WesternSaintsCard";
 import { Link } from "react-router";
 import { classes } from "@/lib/classes";
+import { getTradition, isEasternCatholic } from "@/lib/tradition";
 import { useCopied } from "@/hooks/useCopied";
 import css from "./Saints.module.css";
 
@@ -66,6 +67,8 @@ export default function Saints() {
   const hiddenPatronCount = Math.max(matchingPatronNeeds.length - visiblePatronNeeds.length, 0);
   const matchingSaintNames = localResults.saintNames;
   const ocaSearchQuery = matchingPatronNeeds[0]?.search ?? matchingSaintNames[0]?.name ?? saintSearch;
+  // The day's list comes from the OCA calendar; Melkite and Byzantine Catholic calendars may differ.
+  const easternCatholic = isEasternCatholic(getTradition(settings));
 
   return (
     <PageContainer width="compact">
@@ -196,7 +199,7 @@ export default function Saints() {
           ) : null}
 
           <p className={css.care}>
-            If you may harm yourself or someone else, call emergency services now or tell someone you trust. In the U.S., call or text <a href="tel:988">988</a>. Prayer and treatment are not enemies.
+            If you may harm yourself or someone else, call emergency services now or tell someone you trust. In the U.S., call or text <a href="tel:988" className={css.careLink}>988</a>. Prayer and treatment are not enemies.
           </p>
         </Card>
 
@@ -218,9 +221,9 @@ export default function Saints() {
 
             <div className={classes(css.rows, css.commemorations)}>
               {q.isLoading ? (
-                <p className={css.status}>Loading…</p>
+                <p className={css.status}>Loading today&rsquo;s saints…</p>
               ) : q.isError ? (
-                <p className={css.error}>Couldn't load saints today.</p>
+                <p className={css.error}>Today&rsquo;s saints did not load. They need a signal.</p>
               ) : (q.data?.saints ?? []).length ? (
                 (q.data?.saints ?? []).map((s) => (
                   <Button
@@ -239,6 +242,11 @@ export default function Saints() {
                 <p className={css.status}>No saints listed.</p>
               )}
             </div>
+            {easternCatholic && (q.data?.saints ?? []).length ? (
+              <p className={classes(css.quiet, css.blockNote)}>
+                From the Orthodox calendar (OCA). Your eparchy&rsquo;s calendar may list different saints.
+              </p>
+            ) : null}
           </details>
         </Card>
 

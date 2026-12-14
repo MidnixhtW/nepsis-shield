@@ -49,7 +49,7 @@ test("Watchfulness mode turns the screen black and counts taps anywhere", async 
   await page.keyboard.press("Escape");
   await expect(settings).toHaveCount(0);
   await page.getByRole("button", { name: "Pray in the dark" }).click();
-  const rope = page.getByRole("button", { name: /Prayer rope, dark mode/ });
+  const rope = page.getByRole("dialog", { name: /Prayer rope, dark mode/ });
   await expect(rope).toHaveCSS("background-color", "rgb(0, 0, 0)");
   await rope.click({ position: { x: 40, y: 300 } });
   await rope.click({ position: { x: 200, y: 500 } });

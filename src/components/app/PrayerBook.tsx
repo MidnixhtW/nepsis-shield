@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { useSettings } from "@/hooks/useSettings";
+import { getTradition, isEasternCatholic } from "@/lib/tradition";
 import { Link, useSearchParams } from "react-router";
 import { SHARED_PRAYERS, WESTERN_PRAYERS, type SharedPrayer } from "@/content/sharedPrayers";
 import { litanyOfHumility, LITANY_OF_HUMILITY_NOTE } from "@/content/litanyOfHumility";
@@ -110,7 +111,7 @@ const FOR_NOW: Record<string, { title: string; first: string; prayers: SharedPra
     first: "Stop before you speak or act. Breathe slowly three times, and pray these words quietly.",
     prayers: [
       { id: "anger-jesus-prayer", title: "The Jesus Prayer", origin: "Say it slowly with each breath, as many times as you need.", lines: ["Lord Jesus Christ, Son of God, have mercy on me, a sinner."] },
-      { id: "anger-guard", title: "Guard my words", origin: "From the Field Manual.", lines: ["Lord Jesus Christ, guard my mind, my words, and my hands. Make me watchful without fear, firm without anger, and merciful without weakness. Amen."] },
+      { id: "anger-guard", title: "Guard my words", origin: "From the Life and service guide.", lines: ["Lord Jesus Christ, guard my mind, my words, and my hands. Make me watchful without fear, firm without anger, and merciful without weakness. Amen."] },
       ...(ST_EPHREM ? [ST_EPHREM] : []),
     ],
   },
@@ -155,7 +156,11 @@ export function PrayerBook({ showRule = true }: { showRule?: boolean }) {
   const allowedCats =
     SAINT_FILTERS.find((f) => f.id === saintFilter)?.cats ??
     SAINT_FILTERS[0].cats;
-  const filteredSaints = SAINT_PRAYERS.filter((p) => allowedCats.includes(p.category));
+  // Saints venerated by one Church only (such as St. Alexis Toth) are left out for Eastern Catholics.
+  const easternCatholic = isEasternCatholic(getTradition(settings));
+  const filteredSaints = SAINT_PRAYERS.filter(
+    (p) => allowedCats.includes(p.category) && !(easternCatholic && p.churches?.length),
+  );
   // Prayers starred as Favorites, most recent first. A favorite's link (?prayer=id) shows that prayer first.
   const isFavoritePrayer = (id: string) => favorites.some((favorite) => favorite.to === prayerFavoriteLink(id));
   const openedId = searchParams.get("prayer");
@@ -197,22 +202,20 @@ export function PrayerBook({ showRule = true }: { showRule?: boolean }) {
           {favoritePrayerOptions.map((prayer) => {
             const active = isFavoritePrayer(prayer.id);
             return (
-              <Button
+              <button
                 key={prayer.id}
                 type="button"
-                variant={active ? "default" : "outline"}
-                size="sm"
                 aria-pressed={active}
                 aria-label={active ? `Remove ${prayer.title} from favorites` : `Add ${prayer.title} to favorites`}
                 title={active ? "In your favorites" : "Add to favorites"}
-                className={css.outlined}
+                className={css.pinRow}
                 onClick={() =>
                   toggleFavorite({ to: prayerFavoriteLink(prayer.id), label: prayer.title, area: PRAYER_FAVORITE_AREA })
                 }
               >
-                <Star aria-hidden fill={active ? "currentColor" : "none"} />
-                {prayer.title}
-              </Button>
+                <span className={css.pinLabel}>{prayer.title}</span>
+                <Star aria-hidden className={css.pinStar} fill={active ? "currentColor" : "none"} />
+              </button>
             );
           })}
         </div>

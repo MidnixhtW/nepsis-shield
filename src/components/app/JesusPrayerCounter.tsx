@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, type KeyboardEvent } from "react";
 import { format } from "date-fns";
 import { DarkPrayerRope } from "@/components/app/DarkPrayerRope";
 import { PrayerRopeLoop } from "@/components/app/PrayerRopeLoop";
@@ -59,10 +59,11 @@ function isInteractiveTarget(target: EventTarget | null) {
 export function JesusPrayerCounter() {
   const dayKey = useMemo(() => format(new Date(), "yyyy-MM-dd"), []);
   const [count, setCount] = useState(0);
-  const [goal, setGoal] = useState(100);
+  // 0 means no number has been set. The count is shown alone until a rule is saved.
+  const [goal, setGoal] = useState(0);
   const [ruleOpen, setRuleOpen] = useState(false);
   const [clickOn, setClickOn] = useState(ropeClickOn);
-  const [goalDraft, setGoalDraft] = useState("100");
+  const [goalDraft, setGoalDraft] = useState("");
   const [saveEnabled, setSaveEnabled] = useState(true);
 
   const [dark, setDark] = useState(false);
@@ -110,8 +111,8 @@ export function JesusPrayerCounter() {
   useEffect(() => {
     if (!saveEnabled) {
       setCount(0);
-      setGoal(100);
-      setGoalDraft("100");
+      setGoal(0);
+      setGoalDraft("");
       return;
     }
 
@@ -119,9 +120,9 @@ export function JesusPrayerCounter() {
     const rawGoal = getStoredItem<string>(goalKey());
 
     setCount(rawCount ? Number(rawCount) || 0 : 0);
-    const g = rawGoal ? Number(rawGoal) || 100 : 100;
+    const g = rawGoal ? Number(rawGoal) || 0 : 0;
     setGoal(g);
-    setGoalDraft(String(g));
+    setGoalDraft(g ? String(g) : "");
   }, [dayKey, saveEnabled]);
 
   useEffect(() => {
@@ -137,21 +138,16 @@ export function JesusPrayerCounter() {
     setStoredItem(storageKeyForDay(dayKey), String(count), { ttlMs: COUNT_TTL_MS });
   }, [count, dayKey, saveEnabled]);
 
-  useEffect(() => {
-    function onKeyDown(e: KeyboardEvent) {
-      if (isInteractiveTarget(e.target)) return;
-      if (e.key === "+" || e.key === "=") setCount((c) => c + 1);
-      if (e.key === "-") setCount((c) => Math.max(0, c - 1));
-      if (e.key.toLowerCase() === "r") setCount(0);
-    }
-
-    window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
-  }, []);
+  // Shortcuts work only while focus is inside the counter card, so a stray key elsewhere never changes the count.
+  function onCardKeyDown(e: KeyboardEvent<HTMLDivElement>) {
+    if (isInteractiveTarget(e.target)) return;
+    if (e.key === "+" || e.key === "=") knot();
+    if (e.key === "-") setCount((c) => Math.max(0, c - 1));
+  }
 
   return (
     <div className={css.page}>
-      <Card className={css.card}>
+      <Card className={css.card} onKeyDown={onCardKeyDown}>
         <div className={css.top}>
           <Dialog open={ruleOpen} onOpenChange={setRuleOpen}>
             <DialogTrigger asChild>
@@ -161,7 +157,7 @@ export function JesusPrayerCounter() {
             </DialogTrigger>
             <DialogContent className={css.dialog}>
               <DialogHeader>
-                <DialogTitle>Your daily rule</DialogTitle>
+                <DialogTitle>Daily count</DialogTitle>
                 <DialogDescription>
                   Ask your spiritual father or priest how many to pray, and keep a number you can hold every day. The
                   count helps attention. Missing a day carries no penalty here.
@@ -172,14 +168,21 @@ export function JesusPrayerCounter() {
                   value={goalDraft}
                   onChange={(e) => setGoalDraft(e.target.value)}
                   inputMode="numeric"
+                  aria-label="Prayers each day"
+                  placeholder="No set number"
                   className={css.ruleInput}
                 />
                 <Button
                   onClick={() => {
-                    const g = Math.max(1, Math.min(10000, Number(goalDraft) || 100));
+                    // An empty field removes the number and goes back to the count alone.
+                    const n = Number(goalDraft);
+                    const g = n > 0 ? Math.min(10000, Math.round(n)) : 0;
                     setGoal(g);
-                    if (saveEnabled) setStoredItem(goalKey(), String(g));
-                    setGoalDraft(String(g));
+                    if (saveEnabled) {
+                      if (g) setStoredItem(goalKey(), String(g));
+                      else removeStoredItem(goalKey());
+                    }
+                    setGoalDraft(g ? String(g) : "");
                     setRuleOpen(false);
                   }}
                 >
@@ -205,7 +208,13 @@ export function JesusPrayerCounter() {
               }}
             />
             {view === "ring" ? (
-              <PrayerRopeLoop count={count} goal={goal} markerEvery={pulseEvery} onTap={knot} />
+              <PrayerRopeLoop
+                count={count}
+                goal={goal}
+                markerEvery={pulseEvery}
+                onTap={knot}
+                className={goal ? undefined : css.noGoal}
+              />
             ) : (
               <>
                 <p className={css.count}>{count}</p>
@@ -216,9 +225,18 @@ export function JesusPrayerCounter() {
             <p className={`scripture-text ${css.prayer}`}>
               Lord Jesus Christ, Son of God, have mercy on me, a sinner.
             </p>
-            <p className={css.left} aria-live="polite">
-              {count >= goal ? "Today's rule is prayed. Glory to God." : `${goal - count} left in today's rule`}
-            </p>
+            {goal ? (
+              <p className={css.left} aria-live="polite">
+                {count >= goal ? "Today's rule is prayed. Glory to God." : `${goal - count} left in today's rule`}
+              </p>
+            ) : (
+              <>
+                <p className={css.left}>Pray slowly, with attention. Ask your spiritual father how many.</p>
+                <p className="sr-only" aria-live="polite">
+                  {count}
+                </p>
+              </>
+            )}
           </div>
 
           <div className={css.pair}>
@@ -352,11 +370,11 @@ export function JesusPrayerCounter() {
                             clearStoredByPrefix("jesus_prayer_count:");
                             removeStoredItem(goalKey());
                             setCount(0);
-                            setGoal(100);
-                            setGoalDraft("100");
+                            setGoal(0);
+                            setGoalDraft("");
                           }}
                         >
-                          Clear saved data
+                          Clear saved counts
                         </Button>
                       </div>
                     ) : null}
@@ -404,7 +422,7 @@ export function JesusPrayerCounter() {
         </div>
       </Card>
 
-      {dark ? <DarkPrayerRope count={count} every={pulseEvery} onKnot={addKnot} onClose={closeDark} /> : null}
+      {dark ? <DarkPrayerRope count={count} every={pulseEvery} goal={goal} onKnot={addKnot} onClose={closeDark} /> : null}
     </div>
   );
 }

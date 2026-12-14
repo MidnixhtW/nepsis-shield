@@ -17,7 +17,7 @@ import { BackupReminderCard } from "@/components/app/BackupReminderCard";
 import { MemorialsCard } from "@/components/app/MemorialsCard";
 import { NameDayCard } from "@/components/app/NameDay";
 import { FeastGreetingCard } from "@/components/app/FeastGreetingCard";
-import { GroundResetButton } from "@/components/app/GroundMeNow";
+import { GroundResetDialog } from "@/components/app/GroundMeNow";
 import { TodayMoments } from "@/components/app/TodayMoments";
 import { FathersSayingCard } from "@/components/app/FathersSayingCard";
 import { PrayNowCard } from "@/components/app/PrayNowCard";
@@ -30,6 +30,7 @@ import { TraditionPrompt } from "@/components/app/TraditionPicker";
 import { fastingAdvice, getTradition, isEasternCatholic, traditionChosen, westernSeasonLine } from "@/lib/tradition";
 import { churchDate, orthodoxPascha, westernPascha } from "@/lib/fastingSeasons";
 import { nameDaySaints } from "@/content/nameDaySaints";
+import { sayingForDay } from "@/content/fathersSayings";
 import { buildOcaDailyUrl, readingText } from "@/lib/orthocal";
 import { isWarriorSaint } from "@/lib/warriorSaints";
 import { saveWidgetSnapshot } from "@/lib/widgetSnapshot";
@@ -66,7 +67,8 @@ export function TodayOverview({ onNavigate, onOpenRoute }: {
   }, [today, settings.calendarMode, fastToday]);
 
   // The "Ground Me Now" app shortcut links to /today#ground, so open the four steps straight away when that is the target.
-  const groundOnLoad = typeof window !== "undefined" && window.location.hash === "#ground";
+  // Otherwise the four steps are reached from "More" (the Help panel), so Today has no second row for them.
+  const [groundOpen, setGroundOpen] = useState(() => typeof window !== "undefined" && window.location.hash === "#ground");
 
   // With no signal and nothing saved for today, the bundled name-day list still knows some of the day's saints.
   // The list is Orthodox (St. Seraphim, St. Xenia and others are not on Eastern Catholic calendars), so it is left out
@@ -77,6 +79,14 @@ export function TodayOverview({ onNavigate, onOpenRoute }: {
     .map((saint) => saint.name);
 
   const gospel = q.data ? readingText(q.data.readings.gospel, 220) : "";
+  // When the calendar failed and nothing is saved, the status notice above says so once; the buttons would only lead
+  // to the same failure.
+  const calendarFailed = q.isError && !q.data;
+  // Lectio Divina is a Latin method, offered on Today only to Western Rite and Eastern Catholic users. Others are sent
+  // to the readings to read the Gospel slowly.
+  const offerLectio = settings.westernRite || isEasternCatholic(tradition);
+  const saying = sayingForDay(today);
+  const sayingHint = saying.who.startsWith("Abba") ? `A saying of ${saying.who}` : "A saying of the Desert Fathers";
   // The rule in plain words ("Fish, wine and oil allowed"), the same as under the day's feast at the top.
   const fastRule = q.data ? (q.data.fasting.exception ? fastBadge(q.data.fasting).label : q.data.fasting.description) : "";
   return (
@@ -94,20 +104,10 @@ export function TodayOverview({ onNavigate, onOpenRoute }: {
           <PrayNowCard />
           <section aria-labelledby="when-hard" className={css.hard}>
             <h2 id="when-hard" className={css.sectionTitle}>When it&rsquo;s hard</h2>
-            <p className={css.note}>One tap to the prayer for the moment.</p>
-            <div className={css.triggers}>
+            <div id="ground" className={css.triggers}>
               <ShieldTriggers />
             </div>
-            {/* Help is in the top bar on every screen, so Today keeps the prayers for the moment and the four steps. */}
-            <div id="ground" className={css.helpRow}>
-              <div className={css.helpText}>
-                <p className={css.helpTitle}>Prayer in a hard moment</p>
-                <p className={css.helpLine}>Four short steps with the Jesus Prayer.</p>
-              </div>
-              <GroundResetButton variant="outline" size="sm" defaultOpen={groundOnLoad}>
-                Start
-              </GroundResetButton>
-            </div>
+            <GroundResetDialog open={groundOpen} onOpenChange={setGroundOpen} />
           </section>
           {/* Before setup, the setup card (whose first screen asks how they pray). After it, the church question alone,
               for anyone who skipped it there. */}
@@ -128,7 +128,7 @@ export function TodayOverview({ onNavigate, onOpenRoute }: {
             ]}
           />
 
-          {settings.westernRite ? (
+          {western ? (
             <div className={css.western}>
               <WesternAdventCard today={today} />
             </div>
@@ -157,15 +157,21 @@ export function TodayOverview({ onNavigate, onOpenRoute }: {
                 </p>
                 {gospel ? <p className={classes("scripture-text", css.gospel)}>{gospel}</p> : null}
               </>
+            ) : null}
+            {calendarFailed ? null : offerLectio ? (
+              <>
+                <Button variant="outline" className={css.sectionButton} onClick={() => onNavigate?.({ section: "read", read: "daily" })}>
+                  Open readings
+                </Button>
+                <Button variant="ghost" className={css.sectionButton} onClick={() => onOpenRoute?.("/pray?tab=lectio")}>
+                  Pray with this Gospel
+                </Button>
+              </>
             ) : (
-              <p className={css.unavailable}>Daily details are unavailable. Open the readings or the trusted calendar source.</p>
+              <Button variant="outline" className={css.sectionButton} onClick={() => onNavigate?.({ section: "read", read: "daily" })}>
+                Read the Gospel slowly
+              </Button>
             )}
-            <Button variant="outline" className={css.sectionButton} onClick={() => onNavigate?.({ section: "read", read: "daily" })}>
-              Open readings
-            </Button>
-            <Button variant="ghost" className={css.sectionButton} onClick={() => onOpenRoute?.("/pray?tab=lectio")}>
-              Pray with this Gospel
-            </Button>
           </section>
 
           <section id="saints-fast" aria-labelledby="saints-fast-title" className={classes(css.section, css.saintsFast)}>
@@ -186,6 +192,9 @@ export function TodayOverview({ onNavigate, onOpenRoute }: {
                     </li>
                   ))}
                 </ul>
+                {isEasternCatholic(tradition) ? (
+                  <p className={css.note}>From the Orthodox calendar (OCA). Your eparchy&rsquo;s calendar may list different saints.</p>
+                ) : null}
                 {(q.data.lives ?? []).length ? (
                   <div className={css.lives}>
                     <p className={css.livesLabel}>Lives of today&rsquo;s saints</p>
@@ -218,27 +227,27 @@ export function TodayOverview({ onNavigate, onOpenRoute }: {
                     <li key={saint}>{saint}</li>
                   ))}
                 </ul>
-                <p className={css.note}>Among today&rsquo;s saints, from the list kept on this device. The full day loads with a signal.</p>
+                <p className={css.note}>Saved on this device. The full list loads with a signal.</p>
               </div>
             ) : (
-              <p className={css.unavailable}>Check today&rsquo;s calendar at the trusted source.</p>
+              <p className={css.unavailable}>Today&rsquo;s saints did not load. They need a signal.</p>
             )}
             <div className={css.sourceActions}>
               <Button variant="outline" size="sm" onClick={() => onOpenRoute?.("/saints")}>All saints</Button>
               <Button asChild variant="ghost" size="sm">
-                <a href={sourceUrl} target="_blank" rel="noopener noreferrer"><span className="sr-only"> (opens in a new tab) </span>Daily source <ExternalLink /></a>
+                <a href={sourceUrl} target="_blank" rel="noopener noreferrer"><span className="sr-only"> (opens in a new tab) </span>Full calendar <ExternalLink /></a>
               </Button>
             </div>
           </section>
 
-          <TodayFold title="A word from the Fathers" hint="A short saying for today. Tap to read.">
+          <TodayFold title="A word from the Fathers" hint={sayingHint}>
             <FathersSayingCard today={today} />
           </TodayFold>
         </section>
       </div>
 
       <section aria-labelledby="your-rule" className={css.rule}>
-        <h2 id="your-rule" className={css.bandTitle}>Your rule</h2>
+        <h2 id="your-rule" className={css.bandTitle}>Rule of prayer</h2>
         <div className={css.ruleGrid}>
           <div className={css.ruleColumn}>
             <TodayLamps />

@@ -206,6 +206,13 @@
   color: hsl(var(--ink));
 }
 
+/* Underlined like the links on About, so the number reads as a link without colour. */
+.careLink {
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
 .todaySummary {
   cursor: pointer;
   list-style: none;

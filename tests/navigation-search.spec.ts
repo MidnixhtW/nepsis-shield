@@ -28,7 +28,7 @@ test("every theme can be chosen, including the new ones", async ({ page }) => {
     await page.goto("/today");
     await page.getByRole("button", { name: "Open menu" }).click();
     await page.getByRole("button", { name: /^Theme: / }).click();
-    await page.getByRole("menuitem", { name: new RegExp(label) }).click();
+    await page.getByRole("menuitemradio", { name: new RegExp(label) }).click();
     const classes = async () => ((await page.locator("html").getAttribute("class")) ?? "").split(" ");
     await expect.poll(classes).toContain(cls);
     if (cls !== "parchment" && cls !== "seasonal-light") await expect.poll(classes).toContain("dark");
@@ -49,7 +49,7 @@ test("Match my phone follows the phone's light or dark setting until a palette i
   // Picking a palette stops following the phone.
   await page.getByRole("button", { name: "Open menu" }).click();
   await page.getByRole("button", { name: /^Theme: Match my phone/ }).click();
-  await page.getByRole("menuitem", { name: /^Night(?! watch)/ }).click();
+  await page.getByRole("menuitemradio", { name: /^Night(?! watch)/ }).click();
   await page.emulateMedia({ colorScheme: "light" });
   await expect.poll(classes).toContain("midnight");
 });

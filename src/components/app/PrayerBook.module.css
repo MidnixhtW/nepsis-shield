@@ -173,10 +173,52 @@
   margin-block: var(--space-4);
 }
 
+/* Favorites to star: a hairline list, the star at the end of each row. */
 .pins {
+  display: grid;
+}
+
+.pins > * + * {
+  border-top: var(--hairline);
+}
+
+.pinRow {
   display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-2);
+  width: 100%;
+  min-height: var(--tap);
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding-block: var(--space-2);
+  text-align: left;
+  font-size: var(--text-sm);
+  line-height: 1.4rem;
+  outline-offset: 2px;
+}
+
+.pinRow[aria-pressed="true"] {
+  font-weight: 600;
+}
+
+@media (hover: hover) {
+  .pinRow:hover {
+    background-color: hsl(var(--hover));
+  }
+}
+
+.pinLabel {
+  min-width: 0;
+}
+
+.pinStar {
+  width: 1rem;
+  height: 1rem;
+  flex-shrink: 0;
+  color: hsl(var(--ink-soft));
+}
+
+.pinRow[aria-pressed="true"] .pinStar {
+  color: hsl(var(--ink));
 }
 
 .outlined {
@@ -187,18 +229,21 @@
   width: 100%;
 }
 
+/* The book's sections are hairline rows, not boxes. */
 .item {
   border: none;
+  border-bottom: var(--hairline);
 }
 
 .itemSpaced {
-  margin-top: var(--space-3);
+  margin-top: 0;
 }
 
 .trigger {
-  border: var(--hairline);
-  border-radius: var(--radius);
-  padding-inline: var(--space-4);
+  border: none;
+  border-radius: 0;
+  background-color: transparent;
+  padding-inline: 0;
   text-align: left;
 }
 

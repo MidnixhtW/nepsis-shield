@@ -25,12 +25,12 @@ import { AudioRing } from "@/components/app/AudioRing";
 import { SilenceStep, isSilence, withSilence } from "@/components/app/SilenceStep";
 import { addIntention } from "@/lib/dailyHabits";
 import { lightLamp } from "@/lib/vigilLamps";
-import { softHaptic } from "@/lib/haptics";
+import { ruleDoneHaptic } from "@/lib/haptics";
 import { setIsonEnabled, useIsonEnabled } from "@/lib/ison";
 import { PrayerFinished } from "@/components/app/PrayerFinished";
 import { spokenText } from "@/lib/narrationText";
 import { LEARN_ID_BY_STEP_TITLE } from "@/content/prayersToLearn";
-import { buildFlow, knownPrayerMode, recommendedTime, savedFlowExtras, type PrayerTime, type PrayerMode, type ReaderPrefs } from "@/content/dailyPrayerSteps";
+import { buildFlow, knownPrayerMode, recommendedTime, type PrayerTime, type PrayerMode, type ReaderPrefs } from "@/content/dailyPrayerSteps";
 import { PrayerLines } from "@/components/app/PrayerLines";
 import { SlidingToggle } from "@/components/app/SlidingToggle";
 import { tileArt } from "@/components/app/SectionLauncher";
@@ -50,8 +50,8 @@ const DEFAULT_READER_PREFS: ReaderPrefs = {
 
 const prayerMeta: Record<PrayerTime, { label: string; hint: string }> = {
   morning: { label: "Morning", hint: "Offer the day to God before the noise begins." },
-  evening: { label: "Evening", hint: "Give thanks, examine the day, and ask forgiveness." },
-  night: { label: "Night", hint: "Commit sleep, body, and soul into God’s hands." },
+  evening: { label: "Evening", hint: "Give thanks for the day and ask forgiveness." },
+  night: { label: "Night", hint: "Commit body and soul into God’s hands." },
 };
 
 // The icon for each hour, the same one its tile shows on Pray, so the session opens on the picture that was tapped.
@@ -124,7 +124,6 @@ function IntentionPicker({
 export function DailyPrayerFlow() {
   const [time, setTime] = useState<PrayerTime>(() => recommendedTime());
   const [mode, setMode] = useState<PrayerMode>("short");
-  const [humility, setHumility] = useState(false);
   const [stepIndex, setStepIndex] = useState(0);
   const [completed, setCompleted] = useState<Record<string, boolean>>({});
   const [readerPrefs, setReaderPrefs] = useState<ReaderPrefs>(DEFAULT_READER_PREFS);
@@ -137,14 +136,19 @@ export function DailyPrayerFlow() {
   const headingRef = useRef<HTMLHeadingElement>(null);
   const sessionTitleRef = useRef<HTMLHeadingElement>(null);
   const focusNextStep = useRef(false);
+  // The control that opened full-screen prayer, so focus can go back to it on closing.
+  const immersiveOpener = useRef<HTMLElement | null>(null);
+  function openImmersive() {
+    immersiveOpener.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    setImmersive(true);
+  }
   const rhythm = useDailyRhythm();
   const { settings } = useSettings();
   // The hour's picture, never the same as the icon Today already shows.
   const artFor = (key: PrayerTime) => artAvoidingToday(HOUR_ART[key], today, settings.calendarMode);
 
   useEffect(() => {
-    const saved = getStoredItem<{ time?: PrayerTime; mode?: PrayerMode; readerPrefs?: ReaderPrefs; humility?: boolean }>(FLOW_PREFS_KEY);
-    setHumility(savedFlowExtras(saved).humility === true);
+    const saved = getStoredItem<{ time?: PrayerTime; mode?: PrayerMode; readerPrefs?: ReaderPrefs }>(FLOW_PREFS_KEY);
     if (saved?.time) setTime(saved.time);
     const savedMode = knownPrayerMode(saved?.mode);
     if (savedMode) setMode(savedMode);
@@ -172,8 +176,8 @@ export function DailyPrayerFlow() {
 
   useEffect(() => {
     if (!hydrated) return;
-    setStoredItem(FLOW_PREFS_KEY, { time, mode, readerPrefs, humility });
-  }, [hydrated, mode, readerPrefs, time, humility]);
+    setStoredItem(FLOW_PREFS_KEY, { time, mode, readerPrefs });
+  }, [hydrated, mode, readerPrefs, time]);
 
   const [names, setNames] = useState(getCommemorations);
   useEffect(() => {
@@ -183,12 +187,12 @@ export function DailyPrayerFlow() {
   }, []);
   // Names from the Names tab are prayed just before the closing prayer.
   const steps = useMemo(() => {
-    const built = buildFlow(time, mode, { humility, day: today, calendar: settings.calendarMode });
+    const built = buildFlow(time, mode, { day: today, calendar: settings.calendarMode });
     const flow = mode === "standard" || mode === "long" ? withSilence(built) : built;
     const remember = commemorationStep(names);
     return remember ? [...flow.slice(0, -1), remember, flow[flow.length - 1]] : flow;
-  }, [time, mode, names, humility, today, settings.calendarMode]);
-  const progressKey = `${format(today, "yyyy-MM-dd")}:${time}:${mode}${humility && time === "morning" ? ":humility" : ""}`;
+  }, [time, mode, names, today, settings.calendarMode]);
+  const progressKey = `${format(today, "yyyy-MM-dd")}:${time}:${mode}`;
   // An intention for this prayer: a name from the prayer list (whose lamp is lit at the end) or a few words.
   const [intention, setIntention] = useState<Intention>(null);
   const [intentionText, setIntentionText] = useState("");
@@ -206,11 +210,13 @@ export function DailyPrayerFlow() {
   const silent = isSilence(current);
   const progress = done ? 100 : Math.round(((stepIndex + 1) / steps.length) * 100);
 
+  // After Back or Next, focus moves to the step's heading so a screen reader announces the new step.
   useEffect(() => {
     if (!focusNextStep.current) return;
-    headingRef.current?.focus();
+    if (immersive) sessionTitleRef.current?.focus();
+    else headingRef.current?.focus();
     focusNextStep.current = false;
-  }, [stepIndex, done, progressKey]);
+  }, [stepIndex, done, progressKey, immersive]);
 
   // Read aloud while the full-screen view is open: the chosen reader's recording of the step, or the device voice.
   const [reader, setReader] = useReader();
@@ -283,8 +289,8 @@ export function DailyPrayerFlow() {
 
   function goNext() {
     focusNextStep.current = true;
-    softHaptic();
     if (stepIndex >= steps.length - 1) {
+      ruleDoneHaptic();
       setCompleted((prev) => ({ ...prev, [progressKey]: true }));
       markPrayerComplete(time, mode);
       // The prayer was offered for someone: light their lamp, or keep the words among the intentions.
@@ -296,7 +302,7 @@ export function DailyPrayerFlow() {
       return;
     }
     // Beginning the prayer opens the distraction-free view.
-    if (stepIndex === 0) setImmersive(true);
+    if (stepIndex === 0 && !immersive) openImmersive();
     setStepIndex((i) => i + 1);
   }
 
@@ -406,13 +412,6 @@ export function DailyPrayerFlow() {
                     onCheckedChange={(checked) => setReaderPrefs((p) => ({ ...p, night: checked }))}
                   />
                 </label>
-                <label className={css.switchRow}>
-                  <span className={css.switchText}>
-                    <span className={css.switchTitle}>Litany of Humility</span>
-                    <span className={css.switchHint}>Add it to morning prayers, before the close.</span>
-                  </span>
-                  <Switch aria-label="Add the Litany of Humility to morning prayers" checked={humility} onCheckedChange={setHumility} />
-                </label>
               </div>
             </AccordionContent>
           </AccordionItem>
@@ -444,7 +443,7 @@ export function DailyPrayerFlow() {
                 <span>Complete</span>
               </span>
             ) : null}
-            <Button type="button" variant="outline" size="sm" onClick={() => setImmersive(true)}>
+            <Button type="button" variant="outline" size="sm" onClick={openImmersive}>
               Full screen
             </Button>
             {LEARN_ID_BY_STEP_TITLE[current.title] ? (
@@ -519,6 +518,14 @@ export function DailyPrayerFlow() {
             onOpenAutoFocus={(event) => {
               event.preventDefault();
               sessionTitleRef.current?.focus();
+            }}
+            // Radix has no trigger to return to, so send focus back to the button that opened it, or to the step heading.
+            onCloseAutoFocus={(event) => {
+              event.preventDefault();
+              const opener = immersiveOpener.current;
+              immersiveOpener.current = null;
+              if (opener?.isConnected) opener.focus();
+              else headingRef.current?.focus();
             }}
             className={classes(css.session, readerPrefs.night && css.sessionNight)}
           >
@@ -633,7 +640,7 @@ export function DailyPrayerFlow() {
                   <span className="sr-only">Back</span>
                 </Button>
                 {canListen ? (
-                  <AudioRing large on={readingAloud} onToggle={() => { softHaptic(); setReadingAloud((on) => !on); }} />
+                  <AudioRing large on={readingAloud} onToggle={() => setReadingAloud((on) => !on)} />
                 ) : (
                   <span aria-hidden />
                 )}

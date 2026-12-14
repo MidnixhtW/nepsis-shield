@@ -45,9 +45,9 @@ export async function checkAndroidUpdate() {
     const { version } = (await response.json()) as { version?: string };
     if (typeof version !== "string" || !newer(version, __APP_VERSION__)) return;
     toast(`Nepsis Shield ${version.replace(/\.0$/, "")} is out.`, {
-      description: "Install the new version to get the latest prayers and fixes.",
+      description: "A new Android version is ready to install.",
       duration: 15000,
-      action: { label: "Get it", onClick: () => window.open(APK_DOWNLOAD_URL, "_blank", "noopener") },
+      action: { label: "Download update", onClick: () => window.open(APK_DOWNLOAD_URL, "_blank", "noopener") },
     });
   } catch {
     // No signal or the site is down; try again tomorrow.

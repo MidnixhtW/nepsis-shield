@@ -56,14 +56,15 @@ export default function About() {
           </p>
           <p>
             Some people keep watch over others for a living: military, police, fire, EMS, dispatch, corrections and chaplains. For them
-            the app adds the Life &amp; Service Guide, the warrior saints and the Canon for the Fallen. Choose a service role in Settings
+            the app adds the Life and service guide, the warrior saints and the Canon for the Fallen. Choose a service role in Settings
             to see that support first.
           </p>
           <p>
             The prayers and calendar follow the Orthodox Church, and every Christian is welcome to pray with it. Byzantine Catholics
             (Melkite, Ruthenian, Ukrainian and others) pray these same prayers, though the calendar and some commemorations may differ,
-            so follow your parish; in Settings you can choose Melkite or Byzantine Catholic. For Western Rite Orthodox parishes the app
-            includes the Rosary and the Angelus, which Catholics can pray too.
+            so follow your parish; in Settings you can choose your Church. For Western Rite Orthodox parishes the app
+            includes the Rosary and the Angelus, which Catholics can pray too. Melkite and Byzantine Catholic users can turn on Western
+            devotions in Settings, under Calendar.
           </p>
         </Section>
 

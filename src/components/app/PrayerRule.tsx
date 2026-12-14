@@ -22,6 +22,8 @@ import {
 } from "@/lib/deviceStorage";
 import { addCustomRuleStep, removeCustomRuleStep, useDailyRhythm } from "@/lib/dailyHabits";
 import { createSimpleIcs, downloadTextFile } from "@/lib/ics";
+import { currentSeason } from "@/lib/fastingSeasons";
+import { useSettings } from "@/hooks/useSettings";
 import { classes } from "@/lib/classes";
 import css from "./PrayerRule.module.css";
 
@@ -37,7 +39,7 @@ type RulePrefs = {
 type RuleProgress = Record<string, boolean>;
 
 const DEFAULT_PREFS: RulePrefs = {
-  mode: "standard",
+  mode: "short",
   includeMeals: true,
   includeCreed: true,
   includePsalm50: true,
@@ -61,6 +63,13 @@ const CLEANUP_OLDER_THAN_MS = 1000 * 60 * 60 * 24 * 30; // 30 days
 export function PrayerRule() {
   const dayKey = useMemo(() => format(new Date(), "yyyy-MM-dd"), []);
   const rhythm = useDailyRhythm();
+  const { settings } = useSettings();
+  // The Prayer of St. Ephraim with bows belongs to Great Lent weekdays only.
+  const lentenWeekday = useMemo(() => {
+    const today = new Date();
+    const weekday = today.getDay();
+    return currentSeason(today, settings.calendarMode)?.season.id === "great-lent" && weekday >= 1 && weekday <= 5;
+  }, [settings.calendarMode]);
 
   const [prefs, setPrefs] = useState<RulePrefs>(DEFAULT_PREFS);
   const [progress, setProgress] = useState<RuleProgress>({});
@@ -115,7 +124,7 @@ export function PrayerRule() {
       modeExtras.push({ id: "night", label: "Before sleep: Theotokos and guardian angel" });
     }
     if (prefs.mode === "long") {
-      modeExtras.push({ id: "ephraim", label: "Prayer of St. Ephraim with bows" });
+      if (lentenWeekday) modeExtras.push({ id: "ephraim", label: "Prayer of St. Ephraim with bows" });
       modeExtras.push({ id: "silence", label: "Five minutes of stillness before God" });
     }
 
@@ -134,7 +143,7 @@ export function PrayerRule() {
     }));
 
     return [base[0], ...extras, ...custom, ...base.slice(1), ...modeExtras];
-  }, [prefs, rhythm.customRuleSteps]);
+  }, [prefs, rhythm.customRuleSteps, lentenWeekday]);
 
   function addCustomStep() {
     if (!addCustomRuleStep(customStepText)) return;
@@ -147,7 +156,7 @@ export function PrayerRule() {
         <div>
           <h2 className={css.title}>My prayer rule</h2>
           <p className={css.intro}>
-            Enough for each day: prayer, Scripture, repentance, work, intercession and mercy.
+            Begin with a rule you can keep on your worst day. Add to it only with your priest's blessing.
           </p>
         </div>
       </div>
@@ -157,9 +166,6 @@ export function PrayerRule() {
       <div className={css.body}>
         <div className={css.modeBox}>
           <p className={css.modeLabel}>Rule mode</p>
-          <p className={css.intro}>
-            Standard suits most people. Keep it with humility, and ask your priest before increasing it.
-          </p>
           <ToggleGroup
             type="single"
             value={prefs.mode}
@@ -226,7 +232,7 @@ export function PrayerRule() {
                       onKeyDown={(event) => {
                         if (event.key === "Enter") addCustomStep();
                       }}
-                      placeholder="Add a prayer, psalm, or intention"
+                      placeholder="Add a prayer or intention"
                       className={css.addInput}
                     />
                     <Button type="button" onClick={addCustomStep}>
@@ -389,9 +395,6 @@ export function PrayerRule() {
           </AccordionItem>
         </Accordion>
 
-        <p className={css.muted}>
-          Ask your priest or spiritual father before taking on a larger rule.
-        </p>
       </div>
     </Card>
   );

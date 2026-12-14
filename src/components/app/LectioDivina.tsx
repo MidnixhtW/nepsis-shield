@@ -5,6 +5,7 @@ import { Progress } from "@/components/ui/progress";
 import { useDailyCalendar } from "@/hooks/useDailyCalendar";
 import { readingText } from "@/lib/orthocal";
 import { softHaptic } from "@/lib/haptics";
+import { useSettings } from "@/hooks/useSettings";
 import css from "./LectioDivina.module.css";
 
 // When no Gospel is saved for today (first use with no signal), pray with Christ's invitation instead.
@@ -22,9 +23,11 @@ const STEPS = [
 
 const REST_SECONDS = 120;
 
-// Lectio Divina, the slow, prayerful reading of Scripture kept by St. Benedict and the monks of the undivided Church,
-// on today's Gospel. Four steps, one screen each; the passage stays in view the whole way.
+// Lectio Divina, the slow, prayerful reading of Scripture, on today's Gospel. Its four steps were set down by Guigo II,
+// a twelfth century Carthusian. One screen each; the passage stays in view the whole way. The Latin step names show
+// only for those who pray the Western Rite.
 export function LectioDivina() {
+  const { settings } = useSettings();
   const { query } = useDailyCalendar();
   const gospel = query.data?.readings.gospel;
   const text = readingText(gospel, Infinity) || FALLBACK.text;
@@ -53,7 +56,6 @@ export function LectioDivina() {
 
   function go(next: number) {
     moved.current = true;
-    softHaptic();
     setResting(false);
     setLeft(REST_SECONDS);
     setStep(next);
@@ -68,7 +70,7 @@ export function LectioDivina() {
       <Card className={css.card}>
         <p className={css.noteText}>
           <span className={css.noteName}>Lectio Divina</span> is the slow, prayerful reading of
-          Scripture kept by St. Benedict and the monks of the West since before East and West divided. Here it uses
+          Scripture. Its four steps were set down by Guigo II, a twelfth century Carthusian. Here it uses
           today&rsquo;s Gospel. About ten minutes.
         </p>
       </Card>
@@ -80,7 +82,7 @@ export function LectioDivina() {
           <div className={css.done}>
             <h2 ref={headingRef} tabIndex={-1} className={css.stepTitle}>Carry the word with you</h2>
             <p className={`scripture-text ${css.doneText}`}>
-              Take the word or phrase into the day. Return to it when you wait, drive, or stand watch.
+              Take the word or phrase into the day. Return to it while you wait or stand watch.
             </p>
             <Button type="button" variant="outline" className={css.again} onClick={() => go(0)}>
               Begin again
@@ -90,7 +92,12 @@ export function LectioDivina() {
           <div className={css.stepBody}>
             <h2 ref={headingRef} tabIndex={-1} className={css.stepTitle}>{current.name}</h2>
             <p className={css.stepMeta}>
-              Step {step + 1} of {STEPS.length}, <span lang="la">{current.latin}</span>
+              Step {step + 1} of {STEPS.length}
+              {settings.westernRite ? (
+                <>
+                  , <span lang="la">{current.latin}</span>
+                </>
+              ) : null}
             </p>
             <p className={css.stepLine}>{current.line}</p>
 

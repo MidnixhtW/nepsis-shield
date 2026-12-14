@@ -34,7 +34,7 @@ export function PatronOpening() {
       <p className={classes("scripture-text", css.invite)}>
         Glory to God for all things.{" "}
         <Link to="/settings" className={css.inviteLink}>
-          Choose your patron saint
+          Choose a patron saint
         </Link>
       </p>
     );

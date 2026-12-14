@@ -1,4 +1,4 @@
-const CACHE_NAME = "nepsis-shield-pwa-v24";
+const CACHE_NAME = "nepsis-shield-pwa-v26";
 const NAVIGATION_TIMEOUT_MS = 4000;
 const APP_SHELL = [
   "/",
@@ -25,10 +25,29 @@ const APP_SHELL = [
   "/offline.html"
 ];
 
-self.addEventListener("install", (event) => {
+// The rest of the build (about 2 MB once), so screens never opened still open with no signal. A file that fails to
+// download is skipped: the fetch handler keeps it the first time it is used with a signal.
+async function precacheBuild(cache) {
+  try {
+    const response = await fetch("/asset-list.json", { cache: "no-cache" });
+    if (!response.ok) return;
+    const urls = await response.json();
+    if (!Array.isArray(urls)) return;
+    await Promise.all(
+      urls
+        .filter((url) => typeof url === "string" && new URL(url, self.location.origin).origin === self.location.origin)
+        .map((url) => cache.add(url).catch(() => {})),
+    );
+  } catch {
+    // No list (development, or no signal): the shell above is enough to open the app.
+  }
+}
 
+self.addEventListener("install", (event) => {
   event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => cache.addAll(APP_SHELL)).then(() => self.skipWaiting()),
+    caches.open(CACHE_NAME)
+      .then((cache) => cache.addAll(APP_SHELL).then(() => precacheBuild(cache)))
+      .then(() => self.skipWaiting()),
   );
 });
 

@@ -49,6 +49,7 @@ function HeroStatement() {
       <p className={css.heroLead}>
         Morning, evening and night prayers, the day&rsquo;s readings and saints, and the fasts of the Church year.
       </p>
+      <p className={css.heroLead}>Byzantine Catholics (Melkite, Ruthenian, Ukrainian) pray these same prayers and are welcome.</p>
     </div>
   );
 }
@@ -71,6 +72,7 @@ function TodayHeroLive() {
         fasting={query.data?.fasting}
       />
       {readings ? <p className={classes("scripture-text", css.readings)}>Today&rsquo;s readings: {readings}.</p> : null}
+      <p className={css.heroLead}>Byzantine Catholics (Melkite, Ruthenian, Ukrainian) pray these same prayers and are welcome.</p>
     </section>
   );
 }

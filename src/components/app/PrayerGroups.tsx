@@ -52,7 +52,7 @@ function useSavedGroups() {
 }
 
 function errorText(error: unknown) {
-  return error instanceof GroupServiceError ? error.message : "The prayer groups server did not answer. Check your signal and send it again.";
+  return error instanceof GroupServiceError ? error.message : "Prayer groups need a signal, and the server did not answer. Everything else still works offline.";
 }
 
 // Opens the share sheet, or copies the invite where there is none. True when it was copied.
@@ -177,7 +177,7 @@ function CreateGroup({ onCreated }: { onCreated: (group: SavedGroup) => void }) 
           <Input id="group-name" value={name} maxLength={60} required placeholder="Our family" onChange={(event) => setName(event.target.value)} />
         </div>
         <div className={css.field}>
-          <Label htmlFor="group-member-name">Your first name</Label>
+          <Label htmlFor="group-member-name">First name</Label>
           <Input id="group-member-name" value={memberName} maxLength={40} required autoComplete="given-name" onChange={(event) => setMemberName(event.target.value)} />
         </div>
         <ConsentCheck id="group-create-consent" checked={agreed} onChange={setAgreed} />
@@ -216,7 +216,7 @@ function JoinGroup({ id, onJoined, onCancel }: { id: string; onJoined: (id: stri
       </div>
       <form className={css.joinForm} onSubmit={(event) => void submit(event)}>
         <div className={css.field}>
-          <Label htmlFor="join-member-name">Your first name</Label>
+          <Label htmlFor="join-member-name">First name</Label>
           <Input id="join-member-name" value={memberName} maxLength={40} required autoComplete="given-name" onChange={(event) => setMemberName(event.target.value)} />
         </div>
         <ConsentCheck id="group-join-consent" checked={agreed} onChange={setAgreed} />
@@ -347,7 +347,7 @@ function GroupDetail({ group, onBack }: { group: SavedGroup; onBack: () => void 
               ))}
             </ul>
           ) : (
-            <p className={css.empty}>No requests yet. Share the first one.</p>
+            <p className={css.empty}>When someone asks for prayer, it shows here.</p>
           )}
         </Card>
       ) : null}

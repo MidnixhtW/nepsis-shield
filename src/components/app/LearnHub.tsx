@@ -20,7 +20,6 @@ import { DutyModeCard } from "@/components/app/DutyModeCard";
 import { ForThoseWhoServe } from "@/components/app/ForThoseWhoServe";
 import { BecomingOrthodox } from "@/components/app/BecomingOrthodox";
 import { SaintStoriesFeed } from "@/components/app/SaintStoriesFeed";
-import { isPhilokaliaUnlocked } from "@/lib/philokaliaUnlock";
 import { useRecentPlaces } from "@/lib/recentPlaces";
 import { useResponderMode } from "@/lib/responderMode";
 import { t } from "@/i18n";
@@ -28,18 +27,18 @@ import css from "./LearnHub.module.css";
 
 export type LearnTab = "welcome" | "path" | "challenges" | "creed" | "byheart" | "guide" | "qa" | "liturgy" | "audio" | "library" | "hymns" | "parish" | "serve" | "stories" | "mass";
 
-// welcome, path and challenges are the three parts of "Your next step"; guide and serve are old names for one page.
+// welcome, path and challenges are the parts of "Next step"; guide and serve are old names for one page.
 // Eastern Catholics see the Orthodox road under More, for reference, rather than as their next step.
 const BECOMING_ORTHODOX = { to: "/learn?tab=welcome", art: "theophany", label: "Becoming Orthodox", hint: "From a first visit to baptism" };
 const ORTHODOX_FOR_REFERENCE = { to: "/learn?tab=welcome", art: "theophany", label: "How people become Orthodox", hint: "The Orthodox road, for reference" };
 
-function buildLauncher(serving: boolean, philokalia: boolean, tradition: Tradition = "orthodox"): LauncherGroup[] {
+function buildLauncher(serving: boolean, tradition: Tradition = "orthodox"): LauncherGroup[] {
   const easternCatholic = isEasternCatholic(tradition);
   return [
     {
       title: "Start",
       tiles: [
-        { to: "/learn?tab=path", label: "Your next step", hint: "A path for you, and short guided paths" },
+        { to: "/learn?tab=path", label: "Next step", hint: "A path for you, and short guided paths" },
         ...(easternCatholic
           ? [{ to: "/learn?tab=liturgy", label: "Byzantine prayer life", hint: "The Divine Liturgy, step by step" }]
           : [{ ...BECOMING_ORTHODOX, art: undefined }]),
@@ -52,20 +51,20 @@ function buildLauncher(serving: boolean, philokalia: boolean, tradition: Traditi
       title: "Saints",
       tiles: [
         { to: "/learn?tab=stories", art: "george", label: "Saint stories", hint: "One-minute stories to swipe and hear" },
-        { to: "/saints", art: "nicholas", label: "Lives and name days", hint: "Lives, patrons and name days" },
+        { to: "/saints", art: "nicholas", label: "Lives and name days", hint: "The saints of each day, and name days" },
         serving
           ? { to: "/learn?tab=serve", art: "michael", label: "On duty", hint: "Prayer before, during and after a shift" }
-          : { to: "/learn?tab=serve", art: "michael", label: "Faith at work", hint: "Prayer for work, stress and daily life" },
+          : { to: "/learn?tab=serve", art: "michael", label: "Faith at work", hint: "Prayer for the working day" },
       ],
     },
     {
       title: "Faith and worship",
       tiles: [
         { to: "/learn?tab=byheart", label: "Learn by heart", hint: "The Creed, Our Father, Psalm 90 and more" },
-        { to: "/learn?tab=qa", label: "Questions and answers", hint: "Icons, fasting, saints and more" },
+        { to: "/learn?tab=qa", label: "Questions and answers", hint: "Short answers on the faith" },
         { to: "/learn?tab=liturgy", label: "Divine Liturgy", hint: "Follow the service step by step" },
         { to: "/learn?tab=hymns", label: "Hymns of the day", hint: "Troparia and kontakia" },
-        ...(philokalia ? [{ to: "/philokalia", label: "Philokalia guide", hint: "The Fathers on watchfulness" }] : []),
+        { to: "/philokalia", label: "Philokalia guide", hint: "The Fathers on watchfulness" },
       ],
     },
     {
@@ -81,20 +80,20 @@ function buildLauncher(serving: boolean, philokalia: boolean, tradition: Traditi
 }
 
 const NEXT_STEP_VIEWS: Array<{ tab: LearnTab; label: string }> = [
-  { tab: "path", label: "Your path" },
+  { tab: "path", label: "Suggested path" },
   { tab: "welcome", label: "Becoming Orthodox" },
   { tab: "challenges", label: "Guided paths" },
 ];
 
 function NextStep({ tab }: { tab: LearnTab }) {
   const { settings } = useSettings();
-  const easternCatholic = settings.jurisdiction === "melkite" || settings.jurisdiction === "ruthenian";
+  const easternCatholic = isEasternCatholic(getTradition(settings));
   const views = NEXT_STEP_VIEWS.filter((view) => !(easternCatholic && view.tab === "welcome" && tab !== "welcome")).map((view) =>
     easternCatholic && view.tab === "welcome" ? { ...view, label: "How people become Orthodox" } : view,
   );
   return (
     <div className={css.stack}>
-      <nav aria-label="Your next step" className={css.steps}>
+      <nav aria-label="Next step" className={css.steps}>
         {views.map((view) => (
           <Link
             key={view.tab}
@@ -163,10 +162,9 @@ function ByHeart() {
 export function LearnHub({ tab }: { tab: LearnTab | null }) {
   const [role] = useResponderMode();
   const serving = role !== "civilian";
-  const philokalia = isPhilokaliaUnlocked();
   const recent = useRecentPlaces();
   const { settings } = useSettings();
-  const groups = buildLauncher(serving, philokalia, getTradition(settings));
+  const groups = buildLauncher(serving, getTradition(settings));
   const lead = continueTile(groups, recent);
 
   if (!tab) {
@@ -180,9 +178,9 @@ export function LearnHub({ tab }: { tab: LearnTab | null }) {
 
   const workTitle = serving ? "On duty" : "Faith at work";
   const titles: Record<LearnTab, string> = {
-    welcome: "Your next step",
-    path: "Your next step",
-    challenges: "Your next step",
+    welcome: "Next step",
+    path: "Next step",
+    challenges: "Next step",
     creed: "Learn by heart",
     byheart: "Learn by heart",
     qa: "Questions and answers",

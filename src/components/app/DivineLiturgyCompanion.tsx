@@ -5,6 +5,8 @@ import { classes } from "@/lib/classes";
 import css from "./DivineLiturgyCompanion.module.css";
 import { useAudio } from "@/components/app/AudioProvider";
 import { getSanctuaryTrack } from "@/lib/audioTracks";
+import { useSettings } from "@/hooks/useSettings";
+import { getTradition, isEasternCatholic } from "@/lib/tradition";
 
 const liturgyFlow = [
   {
@@ -62,9 +64,18 @@ const liturgyFlow = [
 const beginnerCues = [
   "Stand when most of the parish stands; sit when the parish sits.",
   "Cross yourself at mentions of the Trinity, petitions for mercy, and according to local custom.",
-  "Do not worry about doing everything perfectly. Reverence and attention matter most.",
+  "Reverence and attention matter more than getting every gesture right.",
   "Ask a priest or trusted parishioner about Communion, confession, and parish-specific customs.",
 ];
+
+// Shown to Melkite, Byzantine and Ukrainian Catholics only. A cue about what they will hear, not a liturgical text.
+const EASTERN_CATHOLIC_CUE =
+  "In Melkite and Byzantine Catholic parishes the priest commemorates the Pope of Rome, your Patriarch or Metropolitan, and your bishop.";
+
+const CANTOR_INSTITUTE = {
+  label: "Metropolitan Cantor Institute: texts and music",
+  href: "https://mci.archpitt.org/",
+};
 
 const sourceLinks = [
   {
@@ -83,6 +94,10 @@ const sourceLinks = [
 
 export function DivineLiturgyCompanion() {
   const { playTrack } = useAudio();
+  const { settings } = useSettings();
+  const easternCatholic = isEasternCatholic(getTradition(settings));
+  const cues = easternCatholic ? [...beginnerCues, EASTERN_CATHOLIC_CUE] : beginnerCues;
+  const sources = easternCatholic ? [CANTOR_INSTITUTE, ...sourceLinks] : sourceLinks;
 
   return (
     <div className={css.root}>
@@ -93,8 +108,8 @@ export function DivineLiturgyCompanion() {
         </p>
         <div className={css.actions}>
           <Button asChild className="btn-wrap">
-            <a href="https://www.oca.org/orthodoxy/the-orthodox-faith/worship/the-divine-liturgy" target="_blank" rel="noopener noreferrer">
-              Read the OCA guide <ExternalLink aria-hidden />
+            <a href={easternCatholic ? CANTOR_INSTITUTE.href : "https://www.oca.org/orthodoxy/the-orthodox-faith/worship/the-divine-liturgy"} target="_blank" rel="noopener noreferrer">
+              {easternCatholic ? "Read the Cantor Institute guide" : "Read the OCA guide"} <ExternalLink aria-hidden />
               <span className="sr-only"> (opens in a new tab)</span>
             </a>
           </Button>
@@ -128,7 +143,7 @@ export function DivineLiturgyCompanion() {
           <Card className={css.card}>
             <h3 className={css.cardTitle}>If you are new</h3>
             <ul className={css.cues}>
-              {beginnerCues.map((cue) => (
+              {cues.map((cue) => (
                 <li key={cue}>{cue}</li>
               ))}
             </ul>
@@ -144,7 +159,7 @@ export function DivineLiturgyCompanion() {
           <Card className={css.card}>
             <h3 className={css.cardTitle}>Service texts and guides</h3>
             <ul className={css.sources}>
-              {sourceLinks.map((link) => (
+              {sources.map((link) => (
                 <li key={link.href}>
                   <a
                     href={link.href}

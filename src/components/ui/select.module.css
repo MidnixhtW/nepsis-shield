@@ -111,6 +111,12 @@
   color: hsl(var(--ink));
 }
 
+/* The faint hover tint alone is too weak to see which item has keyboard focus. */
+.item:focus-visible {
+  outline: 2px solid hsl(var(--focus));
+  outline-offset: -2px;
+}
+
 .item[data-disabled] {
   pointer-events: none;
   opacity: 0.5;

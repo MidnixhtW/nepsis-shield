@@ -39,7 +39,8 @@ export async function fetchBollsBooks(slug: string): Promise<BollsBook[]> {
       slug,
       fetchJsonCached<BollsBook[]>(
         `https://bolls.life/get-books/${encodeURIComponent(slug)}/`,
-        undefined,
+        // A request held by one bar of signal gives up instead of spinning forever.
+        { signal: AbortSignal.timeout(8000) },
         {
           key: `cache:bolls:books:${slug}`,
           ttlMs: 1000 * 60 * 60 * 24 * 30, // 30d (stable)
@@ -87,7 +88,7 @@ export async function fetchBollsChapter(
   const url = `https://bolls.life/get-text/${encodeURIComponent(slug)}/${bookid}/${chapter}/`;
   const raw = await fetchJsonCached<BollsVerse[]>(
     url,
-    undefined,
+    { signal: AbortSignal.timeout(8000) },
     {
       key: `cache:bolls:text:${slug}:${bookid}:${chapter}`,
       ttlMs: 1000 * 60 * 60 * 24 * 3, // 3d

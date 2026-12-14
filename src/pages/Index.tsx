@@ -40,7 +40,7 @@ function preloadTabs() {
 // Shaped like the screen it stands in for, so the page never looks empty while a tab loads.
 function SectionPlaceholder() {
   return (
-    <div role="status" aria-label="Loading" className={css.placeholder}>
+    <div role="status" aria-label="Loading Nepsis Shield" className={css.placeholder}>
       <Skeleton className={css.placeholderLead} />
       <Skeleton className={css.placeholderMiddle} />
       <Skeleton className={css.placeholderFoot} />

@@ -86,7 +86,7 @@ export function PrayerRopeLoop({
     <button
       type="button"
       onClick={onTap}
-      aria-label={`Prayer rope. Count a prayer. ${count} of ${goal} today.`}
+      aria-label={goal > 0 ? `Prayer rope. Count a prayer. ${count} of ${goal} today.` : `Prayer rope. Count a prayer. ${count} today.`}
       className={classes(
         css.rope,
         className,

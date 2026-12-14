@@ -232,8 +232,9 @@ const BRIDEGROOM = {
 };
 const THEOTOKOS = { text: "Most Holy Theotokos, save us.", source: "Traditional prayer to the Mother of God" };
 const ISAIAH = {
-  text: "For unto us a child is born, unto us a son is given: and the government shall be upon his shoulder: and his name shall be called Wonderful, Counsellor, The mighty God, The everlasting Father, The Prince of Peace.",
-  source: "Isaiah 9:6",
+  // Brenton's Septuagint, word for word from the ebible.org eng-Brenton text (numbered 9:5 there, 9:6 in English Bibles).
+  text: "For a child is born to us, and a son is given to us, whose government is upon his shoulder: and his name is called the Messenger of great counsel: for I will bring peace upon the princes, and health to him.",
+  source: "Isaiah 9:6 (LXX, Brenton)",
 };
 const APOSTLES = { text: "Holy Apostles, pray to God for us.", source: "Traditional prayer to the Apostles" };
 const JESUS_PRAYER = { text: "Lord Jesus Christ, Son of God, have mercy on me, a sinner.", source: "The Jesus Prayer" };
@@ -504,7 +505,7 @@ function paschalDay(index: number): JourneyDay {
   if (special[index]) return { ...special[index], prayer: special[index].prayer ?? PASCHAL_TROPARION };
   if (index <= 6) {
     return {
-      title: `Bright Week, day ${index + 1}`,
+      title: `Bright ${["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"][index - 1]}`,
       theme: "The whole week is one bright day of Pascha. The royal doors stay open, and there is no fasting.",
       practice: "In place of your usual morning and evening prayers, pray the Paschal Hours, or the Paschal troparion three times.",
       prayer: PASCHAL_TROPARION,

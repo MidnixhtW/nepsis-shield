@@ -15,7 +15,7 @@ export function BackupReminderCard() {
       <div className={css.body}>
         <p className={css.title}>Back up your prayer data</p>
         <p className={css.text}>
-          Your rule, journal and counts are saved only on this phone. An encrypted backup lets you restore them on a new phone or after clearing the browser.
+          Your notes and counts are saved only on this device. An encrypted backup restores them on a new device or after the browser is cleared.
         </p>
       </div>
       <div className={css.actions}>

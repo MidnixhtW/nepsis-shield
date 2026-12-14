@@ -6,16 +6,16 @@ const JESUS_PRAYER = ["Lord", "Jesus", "Christ,", "Son", "of", "God,", "have", "
 
 test("a prayer is learned in four steps: read, fade, first letters, tap in order", async ({ page }) => {
   await page.goto("/learn?tab=byheart", { waitUntil: "domcontentloaded" });
-  await expect(page.getByRole("heading", { name: "Learn by heart." })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Learn by heart", exact: true, level: 2 })).toBeVisible();
   await page.getByRole("link", { name: /^The Jesus Prayer/ }).click();
   await expect(page).toHaveURL(/prayer=jesus-prayer/);
 
   await page.getByRole("button", { name: "I've read it" }).click();
   // Fade: peeking hides "I said it" until the text is hidden again.
   await expect(page.getByText("Say the whole section aloud, filling in the missing words.")).toBeVisible();
-  await page.getByRole("button", { name: "Show me" }).click();
+  await page.getByRole("button", { name: "Show the words" }).click();
   await expect(page.getByRole("button", { name: "I said it" })).toBeDisabled();
-  await page.getByRole("button", { name: "Hide it again" }).click();
+  await page.getByRole("button", { name: "Hide the words" }).click();
   await page.getByRole("button", { name: "I said it" }).click();
   // First letters.
   await expect(page.getByText("L J C, S o G, h m o m, a s.")).toBeVisible();
@@ -77,7 +77,7 @@ test("a learned section due for review shows on Today and is reviewed by tapping
   for (const word of JESUS_PRAYER) await words.getByRole("button", { name: word, exact: true }).click();
   await expect(page.getByText("Remembered. It comes back later next time.")).toBeVisible();
   await page.getByRole("button", { name: "Finish" }).click();
-  await expect(page.getByRole("heading", { name: "Review done." })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Review done" })).toBeVisible();
 
   const stored = await page.evaluate((key) => JSON.parse(localStorage.getItem(key) ?? "null")?.v, LEARN_KEY);
   expect(stored["jesus-prayer"]["0"].step).toBe(1);

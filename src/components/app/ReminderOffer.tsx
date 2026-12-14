@@ -47,7 +47,7 @@ export function ReminderOffer() {
     }
     toast.error(
       "reason" in result && result.reason === "permission-denied"
-        ? "Notifications are turned off for Nepsis Shield. Allow them in your phone's settings."
+        ? "Notifications are off for Nepsis Shield. Turn them on in the phone's settings."
         : "Couldn't set the reminder.",
     );
   }

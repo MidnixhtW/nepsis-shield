@@ -100,7 +100,6 @@ export function DailyReflection() {
       setNote(legacyPlaintextNote);
       setLegacyPlaintextNote(null);
       setLocked(false);
-      toast.success("Older note encrypted.");
     } catch {
       toast.error("Couldn't encrypt the older note.");
     }
@@ -131,7 +130,7 @@ export function DailyReflection() {
       setNote(raw);
       setLocked(false);
     } catch {
-      toast.error("Couldn't unlock. Check your passphrase.");
+      toast.error("That passphrase does not open these notes.");
     }
   }
 
@@ -152,7 +151,7 @@ export function DailyReflection() {
           { ttlMs: NOTE_TTL_MS },
         );
       } catch {
-        toast.error("Couldn't save securely.");
+        toast.error("Couldn't encrypt and save. The text is still here, unsaved.");
       }
     })();
   }, [note, dayKey, saveEnabled, passphrase, locked]);
@@ -179,10 +178,10 @@ export function DailyReflection() {
     <Card className={css.card}>
       <div className={css.top}>
         <div>
-          <h2 className={css.title}>Reflection</h2>
+          <h2 className={css.title}>Journal</h2>
           <p className={classes(css.muted, css.intro)}>
             One question for the day and a few honest sentences. Journal date: {dayKey}.
-            {dayKey !== format(today, "yyyy-MM-dd") ? " Your open note stays on this date; reopen Reflection to start today’s note." : ""}
+            {dayKey !== format(today, "yyyy-MM-dd") ? " Your open note stays on this date; reopen Journal to start today’s note." : ""}
           </p>
         </div>
         <p className={classes(css.status, saveStatusClass)}>{saveStatus}</p>
@@ -192,7 +191,7 @@ export function DailyReflection() {
       <DailyContentStatus date={today} data={q.data} failed={q.isError} refreshing={q.isFetching} onRetry={retry} />
 
       {q.isLoading ? (
-        <p className={css.muted}>Loading today…</p>
+        <p className={css.muted}>Loading today&rsquo;s prompt…</p>
       ) : q.data ? (
         <div className={css.body}>
           <p className={css.prompt}>{prompt}</p>
@@ -210,7 +209,7 @@ export function DailyReflection() {
                     <p className={css.label}>Save on this device (encrypted)</p>
                     <p className={css.muted}>Off unless you turn it on.</p>
                   </div>
-                  <Switch aria-label="Save reflection encrypted on this device" checked={saveEnabled} onCheckedChange={setSaveEnabled} />
+                  <Switch aria-label="Save journal encrypted on this device" checked={saveEnabled} onCheckedChange={setSaveEnabled} />
                 </div>
 
                 {saveEnabled ? (
@@ -225,7 +224,7 @@ export function DailyReflection() {
                       <div className={css.passphraseField}>
                         <Input
                           type="password"
-                          aria-label="Reflection encryption passphrase"
+                          aria-label="Journal encryption passphrase"
                           value={passphrase}
                           onChange={(e) => setPassphrase(e.target.value)}
                           placeholder="Enter a strong passphrase"
@@ -238,7 +237,7 @@ export function DailyReflection() {
                     </div>
                     <PassphraseMeter passphrase={passphrase} className={css.meter} />
                     <p className={classes(css.muted, css.spaced)}>
-                      Use at least 12 characters. A short or common passphrase can be guessed by anyone who gets this phone&rsquo;s storage or a backup.
+                      Use at least 12 characters. A short or common passphrase can be guessed by anyone who gets this device&rsquo;s storage or a backup.
                     </p>
                   </div>
                 ) : null}
@@ -252,7 +251,7 @@ export function DailyReflection() {
                       setNote("");
                       setLegacyPlaintextNote(null);
                       setLocked(false);
-                      toast.success("Saved reflections deleted.");
+                      toast.success("Journal notes deleted.");
                     }}
                   >
                     Delete saved notes
@@ -266,10 +265,10 @@ export function DailyReflection() {
           <div>
             <p className={css.label}>Journal</p>
             <Textarea
-              aria-label={`Reflection journal for ${dayKey}`}
+              aria-label={`Journal for ${dayKey}`}
               value={note}
               onChange={(e) => setNote(e.target.value)}
-              placeholder="Two or three honest sentences is enough."
+              placeholder="Two or three sentences"
               className={css.journal}
               disabled={saveEnabled && locked}
             />
@@ -294,7 +293,7 @@ export function DailyReflection() {
                 if (saveEnabled) setLocked(false);
               }}
             >
-              Start writing
+              Add today&rsquo;s prompt
             </Button>
             <Button asChild variant="outline">
               <a href={q.data.sources.ocaDailyUrl} target="_blank" rel="noopener noreferrer">

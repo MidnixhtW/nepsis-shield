@@ -16,7 +16,7 @@
   margin-top: var(--space-1);
   font-size: var(--text-sm);
   line-height: var(--leading-body);
-  color: hsl(var(--ink) / 0.8);
+  color: hsl(var(--ink-soft));
 }
 
 .actions {

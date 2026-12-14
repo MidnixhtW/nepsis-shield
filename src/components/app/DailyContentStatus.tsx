@@ -12,7 +12,7 @@ export function DailyContentStatus({ date, data, failed, refreshing, onRetry }: 
   onRetry: () => Promise<unknown>;
 }) {
   // A saved copy is the normal case, so it gets one quiet line, not a warning: the readings are all there. Only a
-  // failed day with nothing saved gets the full notice.
+  // failed day with nothing saved gets the notice: one message, a reload and the source, nothing else.
   const offline = typeof navigator !== "undefined" && navigator.onLine === false;
   if (data?.cache && (data.cache.stale || offline)) {
     return (
@@ -37,11 +37,11 @@ export function DailyContentStatus({ date, data, failed, refreshing, onRetry }: 
       <p role="status" className={css.message}>
         {data?.cache
           ? `The daily calendar could not be refreshed. Showing the copy for ${format(data.date, "MMMM d, yyyy")} (${data.calendarMode === "julian" ? "Old" : "New"} Calendar), saved ${format(new Date(data.cache.savedAt), "MMM d, h:mm a")}.`
-          : `The daily calendar for ${format(date, "MMMM d, yyyy")} could not be loaded. Check your connection, or use your parish calendar.`}
+          : `Couldn't load the calendar for ${format(date, "MMMM d, yyyy")}. Prayers and saved days still open with no signal.`}
       </p>
       <div className={css.actions}>
         <Button type="button" size="sm" variant="outline" disabled={refreshing} onClick={() => void onRetry()}>
-          {refreshing ? "Trying again…" : "Try again"}
+          {refreshing ? "Reloading…" : "Reload calendar"}
         </Button>
         <Button asChild size="sm" variant="ghost">
           <a href={buildOcaDailyUrl(date)} target="_blank" rel="noopener noreferrer">

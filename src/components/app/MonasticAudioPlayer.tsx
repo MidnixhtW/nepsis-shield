@@ -73,10 +73,10 @@ export function MonasticAudioPlayer() {
   const failed = status === "error";
   const statusLine = failed
     ? live
-      ? "The station could not be reached. Check your signal and try again."
-      : "This recording could not play. Check your signal and try again."
+      ? "The station did not connect. Live radio needs a signal."
+      : "This recording did not load. It needs a signal."
     : connecting
-      ? live ? "Connecting to the station…" : "Loading…"
+      ? live ? "Connecting to the station…" : "Loading recording…"
       : null;
 
   function togglePlay() {
@@ -185,7 +185,7 @@ export function MonasticAudioPlayer() {
               )}
               <Button type="button" className={css.play} onClick={togglePlay}>
                 {isPlaying ? <Pause /> : <Play className={css.playIcon} />}
-                <span className="sr-only">{isPlaying ? "Pause" : failed ? "Try again" : "Play"}</span>
+                <span className="sr-only">{isPlaying ? "Pause" : failed ? "Play again" : "Play"}</span>
               </Button>
               {live ? null : (
                 <Button type="button" variant="ghost" size="icon" className={css.skip} disabled={segmentIndex >= segments.length - 1} onClick={() => skipSegment(1)}>

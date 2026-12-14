@@ -14,7 +14,9 @@ export function useDailyCalendar(offsetDays = 0) {
   const query = useQuery({
     queryKey: ["daily", settings.calendarMode, format(today, "yyyy-MM-dd")],
     queryFn: () => fetchDailyData(today, settings.calendarMode, forceRefresh.current),
-    retry: 1,
+    // One quick second try, and only with a signal: offline, the failure notice should show at once.
+    retry: (failureCount) => failureCount < 1 && navigator.onLine,
+    retryDelay: 0,
   });
 
   async function retry() {

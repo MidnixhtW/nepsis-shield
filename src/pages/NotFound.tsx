@@ -12,7 +12,7 @@ const NotFound = () => {
       <p className={css.text}>
         There is no page at <span className={css.path}>{location.pathname}</span>.
       </p>
-      <Button asChild className={css.action}><a href="/">Return to Today</a></Button>
+      <Button asChild className={css.action}><a href="/today">Go to Today</a></Button>
     </PageContainer>
   );
 };

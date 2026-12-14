@@ -28,7 +28,8 @@ export function liturgicalSeason(day: Date, calendar: ChurchCalendar): Liturgica
 }
 
 export const SEASON_LABELS: Record<LiturgicalSeason, string> = {
-  ordinary: "Ordinary time",
+  // The Orthodox year has no "Ordinary Time": outside the seasons there is no label, and callers show the date.
+  ordinary: "",
   lent: "Great Lent",
   pascha: "Pascha",
   pentecost: "Pentecost",

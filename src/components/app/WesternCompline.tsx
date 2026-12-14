@@ -71,7 +71,7 @@ function WesternOffice({ steps, intro, endTitle, endLine, label }: OfficeProps) 
 
   function go(next: number) {
     moved.current = true;
-    softHaptic();
+    if (next >= steps.length) softHaptic();
     setStep(next);
   }
 

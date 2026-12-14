@@ -206,9 +206,11 @@
   padding-inline-start: var(--space-5);
 }
 
+/* Who says the line, in black small caps as the St Tikhon's service books set Priest, Deacon and Reader. */
 .who {
   margin-inline-end: var(--space-2);
-  font-size: 0.72em;
+  font-variant-caps: all-small-caps;
+  letter-spacing: 0.04em;
   font-weight: 600;
-  color: hsl(var(--ink-soft));
+  color: hsl(var(--ink));
 }

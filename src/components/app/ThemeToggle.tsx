@@ -2,14 +2,15 @@ import { useEffect, useState } from "react";
 import { Check, ChevronDown, Sun } from "@/components/icons";
 import { useTheme } from "next-themes";
 import { Button } from "@/components/ui/button";
+import * as DropdownMenuPrimitive from "@radix-ui/react-dropdown-menu";
 import {
   DropdownMenu,
   DropdownMenuContent,
-  DropdownMenuItem,
   DropdownMenuLabel,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
+import itemCss from "@/components/ui/dropdown-menu.module.css";
 import { classes } from "@/lib/classes";
 import { DEFAULT_THEME, THEME_CHOSEN_KEY, followsSystemAppearance, systemChurchYearTheme, type AppTheme } from "@/components/app/ThemeProvider";
 import { removeStoredItem, setStoredItem } from "@/lib/deviceStorage";
@@ -88,8 +89,11 @@ export function ThemeToggle({
       <DropdownMenuContent align="end" className={css.menu}>
         <DropdownMenuLabel className={css.menuLabel}>Theme</DropdownMenuLabel>
         <DropdownMenuSeparator />
-        <DropdownMenuItem
-          className={css.choice}
+        {/* One choice at a time, so screen readers hear each theme as checked or not, not only see the tick. */}
+        <DropdownMenuPrimitive.RadioGroup value={auto ? "auto" : activeTheme} aria-label="Theme">
+        <DropdownMenuPrimitive.RadioItem
+          value="auto"
+          className={classes(itemCss.item, css.choice)}
           onSelect={() => {
             removeStoredItem(THEME_CHOSEN_KEY);
             setAuto(true);
@@ -104,15 +108,16 @@ export function ThemeToggle({
             <span className={css.choiceName}>Match my phone</span>
             <span className={css.choiceDescription}>Day or Night, as your phone is set</span>
           </span>
-          <Check className={classes(css.check, auto && css.checkOn)} />
-        </DropdownMenuItem>
+          <Check aria-hidden className={classes(css.check, auto && css.checkOn)} />
+        </DropdownMenuPrimitive.RadioItem>
         {themes.map((option) => {
           const selected = !auto && option.value === activeTheme;
 
           return (
-            <DropdownMenuItem
+            <DropdownMenuPrimitive.RadioItem
               key={option.value}
-              className={css.choice}
+              value={option.value}
+              className={classes(itemCss.item, css.choice)}
               onSelect={() => {
                 setStoredItem(THEME_CHOSEN_KEY, true);
                 setAuto(false);
@@ -127,10 +132,11 @@ export function ThemeToggle({
                 {/* A page cannot dim the screen itself, so Night watch asks for it. */}
                 {option.note ? <span className={css.choiceNote}>{option.note}</span> : null}
               </span>
-              <Check className={classes(css.check, selected && css.checkOn)} />
-            </DropdownMenuItem>
+              <Check aria-hidden className={classes(css.check, selected && css.checkOn)} />
+            </DropdownMenuPrimitive.RadioItem>
           );
         })}
+        </DropdownMenuPrimitive.RadioGroup>
       </DropdownMenuContent>
     </DropdownMenu>
   );

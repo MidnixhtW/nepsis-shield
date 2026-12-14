@@ -6,7 +6,7 @@ test("Today names the fast and its day in one line under the icon", async ({ pag
   await page.goto("/today");
   const day = page.getByRole("region", { name: "Today's feast or season" });
   await expect(day.getByRole("heading", { level: 1 })).toHaveText("Nativity Fast");
-  await expect(day).toContainText("Fri, Nov 20 · day 6 of 40");
+  await expect(day).toContainText("Fri, Nov 20 · first week");
   // The fast is named once there, not again on the prayer below it.
   await expect(page.locator("section[aria-labelledby=pray-now-title]")).not.toContainText("Nativity Fast");
 });
@@ -38,10 +38,10 @@ test("full-screen prayer reads aloud from a round button in the footer", async (
 test("the Jesus Prayer counts on a ring you tap", async ({ page }) => {
   await page.goto("/pray?tab=counter");
   const ring = page.getByRole("button", { name: /^Prayer rope\. Count a prayer/ });
-  await expect(ring).toHaveAccessibleName(/0 of 100 today/);
+  await expect(ring).toHaveAccessibleName(/Count a prayer\. 0\b/);
   await ring.click();
   await ring.click();
-  await expect(ring).toHaveAccessibleName(/2 of 100 today/);
+  await expect(ring).toHaveAccessibleName(/Count a prayer\. 2\b/);
 });
 
 test("Today shows the day's prayer as a line that fills in", async ({ page }) => {

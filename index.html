@@ -37,7 +37,8 @@
          phone's setting, so a light page never opens on a dark flash. In the lowest layer, so the app's own
          page colours win the moment its stylesheet loads. */
       @layer reset {
-      html, body { margin: 0; background: #F5F3EF; color: #1E1915; color-scheme: light dark; }
+      html { color-scheme: light dark; }
+      html, body { margin: 0; background: #F5F3EF; color: #1E1915; }
       .boot-shell { min-height: 100vh; min-height: 100dvh; display: grid; place-content: center; justify-items: center; gap: 14px; padding: 24px; box-sizing: border-box; text-align: center; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
       .boot-shell svg { width: 88px; height: 88px; color: #1E1915; }
       .boot-shell h1 { margin: 6px 0 0; font: 600 22px/1.2 Georgia, "Times New Roman", serif; }

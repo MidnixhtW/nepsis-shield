@@ -22,6 +22,7 @@ export function DarkPrayerRope({
   footer,
   name = "Prayer rope",
   unit = "knots",
+  goal = 0,
 }: {
   count: number;
   every: number;
@@ -36,10 +37,25 @@ export function DarkPrayerRope({
   footer?: string;
   name?: string;
   unit?: string;
+  /** The rule's number, when one is set, so the end is announced. */
+  goal?: number;
 }) {
   const [showCount, setShowCount] = useState(false);
   const holdTimer = useRef<number | null>(null);
   const held = useRef(false);
+  const screenRef = useRef<HTMLDivElement>(null);
+
+  // Take focus on open and keep the page underneath out of reach. On close, focus goes back to the button that opened it.
+  useEffect(() => {
+    const opener = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    const root = document.getElementById("root");
+    root?.setAttribute("inert", "");
+    screenRef.current?.focus();
+    return () => {
+      root?.removeAttribute("inert");
+      opener?.focus();
+    };
+  }, []);
 
   useEffect(() => {
     let lock: WakeLockSentinelLike | null = null;
@@ -49,6 +65,8 @@ export function DarkPrayerRope({
     document.body.style.overflow = "hidden";
     function onKey(event: KeyboardEvent) {
       if (event.key === "Escape") onClose();
+      // A focused button (Show count) handles its own Space and Enter.
+      if (event.target instanceof HTMLButtonElement) return;
       if (event.key === " " || event.key === "Enter") {
         event.preventDefault();
         onKnot();
@@ -72,6 +90,13 @@ export function DarkPrayerRope({
     previous.current = count;
   }, [count, every, haptics, isMarker]);
 
+  // Screen readers hear the count every ten and at the end of the rule, not on every knot.
+  const spoken = count > 0 && (count % 10 === 0 || count === goal) ? `${count} ${unit}` : null;
+  const [announcement, setAnnouncement] = useState("");
+  useEffect(() => {
+    if (spoken) setAnnouncement(spoken);
+  }, [spoken]);
+
   function startHold() {
     held.current = false;
     holdTimer.current = window.setTimeout(() => {
@@ -93,9 +118,12 @@ export function DarkPrayerRope({
 
   return createPortal(
     <div
-      role="button"
-      tabIndex={0}
-      aria-label={`${name}, dark mode. ${count} ${unit}. Tap anywhere to count; hold to leave.`}
+      ref={screenRef}
+      role="dialog"
+      aria-modal="true"
+      tabIndex={-1}
+      aria-label={`${name}, dark mode. ${count} ${unit}.`}
+      aria-describedby="dark-rope-hint"
       className={css.screen}
       style={{ WebkitTapHighlightColor: "transparent" }}
       onPointerDown={startHold}
@@ -105,18 +133,22 @@ export function DarkPrayerRope({
       onContextMenu={(event) => event.preventDefault()}
     >
       <div className={css.layout}>
-        <p className={classes(css.hint, css.dim)}>Tap anywhere. Hold to leave.</p>
+        <p id="dark-rope-hint" className={css.hint}>
+          Tap anywhere. Hold to leave.
+          <span className="sr-only"> Space or Enter counts. Escape leaves.</span>
+        </p>
         <p aria-live="off" className={classes(css.count, css.dim)}>{showCount ? (shownLabel ?? count) : ""}</p>
-        <p className={classes(css.footer, css.dim)}>{footer ?? `A pulse every ${every}`}</p>
+        <p className={css.footer}>{footer ?? `A pulse every ${every}`}</p>
       </div>
+      <p className="sr-only" aria-live="polite">
+        {announcement}
+      </p>
       <button
         type="button"
-        className={classes(css.toggle, css.dim)}
+        className={css.toggle}
         onPointerDown={(event) => event.stopPropagation()}
-        onPointerUp={(event) => {
-          event.stopPropagation();
-          setShowCount((value) => !value);
-        }}
+        onPointerUp={(event) => event.stopPropagation()}
+        onClick={() => setShowCount((value) => !value)}
       >
         {showCount ? "Hide count" : "Show count"}
       </button>

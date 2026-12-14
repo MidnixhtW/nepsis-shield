@@ -57,7 +57,7 @@
   padding: var(--space-6) var(--space-5);
   font-size: var(--text-sm);
   line-height: 1.4rem;
-  color: hsl(var(--ink) / 0.75);
+  color: hsl(var(--ink-soft));
 }
 
 .footerLink {
@@ -123,7 +123,7 @@
   margin-top: var(--space-3);
   font-size: var(--text-sm);
   line-height: 1.4rem;
-  color: hsl(var(--ink) / 0.75);
+  color: hsl(var(--ink-soft));
 }
 
 .breadcrumb {
@@ -195,7 +195,7 @@
 }
 
 .advice {
-  color: hsl(var(--ink) / 0.8);
+  color: hsl(var(--ink-soft));
 }
 
 .days {
@@ -206,7 +206,7 @@
 .dayDate {
   font-size: var(--text-sm);
   line-height: 1.4rem;
-  color: hsl(var(--ink) / 0.75);
+  color: hsl(var(--ink-soft));
 }
 
 .dayTitle {
@@ -249,7 +249,7 @@
 }
 
 .entryNote {
-  color: hsl(var(--ink) / 0.75);
+  color: hsl(var(--ink-soft));
 }
 
 @media (min-width: 40rem) {

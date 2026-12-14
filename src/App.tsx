@@ -95,7 +95,7 @@ const App = () => (
           <ParishLinkReceiver />
           <IsonSync />
           <ChunkBoundary>
-          <Suspense fallback={<div className="boot-shell" role="status" aria-label="Loading" />}>
+          <Suspense fallback={<div className="boot-shell" role="status" aria-label="Loading Nepsis Shield" />}>
           <Routes>
             <Route path="/" element={<Home />} />
             <Route path="/privacy" element={<Privacy />} />

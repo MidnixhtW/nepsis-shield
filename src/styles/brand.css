@@ -151,7 +151,7 @@
   html:is(.dark, .seasonal, .midnight, .lenten, .red-dark)[data-season="pascha"] { --season: 356 68% 62%; }
   html:is(.dark, .seasonal, .midnight, .lenten, .red-dark)[data-season="pentecost"] { --season: 140 40% 54%; }
   html:is(.dark, .seasonal, .midnight, .lenten, .red-dark)[data-season="theotokos"] { --season: 205 66% 62%; }
-  html:is(.dark, .seasonal, .midnight, .lenten, .red-dark)[data-season="nativity-fast"] { --season: 350 52% 62%; }
+  html:is(.dark, .seasonal, .midnight, .lenten, .red-dark)[data-season="nativity-fast"] { --season: 350 38% 50%; }
   html:is(.dark, .seasonal, .midnight, .lenten, .red-dark)[data-season="nativity"] { --season: 42 72% 58%; }
 
   /* Night watch keeps everything red */

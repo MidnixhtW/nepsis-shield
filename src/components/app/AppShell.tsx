@@ -2,7 +2,8 @@ import { type ComponentType, type ReactNode, useMemo } from "react";
 import { BrandSeal } from "@/components/app/BrandMark";
 import { CenserIcon, ChurchDomeIcon, GospelBookIcon, VigilLampIcon } from "@/components/app/OrthodoxMotifs";
 import { classes } from "@/lib/classes";
-import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
+import { enterTab, leaveTab } from "@/lib/tabScroll";
+import { Link } from "react-router";
 import { ReadAloudBar } from "@/components/app/ReadAloudBar";
 import { useReadAloud } from "@/lib/readAloud";
 import { t, type MessageKey } from "@/i18n";
@@ -40,31 +41,39 @@ function ShellNavigation({
       aria-label={desktop ? t("nav.primary") : t("nav.primaryMobile")}
       className={classes(css.nav, desktop && css.navDesktop)}
     >
-      <ToggleGroup
-        type="single"
-        value={section}
-        onValueChange={(value) => value && onSectionChange(value as AppSection)}
-        className={css.tabGroup}
-      >
-        {items.map(([key, meta]) => {
-          const Icon = meta.icon;
-          return (
-            <ToggleGroupItem
-              key={key}
-              value={key}
-              aria-label={t(meta.aria)}
-              className={css.tab}
-            >
-              <div className={css.tabBody}>
-                <Icon className={css.tabIcon} />
-                <span className={css.tabLabel}>
-                  {t(meta.label)}
-                </span>
-              </div>
-            </ToggleGroupItem>
-          );
-        })}
-      </ToggleGroup>
+      {items.map(([key, meta]) => {
+        const Icon = meta.icon;
+        const current = key === section;
+        return (
+          <Link
+            key={key}
+            to={`/${key}`}
+            aria-label={t(meta.aria)}
+            aria-current={current ? "page" : undefined}
+            className={css.tab}
+            onClick={(event) => {
+              // Let the browser handle a new tab or window.
+              if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+              event.preventDefault();
+              // Tapping the tab already open returns to its top, the way native tab bars behave.
+              if (current) {
+                window.scrollTo({ top: 0, left: 0, behavior: "auto" });
+                return;
+              }
+              leaveTab(section);
+              enterTab(key);
+              onSectionChange(key);
+            }}
+          >
+            <span className={css.tabBody}>
+              <Icon className={css.tabIcon} />
+              <span className={css.tabLabel}>
+                {t(meta.label)}
+              </span>
+            </span>
+          </Link>
+        );
+      })}
     </nav>
   );
 }

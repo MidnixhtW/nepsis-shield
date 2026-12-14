@@ -1,12 +1,14 @@
 // The icon shown across the top of Today: the feast when there is one, otherwise the season's icon.
 // Every image is a public-domain icon from Wikimedia Commons, copied into public/icons/days so loading one
 // sends nothing to another site (Commons sets tracking cookies on image requests). The source link stays for credit.
-import { churchDate, daysBetween, paschaFor, type ChurchCalendar } from "./fastingSeasons";
+import { churchDate, currentSeason, daysBetween, journeyDay, paschaFor, type ChurchCalendar, type SeasonInstance } from "./fastingSeasons";
 import { liturgicalSeason, SEASON_LABELS } from "./liturgicalSeason";
 
 export type DayIcon = {
   /** What the day is, e.g. "The Dormition of the Theotokos". */
   title: string;
+  /** A feast with its own icon, a season's icon, or an ordinary day. */
+  kind: "feast" | "season" | "ordinary";
   imageUrl: string;
   sourceUrl: string;
   alt: string;
@@ -75,10 +77,11 @@ const ICONS = {
   nicholas: commons("Novgorod School - Saint Nicholas - NG.M.02422 - National Museum of Art, Architecture and Design.jpg", "Novgorod icon of Saint Nicholas the Wonderworker", "Saint Nicholas, Novgorod school"),
 } as const;
 
-// Great Feasts counted from Pascha.
+// Great Feasts counted from Pascha. The Ascension has the Pantocrator until a public-domain Ascension icon is added:
+// the Anastasis shows the descent into Hades, which is not this feast.
 const MOVABLE_ICON: Record<"palm" | "ascension", keyof typeof ICONS> = {
   palm: "pantocrator",
-  ascension: "anastasis",
+  ascension: "pantocrator",
 };
 
 // Fixed feasts by church date (month-day).
@@ -99,31 +102,93 @@ const FIXED: Record<string, { title: string; icon: keyof typeof ICONS }> = {
 
 export function dayIcon(day: Date, calendar: ChurchCalendar): DayIcon {
   const fromPascha = daysBetween(paschaFor(day.getFullYear(), calendar), day);
-  if (fromPascha === 0) return { title: "Pascha: Christ is risen!", ...ICONS.anastasis };
-  if (fromPascha === -2 || fromPascha === -1) return { title: fromPascha === -2 ? "Holy Friday" : "Holy Saturday", ...ICONS.lamentation };
-  if (fromPascha === -7) return { title: "The Entry into Jerusalem", ...ICONS[MOVABLE_ICON.palm] };
-  if (fromPascha === 39) return { title: "The Ascension", ...ICONS[MOVABLE_ICON.ascension] };
-  if (fromPascha === 49) return { title: "Pentecost", ...ICONS.pentecost };
+  if (fromPascha === 0) return { title: "Pascha: Christ is risen!", kind: "feast", ...ICONS.anastasis };
+  if (fromPascha === -2 || fromPascha === -1) return { title: fromPascha === -2 ? "Holy Friday" : "Holy Saturday", kind: "feast", ...ICONS.lamentation };
+  if (fromPascha === -7) return { title: "The Entry into Jerusalem", kind: "feast", ...ICONS[MOVABLE_ICON.palm] };
+  if (fromPascha === 39) return { title: "The Ascension", kind: "feast", ...ICONS[MOVABLE_ICON.ascension] };
+  if (fromPascha === 49) return { title: "Pentecost", kind: "feast", ...ICONS.pentecost };
 
   const church = churchDate(day, calendar);
   const fixed = FIXED[`${church.getMonth() + 1}-${church.getDate()}`];
-  if (fixed) return { title: fixed.title, ...ICONS[fixed.icon] };
+  if (fixed) return { title: fixed.title, kind: "feast", ...ICONS[fixed.icon] };
 
   const season = liturgicalSeason(day, calendar);
   const title = SEASON_LABELS[season];
   switch (season) {
     case "lent":
-      return { title, ...ICONS.ladder };
+      return { title, kind: "season", ...ICONS.ladder };
     case "pascha":
-      return { title: "The Paschal season", ...ICONS.anastasis };
+      return { title: "The Paschal season", kind: "season", ...ICONS.anastasis };
     case "pentecost":
-      return { title: "The week of Pentecost", ...ICONS.pentecost };
+      return { title: "The week of Pentecost", kind: "season", ...ICONS.pentecost };
     case "theotokos":
     case "nativity-fast":
-      return { title, ...ICONS.vladimir };
+      return { title, kind: "season", ...ICONS.vladimir };
     case "nativity":
-      return { title, ...(church.getMonth() === 0 && church.getDate() >= 6 ? ICONS.theophany : ICONS.nativity) };
+      return { title, kind: "season", ...(church.getMonth() === 0 && church.getDate() >= 6 ? ICONS.theophany : ICONS.nativity) };
     default:
-      return { title: "Today", ...ICONS.pantocrator };
+      return { title: "Today", kind: "ordinary", ...ICONS.pantocrator };
   }
+}
+
+const ORDINALS = ["first", "second", "third", "fourth", "fifth", "sixth", "seventh", "eighth"];
+
+// Journey titles that only say where the season stands ("Nativity Fast, day 12", "Great Lent, week 3"), not a day
+// the Church names. On those days the season itself is the heading.
+function isNamedDay(title: string, season: SeasonInstance) {
+  return !(
+    title.startsWith(season.name) ||
+    /^Great Lent, week \d/.test(title) ||
+    /^Week \d+: /.test(title) ||
+    title === "Paschal season" ||
+    title === "Between Ascension and Pentecost"
+  );
+}
+
+// Where the season stands, the way the Church says it: "fifth week", "Bright Week", "fourth week of Pascha".
+function seasonTime(season: SeasonInstance, index: number) {
+  const week = ORDINALS[Math.min(Math.floor(index / 7), ORDINALS.length - 1)];
+  if (season.id === "holy-week") return "Holy Week";
+  if (season.id === "paschal") {
+    if (index === 0 || index >= 49) return "";
+    return index < 7 ? "Bright Week" : `${week} week of Pascha`;
+  }
+  return `${week} week`;
+}
+
+/** The season and where it stands, for the header and the widget: "Nativity Fast, fifth week", "Bright Week". */
+export function seasonTimeLine(day: Date, calendar: ChurchCalendar): string {
+  const active = currentSeason(day, calendar);
+  if (!active) return "";
+  const time = seasonTime(active.season, active.index);
+  if (!time) return active.season.id === "paschal" ? "The Paschal season" : active.season.name;
+  if (time.endsWith(" Week") || time.includes("Pascha")) return time;
+  return `${active.season.name}, ${time}`;
+}
+
+export type TodayHeading = {
+  /** The day's name for Today's heading, or "" on an ordinary day (the banner then uses a saint or the date). */
+  heading: string;
+  /** Where the heading came from: a day the season's journey names, a feast with its own icon, or the season. */
+  source: "journey" | "feast" | "season" | "ordinary";
+  /** The season's time for the line under the heading ("Nativity Fast, fifth week"), or "" outside a season. */
+  time: string;
+};
+
+/** Today's heading: the day the season's journey names first, then a feast, then the season. dayIcon gives the image. */
+export function todayHeading(day: Date, calendar: ChurchCalendar): TodayHeading {
+  const icon = dayIcon(day, calendar);
+  const active = currentSeason(day, calendar);
+  if (!active) {
+    return { heading: icon.kind === "ordinary" ? "" : icon.title, source: icon.kind === "ordinary" ? "ordinary" : icon.kind, time: "" };
+  }
+  const { season, index } = active;
+  const time = seasonTime(season, index);
+  const seasonName = season.id === "paschal" ? "The Paschal season" : season.name;
+  const dayTitle = journeyDay(season, index, calendar).title;
+  // "Holy Week" and "Bright Week" already say the season.
+  const withSeason = time && !time.endsWith(" Week") && !time.includes("Pascha") ? `${season.name}, ${time}` : time;
+  if (isNamedDay(dayTitle, season)) return { heading: dayTitle, source: "journey", time: withSeason };
+  if (icon.kind === "feast") return { heading: icon.title, source: "feast", time: withSeason };
+  return { heading: seasonName, source: "season", time };
 }

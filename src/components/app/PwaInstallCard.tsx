@@ -52,7 +52,6 @@ export function PwaInstallCard() {
     const onInstalled = () => {
       setInstalled(true);
       clearInstallPrompt();
-      toast.success("Nepsis Shield is installed.");
     };
 
     window.addEventListener("appinstalled", onInstalled);
@@ -83,21 +82,12 @@ export function PwaInstallCard() {
       ? "Install ready"
       : "Manual install";
 
+  // The status line shows the result, and the install steps stay on screen if the prompt is dismissed.
   async function install() {
-    if (!installEvent) {
-      toast.success(browserHint);
-      return;
-    }
-
+    if (!installEvent) return;
     await installEvent.prompt();
-    const choice = await installEvent.userChoice;
+    await installEvent.userChoice;
     clearInstallPrompt();
-
-    if (choice.outcome === "accepted") {
-      toast.success("Installing Nepsis Shield.");
-    } else {
-      toast.success(browserHint);
-    }
   }
 
   async function refreshOfflineCache() {
@@ -108,7 +98,7 @@ export function PwaInstallCard() {
 
     const registration = await navigator.serviceWorker.getRegistration();
     if (!registration) {
-      toast.error("Offline support is enabled after the published app is opened once while online.");
+      toast.error("Open the app once with a signal, and it works offline after that.");
       return;
     }
 
@@ -121,14 +111,14 @@ export function PwaInstallCard() {
       <div className={css.head}>
         <div className={css.headText}>
           <h2 className={css.title}>
-            Install the app
+            Install Nepsis Shield
           </h2>
           {/* Status is data, so it sits under the heading. */}
           <p className={css.status}>
             {installStatus}. {swReady ? "Works offline." : "Saving for offline…"}
           </p>
           <p className={css.intro}>
-            Add Nepsis Shield to your home screen from the browser. If the install prompt is not available on this device, use the manual steps below.
+            Add Nepsis Shield to the home screen. No prompt? Use the steps below.
           </p>
         </div>
         <div className={css.actions}>
@@ -136,13 +126,13 @@ export function PwaInstallCard() {
             <div className={css.installed}>
               Installed
             </div>
-          ) : (
+          ) : installEvent ? (
             <Button type="button" onClick={install}>
-              {installEvent ? "Install web app" : "Show install steps"}
+              Install
             </Button>
-          )}
+          ) : null}
           <Button type="button" variant="outline" className={css.outlined} onClick={refreshOfflineCache}>
-            Check offline
+            Check offline status
           </Button>
         </div>
       </div>
@@ -151,13 +141,13 @@ export function PwaInstallCard() {
 
       <div className={css.notes}>
         <div className={css.note}>
-          <p className={css.noteTitle}>Manual web install</p>
+          <p className={css.noteTitle}>Install steps</p>
           <p className={css.noteText}>{browserHint}</p>
         </div>
         <div className={css.note}>
           <p className={css.noteTitle}>Works offline</p>
           <p className={css.noteText}>
-            Install once with signal. After that, prayers and the next two weeks of readings open with no signal at all.
+            Install once with a signal. After that, prayers and the next two weeks of readings open with no signal at all.
           </p>
         </div>
       </div>

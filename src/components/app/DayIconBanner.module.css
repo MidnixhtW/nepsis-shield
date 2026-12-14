@@ -12,11 +12,12 @@
   margin-inline: auto;
 }
 
-/* The whole icon at its own proportions, never cropped, inside a double rule: a sliver of page, then brass. */
+/* The whole icon at its own proportions, never cropped, inside a double rule: a sliver of page, then brass.
+   --icon-ratio (height over width) is set on the image, so its height is known before the file arrives. On a phone it
+   takes about a quarter of the screen, so Begin stays above the tab bar on a 390x844 phone. */
 .icon {
   display: block;
-  height: auto;
-  max-height: 40vh;
+  height: min(28svh, calc((100vw - 2rem) * var(--icon-ratio, 1.33)));
   width: auto;
   max-width: 100%;
   box-shadow:
@@ -26,13 +27,13 @@
 
 @media (max-width: 39.99rem) and (max-height: 760px) {
   .icon {
-    max-height: 30vh;
+    height: min(24svh, calc((100vw - 2rem) * var(--icon-ratio, 1.33)));
   }
 }
 
 @media (min-width: 40rem) {
   .icon {
-    max-height: 52vh;
+    height: min(40vh, calc((100vw - 2rem) * var(--icon-ratio, 1.33)));
   }
 }
 
@@ -65,22 +66,22 @@
   margin-top: var(--space-3);
 }
 
-.wordsAlone {
-}
-
-/* Share sits under the day's facts, left aligned with them, not floating alone at the far edge. */
-.shareAlone {
-  margin-top: var(--space-3);
-}
-
-/* The page title. */
+/* The page title. On a phone a short rule in the season's colour sits above it, so the title, the date line and the
+   facts below share one left edge. */
 .title {
-  display: flex;
-  align-items: flex-start;
-  gap: var(--space-3);
+  position: relative;
   text-wrap: balance;
   font-size: var(--text-title);
   line-height: 1.1;
+}
+
+.title::before {
+  content: "";
+  display: block;
+  width: 2rem;
+  height: 3px;
+  margin-bottom: var(--space-2);
+  background: hsl(var(--season));
 }
 
 /* Small phones keep the title short so Begin and the shield prayers stay on the first screen. */
@@ -97,24 +98,76 @@
 }
 
 .ribbon {
-  margin-top: 0.3em;
-  height: 0.8em;
-  width: 0.32em;
-  flex-shrink: 0;
-  color: hsl(var(--season));
+  display: none;
+}
+
+/* On wider screens the ribbon hangs in the margin, outside the text's left edge. */
+@media (min-width: 40rem) {
+  .title::before {
+    content: none;
+  }
+
+  .ribbon {
+    position: absolute;
+    top: 0.3em;
+    left: calc(-0.32em - var(--space-3));
+    display: block;
+    height: 0.8em;
+    width: 0.32em;
+    color: hsl(var(--season));
+  }
 }
 
 .titleText {
   min-width: 0;
 }
 
-.line {
+/* The date line, with Share at its end. */
+.lineRow {
   margin-top: var(--space-1);
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+}
+
+/* Dates in the heading face with old-style figures: no slashed zeros. */
+.line {
+  min-width: 0;
+  flex: 1 1 0%;
+  padding-top: calc((var(--tap) - 1.65rem) / 2);
   text-wrap: balance;
+  font-family: var(--font-heading);
   font-size: var(--text-base);
   line-height: 1.65rem;
   color: hsl(var(--ink-soft));
-  font-variant-numeric: tabular-nums;
+  font-variant-numeric: oldstyle-nums;
+}
+
+.share {
+  display: inline-flex;
+  width: var(--tap);
+  height: var(--tap);
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  margin-inline: auto calc(var(--space-2) * -1);
+  border-radius: var(--radius);
+  color: hsl(var(--ink-soft));
+}
+
+.share:disabled {
+  opacity: 0.6;
+}
+
+@media (hover: hover) {
+  .share:hover {
+    color: hsl(var(--ink));
+  }
+}
+
+.shareIcon {
+  width: 1.25rem;
+  height: 1.25rem;
 }
 
 /* With no facts to show, the line appears only on wider screens, for the hour. */
@@ -142,7 +195,7 @@
   flex-wrap: wrap;
   align-items: center;
   gap: var(--space-1) var(--space-5);
-  color: hsl(var(--ink) / 0.75);
+  color: hsl(var(--ink-soft));
 }
 
 .glanceItem {
@@ -153,7 +206,7 @@
 }
 
 .tone {
-  font-variant-numeric: tabular-nums;
+  font-variant-numeric: oldstyle-nums;
 }
 
 .fastDot {

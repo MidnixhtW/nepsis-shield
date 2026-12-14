@@ -67,7 +67,9 @@ export function PrayNowCard() {
             </p>
           ) : western ? null : (
             <p className={css.meta}>
-              {MODE_NAMES[mode]}, {lengthFor(time, mode).replace(/^About/, "about").replace(/\.$/, "")}.{" "}
+              <span className={css.minutes}>
+                {MODE_NAMES[mode]}, {lengthFor(time, mode).replace(/^About/, "about").replace(/\.$/, "")}.
+              </span>{" "}
               <Link to="/pray?tab=daily" className={css.change}>
                 Change length
               </Link>

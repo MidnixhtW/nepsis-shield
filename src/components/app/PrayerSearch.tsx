@@ -1,3 +1,4 @@
+import { getTradition, isEasternCatholic } from "@/lib/tradition";
 import { useId, useState } from "react";
 import { Link, useNavigate } from "react-router";
 import { ChevronRight, Search } from "@/components/icons";
@@ -28,7 +29,7 @@ export function PrayerSearch() {
   const navigate = useNavigate();
   const id = useId();
   const typed = query.trim();
-  const results = typed ? searchIndex(entries, typed, { westernRite: settings.westernRite }) : [];
+  const results = typed ? searchIndex(entries, typed, { westernRite: settings.westernRite, easternCatholic: isEasternCatholic(getTradition(settings)) }) : [];
   const status = !typed ? "" : !results.length ? "No results" : results.length === 1 ? "1 result" : `${results.length} results`;
 
   return (
@@ -68,10 +69,10 @@ export function PrayerSearch() {
 
       {typed && !results.length ? (
         <div className={css.empty}>
-          <p className={css.emptyText}>No prayer or page here matches that. You can also look among the saints or in the Life and Service Guide.</p>
+          <p className={css.emptyText}>No prayer or page here matches that. You can also look among the saints or in the Life and service guide.</p>
           <ul className={css.list}>
             <ResultRow to="/saints" title="Search the saints" where="Lives and patron saints" />
-            <ResultRow to="/field-manual" title="Search the Life and Service Guide" where="Prayers for duty, stress, grief and more" />
+            <ResultRow to="/field-manual" title="Search the Life and service guide" where="Prayers for duty, stress, grief and more" />
           </ul>
         </div>
       ) : null}
