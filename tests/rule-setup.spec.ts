@@ -21,8 +21,8 @@ test("setup accepts several needs and a rule version that can be changed later",
   await next.click();
   await onboarding.getByRole("button", { name: "Continue" }).click(); // rhythm
 
-  // The last step is headed "Your daily prayer plan", with the rule's name under it.
-  await expect(onboarding.getByRole("heading", { name: "Your daily prayer plan", exact: true })).toBeVisible();
+  // The last step is headed "Rule of prayer", with the rule's name under it.
+  await expect(onboarding.getByRole("heading", { name: "Rule of prayer", exact: true })).toBeVisible();
   await expect(onboarding.getByText("Rule for honest return", { exact: true }).first()).toBeVisible();
   await onboarding.getByRole("radio", { name: /Preparing for confession/ }).click();
   await expect(onboarding.getByText(/pray Psalm 50, go through an examination of conscience/)).toBeVisible();
@@ -32,7 +32,7 @@ test("setup accepts several needs and a rule version that can be changed later",
 
   // Today shows the rule compactly; open it to see the whole rule.
   await page.getByRole("button", { name: "Show rule" }).click();
-  await expect(page.getByRole("heading", { name: "Daily prayer plan", exact: true })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Rule of prayer", exact: true })).toBeVisible();
   await expect(page.getByText("Rule for honest return", { exact: true }).first()).toBeVisible();
   const changeVersion = page.getByRole("button", { name: /Change version \(Preparing for confession\)/ });
   await expect(changeVersion).toBeVisible();
