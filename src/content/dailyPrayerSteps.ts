@@ -14,6 +14,10 @@ export type ReaderPrefs = {
   focus: boolean;
   largeText: boolean;
   night: boolean;
+  /** Full-screen text size, 0 to 4; 2 is the default. */
+  textSize?: number;
+  /** Full-screen red light: red text on black, picture hidden, for reading in the dark. */
+  redLight?: boolean;
 };
 
 export const commonOpening: PrayerStep[] = [

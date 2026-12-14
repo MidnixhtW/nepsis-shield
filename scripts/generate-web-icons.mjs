@@ -26,8 +26,8 @@ const monochrome = mark.replaceAll("#1E1915", "#FFFFFF");
 // The full mark in brass, for the link preview.
 const brassMark = mark.replaceAll("#1E1915", "#C7A560");
 
-// Launchers apply their own mask, so every icon is square. The medallion is 62.5% of the canvas, inside the 80%
-// maskable safe circle, so the maskable icon is the same picture.
+// Launchers apply their own mask, so every icon is square. The medallion is about 77% of the canvas, just inside the
+// 80% maskable safe circle, so the maskable icon is the same picture.
 const icons = [
   { file: "apple-touch-icon.png", size: 180, markup: appIcon, transparent: false },
   { file: "icon-192.png", size: 192, markup: appIcon, transparent: false },

@@ -3,7 +3,7 @@
   .scripture-text {
     font-family: "Alegreya Variable", Georgia, "Times New Roman", serif;
     font-weight: 400;
-    line-height: 1.7;
+    line-height: 1.75;
     letter-spacing: 0;
     font-variant-numeric: oldstyle-nums;
     /* A book's measure: about 60 characters a line, so the eye never hunts for the next line. */

@@ -57,6 +57,9 @@ const prayerMeta: Record<PrayerTime, { label: string; hint: string }> = {
 // The icon for each hour, the same one its tile shows on Pray, so the session opens on the picture that was tapped.
 const HOUR_ART: Record<PrayerTime, string> = { morning: "pantocrator", evening: "theotokos", night: "lamentation" };
 const SLEEP_TIMER_MINUTES = [10, 20, 30] as const;
+// Full-screen text sizes, 16 to 26 px; the third is the default.
+const SESSION_TEXT_SIZES = ["1rem", "1.125rem", "1.25rem", "1.4375rem", "1.625rem"] as const;
+const DEFAULT_TEXT_SIZE = 2;
 
 type Intention = { id?: string; label: string } | null;
 
@@ -127,6 +130,7 @@ export function DailyPrayerFlow() {
   const [stepIndex, setStepIndex] = useState(0);
   const [completed, setCompleted] = useState<Record<string, boolean>>({});
   const [readerPrefs, setReaderPrefs] = useState<ReaderPrefs>(DEFAULT_READER_PREFS);
+  const textSize = Math.min(SESSION_TEXT_SIZES.length - 1, Math.max(0, readerPrefs.textSize ?? DEFAULT_TEXT_SIZE));
   const [hydrated, setHydrated] = useState(false);
   const [immersive, setImmersive] = useState(false);
   // After the last step of full-screen prayer, a closing screen shows before the reader closes.
@@ -527,7 +531,8 @@ export function DailyPrayerFlow() {
               if (opener?.isConnected) opener.focus();
               else headingRef.current?.focus();
             }}
-            className={classes(css.session, readerPrefs.night && css.sessionNight)}
+            className={classes(css.session, readerPrefs.night && css.sessionNight, readerPrefs.redLight && css.sessionRed)}
+            style={{ "--session-text": SESSION_TEXT_SIZES[textSize] } as React.CSSProperties}
           >
             {finished ? (
               <PrayerFinished
@@ -613,9 +618,11 @@ export function DailyPrayerFlow() {
 
             <div className={css.sessionScroll}>
               {/* The hour's icon at the head of the prayer, uncovered, with a keyline. */}
-              <div aria-hidden className={classes("icon-panel", css.column, css.sessionArt)}>
-                <img src={tileArt(artFor(time))} alt="" className={css.sessionArtImage} />
-              </div>
+              {readerPrefs.redLight ? null : (
+                <div aria-hidden className={classes("icon-panel", css.column, css.sessionArt)}>
+                  <img src={tileArt(artFor(time))} alt="" className={css.sessionArtImage} />
+                </div>
+              )}
               <div className={css.sessionBody}>
                 {intention ? <p className={classes("rubric", css.sessionFor)}>For {intention.label}</p> : null}
                 <Dialog.Title ref={sessionTitleRef} tabIndex={-1} className={css.sessionTitle}>{current.title}</Dialog.Title>
@@ -633,6 +640,41 @@ export function DailyPrayerFlow() {
             </div>
 
             <footer className={css.sessionFooter}>
+              {/* Text size and red light under the thumb, so neither means reaching for the top of the screen. */}
+              <div role="group" aria-label="Reading" className={css.sessionTools}>
+                <Button
+                  type="button"
+                  variant="ghost"
+                  size="icon"
+                  className={classes(css.sizeButton, css.sizeSmaller)}
+                  disabled={textSize === 0}
+                  onClick={() => setReaderPrefs((p) => ({ ...p, textSize: Math.max(0, textSize - 1) }))}
+                >
+                  <span aria-hidden>A</span>
+                  <span className="sr-only">Smaller text</span>
+                </Button>
+                <Button
+                  type="button"
+                  variant="ghost"
+                  size="icon"
+                  className={classes(css.sizeButton, css.sizeLarger)}
+                  disabled={textSize === SESSION_TEXT_SIZES.length - 1}
+                  onClick={() => setReaderPrefs((p) => ({ ...p, textSize: Math.min(SESSION_TEXT_SIZES.length - 1, textSize + 1) }))}
+                >
+                  <span aria-hidden>A</span>
+                  <span className="sr-only">Larger text</span>
+                </Button>
+                <Button
+                  type="button"
+                  variant="ghost"
+                  size="sm"
+                  aria-pressed={!!readerPrefs.redLight}
+                  className={classes(css.redLightButton, readerPrefs.redLight && css.soundOptionOn)}
+                  onClick={() => setReaderPrefs((p) => ({ ...p, redLight: !p.redLight }))}
+                >
+                  Red light
+                </Button>
+              </div>
               {/* Listening leads: the play button sits in the middle, large, with Back and Next on either side. */}
               <div className={css.sessionControls}>
                 <Button type="button" variant="ghost" size="icon" className={css.sessionBack} onClick={goBack} disabled={stepIndex === 0}>

@@ -359,6 +359,24 @@
   background: hsl(var(--leaf));
 }
 
+/* Red light: every colour a dim red on black, to keep the eyes dark-adapted. Set on the sheet, so it holds in any
+   theme without changing the rest of the app. */
+.sessionRed {
+  color-scheme: dark;
+  --page: 0 0% 2%;
+  --leaf: 0 0% 2%;
+  --ink: 4 62% 50%;
+  --ink-soft: 4 50% 40%;
+  --rubric: 4 72% 56%;
+  --gilt: 4 72% 56%;
+  --action: 4 66% 44%;
+  --on-action: 0 0% 2%;
+  --rule: 0 40% 14%;
+  --hover: 0 40% 7%;
+  --focus: 4 72% 56%;
+  background: hsl(var(--page));
+}
+
 .sessionHeader {
   margin-inline: auto;
   display: flex;
@@ -515,8 +533,8 @@
 
 .sessionLines {
   margin-top: var(--space-5);
-  font-size: var(--text-lg);
-  line-height: 1.75rem;
+  font-size: var(--session-text, var(--text-lg));
+  line-height: 1.75;
 }
 
 .sessionLines > * + * {
@@ -526,7 +544,7 @@
 .sessionFooter {
   flex-shrink: 0;
   border-top: 1px solid hsl(var(--rule) / 0.5);
-  padding-top: var(--space-3);
+  padding-top: var(--space-1);
   padding-bottom: max(1rem, env(safe-area-inset-bottom));
 }
 
@@ -563,4 +581,40 @@
   justify-self: end;
   border-color: hsl(var(--rule) / 0.7);
   padding-inline: var(--space-5);
+}
+
+.sessionTools {
+  margin-inline: auto;
+  margin-bottom: var(--space-2);
+  display: flex;
+  width: 100%;
+  max-width: 42rem;
+  align-items: center;
+  gap: var(--space-1);
+  padding-inline: var(--space-4);
+}
+
+.sizeButton {
+  width: var(--tap);
+  height: var(--tap);
+  font-family: "Alegreya Variable", Georgia, serif;
+  line-height: 1;
+  color: hsl(var(--ink-soft));
+}
+
+.sizeSmaller {
+  font-size: 0.9375rem;
+}
+
+.sizeLarger {
+  font-size: 1.375rem;
+}
+
+.redLightButton {
+  margin-left: auto;
+  height: var(--tap);
+  padding-inline: var(--space-3);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: hsl(var(--ink-soft));
 }
