@@ -37,7 +37,7 @@ test("full-screen prayer reads aloud from a round button in the footer", async (
 
 test("the Jesus Prayer counts on a ring you tap", async ({ page }) => {
   await page.goto("/pray?tab=counter");
-  const ring = page.getByRole("button", { name: /^Count a prayer/ });
+  const ring = page.getByRole("button", { name: /^Prayer rope\. Count a prayer/ });
   await expect(ring).toHaveAccessibleName(/Count a prayer\. 0\b/);
   await ring.click();
   await ring.click();
@@ -45,13 +45,17 @@ test("the Jesus Prayer counts on a ring you tap", async ({ page }) => {
 });
 
 test("Today shows the day's prayer as a line that fills in", async ({ page }) => {
+  // Readings count once the day's calendar has loaded, so serve it here rather than wait on orthocal.info.
+  await page.route("https://orthocal.info/api/**", (route) =>
+    route.fulfill({ json: { fast_level: 0, fast_level_desc: "No fast", feasts: [], saints: [], readings: [], abbreviated_reading_indices: [], tone: 3 } }),
+  );
   await page.clock.setFixedTime(new Date(2026, 9, 13, 7, 0));
   await page.goto("/today");
   const line = page.getByRole("navigation", { name: /Today's prayer/ });
-  await expect(line).toHaveAccessibleName("Today's prayer: 0 of 4 done");
-  await expect(line.getByRole("link", { name: "Morning: not yet" })).toBeVisible();
+  await expect(line).toHaveAccessibleName("Today's prayer: 0 of 4 said");
+  await expect(line.getByRole("link", { name: "Morning prayers: now" })).toBeVisible();
   await page.goto("/read?read=daily");
   await expect.poll(() => page.evaluate(() => localStorage.getItem("daily_rhythm:v1") ?? ""), { timeout: 20_000 }).toContain('"reading":true');
   await page.goto("/today");
-  await expect(page.getByRole("navigation", { name: /Today's prayer/ }).getByRole("link", { name: "Readings: done" })).toBeVisible();
+  await expect(page.getByRole("navigation", { name: /Today's prayer/ }).getByRole("link", { name: "The day's readings: said" })).toBeVisible();
 });
