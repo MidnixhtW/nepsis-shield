@@ -10,7 +10,7 @@ import css from "./PrayerFinished.module.css";
 const NEXT_LINE: Record<PrayerTime, string> = {
   morning: "Evening prayers come later today.",
   evening: "Night prayers come before sleep.",
-  night: "Rest in peace. Morning prayers will be here when you wake.",
+  night: "Good night. Morning prayers will be here when you wake.",
 };
 
 // Common prayer, not a count of who else is praying.

@@ -27,7 +27,7 @@ export class ChunkBoundary extends Component<Props, State> {
         <p className={css.body}>Once it opens with a connection, it stays on this phone for offline use. Today is ready now.</p>
         <div className={css.actions}>
           <Button type="button" onClick={() => window.location.reload()}>
-            Try again
+            Reload screen
           </Button>
           <Button asChild variant="outline">
             <a href="/today">Go to Today</a>

@@ -90,10 +90,13 @@
   line-height: var(--leading-snug);
 }
 
+/* Minute counts in the heading face with old-style figures: no slashed zeros. */
 .tileDuration {
   margin-top: 2px;
   display: block;
   padding-inline: 2px;
+  font-family: var(--font-heading);
+  font-variant-numeric: oldstyle-nums;
   color: hsl(var(--ink-soft));
 }
 
@@ -106,6 +109,7 @@
 @media (min-width: 40rem) {
   .list {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--space-6);
   }
 }
 
@@ -119,6 +123,7 @@
   align-items: center;
   gap: var(--space-3);
   padding-block: var(--space-3);
+  padding-inline-end: var(--space-2);
 }
 
 /* Drawn inside the row, so neighbouring rows do not cover it. */
@@ -157,6 +162,8 @@
 
 .rowDuration {
   flex-shrink: 0;
+  font-family: var(--font-heading);
+  font-variant-numeric: oldstyle-nums;
   color: hsl(var(--ink-soft));
 }
 
@@ -225,6 +232,8 @@
 .leadMeta {
   margin-top: var(--space-1);
   display: block;
+  font-family: var(--font-heading);
+  font-variant-numeric: oldstyle-nums;
   font-size: var(--text-xs);
   line-height: 1.15rem;
   color: hsl(var(--ink-soft));

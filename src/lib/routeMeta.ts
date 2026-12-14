@@ -22,7 +22,7 @@ export const PUBLIC_ROUTES: RouteMeta[] = [
   },
   {
     path: "/privacy",
-    title: `Privacy and backup – ${SITE_NAME}`,
+    title: `Data and backup – ${SITE_NAME}`,
     description: "Your notes stay on your device. Export an encrypted backup, restore it, or delete everything Nepsis Shield keeps.",
   },
   { path: "/privacy-policy", title: `Privacy Policy – ${SITE_NAME}`, description: "The Nepsis Shield privacy policy." },

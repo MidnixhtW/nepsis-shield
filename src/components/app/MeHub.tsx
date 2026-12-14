@@ -88,9 +88,9 @@ export function MeHub() {
 
       <Section title="Yours">
         <ul className={css.twoColumns}>
-          <Row to="/pray?tab=rule" label="My prayer plan" hint="Your rule of prayer: length and steps" />
+          <Row to="/pray?tab=rule" label="Rule of prayer" hint="Length and steps" />
           <Row to="/pray?tab=names" label="Prayer list" hint="Names of the living and the departed" />
-          <Row to="/pray?tab=journal" label="Journal" hint="Reflections and the day's examen" />
+          <Row to="/pray?tab=journal" label="Journal" hint="Notes and the evening examination of conscience" />
           <Row to="/pray?tab=groups" label="Prayer groups" hint="Groups you have joined" />
         </ul>
       </Section>
@@ -98,7 +98,7 @@ export function MeHub() {
       <Section title="App">
         <ul className={css.twoColumns}>
           <Row to="/settings" label="Settings" hint="Reminders, calendar, text size" />
-          <Row to="/privacy" label="Your data and backup" hint="Your data stays on this device" />
+          <Row to="/privacy" label="Data and backup" hint="Kept on this device only" />
           <Row to="/download" label="Install and share" hint="Android app, home screen, QR code" />
           <Row to="/about" label="About" hint="Purpose, sources and what's new" />
         </ul>

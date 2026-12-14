@@ -21,7 +21,7 @@
   font-size: var(--text-sm);
   line-height: 1.4rem;
   font-weight: 600;
-  color: hsl(var(--ink) / 0.8);
+  color: hsl(var(--ink-soft));
 }
 
 .footer {
@@ -36,5 +36,5 @@
 .source {
   font-size: var(--text-sm);
   line-height: 1.4rem;
-  color: hsl(var(--ink) / 0.7);
+  color: hsl(var(--ink-soft));
 }

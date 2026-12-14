@@ -24,7 +24,7 @@ export function OtherReminders() {
       await setAppReminder(key, false);
       toast.error(
         result.reason === "permission-denied"
-          ? "Notifications are turned off for Nepsis Shield. Allow them in your phone's settings."
+          ? "Notifications are off for Nepsis Shield. Turn them on in the phone's settings."
           : "Couldn't set that reminder.",
       );
     }
@@ -32,7 +32,7 @@ export function OtherReminders() {
 
   return (
     <Card id="other-reminders" className={css.card}>
-      <h2 className={css.title}>Other reminders</h2>
+      <h3 className={css.title}>Other reminders</h3>
       <p className={css.intro}>
         For days that matter in the Church. At most one of these comes in a day, besides your prayer reminders.
       </p>

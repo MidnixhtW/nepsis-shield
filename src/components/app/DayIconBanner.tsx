@@ -1,9 +1,11 @@
-import { useState } from "react";
+import { useState, type CSSProperties } from "react";
 import { format } from "date-fns";
-import { currentSeason, journeyDay, type ChurchCalendar } from "@/lib/fastingSeasons";
-import { dayIcon } from "@/lib/dayIcon";
+import { toast } from "sonner";
+import type { ChurchCalendar } from "@/lib/fastingSeasons";
+import { dayIcon, todayHeading } from "@/lib/dayIcon";
 import { SeasonRibbon } from "@/components/app/SeasonRibbon";
-import { ShareCardButton } from "@/components/app/ShareCardButton";
+import { Share } from "@/components/icons";
+import { shareCard, type ShareCardInput } from "@/lib/shareCard";
 import type { DailyData } from "@/lib/orthocal";
 import { clockDate, clockTime, prayerHourName, useNow } from "@/lib/prayerHours";
 import { useResponderMode } from "@/lib/responderMode";
@@ -12,7 +14,8 @@ import css from "./DayIconBanner.module.css";
 
 // The top of Today: the day's icon, whole and uncropped, in a thin brass mount, with its credit as the
 // caption. Nothing is written on the icon itself, so no word covers a holy face. Under it, left aligned, the feast or
-// season in ink behind the season's ribbon, one line of facts for the day, the fast and the tone, then Share.
+// season in ink behind the season's ribbon, one line of facts for the day ending in a small Share button, then the fast
+// and the tone.
 export function DayIconBanner({
   today,
   calendar,
@@ -36,27 +39,22 @@ export function DayIconBanner({
   const icon = dayIcon(today, calendar);
   const [failed, setFailed] = useState(false);
   const firstSaint = saints?.find(Boolean);
-  const ordinary = icon.title === "Today";
-  const active = currentSeason(today, calendar);
-  // A named day inside a season (the Sunday of the Forefathers, Palm Sunday) leads the heading; the season and its
-  // day move to the line under it. Plain days are titled "Nativity Fast, day 12" and keep the season as the heading.
-  const seasonDay = active && icon.title === active.season.name ? journeyDay(active.season, active.index, calendar).title : "";
-  const namedDay = active && seasonDay && !seasonDay.startsWith(active.season.name) ? seasonDay : "";
-  const heading = namedDay || (ordinary && firstSaint ? firstSaint : ordinary ? format(today, "EEEE, MMMM d") : icon.title);
+  // The heading names the day from the season's journey first (Lazarus Saturday, Thomas Sunday, the Procession of the
+  // Cross), then a feast, then the season. The icon only gives the image.
+  const named = todayHeading(today, calendar);
+  const ordinary = named.source === "ordinary";
+  const heading = named.heading || (firstSaint ? firstSaint : format(today, "EEEE, MMMM d"));
   const fast = fasting ? fastBadge(fasting) : null;
-  // One line of facts under the heading: the date (moved here from the app header), the season's day, and the saint
-  // when the heading is a feast. When the heading is already the date, it is not said twice.
+  // One line of facts under the heading: the date (moved here from the app header), where the season stands, said the
+  // Church's way ("Nativity Fast, fifth week"), and the saint when the heading is a feast. When the heading is already
+  // the date, it is not said twice.
   const now = useNow();
   const [role] = useResponderMode();
   const headingIsDate = ordinary && !firstSaint;
   const line = [
     headingIsDate ? clockTime(now, role) : clockDate(now, role, today),
     westernSeason ?? "",
-    active
-      ? icon.title === active.season.name && !namedDay
-        ? `day ${active.index + 1} of ${active.season.length}`
-        : `${active.season.name}, day ${active.index + 1} of ${active.season.length}`
-      : "",
+    named.time,
     !ordinary && firstSaint ? `We remember ${firstSaint}` : "",
   ]
     .filter(Boolean)
@@ -70,10 +68,19 @@ export function DayIconBanner({
         <span className={css.titleText}>{heading}</span>
       </Heading>
       {/* The hour of prayer follows the facts on wider screens, as the header used to show it. */}
-      <p className={classes(css.line, !line && css.lineEmpty)}>
-        {line}
-        <span className={css.hour}>{line ? " · " : ""}{prayerHourName(now)}</span>
-      </p>
+      <div className={css.lineRow}>
+        <p className={classes(css.line, !line && css.lineEmpty)}>
+          {line}
+          <span className={css.hour}>{line ? " · " : ""}{prayerHourName(now)}</span>
+        </p>
+        <ShareDayButton
+          card={{
+            context: format(today, "EEEE, MMMM d"),
+            text: ordinary && firstSaint ? `Today we remember ${firstSaint}` : heading,
+            imageUrl: icon.imageUrl,
+          }}
+        />
+      </div>
       {fast || tone ? (
         <ul aria-label="At a glance" className={css.glance}>
           {fast ? (
@@ -89,17 +96,6 @@ export function DayIconBanner({
     </>
   );
 
-  const share = (
-    <ShareCardButton
-      card={{
-        context: format(today, "EEEE, MMMM d"),
-        text: ordinary && firstSaint ? `Today we remember ${firstSaint}` : icon.title,
-        imageUrl: icon.imageUrl,
-      }}
-      fileName="today.png"
-    />
-  );
-
   return (
     <section aria-label="Today's feast or season" className={css.section}>
       {!failed ? (
@@ -113,9 +109,9 @@ export function DayIconBanner({
               width={icon.width}
               height={icon.height}
               decoding="async"
-              // A definite height before the file arrives, so the words below do not jump when it loads: 40% of the
-              // screen, or less where the phone is too narrow for the icon's proportions.
-              style={{ height: `min(40vh, calc((100vw - 2rem) * ${(icon.height / icon.width).toFixed(4)}))` }}
+              // A definite height before the file arrives, so the words below do not jump when it loads. The stylesheet
+              // caps it to part of the screen, or less where the phone is too narrow for the icon's proportions.
+              style={{ "--icon-ratio": (icon.height / icon.width).toFixed(4) } as CSSProperties}
               onError={() => setFailed(true)}
               className={classes("icon-panel", css.icon)}
             />
@@ -127,15 +123,39 @@ export function DayIconBanner({
             </figcaption>
           </figure>
           <div className={css.words}>{words}</div>
-          <div className={css.shareAlone}>{share}</div>
         </>
       ) : (
-        <>
-          <div className={css.wordsAlone}>{words}</div>
-          <div className={css.shareAlone}>{share}</div>
-        </>
+        <div>{words}</div>
       )}
     </section>
+  );
+}
+
+// Share makes a story-sized image of the day and opens the share sheet. It is a small icon at the end of the date line,
+// with a full tap area, so it does not stand above Begin.
+function ShareDayButton({ card }: { card: ShareCardInput }) {
+  const [busy, setBusy] = useState(false);
+  async function share() {
+    setBusy(true);
+    try {
+      const result = await shareCard(card, "today.png");
+      if (result === "saved") toast.success("Image saved.");
+    } catch (error) {
+      if ((error as Error)?.name !== "AbortError") toast.error("Couldn't make the image on this phone.");
+    } finally {
+      setBusy(false);
+    }
+  }
+  return (
+    <button
+      type="button"
+      disabled={busy}
+      onClick={() => void share()}
+      aria-label={busy ? "Making image" : "Share today"}
+      className={css.share}
+    >
+      <Share className={css.shareIcon} />
+    </button>
   );
 }
 

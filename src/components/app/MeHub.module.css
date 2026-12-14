@@ -131,7 +131,7 @@
 }
 
 .versionRow {
-  padding: var(--space-2) var(--space-1) 0;
+  padding: var(--space-2) 0 0;
 }
 
 .version {

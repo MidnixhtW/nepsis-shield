@@ -7,7 +7,7 @@ export function PolicyLinks({ className }: { className?: string }) {
   return (
     <nav aria-label="Policies" className={classes(css.nav, className)}>
       <Link to="/privacy-policy" className={css.link}>
-        Privacy and what is stored
+        Privacy Policy
       </Link>
     </nav>
   );

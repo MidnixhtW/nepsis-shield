@@ -33,9 +33,8 @@
 }
 
 .modeBox {
-  border: var(--hairline);
-  border-radius: var(--radius);
-  padding: var(--space-4);
+  border-top: var(--hairline);
+  padding-top: var(--space-3);
 }
 
 .modeLabel {
@@ -53,14 +52,16 @@
 }
 
 .mode {
-  border: var(--hairline);
-  border-radius: var(--radius);
-  padding-inline: var(--space-3);
+  border: 0;
+  border-bottom: 2px solid transparent;
+  border-radius: 0;
+  padding-inline: var(--space-2);
 }
 
 .mode[data-state="on"] {
-  border-color: hsl(var(--ink));
-  background-color: hsl(var(--hover));
+  border-bottom-color: hsl(var(--ink));
+  background-color: transparent;
+  font-weight: 600;
 }
 
 .steps {
@@ -119,10 +120,9 @@
 }
 
 .customizeTrigger {
-  border: var(--hairline);
-  border-radius: var(--radius);
-  background-color: hsl(var(--wash) / 0.2);
-  padding-inline: var(--space-4);
+  border-top: var(--hairline);
+  border-radius: 0;
+  padding-inline: 0;
   text-align: left;
   text-decoration-line: none;
 }

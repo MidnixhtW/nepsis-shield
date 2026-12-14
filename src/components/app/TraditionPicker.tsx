@@ -21,8 +21,8 @@ export function TraditionPicker({ onChosen }: { onChosen?: (tradition: Tradition
               role="radio"
               aria-checked={selected}
               onClick={() => {
+                markTraditionChosen(option.id);
                 updateSettings(traditionPatch(option.id, settings));
-                markTraditionChosen();
                 onChosen?.(option.id);
               }}
               className={css.option}

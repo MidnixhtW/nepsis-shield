@@ -5,6 +5,7 @@ import { Separator } from "@/components/ui/separator";
 import { classes } from "@/lib/classes";
 import css from "./ParishFinder.module.css";
 import { useSettings } from "@/hooks/useSettings";
+import { getTradition } from "@/lib/tradition";
 
 type Locator = {
   label: string;
@@ -66,7 +67,7 @@ const MORE_JURISDICTIONS: Locator[] = [
   },
 ];
 
-function primaryLocatorsFor(jurisdiction: string): Locator[] {
+function primaryLocatorsFor(jurisdiction: string, ukrainian = false): Locator[] {
   // Keep this intentionally simple: official directories where we can.
   if (jurisdiction === "goarch") {
     return [
@@ -129,6 +130,13 @@ function primaryLocatorsFor(jurisdiction: string): Locator[] {
     ];
   }
 
+  if (jurisdiction === "ruthenian" && ukrainian) {
+    return [
+      { label: "Ukrainian Catholic Archeparchy of Philadelphia", url: "https://ukrarcheparchy.us/", hint: "Ukrainian Greek Catholic Church in the U.S." },
+      EASTERN_CATHOLIC_DIRECTORY,
+    ];
+  }
+
   if (jurisdiction === "ruthenian") {
     return [
       { label: "Byzantine Catholic Archeparchy of Pittsburgh", url: "https://www.archpitt.org/", hint: "Byzantine Catholic Metropolitan Church (Ruthenian)" },
@@ -174,7 +182,7 @@ function LocatorButtons({ items }: { items: Locator[] }) {
 
 export function ParishFinder() {
   const { settings } = useSettings();
-  const primary = primaryLocatorsFor(settings.jurisdiction);
+  const primary = primaryLocatorsFor(settings.jurisdiction, getTradition(settings) === "ukrainian-catholic");
   const more = uniqueByUrl(MORE_JURISDICTIONS.filter((l) => !primary.some((p) => p.url === l.url)));
 
   return (

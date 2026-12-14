@@ -66,7 +66,7 @@ async function call<T>(method: "GET" | "POST", query: string, body?: unknown, me
   const isJson = (response.headers.get("content-type") ?? "").includes("application/json");
   const data = (isJson ? await response.json().catch(() => null) : null) as ({ error?: string } & Record<string, unknown>) | null;
   if (!response.ok || !data) {
-    throw new GroupServiceError(response.status, data?.error ?? "Prayer groups are not available right now. Try again in a few minutes.");
+    throw new GroupServiceError(response.status, data?.error ?? "Prayer groups are down for now. Everything else in the app still works.");
   }
   return data as T;
 }

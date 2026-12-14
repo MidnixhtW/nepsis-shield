@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { VerseFathers } from "@/components/app/VerseFathers";
-import { ChevronLeft, ChevronRight, ExternalLink } from "@/components/icons";
+import { ChevronDown, ChevronLeft, ChevronRight, ExternalLink } from "@/components/icons";
 import { BIBLE_BOOKS, getBookByName } from "@/lib/bible/books";
 import {
   apiNameForBook,
@@ -380,7 +380,7 @@ export function OrthodoxBible() {
           <div>
             <h2 className={css.title}>Bible</h2>
             <p className={css.note}>
-              OSB-aligned book list. Text is from public sources (not the OSB translation).
+              Translations: NKJV, Septuagint (Brenton), KJV, WEB
             </p>
           </div>
         </div>
@@ -388,129 +388,136 @@ export function OrthodoxBible() {
         <Separator className={css.separator} />
 
         <div className={css.settings}>
-          <div className={css.baseRow}>
-            <div className={css.baseField}>
-              <span className={css.label}>Base text</span>
-              <ToggleGroup
-                type="single"
-                aria-label="Bible base translation"
-                value={base}
-                onValueChange={(v) => {
-                  if (v) setBase(v as BaseTranslation);
-                }}
-                className={css.actions}
-              >
-                <ToggleGroupItem
-                  value="orthodox"
-                  className={css.option}
-                >
-                  LXX + NKJV
-                </ToggleGroupItem>
-                <ToggleGroupItem
-                  value="nkjv"
-                  className={css.option}
-                >
-                  NKJV
-                </ToggleGroupItem>
-                <ToggleGroupItem
-                  value="lxx"
-                  className={css.option}
-                >
-                  LXX
-                </ToggleGroupItem>
-                <ToggleGroupItem
-                  value="web"
-                  className={css.option}
-                >
-                  WEB
-                </ToggleGroupItem>
-                <ToggleGroupItem
-                  value="kjv"
-                  className={css.option}
-                >
-                  KJV
-                </ToggleGroupItem>
-              </ToggleGroup>
-            </div>
-
-            <div className={css.actions}>
-              <Button
-                type="button"
-                variant="outline"
-                className={css.linkButton}
-                onClick={copyLinkToHere}
-              >
-                {copied === "link" ? "Copied" : "Copy link"}
-              </Button>
-
-              <Button
-                asChild
-                variant="outline"
-                className={classes("btn-wrap", css.linkButton)}
-              >
-                <a
-                  href="https://www.oca.org/questions/scripture/canon-of-scripture"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                ><span className="sr-only"> (opens in a new tab) </span>
-                  OCA: Canon of Scripture <ExternalLink className={css.trailingIcon} />
-                </a>
-              </Button>
-            </div>
-          </div>
-
-          <div>
-            <div className={css.appearanceHead}>
-              <h3 className={css.appearanceTitle}>
-                Reading appearance
-              </h3>
-              <div className={css.appearanceSummary}>
-                {prefs.fontSize}px
-                <span aria-hidden className={css.dot}>·</span>
-                {prefs.lineWidth === "wide" ? "Wide" : "Comfort"}
-              </div>
-            </div>
-
-            <div className={css.appearance}>
-              <div className={css.field}>
-                <p className={css.label}>Font size</p>
-                <ReaderFontSizeSlider
-                  value={prefs.fontSize}
-                  onChange={(fontSize) => setPrefs((p) => ({ ...p, fontSize }))}
-                />
-              </div>
-
-              <div className={css.field}>
-                <p className={css.label}>Line width</p>
+          {/* Scripture comes first; the translation and the look of the page wait behind one tap. */}
+          <details className={css.options}>
+            <summary className={css.optionsSummary}>
+              Reading options
+              <ChevronDown aria-hidden className={css.optionsChevron} />
+            </summary>
+            <div className={css.optionsBody}>
+              <div className={css.baseField}>
+                <span className={css.label}>Base text</span>
                 <ToggleGroup
                   type="single"
-                  aria-label="Bible reading line width"
-                  value={prefs.lineWidth}
+                  aria-label="Bible base translation"
+                  value={base}
                   onValueChange={(v) => {
-                    if (!v) return;
-                    setPrefs((p) => ({ ...p, lineWidth: v as ReadPrefs["lineWidth"] }));
+                    if (v) setBase(v as BaseTranslation);
                   }}
-                  className={css.widthGroup}
+                  className={css.actions}
                 >
                   <ToggleGroupItem
-                    value="normal"
-                    className={css.widthOption}
+                    value="orthodox"
+                    className={css.option}
                   >
-                    Comfort
+                    LXX + NKJV
                   </ToggleGroupItem>
                   <ToggleGroupItem
-                    value="wide"
-                    className={css.widthOption}
+                    value="nkjv"
+                    className={css.option}
                   >
-                    Wide
+                    NKJV
+                  </ToggleGroupItem>
+                  <ToggleGroupItem
+                    value="lxx"
+                    className={css.option}
+                  >
+                    LXX
+                  </ToggleGroupItem>
+                  <ToggleGroupItem
+                    value="web"
+                    className={css.option}
+                  >
+                    WEB
+                  </ToggleGroupItem>
+                  <ToggleGroupItem
+                    value="kjv"
+                    className={css.option}
+                  >
+                    KJV
                   </ToggleGroupItem>
                 </ToggleGroup>
               </div>
+
+              <div>
+                <div className={css.appearanceHead}>
+                  <h3 className={css.appearanceTitle}>
+                    Reading appearance
+                  </h3>
+                  <div className={css.appearanceSummary}>
+                    {prefs.fontSize}px
+                    <span aria-hidden className={css.dot}>·</span>
+                    {prefs.lineWidth === "wide" ? "Wide" : "Comfort"}
+                  </div>
+                </div>
+
+                <div className={css.appearance}>
+                  <div className={css.field}>
+                    <p className={css.label}>Font size</p>
+                    <ReaderFontSizeSlider
+                      value={prefs.fontSize}
+                      onChange={(fontSize) => setPrefs((p) => ({ ...p, fontSize }))}
+                    />
+                  </div>
+
+                  <div className={css.field}>
+                    <p className={css.label}>Line width</p>
+                    <ToggleGroup
+                      type="single"
+                      aria-label="Bible reading line width"
+                      value={prefs.lineWidth}
+                      onValueChange={(v) => {
+                        if (!v) return;
+                        setPrefs((p) => ({ ...p, lineWidth: v as ReadPrefs["lineWidth"] }));
+                      }}
+                      className={css.widthGroup}
+                    >
+                      <ToggleGroupItem
+                        value="normal"
+                        className={css.widthOption}
+                      >
+                        Comfort
+                      </ToggleGroupItem>
+                      <ToggleGroupItem
+                        value="wide"
+                        className={css.widthOption}
+                      >
+                        Wide
+                      </ToggleGroupItem>
+                    </ToggleGroup>
+                  </div>
+                </div>
+              </div>
             </div>
+          </details>
+
+          <div className={css.actions}>
+            <Button
+              type="button"
+              variant="outline"
+              className={css.linkButton}
+              onClick={copyLinkToHere}
+            >
+              {copied === "link" ? "Copied" : "Copy link"}
+            </Button>
+
+            <Button
+              asChild
+              variant="outline"
+              className={classes("btn-wrap", css.linkButton)}
+            >
+              <a
+                href="https://www.oca.org/questions/scripture/canon-of-scripture"
+                target="_blank"
+                rel="noopener noreferrer"
+              ><span className="sr-only"> (opens in a new tab) </span>
+                OCA: Canon of Scripture <ExternalLink className={css.trailingIcon} />
+              </a>
+            </Button>
           </div>
 
           <p className={css.muted}>
-            Bible text comes from bible-api.com and bolls.life. New King James Version® copyright © 1982 by Thomas Nelson. Brenton's Septuagint (1851), the KJV, the WEB and the Douay-Rheims are in the public domain.
+            New King James Version® copyright © 1982 by Thomas Nelson. Brenton's Septuagint (1851), the KJV, the WEB and the Douay-Rheims are in the public domain.
           </p>
         </div>
       </Card>
@@ -711,7 +718,6 @@ export function OrthodoxBible() {
                 <div>
                   <div className={css.titleRow}>
                     <h3 className={css.subtitle}>{browseTitle}</h3>
-                    <span className={css.source}>{browseSource === "bolls" ? "Source: bolls.life" : "Source: bible-api.com"}</span>
                     {book?.deuterocanon ? (
                       <span className={css.badge}>Orthodox book</span>
                     ) : null}
@@ -727,9 +733,9 @@ export function OrthodoxBible() {
               {browseQuery.isError ? (
                 <div className={css.failure}>
                   <p className={css.error}>
-                    Couldn't load {bookName} {chapter} from the current public text sources.
+                    Couldn't load {bookName} {chapter}. Chapters you have already opened still read offline.
                   </p>
-                  <Button variant="outline" disabled={browseQuery.isFetching} onClick={() => void browseQuery.refetch()}>{browseQuery.isFetching ? "Retrying…" : "Retry chapter"}</Button>
+                  <Button variant="outline" disabled={browseQuery.isFetching} onClick={() => void browseQuery.refetch()}>{browseQuery.isFetching ? "Reloading…" : "Reload chapter"}</Button>
                   <p className={css.muted}>
                     Some books of the Orthodox canon are missing from the public texts this reader uses. The OCA explains the canon:
                   </p>
@@ -744,7 +750,7 @@ export function OrthodoxBible() {
                   </Button>
                 </div>
               ) : browseQuery.isLoading ? (
-                <p className={css.muted}>Fetching chapter…</p>
+                <p className={css.muted}>Loading {bookName} {chapter}…</p>
               ) : browseVerses.length ? (
                 <div data-bible-reader tabIndex={0} aria-label={`${browseTitle} reading text; J for previous chapter, K for next chapter`} className={classes(readerClass, css.readerFocusable)} style={readerStyle}>
                   {browseVerses.map((v, idx) => (
@@ -809,9 +815,8 @@ export function OrthodoxBible() {
                 <div>
                   <div className={css.titleRow}>
                     <h3 className={css.subtitle}>
-                      {refQuery.isLoading ? "Loading…" : refQuery.data?.reference || refSubmitted}
+                      {refQuery.isLoading ? `Looking up ${refSubmitted}…` : refQuery.data?.reference || refSubmitted}
                     </h3>
-                    <span className={css.source}>{refSource === "bolls" ? "Source: bolls.life" : "Source: bible-api.com"}</span>
                   </div>
                   <p className={css.note}>
                     Text source translation: “{refQuery.data?.translation_id || base}”
@@ -856,12 +861,12 @@ export function OrthodoxBible() {
               {refQuery.isError ? (
                 <div className={css.refFailure}>
                   <p role="status" className={css.error}>
-                    Couldn't load that reference. Check your connection, try another translation, or use Browse.
+                    Couldn't load that passage. Check your signal, or choose another translation.
                   </p>
-                  <Button variant="outline" className={css.retry} disabled={refQuery.isFetching} onClick={() => void refQuery.refetch()}>{refQuery.isFetching ? "Retrying…" : "Retry passage"}</Button>
+                  <Button variant="outline" className={css.retry} disabled={refQuery.isFetching} onClick={() => void refQuery.refetch()}>{refQuery.isFetching ? "Reloading…" : "Reload passage"}</Button>
                 </div>
               ) : refQuery.isLoading ? (
-                <p className={css.muted}>Fetching passage…</p>
+                <p className={css.muted}>Loading {refSubmitted}…</p>
               ) : (refQuery.data?.verses?.length ?? 0) ? (
                 <div className={readerClass} style={readerStyle}>
                   {(refQuery.data?.verses ?? []).map((v, idx) => (

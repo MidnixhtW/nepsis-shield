@@ -3,9 +3,9 @@ import { expect, test } from "./fixtures";
 test("Me holds Settings, and the header menu holds search and the theme picker", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/today");
-  await page.getByRole("navigation", { name: "Mobile primary navigation" }).getByRole("radio", { name: /Go to Me/ }).click();
+  await page.getByRole("navigation", { name: "Mobile primary navigation" }).getByRole("link", { name: /Go to Me/ }).click();
   await expect(page).toHaveURL(/\/me$/);
-  await expect(page.getByRole("heading", { name: "Your prayer life" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Prayer life" })).toBeVisible();
   await expect(page.getByRole("link", { name: /^Settings/ }).first()).toBeVisible();
   await page.getByRole("button", { name: "Open menu" }).click();
   const menu = page.getByRole("dialog");

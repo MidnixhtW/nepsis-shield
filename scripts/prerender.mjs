@@ -87,8 +87,11 @@ const pkg = JSON.parse(await readFile(path.join(root, "package.json"), "utf8"));
 await writeFile(path.join(dist, "version.json"), `${JSON.stringify({ version: pkg.version })}\n`);
 
 // Every script and style the build made, so the service worker can keep screens the person never opened
-// (Saints, About, a saint's page) for the day there is no signal. Fonts load with the CSS and are cached as used.
-const assets = (await readdir(path.join(dist, "assets"))).filter((name) => /\.(js|css)$/.test(name)).map((name) => `/assets/${name}`);
+// (Saints, About, a saint's page) for the day there is no signal. The Latin fonts, upright and italic, go too, so
+// italic rubrics keep their face offline; other scripts (Greek, Cyrillic) are cached as used.
+const assets = (await readdir(path.join(dist, "assets")))
+  .filter((name) => /\.(js|css)$/.test(name) || /-latin-[a-z0-9]+-(normal|italic)-[^.]+\.woff2$/.test(name))
+  .map((name) => `/assets/${name}`);
 await writeFile(path.join(dist, "asset-list.json"), `${JSON.stringify(assets)}\n`);
 
 await rm(serverOut, { recursive: true, force: true });

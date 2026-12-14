@@ -24,15 +24,13 @@ import {
 } from "@/lib/ruleOfVigilance";
 import { RuleVariantPicker } from "@/components/app/RuleVariantPicker";
 import { Switch } from "@/components/ui/switch";
-import { nativeRemindersAvailable } from "@/lib/systemPrayerReminders";
-import { turnOnPrayerReminder } from "@/lib/prayerReminderPrefs";
+import { Capacitor } from "@capacitor/core";
 import { toast } from "sonner";
 import { BrandMark } from "@/components/app/BrandMark";
 import { useSettings } from "@/hooks/useSettings";
 import type { CalendarMode } from "@/lib/settings";
 import { TraditionPicker } from "@/components/app/TraditionPicker";
 import { getTradition, isEasternCatholic, traditionChosen } from "@/lib/tradition";
-import { recommendedTime } from "@/content/dailyPrayerSteps";
 import css from "./QuickStartDialog.module.css";
 
 export const ONBOARDING_KEY = "onboarding:quickstart_done";
@@ -129,7 +127,7 @@ const rhythmOptions: RhythmOption[] = [
 
 function StepDots({ index }: { index: number }) {
   return (
-    <div className={css.dots} aria-label="Onboarding progress">
+    <div className={css.dots} role="img" aria-label={`Setup progress: step ${index + 1} of ${steps.length}`}>
       {steps.map((step, i) => (
         <span
           key={step}
@@ -193,7 +191,9 @@ function RulePreview({ rule, onVariantChange }: { rule: RuleOfVigilance; onVaria
 
   return (
     <div className={css.preview}>
-      <h2 id="onboarding-title" className={css.previewTitle}>Your daily prayer plan</h2>
+      <Dialog.Title asChild>
+        <h2 className={css.previewTitle}>Rule of prayer</h2>
+      </Dialog.Title>
       <p className={css.previewSubtitle}>{rule.title}</p>
       <p className={css.previewNote}>{rule.pastoralNote}</p>
       <p className={css.previewLabel}>Choose a version</p>
@@ -217,8 +217,8 @@ function RuleSoFar({ rule }: { rule: RuleOfVigilance }) {
     ["Under pressure", withoutLabel(rule.underPressure)],
   ];
   return (
-    <aside aria-label="Your rule so far" aria-live="polite" className={css.soFar}>
-      <p className={css.soFarLabel}>Your rule so far</p>
+    <aside aria-label="Rule so far" aria-live="polite" className={css.soFar}>
+      <p className={css.soFarLabel}>Rule so far</p>
       <p className={css.soFarTitle}>{rule.title}</p>
       <dl className={css.soFarRows}>
         {rows.map(([label, body]) => (
@@ -248,9 +248,12 @@ export function QuickStartDialog({ children }: { children: ReactNode }) {
   const navigate = useNavigate();
   const location = useLocation();
   const done = () => Boolean(getStoredItem<boolean>(ONBOARDING_KEY));
-  // Opens by itself on a first visit unless setup was skipped earlier in this visit.
+  // Opens by itself on a first visit to Today unless setup was skipped earlier in this visit. A shared link to any
+  // other screen opens that screen; SetupRuleCard on Today offers setup later.
   const [open, setOpen] = useState(() => {
     if (done()) return false;
+    const onToday = (location.pathname === "/" || location.pathname === "/today") && !location.search;
+    if (!onToday) return false;
     if ((location.state as { lookAround?: boolean } | null)?.lookAround) defer();
     return !isDeferred();
   });
@@ -262,8 +265,8 @@ export function QuickStartDialog({ children }: { children: ReactNode }) {
   const [selectedNeeds, setSelectedNeeds] = useState<VigilanceNeed[]>([]);
   const [selectedVariant, setSelectedVariant] = useState<string | undefined>(undefined);
   const [selectedRhythm, setSelectedRhythm] = useState<VigilanceRhythm>("morning");
-  // Android only. Off until turned on.
-  const canRemind = nativeRemindersAvailable();
+  // Android only (the same test as nativeRemindersAvailable, whose module loads only when a reminder is set). Off until turned on.
+  const canRemind = Capacitor.isNativePlatform() && Capacitor.isPluginAvailable("LocalNotifications");
   const [remind, setRemind] = useState(false);
   const reminderKey = selectedRhythm === "evening" ? "night" : "morning";
   const [remindAt, setRemindAt] = useState<Record<"morning" | "night", string>>({ morning: "07:00", night: "21:30" });
@@ -327,9 +330,12 @@ export function QuickStartDialog({ children }: { children: ReactNode }) {
     setStoredItem(ONBOARDING_KEY, true);
     if (canRemind && remind) {
       const time = remindAt[reminderKey];
-      void turnOnPrayerReminder(reminderKey, time).then((result) => {
-        if (result.ok) toast.success(`${reminderKey === "night" ? "Night" : "Morning"} prayer reminder set for ${time}.`);
-      });
+      void import("@/lib/prayerReminderPrefs")
+        .then(({ turnOnPrayerReminder }) => turnOnPrayerReminder(reminderKey, time))
+        .then((result) => {
+          if (result.ok) toast.success(`${reminderKey === "night" ? "Night" : "Morning"} prayer reminder set for ${time}.`);
+        })
+        .catch(() => {});
     }
     setOpen(false);
     navigate("/today");
@@ -350,12 +356,25 @@ export function QuickStartDialog({ children }: { children: ReactNode }) {
     setStepIndex((current) => Math.min(current + 1, steps.length - 1));
   }
 
-  // The one way out of setup: go to the prayers of the hour. SetupRuleCard on Today brings setup back.
-  const prayerTime = recommendedTime();
-  function skipToPrayers() {
+  // Skipping stays on the current screen. SetupRuleCard on Today brings setup back.
+  function skipForNow() {
     defer();
     setOpen(false);
-    navigate(`/pray?tab=daily&begin=${prayerTime}`);
+  }
+
+  // Start on the step's heading rather than the first button, so Skip does not look like the default.
+  function focusHeading(event: Event) {
+    const heading = scrollArea.current?.querySelector<HTMLElement>("h1, h2");
+    if (!heading) return;
+    event.preventDefault();
+    heading.tabIndex = -1;
+    heading.focus();
+  }
+
+  // Nothing opened setup when it shows by itself, so give focus to the page that appears behind it.
+  function focusPage(event: Event) {
+    event.preventDefault();
+    document.getElementById("main-content")?.focus();
   }
 
   if (!open) return <>{children}</>;
@@ -367,8 +386,9 @@ export function QuickStartDialog({ children }: { children: ReactNode }) {
           className={css.dialog}
           aria-describedby={undefined}
           onInteractOutside={(event) => event.preventDefault()}
+          onOpenAutoFocus={focusHeading}
+          onCloseAutoFocus={focusPage}
         >
-          <Dialog.Title className="sr-only">Set up your daily rule, Step {stepIndex + 1} of {steps.length}</Dialog.Title>
 
       <div className={css.frame}>
         <header className={css.header}>
@@ -387,8 +407,8 @@ export function QuickStartDialog({ children }: { children: ReactNode }) {
             <StepDots index={stepIndex} />
           </div>
           <div className={css.headerEnd}>
-            <Button type="button" variant="ghost" className={css.quiet} onClick={skipToPrayers}>
-              Skip to {prayerTime} prayers
+            <Button type="button" variant="ghost" className={css.quiet} onClick={skipForNow}>
+              Skip for now
             </Button>
           </div>
         </header>
@@ -398,9 +418,11 @@ export function QuickStartDialog({ children }: { children: ReactNode }) {
           {step === "welcome" ? (
             <section className={css.narrow}>
               <BrandMark detail="full" title="Nepsis Shield" className={css.brand} />
-              <h1 id="onboarding-title" className={classes(css.pageTitle, css.welcomeTitle)}>
-                A small rule of prayer you can keep
-              </h1>
+              <Dialog.Title asChild>
+                <h1 className={classes(css.pageTitle, css.welcomeTitle)}>
+                  A small rule of prayer you can keep
+                </h1>
+              </Dialog.Title>
               <p className={css.welcomeLead}>
                 Answer a few short questions and we&rsquo;ll set out morning and evening prayers that fit your day. You can change them any
                 time.
@@ -411,9 +433,11 @@ export function QuickStartDialog({ children }: { children: ReactNode }) {
           {step === "church" ? (
             <section>
               <div className={css.narrow}>
-                <h1 id="onboarding-title" className={css.pageTitle}>
-                  How do you pray?
-                </h1>
+                <Dialog.Title asChild>
+                  <h1 className={css.pageTitle}>
+                    How do you pray?
+                  </h1>
+                </Dialog.Title>
                 <p className={css.lead}>
                   The prayers, fasting notes and church links follow your answer. Not sure yet? Continue, and the app asks again on Today.
                 </p>
@@ -427,9 +451,11 @@ export function QuickStartDialog({ children }: { children: ReactNode }) {
           {step === "about" ? (
             <section>
               <div className={css.narrow}>
-                <h1 id="onboarding-title" className={css.pageTitle}>
-                  Your calling
-                </h1>
+                <Dialog.Title asChild>
+                  <h1 className={css.pageTitle}>
+                    Role
+                  </h1>
+                </Dialog.Title>
                 <p className={css.lead}>
                   Most people choose Everyday life. If you serve in the military, police, fire, EMS, dispatch, corrections, or as a chaplain, choose it and the app adds support for your work.
                 </p>
@@ -453,7 +479,7 @@ export function QuickStartDialog({ children }: { children: ReactNode }) {
               <h2 className={css.sectionTitle}>Which calendar does your parish keep?</h2>
               <p className={css.sectionLead}>
                 {easternCatholic
-                  ? "Most Melkite and Ruthenian parishes in the Americas keep the New Calendar with Pascha on the Western date. Ask your parish."
+                  ? "Most Melkite and Byzantine Catholic parishes in the U.S. keep \"New Calendar, Pascha with Rome\". Many Melkite parishes in the Middle East keep Pascha with the Orthodox. Ask your parish."
                   : "Fasts, feasts, and readings follow it. Nativity on December 25 is New Calendar; on January 7, Old Calendar. Not sure? Keep New Calendar."}
               </p>
               <div className={css.calendarChoices}>
@@ -473,9 +499,11 @@ export function QuickStartDialog({ children }: { children: ReactNode }) {
           {step === "need" ? (
             <section>
               <div className={css.narrow}>
-                <h1 id="onboarding-title" className={css.pageTitle}>
-                  Where you most need watchfulness
-                </h1>
+                <Dialog.Title asChild>
+                  <h1 className={css.pageTitle}>
+                    Where you most need watchfulness
+                  </h1>
+                </Dialog.Title>
                 <p className={css.lead}>
                   Pick up to {MAX_VIGILANCE_NEEDS}. Your first choice leads your rule; the others add a practice each.
                 </p>
@@ -506,9 +534,11 @@ export function QuickStartDialog({ children }: { children: ReactNode }) {
           {step === "rhythm" ? (
             <section>
               <div className={css.narrow}>
-                <h1 id="onboarding-title" className={css.pageTitle}>
-                  When you can pray
-                </h1>
+                <Dialog.Title asChild>
+                  <h1 className={css.pageTitle}>
+                    When you can pray
+                  </h1>
+                </Dialog.Title>
                 <p className={css.lead}>
                   Choose a rhythm you can keep. A small rule kept in peace is a good beginning.
                 </p>
@@ -566,7 +596,7 @@ export function QuickStartDialog({ children }: { children: ReactNode }) {
             onClick={next}
             disabled={step === "need" && selectedNeeds.length === 0}
           >
-            {step === "rule" ? "Seal this Daily Rule" : "Continue"}
+            {step === "rule" ? "Save this rule" : "Continue"}
           </Button>
         </div>
       </div>

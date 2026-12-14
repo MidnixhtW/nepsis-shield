@@ -22,7 +22,7 @@ export const en = {
 
   "pray.title": "Pray",
   "learn.title": "Learn",
-  "me.title": "Your prayer life",
+  "me.title": "Prayer life",
   "read.title": "Read",
 } as const;
 

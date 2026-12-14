@@ -226,7 +226,7 @@ function SectionPractice({ prayer, section, onNext }: { prayer: PrayerToLearn; s
           <div className={css.actions}>
             {level > 0 ? (
               <Button variant="outline" onClick={() => setPeek((value) => !value)}>
-                {peek ? "Hide it again" : "Show me"}
+                {peek ? "Hide the words" : "Show the words"}
               </Button>
             ) : null}
             <Button onClick={advance} disabled={peek}>
@@ -321,7 +321,7 @@ function ReviewSession() {
   if (!current) {
     return (
       <Card className={css.reviewDone}>
-        <h2 className={css.reviewTitle}>{queue.length ? "Review done." : "Nothing to review today."}</h2>
+        <h2 className={css.reviewTitle}>{queue.length ? "Review done" : "Nothing to review today"}</h2>
         <p className={css.muted}>Each section comes back a little later every time you remember it.</p>
         <Button asChild className={css.fit}><Link to={LIST_URL}>All prayers</Link></Button>
       </Card>
@@ -376,7 +376,7 @@ function PrayerList() {
   return (
     <div className={css.page}>
       <Card className={css.card}>
-        <h2 className={css.title}>Learn by heart.</h2>
+        <h2 className={css.title}>Learn by heart</h2>
         <p className={css.intro}>
           One short section at a time: read it, then say it as the words fade, then from first letters, then tap it in order.
           Learned sections come back for a quick review after 1, 3, 7, 14 and 30 days.

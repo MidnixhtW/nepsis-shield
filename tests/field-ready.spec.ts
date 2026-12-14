@@ -44,7 +44,7 @@ test("Watchfulness mode turns the screen black and counts taps anywhere", async 
   await page.goto("/pray?tab=counter");
   await page.getByRole("group", { name: "Pulse every" }).getByRole("radio", { name: "10", exact: true }).click();
   await page.getByRole("button", { name: "Begin in the dark" }).click();
-  const rope = page.getByRole("button", { name: /Prayer rope, dark mode/ });
+  const rope = page.getByRole("dialog", { name: /Prayer rope, dark mode/ });
   await expect(rope).toHaveCSS("background-color", "rgb(0, 0, 0)");
   await rope.click({ position: { x: 40, y: 300 } });
   await rope.click({ position: { x: 200, y: 500 } });

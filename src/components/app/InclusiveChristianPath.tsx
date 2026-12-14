@@ -3,7 +3,7 @@ import { Link } from "react-router";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { useSettings } from "@/hooks/useSettings";
-import { getTradition, isEasternCatholic } from "@/lib/tradition";
+import { churchWord, getTradition, isEasternCatholic } from "@/lib/tradition";
 import { Separator } from "@/components/ui/separator";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { classes } from "@/lib/classes";
@@ -72,7 +72,8 @@ const sections: Array<{ title: string; body: React.ReactNode; full?: boolean }> 
 export function InclusiveChristianPath({ compact = false }: { compact?: boolean }) {
   const [lens, setLens] = useState<CalendarLens>("both");
   const { settings } = useSettings();
-  const easternCatholic = isEasternCatholic(getTradition(settings));
+  const tradition = getTradition(settings);
+  const easternCatholic = isEasternCatholic(tradition);
 
   return (
     <Card>
@@ -83,7 +84,9 @@ export function InclusiveChristianPath({ compact = false }: { compact?: boolean 
             Nepsis Shield is an Orthodox prayer companion. <em>Nepsis</em> means watchfulness: staying awake to God and guarding the heart. You do not need to be Orthodox to start. Begin with a short prayer, and learn the rest a little at a time.
           </p>
           <p className={css.intro}>
-            Byzantine Catholics (Melkite, Ruthenian, Ukrainian and others) pray these same prayers. Your calendar and some commemorations may differ, so follow your parish. In Settings you can choose Melkite or Byzantine Catholic to get your own parish finder.
+            {easternCatholic
+              ? `Your ${churchWord(tradition)} settings are on, so the calendar and the parish finder follow your Church. Some commemorations may differ, so follow your parish.`
+              : "Byzantine Catholics (Melkite, Ruthenian, Ukrainian and others) pray these same prayers. Your calendar and some commemorations may differ, so follow your parish. In Settings you can choose your Church to get your own parish finder."}
           </p>
         </div>
         <div className={css.start}>
@@ -91,7 +94,7 @@ export function InclusiveChristianPath({ compact = false }: { compact?: boolean 
             Start with prayer
           </PathButton>
           <PathButton to="/learn?tab=qa">
-            Learn about Orthodoxy
+            {easternCatholic ? "Questions and answers" : "Learn about Orthodoxy"}
           </PathButton>
         </div>
       </div>

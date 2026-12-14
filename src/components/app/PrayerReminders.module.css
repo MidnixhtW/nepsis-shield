@@ -85,19 +85,13 @@
 }
 
 .time {
-  height: 2.5rem;
+  height: var(--tap);
   border: 1px solid hsl(var(--field-line));
   border-radius: var(--radius);
   background-color: hsl(var(--page));
   padding-inline: var(--space-3);
   font-size: var(--text-sm);
   line-height: 1.4rem;
-}
-
-@media (pointer: coarse) {
-  .time {
-    min-height: var(--tap);
-  }
 }
 
 .calendarButton {

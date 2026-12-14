@@ -86,7 +86,7 @@ export const GREAT_FEASTS: GreatFeast[] = [
     greeting: { greeting: "Christ is born!", response: "Glorify Him!" },
     about: [
       "The birth of our Lord Jesus Christ in Bethlehem, God become man for our salvation.",
-      "It ends the forty-day Nativity Fast and opens the twelve days to Theophany, when there is no fasting.",
+      "It ends the forty-day Nativity Fast. There is no fasting until the Eve of Theophany, which is kept as a strict fast.",
     ],
   },
   {

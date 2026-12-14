@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router";
+import { ChevronRight } from "@/components/icons";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import {
   AlertDialog,
@@ -34,7 +35,7 @@ import { ReaderVoiceSettings } from "@/components/app/ReaderVoiceSettings";
 import { PageHead } from "@/components/app/PageHead";
 import { ThemeToggle } from "@/components/app/ThemeToggle";
 import { TraditionPicker } from "@/components/app/TraditionPicker";
-import { getTradition, isEasternCatholic, traditionChosen } from "@/lib/tradition";
+import { getTradition, isEasternCatholic, setUkrainianCatholic, traditionChosen } from "@/lib/tradition";
 import type { CalendarMode, Jurisdiction, LanguagePref } from "@/lib/settings";
 
 import { removeStoredItem } from "@/lib/deviceStorage";
@@ -50,6 +51,15 @@ import { START_TUTORIAL_EVENT } from "@/components/app/QuickStartDialog";
 
 const calendarModes = ["gregorian", "julian", "western"] as const;
 const jurisdictions = ["oca", "goarch", "antiochian", "rocor", "melkite", "ruthenian"] as const;
+
+// The groups at the top of the page, each a jump to its section below.
+const groups = [
+  { id: "reminders", label: "Reminders" },
+  { id: "tradition", label: "Tradition and calendar" },
+  { id: "reader-audio", label: "Reader and audio" },
+  { id: "appearance", label: "Appearance" },
+  { id: "data", label: "Data" },
+] as const;
 const languages = ["en", "el", "ru", "ar"] as const;
 
 function isCalendarMode(value: string): value is CalendarMode {
@@ -83,8 +93,15 @@ export default function Settings() {
     updateSettings({ calendarMode: value });
   }
 
+  // Ukrainian Greek Catholics keep the Byzantine Catholic jurisdiction value, marked as Ukrainian on this device.
   function saveJurisdiction(value: string) {
+    if (value === "ukrainian") {
+      setUkrainianCatholic(true);
+      updateSettings({ jurisdiction: "ruthenian" });
+      return;
+    }
     if (!isJurisdiction(value)) return;
+    setUkrainianCatholic(false);
     updateSettings({ jurisdiction: value });
   }
 
@@ -100,7 +117,7 @@ export default function Settings() {
 
   async function checkOffline() {
     if (!("serviceWorker" in navigator)) {
-      toast.error("Not available here", { description: "This browser can't keep the app for offline use." });
+      toast.error("Offline use not available", { description: "This browser can't keep Nepsis Shield offline. Prayers open only with a signal here." });
       return;
     }
 
@@ -116,124 +133,192 @@ export default function Settings() {
 
   function resetOnboarding() {
     removeStoredItem("onboarding:quickstart_done");
-    toast("Onboarding reset", { description: "The quick-start role picker will show again next time." });
+    toast("Setup questions will show next time");
   }
 
   function reset() {
     resetSettings();
   }
 
+  const tradition = getTradition(settings);
+  const easternCatholic = isEasternCatholic(tradition);
+
   return (
     <PageContainer>
       <PageHead title="Settings" />
 
-      <div className={css.grid}>
+      <nav aria-label="Settings sections" className={css.index}>
+        <ul className={css.indexList}>
+          {groups.map((group) => (
+            <li key={group.id}>
+              <a href={`#${group.id}`} className={css.indexLink}>
+                <span className={css.indexLabel}>{group.label}</span>
+                <ChevronRight aria-hidden className={css.indexChevron} />
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
 
-        <PrayerReminders />
-        <OtherReminders />
+      <div className={css.groups}>
+        <section id="reminders" aria-labelledby="reminders-title" className={css.group}>
+          <h2 id="reminders-title" className={css.groupTitle}>Reminders</h2>
+          <div className={css.grid}>
+            <PrayerReminders />
+            <OtherReminders />
+          </div>
+        </section>
 
-        <Card id="role" className={classes(css.card, css.anchored)}>
-          <div className={css.cardHead}>
-            <div className={css.cardHeadText}>
-              <h2 className={css.cardTitle}>Your role</h2>
-              <p id="role-help" className={css.help}>
-                What you do day to day. It shapes Today, the guide and the prayer for a hard moment.
-              </p>
-            </div>
-          </div>
-          <div className={css.field}>
-            <Label htmlFor="responder-mode" className={css.fieldLabel}>
-              Default role
-            </Label>
-            <Select value={responderMode} onValueChange={saveResponderMode}>
-              <SelectTrigger id="responder-mode" aria-describedby="role-help" className={classes(css.select, css.selectSoft)}>
-                <SelectValue placeholder="Choose role" />
-              </SelectTrigger>
-              <SelectContent>
-                {responderModeOrder.map((mode) => (
-                  <SelectItem key={mode} value={mode}>{responderModeLabels[mode]}</SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
-          </div>
-        </Card>
-
-        <Card className={css.card}>
-          <div className={css.cardHead}>
-            <div>
-              <h2 className={css.cardTitle}>How you pray</h2>
-              <p className={css.help}>Sets the prayers, fasting notes and church links. Your exact jurisdiction is under Advanced.</p>
-            </div>
-          </div>
-          {!traditionChosen(settings) ? (
-            <p className={css.help}>Until you choose, the app follows Orthodox (OCA) usage.</p>
-          ) : null}
-          <div className={css.pickerSlot}>
-            <TraditionPicker />
-          </div>
-        </Card>
-
-        <Card className={css.card}>
-          <div className={css.cardHead}>
-            <div>
-              <h2 className={css.cardTitle}>Calendar</h2>
-              <p id="calendar-mode-help" className={css.help}>Keep the calendar your parish keeps. If you are not sure, ask.</p>
-            </div>
-          </div>
-          <div className={css.field}>
-            <Label htmlFor="calendar-mode" className={css.fieldLabel}>Mode</Label>
-            <Select value={settings.calendarMode} onValueChange={saveCalendarMode}>
-              <SelectTrigger id="calendar-mode" aria-describedby="calendar-mode-help" className={css.select}>
-                <SelectValue placeholder="Choose calendar" />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value="gregorian">New Calendar, Orthodox Pascha</SelectItem>
-                <SelectItem value="julian">Old Calendar (Julian)</SelectItem>
-                <SelectItem value="western">New Calendar, Pascha with Rome</SelectItem>
-              </SelectContent>
-            </Select>
-          </div>
-          {/* Western Rite Orthodox is a choice in "How you pray". A Melkite or Byzantine Catholic who also keeps Latin
-              devotions turns them on here, without leaving the Byzantine rhythm. */}
-          {isEasternCatholic(getTradition(settings)) ? (
-            <div className={classes(css.toggleRow, css.toggleRowSplit)}>
-              <div>
-                <Label htmlFor="western-rite" className={css.optionLabel}>Western devotions too</Label>
-                <p className={css.note}>Adds the Rosary, the Way of the Cross, Novenas and the Angelus to Pray.</p>
+        <section id="tradition" aria-labelledby="tradition-title" className={css.group}>
+          <h2 id="tradition-title" className={css.groupTitle}>Tradition and calendar</h2>
+          <div className={css.grid}>
+            <Card className={css.card}>
+              <div className={css.cardHead}>
+                <div>
+                  <h3 className={css.cardTitle}>How you pray</h3>
+                  <p className={css.help}>Sets the prayers and church links for your Church. Your exact jurisdiction is under Advanced.</p>
+                </div>
               </div>
-              <Switch id="western-rite" checked={settings.westernRite} onCheckedChange={(checked) => updateSettings({ westernRite: checked })} />
-            </div>
-          ) : null}
-        </Card>
+              {!traditionChosen(settings) ? (
+                <p className={css.help}>Until you choose, the app follows Orthodox (OCA) usage.</p>
+              ) : null}
+              <div className={css.pickerSlot}>
+                <TraditionPicker />
+              </div>
+            </Card>
 
-        <PatronSaintSettings />
+            <Card className={css.card}>
+              <div className={css.cardHead}>
+                <div>
+                  <h3 className={css.cardTitle}>Calendar</h3>
+                  <p id="calendar-mode-help" className={css.help}>Keep the calendar your parish keeps. If you are not sure, ask.</p>
+                </div>
+              </div>
+              <div className={css.field}>
+                <Label htmlFor="calendar-mode" className={css.fieldLabel}>Mode</Label>
+                <Select value={settings.calendarMode} onValueChange={saveCalendarMode}>
+                  <SelectTrigger id="calendar-mode" aria-describedby="calendar-mode-help" className={css.select}>
+                    <SelectValue placeholder="Choose calendar" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="gregorian">New Calendar, Orthodox Pascha</SelectItem>
+                    <SelectItem value="julian">Old Calendar (Julian)</SelectItem>
+                    <SelectItem value="western">New Calendar, Pascha with Rome</SelectItem>
+                  </SelectContent>
+                </Select>
+              </div>
+              {easternCatholic ? (
+                <p className={classes(css.note, css.noteSpaced)}>
+                  Most Melkite and Byzantine Catholic parishes in the U.S. keep &ldquo;New Calendar, Pascha with Rome&rdquo;. Many Melkite parishes in the Middle East keep Pascha with the Orthodox. Ask your parish.
+                </p>
+              ) : null}
+              {/* Western Rite Orthodox is a choice in "How you pray". A Melkite or Byzantine Catholic who also keeps Latin
+                  devotions turns them on here, without leaving the Byzantine rhythm. */}
+              {easternCatholic ? (
+                <div className={classes(css.toggleRow, css.toggleRowSplit)}>
+                  <div>
+                    <Label htmlFor="western-rite" className={css.optionLabel}>Western devotions too</Label>
+                    <p className={css.note}>Adds the Rosary, the Way of the Cross, Novenas, the Angelus and Western Compline to Pray.</p>
+                  </div>
+                  <Switch id="western-rite" checked={settings.westernRite} onCheckedChange={(checked) => updateSettings({ westernRite: checked })} />
+                </div>
+              ) : null}
+            </Card>
 
-        <ReaderVoiceSettings />
+            <PatronSaintSettings />
 
-        <Card className={css.card}>
-          <h2 className={classes(css.cardTitle, css.cardTitleSpaced)}>Accessibility</h2>
-          <div className={css.stack}>
-            <ThemeToggle variant="row" />
-            <ul className={css.toggleList}>
-              <li className={classes(css.toggleRow, css.toggleListItem)}>
-                <div>
-                  <Label htmlFor="large-text" className={css.optionLabel}>Larger text</Label>
+            <Card id="role" className={classes(css.card, css.anchored)}>
+              <div className={css.cardHead}>
+                <div className={css.cardHeadText}>
+                  <h3 className={css.cardTitle}>Role</h3>
+                  <p id="role-help" className={css.help}>
+                    What you do day to day. Today and the prayer for a hard moment follow it.
+                  </p>
                 </div>
-                <Switch id="large-text" checked={settings.accessibility.largeText} onCheckedChange={(checked) => updateSettings({ accessibility: { largeText: checked } })} />
-              </li>
-              <li className={classes(css.toggleRow, css.toggleListItem)}>
-                <div>
-                  <Label htmlFor="high-contrast" className={css.optionLabel}>High contrast</Label>
-                </div>
-                <Switch id="high-contrast" checked={settings.accessibility.highContrast} onCheckedChange={(checked) => updateSettings({ accessibility: { highContrast: checked } })} />
-              </li>
-              <li className={classes(css.toggleRow, css.toggleListItem)}>
-                <div>
-                  <Label htmlFor="reduce-motion" className={css.optionLabel}>Reduce motion</Label>
-                </div>
-                <Switch id="reduce-motion" checked={settings.accessibility.reduceMotion} onCheckedChange={(checked) => updateSettings({ accessibility: { reduceMotion: checked } })} />
-              </li>
-              <li className={classes(css.toggleRow, css.toggleListItem)}>
+              </div>
+              <div className={css.field}>
+                <Label htmlFor="responder-mode" className={css.fieldLabel}>
+                  Default role
+                </Label>
+                <Select value={responderMode} onValueChange={saveResponderMode}>
+                  <SelectTrigger id="responder-mode" aria-describedby="role-help" className={classes(css.select, css.selectSoft)}>
+                    <SelectValue placeholder="Choose role" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    {responderModeOrder.map((mode) => (
+                      <SelectItem key={mode} value={mode}>{responderModeLabels[mode]}</SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+              </div>
+            </Card>
+
+            <Accordion type="single" collapsible className={css.advanced}>
+              <AccordionItem value="advanced" className={css.advancedItem}>
+                <AccordionTrigger className={css.advancedTrigger}>Advanced: jurisdiction and language</AccordionTrigger>
+                <AccordionContent>
+                  <div className={css.advancedGrid}>
+                    <Card className={css.card}>
+                      <div className={css.cardHead}>
+                        <div>
+                          <h3 className={css.cardTitle}>Jurisdiction</h3>
+                          <p id="jurisdiction-help" className={css.help}>Changes which church websites and parish finders the app links to.</p>
+                        </div>
+                      </div>
+                      <div className={css.field}>
+                        <Label htmlFor="jurisdiction" className={css.fieldLabel}>Preferred</Label>
+                        <Select value={tradition === "ukrainian-catholic" ? "ukrainian" : settings.jurisdiction} onValueChange={saveJurisdiction}>
+                          <SelectTrigger id="jurisdiction" aria-describedby="jurisdiction-help" className={css.select}>
+                            <SelectValue placeholder="Choose jurisdiction" />
+                          </SelectTrigger>
+                          <SelectContent>
+                            <SelectItem value="oca">OCA</SelectItem>
+                            <SelectItem value="goarch">GOARCH</SelectItem>
+                            <SelectItem value="antiochian">Antiochian</SelectItem>
+                            <SelectItem value="rocor">ROCOR</SelectItem>
+                            <SelectItem value="melkite">Melkite Greek Catholic</SelectItem>
+                            <SelectItem value="ruthenian">Byzantine Catholic (Ruthenian)</SelectItem>
+                            <SelectItem value="ukrainian">Ukrainian Greek Catholic</SelectItem>
+                          </SelectContent>
+                        </Select>
+                      </div>
+                    </Card>
+
+                    <Card className={css.card}>
+                      <div className={css.cardHead}>
+                        <div>
+                          <h3 className={css.cardTitle}>Preferred content language</h3>
+                          <p id="language-help" className={css.help}>Links to outside content in this language when it exists. The app itself stays in English.</p>
+                        </div>
+                      </div>
+                      <div className={css.field}>
+                        <Label htmlFor="language" className={css.fieldLabel}>Preferred</Label>
+                        <Select value={settings.language} onValueChange={saveLanguage}>
+                          <SelectTrigger id="language" aria-describedby="language-help" className={css.select}>
+                            <SelectValue placeholder="Choose language" />
+                          </SelectTrigger>
+                          <SelectContent>
+                            <SelectItem value="en">English</SelectItem>
+                            <SelectItem value="el">Greek</SelectItem>
+                            <SelectItem value="ru">Russian</SelectItem>
+                            <SelectItem value="ar">Arabic</SelectItem>
+                          </SelectContent>
+                        </Select>
+                      </div>
+                    </Card>
+                  </div>
+                </AccordionContent>
+              </AccordionItem>
+            </Accordion>
+          </div>
+        </section>
+
+        <section id="reader-audio" aria-labelledby="reader-audio-title" className={css.group}>
+          <h2 id="reader-audio-title" className={css.groupTitle}>Reader and audio</h2>
+          <div className={css.grid}>
+            <ReaderVoiceSettings />
+            <Card className={css.card}>
+              <div className={css.toggleRow}>
                 <div>
                   <Label htmlFor="silent" className={css.optionLabel}>Silent</Label>
                   <p className={css.note}>No vibration and no clicks or chimes anywhere in the app. Read-aloud still plays when you start it.</p>
@@ -246,137 +331,112 @@ export default function Settings() {
                     setSilentState(checked);
                   }}
                 />
-              </li>
-            </ul>
-          </div>
-        </Card>
-
-        <Card className={css.card}>
-          <h2 className={classes(css.cardTitle, css.cardTitleSpaced)}>Today screen</h2>
-          <div className={css.inset}>
-            <div className={css.toggleRow}>
-              <div>
-                <Label htmlFor="show-grounding" className={css.optionLabel}>Show the prayer for a hard moment on Today</Label>
               </div>
-              <Switch
-                id="show-grounding"
-                checked={settings.personalization.showGroundingOnToday}
-                onCheckedChange={(checked) => updateSettings({ personalization: { showGroundingOnToday: checked } })}
-              />
-            </div>
+            </Card>
           </div>
-          <div className={css.buttonRow}>
-            <Button type="button" variant="outline" className={css.softButton} onClick={() => window.dispatchEvent(new Event(START_TUTORIAL_EVENT))}>
-              Take the tour again
-            </Button>
-            <Button type="button" variant="outline" className={css.softButton} onClick={resetOnboarding}>
-              Reset onboarding
-            </Button>
-          </div>
-        </Card>
+        </section>
 
-        <Accordion type="single" collapsible className={css.advanced}>
-          <AccordionItem value="advanced" className={css.advancedItem}>
-            <AccordionTrigger className={css.advancedTrigger}>Advanced: offline, jurisdiction, language</AccordionTrigger>
-            <AccordionContent>
-              <div className={css.advancedGrid}>
-              <Card className={css.card}>
-                <div className={css.cardHead}>
+        <section id="appearance" aria-labelledby="appearance-title" className={css.group}>
+          <h2 id="appearance-title" className={css.groupTitle}>Appearance</h2>
+          <div className={css.grid}>
+            <Card className={css.card}>
+              <ul className={css.toggleList}>
+                <li className={classes(css.toggleRow, css.toggleListItem)}>
+                  <span className={css.optionLabel}>Theme</span>
+                  <ThemeToggle variant="row" />
+                </li>
+                <li className={classes(css.toggleRow, css.toggleListItem)}>
                   <div>
-                    <h2 className={css.cardTitle}>Works with no signal</h2>
-                    <p id="offline-help" className={css.help}>
-                      Prayers and core pages can open on a flight or in the field.
-                    </p>
+                    <Label htmlFor="large-text" className={css.optionLabel}>Larger text</Label>
                   </div>
-                </div>
-                <div className={css.inset}>
+                  <Switch id="large-text" checked={settings.accessibility.largeText} onCheckedChange={(checked) => updateSettings({ accessibility: { largeText: checked } })} />
+                </li>
+                <li className={classes(css.toggleRow, css.toggleListItem)}>
                   <div>
-                    <div>
-                      <p className={css.optionLabel}>{offlineReady ? "Ready offline" : "Not ready offline yet"}</p>
-                      <p className={css.help}>
-                        Open the installed app once with signal to get it ready. Daily readings and saints from the web still need signal.
-                      </p>
-                    </div>
+                    <Label htmlFor="high-contrast" className={css.optionLabel}>High contrast</Label>
                   </div>
-                  <Button type="button" variant="outline" className={css.softButton} onClick={checkOffline}>
-                    Check again
-                  </Button>
-                </div>
-              </Card>
+                  <Switch id="high-contrast" checked={settings.accessibility.highContrast} onCheckedChange={(checked) => updateSettings({ accessibility: { highContrast: checked } })} />
+                </li>
+                <li className={classes(css.toggleRow, css.toggleListItem)}>
+                  <div>
+                    <Label htmlFor="reduce-motion" className={css.optionLabel}>Reduce motion</Label>
+                  </div>
+                  <Switch id="reduce-motion" checked={settings.accessibility.reduceMotion} onCheckedChange={(checked) => updateSettings({ accessibility: { reduceMotion: checked } })} />
+                </li>
+              </ul>
+            </Card>
 
-              <Card className={css.card}>
-                <div className={css.cardHead}>
-                  <div>
-                    <h2 className={css.cardTitle}>Jurisdiction</h2>
-                    <p id="jurisdiction-help" className={css.help}>Changes which church websites and parish finders the app links to. Melkite and most Byzantine Catholic parishes in the U.S. keep the New Calendar, so leave the calendar above on New unless your parish says otherwise.</p>
-                  </div>
+            <Card className={css.card}>
+              <h3 className={classes(css.cardTitle, css.cardTitleSpaced)}>Today screen</h3>
+              <div className={css.toggleRow}>
+                <div>
+                  <Label htmlFor="show-grounding" className={css.optionLabel}>Show the prayer for a hard moment on Today</Label>
                 </div>
-                <div className={css.field}>
-                  <Label htmlFor="jurisdiction" className={css.fieldLabel}>Preferred</Label>
-                  <Select value={settings.jurisdiction} onValueChange={saveJurisdiction}>
-                    <SelectTrigger id="jurisdiction" aria-describedby="jurisdiction-help" className={css.select}>
-                      <SelectValue placeholder="Choose jurisdiction" />
-                    </SelectTrigger>
-                    <SelectContent>
-                      <SelectItem value="oca">OCA</SelectItem>
-                      <SelectItem value="goarch">GOARCH</SelectItem>
-                      <SelectItem value="antiochian">Antiochian</SelectItem>
-                      <SelectItem value="rocor">ROCOR</SelectItem>
-                      <SelectItem value="melkite">Melkite Greek Catholic</SelectItem>
-                      <SelectItem value="ruthenian">Byzantine Catholic (Ruthenian)</SelectItem>
-                    </SelectContent>
-                  </Select>
-                </div>
-              </Card>
-
-              <Card className={css.card}>
-                <div className={css.cardHead}>
-                  <div>
-                    <h2 className={css.cardTitle}>Preferred content language</h2>
-                    <p id="language-help" className={css.help}>Links to outside content in this language when it exists. The app itself stays in English.</p>
-                  </div>
-                </div>
-                <div className={css.field}>
-                  <Label htmlFor="language" className={css.fieldLabel}>Preferred</Label>
-                  <Select value={settings.language} onValueChange={saveLanguage}>
-                    <SelectTrigger id="language" aria-describedby="language-help" className={css.select}>
-                      <SelectValue placeholder="Choose language" />
-                    </SelectTrigger>
-                    <SelectContent>
-                      <SelectItem value="en">English</SelectItem>
-                      <SelectItem value="el">Greek</SelectItem>
-                      <SelectItem value="ru">Russian</SelectItem>
-                      <SelectItem value="ar">Arabic</SelectItem>
-                    </SelectContent>
-                  </Select>
-                </div>
-              </Card>
+                <Switch
+                  id="show-grounding"
+                  checked={settings.personalization.showGroundingOnToday}
+                  onCheckedChange={(checked) => updateSettings({ personalization: { showGroundingOnToday: checked } })}
+                />
               </div>
-            </AccordionContent>
-          </AccordionItem>
-        </Accordion>
-      </div>
+              <div className={css.buttonRow}>
+                <Button type="button" variant="outline" className={css.softButton} onClick={() => window.dispatchEvent(new Event(START_TUTORIAL_EVENT))}>
+                  Take the tour again
+                </Button>
+                <Button type="button" variant="outline" className={css.softButton} onClick={resetOnboarding}>
+                  Show setup questions again
+                </Button>
+              </div>
+            </Card>
+          </div>
+        </section>
 
-      <div className={css.footer}>
-        <AlertDialog>
-          <AlertDialogTrigger asChild>
-            <Button type="button" variant="outline">Reset all settings</Button>
-          </AlertDialogTrigger>
-          <AlertDialogContent>
-            <AlertDialogHeader>
-              <AlertDialogTitle>Reset all settings?</AlertDialogTitle>
-              <AlertDialogDescription>
-                Reminder times, calendar, jurisdiction, language, text size and contrast go back to their defaults.
-                Your prayer list, journal and groups are kept.
-              </AlertDialogDescription>
-            </AlertDialogHeader>
-            <AlertDialogFooter>
-              <AlertDialogCancel>Keep my settings</AlertDialogCancel>
-              <AlertDialogAction onClick={reset}>Reset</AlertDialogAction>
-            </AlertDialogFooter>
-          </AlertDialogContent>
-        </AlertDialog>
-        <p className={css.note}>Settings are kept on this phone only.</p>
+        <section id="data" aria-labelledby="data-title" className={css.group}>
+          <h2 id="data-title" className={css.groupTitle}>Data</h2>
+          <div className={css.grid}>
+            <Card className={css.card}>
+              <div className={css.cardHead}>
+                <div>
+                  <h3 className={css.cardTitle}>Works with no signal</h3>
+                  <p className={css.help}>Prayers and core pages can open on a flight or in the field.</p>
+                </div>
+              </div>
+              <p className={css.optionLabel}>{offlineReady ? "Ready offline" : "Not ready offline yet"}</p>
+              <p className={css.help}>
+                Open the installed app once with a signal to get it ready. Daily readings and saints from the web still need a signal.
+              </p>
+              <Button type="button" variant="outline" className={css.softButton} onClick={checkOffline}>
+                Check offline status
+              </Button>
+            </Card>
+
+            <Card className={css.card}>
+              <h3 className={classes(css.cardTitle, css.cardTitleSpaced)}>Settings on this device</h3>
+              <p className={css.note}>
+                Settings are kept on this device only. To move them with your prayers and notes, use{" "}
+                <Link to="/privacy" className={css.inlineLink}>Data and backup</Link>.
+              </p>
+              <div className={css.buttonRow}>
+                <AlertDialog>
+                  <AlertDialogTrigger asChild>
+                    <Button type="button" variant="outline" className={css.softButton}>Reset all settings</Button>
+                  </AlertDialogTrigger>
+                  <AlertDialogContent>
+                    <AlertDialogHeader>
+                      <AlertDialogTitle>Reset all settings?</AlertDialogTitle>
+                      <AlertDialogDescription>
+                        Everything on this page goes back to its default. What you have written or saved elsewhere in the app stays.
+                      </AlertDialogDescription>
+                    </AlertDialogHeader>
+                    <AlertDialogFooter>
+                      <AlertDialogCancel>Keep settings</AlertDialogCancel>
+                      <AlertDialogAction onClick={reset}>Reset settings</AlertDialogAction>
+                    </AlertDialogFooter>
+                  </AlertDialogContent>
+                </AlertDialog>
+              </div>
+            </Card>
+          </div>
+        </section>
       </div>
     </PageContainer>
   );

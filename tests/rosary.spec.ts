@@ -92,7 +92,7 @@ test("the drawn Rosary follows the beads and a tap on it moves on", async ({ pag
 test("the Rosary can be prayed in the dark, a tap for each bead", async ({ page }) => {
   await page.goto("/pray?tab=rosary");
   await page.getByRole("button", { name: "Begin in the dark" }).click();
-  const dark = page.getByRole("button", { name: /Rosary, dark mode/ });
+  const dark = page.getByRole("dialog", { name: /Rosary, dark mode/ });
   await expect(dark).toBeVisible();
   for (let i = 0; i < 6; i += 1) await dark.click();
   await expect(dark).toHaveAccessibleName(/6 beads/);

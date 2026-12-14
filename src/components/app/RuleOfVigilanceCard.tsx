@@ -81,7 +81,7 @@ export function RuleOfVigilanceCard({
     return (
       <Card className={css.compact}>
         <p className={css.compactText}>
-          <span className={css.muted}>Your prayer plan: </span>
+          <span className={css.muted}>Rule: </span>
           <span className={css.strong}>{rule.title}</span>
           <span className={css.muted}>, {rule.variantLabel}</span>
         </p>
@@ -97,7 +97,7 @@ export function RuleOfVigilanceCard({
     <Card className={css.card}>
       <div className={css.layout}>
         <div className={css.main}>
-          <h2 className={css.title}>Daily prayer plan</h2>
+          <h2 className={css.title}>Rule of prayer</h2>
           <p className={css.subtitle}>{rule.title}</p>
           <button
             type="button"

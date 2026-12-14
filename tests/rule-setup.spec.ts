@@ -23,7 +23,7 @@ test("setup accepts several needs and a rule version that can be changed later",
   await onboarding.getByRole("radio", { name: /Preparing for confession/ }).click();
   await expect(onboarding.getByText(/pray Psalm 50, go through an examination of conscience/)).toBeVisible();
   await expect(onboarding.getByText("Also: Guarding against anger")).toBeVisible();
-  await onboarding.getByRole("button", { name: "Seal this Daily Rule" }).click();
+  await onboarding.getByRole("button", { name: "Save this rule" }).click();
   await expect(onboarding).toBeHidden();
 
   // Today shows the rule compactly; open it to see the whole rule.

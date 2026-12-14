@@ -197,12 +197,7 @@ export default function Privacy() {
   }, []);
 
   async function exportEncrypted() {
-    if (!exportPass) {
-      toast.error("Enter an export passphrase.");
-      return;
-    }
-
-    if (!isStrongPassphrase(exportPass)) {
+    if (!exportPass || !isStrongPassphrase(exportPass)) {
       toast.error(strongPassphraseMessage);
       return;
     }
@@ -226,9 +221,8 @@ export default function Privacy() {
         "application/json",
       );
       recordBackup();
-      toast.success("Encrypted export downloaded.");
     } catch {
-      toast.error("Couldn't export.");
+      toast.error("Couldn't make the backup file. Nothing on this device changed.");
     }
   }
 
@@ -278,31 +272,18 @@ export default function Privacy() {
       payload = await decryptJson<ExportPayload>(parsed.blob, importPass);
       if (payload.v !== 1) throw new Error("bad version");
     } catch {
-      toast.error("Couldn't import (wrong passphrase or file).");
+      toast.error("Couldn't import. The passphrase or the file is wrong.");
       return;
     }
 
-    const { accepted, privacyChanges, otherCount } = diffPreview(payload.items);
-    if (Object.keys(accepted).length === 0) {
-      toast.error("Nothing to import: no valid keys found.");
+    const { accepted } = diffPreview(payload.items);
+    const count = Object.keys(accepted).length;
+    if (count === 0) {
+      toast.error("Nothing to import. This file holds no Nepsis Shield data.");
       return;
     }
 
-    const privacySummary =
-      privacyChanges.length > 0
-        ? privacyChanges
-            .map((c) => `• ${c.key.replace("privacy:", "")}: ${c.from} → ${c.to}`)
-            .join("\n")
-        : "No privacy setting changes.";
-
-    const summaryLines = [
-      `This will import ${otherCount} data entr${otherCount === 1 ? "y" : "ies"}.`,
-      privacyChanges.length > 0 ? "Privacy changes:" : "Privacy changes: none",
-      privacySummary,
-      "",
-      "Proceed with import?",
-    ];
-    const ok = window.confirm(summaryLines.join("\n"));
+    const ok = window.confirm(`Import ${count} item${count === 1 ? "" : "s"}? Items already on this device are replaced.`);
     if (!ok) {
       return;
     }
@@ -342,13 +323,12 @@ export default function Privacy() {
 
     setRollbackSnapshot(null);
     setLastImportMeta(null);
-    toast.success("Rolled back last import.");
   }
 
   return (
     <PageContainer>
       <PageHead
-        title="Privacy and your data"
+        title="Data and backup"
         actions={<Button asChild variant="outline" size="sm"><Link to="/today" state={LOOK_AROUND_STATE}>Back to app</Link></Button>}
       />
       <p className={css.notice}>

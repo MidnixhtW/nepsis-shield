@@ -1,6 +1,6 @@
 import { useMemo, useRef, useState } from "react";
 import { format, differenceInCalendarDays } from "date-fns";
-import { Link, useNavigate } from "react-router";
+import { Link } from "react-router";
 import { ExternalLink, Spinner } from "@/components/icons";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { Input } from "@/components/ui/input";
@@ -11,7 +11,6 @@ import { Card } from "@/components/ui/card";
 
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Textarea } from "@/components/ui/textarea";
-import { lockPhilokaliaGuide } from "@/lib/philokaliaUnlock";
 import { toast } from "sonner";
 import { PageContainer } from "@/components/app/PageContainer";
 import { PageHead } from "@/components/app/PageHead";
@@ -231,7 +230,7 @@ function PatronShelf() {
           <PatronDetail patron={patron} today={today} />
         </div>
       </SectionCard>
-      <SectionCard title="Your patrons">
+      <SectionCard title="Patrons">
         <Accordion type="single" collapsible>
           {MY_PATRONS.map((item) => (
             <AccordionItem key={item.id} value={item.id} className={css.patronItem}>
@@ -252,11 +251,10 @@ function PatronShelf() {
   );
 }
 
-const GREETING_CONNECTED = "Peace be with you. Ask plainly. Answers come from Claude, guided to speak from Scripture and the Fathers. Bring anything weighty to your priest.";
-const GREETING_OFFLINE = "Peace be with you. Ask plainly; this guide will answer from its built-in Orthodox source notes.";
+const GREETING_CONNECTED = "Ask plainly. Answers come from Claude, guided to speak from Scripture and the Fathers. Bring anything weighty to your priest.";
+const GREETING_OFFLINE = "Ask plainly; this guide will answer from its built-in Orthodox source notes.";
 
 export default function PhilokaliaGuide() {
-  const navigate = useNavigate();
   const [input, setInput] = useState("");
   const [code, setCode] = useState(storedGuideCode);
   const [codeDraft, setCodeDraft] = useState("");
@@ -339,21 +337,11 @@ export default function PhilokaliaGuide() {
     setListening(false);
   }
 
-  function hideGuide() {
-    lockPhilokaliaGuide();
-    navigate("/today");
-  }
-
   return (
     <PageContainer width="wide">
       <PageHead
         title="Philokalia Guide"
-        actions={
-          <>
-            <Button asChild variant="outline" size="sm"><Link to="/today">Today</Link></Button>
-            <Button type="button" variant="outline" size="sm" onClick={hideGuide}>Hide again</Button>
-          </>
-        }
+        actions={<Button asChild variant="outline" size="sm"><Link to="/today">Today</Link></Button>}
       />
 
       <div className={css.layout}>
@@ -392,7 +380,7 @@ export default function PhilokaliaGuide() {
                     <Textarea
                       value={input}
                       onChange={(event) => setInput(event.target.value)}
-                      placeholder="Ask about prayer, fasting, confession or parish life"
+                      placeholder="Ask about prayer or fasting"
                       className={css.question}
                     />
                     <div className={css.actions}>
@@ -462,7 +450,7 @@ export default function PhilokaliaGuide() {
             <TabsContent value="sources" className={css.tabPanel}>
               <SectionCard title="Where to read">
                 <p className={css.text}>
-                  Start with OCA catechesis, OCA Questions & Answers, OCA Prayers, and OCA Daily Readings. Compare introductory resources from canonical Orthodox jurisdictions, and bring important questions to your priest.
+                  Start with the OCA&rsquo;s catechesis and its questions and answers. Bring important questions to your priest.
                 </p>
                 <div className={classes(css.links, css.linksSpaced)}>
                   {sources.map((source) => (
@@ -489,8 +477,8 @@ export default function PhilokaliaGuide() {
                 <div className={css.ruleGrid}>
                   <CalmNote title="Pray first" body="Begin with the Jesus Prayer or Psalm 50/51 before asking a question." />
                   <CalmNote title="Keep it short" body="Ask one concrete question, then stop." />
-                  <CalmNote title="Confirm locally" body="Let your priest help shape fasting, confession, parish practice, and spiritual discipline." />
-                  <CalmNote title="Choose mercy" body="End with one small act of repentance, gratitude, forgiveness, or service." />
+                  <CalmNote title="Confirm locally" body="Let your priest shape your fasting and your rule." />
+                  <CalmNote title="Choose mercy" body="End with one small act of mercy." />
                 </div>
               </SectionCard>
             </TabsContent>
@@ -516,7 +504,7 @@ export default function PhilokaliaGuide() {
 
             <SectionCard title="What this page is not">
               <p className={css.text}>
-                This page is a study and watchfulness aid. It does not replace confession, parish life, pastoral counsel, emergency help, or clinical care.
+                This page is a study and watchfulness aid. It does not replace your priest and confession, or emergency and medical care.
               </p>
             </SectionCard>
           </div>

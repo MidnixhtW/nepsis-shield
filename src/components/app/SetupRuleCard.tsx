@@ -19,7 +19,7 @@ export function isRuleSetUp() {
   return Boolean(getStoredItem<boolean>(ONBOARDING_KEY));
 }
 
-// For someone who skipped setup: an inline invitation on Today, in the place the prayer plan will live.
+// For someone who skipped setup: an inline invitation on Today, in the place the rule of prayer will live.
 // It sits in the page flow, so it never covers other cards, and "Not now" hides it until the next visit.
 export function SetupRuleCard() {
   const [hidden, setHidden] = useState(hiddenThisVisit);
@@ -35,9 +35,9 @@ export function SetupRuleCard() {
   }
 
   return (
-    <Card className={css.card} role="region" aria-label="Set up your daily rule">
+    <Card className={css.card} role="region" aria-label="Set up a rule of prayer">
       <div className={css.body}>
-        <p className={css.title}>Set up your daily rule</p>
+        <p className={css.title}>Set up a rule of prayer</p>
         <p className={css.text}>Three short questions shape a small rule of prayer you can keep.</p>
       </div>
       <div className={css.actions}>

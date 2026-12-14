@@ -1,23 +1,26 @@
 import type { AppSettings, Jurisdiction } from "@/lib/settings";
 import { addDays, dateOnly, daysBetween, fixedDate, paschaFor, type ChurchCalendar } from "@/lib/fastingSeasons";
-import { getStoredItem, setStoredItem } from "@/lib/deviceStorage";
+import { getStoredItem, removeStoredItem, setStoredItem } from "@/lib/deviceStorage";
 
 // How the person prays. One answer sets the jurisdiction, the Western Rite switch and the calendar, so the
 // labels, fasting wording and church links across the app all follow it.
-export type Tradition = "orthodox" | "western-rite" | "melkite" | "byzantine-catholic";
+export type Tradition = "orthodox" | "western-rite" | "melkite" | "byzantine-catholic" | "ukrainian-catholic";
 
 export const TRADITION_CHOSEN_KEY = "nepsis:tradition-chosen";
+// Ukrainian Greek Catholics share the "ruthenian" (Byzantine Catholic) jurisdiction value, so every check on that value
+// already includes them. This flag tells the two apart for the archeparchy links and the calendar default.
+export const UKRAINIAN_CATHOLIC_KEY = "nepsis:tradition-ukrainian";
 
 const ORTHODOX_JURISDICTIONS: Jurisdiction[] = ["oca", "goarch", "antiochian", "rocor"];
 
 export function getTradition(settings: Pick<AppSettings, "jurisdiction" | "westernRite">): Tradition {
   if (settings.jurisdiction === "melkite") return "melkite";
-  if (settings.jurisdiction === "ruthenian") return "byzantine-catholic";
+  if (settings.jurisdiction === "ruthenian") return getStoredItem<boolean>(UKRAINIAN_CATHOLIC_KEY) ? "ukrainian-catholic" : "byzantine-catholic";
   return settings.westernRite ? "western-rite" : "orthodox";
 }
 
 export function isEasternCatholic(tradition: Tradition) {
-  return tradition === "melkite" || tradition === "byzantine-catholic";
+  return tradition === "melkite" || tradition === "byzantine-catholic" || tradition === "ukrainian-catholic";
 }
 
 export function traditionPatch(tradition: Tradition, current: AppSettings): Partial<AppSettings> {
@@ -39,6 +42,9 @@ export function traditionPatch(tradition: Tradition, current: AppSettings): Part
       return { jurisdiction: "melkite", westernRite: false, calendarMode: "western" };
     case "byzantine-catholic":
       return { jurisdiction: "ruthenian", westernRite: false, calendarMode: "western" };
+    // The Ukrainian Greek Catholic Church moved its fixed feasts to the New Calendar in 2023 and kept the Orthodox Pascha.
+    case "ukrainian-catholic":
+      return { jurisdiction: "ruthenian", westernRite: false, calendarMode: "gregorian" };
   }
 }
 
@@ -48,15 +54,22 @@ export function traditionChosen(settings: AppSettings) {
   return settings.jurisdiction !== "oca" || settings.westernRite;
 }
 
-export function markTraditionChosen() {
+export function setUkrainianCatholic(on: boolean) {
+  if (on) setStoredItem(UKRAINIAN_CATHOLIC_KEY, true);
+  else removeStoredItem(UKRAINIAN_CATHOLIC_KEY);
+}
+
+export function markTraditionChosen(tradition?: Tradition) {
   setStoredItem(TRADITION_CHOSEN_KEY, true);
+  if (tradition) setUkrainianCatholic(tradition === "ukrainian-catholic");
 }
 
 export const TRADITION_OPTIONS: Array<{ id: Tradition; title: string; description: string }> = [
   { id: "orthodox", title: "Orthodox", description: "OCA, Greek, Antiochian, Russian and other Orthodox parishes." },
   { id: "western-rite", title: "Western Rite Orthodox", description: "Orthodox parishes that pray the Mass and the Western office." },
   { id: "melkite", title: "Melkite Greek Catholic", description: "The Byzantine liturgy, in communion with Rome." },
-  { id: "byzantine-catholic", title: "Byzantine Catholic", description: "Ruthenian and other Byzantine Catholic parishes." },
+  { id: "byzantine-catholic", title: "Byzantine Catholic", description: "Ruthenian, Slovak, Romanian, Hungarian and other Byzantine Catholic parishes." },
+  { id: "ukrainian-catholic", title: "Ukrainian Greek Catholic", description: "The Byzantine liturgy of Kyiv, in communion with Rome." },
 ];
 
 /** The person's own church, for headings that name it ("Daily Melkite life"). Shared prayers say "Byzantine" instead. */
@@ -66,6 +79,8 @@ export function churchWord(tradition: Tradition) {
       return "Melkite";
     case "byzantine-catholic":
       return "Byzantine Catholic";
+    case "ukrainian-catholic":
+      return "Ukrainian Catholic";
     default:
       return "Orthodox";
   }
@@ -112,6 +127,15 @@ export function libraryFor(tradition: Tradition): { title: string; intro: string
         intro: "Your metropolia first, then the shared Byzantine library.",
         links: [
           { label: "Archeparchy of Pittsburgh", url: "https://www.archpitt.org/", hint: "Byzantine Catholic Metropolitan Church" },
+          { label: "Byzantine prayers", url: "https://www.oca.org/orthodoxy/prayers", hint: "Shared Byzantine prayer texts (OCA)" },
+        ],
+      };
+    case "ukrainian-catholic":
+      return {
+        title: "Library",
+        intro: "Your archeparchy first, then the shared Byzantine library.",
+        links: [
+          { label: "Archeparchy of Philadelphia", url: "https://ukrarcheparchy.us/", hint: "Ukrainian Catholic Archeparchy in the U.S." },
           { label: "Byzantine prayers", url: "https://www.oca.org/orthodoxy/prayers", hint: "Shared Byzantine prayer texts (OCA)" },
         ],
       };

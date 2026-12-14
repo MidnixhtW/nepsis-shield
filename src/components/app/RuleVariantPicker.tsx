@@ -2,7 +2,7 @@ import { classes } from "@/lib/classes";
 import { ruleVariants, type VigilanceNeed } from "@/lib/ruleOfVigilance";
 import css from "./RuleVariantPicker.module.css";
 
-// Lets someone pick which version of their rule to keep, e.g. "Daily examen" or "Preparing for confession".
+// Lets someone pick which version of their rule to keep, e.g. "Daily examination" or "Preparing for confession".
 export function RuleVariantPicker({
   need,
   value,

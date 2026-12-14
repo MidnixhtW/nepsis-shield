@@ -16,12 +16,12 @@ const DOCS: Record<LegalDoc, { path: string; title: string; intro: string }> = {
   privacy: {
     path: "/privacy-policy",
     title: "Privacy Policy",
-    intro: "What the app keeps, what leaves your device, who sees it, and how to remove it.",
+    intro: "What leaves your device, and how to remove it.",
   },
   terms: {
     path: "/terms",
     title: "Terms of Use",
-    intro: "The rules for using Nepsis Shield, the website and the Android app.",
+    intro: "The rules for using Nepsis Shield on the web and on Android.",
   },
   cookies: {
     path: "/cookies",
@@ -81,8 +81,8 @@ const PRIVACY: Section[] = [
         items={[
           "There are no accounts. We never ask for your email, phone number, address or location.",
           "Your prayers, notes, progress and settings stay on your device. We cannot see them.",
-          "Only three optional features send anything you choose to our server: prayer groups, prayer reminder notifications on the web, and adding yourself to the count of people keeping a fast.",
-          "We do not sell your information, share it for advertising, show ads, or use tracking cookies.",
+          "Only two optional features send anything you choose to our server: prayer groups and prayer reminder notifications on the web.",
+          "We do not sell your information, and there are no ads or tracking cookies.",
         ]}
       />
     ),
@@ -98,7 +98,7 @@ const PRIVACY: Section[] = [
         </p>
         <p>
           You can delete all of it by clearing the site's data in your browser or the app's data in Android settings, or by uninstalling the app.
-          This deletes your notes and progress too, so make an encrypted backup on the <L to="/privacy#backup">Your data</L> page first if
+          This deletes your notes and progress too, so make an encrypted backup on the <L to="/privacy#backup">Data and backup</L> page first if
           you want to keep them.
         </p>
       </>
@@ -167,15 +167,8 @@ const PRIVACY: Section[] = [
           delivered through your browser's own push service (Google, Apple, Mozilla or Microsoft), which sees only an encrypted message.
         </p>
         <p>
-          <span className={css.term}>Keeping a fast together (only if you tap “I'm keeping it”).</span> The app sends which
-          fast it is and a random number made on your device, tied to nothing about you. Only the total is ever shown. The numbers are deleted
-          about four months later. If you keep the fasts with a parish, the app also sends that parish&rsquo;s code, a random string made when
-          someone created the parish link, so the parish&rsquo;s own total can be shown. The parish&rsquo;s name is never sent to our server: it
-          stays in the link and on the phones that open it.
-        </p>
-        <p>
           <span className={css.term}>Our hosting.</span> The website and the server above run on{" "}
-          <A href="https://vercel.com/legal/privacy-policy">Vercel</A>, and group and fast data are stored with{" "}
+          <A href="https://vercel.com/legal/privacy-policy">Vercel</A>, and group data are stored with{" "}
           <A href="https://upstash.com/trust/privacy.pdf">Upstash</A>. Both process data for us and may do so in the United States. To stop abuse,
           the server counts requests from each IP address for one minute and then forgets them, and Vercel may keep short-lived technical logs.
         </p>
@@ -214,7 +207,7 @@ const PRIVACY: Section[] = [
     body: (
       <List
         items={[
-          "Prayer groups, web reminder notifications and the fast count: your consent, which you can withdraw by removing your requests, turning reminders off, or no longer using the feature.",
+          "Prayer groups and web reminder notifications: your consent, which you can withdraw by removing your requests or turning reminders off.",
           "Keeping the service safe (rate limits) and counting website visits: our legitimate interest in running a small free service, kept to the minimum described above.",
         ]}
       />
@@ -287,7 +280,7 @@ const TERMS: Section[] = [
     body: (
       <>
         <p>
-          Nepsis Shield is a devotional aid: prayers, Scripture, the Church calendar, and prompts for daily life and service. It does not replace
+          Nepsis Shield is a devotional aid for prayer and the Church year. It does not replace
           your priest or pastor, the sacraments, or medical, mental health, legal or emergency care. Calendar, fasting and reading information
           comes from outside sources and may contain mistakes; follow your parish and your priest where they differ.
         </p>
@@ -335,7 +328,7 @@ const TERMS: Section[] = [
     body: (
       <>
         <p>
-          The app's design, code and original writing belong to {OPERATOR_NAME}. Prayers and liturgical texts are credited where they appear and on
+          The app's code and original writing belong to {OPERATOR_NAME}. Prayers and liturgical texts are credited where they appear and on
           the <L to="/about">About</L> page. The icons are public-domain works from Wikimedia Commons, each linked to its source. Bible text is
           shown from public services; the New King James Version is copyright © 1982 by Thomas Nelson, and other translations belong to their
           owners. Links to outside sites are for convenience; we do not control them.
@@ -348,7 +341,7 @@ const TERMS: Section[] = [
     heading: "No warranty, and limits on liability",
     body: (
       <p>
-        The app is provided free and “as is”, without warranties of any kind. It may change, pause or stop, and outside services it relies on may
+        The app is provided free and “as is”, without warranties of any kind. It may change or stop, and outside services it relies on may
         be unavailable. To the extent the law allows, {OPERATOR_NAME} is not liable for any indirect or consequential loss, or for loss of data
         kept on your device, arising from your use of the app. Nothing in these terms limits rights you have by law that cannot be limited.
       </p>

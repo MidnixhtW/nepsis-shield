@@ -9,7 +9,7 @@
 .home {
   display: flex;
   min-height: var(--tap);
-  min-width: 0;
+  min-width: var(--tap);
   align-items: center;
   gap: var(--space-3);
   border-radius: var(--radius);
@@ -126,6 +126,7 @@
 
 .brandButton {
   display: inline-flex;
+  min-height: var(--tap);
   align-items: center;
   gap: var(--space-3);
   border-radius: var(--radius);

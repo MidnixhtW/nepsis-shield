@@ -31,24 +31,24 @@ test("create a personalized daily rule during onboarding", async ({ page }) => {
 
   await onboarding.getByRole("button", { name: /Morning and evening prayers/ }).click();
   // The rule takes shape on screen as choices are made.
-  await expect(onboarding.getByLabel("Your rule so far")).toContainText("Rule for daily prayer");
+  await expect(onboarding.getByLabel("Rule so far")).toContainText("Rule for daily prayer");
   await onboarding.getByRole("button", { name: "Continue" }).click();
 
   await onboarding.getByRole("button", { name: /Two-minute rule/ }).click();
   await onboarding.getByRole("button", { name: "Continue" }).click();
 
-  await expect(onboarding.getByText("Your daily prayer plan")).toBeVisible();
-  await onboarding.getByRole("button", { name: "Seal this Daily Rule" }).click();
+  await expect(onboarding.getByText("Rule of prayer", { exact: true })).toBeVisible();
+  await onboarding.getByRole("button", { name: "Save this rule" }).click();
 
   await expect(page).toHaveURL(/\/today$/);
   await expect(onboarding).toBeHidden();
   // Today shows the rule compactly; open it to see the whole rule.
   await page.getByRole("button", { name: "Show rule" }).click();
-  await expect(page.getByRole("heading", { name: "Daily prayer plan" })).toBeVisible();
+  await expect(page.getByRole("button", { name: /^Change version/ })).toBeVisible();
   await expect(page.getByText("Rule for daily prayer", { exact: true })).toBeVisible();
 });
 
-test("the skip link opens the prayers of the hour and leaves a way back to setup", async ({ page }) => {
+test("skipping setup stays on Today and leaves a way back to setup", async ({ page }) => {
   await page.addInitScript(() => {
     if (!sessionStorage.getItem("test:cleared")) {
       localStorage.clear();
@@ -58,14 +58,14 @@ test("the skip link opens the prayers of the hour and leaves a way back to setup
   });
   await page.clock.setFixedTime(new Date(2026, 9, 1, 8, 0));
   await page.goto("/today");
-  const setup = page.getByRole("dialog", { name: /Set up your daily rule/ });
-  await setup.getByRole("button", { name: "Skip to morning prayers" }).click();
+  const setup = page.getByRole("dialog");
+  await setup.getByRole("button", { name: "Skip for now" }).click();
   await expect(setup).toHaveCount(0);
-  await expect(page).toHaveURL(/\/pray\?tab=daily&begin=morning$/);
+  await expect(page).toHaveURL(/\/today$/);
   // Still not set up, so Today stays open for the rest of this visit and the inline setup card waits there.
   await page.goto("/today");
   await expect(setup).toHaveCount(0);
-  await expect(page.getByRole("region", { name: "Set up your daily rule" }).getByRole("button", { name: "Set up", exact: true })).toBeVisible();
+  await expect(page.getByRole("region", { name: "Set up a rule of prayer" }).getByRole("button", { name: "Set up", exact: true })).toBeVisible();
 });
 
 test("from a public page, Back to app opens Today to look around, and setup is one tap away", async ({ page }) => {
@@ -80,10 +80,10 @@ test("from a public page, Back to app opens Today to look around, and setup is o
   // About's link back to the app reads "Today".
   await page.getByRole("link", { name: "Today", exact: true }).click();
   await expect(page).toHaveURL(/\/today$/);
-  await expect(page.getByRole("dialog", { name: /Set up your daily rule/ })).toHaveCount(0);
+  await expect(page.getByRole("dialog")).toHaveCount(0);
 
-  await page.getByRole("region", { name: "Set up your daily rule" }).getByRole("button", { name: "Set up", exact: true }).click();
-  await expect(page.getByRole("dialog", { name: /Set up your daily rule/ })).toBeVisible();
+  await page.getByRole("region", { name: "Set up a rule of prayer" }).getByRole("button", { name: "Set up", exact: true }).click();
+  await expect(page.getByRole("dialog")).toBeVisible();
 });
 
 test("a Melkite picks their church in setup, sees the calendar question with Pascha with Rome and is not asked again on Today", async ({ page }) => {
@@ -95,14 +95,14 @@ test("a Melkite picks their church in setup, sees the calendar question with Pas
     sessionStorage.setItem("nepsis-shield:st-michael-intro-seen:historic-icon-v1", "true");
   });
   await page.goto("/today");
-  const onboarding = page.getByRole("dialog", { name: /Set up your daily rule/ });
+  const onboarding = page.getByRole("dialog");
   await onboarding.getByRole("button", { name: "Continue" }).click(); // welcome
   await onboarding.getByRole("radio", { name: /Melkite Greek Catholic/ }).click();
   await onboarding.getByRole("button", { name: "Continue" }).click();
-  await expect(onboarding.getByRole("heading", { name: /calling/ })).toBeVisible();
+  await expect(onboarding.getByRole("heading", { name: "Role", exact: true })).toBeVisible();
   await expect(onboarding.getByText("Which calendar does your parish keep?")).toBeVisible();
   await expect(onboarding.getByRole("button", { name: /New Calendar, Pascha with Rome/ })).toBeVisible();
-  await onboarding.getByRole("button", { name: /^Skip to (morning|evening|night) prayers$/ }).click();
+  await onboarding.getByRole("button", { name: "Skip for now" }).click();
   await expect(onboarding).toBeHidden();
   await expect(page.getByRole("heading", { name: "How do you pray?" })).toHaveCount(0);
 });

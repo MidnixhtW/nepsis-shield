@@ -43,7 +43,7 @@ export function ServicesLibrary() {
       <div className={css.services}>
         {SERVICES.map((service) => (
           <Card key={service.id} className={css.service}>
-            <h3 className={css.serviceTitle}>{service.title}</h3>
+            <h2 className={css.serviceTitle}>{service.title}</h2>
             <p className={css.serviceMeta}>
               <span>{service.when}</span>
               <span className={css.serviceMinutes}>{service.minutes}</span>
@@ -101,7 +101,9 @@ function ServiceReader({ service, onBack }: { service: ServiceInfo; onBack: () =
   }
 
   function goTo(index: string) {
-    document.getElementById(`service-part-${index}`)?.scrollIntoView({ behavior: "smooth", block: "start" });
+    // A script-driven smooth scroll ignores the CSS reduced-motion rule, so check both settings here.
+    const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches || document.documentElement.classList.contains("a11y-reduce-motion");
+    document.getElementById(`service-part-${index}`)?.scrollIntoView({ behavior: still ? "auto" : "smooth", block: "start" });
   }
 
   // Read the service aloud part by part: the chosen reader's recording where there is one, the phone's voice otherwise.
@@ -160,7 +162,7 @@ function ServiceReader({ service, onBack }: { service: ServiceInfo; onBack: () =
 
       <Card className={css.textCard}>
         {failed ? (
-          <p className={css.status}>This service could not be opened. Check your connection and try again.</p>
+          <p className={css.status}>This service did not open. It needs a signal the first time. Prayers on Pray still work offline.</p>
         ) : !blocks ? (
           <p className={css.status} role="status">Opening {service.title}…</p>
         ) : (

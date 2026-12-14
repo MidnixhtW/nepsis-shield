@@ -53,7 +53,7 @@ export function ConnectionStatusBanner() {
         aria-live="polite"
         className={`${css.banner} ${isOffline ? css.offline : css.reconnected}`}
       >
-        <span>{isOffline ? "Offline. Everything saved on this phone still works." : "Back online."}</span>
+        <span>{isOffline ? "Offline. Everything saved on this device still works." : "Back online."}</span>
       </div>
     </div>
   );

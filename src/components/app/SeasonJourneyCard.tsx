@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState, type FormEvent } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { format } from "date-fns";
 import { Link } from "react-router";
 import { ChevronDown, ExternalLink } from "@/components/icons";
@@ -22,13 +22,10 @@ import { PUBLIC_SITE_URL } from "@/lib/publicSite";
 import { isNativeReminderUnavailable, scheduleSeasonReminders } from "@/lib/systemPrayerReminders";
 import { classes } from "@/lib/classes";
 import { startsOpenOnWideScreen } from "@/lib/wideScreen";
-import { COUNTED_FASTS, getFastCount, keepFastTogether, keptOnThisDevice, type FastCounts } from "@/lib/fastCount";
-import { PARISH_CHANGED_EVENT, getParish, newParishCode, parishLink, setParish, type Parish } from "@/lib/parish";
-import { Input } from "@/components/ui/input";
 import { useCopied } from "@/hooks/useCopied";
 import { toast } from "sonner";
 import css from "./SeasonJourneyCard.module.css";
-import { dayIcon } from "@/lib/dayIcon";
+import { todayHeading } from "@/lib/dayIcon";
 
 /** True once native fast reminders are on, so they can be rolled forward each time the app opens. */
 const FAST_REMINDERS_KEY = "fasting-journeys:native-reminders";
@@ -56,7 +53,7 @@ function ShareSeasonButton({ season }: { season: SeasonInstance }) {
       markCopied();
     } catch (error) {
       // Closing the share sheet is not an error worth reporting.
-      if ((error as Error)?.name !== "AbortError") toast.error("Couldn't share right now.");
+      if ((error as Error)?.name !== "AbortError") toast.error("Couldn't open sharing on this phone.");
     }
   }
 
@@ -102,7 +99,7 @@ function FastRemindersButton({ today, calendar }: { today: Date; calendar: Churc
       }
       toast.error(
         "reason" in result && result.reason === "permission-denied"
-          ? "Notifications are turned off for Nepsis Shield. Allow them in your phone's settings."
+          ? "Notifications are off for Nepsis Shield. Turn them on in the phone's settings."
           : "Couldn't set fast reminders.",
       );
     } finally {
@@ -123,134 +120,10 @@ function FastRemindersButton({ today, calendar }: { today: Date; calendar: Churc
     </Button>
   );
 }
-// "Keeping the fast together": an anonymous count of people keeping this fast with the app.
-// Hidden when the count service is off or unreachable.
+// Others keep the fast too. There is no count and no button that records anyone: fasting is kept in secret (Mt 6:16-18).
 function KeepingTogether({ season }: { season: SeasonInstance }) {
-  const [counts, setCounts] = useState<FastCounts | null>(null);
-  const [kept, setKept] = useState(() => keptOnThisDevice(season));
-  const [busy, setBusy] = useState(false);
-  const [parish, setParishState] = useState<Parish | null>(getParish);
-  const [naming, setNaming] = useState(false);
-  const [parishName, setParishName] = useState("");
-  const [copied, markCopied] = useCopied();
-  const counted = COUNTED_FASTS.includes(season.id);
-
-  useEffect(() => {
-    if (!counted) return;
-    let alive = true;
-    void getFastCount(season).then((value) => {
-      if (alive) setCounts(value);
-    });
-    return () => {
-      alive = false;
-    };
-    // The season instance is rebuilt each render; its key names the same fast. A new parish means new counts.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [season.key, counted, parish?.code]);
-
-  useEffect(() => {
-    const refresh = () => {
-      setParishState(getParish());
-      setKept(keptOnThisDevice(season));
-    };
-    window.addEventListener(PARISH_CHANGED_EVENT, refresh);
-    return () => window.removeEventListener(PARISH_CHANGED_EVENT, refresh);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [season.key]);
-
-  if (!counted || counts === null) return null;
-
-  async function join() {
-    setBusy(true);
-    const next = await keepFastTogether(season);
-    setBusy(false);
-    if (next === null) {
-      toast.error("Couldn't add you. Check your signal and tap again.");
-      return;
-    }
-    setCounts(next);
-    setKept(true);
-  }
-
-  async function shareParish(target: Parish) {
-    const url = parishLink(target);
-    const text = `Keep the fasts with ${target.name} in Nepsis Shield. Open this link on your phone:`;
-    try {
-      if (navigator.share) {
-        await navigator.share({ title: `${target.name}: keeping the fasts`, text, url });
-        return;
-      }
-      await navigator.clipboard.writeText(`${text} ${url}`);
-      markCopied();
-    } catch (error) {
-      if ((error as Error)?.name !== "AbortError") toast.error("Couldn't share right now.");
-    }
-  }
-
-  function startParish(event: FormEvent) {
-    event.preventDefault();
-    const name = parishName.trim().slice(0, 60);
-    if (!name) return;
-    const created = { code: newParishCode(), name };
-    setParish(created);
-    setNaming(false);
-    void shareParish(created);
-  }
-
-  const { count, parishCount } = counts;
-  const others = Math.max(0, count - (kept ? 1 : 0));
-  const parishOthers = Math.max(0, (parishCount ?? 0) - (kept ? 1 : 0));
-  const line = parish
-    ? kept
-      ? parishOthers > 0
-        ? `You and ${parishOthers.toLocaleString()} from ${parish.name} are keeping the ${season.name} together.`
-        : `You're the first from ${parish.name} keeping the ${season.name}. Share the parish link.`
-      : (parishCount ?? 0) > 0
-        ? `${(parishCount ?? 0).toLocaleString()} from ${parish.name} ${(parishCount ?? 0) === 1 ? "is" : "are"} keeping the ${season.name}.`
-        : `Be the first from ${parish.name} to keep the ${season.name}.`
-    : kept
-      ? others > 0
-        ? `You and ${others.toLocaleString()} ${others === 1 ? "other" : "others"} are keeping the ${season.name} together.`
-        : `You're the first keeping the ${season.name} here. Invite someone to join you.`
-      : count > 0
-        ? `${count.toLocaleString()} ${count === 1 ? "person is" : "people are"} keeping the ${season.name} with Nepsis Shield.`
-        : `Be the first to keep the ${season.name} together.`;
-
-  return (
-    <div className={css.together}>
-      <div className={css.togetherRow}>
-        <p role="status" className={css.togetherLine}>{line}</p>
-        {kept ? null : (
-          <Button type="button" size="sm" variant="outline" disabled={busy} onClick={() => void join()}>
-            I'm keeping it
-          </Button>
-        )}
-      </div>
-      {parish ? (
-        <Button type="button" variant="link" size="sm" className={css.inlineAction} onClick={() => void shareParish(parish)}>
-          {copied ? "Copied" : `Share the ${parish.name} link`}
-        </Button>
-      ) : naming ? (
-        <form onSubmit={startParish} className={css.parishForm}>
-          <Input
-            value={parishName}
-            onChange={(event) => setParishName(event.target.value)}
-            placeholder="Parish name, e.g. St Nicholas"
-            aria-label="Parish name"
-            maxLength={60}
-            className={css.parishInput}
-          />
-          <Button type="submit" size="sm" disabled={!parishName.trim()}>
-            Make the link
-          </Button>
-        </form>
-      ) : (
-        <Button type="button" variant="link" size="sm" className={css.inlineAction} onClick={() => setNaming(true)}>
-          Keep the fasts with your parish
-        </Button>
-      )}
-    </div>
-  );
+  if (season.id === "paschal") return null;
+  return <p className={css.together}>Many are keeping this fast with you. Pray for them, as they pray for you.</p>;
 }
 
 // For the first days after a fast: the feast it led to, and the journey kept, without a score. The feast's own greeting
@@ -261,7 +134,7 @@ function FastEnding({ season }: { season: SeasonInstance }) {
       <h2 id="season-ending-title" className={css.title}>
         {FEAST_AFTER_FAST[season.id] ?? season.name}
       </h2>
-      <p className={css.meta}>The {season.name} is complete.</p>
+      <p className={css.meta}>{season.id === "holy-week" ? season.name : `The ${season.name}`} is complete.</p>
       <p className={css.endNote}>
         The feast is for everyone, whatever the fast was.
       </p>
@@ -346,7 +219,7 @@ function JourneyList({
 }
 
 // The current fasting season's day, or the next season when it is close. There is no per-day mark of a fast kept:
-// fasting is between the person and God (Mt 6:16-18), so only the anonymous count of those keeping it together shows.
+// fasting is between the person and God (Mt 6:16-18), so the card only asks prayer for the others keeping it.
 export function SeasonJourneyCard({ today, calendar }: { today: Date; calendar: ChurchCalendar }) {
   const [showAll, setShowAll] = useState(false);
   const [bodyOpen, setBodyOpen] = useState(startsOpenOnWideScreen);
@@ -360,10 +233,10 @@ export function SeasonJourneyCard({ today, calendar }: { today: Date; calendar: 
 
     return (
       <section className={css.section} aria-labelledby="season-journey-title">
-        {/* On a plain season day the banner above takes a named day ("Sunday of the Forefathers") as Today's heading,
-            so the card does not repeat it. On a feast the banner names the feast and the card keeps the day's title. */}
+        {/* The banner above takes the journey's named day ("Sunday of the Forefathers") or the season as Today's heading,
+            so the card does not repeat it. When the banner names another feast, the card keeps the day's title. */}
         <h2 id="season-journey-title" className={css.title}>
-          {!day.title.startsWith(season.name) && dayIcon(today, calendar).title === season.name ? "Verse and practice" : day.title}
+          {todayHeading(today, calendar).source === "feast" ? day.title : "Verse and practice"}
         </h2>
         {bodyOpen ? (
           <div id="season-day-body" className={css.body}>
@@ -441,7 +314,6 @@ export function SeasonJourneyCard({ today, calendar }: { today: Date; calendar: 
             <FastRemindersButton today={today} calendar={calendar} />
           </div>
         </div>
-        <KeepingTogether season={season} />
         {showAll ? (
           <div className={css.preview}>
             <div>

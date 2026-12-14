@@ -44,7 +44,7 @@ test("the backup reminder appears after a month and can be put off", async ({ pa
 test("during a fast the rule card is compact and can be expanded", async ({ page }) => {
   await page.clock.setFixedTime(new Date(2026, 10, 21, 10, 0)); // Nativity Fast
   await page.goto("/today");
-  await expect(page.getByText("Your prayer plan:")).toBeVisible();
+  await expect(page.getByText("Rule:")).toBeVisible();
   await page.getByRole("button", { name: "Show rule" }).click();
-  await expect(page.getByText(/Daily prayer plan/)).toBeVisible();
+  await expect(page.getByRole("button", { name: /^Change version/ })).toBeVisible();
 });

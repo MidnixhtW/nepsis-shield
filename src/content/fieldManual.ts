@@ -37,7 +37,12 @@ export const roleSections: RoleSection[] = [
 
     focus: "Mission, lawful obedience, restraint, unit care, and returning home without hardening the heart.",
     prayer: "Lord Jesus Christ, guard me in danger, steady me under orders, and keep my strength obedient to mercy, truth, and lawful duty. Protect my unit and those we are sent to defend. Amen.",
-    checklist: ["Check orders, gear, buddy, and conscience.", "Obey lawful command without surrendering mercy.", "Pray for your unit by name when possible."],
+    checklist: [
+      "Check orders, gear, buddy, and conscience.",
+      "Obey lawful command without surrendering mercy.",
+      "Pray for your unit by name when possible.",
+      "After a death, or the use of force: do not carry this alone or in silence. Go to your priest and to confession. The Church has received soldiers since the beginning.",
+    ],
     after: "Secure your gear, thank God for preservation, pray for your unit, and hand over what you cannot carry alone.",
   },
   {

@@ -192,24 +192,6 @@
   font-weight: 500;
 }
 
-.switchText {
-  min-width: 0;
-}
-
-.switchTitle {
-  display: block;
-  font-size: var(--text-sm);
-  line-height: 1.4rem;
-  font-weight: 500;
-}
-
-.switchHint {
-  display: block;
-  font-size: var(--text-xs);
-  line-height: 1.15rem;
-  color: hsl(var(--ink-soft));
-}
-
 .offerTitle {
   font-size: var(--text-base);
   line-height: 1.65rem;

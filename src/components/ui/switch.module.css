@@ -27,7 +27,7 @@
 }
 
 .switch[data-state="checked"] {
-  background-color: hsl(var(--action));
+  background-color: hsl(var(--gilt));
 }
 
 .switch[data-state="unchecked"] {

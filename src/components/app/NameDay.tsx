@@ -95,7 +95,7 @@ export function PatronSaintSettings() {
 
   return (
     <Card id="patron-saint" className={css.settings}>
-      <h2 className={css.settingsTitle}>Your patron saint</h2>
+      <h3 className={css.settingsTitle}>Patron saint</h3>
       <p className={css.settingsNote}>
         The saint whose name you bear. On your name day, Today greets you and asks their prayers. Type a name and pick your saint, or enter the feast date yourself. The app adjusts it for the Old Calendar.
       </p>
@@ -195,9 +195,10 @@ export function NameDayCard({ today }: { today: Date }) {
       <h2 className={css.cardTitle}>{status === "today" ? "Your name day" : "Your name day is tomorrow"}</h2>
       <p className={css.cardSaint}>{patron.name}</p>
       <p className={classes("scripture-text", css.cardPrayer)}>Holy {patron.name.replace(/^St\.?\s+/i, "")}, pray to God for me.</p>
+      {status === "today" ? <p className={classes("scripture-text", css.cardPrayer)}>Many years!</p> : null}
       <p className={css.cardNote}>
         {status === "today"
-          ? "Many years! A good day to go to the Divine Liturgy or Vespers, and to read the life of your patron."
+          ? "Go to the Divine Liturgy or Vespers today, and read the life of your patron."
           : "Prepare to keep the feast: read the life of your patron and plan to attend the services."}
       </p>
       <Button asChild variant="outline" size="sm" className={css.cardLink}>

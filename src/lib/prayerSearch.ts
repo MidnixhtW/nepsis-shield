@@ -4,7 +4,7 @@ import { helpItems, targetPath } from "@/lib/shieldTriggers";
 import { responderModeLabels } from "@/lib/responderMode";
 
 // One search for the whole app, used by the field on Pray and by the menu. It finds places (destinations), the
-// prayers in the prayer book, the Help choices with Psalm 90, and the Life and Service Guide. Places and Help are
+// prayers in the prayer book, the Help choices with Psalm 90, and the Life and service guide. Places and Help are
 // small and load at once; the prayer book and the guide load the first time a search field is focused.
 export type SearchEntry = {
   /** Unique key. */
@@ -19,6 +19,8 @@ export type SearchEntry = {
   keywords?: string;
   /** Only shown to those who pray the Western Rite, as in the prayer book. */
   westernOnly?: boolean;
+  /** Kept from Eastern Catholics: a saint only the Orthodox Church venerates. */
+  orthodoxOnly?: boolean;
 };
 
 export const MAX_RESULTS = 12;
@@ -160,8 +162,9 @@ async function buildFullIndex(): Promise<SearchEntry[]> {
     where: where("Saints and intercessions"),
     to: prayerBookLink("saints", saint.id),
     keywords: `${saint.subtitle ?? ""} saint intercession`,
+    orthodoxOnly: saint.churches?.includes("orthodox") ?? false,
   }));
-  const guide = "Life and Service Guide";
+  const guide = "Life and service guide";
   const situations: SearchEntry[] = manualEntries.map((entry) => ({
     id: `guide:${entry.id}`,
     title: entry.title,
@@ -217,13 +220,14 @@ export function useSearchIndex() {
  * Entries whose title, place or keywords contain every word typed, case-insensitive. Titles that match come first:
  * the exact name, then names that start with what was typed, then names holding every word, then names holding some.
  */
-export function searchIndex(entries: SearchEntry[], query: string, { westernRite = false } = {}): SearchEntry[] {
+export function searchIndex(entries: SearchEntry[], query: string, { westernRite = false, easternCatholic = false } = {}): SearchEntry[] {
   const typed = normalize(query).trim();
   const words = typed.split(/\s+/).filter(Boolean);
   if (!words.length) return [];
   const scored: Array<{ entry: SearchEntry; score: number; order: number }> = [];
   entries.forEach((entry, order) => {
     if (entry.westernOnly && !westernRite) return;
+    if (entry.orthodoxOnly && easternCatholic) return;
     const title = normalize(entry.title).trim();
     const haystack = `${title} ${normalize(entry.where)} ${normalize(entry.keywords ?? "")}`;
     if (!words.every((word) => haystack.includes(word))) return;

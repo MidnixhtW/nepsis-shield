@@ -54,7 +54,7 @@ export default function FieldManual() {
   return (
     <PageContainer width="wide">
       <PageHead
-        title="Life and Service Guide"
+        title="Life and service guide"
         actions={
           <Button asChild variant="outline" size="sm"><Link to="/pray?tab=prayers">Open prayer book</Link></Button>
         }

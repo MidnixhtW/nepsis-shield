@@ -97,7 +97,7 @@ function feastTile(now: Date, calendar: ChurchCalendar): LauncherTile | null {
 
 const titles: Record<PrayerTab, string> = {
   daily: "Daily prayer",
-  rule: "My prayer plan",
+  rule: "Rule of prayer",
   family: "Family",
   prayers: "Prayer texts",
   names: "Prayer list",
@@ -161,10 +161,16 @@ export function PrayerHub({ tab }: { tab: PrayerTab | null }) {
         ? launcher.map((group) => (group.title === "With the Church" ? { ...group, tiles: [...group.tiles, rosaryTile, STATIONS_TILE, COMPLINE_WEST_TILE, NOVENA_TILE] } : group))
         : launcher;
     // No lead card: Today already offers the prayers for the hour, so Pray opens with search and then the lists.
+    // Lectio Divina is a Latin method (Guigo II), offered to the Western Rite and to Eastern Catholics. The tab still
+    // opens from a direct link.
+    const lectio = settings.westernRite || isEasternCatholic(getTradition(settings));
+    const offered = lectio
+      ? groups
+      : groups.map((group) => ({ ...group, tiles: group.tiles.filter((tile) => tile.to !== "/pray?tab=lectio") }));
     const feast = feastTile(new Date(), settings.calendarMode);
     const listed = feast
-      ? groups.map((group) => (group.title === "With the Church" ? { ...group, tiles: [feast, ...group.tiles] } : group))
-      : groups;
+      ? offered.map((group) => (group.title === "With the Church" ? { ...group, tiles: [feast, ...group.tiles] } : group))
+      : offered;
     return (
       <div className={css.hub}>
         <LauncherIntro title={t("pray.title")} />

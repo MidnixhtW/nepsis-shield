@@ -156,7 +156,7 @@ export function ConfessionPrep() {
         ttlMs: NOTE_TTL_MS,
       });
       removeStoredItem(selectsKey(wk));
-    })().catch(() => toast.error("Couldn't save securely."));
+    })().catch(() => toast.error("Couldn't encrypt and save. The text is still here, unsaved."));
   }, [checks, note, wk, saveEnabled, pass, locked]);
 
   async function migrateLegacyPlaintextPrep() {
@@ -183,7 +183,6 @@ export function ConfessionPrep() {
       setLegacyPlaintextNote(null);
       setLegacyPlaintextChecks(null);
       setLocked(false);
-      toast.success("Older notes encrypted.");
     } catch {
       toast.error("Couldn't encrypt the older notes.");
     }
@@ -231,7 +230,7 @@ export function ConfessionPrep() {
       }
       setLocked(false);
     } catch {
-      toast.error("Couldn't unlock. Check your passphrase.");
+      toast.error("That passphrase does not open these notes.");
     }
   }
 
@@ -280,9 +279,9 @@ export function ConfessionPrep() {
         />
         <p className={css.hint}>
           {!saveEnabled
-            ? "Not saved (clears on refresh)."
+            ? "Not saved. This text is lost if you leave or refresh."
             : locked
-              ? "Locked. Enter a strong passphrase below to view or edit saved prep."
+              ? "Locked. Enter a strong passphrase below to view or edit saved notes."
               : "Checklist and notes are saved together in one encrypted record on this device."}
         </p>
       </div>
@@ -310,10 +309,10 @@ export function ConfessionPrep() {
             setLegacyPlaintextNote(null);
             setLegacyPlaintextChecks(null);
             setLocked(false);
-            toast.success("Cleared saved confession prep.");
+            toast.success("Confession notes deleted.");
           }}
         >
-          Delete saved
+          Delete saved notes
         </Button>
       </div>
 
@@ -359,7 +358,7 @@ export function ConfessionPrep() {
                   </div>
                   <PassphraseMeter passphrase={pass} />
                   <p className={css.muted}>
-                    Use at least 12 characters. A short or common passphrase can be guessed by anyone who gets this phone's storage or a backup.
+                    Use at least 12 characters. A short or common passphrase can be guessed by anyone who gets this device's storage or a backup.
                   </p>
                 </div>
               ) : null}

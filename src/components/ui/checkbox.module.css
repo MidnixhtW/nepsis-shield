@@ -4,7 +4,7 @@
   height: 1rem;
   flex-shrink: 0;
   border-radius: calc(var(--radius) / 2);
-  border: 1px solid hsl(var(--action));
+  border: 1px solid hsl(var(--field-line));
 }
 
 .checkbox:disabled {
@@ -13,8 +13,9 @@
 }
 
 .checkbox[data-state="checked"] {
-  background-color: hsl(var(--action));
-  color: hsl(var(--on-action));
+  border-color: hsl(var(--ink));
+  background-color: hsl(var(--ink));
+  color: hsl(var(--page));
 }
 
 .indicator {

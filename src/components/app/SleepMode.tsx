@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Pause, Play, Reset } from "@/components/icons";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -124,14 +124,12 @@ export function SleepMode() {
     setRemaining(minutes * 60);
   }
 
-  const recentCount = useMemo(() => store.completedDates.slice(0, 7).length, [store.completedDates]);
-
   return (
     <Card className={classes(css.card, dimmed && css.cardDimmed)}>
       <div className={css.top}>
         <div>
           <p className={classes(css.intro, dimmed && css.dimmedText)}>
-            Short prayers for the night, a dimmed screen and a Jesus Prayer timer.
+            Short prayers for the night and a Jesus Prayer timer.
           </p>
         </div>
         <div className={css.topActions}>
@@ -148,7 +146,7 @@ export function SleepMode() {
 
       <div className={css.layout}>
         <div>
-          <h3 className={css.stepTitle}>{step.title}</h3>
+          <h2 className={css.stepTitle}>{step.title}</h2>
           <p className={css.stepCount}>Step {stepIndex + 1} of {steps.length}</p>
           <p className={classes(css.stepBody, dimmed && css.dimmedText)}>{step.body}</p>
           <div className={css.stepActions}>
@@ -198,7 +196,7 @@ export function SleepMode() {
           </div>
 
           <p className={classes(css.recent, dimmed && css.dimmedText)}>
-            Kept on {recentCount} night{recentCount === 1 ? "" : "s"} recently. If you fall asleep before the end, that is all right.
+            If you fall asleep before the end, that is all right.
           </p>
         </div>
       </div>

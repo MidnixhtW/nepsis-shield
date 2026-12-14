@@ -53,6 +53,23 @@ h1, h2, h3, h4, .font-display {
   html {
     scroll-behavior: smooth;
     background-color: hsl(var(--page));
+    /* Keep focused and linked-to content clear of the sticky top bar and the fixed tab dock. */
+    scroll-padding-top: 5rem;
+    scroll-padding-bottom: calc(4.5rem + env(safe-area-inset-bottom));
+  }
+
+  /* The dock hides on wide screens, where the tabs move into the top bar. */
+  @media (min-width: 1120px) {
+    html {
+      scroll-padding-bottom: 0;
+    }
+  }
+
+  /* Short landscape screens: the top bar scrolls away with the page (AppShell.module.css). */
+  @media (max-height: 30rem) {
+    html {
+      scroll-padding-top: 0;
+    }
   }
 
   #root {

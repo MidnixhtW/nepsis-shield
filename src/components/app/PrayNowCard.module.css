@@ -25,6 +25,12 @@
   color: hsl(var(--ink-soft));
 }
 
+/* Minute counts in the heading face with old-style figures: no slashed zeros. */
+.minutes {
+  font-family: var(--font-heading);
+  font-variant-numeric: oldstyle-nums;
+}
+
 .change {
   display: inline-flex;
   min-height: var(--tap);

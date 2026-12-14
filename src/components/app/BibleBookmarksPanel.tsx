@@ -99,7 +99,7 @@ export function BibleBookmarksPanel({
           ))}
         </ul>
       ) : (
-        <p className={css.empty}>No bookmarks yet. Bookmark a chapter from Browse.</p>
+        <p className={css.empty}>Chapters you bookmark from Browse show here.</p>
       )}
     </Card>
   );

@@ -1,5 +1,4 @@
 // The daily prayer offices: each time of day and rule length as a list of steps.
-import { litanyOfHumility } from "@/content/litanyOfHumility";
 import { daysBetween, paschaFor, type ChurchCalendar } from "@/lib/fastingSeasons";
 
 export type PrayerTime = "morning" | "evening" | "night";
@@ -309,18 +308,18 @@ export function knownPrayerMode(mode: unknown): PrayerMode | undefined {
 }
 
 export type FlowExtras = {
-  humility?: boolean;
   /** The day being prayed and its calendar, so the Paschal season can change the opening. */
   day?: Date;
   calendar?: ChurchCalendar;
 };
 
-/** Read the saved extras (set in the prayer's options), so every screen that sizes a prayer agrees with the reader. */
-export function savedFlowExtras(saved: { humility?: unknown } | undefined): FlowExtras {
-  return { humility: saved?.humility === true };
+/** Read the saved extras, so every screen that sizes a prayer agrees with the reader. The Litany of Humility, a Latin
+ *  devotion, used to be added here; it is now offered only in the Prayer Book, so a saved choice no longer changes the
+ *  daily order. */
+export function savedFlowExtras(saved?: { humility?: unknown }): FlowExtras {
+  void saved;
+  return {};
 }
-
-const humilityStep: PrayerStep = { title: "Litany of Humility", body: litanyOfHumility };
 
 function baseFlow(time: PrayerTime, mode: PrayerMode) {
   if (mode === "seraphim") return seraphimRule;
@@ -346,11 +345,7 @@ function forTheSeason(flow: PrayerStep[], day: Date | undefined, calendar: Churc
 }
 
 export function buildFlow(time: PrayerTime, mode: PrayerMode, extras: FlowExtras = {}) {
-  const flow = forTheSeason(baseFlow(time, mode), extras.day, extras.calendar);
-  // The Litany of Humility, when chosen, comes in morning prayers just before the closing prayers. The two short
-  // rules (St. Seraphim's and the Watch) stay as they were given.
-  if (!extras.humility || time !== "morning" || mode === "seraphim" || mode === "watch") return flow;
-  return [...flow.slice(0, -1), humilityStep, flow[flow.length - 1]];
+  return forTheSeason(baseFlow(time, mode), extras.day, extras.calendar);
 }
 
 /** The prayers to offer next. On the same clock as the services (prayerHours.ts): Vespers near 18:00, Compline near

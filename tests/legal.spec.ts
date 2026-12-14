@@ -2,7 +2,7 @@ import { expect, test } from "./fixtures";
 
 test("app pages link to the privacy policy, which links on to the terms", async ({ page }) => {
   await page.goto("/settings");
-  await page.getByRole("navigation", { name: "Policies" }).getByRole("link", { name: "Privacy and what is stored" }).click();
+  await page.getByRole("navigation", { name: "Policies" }).getByRole("link", { name: "Privacy Policy" }).click();
   await expect(page.getByRole("heading", { name: "What leaves your device, and who receives it" })).toBeVisible();
   await expect(page.getByRole("heading", { name: "Cookies and device storage" })).toBeVisible();
   await page.getByRole("navigation", { name: "Policy pages" }).getByRole("link", { name: "Terms of Use" }).click();

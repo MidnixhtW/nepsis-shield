@@ -54,6 +54,11 @@
   line-height: var(--leading-snug);
 }
 
+/* With no number set, hide the rope's "of N" line (the second line of its readout). */
+.noGoal > span > span:nth-child(2) {
+  display: none;
+}
+
 .left {
   font-size: var(--text-sm);
   line-height: 1.4rem;

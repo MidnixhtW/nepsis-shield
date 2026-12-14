@@ -1,5 +1,7 @@
-/* Pure black in every theme so OLED pixels switch off, and text barely lit (Tailwind neutral-800) to keep night vision. */
+/* Pure black in every theme so OLED pixels switch off. The count stays barely lit; the words are a deep red that keeps
+   night vision and still reads at 4.5:1 on black. */
 .screen {
+  outline: none;
   position: fixed;
   inset: 0;
   z-index: 100;
@@ -21,6 +23,12 @@
 
 .dim {
   color: #262626;
+}
+
+.hint,
+.footer,
+.toggle {
+  color: hsl(6 85% 50%);
 }
 
 .hint {

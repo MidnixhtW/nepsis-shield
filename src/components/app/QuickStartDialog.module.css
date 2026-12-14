@@ -7,12 +7,15 @@
   height: 0.375rem;
   width: 0.625rem;
   border-radius: 9999px;
+  /* Unreached steps show as faint marks, so the length of setup is clear from the start. */
+  background-color: hsl(var(--rule));
   transition: width var(--medium) var(--ease), background-color var(--medium) var(--ease);
 }
 
+/* Ink, not red: red is kept for rubrics and the one main action. */
 .dot[data-reached] {
   width: 1.75rem;
-  background-color: hsl(var(--action));
+  background-color: hsl(var(--ink));
 }
 
 .choice {
@@ -32,8 +35,8 @@
 
 /* A 1px ring outside the border doubles it without moving the layout. */
 .choice[data-selected] {
-  border-color: hsl(var(--action));
-  box-shadow: 0 0 0 1px hsl(var(--action));
+  border-color: hsl(var(--ink));
+  box-shadow: 0 0 0 1px hsl(var(--ink));
 }
 
 /* Only the selection mark sits in the head, at the right. */
@@ -56,9 +59,9 @@
 }
 
 .choice[data-selected] .choiceMark {
-  border-color: hsl(var(--action));
-  background-color: hsl(var(--action));
-  color: hsl(var(--on-action));
+  border-color: hsl(var(--ink));
+  background-color: hsl(var(--ink));
+  color: hsl(var(--page));
 }
 
 .choiceOrder {

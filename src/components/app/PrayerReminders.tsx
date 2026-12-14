@@ -54,7 +54,7 @@ const PUSH_PROBLEM: Record<Exclude<PushResult, { ok: true }>["reason"], string> 
   "install-first": "On iPhone, add Nepsis Shield to your Home Screen first (Share, then Add to Home Screen), open it from there, and turn this on again.",
   denied: "Notifications are blocked for Nepsis Shield. Allow them in your browser's site settings, or use Add to calendar.",
   unavailable: "Notifications aren't switched on for the app yet. Use Add to calendar for now.",
-  failed: "Couldn't turn on notifications. Check your connection and try again.",
+  failed: "Couldn't turn on reminders. Setting them up needs a signal.",
 };
 
 const TIME_PATTERN = /^([01]\d|2[0-3]):[0-5]\d$/;
@@ -119,17 +119,16 @@ export function PrayerReminders() {
     return native ? Boolean(reminderStatus.scheduled[key]) : reminders[key].enabled;
   }
 
-  async function schedule(key: PrayerTime, time: string, quiet = false) {
+  async function schedule(key: PrayerTime, time: string) {
     const label = prayerLabels[key];
     const result = await scheduleSystemPrayerReminder({ key, label, time });
     if (result.ok) {
       savePref(key, { enabled: true, time });
       await reminderStatus.refresh();
-      if (!quiet) toast.success(`${label} reminder set for ${displayTime(time)} every day.`);
       return;
     }
     if ("reason" in result && result.reason === "permission-denied") {
-      toast.error("Notifications are turned off for Nepsis Shield. Turn them on in your phone's settings, then try again.");
+      toast.error("Notifications are off for Nepsis Shield. Turn them on in the phone's settings.");
       return;
     }
     toast.error("Couldn't set the reminder. Check that this app may send notifications.");
@@ -146,7 +145,6 @@ export function PrayerReminders() {
         return;
       }
       setPushOn(Object.values(next).some((item) => item.enabled));
-      if (ask && next[key].enabled) toast.success(`${prayerLabels[key]}: a notification every day at ${displayTime(next[key].time)}.`);
     } finally {
       setBusy(null);
     }
@@ -189,7 +187,7 @@ export function PrayerReminders() {
     // A reminder that is already on moves to the new time straight away.
     if (native && reminderStatus.scheduled[key]) {
       try {
-        await schedule(key, time, true);
+        await schedule(key, time);
       } catch {
         toast.error("Couldn't move the reminder to the new time.");
       }
@@ -227,7 +225,7 @@ export function PrayerReminders() {
     <Card id="prayer-reminders" className={css.card}>
       <div className={css.header}>
         <div>
-          <h2 className={css.title}>Prayer reminders</h2>
+          <h3 className={css.title}>Prayer reminders</h3>
           <p className={css.intro}>
             {native || push
               ? "A reminder at the time you choose, every day."

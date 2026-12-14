@@ -10,7 +10,10 @@ import "./globals.css";
 import { announceUpdate, checkAndroidUpdate } from "@/lib/appUpdate";
 import { refreshWebPushOnOpen } from "@/lib/webPush";
 import { getStoredItem } from "@/lib/deviceStorage";
-import { REMINDER_PREFS_KEY } from "@/lib/prayerReminderPrefs";
+
+// The reminder settings key, written out so the reminder code (and the prayer text it pulls in) stays out of the first
+// download. The type keeps it equal to REMINDER_PREFS_KEY in prayerReminderPrefs.ts.
+const REMINDER_PREFS_KEY: typeof import("@/lib/prayerReminderPrefs").REMINDER_PREFS_KEY = "daily_prayer_flow:reminders";
 
 const TILE_ART = ["/icons/tiles/anastasis.webp", "/icons/tiles/annunciation.webp", "/icons/tiles/dormition.webp", "/icons/tiles/george.webp", "/icons/tiles/ladder.webp", "/icons/tiles/lamentation.webp", "/icons/tiles/michael.webp", "/icons/tiles/nativity.webp", "/icons/tiles/nicholas.webp", "/icons/tiles/pantocrator.webp", "/icons/tiles/pentecost.webp", "/icons/tiles/theophany.webp", "/icons/tiles/theotokos.webp", "/icons/tiles/transfiguration.webp"];
 
@@ -29,8 +32,8 @@ if ("serviceWorker" in navigator && import.meta.env.PROD) {
   window.addEventListener("load", () => {
     navigator.serviceWorker.register("/sw.js").then((registration) => {
       void refreshWebPushOnOpen(getStoredItem(REMINDER_PREFS_KEY));
-      // Hand the worker every script and style this first visit already loaded (plus Today, warmed on idle),
-      // so the app opens offline even if the person only ever saw the landing page.
+      // The worker keeps the whole build when it installs (public/sw.js). Also hand it every script and style this
+      // first visit already loaded, in case a file failed to download during install.
       navigator.serviceWorker.ready.then((ready) => {
         const send = () => {
           const urls = performance.getEntriesByType("resource").map((entry) => entry.name)
@@ -40,15 +43,6 @@ if ("serviceWorker" in navigator && import.meta.env.PROD) {
         // Twice, so the tabs fetched on idle after the first screen are kept too.
         setTimeout(send, 6000);
         setTimeout(send, 20000);
-        // Then the rest of the build (about 2 MB once), so screens never opened still open with no signal.
-        setTimeout(() => {
-          fetch("/asset-list.json", { cache: "no-cache" })
-            .then((response) => (response.ok ? response.json() : []))
-            .then((urls: unknown) => {
-              if (Array.isArray(urls)) ready.active?.postMessage({ type: "cache-urls", urls });
-            })
-            .catch(() => {});
-        }, 30000);
         // The icons on Pray and Learn too, so those rows show pictures with no signal even if they were never opened.
         setTimeout(() => ready.active?.postMessage({ type: "cache-urls", urls: TILE_ART }), 25000);
       }).catch(() => {});

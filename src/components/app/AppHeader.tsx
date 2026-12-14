@@ -16,7 +16,6 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/
 import { NeedHelpNow } from "@/components/app/NeedHelpNow";
 import { ProtectionPsalm } from "@/components/app/ProtectionPsalm";
 import { BrandMark } from "@/components/app/BrandMark";
-import { START_TUTORIAL_EVENT } from "@/components/app/QuickStartDialog";
 import { ThemeToggle } from "@/components/app/ThemeToggle";
 
 import { unlockPhilokaliaGuide } from "@/lib/philokaliaUnlock";
@@ -25,10 +24,14 @@ import { searchIndex, useSearchIndex } from "@/lib/prayerSearch";
 import { CURRENT_VERSION } from "@/lib/releaseInfo";
 import { useSettings } from "@/hooks/useSettings";
 import { currentSeason } from "@/lib/fastingSeasons";
+import { seasonTimeLine } from "@/lib/dayIcon";
 import { liturgicalSeason, SEASON_LABELS } from "@/lib/liturgicalSeason";
 import { SeasonRibbon } from "@/components/app/SeasonRibbon";
 import { t } from "@/i18n";
 import css from "./AppHeader.module.css";
+
+// Written out so the setup screens stay out of the first download; the type keeps it equal to the one in QuickStartDialog.
+const START_TUTORIAL_EVENT: typeof import("@/components/app/QuickStartDialog").START_TUTORIAL_EVENT = "nepsis:start-tutorial";
 
 function startTutorial() {
   window.dispatchEvent(new Event(START_TUTORIAL_EVENT));
@@ -58,14 +61,15 @@ function MenuSection({ title, children }: { title: string; children: ReactNode }
   );
 }
 
-// Where the Church year stands, behind the season's ribbon: "Nativity Fast, day 29 of 40".
+// Where the Church year stands, behind the season's ribbon: "Nativity Fast, fifth week". Nothing on an ordinary day.
 function SeasonLine() {
   const { settings } = useSettings();
   const today = new Date();
   const active = currentSeason(today, settings.calendarMode);
   const line = active
-    ? `${active.season.name}, day ${active.index + 1} of ${active.season.length}`
+    ? seasonTimeLine(today, settings.calendarMode)
     : SEASON_LABELS[liturgicalSeason(today, settings.calendarMode)];
+  if (!line) return null;
   return (
     <p className={css.season}>
       <SeasonRibbon />
@@ -108,7 +112,7 @@ function MenuLinks() {
             <>
               <p className={css.empty}>Try another word, such as prayer, fast or Bible, or look here.</p>
               <MenuLink to="/saints" label="Search the saints" description="Lives and patron saints" />
-              <MenuLink to="/field-manual" label="Search the Life and Service Guide" description="Prayers for duty, stress, grief and more" />
+              <MenuLink to="/field-manual" label="Search the Life and service guide" description="Prayers for duty, stress, grief and more" />
             </>
           )}
         </MenuSection>
@@ -125,7 +129,7 @@ function MenuLinks() {
             </div>
           </MenuSection>
 
-          <MenuSection title="Help">
+          <MenuSection title="Getting started">
             <SheetClose asChild>
               <button type="button" className={`${css.row} ${css.rowButton}`} onClick={startTutorial}>
                 <span className={css.rowText}>

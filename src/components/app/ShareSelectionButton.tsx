@@ -29,7 +29,7 @@ export function ShareSelectionButton({
   async function share() {
     const text = selectedWithin(container.current);
     if (!text) {
-      toast.success("Select the words you want to share, then tap Share.");
+      toast("Select the words, then tap Share.");
       return;
     }
     setBusy(true);
