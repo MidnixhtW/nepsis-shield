@@ -70,6 +70,13 @@ const adaptiveIcon = `<?xml version="1.0" encoding="utf-8"?>
     <monochrome android:drawable="@drawable/ic_launcher_foreground" />
 </adaptive-icon>`;
 
+// The Capacitor template ships its own foreground (the Android robot) in drawable-v24, which overrides drawable/ on
+// every device that has adaptive icons, and PNG foregrounds in each mipmap folder. Remove them so only the mark is left.
+removeAndroidResource("drawable-v24/ic_launcher_foreground.xml");
+for (const density of ["mipmap-mdpi", "mipmap-hdpi", "mipmap-xhdpi", "mipmap-xxhdpi", "mipmap-xxxhdpi"]) {
+  for (const extension of ["png", "webp"]) removeAndroidResource(`${density}/ic_launcher_foreground.${extension}`);
+}
+
 removeLauncherIconSet("mipmap-anydpi-v26");
 for (const density of ["mipmap-mdpi", "mipmap-hdpi", "mipmap-xhdpi", "mipmap-xxhdpi", "mipmap-xxxhdpi"]) {
   removeLauncherIconSet(density);
