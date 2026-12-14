@@ -118,7 +118,7 @@ test("large-text accessibility mode remains reflow-safe", async ({ page }) => {
 test("Learn tiles fit on a small phone and open their topics", async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 700 });
   await page.goto("/learn", { waitUntil: "domcontentloaded" });
-  await expect(page.getByRole("heading", { name: "Faith", level: 3 })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Faith and worship", level: 2 })).toBeVisible();
   await expectNoHorizontalOverflow(page);
 
   await page.getByRole("link", { name: /^Learn by heart/ }).click();

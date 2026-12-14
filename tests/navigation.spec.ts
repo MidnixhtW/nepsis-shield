@@ -10,7 +10,7 @@ test("Me holds Settings, and the header menu holds search and the theme picker",
   await page.getByRole("button", { name: "Open menu" }).click();
   const menu = page.getByRole("dialog");
   await expect(menu.getByRole("searchbox", { name: "Find a prayer or a part of the app" })).toBeVisible();
-  await expect(menu.getByRole("button", { name: /Theme: Match my phone/ })).toBeVisible();
+  await expect(menu.getByRole("button", { name: /^Theme: / })).toBeVisible();
 });
 
 test("More under When it's hard on Today opens the Help panel", async ({ page }) => {

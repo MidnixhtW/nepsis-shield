@@ -19,7 +19,8 @@ test("the patron saint is greeted on the name day", async ({ page }) => {
   await page.goto("/settings");
   await page.getByLabel("Saint", { exact: true }).fill("St. Nicholas");
   await page.getByLabel("Feast month").click();
-  await page.getByRole("option", { name: "December" }).click();
+  // On a phone the month list is taller than the screen, so choose December from the keyboard.
+  await page.getByRole("option", { name: "December" }).press("Enter");
   await page.getByLabel("Day", { exact: true }).fill("6");
   await page.getByRole("button", { name: "Save", exact: true }).click();
   await page.goto("/today");
@@ -51,7 +52,8 @@ test("a busy day shows two occasions and folds the rest", async ({ page }) => {
   await page.goto("/settings");
   await page.getByLabel("Saint", { exact: true }).fill("St. Anastasia");
   await page.getByLabel("Feast month").click();
-  await page.getByRole("option", { name: "December" }).click();
+  // On a phone the month list is taller than the screen, so choose December from the keyboard.
+  await page.getByRole("option", { name: "December" }).press("Enter");
   await page.getByLabel("Day", { exact: true }).fill("25");
   await page.getByRole("button", { name: "Save", exact: true }).click();
 
@@ -71,5 +73,9 @@ test("Today shows a word from the Fathers", async ({ page }) => {
   await page.goto("/today");
   const card = page.getByRole("region", { name: "A word from the Fathers" });
   await expect(card).toBeVisible();
+  // Below 1024px Today folds the saying (TodayFold), so on a phone open it before reading the source line.
+  if ((page.viewportSize()?.width ?? 1280) < 1024) {
+    await card.getByRole("button", { name: /A word from the Fathers/ }).click();
+  }
   await expect(card.getByText(/Sayings of the Holy Fathers, tr\. E\. A\. Wallis Budge/)).toBeVisible();
 });

@@ -8,6 +8,8 @@ test("setup accepts several needs and a rule version that can be changed later",
   const onboarding = page.getByRole("dialog");
 
   await onboarding.getByRole("button", { name: "Continue" }).click(); // welcome
+  await onboarding.getByRole("radio", { name: /^Orthodox/ }).click();
+  await onboarding.getByRole("button", { name: "Continue" }).click(); // how do you pray
   await onboarding.getByRole("button", { name: /Old Calendar/ }).click();
   await onboarding.getByRole("button", { name: "Continue" }).click(); // calling and calendar
 
@@ -19,7 +21,9 @@ test("setup accepts several needs and a rule version that can be changed later",
   await next.click();
   await onboarding.getByRole("button", { name: "Continue" }).click(); // rhythm
 
-  await expect(onboarding.getByRole("heading", { name: "Rule for honest return" })).toBeVisible();
+  // The last step is headed "Rule of prayer", with the rule's name under it.
+  await expect(onboarding.getByRole("heading", { name: "Rule of prayer", exact: true })).toBeVisible();
+  await expect(onboarding.getByText("Rule for honest return", { exact: true }).first()).toBeVisible();
   await onboarding.getByRole("radio", { name: /Preparing for confession/ }).click();
   await expect(onboarding.getByText(/pray Psalm 50, go through an examination of conscience/)).toBeVisible();
   await expect(onboarding.getByText("Also: Guarding against anger")).toBeVisible();
@@ -27,8 +31,12 @@ test("setup accepts several needs and a rule version that can be changed later",
   await expect(onboarding).toBeHidden();
 
   // Today shows the rule compactly; open it to see the whole rule.
+  // The band on Today is also headed "Rule of prayer"; opening the rule adds the card's own heading inside it.
+  const ruleBand = page.getByRole("region", { name: "Rule of prayer" });
+  await expect(ruleBand.getByRole("heading", { name: "Rule of prayer", exact: true })).toHaveCount(1);
   await page.getByRole("button", { name: "Show rule" }).click();
-  await expect(page.getByRole("heading", { name: "Rule for honest return" })).toBeVisible();
+  await expect(ruleBand.getByRole("heading", { name: "Rule of prayer", exact: true })).toHaveCount(2);
+  await expect(page.getByText("Rule for honest return", { exact: true }).first()).toBeVisible();
   const changeVersion = page.getByRole("button", { name: /Change version \(Preparing for confession\)/ });
   await expect(changeVersion).toBeVisible();
   await expect(page.getByText("Also: Guarding against anger")).toBeVisible();

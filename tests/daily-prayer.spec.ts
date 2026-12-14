@@ -14,7 +14,7 @@ test("complete the guided daily prayer flow", async ({ page }) => {
   });
   await page.goto("/pray?tab=daily");
 
-  await expect(page.getByRole("heading", { name: "Daily prayer", level: 2 })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Daily prayer", level: 1 })).toBeVisible();
 
   await page.getByRole("button", { name: /Morning Offer the day/ }).click();
   await expect(page.getByText("Step 1 of 4")).toBeVisible();
@@ -31,7 +31,8 @@ test("complete the guided daily prayer flow", async ({ page }) => {
   await reader.getByRole("button", { name: "Next" }).click();
   await expect(reader.getByRole("heading", { name: "Close", exact: true })).toBeVisible();
 
-  await reader.getByRole("button", { name: "Mark complete" }).click();
+  // The session's last step ends with Amen.
+  await reader.getByRole("button", { name: "Amen" }).click();
 
   // A closing screen: glory to God, and the Church praying the same prayers.
   await expect(reader.getByRole("heading", { name: "Glory to God" })).toBeVisible();
