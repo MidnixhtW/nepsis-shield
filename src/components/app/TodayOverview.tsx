@@ -12,6 +12,7 @@ import { SeasonJourneyCard } from "@/components/app/SeasonJourneyCard";
 import { SetupRuleCard, isRuleSetUp } from "@/components/app/SetupRuleCard";
 import { TodayLamps } from "@/components/app/TodayLamps";
 import { ReminderOffer } from "@/components/app/ReminderOffer";
+import { InquirerOffer } from "@/components/app/InquirerOffer";
 import { ChurchYearLookBack } from "@/components/app/ChurchYearLookBack";
 import { BackupReminderCard } from "@/components/app/BackupReminderCard";
 import { MemorialsCard } from "@/components/app/MemorialsCard";
@@ -114,6 +115,8 @@ export function TodayOverview({ onNavigate, onOpenRoute }: {
           {!isRuleSetUp() ? <SetupRuleCard /> : askTradition ? <TraditionPrompt onAnswered={() => setAnswered(true)} /> : null}
           {/* Only once setup is done, so a newcomer sees one invitation at a time. */}
           {isRuleSetUp() ? <ReminderOffer /> : null}
+          {/* Inquirers would otherwise have to find "Becoming Orthodox" under Learn. */}
+          {isEasternCatholic(tradition) ? null : <InquirerOffer />}
         </div>
 
         <section aria-labelledby="church-today" className={css.rest}>

@@ -15,7 +15,7 @@ export const en = {
   "nav.me": "Me",
   "nav.me.aria": "Go to Me: your rule, favorites and recent",
 
-  "header.help": "Help",
+  "header.help": "Help now",
   "header.help.aria": "Need help now",
   "header.reset.aria": "Prayer in a hard moment",
   "header.menu": "Open menu",
