@@ -6,11 +6,10 @@ import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { Progress } from "@/components/ui/progress";
+import { useWakeLock } from "@/lib/wakeLock";
 import css from "./StillnessTimer.module.css";
 
 const PRESETS = [1, 3, 5, 10, 15, 20, 30] as const;
-
-type WakeLockSentinelLike = { release: () => Promise<void> };
 
 export function StillnessTimer() {
   const [minutes, setMinutes] = useState<typeof PRESETS[number]>(3);
@@ -43,22 +42,11 @@ export function StillnessTimer() {
 
   // Timed from a fixed end so a locked or hidden screen cannot stretch the silence. The screen is kept awake while it runs,
   // and the time is worked out again when the page is shown, so the end signal is not lost.
+  useWakeLock(running);
   useEffect(() => {
     if (!running) return;
     const endAt = Date.now() + remaining * 1000;
-    const nav = navigator as Navigator & { wakeLock?: { request: (type: "screen") => Promise<WakeLockSentinelLike> } };
-    let lock: WakeLockSentinelLike | null = null;
     let ended = false;
-    let stopped = false;
-    const keepAwake = () => {
-      nav.wakeLock
-        ?.request("screen")
-        .then((sentinel) => {
-          if (stopped || ended) sentinel.release().catch(() => {});
-          else lock = sentinel;
-        })
-        .catch(() => {});
-    };
 
     const check = () => {
       const next = Math.max(0, Math.ceil((endAt - Date.now()) / 1000));
@@ -66,7 +54,6 @@ export function StillnessTimer() {
       if (next === 0 && !ended) {
         ended = true;
         window.clearInterval(id);
-        lock?.release().catch(() => {});
         setRunning(false);
         setEndedAt(endAt);
         timerDoneHaptic();
@@ -75,17 +62,13 @@ export function StillnessTimer() {
     const onVisibility = () => {
       if (document.visibilityState !== "visible") return;
       check();
-      if (!ended) keepAwake();
     };
 
-    keepAwake();
     const id = window.setInterval(check, 250);
     document.addEventListener("visibilitychange", onVisibility);
     return () => {
-      stopped = true;
       window.clearInterval(id);
       document.removeEventListener("visibilitychange", onVisibility);
-      lock?.release().catch(() => {});
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [running]);

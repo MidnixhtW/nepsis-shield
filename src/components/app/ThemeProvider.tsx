@@ -139,17 +139,37 @@ function SeasonalThemeSync() {
   return null;
 }
 
+/**
+ * The theme public/theme-boot.js already put on the page. While nobody has picked a palette that is the Church Year
+ * theme in the phone's light or dark, so a light phone never opens on the dark default for a frame. A saved Church
+ * Year id from the other appearance is corrected before next-themes reads it, for the same reason.
+ */
+function bootTheme(): AppTheme {
+  const system = systemChurchYearTheme();
+  try {
+    if (getStoredItem<boolean>(THEME_CHOSEN_KEY)) return DEFAULT_THEME;
+    const stored = window.localStorage.getItem(THEME_STORAGE_KEY);
+    if ((stored === "seasonal" || stored === "seasonal-light") && stored !== system) {
+      window.localStorage.setItem(THEME_STORAGE_KEY, system);
+    }
+  } catch {
+    // Without storage next-themes has nothing saved and starts from the theme returned here.
+  }
+  return system;
+}
+
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
   // Before next-themes reads the saved theme, so a retired id never reaches it.
   useState(moveRetiredTheme);
+  const [startTheme] = useState(bootTheme);
   return (
     <NextThemesProvider
       attribute="class"
-      defaultTheme={DEFAULT_THEME}
+      defaultTheme={startTheme}
       enableSystem={false}
       enableColorScheme={false}
       disableTransitionOnChange
-      storageKey="ortho-companion:tactical-appearance"
+      storageKey={THEME_STORAGE_KEY}
       themes={[...APP_THEMES]}
     >
       <ThemeClassSync />

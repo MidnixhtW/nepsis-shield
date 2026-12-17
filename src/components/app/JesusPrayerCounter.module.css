@@ -40,10 +40,12 @@
   padding-top: var(--space-2);
 }
 
+/* The heading face's figures: the interface face draws a slashed zero. */
 .count {
+  font-family: var(--font-heading);
   font-size: var(--text-2xl);
   line-height: 2.25rem;
-  font-variant-numeric: tabular-nums;
+  font-variant-numeric: lining-nums tabular-nums;
 }
 
 .prayer {

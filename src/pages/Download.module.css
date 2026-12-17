@@ -12,8 +12,9 @@
   padding-bottom: 5rem;
 }
 
+/* In the app shell: starts on the shell's left edge, with every other page. */
 .body {
-  margin-inline: auto;
+  margin-inline: 0;
   max-width: 42rem;
 }
 

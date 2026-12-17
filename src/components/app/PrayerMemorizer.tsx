@@ -14,7 +14,6 @@ import {
 } from "@/components/ui/alert-dialog";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
-import { Progress } from "@/components/ui/progress";
 import css from "./PrayerMemorizer.module.css";
 import { PRAYER_GROUPS, PRAYERS_TO_LEARN, findPrayerToLearn, type PrayerToLearn } from "@/content/prayersToLearn";
 import {
@@ -261,12 +260,16 @@ function PrayerPractice({ prayer }: { prayer: PrayerToLearn }) {
             <h2 className={css.title}>{prayer.title}</h2>
             <p className={css.meta}>{prayer.hint}</p>
           </div>
-          <p className={css.tally}>
-            <span className={css.tallyLabel}>Known</span>
-            <span className={css.tallyValue}>{known} / {total}</span>
-          </p>
         </div>
-        <Progress value={(known / total) * 100} className={css.progress} aria-label={`${known} of ${total} sections known`} />
+        <p className={classes("meta-label", css.knownLine)}>
+          {known === total
+            ? "Known"
+            : known
+              ? `${known} of ${total} sections known`
+              : total === 1
+                ? "1 section"
+                : `${total} sections`}
+        </p>
       </Card>
 
       <Card className={css.card}>
@@ -409,7 +412,6 @@ function PrayerList() {
                       </span>
                     </span>
                     <span className={css.prayerHint}>{prayer.hint}</span>
-                    {known && known < total ? <Progress value={(known / total) * 100} className={css.prayerProgress} aria-hidden /> : null}
                   </Link>
                 </li>
               );

@@ -28,6 +28,12 @@
   color: hsl(var(--ink));
 }
 
+.brandMarkSvg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
 .brandName {
   font-family: var(--font-heading);
   letter-spacing: var(--heading-tracking);
@@ -126,6 +132,25 @@
   font-size: var(--text-sm);
   line-height: 1.4rem;
   color: hsl(var(--ink-soft));
+}
+
+/* Inside the app, for a reader who came from a search: one quiet line, no buttons. */
+.keepQuiet {
+  padding-block: var(--space-5);
+  font-size: var(--text-sm);
+  line-height: 1.4rem;
+  color: hsl(var(--ink-soft));
+}
+
+.keepQuietLink {
+  display: inline-flex;
+  min-height: var(--tap);
+  align-items: center;
+  font-weight: 600;
+  color: hsl(var(--ink));
+  text-decoration: underline;
+  text-decoration-color: hsl(var(--rule));
+  text-underline-offset: 3px;
 }
 
 /* The shared page header; the lead line under it sets the gap. */

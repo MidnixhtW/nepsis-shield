@@ -12,8 +12,9 @@
   padding: max(var(--space-6), env(safe-area-inset-top)) var(--space-4) 5rem;
 }
 
+/* In the app shell: starts on the shell's left edge, with every other page. */
 .body {
-  margin-inline: auto;
+  margin-inline: 0;
   display: grid;
   max-width: 42rem;
   gap: var(--space-6);

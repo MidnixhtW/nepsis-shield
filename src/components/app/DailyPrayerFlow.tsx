@@ -36,6 +36,7 @@ import { SlidingToggle } from "@/components/app/SlidingToggle";
 import { tileArt } from "@/components/app/SectionLauncher";
 import { artAvoidingToday } from "@/lib/hourArt";
 import { useSettings } from "@/hooks/useSettings";
+import { useWakeLock } from "@/lib/wakeLock";
 import type { Commemorations } from "@/lib/commemorations";
 import { classes } from "@/lib/classes";
 import css from "./DailyPrayerFlow.module.css";
@@ -80,6 +81,17 @@ function IntentionPicker({
   compact?: boolean;
 }) {
   const people = [...names.living, ...names.departed].slice(0, compact ? 4 : 8);
+  // In the session the picker starts folded behind one text button, so the prayer itself shows on the first screen.
+  const [open, setOpen] = useState(!compact);
+  if (!open) {
+    return (
+      <div className={css.intentionCompact}>
+        <Button type="button" variant="ghost" size="sm" className={css.offerToggle} onClick={() => setOpen(true)}>
+          Offer for someone
+        </Button>
+      </div>
+    );
+  }
   return (
     <div className={classes(compact && css.intentionCompact)}>
       {compact ? <p className={css.muted}>Offer this prayer for someone, if you like.</p> : null}
@@ -111,7 +123,7 @@ function IntentionPicker({
         <Input
           value={text}
           onChange={(event) => setText(event.target.value)}
-          placeholder="A few words: my exam, a friend who is ill"
+          placeholder="A name or a need"
           aria-label="Intention for this prayer"
           maxLength={80}
           className={css.intentionInput}
@@ -139,6 +151,10 @@ export function DailyPrayerFlow() {
   const [searchParams, setSearchParams] = useSearchParams();
   const headingRef = useRef<HTMLHeadingElement>(null);
   const sessionTitleRef = useRef<HTMLHeadingElement>(null);
+  const sessionRef = useRef<HTMLDivElement>(null);
+  // The "prayed" note shown in the page once the prayer is finished; focus lands here, not on the last step's title.
+  const doneRef = useRef<HTMLHeadingElement>(null);
+  const closingAfterFinish = useRef(false);
   const focusNextStep = useRef(false);
   // The control that opened full-screen prayer, so focus can go back to it on closing.
   const immersiveOpener = useRef<HTMLElement | null>(null);
@@ -148,6 +164,8 @@ export function DailyPrayerFlow() {
   }
   const rhythm = useDailyRhythm();
   const { settings } = useSettings();
+  // The screen stays awake while the full-screen prayer is open.
+  useWakeLock(immersive);
   // The hour's picture, never the same as the icon Today already shows.
   const artFor = (key: PrayerTime) => artAvoidingToday(HOUR_ART[key], today, settings.calendarMode);
 
@@ -214,13 +232,24 @@ export function DailyPrayerFlow() {
   const silent = isSilence(current);
   const progress = done ? 100 : Math.round(((stepIndex + 1) / steps.length) * 100);
 
-  // After Back or Next, focus moves to the step's heading so a screen reader announces the new step.
+  // After Back or Next, focus moves to the step's heading so a screen reader announces the new step. At the end it
+  // moves to the result: the closing screen in full screen, or the "prayed" note in the page.
   useEffect(() => {
     if (!focusNextStep.current) return;
-    if (immersive) sessionTitleRef.current?.focus();
+    if (immersive) {
+      if (finished) focusFinishedTitle();
+      else sessionTitleRef.current?.focus();
+    } else if (done) doneRef.current?.focus();
     else headingRef.current?.focus();
     focusNextStep.current = false;
-  }, [stepIndex, done, progressKey, immersive]);
+  }, [stepIndex, done, progressKey, immersive, finished]);
+
+  function focusFinishedTitle() {
+    const title = sessionRef.current?.querySelector<HTMLElement>("h2");
+    if (!title) return;
+    title.tabIndex = -1;
+    title.focus({ preventScroll: true });
+  }
 
   // Read aloud while the full-screen view is open: the chosen reader's recording of the step, or the device voice.
   const [reader, setReader] = useReader();
@@ -302,7 +331,10 @@ export function DailyPrayerFlow() {
       else if (intention) addIntention(intention.label);
       setIntention(null);
       setReadingAloud(false);
-      if (immersive) setFinished(true);
+      if (immersive) {
+        setFinished(true);
+        closingAfterFinish.current = true;
+      }
       return;
     }
     // Beginning the prayer opens the distraction-free view.
@@ -314,7 +346,7 @@ export function DailyPrayerFlow() {
 
   const nextDisabled = silent && silenceLeft > 0;
   // Shorter words in the session footer, where the play button sits between Back and Next.
-  const sessionNextLabel = stepIndex >= steps.length - 1 ? "Amen" : stepIndex === 0 ? "Begin" : "Next";
+  const sessionNextLabel = stepIndex >= steps.length - 1 ? "Amen" : "Next";
   // Once the prayer is said, the last step offers to begin again instead of marking it a second time.
   const prayAgain = done && stepIndex >= steps.length - 1;
   const nextLabel = prayAgain ? "Pray again" : stepIndex >= steps.length - 1 ? "Mark complete" : stepIndex === 0 ? "Begin prayer" : "Next";
@@ -322,6 +354,7 @@ export function DailyPrayerFlow() {
     setStepIndex(0);
     clearPrayerResume();
   }
+  const prayerName = mode === "watch" ? "Watch rule" : mode === "seraphim" ? "St. Seraphim's rule" : `${prayerMeta[time].label} prayers`;
 
   return (
     <div className={css.page}>
@@ -421,6 +454,18 @@ export function DailyPrayerFlow() {
           </AccordionItem>
         </Accordion>
       </Card>
+
+      {done ? (
+        <Card className={css.card}>
+          <h3 ref={doneRef} tabIndex={-1} className={css.doneTitle}>{prayerName} prayed today</h3>
+          <p className={css.muted}>Glory to God.</p>
+          <div className={css.doneActions}>
+            <Button asChild variant="outline">
+              <Link to="/read?read=daily">Today's readings</Link>
+            </Button>
+          </div>
+        </Card>
+      ) : null}
 
       {stepIndex === 0 && !done ? (
         <Card className={css.card}>
@@ -524,13 +569,18 @@ export function DailyPrayerFlow() {
               sessionTitleRef.current?.focus();
             }}
             // Radix has no trigger to return to, so send focus back to the button that opened it, or to the step heading.
+            // Once the prayer is finished, focus goes to the "prayed" note instead.
             onCloseAutoFocus={(event) => {
               event.preventDefault();
               const opener = immersiveOpener.current;
               immersiveOpener.current = null;
-              if (opener?.isConnected) opener.focus();
+              const afterFinish = closingAfterFinish.current;
+              closingAfterFinish.current = false;
+              if (afterFinish && doneRef.current) doneRef.current.focus();
+              else if (opener?.isConnected) opener.focus();
               else headingRef.current?.focus();
             }}
+            ref={sessionRef}
             className={classes(css.session, readerPrefs.night && css.sessionNight, readerPrefs.redLight && css.sessionRed)}
             style={{ "--session-text": SESSION_TEXT_SIZES[textSize] } as React.CSSProperties}
           >
@@ -554,8 +604,7 @@ export function DailyPrayerFlow() {
                 </Button>
               </Dialog.Close>
               <p className={css.sessionCount}>
-                <span className="sr-only">{mode === "watch" ? "Watch rule" : mode === "seraphim" ? "St. Seraphim's rule" : `${prayerMeta[time].label} prayer`}, part </span>
-                {stepIndex + 1} of {steps.length}
+                {prayerName}, {stepIndex + 1} of {steps.length}
               </p>
               <Button
                 type="button"
@@ -681,14 +730,14 @@ export function DailyPrayerFlow() {
                   <ChevronLeft />
                   <span className="sr-only">Back</span>
                 </Button>
+                {/* Read aloud is the second choice; the one red button moves the prayer on. */}
                 {canListen ? (
-                  <AudioRing large on={readingAloud} onToggle={() => setReadingAloud((on) => !on)} />
+                  <AudioRing large on={readingAloud} onToggle={() => setReadingAloud((on) => !on)} className={css.sessionListen} />
                 ) : (
                   <span aria-hidden />
                 )}
                 <Button
                   type="button"
-                  variant="outline"
                   className={css.sessionNext}
                   onClick={() => (nextDisabled ? setSilenceLeft(0) : goNext())}
                 >

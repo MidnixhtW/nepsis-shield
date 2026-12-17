@@ -43,6 +43,29 @@ function saveEnabledKey() {
 
 const NOTE_TTL_MS = 1000 * 60 * 60 * 24 * 30; // 30 days
 
+// While saving is off, the text being typed is kept in this tab's session storage so it
+// survives leaving the page. The browser drops it when the app is closed.
+function draftKey(dayKey: string) {
+  return `nepsis-shield:journal-draft:${dayKey}`;
+}
+
+function readDraft(dayKey: string): string {
+  try {
+    return window.sessionStorage.getItem(draftKey(dayKey)) ?? "";
+  } catch {
+    return "";
+  }
+}
+
+function writeDraft(dayKey: string, text: string) {
+  try {
+    if (text) window.sessionStorage.setItem(draftKey(dayKey), text);
+    else window.sessionStorage.removeItem(draftKey(dayKey));
+  } catch {
+    // ignore (storage disabled)
+  }
+}
+
 type StoredNote = string | { enc: 1; blob: EncryptedBlob };
 
 export function DailyReflection() {
@@ -50,8 +73,9 @@ export function DailyReflection() {
   // Keep an open journal attached to its original day when the calendar rolls over.
   const [dayKey] = useState(() => format(today, "yyyy-MM-dd"));
 
-  const [note, setNote] = useState("");
-  const [saveEnabled, setSaveEnabled] = useState(false);
+  const [saveEnabled, setSaveEnabled] = useState(() => getStoredItem<boolean>(saveEnabledKey()) ?? false);
+  const [note, setNote] = useState(() => (saveEnabled ? "" : readDraft(dayKey)));
+  const [privacyOpen, setPrivacyOpen] = useState("");
   // Held in memory only, never written to storage.
   const [passphrase, setPassphrase] = useState("");
   const [locked, setLocked] = useState(false);
@@ -61,10 +85,12 @@ export function DailyReflection() {
 
   useEffect(() => {
     cleanupStoredByPrefix("reflection:", NOTE_TTL_MS);
-
-    const saved = getStoredItem<boolean>(saveEnabledKey());
-    setSaveEnabled(saved ?? false);
   }, []);
+
+  useEffect(() => {
+    // Once saving is on, the encrypted copy takes over; until then keep the draft.
+    if (!saveEnabled) writeDraft(dayKey, note);
+  }, [note, dayKey, saveEnabled]);
 
   useEffect(() => {
     setStoredItem(saveEnabledKey(), saveEnabled);
@@ -157,6 +183,7 @@ export function DailyReflection() {
           { enc: 1, blob } satisfies StoredNote,
           { ttlMs: NOTE_TTL_MS },
         );
+        writeDraft(dayKey, "");
       } catch {
         toast.error("Couldn't encrypt and save. The text is still here, unsaved.");
       }
@@ -204,7 +231,7 @@ export function DailyReflection() {
         <div className={css.body}>
           {prompt ? <p className={css.prompt}>{prompt}</p> : null}
 
-          <Accordion type="single" collapsible className={css.privacy}>
+          <Accordion type="single" collapsible className={css.privacy} value={privacyOpen} onValueChange={setPrivacyOpen}>
             <AccordionItem value="privacy">
               <AccordionTrigger className={css.privacyTrigger}>Privacy and saving</AccordionTrigger>
               <AccordionContent>
@@ -217,7 +244,7 @@ export function DailyReflection() {
                     <p className={css.label}>Save on this device (encrypted)</p>
                     <p className={css.muted}>Off unless you turn it on.</p>
                   </div>
-                  <Switch aria-label="Save journal encrypted on this device" checked={saveEnabled} onCheckedChange={setSaveEnabled} />
+                  <Switch id="journal-save-switch" aria-label="Save journal encrypted on this device" checked={saveEnabled} onCheckedChange={setSaveEnabled} />
                 </div>
 
                 {saveEnabled ? (
@@ -264,12 +291,14 @@ export function DailyReflection() {
                       const saved = snapshotStored(["reflection:"]);
                       const before = { note, legacyPlaintextNote, locked };
                       clearStoredByPrefix("reflection:");
+                      writeDraft(dayKey, "");
                       setNote("");
                       setLegacyPlaintextNote(null);
                       setLocked(false);
                       toastUndo("Journal notes deleted.", () => {
                         restoreStoredSnapshot(saved);
                         setNote(before.note);
+                        if (!saveEnabled) writeDraft(dayKey, before.note);
                         setLegacyPlaintextNote(before.legacyPlaintextNote);
                         setLocked(before.locked);
                       });
@@ -277,7 +306,7 @@ export function DailyReflection() {
                   >
                     Delete saved notes
                   </Button>
-                  <p className={css.muted}>Notes are deleted after 30 days.</p>
+                  <p className={css.muted}>Saved notes are deleted after 30 days.</p>
                 </div>
               </AccordionContent>
             </AccordionItem>
@@ -293,13 +322,24 @@ export function DailyReflection() {
               className={css.journal}
               disabled={saveEnabled && locked}
             />
-            <p className={classes(css.muted, css.spaced)}>
-              {!saveEnabled
-                ? "Not saved. This text is lost if you leave or refresh."
-                : locked
+            {!saveEnabled ? (
+              <p className={classes(css.muted, css.spaced)}>
+                Saving is off, so entries are not kept on this device. What you type stays here until you close the app.{" "}
+                <Button type="button" variant="link" className={css.keepLink} onClick={() => {
+                    setPrivacyOpen("privacy");
+                    // Move focus to the switch once the section has opened.
+                    window.setTimeout(() => document.getElementById("journal-save-switch")?.focus(), 0);
+                  }}>
+                  Keep entries on this device
+                </Button>
+              </p>
+            ) : (
+              <p className={classes(css.muted, css.spaced)}>
+                {locked
                   ? "Locked. Enter your passphrase to view or edit saved notes."
                   : "Saved, encrypted, on this device."}
-            </p>
+              </p>
+            )}
           </div>
 
           {q.data ? (

@@ -24,6 +24,7 @@ import { prefsKey, type ReadPrefs } from "@/lib/bible/reader";
 import { markHabitComplete } from "@/lib/dailyHabits";
 import { GospelFathers } from "@/components/app/GospelFathers";
 import { classes } from "@/lib/classes";
+import { getTradition, isEasternCatholic } from "@/lib/tradition";
 import css from "./DailyReadings.module.css";
 
 // Shaped like the two readings that replace it: a name, the reference, then lines of text. Shown only after a delay,
@@ -111,7 +112,10 @@ export function DailyReadings() {
   const navigate = useNavigate();
   // Up to a week back, for a day that was missed; markHabitComplete only counts today's readings.
   const [offset, setOffset] = useState(0);
-  const { today, query: q, retry } = useDailyCalendar(offset);
+  const { today, settings, query: q, retry } = useDailyCalendar(offset);
+  // The readings come from the Orthodox Church in America's calendar. The app has no eparchy calendar to offer, so for
+  // Melkite, Ruthenian and Ukrainian Catholics the link says plainly whose calendar it is.
+  const easternCatholic = isEasternCatholic(getTradition(settings));
   // Placeholders only for a slow first load: cached days render at once, and a quick fetch shows nothing in between.
   const showSkeleton = useDelayed(q.isLoading);
   // Opening today's readings fills the Readings step of the day on Today.
@@ -257,7 +261,7 @@ export function DailyReadings() {
             rel="noopener noreferrer"
             className={css.oca}
           >
-            The full readings on oca.org <ExternalLink />
+            {easternCatholic ? "The full readings on oca.org (an Orthodox calendar; your eparchy's may differ)" : "The full readings on oca.org"} <ExternalLink />
             <span className="sr-only"> (opens in a new tab)</span>
           </a>
         </div>

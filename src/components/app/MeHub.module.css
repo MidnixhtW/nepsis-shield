@@ -1,5 +1,6 @@
+/* Starts on the shell's left edge, with every other page. */
 .hub {
-  margin-inline: auto;
+  margin-inline: 0;
   display: grid;
   width: 100%;
   max-width: 48rem;

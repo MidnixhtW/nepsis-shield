@@ -79,8 +79,7 @@ function SeasonLine() {
 }
 
 // The menu: a search across every part of the app and its prayers (the same one as on Pray), then a few places that
-// are not in the tab bar. Phones only: on wide screens the tabs sit in the header, and each item here also lives
-// in a tab (search on Pray, theme and the tour in Settings, the season on Today).
+// are not in the tab bar. It shows at every width, so the app-wide search is there on a desktop too.
 function MenuLinks() {
   const [query, setQuery] = useState("");
   const { entries, load } = useSearchIndex();
@@ -149,7 +148,25 @@ function MenuLinks() {
   );
 }
 
-// Always-visible entry to the "Need help now?" choices, so nobody has to scroll Today to find them.
+// Radix starts on the first button, which skips the 988 line above it. Start on the card's heading instead, so the
+// crisis line is the first thing read and the next thing tabbed to.
+function startAtTop(event: Event) {
+  const panel = event.currentTarget as HTMLElement | null;
+  const heading = panel?.querySelector<HTMLElement>(`.${css.helpBody} h2`);
+  if (!heading) return;
+  event.preventDefault();
+  heading.tabIndex = -1;
+  heading.focus();
+}
+
+// A choice in a sheet can open another page, which moves focus to that page's title (RouteMetaSync). Leave it there
+// rather than sending it back to the header button.
+function keepPageFocus(event: Event) {
+  const active = document.activeElement;
+  if (active && active !== document.body && active.isConnected && !active.closest('[role="dialog"]')) event.preventDefault();
+}
+
+// Always-visible entry to the "Need help now" choices, so nobody has to scroll Today to find them.
 function HelpNowButton() {
   const [open, setOpen] = useState(false);
   const [psalm, setPsalm] = useState("");
@@ -187,17 +204,20 @@ function HelpNowButton() {
         <Button
           type="button"
           variant="ghost"
-          aria-label={t("header.help.aria")}
           className={css.helpButton}
         >
           {t("header.help")}
         </Button>
       </SheetTrigger>
-      <SheetContent side="right" className={`${css.panel} ${css.helpPanel}`}>
-        {/* The card below shows the same heading, so the panel title is for screen readers only. */}
+      <SheetContent
+        side="right"
+        className={`${css.panel} ${css.helpPanel}`}
+        onOpenAutoFocus={startAtTop}
+        onCloseAutoFocus={keepPageFocus}
+      >
+        {/* The card below holds the panel's title; the description is for screen readers only. */}
         <SheetHeader className="sr-only">
-          <SheetTitle>Need help now?</SheetTitle>
-          <SheetDescription>Choose what is happening, then take one small step at a time.</SheetDescription>
+          <SheetDescription>Choose what is happening.</SheetDescription>
         </SheetHeader>
         <div className={css.helpBody}>
           <NeedHelpNow
@@ -260,7 +280,7 @@ export function AppHeader({ compact = false }: { compact?: boolean }) {
               <span className="sr-only">{t("header.menu")}</span>
             </Button>
           </SheetTrigger>
-          <SheetContent side="right" className={`${css.panel} ${css.menuPanel}`}>
+          <SheetContent side="right" className={`${css.panel} ${css.menuPanel}`} onCloseAutoFocus={keepPageFocus}>
             <SheetHeader className={css.menuHeader}>
               <SheetTitle>
                 {/* Seven taps on the name open the Philokalia Guide. */}

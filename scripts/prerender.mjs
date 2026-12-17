@@ -42,6 +42,47 @@ function replaceOnce(html, pattern, replacement, what) {
   return html.replace(pattern, replacement);
 }
 
+// Each page's own stylesheets, so the prerendered text is styled before the app starts (otherwise the guide pages
+// show plain text and a screen-wide mark until their lazy chunk loads). Read from the dependency list Vite writes into
+// the entry script: import("./ChurchGuide-xxxx.js"),__vite__mapDeps([105,3,...]) with the files in m.f=[...].
+const PAGE_CHUNKS = {
+  "/about": "About",
+  "/privacy": "Privacy",
+  "/privacy-policy": "Legal",
+  "/terms": "Legal",
+  "/cookies": "Legal",
+  "/download": "Download",
+  "/field-manual": "FieldManual",
+  "/release-notes": "ReleaseNotes",
+  "/saints": "Saints",
+};
+const chunkStyles = new Map();
+for (const name of (await readdir(path.join(dist, "assets"))).filter((file) => /^index-.*\.js$/.test(file))) {
+  const code = await readFile(path.join(dist, "assets", name), "utf8");
+  const files = code.match(/m\.f=(\[[^\]]*\])/)?.[1];
+  if (!files) continue;
+  let list;
+  try {
+    list = JSON.parse(files);
+  } catch {
+    continue;
+  }
+  for (const match of code.matchAll(/import\("\.\/([A-Za-z]+)-[\w-]+\.js"\),__vite__mapDeps\(\[([\d,]+)\]\)/g)) {
+    const styles = match[2].split(",").map((index) => list[Number(index)]).filter((file) => typeof file === "string" && file.endsWith(".css"));
+    chunkStyles.set(match[1], styles);
+  }
+}
+if (!chunkStyles.has("ChurchGuide")) console.warn("prerender: could not find the page stylesheets; pages will be unstyled until the app starts");
+
+function pageStyles(pagePath) {
+  const styles = chunkStyles.get(PAGE_CHUNKS[pagePath] ?? "ChurchGuide") ?? [];
+  return styles
+    .map((file) => `/${file.replace(/^\//, "")}`)
+    .filter((href) => !shell.includes(`href="${href}"`))
+    .map((href) => `<link rel="stylesheet" crossorigin href="${href}">`)
+    .join("\n    ");
+}
+
 let written = 0;
 for (const meta of entry.PUBLIC_ROUTES) {
   const url = entry.canonicalUrl(meta);
@@ -62,7 +103,12 @@ for (const meta of entry.PUBLIC_ROUTES) {
   html = replaceOnce(html, /<meta name="description" content="[^"]*" \/>/, `<meta name="description" content="${escape(meta.description)}" />`, "description");
   html = replaceOnce(html, /<meta property="og:title" content="[^"]*" \/>/, `<meta property="og:title" content="${escape(meta.title)}" />`, "og:title");
   html = replaceOnce(html, /<meta name="twitter:title" content="[^"]*" \/>/, `<meta name="twitter:title" content="${escape(meta.title)}" />`, "twitter:title");
+  // Shared links show the page's own description, not the site's.
+  html = replaceOnce(html, /<meta property="og:description" content="[^"]*" \/>/, `<meta property="og:description" content="${escape(meta.description)}" />`, "og:description");
+  html = replaceOnce(html, /<meta name="twitter:description" content="[^"]*" \/>/, `<meta name="twitter:description" content="${escape(meta.description)}" />`, "twitter:description");
   if (body) {
+    const styles = pageStyles(meta.path);
+    if (styles) html = html.replace("</head>", `  ${styles}\n  </head>`);
     // React replaces everything inside #root when it starts, so this text is only what shows before then.
     html = replaceOnce(html, /<div id="root">[\s\S]*?<\/div>\s*<\/div>/, `<div id="root">${body}</div>`, "#root boot shell");
   }
@@ -94,6 +140,12 @@ const assets = (await readdir(path.join(dist, "assets")))
   .map((name) => `/assets/${name}`);
 // The theme script runs before the app on every page, so the first paint is the right colour offline too.
 assets.push("/theme-boot.js");
+// The prayer rope and the picture tiles on Pray, Learn and the prayer screens (about 1 MB), so the counter and the
+// tiles are whole the first time they are opened with no signal.
+for (const folder of ["illustrations", "icons/tiles"]) {
+  const files = await readdir(path.join(dist, folder)).catch(() => []);
+  for (const name of files.filter((file) => /\.(webp|png|jpg|svg)$/.test(file))) assets.push(`/${folder}/${name}`);
+}
 await writeFile(path.join(dist, "asset-list.json"), `${JSON.stringify(assets)}\n`);
 
 await rm(serverOut, { recursive: true, force: true });

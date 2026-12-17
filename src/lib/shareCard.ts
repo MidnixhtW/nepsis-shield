@@ -77,10 +77,10 @@ export async function renderShareCard(input: ShareCardInput): Promise<Blob> {
   const ctx = canvas.getContext("2d");
   if (!ctx) throw new Error("Canvas unavailable");
 
-  const background = themeColor("--page", "#F5F3EF");
-  const foreground = themeColor("--ink", "#1E1915");
-  const rubric = themeColor("--rubric", "#A3301F");
-  const border = themeColor("--rule", "#D6D0C6");
+  const background = themeColor("--page", "#F3EFE7");
+  const foreground = themeColor("--ink", "#1A1714");
+  const rubric = themeColor("--rubric", "#982316");
+  const border = themeColor("--rule", "#D1C9BD");
 
   // A flat page, as in the app: no gradient, no glow.
   ctx.fillStyle = background;

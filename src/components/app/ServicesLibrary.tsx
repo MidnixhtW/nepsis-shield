@@ -189,7 +189,7 @@ function ServiceBlockView({ block, index }: { block: ServiceBlock; index: number
     case "subheading":
       return <h4 className={css.partSubheading}>{block.text}</h4>;
     case "rubric":
-      return <p className={css.rubric}>{block.text}</p>;
+      return <p className={classes("rubric", css.rubric)}>{block.text}</p>;
     case "refrain":
       return <p className={classes("scripture-text", css.refrain)}>{block.text}</p>;
     case "verse":

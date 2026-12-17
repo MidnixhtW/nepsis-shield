@@ -2,14 +2,13 @@ import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { knotHaptic, markerHaptic } from "@/lib/haptics";
 import { classes } from "@/lib/classes";
+import { useWakeLock } from "@/lib/wakeLock";
 import css from "./DarkPrayerRope.module.css";
-
-type WakeLockSentinelLike = { release: () => Promise<void> };
 
 /**
  * Watchfulness mode: the whole screen goes pure black (OLED pixels off, night vision kept) and any tap counts a knot.
  * A firm pulse marks every `every` knots so the count can be kept without looking. Hold anywhere for a second, or press
- * Escape, to leave. The screen is kept awake while it is open.
+ * Escape, or press Leave, to leave. The screen is kept awake while it is open.
  */
 export function DarkPrayerRope({
   count,
@@ -57,15 +56,14 @@ export function DarkPrayerRope({
     };
   }, []);
 
+  useWakeLock(true);
+
   useEffect(() => {
-    let lock: WakeLockSentinelLike | null = null;
-    const nav = navigator as Navigator & { wakeLock?: { request: (type: "screen") => Promise<WakeLockSentinelLike> } };
-    nav.wakeLock?.request("screen").then((sentinel) => { lock = sentinel; }).catch(() => {});
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     function onKey(event: KeyboardEvent) {
       if (event.key === "Escape") onClose();
-      // A focused button (Show count) handles its own Space and Enter.
+      // A focused button (Show count, Leave) handles its own Space and Enter.
       if (event.target instanceof HTMLButtonElement) return;
       if (event.key === " " || event.key === "Enter") {
         event.preventDefault();
@@ -74,7 +72,6 @@ export function DarkPrayerRope({
     }
     window.addEventListener("keydown", onKey);
     return () => {
-      lock?.release().catch(() => {});
       document.body.style.overflow = previousOverflow;
       window.removeEventListener("keydown", onKey);
     };
@@ -143,6 +140,16 @@ export function DarkPrayerRope({
       <p className="sr-only" aria-live="polite">
         {announcement}
       </p>
+      {/* A plain way out for anyone who cannot hold, in the same deep red so the screen stays dark. */}
+      <button
+        type="button"
+        className={classes(css.toggle, css.leave)}
+        onPointerDown={(event) => event.stopPropagation()}
+        onPointerUp={(event) => event.stopPropagation()}
+        onClick={onClose}
+      >
+        Leave
+      </button>
       <button
         type="button"
         className={css.toggle}

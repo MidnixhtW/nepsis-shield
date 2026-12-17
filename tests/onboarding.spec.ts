@@ -19,19 +19,24 @@ test("create a personalized daily rule during onboarding", async ({ page }) => {
   await onboarding.getByRole("radio", { name: /^Orthodox/ }).click();
   await expect(onboarding.getByRole("radio", { name: /^Orthodox/ })).toHaveAttribute("aria-checked", "true");
   await onboarding.getByRole("button", { name: "Continue" }).click();
+  // The calendar has its own step, with New Calendar chosen.
+  await expect(onboarding.getByRole("heading", { name: "Which calendar does your parish keep?" })).toBeVisible();
+  await expect(onboarding.getByRole("radio", { name: /^New Calendar/ })).toHaveAttribute("aria-checked", "true");
+  await onboarding.getByRole("button", { name: "Continue" }).click();
   // Every role keeps the same look; a role only tints the accent color.
   const html = page.locator("html");
-  await onboarding.getByRole("button", { name: /^Military/ }).click();
+  await onboarding.getByRole("radio", { name: /^Military/ }).click();
   await expect(html).toHaveClass(/seasonal/);
   await expect(html).toHaveAttribute("data-role", "military");
-  await onboarding.getByRole("button", { name: /EMS \/ medical/ }).click();
+  await onboarding.getByRole("radio", { name: /EMS \/ medical/ }).click();
+  await expect(onboarding.getByRole("radio", { name: /EMS \/ medical/ })).toHaveAttribute("aria-checked", "true");
   await expect(html).toHaveClass(/seasonal/);
   await expect(html).toHaveAttribute("data-role", "ems");
-  await onboarding.getByRole("button", { name: "Continue" }).click(); // calling and calendar (keep New Calendar)
+  await onboarding.getByRole("button", { name: "Continue" }).click(); // calling
 
   // The theme applies as it is picked, behind the dialog.
   await expect(onboarding.getByRole("heading", { name: "How should it look?" })).toBeVisible();
-  await expect(onboarding.getByText("Step 4 of 7.", { exact: false })).toBeVisible();
+  await expect(onboarding.getByText("Step 5 of 8.", { exact: false })).toBeVisible();
   await expect(onboarding.getByRole("radio", { name: /^Follow the Church year/ })).toHaveAttribute("aria-checked", "true");
   await onboarding.getByRole("radio", { name: /^Vigil/ }).click();
   await expect(html).toHaveClass(/\bvigil\b/);
@@ -43,7 +48,7 @@ test("create a personalized daily rule during onboarding", async ({ page }) => {
   await expect(onboarding.getByLabel("Rule so far")).toContainText("Rule for daily prayer");
   await onboarding.getByRole("button", { name: "Continue" }).click();
 
-  await onboarding.getByRole("button", { name: /Two-minute rule/ }).click();
+  await onboarding.getByRole("radio", { name: /Two-minute rule/ }).click();
   await onboarding.getByRole("button", { name: "Continue" }).click();
 
   await expect(onboarding.getByText("Rule of prayer", { exact: true })).toBeVisible();
@@ -107,9 +112,8 @@ test("a Melkite picks their church in setup, sees the calendar question with Pas
   await onboarding.getByRole("button", { name: "Continue" }).click(); // welcome
   await onboarding.getByRole("radio", { name: /Melkite Greek Catholic/ }).click();
   await onboarding.getByRole("button", { name: "Continue" }).click();
-  await expect(onboarding.getByRole("heading", { name: "Role", exact: true })).toBeVisible();
-  await expect(onboarding.getByText("Which calendar does your parish keep?")).toBeVisible();
-  await expect(onboarding.getByRole("button", { name: /New Calendar, Pascha with Rome/ })).toBeVisible();
+  await expect(onboarding.getByRole("heading", { name: "Which calendar does your parish keep?" })).toBeVisible();
+  await expect(onboarding.getByRole("radio", { name: /New Calendar, Pascha with Rome/ })).toBeVisible();
   await onboarding.getByRole("button", { name: "Skip for now" }).click();
   await expect(onboarding).toBeHidden();
   await expect(page.getByRole("heading", { name: "How do you pray?" })).toHaveCount(0);

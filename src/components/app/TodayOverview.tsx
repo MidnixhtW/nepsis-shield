@@ -14,6 +14,7 @@ import { TodayLamps } from "@/components/app/TodayLamps";
 import { ReminderOffer } from "@/components/app/ReminderOffer";
 import { INQUIRER_DISMISSED_KEY, InquirerOffer } from "@/components/app/InquirerOffer";
 import { getStoredItem } from "@/lib/deviceStorage";
+import { getStoredRuleOfVigilance } from "@/lib/ruleOfVigilance";
 import { ChurchYearLookBack } from "@/components/app/ChurchYearLookBack";
 import { BackupReminderCard } from "@/components/app/BackupReminderCard";
 import { MemorialsCard } from "@/components/app/MemorialsCard";
@@ -114,9 +115,12 @@ export function TodayOverview({ onNavigate, onOpenRoute }: {
           {/* Before setup, the setup card (whose first screen asks how they pray). After it, the church question alone,
               for anyone who skipped it there. */}
           {!isRuleSetUp() ? <SetupRuleCard /> : askTradition ? <TraditionPrompt onAnswered={() => setAnswered(true)} /> : null}
-          {/* Only once setup is done, so a newcomer sees one invitation at a time. */}
-          {/* The road into the Church first (inquirers would otherwise have to find it under Learn), then reminders. */}
-          {!isRuleSetUp() ? null : !isEasternCatholic(tradition) && !getStoredItem<boolean>(INQUIRER_DISMISSED_KEY) ? <InquirerOffer /> : <ReminderOffer />}
+          {/* One invitation at a time: setup, then the church question, then the road into the Church (inquirers would
+              otherwise have to find it under Learn), then reminders. The road into the Church waits until the person
+              has said how they pray, and is never offered to Eastern Catholics. */}
+          {!isRuleSetUp() || askTradition
+            ? null
+            : !isEasternCatholic(tradition) && !getStoredItem<boolean>(INQUIRER_DISMISSED_KEY) ? <InquirerOffer /> : <ReminderOffer />}
         </div>
 
         <section aria-labelledby="church-today" className={css.rest}>
@@ -254,8 +258,9 @@ export function TodayOverview({ onNavigate, onOpenRoute }: {
         <div className={css.ruleGrid}>
           <div className={css.ruleColumn}>
             <TodayLamps />
-            {/* Until setup is done the SetupRuleCard above stands in, so Today never names a plan the user hasn't chosen. */}
-            {isRuleSetUp() ? <RuleOfVigilanceCard onNavigate={onNavigate} compact /> : null}
+            {/* Only a rule the person built in setup. Until then the SetupRuleCard above stands in, so Today never names a
+                plan they haven't chosen. */}
+            {isRuleSetUp() && getStoredRuleOfVigilance() ? <RuleOfVigilanceCard onNavigate={onNavigate} compact /> : null}
             <LearnReviewCard />
           </div>
           <div className={css.ruleColumn}>

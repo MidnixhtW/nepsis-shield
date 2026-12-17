@@ -121,6 +121,8 @@ function scoreSaintName(result: LocalSaintNameResult, query: string) {
     if (haystack.includes(token)) score += 2;
   }
 
+  // The bonuses below only reorder saints that already match; a saint that does not match is never listed.
+  if (score === 0) return 0;
   if (result.source === "today") score += 3;
   if (result.source === "patron") score += 1;
 

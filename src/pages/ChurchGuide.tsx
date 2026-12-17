@@ -1,4 +1,4 @@
-import { useContext, useEffect, type ReactNode } from "react";
+import { useContext, useEffect, useState, type ReactNode } from "react";
 import { Link, useLocation } from "react-router";
 import { format } from "date-fns";
 import { ExternalLink } from "@/components/icons";
@@ -16,10 +16,13 @@ import {
   upcomingFast,
   type GuidePage,
 } from "@/lib/churchGuide";
-import { fixedDate, journeyDay, type SeasonId } from "@/lib/fastingSeasons";
+import { dateOnly, fixedDate, journeyDay, type ChurchCalendar, type SeasonId, type SeasonInstance } from "@/lib/fastingSeasons";
 import { ocaLivesUrl } from "@/content/myPatrons";
 import { ocaSaintSearchUrl } from "@/lib/patronSaints";
 import { LOOK_AROUND_STATE } from "@/lib/appEvents";
+import { useSettings } from "@/hooks/useSettings";
+import { getStoredItem } from "@/lib/deviceStorage";
+import { BEEN_HERE_KEY } from "@/lib/recentPlaces";
 import { SITE_ORIGIN } from "@/lib/routeMeta";
 import NotFound from "@/pages/NotFound";
 import { classes } from "@/lib/classes";
@@ -42,6 +45,8 @@ function useGuideMeta(page: GuidePage) {
     setMeta('meta[property="og:title"]', "content", page.title);
     setMeta('meta[name="twitter:title"]', "content", page.title);
     setMeta('meta[name="description"]', "content", page.description);
+    setMeta('meta[property="og:description"]', "content", page.description);
+    setMeta('meta[name="twitter:description"]', "content", page.description);
   }, [page]);
 }
 
@@ -72,7 +77,10 @@ function Shell({ children }: { children: ReactNode }) {
     <div className={css.page}>
       <header className={css.header}>
         <Link to="/" className={css.brand}>
-          <BrandMark detail="simple" className={css.brandMark} />
+          {/* Sized here as well, so the prerendered page never draws a screen-wide mark before its stylesheet loads. */}
+          <span className={css.brandMark} style={{ display: "block", flexShrink: 0, width: "2.25rem", height: "2.25rem" }}>
+            <BrandMark detail="simple" className={css.brandMarkSvg} />
+          </span>
           <span className={css.brandName}>Nepsis Shield</span>
         </Link>
         <Button asChild variant="ghost">
@@ -98,10 +106,22 @@ function Section({ title, children }: { title: string; children: ReactNode }) {
   );
 }
 
-// For visitors from the web; inside the app it would point at the app itself.
+// The key setup writes (ONBOARDING_KEY in QuickStartDialog), written out so this page does not load setup's code.
+const ONBOARDING_DONE_KEY = "onboarding:quickstart_done";
+
+// For visitors from the web. Inside the app shell, someone who has not used the app yet (a reader from a search) still
+// gets a quiet way to install it; anyone who has used it sees nothing here.
 function KeepItInTheApp({ line }: { line: string }) {
   const inShell = useContext(InShell);
-  if (inShell) return null;
+  const [newcomer] = useState(() => inShell && !getStoredItem<boolean>(ONBOARDING_DONE_KEY) && !getStoredItem<boolean>(BEEN_HERE_KEY));
+  if (inShell) {
+    if (!newcomer) return null;
+    return (
+      <p className={css.keepQuiet}>
+        <Link to="/download" className={css.keepQuietLink}>Install Nepsis Shield</Link>, free and with no account. It works with no signal.
+      </p>
+    );
+  }
   return (
     <section className={css.keep}>
       <p className={classes("scripture-text", css.keepLine)}>{line}</p>
@@ -118,6 +138,29 @@ function KeepItInTheApp({ line }: { line: string }) {
   );
 }
 
+// Dates follow the calendar chosen in Settings. The build has no settings, so the prerendered pages show the New
+// Calendar with the Orthodox Pascha (the default) until the app starts and puts the person's own calendar in.
+function useChurchCalendar(): ChurchCalendar {
+  return useSettings().settings.calendarMode;
+}
+
+const CALENDAR_NAMES: Record<ChurchCalendar, string> = {
+  gregorian: "the New Calendar",
+  julian: "the Old Calendar",
+  western: "the New Calendar, with Pascha kept with Rome",
+};
+
+function sameDay(a: Date, b: Date) {
+  return a.getTime() === b.getTime();
+}
+
+/** "November 15 to December 24, 2026"; one line for a one-day fast; "until ..." for a fast already under way. */
+function fastRange(season: SeasonInstance, now: Date) {
+  if (season.length === 1) return `${format(season.start, "MMMM d, yyyy")}, one day this year`;
+  if (season.start <= dateOnly(now)) return `under way now, until ${format(season.end, "MMMM d, yyyy")}`;
+  return `${format(season.start, "MMMM d")} to ${format(season.end, "MMMM d, yyyy")}`;
+}
+
 const FEASTS_PARENT = { to: "/feasts", label: "Feasts and fasts" };
 const SAINT_PRAYERS_PARENT = { to: "/saint-prayers", label: "Prayers to the saints" };
 const LEARN_PARENT = { to: "/learn", label: "Learn" };
@@ -126,17 +169,26 @@ const LEARN_PARENT = { to: "/learn", label: "Learn" };
 
 function FeastPage({ slug }: { slug: string }) {
   const feast = GREAT_FEASTS.find((item) => item.slug === slug)!;
+  const calendar = useChurchCalendar();
   const now = new Date();
   const next = nextFeastDate(feast, now, "gregorian");
   const nextOld = nextFeastDate(feast, now, "julian");
-  const following = nextFeastDate(feast, new Date(next.getFullYear() + 1, 0, 1), "gregorian");
+  // A feast set by Pascha falls on one day for the New and Old Calendars; parishes that keep Pascha with Rome may
+  // keep it on another.
+  const nextRome = nextFeastDate(feast, now, "western");
+  const romeDiffers = !feast.fixed && calendar === "western" && !sameDay(nextRome, next);
+  const shown = romeDiffers ? nextRome : next;
+  const following = nextFeastDate(feast, new Date(shown.getFullYear() + 1, 0, 1), feast.fixed || calendar !== "western" ? "gregorian" : "western");
+  const setByPascha = feast.slug === "pascha" ? "" : ", since its date is set by Pascha";
   return (
     <article>
       <PageHead title={feast.name} parent={FEASTS_PARENT} className={css.head} />
       <p className={classes("scripture-text", css.lead)}>
         {feast.fixed
           ? `Next kept on ${format(next, LONG)} on the New Calendar, and ${format(nextOld, LONG)} on the Old Calendar.`
-          : `Next kept on ${format(next, LONG)}, on both the New and the Old Calendar, since it follows Pascha.`}
+          : romeDiffers
+            ? `Next kept on ${format(nextRome, LONG)} on your calendar, with Pascha kept with Rome, and on ${format(next, LONG)} where the Orthodox date of Pascha is kept.`
+            : `Next kept on ${format(next, LONG)}, on both the New and the Old Calendar${setByPascha}.`}
       </p>
       {feast.greeting ? (
         <p className={css.greeting}>
@@ -152,9 +204,10 @@ function FeastPage({ slug }: { slug: string }) {
       </Section>
       <Section title="Dates">
         <ul className={css.dates}>
-          <li>{format(next, LONG)}{feast.fixed ? " (New Calendar)" : ""}</li>
+          <li>{format(shown, LONG)}{feast.fixed ? " (New Calendar)" : romeDiffers ? " (Pascha with Rome)" : ""}</li>
           {feast.fixed ? <li>{format(nextOld, LONG)} (Old Calendar)</li> : null}
-          <li>{format(following, LONG)}{feast.fixed ? " (New Calendar, the year after)" : " (the year after)"}</li>
+          {romeDiffers ? <li>{format(next, LONG)} (Orthodox Pascha)</li> : null}
+          <li>{format(following, LONG)}{feast.fixed ? " (New Calendar, the year after)" : romeDiffers ? " (Pascha with Rome, the year after)" : " (the year after)"}</li>
         </ul>
       </Section>
       <Section title="The services and hymns">
@@ -172,20 +225,33 @@ function FeastPage({ slug }: { slug: string }) {
 // Fast
 
 function FastPage({ id }: { id: SeasonId }) {
+  const calendar = useChurchCalendar();
   const now = new Date();
-  const season = upcomingFast(id, now, "gregorian");
+  const seasonNew = upcomingFast(id, now, "gregorian");
   const seasonOld = upcomingFast(id, now, "julian");
-  if (!season) return <NotFound />;
-  const days = Array.from({ length: season.length }, (_, index) => ({ index, day: journeyDay(season, index, "gregorian") }));
+  const seasonRome = upcomingFast(id, now, "western");
+  // The day-by-day list follows the person's own calendar.
+  const season = calendar === "julian" ? seasonOld : calendar === "western" ? seasonRome : seasonNew;
+  if (!season || !seasonNew) return <NotFound />;
+  const days = Array.from({ length: season.length }, (_, index) => ({ index, day: journeyDay(season, index, calendar) }));
+  const range = (item: SeasonInstance) =>
+    item.length === 1 ? `${format(item.start, LONG)} (one day)` : `${format(item.start, "MMMM d")} to ${format(item.end, LONG)}`;
+  const differs = (other: SeasonInstance | null): other is SeasonInstance =>
+    other !== null && (!sameDay(other.start, seasonNew.start) || !sameDay(other.end, seasonNew.end));
+  const romeDiffers = calendar === "western" && differs(seasonRome);
+  const oldDiffers = differs(seasonOld);
+  const dates = [
+    romeDiffers && seasonRome ? `${range(seasonRome)} on your calendar, with Pascha kept with Rome` : "",
+    oldDiffers
+      ? `${range(seasonNew)} on the New Calendar${romeDiffers ? " with the Orthodox Pascha" : ""}`
+      : `${range(seasonNew)} on both the New and the Old Calendar${romeDiffers ? " with the Orthodox Pascha" : ""}`,
+    oldDiffers && seasonOld ? `${range(seasonOld)} on the Old Calendar` : "",
+  ].filter(Boolean);
   return (
     <article>
       <PageHead title={`The ${season.name} ${season.start.getFullYear()}`} parent={FEASTS_PARENT} className={css.head} />
       <p className={classes("scripture-text", css.lead)}>
-        {format(season.start, "MMMM d")} to {format(season.end, LONG)} on the New Calendar
-        {seasonOld && seasonOld.start.getTime() !== season.start.getTime()
-          ? `, and ${format(seasonOld.start, "MMMM d")} to ${format(seasonOld.end, LONG)} on the Old Calendar`
-          : ", on both calendars"}
-        . {season.length} days.
+        {dates.join("; ")}. {season.length === 1 ? "One day." : `${season.length} days.`}
       </p>
       <div className={css.leadGap} />
       <Section title="The fast">
@@ -252,13 +318,20 @@ function SaintPage({ slug }: { slug: string }) {
 // Indexes
 
 function FeastsIndex() {
+  const calendar = useChurchCalendar();
   const now = new Date();
-  const feasts = GREAT_FEASTS.map((feast) => ({ feast, next: nextFeastDate(feast, now, "gregorian") })).sort((a, b) => a.next.getTime() - b.next.getTime());
-  const fasts = GUIDE_FASTS.map((id) => upcomingFast(id, now, "gregorian")).filter((season) => season !== null);
+  const feasts = GREAT_FEASTS.map((feast) => ({ feast, next: nextFeastDate(feast, now, calendar) })).sort((a, b) => a.next.getTime() - b.next.getTime());
+  // Soonest first, so a fast already under way comes at the top.
+  const fasts = GUIDE_FASTS.map((id) => upcomingFast(id, now, calendar))
+    .filter((season): season is SeasonInstance => season !== null)
+    .sort((a, b) => a.start.getTime() - b.start.getTime());
   return (
     <article>
       <PageHead title="Feasts and fasts of the Orthodox Church" parent={LEARN_PARENT} className={css.head} />
-      <p className={classes("scripture-text", css.lead)}>Pascha, the Twelve Great Feasts and the fasts of the year, soonest first. Dates are on the New Calendar; each page gives the Old Calendar too.</p>
+      <p className={classes("scripture-text", css.lead)}>
+        Pascha, the Twelve Great Feasts and the fasts of the year, soonest first. Dates are on {CALENDAR_NAMES[calendar]}, the calendar chosen
+        in Settings; each page gives the other calendars too.
+      </p>
       <div className={css.leadGap} />
       <Section title="The great feasts">
         <ul className={css.entries}>
@@ -273,9 +346,9 @@ function FeastsIndex() {
       <Section title="The fasts">
         <ul className={css.entries}>
           {fasts.map((season) => (
-            <li key={season!.id}>
-              <Link to={`/fasts/${season!.id}`} className={css.entryLink}>The {season!.name}</Link>
-              <span className={css.entryNote}>, {format(season!.start, "MMMM d")} to {format(season!.end, "MMMM d, yyyy")}</span>
+            <li key={season.id}>
+              <Link to={`/fasts/${season.id}`} className={css.entryLink}>The {season.name}</Link>
+              <span className={css.entryNote}>, {fastRange(season, now)}</span>
             </li>
           ))}
         </ul>

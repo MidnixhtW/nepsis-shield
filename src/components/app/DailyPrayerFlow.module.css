@@ -3,6 +3,16 @@
   margin-top: var(--space-5);
 }
 
+.offerToggle {
+  margin-left: calc(var(--space-3) * -1);
+  height: var(--tap);
+  font-size: var(--text-sm);
+  color: hsl(var(--ink-soft));
+  text-decoration: underline;
+  text-decoration-color: hsl(var(--rule));
+  text-underline-offset: 4px;
+}
+
 .muted {
   font-size: var(--text-sm);
   line-height: 1.4rem;
@@ -201,6 +211,23 @@
   margin-top: var(--space-3);
 }
 
+/* Focus lands here when the prayer is finished; it is a heading, not a control, so no ring. */
+.doneTitle {
+  font-size: var(--text-lg);
+  line-height: 1.75rem;
+}
+
+.doneTitle:focus {
+  outline: none;
+}
+
+.doneActions {
+  margin-top: var(--space-3);
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
 /* The step, in the page */
 .stepHeader {
   display: flex;
@@ -365,11 +392,12 @@
   color-scheme: dark;
   --page: 0 0% 2%;
   --leaf: 0 0% 2%;
-  --ink: 4 62% 50%;
-  --ink-soft: 4 50% 40%;
+  /* Prayer text 5.3:1 and secondary text 4.8:1 on the black, 4.5:1 or more on the hover tint. */
+  --ink: 4 72% 58%;
+  --ink-soft: 4 68% 55%;
   --rubric: 4 72% 56%;
   --gilt: 4 72% 56%;
-  --action: 4 66% 44%;
+  --action: 4 66% 54%;
   --on-action: 0 0% 2%;
   --rule: 0 40% 14%;
   --hover: 0 40% 7%;
@@ -395,6 +423,8 @@
 }
 
 .sessionCount {
+  min-width: 0;
+  text-align: center;
   font-size: var(--text-sm);
   line-height: 1.4rem;
   font-variant-numeric: tabular-nums;
@@ -579,8 +609,14 @@
 .sessionNext {
   height: 3.5rem;
   justify-self: end;
-  border-color: hsl(var(--rule) / 0.7);
   padding-inline: var(--space-5);
+}
+
+/* Read aloud as an outline circle, so the red stays on the button that moves the prayer on. */
+.sessionControls .sessionListen {
+  border: 1px solid hsl(var(--rule));
+  background-color: transparent;
+  color: hsl(var(--ink));
 }
 
 .sessionTools {
@@ -617,4 +653,31 @@
   font-size: var(--text-sm);
   font-weight: 500;
   color: hsl(var(--ink-soft));
+}
+
+/* Short screens (400% zoom, a phone on its side): the whole sheet scrolls as one column, so the header and the
+   controls scroll away and the prayer gets the screen. The picture is left out. */
+@media (max-height: 30rem) {
+  .session {
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  .session > * {
+    flex-shrink: 0;
+  }
+
+  .sessionScroll {
+    flex: none;
+    min-height: auto;
+    overflow: visible;
+  }
+
+  .sessionArt {
+    display: none;
+  }
+
+  .sessionBody {
+    padding-block: var(--space-3);
+  }
 }

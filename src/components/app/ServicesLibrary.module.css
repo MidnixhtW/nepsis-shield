@@ -172,22 +172,21 @@
 
 .partSubheading {
   margin-top: var(--space-3);
-  font-size: 0.75em;
+  font-size: max(0.75em, var(--text-xs));
   font-weight: 600;
   color: hsl(var(--gilt));
 }
 
+/* Colour, face and italic come from the global .rubric (rubric red); only the size is set here. */
 .rubric {
-  font-size: 0.82em;
-  font-style: italic;
+  font-size: max(0.82em, var(--text-xs));
   line-height: var(--leading-body);
-  color: hsl(var(--ink-soft));
 }
 
 .refrain {
   font-weight: 600;
   line-height: var(--leading-body);
-  color: hsl(var(--action));
+  color: hsl(var(--rubric));
 }
 
 .prayer {

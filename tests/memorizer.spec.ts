@@ -29,7 +29,7 @@ test("a prayer is learned in four steps: read, fade, first letters, tap in order
   await expect(page.getByText(/Learned\. You know this section\. It comes back for review tomorrow\./)).toBeVisible();
 
   await page.reload({ waitUntil: "domcontentloaded" });
-  await expect(page.getByText("1 / 1", { exact: true })).toBeVisible();
+  await expect(page.getByText("Known", { exact: true })).toBeVisible();
   const stored = await page.evaluate((key) => JSON.parse(localStorage.getItem(key) ?? "null")?.v, LEARN_KEY);
   expect(stored["jesus-prayer"]["0"]).toMatchObject({ learned: true, step: 0 });
 });
@@ -42,21 +42,21 @@ test("the old Creed address keeps earlier Creed progress, and starting over need
   }, [OLD_CREED_KEY, JSON.stringify({ completedLines: [0, 2], bestQuiz: 75 })] as const);
   await page.goto("/learn?tab=creed", { waitUntil: "domcontentloaded" });
   await expect(page.getByRole("heading", { name: "The Creed", level: 2 })).toBeVisible();
-  await expect(page.getByText("2 / 6", { exact: true })).toBeVisible();
+  await expect(page.getByText("2 of 6 sections known", { exact: true })).toBeVisible();
   // Opens on the first section not yet known.
   await expect(page.getByText("Section 2 of 6")).toBeVisible();
 
   await page.getByRole("button", { name: "Start this prayer over" }).click();
   const dialog = page.getByRole("alertdialog");
   await dialog.getByRole("button", { name: "Keep progress" }).click();
-  await expect(page.getByText("2 / 6", { exact: true })).toBeVisible();
+  await expect(page.getByText("2 of 6 sections known", { exact: true })).toBeVisible();
   await expect(dialog).toBeHidden();
 
   await page.getByRole("button", { name: "Start this prayer over" }).click();
   await dialog.getByRole("button", { name: "Start over" }).click();
-  await expect(page.getByText("0 / 6", { exact: true })).toBeVisible();
+  await expect(page.getByText("6 sections", { exact: true })).toBeVisible();
   await page.reload({ waitUntil: "domcontentloaded" });
-  await expect(page.getByText("0 / 6", { exact: true })).toBeVisible();
+  await expect(page.getByText("6 sections", { exact: true })).toBeVisible();
 });
 
 test("a learned section due for review shows on Today and is reviewed by tapping it in order", async ({ page }) => {

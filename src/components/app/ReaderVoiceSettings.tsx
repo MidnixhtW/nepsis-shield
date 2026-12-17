@@ -8,6 +8,7 @@ import { spokenText } from "@/lib/narrationText";
 import { canReadAloud, startNarration } from "@/lib/readAloud";
 import { onOfflineAudioChange, readerClipUrls, removeReaderOffline, saveReaderOffline, savedClipCount } from "@/lib/offlineAudio";
 import { classes } from "@/lib/classes";
+import { radioGroupKeyDown, radioTabIndex } from "@/lib/radioGroupKeys";
 import { Switch } from "@/components/ui/switch";
 import { setIsonEnabled, useIsonEnabled } from "@/lib/ison";
 import css from "./ReaderVoiceSettings.module.css";
@@ -92,8 +93,8 @@ export function ReaderVoiceSettings() {
         </div>
       </div>
       <Separator className={css.separator} />
-      <div role="radiogroup" aria-label="Reader" className={css.readers}>
-        {READERS.map((item) => {
+      <div role="radiogroup" aria-label="Reader" className={css.readers} onKeyDown={radioGroupKeyDown}>
+        {READERS.map((item, index) => {
           const selected = reader === item.id;
           // "Hear" only where that reader can be heard: a recorded sample, or the device's own voice.
           const playable = item.id === "device" ? canReadAloud() : !!clipUrl(item.id, SAMPLE, true);
@@ -106,6 +107,7 @@ export function ReaderVoiceSettings() {
                 type="button"
                 role="radio"
                 aria-checked={selected}
+                tabIndex={radioTabIndex(selected, index, READERS.some((option) => option.id === reader))}
                 onClick={() => setReader(item.id)}
                 className={css.readerButton}
               >

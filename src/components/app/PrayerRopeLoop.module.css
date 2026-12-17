@@ -43,11 +43,13 @@
   transform: translateY(-50%);
 }
 
+/* The heading face's figures: the interface face draws a slashed zero. */
 .count {
+  font-family: var(--font-heading);
   font-size: 2.25rem;
   line-height: 2.5rem;
   font-weight: 600;
-  font-variant-numeric: tabular-nums;
+  font-variant-numeric: lining-nums tabular-nums;
   letter-spacing: -0.025em;
 }
 

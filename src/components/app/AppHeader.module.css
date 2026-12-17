@@ -6,16 +6,19 @@
   gap: var(--space-3);
 }
 
+/* With large text the name gives way first (down to the mark alone), so Help now and the menu stay on screen. */
 .home {
   display: flex;
   min-height: var(--tap);
   min-width: var(--tap);
+  overflow: hidden;
   align-items: center;
   gap: var(--space-3);
   border-radius: var(--radius);
 }
 
 .mark {
+  flex-shrink: 0;
   height: 2.25rem;
   width: 2.25rem;
   color: hsl(var(--ink));
@@ -33,12 +36,18 @@
   color: hsl(var(--ink));
 }
 
+/* Never wider than what the mark leaves, so the menu button cannot be pushed off screen. When even the mark alone
+   leaves too little room (200% text on a phone), the menu wraps under Help now. */
 .actions {
   margin-left: auto;
   display: flex;
+  min-width: 0;
+  max-width: calc(100% - var(--tap) - var(--space-3));
   flex-shrink: 0;
+  flex-wrap: wrap;
+  justify-content: flex-end;
   align-items: center;
-  gap: var(--space-2);
+  gap: var(--space-1) var(--space-2);
 }
 
 .barIcon {
@@ -48,13 +57,6 @@
 
 .menuButton {
   color: hsl(var(--ink));
-}
-
-/* Wide screens show the tabs in the header, and every menu item has a home in a tab, so the menu is for phones. */
-@media (min-width: 1120px) {
-  .actions .menuButton {
-    display: none;
-  }
 }
 
 /* Help now: a plain word, so it reads as type and not as a stock symbol. */

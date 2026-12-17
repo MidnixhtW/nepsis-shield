@@ -278,6 +278,7 @@ export function PrayerRule() {
                   </div>
 
                   <Switch
+                    aria-label="Include before and after meals"
                     checked={prefs.includeMeals}
                     onCheckedChange={(checked) =>
                       setPrefs((p) => ({ ...p, includeMeals: checked }))
@@ -291,6 +292,7 @@ export function PrayerRule() {
                     <p className={css.muted}>Optional</p>
                   </div>
                   <Switch
+                    aria-label="Include Psalm 50 (51)"
                     checked={prefs.includePsalm50}
                     onCheckedChange={(checked) =>
                       setPrefs((p) => ({ ...p, includePsalm50: checked }))
@@ -304,6 +306,7 @@ export function PrayerRule() {
                     <p className={css.muted}>Optional</p>
                   </div>
                   <Switch
+                    aria-label="Include the Creed"
                     checked={prefs.includeCreed}
                     onCheckedChange={(checked) =>
                       setPrefs((p) => ({ ...p, includeCreed: checked }))
@@ -381,7 +384,7 @@ export function PrayerRule() {
                     <p className={css.optionLabel}>Remember on this device</p>
                     <p className={css.muted}>On by default</p>
                   </div>
-                  <Switch checked={saveEnabled} onCheckedChange={setSaveEnabled} />
+                  <Switch aria-label="Remember on this device" checked={saveEnabled} onCheckedChange={setSaveEnabled} />
                 </div>
 
                 {saveEnabled ? (

@@ -1,5 +1,6 @@
 import { classes } from "@/lib/classes";
 import { ruleVariants, type VigilanceNeed } from "@/lib/ruleOfVigilance";
+import { radioGroupKeyDown, radioTabIndex } from "@/lib/radioGroupKeys";
 import css from "./RuleVariantPicker.module.css";
 
 // Lets someone pick which version of their rule to keep, e.g. "Daily examination" or "Preparing for confession".
@@ -18,8 +19,8 @@ export function RuleVariantPicker({
   const active = variants.find((variant) => variant.id === value)?.id ?? variants[0].id;
 
   return (
-    <div role="radiogroup" aria-label="Version of this rule" className={classes(css.picker, className)}>
-      {variants.map((variant) => {
+    <div role="radiogroup" aria-label="Version of this rule" className={classes(css.picker, className)} onKeyDown={radioGroupKeyDown}>
+      {variants.map((variant, index) => {
         const selected = variant.id === active;
         return (
           <button
@@ -27,6 +28,7 @@ export function RuleVariantPicker({
             type="button"
             role="radio"
             aria-checked={selected}
+            tabIndex={radioTabIndex(selected, index, true)}
             onClick={() => onChange(variant.id)}
             className={css.option}
             data-selected={selected || undefined}

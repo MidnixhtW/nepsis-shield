@@ -224,7 +224,23 @@ export function markHabitComplete(habit: DailyHabitKey, completed = true) {
   });
 }
 
+// The rule of prayer checklist (PrayerRule) keeps its ticks under these keys; finishing morning or evening prayers
+// ticks its "morning" or "evening" item for today, unless saving the rule is turned off.
+const RULE_PROGRESS_PREFIX = "prayer_rule:progress:";
+const RULE_SAVE_KEY = "privacy:prayer_rule_save";
+const RULE_PROGRESS_TTL_MS = 1000 * 60 * 60 * 24 * 14;
+
+function tickRuleItem(item: "morning" | "evening") {
+  if (!canUseBrowserStorage() || getStoredItem<boolean>(RULE_SAVE_KEY) === false) return;
+  const key = `${RULE_PROGRESS_PREFIX}${dayKey()}`;
+  const progress = getStoredItem<Record<string, boolean>>(key) ?? {};
+  if (progress[item]) return;
+  setStoredItem(key, { ...progress, [item]: true }, { ttlMs: RULE_PROGRESS_TTL_MS });
+}
+
 export function markPrayerComplete(time: PrayerTimeKey, mode: PrayerModeKey) {
+  const fullPrayers = mode === "short" || mode === "standard" || mode === "long";
+  if (fullPrayers && (time === "morning" || time === "evening")) tickRuleItem(time);
   mutateStore((store) => {
     const today = prayerDayKey(mode === "personal" ? "personal" : time);
     const record = store.records[today] ?? emptyRecord(today);

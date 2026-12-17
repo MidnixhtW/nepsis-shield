@@ -1,4 +1,3 @@
-import { useEffect, useState } from "react";
 import { Link, Navigate } from "react-router";
 import { DayIconBanner } from "@/components/app/DayIconBanner";
 import { useDailyCalendar } from "@/hooks/useDailyCalendar";
@@ -9,7 +8,10 @@ import { BrandMark } from "@/components/app/BrandMark";
 import { ONBOARDING_KEY } from "@/components/app/QuickStartDialog";
 import { LOOK_AROUND_STATE } from "@/lib/appEvents";
 import { getStoredItem } from "@/lib/deviceStorage";
+import { useSettings } from "@/hooks/useSettings";
 import { BEEN_HERE_KEY } from "@/lib/recentPlaces";
+import { buildFlow } from "@/content/dailyPrayerSteps";
+import type { ChurchCalendar } from "@/lib/fastingSeasons";
 import css from "./Home.module.css";
 
 // Someone who has set up their rule, or who opened the installed app, goes straight to Today.
@@ -24,36 +26,34 @@ function shouldSkipHome() {
   }
 }
 
+// The main way in starts the short setup (church, calendar, rule, look); "Open the app" in the header looks around first.
 function StartButton() {
   return (
     <Button asChild className={css.startButton}>
-      <Link to="/today">Open today&rsquo;s prayers</Link>
+      <Link to="/today">Set up your prayers</Link>
     </Button>
   );
 }
 
-// The opening is today, as the Church keeps it: the day's icon and feast, the fast and tone, and the readings. The
-// icon changes every day, so the page is never the same twice.
-// Shown once the page is running in the browser (the calendar is the visitor's own day); before that, and for search
-// engines, the plain statement of what the app is.
-function TodayHero() {
-  const [mounted, setMounted] = useState(false);
-  useEffect(() => setMounted(true), []);
-  return mounted ? <TodayHeroLive /> : <HeroStatement />;
-}
-
+// The page opens on what the app is and the one button, so both sit in the first screen of a phone.
 function HeroStatement() {
   return (
     <div className={css.hero}>
       <h1 className={css.heroTitle}>Orthodox prayer for every day</h1>
       <p className={css.heroLead}>
-        Morning, evening and night prayers, the day&rsquo;s readings and saints, and the fasts of the Church year.
+        Morning, evening and night prayers, the day&rsquo;s readings and saints, and the fasts of the Church year. Free, with no
+        account, and it works with no signal.
       </p>
-      <p className={css.heroLead}>Byzantine Catholics (Melkite, Ruthenian, Ukrainian) pray these same prayers and are welcome.</p>
+      <div className={css.heroAction}>
+        <StartButton />
+      </div>
     </div>
   );
 }
 
+// Under it, today as the Church keeps it: the day's icon and feast, the fast and tone, and the readings. The icon
+// changes every day, so the page is never the same twice. The icon's height is set before the file arrives, so
+// nothing below it moves when it loads.
 function TodayHeroLive() {
   const { today, settings, query } = useDailyCalendar();
   const readings = query.data
@@ -65,19 +65,46 @@ function TodayHeroLive() {
   return (
     <section aria-label="Today" className={classes(css.hero, css.heroLive)}>
       <DayIconBanner
+        headingLevel="h2"
         today={today}
         calendar={settings.calendarMode}
         saints={query.data?.saints}
         tone={query.data?.tone?.value}
         fasting={query.data?.fasting}
       />
-      {readings ? <p className={classes("scripture-text", css.readings)}>Today&rsquo;s readings: {readings}.</p> : null}
-      <p className={css.heroLead}>Byzantine Catholics (Melkite, Ruthenian, Ukrainian) pray these same prayers and are welcome.</p>
+      {/* The line keeps its height while the readings load, so the page below does not jump. */}
+      <p className={classes("scripture-text", css.readings)}>{readings ? <>Today&rsquo;s readings: {readings}.</> : null}</p>
     </section>
   );
 }
 
+// The opening of the morning prayers as the app prays them today: from Pascha to its Leave-taking "Christ is risen"
+// takes the place of "O Heavenly King", and from the Ascension to Pentecost it is left out (buildFlow does this).
+function OpeningExcerpt({ calendar }: { calendar: ChurchCalendar }) {
+  const opening = buildFlow("morning", "standard", { day: new Date(), calendar }).find(
+    (step) => step.title === "O Heavenly King" || step.title === "Christ is risen",
+  );
+  return (
+    <figure className={css.excerpt} aria-label="From the morning prayers">
+      <p className="rubric">Make the sign of the Cross, and begin.</p>
+      <p className={classes("scripture-text drop-cap", css.excerptLine)}>
+        In the name of the Father, and of the Son, and of the Holy Spirit. Amen.
+      </p>
+      <p className={classes("scripture-text", css.excerptLine)}>Glory to Thee, our God, glory to Thee.</p>
+      {opening ? (
+        <>
+          <p className={classes("rubric", css.excerptRubric)}>{opening.title}</p>
+          {opening.body.map((line) => (
+            <p key={line} className={classes("scripture-text", css.excerptPrayer)}>{line}</p>
+          ))}
+        </>
+      ) : null}
+    </figure>
+  );
+}
+
 export default function Home() {
+  const { settings } = useSettings();
   if (shouldSkipHome()) return <Navigate to="/today" replace />;
 
   return (
@@ -93,35 +120,22 @@ export default function Home() {
       </header>
 
       <main id="main-content">
-        <TodayHero />
+        <HeroStatement />
+        <TodayHeroLive />
 
         <section aria-labelledby="what-it-is">
           <div className={css.about}>
             <div>
-              <h2 id="what-it-is" className={css.aboutTitle}>A prayer book for those who serve</h2>
+              <h2 id="what-it-is" className={css.aboutTitle}>A prayer book for every day, and for those who serve</h2>
               <p className={classes("scripture-text", css.aboutText)}>
-                Morning, evening and night prayers, the day&rsquo;s readings and saints, and the fasts of the Church year. Free, with
-                no account, and it works with no signal.
+                <em>Nepsis</em> is the Church&rsquo;s word for watchfulness: keeping the heart awake to God. It also carries
+                prayers for those who keep watch over others: military, police, fire, EMS, dispatch, corrections and chaplains.
               </p>
               <p className={classes("scripture-text", css.aboutText)}>
-                <em>Nepsis</em> is the Church&rsquo;s word for watchfulness: keeping the heart awake to God.
+                Byzantine Catholics (Melkite, Ruthenian, Ukrainian) pray these same prayers.
               </p>
-              <div className={css.aboutAction}>
-                <StartButton />
-              </div>
             </div>
-            <figure className={css.excerpt} aria-label="From the morning prayers">
-              <p className="rubric">Make the sign of the Cross, and begin.</p>
-              <p className={classes("scripture-text drop-cap", css.excerptLine)}>
-                In the name of the Father, and of the Son, and of the Holy Spirit. Amen.
-              </p>
-              <p className={classes("scripture-text", css.excerptLine)}>Glory to Thee, our God, glory to Thee.</p>
-              <p className={classes("rubric", css.excerptRubric)}>O Heavenly King</p>
-              <p className={classes("scripture-text", css.excerptPrayer)}>
-                O Heavenly King, the Comforter, the Spirit of Truth, Who art everywhere and fillest all things, Treasury of blessings
-                and Giver of life: come and abide in us, and cleanse us from every impurity, and save our souls, O Good One.
-              </p>
-            </figure>
+            <OpeningExcerpt calendar={settings.calendarMode} />
           </div>
         </section>
 

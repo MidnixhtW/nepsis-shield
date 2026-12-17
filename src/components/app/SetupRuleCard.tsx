@@ -38,7 +38,7 @@ export function SetupRuleCard() {
     <Card className={css.card} role="region" aria-label="Set up a rule of prayer">
       <div className={css.body}>
         <p className={css.title}>Set up a rule of prayer</p>
-        <p className={css.text}>Three short questions shape a small rule of prayer you can keep.</p>
+        <p className={css.text}>Seven short questions shape a small rule of prayer you can keep.</p>
       </div>
       <div className={css.actions}>
         <Button type="button" variant="ghost" size="sm" onClick={hide}>

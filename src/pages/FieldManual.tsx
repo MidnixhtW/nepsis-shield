@@ -17,6 +17,8 @@ import { toast } from "sonner";
 import { PageContainer } from "@/components/app/PageContainer";
 import { PageHead } from "@/components/app/PageHead";
 import { classes } from "@/lib/classes";
+import { useSettings } from "@/hooks/useSettings";
+import { getTradition, isEasternCatholic } from "@/lib/tradition";
 import css from "./FieldManual.module.css";
 
 async function copyText(label: string, text: string) {
@@ -36,6 +38,8 @@ function haystack(...parts: Array<string | string[]>) {
 export default function FieldManual() {
   const [query, setQuery] = useState("");
   const [mode] = useResponderMode();
+  const { settings } = useSettings();
+  const easternCatholic = isEasternCatholic(getTradition(settings));
   // ?open= opens one situation or role brief, as the prayer search links to it.
   const [params] = useSearchParams();
   const open = params.get("open") ?? "";
@@ -158,7 +162,9 @@ export default function FieldManual() {
         <Card className={css.card}>
           <h2 className={css.cardTitle}>Prayer and care together</h2>
           <p className={css.careText}>
-            These are original short prayers and practical prompts. They support prayer; they do not replace emergency procedures, pastoral care, or clinical support. For confession, fasting, Communion or reception into Orthodoxy, speak with an Orthodox priest. If you are not Orthodox, you are welcome to use these prayers and to speak with your pastor or chaplain.
+            These are original short prayers and practical prompts. They support prayer; they do not replace emergency procedures, pastoral care, or clinical support. {easternCatholic
+              ? "For confession, fasting and Communion, speak with your priest."
+              : "For confession, fasting, Communion or reception into Orthodoxy, speak with an Orthodox priest. If you are not Orthodox, you are welcome to use these prayers and to speak with your pastor or chaplain."}
           </p>
           <CrisisResources />
         </Card>

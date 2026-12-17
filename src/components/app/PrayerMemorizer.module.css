@@ -178,31 +178,9 @@
   font-variant-numeric: tabular-nums;
 }
 
-.tally {
-  border: var(--hairline);
-  border-radius: var(--radius);
-  padding: var(--space-2) var(--space-4);
-  text-align: right;
-}
-
-.tallyLabel {
-  display: block;
-  font-size: var(--text-xs);
-  line-height: 1.15rem;
-  font-weight: 600;
+.knownLine {
+  margin-top: var(--space-3);
   color: hsl(var(--ink-soft));
-}
-
-.tallyValue {
-  font-size: var(--text-lg);
-  line-height: 1.75rem;
-  font-weight: 600;
-  color: hsl(var(--ink));
-}
-
-.progress {
-  margin-top: var(--space-4);
-  height: 0.5rem;
 }
 
 .sectionBar {
@@ -355,7 +333,3 @@
   color: hsl(var(--ink-soft));
 }
 
-.prayerProgress {
-  margin-top: var(--space-1);
-  height: 0.25rem;
-}

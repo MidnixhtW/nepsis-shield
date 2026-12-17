@@ -16,7 +16,7 @@ test("Me holds Settings, and the header menu holds search and the theme picker",
 test("More under When it's hard on Today opens the Help panel", async ({ page }) => {
   await page.goto("/today");
   await page.getByRole("region", { name: "When it’s hard" }).getByRole("button", { name: "More" }).click();
-  await expect(page.getByRole("dialog", { name: "Need help now?" }).getByRole("heading", { name: "Take sixty seconds" })).toBeVisible();
+  await expect(page.getByRole("dialog", { name: "Need help now" }).getByRole("heading", { name: "Need help now" })).toBeVisible();
 });
 
 test("Pray opens on tiles, and old links still open their practice", async ({ page }) => {
@@ -60,6 +60,6 @@ test("Begin on Today opens the prayer for the hour full screen", async ({ page }
   await page.goto("/today");
   await expect(page.getByRole("heading", { name: "Evening prayers", level: 2 })).toBeVisible();
   await page.getByRole("link", { name: "Begin" }).click();
-  await expect(page.getByRole("dialog").getByText(/Evening prayer, part 1 of/)).toBeVisible();
+  await expect(page.getByRole("dialog").getByText(/Evening prayers?, 1 of/)).toBeVisible();
   await expect(page).toHaveURL(/tab=daily$/);
 });

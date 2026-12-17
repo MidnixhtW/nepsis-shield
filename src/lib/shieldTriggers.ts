@@ -103,7 +103,7 @@ export function targetPath(target: HelpTarget) {
 export function rememberHelpChoice(item: HelpItem) {
   setQuickState(item.key);
   saveGlobalResume({
-    label: `Return to ${item.label.toLowerCase()} support`,
+    label: `Back to: ${item.label}`,
     helper: item.line,
     target: item.target,
   });

@@ -1,5 +1,6 @@
 
 import { useNavigate } from "react-router";
+import { Title as DialogTitle } from "@radix-ui/react-dialog";
 import { Button } from "@/components/ui/button";
 import { CrisisResources } from "@/components/app/CrisisResources";
 import { GroundResetButton, groundingLine } from "@/components/app/GroundMeNow";
@@ -22,7 +23,10 @@ export function NeedHelpNow({
   return (
     <div className={css.root}>
       <div className={css.header}>
-        <h2 className={css.title}>Take sixty seconds</h2>
+        {/* The help panel's name: one visible heading, no hidden copy of it. */}
+        <DialogTitle asChild>
+          <h2 className={css.title}>Need help now</h2>
+        </DialogTitle>
         <p className={classes("scripture-text", css.lead)}>Breathe, pray, then choose what is happening.</p>
       </div>
       <CrisisResources />

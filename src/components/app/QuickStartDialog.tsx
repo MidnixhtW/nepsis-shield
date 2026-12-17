@@ -4,6 +4,7 @@ import { useLocation, useNavigate } from "react-router";
 import { ArrowLeft, Check } from "@/components/icons";
 import { Button } from "@/components/ui/button";
 import { classes } from "@/lib/classes";
+import { radioGroupKeyDown, radioTabIndex } from "@/lib/radioGroupKeys";
 import { getStoredItem, removeStoredItem, setStoredItem } from "@/lib/deviceStorage";
 import {
   getStoredResponderMode,
@@ -57,9 +58,9 @@ function defer() {
 }
 export const START_TUTORIAL_EVENT = "nepsis:start-tutorial";
 
-// Seven short screens. Church comes first because the prayers, fasting notes and calendar follow it. The calendar
-// shares a screen with the calling, and the theme comes after them.
-type OnboardingStep = "welcome" | "church" | "about" | "look" | "need" | "rhythm" | "rule";
+// Eight short screens. Church comes first because the prayers, fasting notes and calendar follow it. The calendar
+// has a screen of its own, so nobody passes it without seeing it, then the calling, then the theme.
+type OnboardingStep = "welcome" | "church" | "calendar" | "about" | "look" | "need" | "rhythm" | "rule";
 
 type NeedOption = {
   id: VigilanceNeed;
@@ -72,7 +73,7 @@ type RhythmOption = {
   description: string;
 };
 
-const steps: OnboardingStep[] = ["welcome", "church", "about", "look", "need", "rhythm", "rule"];
+const steps: OnboardingStep[] = ["welcome", "church", "calendar", "about", "look", "need", "rhythm", "rule"];
 
 const calendarOptions: Array<{ id: CalendarMode; title: string; description: string }> = [
   {
@@ -149,6 +150,7 @@ function SelectionCard({
   onClick,
   order,
   multiple = false,
+  tabIndex,
 }: {
   selected: boolean;
   title: string;
@@ -156,13 +158,18 @@ function SelectionCard({
   onClick: () => void;
   /** 1-based position among multiple selections, shown in place of the check mark. */
   order?: number;
+  /** Several may be chosen (a toggle button); otherwise one of a radio group. */
   multiple?: boolean;
+  tabIndex?: number;
 }) {
   return (
     <button
       type="button"
       onClick={onClick}
+      role={multiple ? undefined : "radio"}
+      aria-checked={multiple ? undefined : selected}
       aria-pressed={multiple ? selected : undefined}
+      tabIndex={tabIndex}
       className={css.choice}
       data-selected={selected || undefined}
     >
@@ -179,7 +186,7 @@ function SelectionCard({
 
 // The ten themes under "Follow the Church year", which stays checked until another is picked, so the phone's light or
 // dark setting decides what shows first. Each pick applies at once, so the app changes behind the dialog.
-function ThemeChoices({ labelledBy }: { labelledBy: string }) {
+function ThemeChoices({ label }: { label: string }) {
   const { theme, setTheme } = useTheme();
   const auto = followsSystemAppearance(theme) || theme === "seasonal" || theme === "seasonal-light";
   const options: Array<{ value: string; label: string; description: string; colours?: ThemeColours }> = [
@@ -198,8 +205,8 @@ function ThemeChoices({ labelledBy }: { labelledBy: string }) {
   }
 
   return (
-    <div role="radiogroup" aria-labelledby={labelledBy} className={css.looks}>
-      {options.map((option) => {
+    <div role="radiogroup" aria-label={label} className={css.looks} onKeyDown={radioGroupKeyDown}>
+      {options.map((option, index) => {
         const selected = option.value === "auto" ? auto : !auto && theme === option.value;
         return (
           <button
@@ -207,6 +214,7 @@ function ThemeChoices({ labelledBy }: { labelledBy: string }) {
             type="button"
             role="radio"
             aria-checked={selected}
+            tabIndex={radioTabIndex(selected, index, auto || options.some((item) => item.value === theme))}
             onClick={() => choose(option.value)}
             className={css.look}
           >
@@ -310,6 +318,7 @@ export function QuickStartDialog({ children }: { children: ReactNode }) {
   const [selectedRole, setSelectedRole] = useState<ResponderMode>(() => getStoredResponderMode());
   const { settings, updateSettings } = useSettings();
   const easternCatholic = traditionChosen(settings) && isEasternCatholic(getTradition(settings));
+  const calendarChoices = easternCatholic ? [westernCalendarOption, ...calendarOptions] : calendarOptions;
   // Starts empty so the first tap becomes the lead need; the rule falls back to peace if none is chosen.
   const [selectedNeeds, setSelectedNeeds] = useState<VigilanceNeed[]>([]);
   const [selectedVariant, setSelectedVariant] = useState<string | undefined>(undefined);
@@ -390,9 +399,11 @@ export function QuickStartDialog({ children }: { children: ReactNode }) {
     navigate("/today");
   }
 
+  // Closing setup keeps what was chosen. A rule is saved only once a need was picked, so Today never shows a rule the
+  // person did not choose.
   function skip() {
     setStoredResponderMode(selectedRole);
-    setStoredRuleOfVigilance(rule);
+    if (selectedNeeds.length) setStoredRuleOfVigilance(rule);
     setStoredItem(ONBOARDING_KEY, true);
     setOpen(false);
   }
@@ -497,6 +508,39 @@ export function QuickStartDialog({ children }: { children: ReactNode }) {
             </section>
           ) : null}
 
+          {step === "calendar" ? (
+            <section>
+              <div className={css.narrow}>
+                <Dialog.Title asChild>
+                  <h1 className={css.pageTitle}>
+                    Which calendar does your parish keep?
+                  </h1>
+                </Dialog.Title>
+                {/* Eastern Catholics get the Western Pascha option too; choosing their church already selected it. */}
+                <p className={css.lead}>
+                  {easternCatholic
+                    ? "Most Melkite and Byzantine Catholic parishes in the U.S. keep \"New Calendar, Pascha with Rome\". Many Melkite parishes in the Middle East keep Pascha with the Orthodox. Ask your parish."
+                    : "Fasts, feasts, and readings follow it. Nativity on December 25 is New Calendar; on January 7, Old Calendar. Not sure? Keep New Calendar."}
+                </p>
+              </div>
+              <div role="radiogroup" aria-label="Calendar" className={css.choices} onKeyDown={radioGroupKeyDown}>
+                {calendarChoices.map((option, index) => {
+                  const selected = settings.calendarMode === option.id;
+                  return (
+                    <SelectionCard
+                      key={option.id}
+                      selected={selected}
+                      tabIndex={radioTabIndex(selected, index, calendarChoices.some((item) => item.id === settings.calendarMode))}
+                      title={option.title}
+                      description={option.description}
+                      onClick={() => updateSettings({ calendarMode: option.id })}
+                    />
+                  );
+                })}
+              </div>
+            </section>
+          ) : null}
+
           {step === "about" ? (
             <section>
               <div className={css.narrow}>
@@ -509,13 +553,14 @@ export function QuickStartDialog({ children }: { children: ReactNode }) {
                   Most people choose Everyday life. If you serve in the military, police, fire, EMS, dispatch, corrections, or as a chaplain, choose it and the app adds support for your work.
                 </p>
               </div>
-              <div className={css.choices}>
-                {responderModeOrder.map((role) => {
+              <div role="radiogroup" aria-label="Role" className={css.choices} onKeyDown={radioGroupKeyDown}>
+                {responderModeOrder.map((role, index) => {
                   const selected = selectedRole === role;
                   return (
                     <SelectionCard
                       key={role}
                       selected={selected}
+                      tabIndex={radioTabIndex(selected, index, responderModeOrder.includes(selectedRole))}
                       title={responderModeLabels[role]}
                       description={roleDescriptions[role]}
                       onClick={() => chooseRole(role)}
@@ -524,24 +569,6 @@ export function QuickStartDialog({ children }: { children: ReactNode }) {
                 })}
               </div>
 
-              {/* Eastern Catholics get the Western Pascha option too; choosing their church already selected it. */}
-              <h2 className={css.sectionTitle}>Which calendar does your parish keep?</h2>
-              <p className={css.sectionLead}>
-                {easternCatholic
-                  ? "Most Melkite and Byzantine Catholic parishes in the U.S. keep \"New Calendar, Pascha with Rome\". Many Melkite parishes in the Middle East keep Pascha with the Orthodox. Ask your parish."
-                  : "Fasts, feasts, and readings follow it. Nativity on December 25 is New Calendar; on January 7, Old Calendar. Not sure? Keep New Calendar."}
-              </p>
-              <div className={css.calendarChoices}>
-                {(easternCatholic ? [westernCalendarOption, ...calendarOptions] : calendarOptions).map((option) => (
-                  <SelectionCard
-                    key={option.id}
-                    selected={settings.calendarMode === option.id}
-                    title={option.title}
-                    description={option.description}
-                    onClick={() => updateSettings({ calendarMode: option.id })}
-                  />
-                ))}
-              </div>
             </section>
           ) : null}
 
@@ -549,7 +576,7 @@ export function QuickStartDialog({ children }: { children: ReactNode }) {
             <section>
               <div className={css.narrow}>
                 <Dialog.Title asChild>
-                  <h1 id="setup-look-title" className={css.pageTitle}>
+                  <h1 className={css.pageTitle}>
                     How should it look?
                   </h1>
                 </Dialog.Title>
@@ -557,7 +584,7 @@ export function QuickStartDialog({ children }: { children: ReactNode }) {
                   Tap a theme to see it now. Follow the Church year changes with the seasons. You can change this later in Settings.
                 </p>
               </div>
-              <ThemeChoices labelledBy="setup-look-title" />
+              <ThemeChoices label="How should it look?" />
             </section>
           ) : null}
 
@@ -608,11 +635,12 @@ export function QuickStartDialog({ children }: { children: ReactNode }) {
                   Choose a rhythm you can keep. A small rule kept in peace is a good beginning.
                 </p>
               </div>
-              <div className={css.choices}>
-                {rhythmOptions.map((option) => (
+              <div role="radiogroup" aria-label="When you can pray" className={css.choices} onKeyDown={radioGroupKeyDown}>
+                {rhythmOptions.map((option, index) => (
                   <SelectionCard
                     key={option.id}
                     selected={selectedRhythm === option.id}
+                    tabIndex={radioTabIndex(selectedRhythm === option.id, index, true)}
                     title={option.title}
                     description={option.description}
                     onClick={() => setSelectedRhythm(option.id)}

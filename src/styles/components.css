@@ -12,4 +12,6 @@
   /* One focus ring for every control, so components do not each repeat it. */
   :focus-visible { outline: 2px solid hsl(var(--focus)); outline-offset: 2px; }
   :focus:not(:focus-visible) { outline: none; }
+  /* Headings and main take focus only from code, after a move, so a screen reader starts there. They are not controls. */
+  :is(h1, h2, h3, main)[tabindex="-1"]:focus { outline: none; }
 }

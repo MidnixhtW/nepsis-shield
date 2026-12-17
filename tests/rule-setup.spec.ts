@@ -10,8 +10,9 @@ test("setup accepts several needs and a rule version that can be changed later",
   await onboarding.getByRole("button", { name: "Continue" }).click(); // welcome
   await onboarding.getByRole("radio", { name: /^Orthodox/ }).click();
   await onboarding.getByRole("button", { name: "Continue" }).click(); // how do you pray
-  await onboarding.getByRole("button", { name: /Old Calendar/ }).click();
-  await onboarding.getByRole("button", { name: "Continue" }).click(); // calling and calendar
+  await onboarding.getByRole("radio", { name: /Old Calendar/ }).click();
+  await onboarding.getByRole("button", { name: "Continue" }).click(); // calendar
+  await onboarding.getByRole("button", { name: "Continue" }).click(); // calling
   await onboarding.getByRole("button", { name: "Continue" }).click(); // how should it look (keep the default)
 
   const next = onboarding.getByRole("button", { name: "Continue" });

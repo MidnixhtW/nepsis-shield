@@ -1,4 +1,4 @@
-import { useMemo } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { classes } from "@/lib/classes";
 import { ILLUSTRATION, LIT_KNOT } from "@/lib/illustrations";
 import { alongCurve } from "@/lib/curvePlace";
@@ -81,6 +81,23 @@ export function PrayerRopeLoop({
   // Rules longer than the rope are counted in rounds.
   const rounds = goal > size ? Math.ceil(goal / size) : 0;
   const round = Math.min(rounds, Math.floor(count / size) + 1);
+  // Offline before the photographs were cached, the rope is drawn plainly instead of showing broken pictures.
+  const [artMissing, setArtMissing] = useState(false);
+  const onArtError = () => setArtMissing(true);
+  // An SVG image that fails to load does not always fire its own error event, so the pictures are checked once here.
+  useEffect(() => {
+    let live = true;
+    for (const src of [ILLUSTRATION.woolKnot, ILLUSTRATION.woodBead, ILLUSTRATION.ropeCross]) {
+      const probe = new Image();
+      probe.onerror = () => {
+        if (live) setArtMissing(true);
+      };
+      probe.src = src;
+    }
+    return () => {
+      live = false;
+    };
+  }, []);
 
   return (
     <button
@@ -100,6 +117,7 @@ export function PrayerRopeLoop({
 
           {placed.map(({ unit, x, y, deg }, i) => {
             if (unit.kind === "bead") {
+              if (artMissing) return <circle key={`b${i}`} cx={x} cy={y} r={beadSize * 0.4} fill="#a8733f" />;
               return (
                 <image
                   key={`b${i}`}
@@ -109,6 +127,7 @@ export function PrayerRopeLoop({
                   width={beadSize}
                   height={beadSize}
                   transform={`translate(${x} ${y}) rotate(${deg + 90})`}
+                  onError={onArtError}
                 />
               );
             }
@@ -117,15 +136,25 @@ export function PrayerRopeLoop({
             const size = current ? knotSize * 1.18 : knotSize;
             return (
               <g key={`k${unit.index}`} transform={`translate(${x} ${y}) rotate(${deg})`}>
-                <image href={ILLUSTRATION.woolKnot} x={-size / 2} y={-size / 2} width={size} height={size} style={lit ? { filter: LIT_KNOT } : undefined} />
+                {artMissing ? (
+                  <circle r={size * 0.36} fill={lit ? "#d8b26a" : "#0e0e10"} />
+                ) : (
+                  <image href={ILLUSTRATION.woolKnot} x={-size / 2} y={-size / 2} width={size} height={size} style={lit ? { filter: LIT_KNOT } : undefined} onError={onArtError} />
+                )}
                 {current ? <circle r={knotSize * 0.66} fill="none" stroke="#d8b26a" strokeWidth={2} /> : null}
               </g>
             );
           })}
 
           <path d={`M${CX - 14} ${CY + RY - 3}Q${CX} ${CY + RY + 4} ${CX + 14} ${CY + RY - 3}`} fill="none" stroke="#0e0e10" strokeWidth={3} />
-          <image href={ILLUSTRATION.woodBead} x={CX - 10} y={CY + RY + 1} width={20} height={20} />
-          <image href={ILLUSTRATION.ropeCross} x={CX - 50} y={CY + RY + 14} width={100} height={100} />
+          {artMissing ? (
+            <circle cx={CX} cy={CY + RY + 11} r={8} fill="#a8733f" />
+          ) : (
+            <>
+              <image href={ILLUSTRATION.woodBead} x={CX - 10} y={CY + RY + 1} width={20} height={20} onError={onArtError} />
+              <image href={ILLUSTRATION.ropeCross} x={CX - 50} y={CY + RY + 14} width={100} height={100} onError={onArtError} />
+            </>
+          )}
         </g>
       </svg>
 

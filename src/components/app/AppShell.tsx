@@ -1,5 +1,5 @@
 import { type ComponentType, type ReactNode, useMemo } from "react";
-import { BrandSeal } from "@/components/app/BrandMark";
+import { BrandMark, BrandSeal } from "@/components/app/BrandMark";
 import { CenserIcon, ChurchDomeIcon, GospelBookIcon, VigilLampIcon } from "@/components/app/OrthodoxMotifs";
 import { classes } from "@/lib/classes";
 import { enterTab, leaveTab } from "@/lib/tabScroll";
@@ -25,6 +25,12 @@ const sectionMeta: Record<AppSection, SectionItem[1]> = {
   me: { label: "nav.me", icon: VigilLampIcon, aria: "nav.me.aria" },
 };
 
+// The Today seal is a solid disc, which reads as "selected" beside the outline icons of the other tabs. It shows only
+// while Today is open; otherwise the tab wears the outline mark, like the others.
+function TodayOutline({ className }: { className?: string }) {
+  return <BrandMark detail="simple" className={className} />;
+}
+
 function ShellNavigation({
   section,
   items,
@@ -44,8 +50,8 @@ function ShellNavigation({
       className={classes(css.nav, desktop && css.navDesktop)}
     >
       {items.map(([key, meta]) => {
-        const Icon = meta.icon;
         const current = key === section;
+        const Icon = key === "today" && !current ? TodayOutline : meta.icon;
         return (
           <Link
             key={key}

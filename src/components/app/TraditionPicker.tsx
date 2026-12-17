@@ -1,18 +1,20 @@
 import { Check } from "@/components/icons";
 import { useSettings } from "@/hooks/useSettings";
 import { classes } from "@/lib/classes";
+import { radioGroupKeyDown, radioTabIndex } from "@/lib/radioGroupKeys";
 import css from "./TraditionPicker.module.css";
 import { getTradition, markTraditionChosen, traditionChosen, traditionPatch, TRADITION_OPTIONS, type Tradition } from "@/lib/tradition";
 
 // "How do you pray?" One answer sets the jurisdiction, the Western Rite switch and the calendar for Melkite and
 // Byzantine Catholic parishes, so labels, fasting wording and church links follow it.
 // Until the person answers, nothing is checked: a Melkite should not open the question with "Orthodox" already chosen.
+// Arrow keys move between the answers without choosing one, since choosing closes the question on Today.
 export function TraditionPicker({ onChosen }: { onChosen?: (tradition: Tradition) => void }) {
   const { settings, updateSettings } = useSettings();
   const current = traditionChosen(settings) ? getTradition(settings) : null;
   return (
-    <div role="radiogroup" aria-label="How do you pray?" className={css.list}>
-      {TRADITION_OPTIONS.map((option) => {
+    <div role="radiogroup" aria-label="How do you pray?" className={css.list} onKeyDown={(event) => radioGroupKeyDown(event, false)}>
+      {TRADITION_OPTIONS.map((option, index) => {
         const selected = current === option.id;
         return (
           <div key={option.id}>
@@ -20,6 +22,7 @@ export function TraditionPicker({ onChosen }: { onChosen?: (tradition: Tradition
               type="button"
               role="radio"
               aria-checked={selected}
+              tabIndex={radioTabIndex(selected, index, current !== null)}
               onClick={() => {
                 markTraditionChosen(option.id);
                 updateSettings(traditionPatch(option.id, settings));

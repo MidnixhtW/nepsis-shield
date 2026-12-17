@@ -70,7 +70,7 @@ Every page below a tab starts with `PageHead` (`src/components/app/PageHead.tsx`
 From top to bottom:
 
 1. The parent row, when the page has a parent. A plain text link in ink-soft with a small left chevron, 44px tall, inside `nav aria-label="Breadcrumb"`. It reads the parent's name ("Pray", "Learn", "Me", "About", "Feasts and fasts", "Prayers to the saints").
-2. The title, as the page's only `h1`, at `--text-title`. It wraps and is never cut off. It has `id="page-title"` and `tabIndex={-1}` so the router can move focus to it. Up to three quiet actions sit on the same row (outline or ghost buttons, size `sm` or `icon`). The favorite star goes here.
+2. The title, as the page's only `h1`, at `--text-title`. It wraps and is never cut off. It has `id="page-title"` and `tabIndex={-1}` so focus can be moved to it (see Focus and titles below). Up to three quiet actions sit on the same row (outline or ghost buttons, size `sm` or `icon`). The favorite star goes here.
 3. The page's one-line lead, only if the page already has one. No eyebrow above the title and no subtitle under it.
 
 ```tsx
@@ -94,6 +94,15 @@ When to give a parent row:
 - Release notes and the policy pages go to About.
 - A feast or fast goes to Feasts and fasts. A saint's prayer goes to Prayers to the saints.
 - The five hubs have no parent row. Their title is the tab's name.
+
+## Focus and titles
+
+`RouteMetaSync` (`src/components/app/RouteMetaSync.tsx`) runs on every address change.
+
+- After a move to another page, or to another view inside a hub (`/pray` to `/pray?tab=services`), it moves focus to `#page-title` without scrolling, so a screen reader reads the new page's name. On a page with no `PageHead` focus goes to its first `h1`, or to `#main-content` if it has none.
+- It leaves focus alone on the first page of a visit, while a dialog is open, in a text field, and on the same page when the control that changed the address is still on screen (a radio or tab list that writes `?tab=`).
+- Sheets in the header keep that focus when a choice in them opens a page, instead of returning it to the header button.
+- Each page gets its own document title: the public pages from `src/lib/routeMeta.ts`, the five hubs, Settings and the Philokalia guide by name ("Pray – Nepsis Shield"), and a view inside a hub by its heading ("Jesus Prayer – Nepsis Shield").
 
 ## Rules
 

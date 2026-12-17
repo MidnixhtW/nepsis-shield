@@ -54,7 +54,7 @@
 }
 
 .heroLive {
-  padding-top: var(--space-5);
+  padding-top: 0;
 }
 
 .heroTitle {
@@ -70,8 +70,10 @@
   color: hsl(var(--ink));
 }
 
+/* Two lines kept for the readings while they load, so the section below does not move when they arrive. */
 .readings {
   margin-top: var(--space-4);
+  min-height: 3.3rem;
   font-size: var(--text-base);
   line-height: 1.65rem;
   color: hsl(var(--ink));
@@ -104,8 +106,8 @@
   margin-top: var(--space-4);
 }
 
-.aboutAction {
-  margin-top: var(--space-6);
+.heroAction {
+  margin-top: var(--space-5);
 }
 
 .excerpt {
@@ -181,7 +183,7 @@
   }
 
   .heroLive {
-    padding-top: var(--space-6);
+    padding-top: 0;
   }
 
   .about {

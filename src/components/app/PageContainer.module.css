@@ -24,8 +24,9 @@
   }
 }
 
+/* Inside the shell every page starts on the header's left edge; narrower pages simply end sooner. */
 .inShell {
-  margin-inline: auto;
+  margin-inline: 0;
   width: 100%;
 }
 

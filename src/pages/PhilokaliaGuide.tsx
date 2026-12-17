@@ -408,7 +408,8 @@ export default function PhilokaliaGuide() {
                         connect();
                       }}
                     >
-                      <p className={css.quiet}>Enter the access code you set as GUIDE_ACCESS_CODE on Vercel. Until then, answers come from the built-in notes.</p>
+                      {/* For the site owner: the code is the GUIDE_ACCESS_CODE environment variable on the server (api/guide.ts). */}
+                      <p className={css.quiet}>The guide needs an access code from whoever shared it with you. Without one, answers come from notes kept in the app.</p>
                       <div className={css.codeRow}>
                         <Input
                           type="password"

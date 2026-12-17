@@ -34,7 +34,6 @@ const DialogContent = React.forwardRef<
       className={classes(css.content, className)}
       {...props}
     >
-      <span aria-hidden className={css.grabber} />
       {children}
       <DialogPrimitive.Close className={css.close}>
         <Close className={css.closeIcon} />

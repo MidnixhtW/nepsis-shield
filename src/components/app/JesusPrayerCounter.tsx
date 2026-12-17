@@ -30,6 +30,7 @@ import {
 } from "@/lib/deviceStorage";
 import { toastUndo } from "@/lib/undoToast";
 import { classes } from "@/lib/classes";
+import { useWakeLock } from "@/lib/wakeLock";
 import css from "./JesusPrayerCounter.module.css";
 
 function storageKeyForDay(dayKey: string) {
@@ -103,6 +104,8 @@ export function JesusPrayerCounter() {
     setCount((c) => c + 1);
   }, [waiting, buzzFor]);
   const closeDark = useCallback(() => setDark(false), []);
+  // The screen stays awake while the counter is open, so a hundred knots are not cut off by the phone locking.
+  useWakeLock(true);
 
   useEffect(() => {
     cleanupStoredByPrefix("jesus_prayer_count:", COUNT_TTL_MS);
@@ -155,21 +158,22 @@ export function JesusPrayerCounter() {
           <Dialog open={ruleOpen} onOpenChange={setRuleOpen}>
             <DialogTrigger asChild>
               <Button variant="outline" size="sm">
-                Rule
+                Daily count
               </Button>
             </DialogTrigger>
             <DialogContent className={css.dialog}>
+              {/* The number field sits above the note, high in the sheet, so a phone keyboard does not cover it. */}
               <DialogHeader>
                 <DialogTitle>Daily count</DialogTitle>
-                <DialogDescription>
-                  Ask your spiritual father or priest how many to pray, and keep a number you can hold every day. The
-                  count helps attention. Missing a day carries no penalty here.
-                </DialogDescription>
               </DialogHeader>
               <div className={css.ruleForm}>
                 <Input
                   value={goalDraft}
                   onChange={(e) => setGoalDraft(e.target.value)}
+                  onFocus={(e) => {
+                    const field = e.currentTarget;
+                    window.setTimeout(() => field.scrollIntoView({ block: "center" }), 300);
+                  }}
                   inputMode="numeric"
                   aria-label="Prayers each day"
                   placeholder="No set number"
@@ -189,9 +193,13 @@ export function JesusPrayerCounter() {
                     setRuleOpen(false);
                   }}
                 >
-                  Save rule
+                  Save
                 </Button>
               </div>
+              <DialogDescription>
+                Ask your spiritual father or priest how many to pray, and keep a number you can hold every day. The
+                count helps attention. Missing a day carries no penalty here.
+              </DialogDescription>
             </DialogContent>
           </Dialog>
         </div>

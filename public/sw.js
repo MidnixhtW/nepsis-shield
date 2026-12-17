@@ -1,4 +1,4 @@
-const CACHE_NAME = "nepsis-shield-pwa-v30";
+const CACHE_NAME = "nepsis-shield-pwa-v31";
 const NAVIGATION_TIMEOUT_MS = 4000;
 const APP_SHELL = [
   "/",
@@ -25,7 +25,7 @@ const APP_SHELL = [
   "/offline.html"
 ];
 
-// The rest of the build (about 2 MB once), so screens never opened still open with no signal. A file that fails to
+// The rest of the build and the rope and tile pictures (about 3 MB once), so screens never opened still open with no signal. A file that fails to
 // download is skipped: the fetch handler keeps it the first time it is used with a signal.
 async function precacheBuild(cache) {
   try {

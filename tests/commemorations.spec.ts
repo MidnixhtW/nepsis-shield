@@ -15,8 +15,8 @@ test("names added to the list are prayed in the daily prayer flow", async ({ pag
   // Pick the row in the "Pray now" list.
   await page.getByRole("region", { name: "Pray now" }).getByRole("link", { name: /Morning prayers/ }).click();
   const prayer = page.getByRole("dialog");
-  // The session footer reads Begin, then Next, then Amen.
-  await prayer.getByRole("button", { name: /^Begin/ }).click();
+  // The session footer reads Next, then Amen.
+  await prayer.getByRole("button", { name: /^Next/ }).click();
   // Step through until the commemoration step appears (it sits just before the closing prayer).
   for (let i = 0; i < 12; i++) {
     if (await prayer.getByRole("heading", { name: "Remember, O Lord" }).isVisible()) break;
@@ -43,6 +43,13 @@ test("the backup reminder appears after a month and can be put off", async ({ pa
 
 test("during a fast the rule card is compact and can be expanded", async ({ page }) => {
   await page.clock.setFixedTime(new Date(2026, 10, 21, 10, 0)); // Nativity Fast
+  // Today shows only a rule the person chose in setup.
+  await page.addInitScript(() => {
+    localStorage.setItem(
+      "nepsis:rule-of-vigilance",
+      JSON.stringify({ __wrapped: 1, v: { need: "peace", rhythm: "morning", role: "civilian" }, ts: Date.now() }),
+    );
+  });
   await page.goto("/today");
   await expect(page.getByText("Rule:")).toBeVisible();
   await page.getByRole("button", { name: "Show rule" }).click();
