@@ -11,22 +11,22 @@
 
 .title {
   font-size: var(--text-base);
-  line-height: 1.65rem;
+  line-height: var(--leading-body);
   font-weight: 600;
-  letter-spacing: -0.025em;
+  letter-spacing: var(--heading-tracking);
 }
 
 .lead {
   margin-top: var(--space-1);
   font-size: var(--text-sm);
-  line-height: 1.4rem;
+  line-height: var(--leading-body);
   color: hsl(var(--ink-soft));
 }
 
 .status {
   flex-shrink: 0;
   font-size: var(--text-sm);
-  line-height: 1.4rem;
+  line-height: var(--leading-body);
   font-weight: 500;
 }
 
@@ -58,13 +58,13 @@
 
 .promptLabel {
   font-size: var(--text-sm);
-  line-height: 1.4rem;
+  line-height: var(--leading-body);
 }
 
 .hint,
 .muted {
   font-size: var(--text-sm);
-  line-height: 1.4rem;
+  line-height: var(--leading-body);
   color: hsl(var(--ink-soft));
 }
 
@@ -79,7 +79,7 @@
 .fieldLabel,
 .switchLabel {
   font-size: var(--text-sm);
-  line-height: 1.4rem;
+  line-height: var(--leading-body);
   font-weight: 500;
 }
 

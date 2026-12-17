@@ -1,9 +1,10 @@
-import { useState, type FormEvent } from "react";
+import { useRef, useState, type FormEvent } from "react";
 import { format } from "date-fns";
 import { Trash } from "@/components/icons";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
 import { nextMemorial, parseDay } from "@/lib/memorials";
 import { LampButton } from "@/components/app/LampButton";
 import { useLitLamps } from "@/lib/vigilLamps";
@@ -69,6 +70,9 @@ function NameList({
   const [name, setName] = useState("");
   const [note, setNote] = useState("");
   const [reposed, setReposed] = useState("");
+  const [already, setAlready] = useState<string | null>(null);
+  const nameField = useRef<HTMLInputElement>(null);
+  const listRef = useRef<HTMLUListElement>(null);
   const departed = config.key === "departed";
   const today = new Date();
   const lit = useLitLamps();
@@ -77,10 +81,29 @@ function NameList({
     event.preventDefault();
     const trimmed = name.trim();
     if (!trimmed) return;
+    // "John" and "john " are the same name: say so rather than add it twice.
+    const same = entries.find((entry) => entry.name.trim().toLowerCase() === trimmed.toLowerCase());
+    if (same) {
+      setAlready(`${same.name} is already on this list.`);
+      return;
+    }
+    setAlready(null);
     onAdd(trimmed.slice(0, 60), note.trim().slice(0, 80), departed ? reposed : "");
     setName("");
     setNote("");
     setReposed("");
+  }
+
+  // After a removal, focus goes to the next name's remove button (or the one before), or to the name field when the
+  // list is empty, so a keyboard user is not dropped to the top of the page.
+  function remove(id: string) {
+    const index = entries.findIndex((entry) => entry.id === id);
+    const nextId = (entries[index + 1] ?? entries[index - 1])?.id;
+    onRemove(id);
+    requestAnimationFrame(() => {
+      const next = nextId ? listRef.current?.querySelector<HTMLElement>(`[data-remove="${nextId}"]`) : null;
+      (next ?? nameField.current)?.focus();
+    });
   }
 
   return (
@@ -89,34 +112,50 @@ function NameList({
       <p className={css.hint}>{config.hint}</p>
 
       <form onSubmit={submit} className={classes(css.form, departed && css.formDeparted)}>
-        <Input value={name} onChange={(event) => setName(event.target.value)} placeholder={config.placeholder} aria-label={`Add a name: ${config.title}`} maxLength={60} />
-        <Input value={note} onChange={(event) => setNote(event.target.value)} placeholder="Note (optional), e.g. illness" aria-label="Optional note" maxLength={80} />
+        <Input
+          ref={nameField}
+          value={name}
+          onChange={(event) => {
+            setName(event.target.value);
+            setAlready(null);
+          }}
+          placeholder={config.placeholder}
+          aria-label={`Add a name: ${config.title}`}
+          aria-describedby={already ? `${config.key}-already` : undefined}
+          maxLength={60}
+        />
+        <Input value={note} onChange={(event) => setNote(event.target.value)} placeholder={departed ? "Note (optional), e.g. my grandmother" : "Note (optional), e.g. illness"} aria-label="Optional note" maxLength={80} />
         {departed ? (
-          <Input
-            type="date"
-            value={reposed}
-            max={format(today, "yyyy-MM-dd")}
-            onChange={(event) => setReposed(event.target.value)}
-            aria-label="Date of repose (optional)"
-            title="Date of repose (optional): adds the 3rd, 9th, and 40th days and anniversaries"
-          />
+          <div className={css.repose}>
+            <Label htmlFor={`${config.key}-reposed`}>Date of repose (optional)</Label>
+            <Input
+              id={`${config.key}-reposed`}
+              type="date"
+              value={reposed}
+              max={format(today, "yyyy-MM-dd")}
+              onChange={(event) => setReposed(event.target.value)}
+              aria-describedby={`${config.key}-reposed-hint`}
+            />
+            <p id={`${config.key}-reposed-hint`} className={css.reposeHint}>Adds the 3rd, 9th and 40th days and the anniversaries.</p>
+          </div>
         ) : null}
         <Button type="submit" disabled={!name.trim()}>
           Add
         </Button>
       </form>
+      <p id={`${config.key}-already`} role="status" className={css.hint}>{already}</p>
 
       {entries.length ? (
-        <ul className={css.names}>
+        <ul ref={listRef} className={css.names}>
           {entries.map((entry) => (
-            <li key={entry.id} className={css.name}>
+            <li key={entry.id} data-entry={entry.id} className={css.name}>
               <LampButton id={entry.id} name={entry.name} lit={lit.has(entry.id)} />
               <span className={css.nameText}>
                 <span className={classes("scripture-text", css.nameLabel)}>{entry.name}</span>
                 {entry.note ? <span className={css.note}>{entry.note}</span> : null}
                 {departed && entry.reposed ? <MemorialLine name={entry.name} reposed={entry.reposed} today={today} /> : null}
               </span>
-              <Button type="button" variant="ghost" size="icon" className={css.remove} aria-label={`Remove ${entry.name}`} onClick={() => onRemove(entry.id)}>
+              <Button type="button" variant="ghost" size="icon" className={css.remove} aria-label={`Remove ${entry.name}`} data-remove={entry.id} onClick={() => remove(entry.id)}>
                 <Trash />
               </Button>
             </li>
@@ -146,7 +185,7 @@ export function CommemorationList() {
       <Card className={css.card}>
         <h2 className={css.title}>Names to remember</h2>
         <p className={css.intro}>
-          {traditionWord(getTradition(settings))} Christians pray by name for the living and the departed, and bring these names to the priest to be remembered at the Liturgy. Names you add here are prayed in the daily prayers. Light a lamp beside a name when you pray for them; it burns until morning. The list stays only on this device.
+          {traditionWord(getTradition(settings))} Christians pray by name for the living and the departed. Names here are prayed in the daily prayers. Light a lamp when you pray for someone. Kept on this device only.
         </p>
         <div className={css.printAction}>
           <Button type="button" variant="outline" disabled={!hasNames} onClick={() => window.print()}>
@@ -175,6 +214,8 @@ export function CommemorationList() {
               const current = getCommemorations();
               if (current[config.key].some((entry) => entry.id === removed.id)) return;
               update({ ...current, [config.key]: insertAt(current[config.key], index, removed) });
+              // Focus the restored name's lamp, since the Undo button that had focus is gone with its toast.
+              requestAnimationFrame(() => document.querySelector<HTMLElement>(`[data-entry="${removed.id}"] button`)?.focus());
             });
           }}
         />

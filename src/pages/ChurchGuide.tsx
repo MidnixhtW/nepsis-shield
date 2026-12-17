@@ -10,6 +10,7 @@ import { GREAT_FEASTS } from "@/content/greatFeasts";
 import {
   GUIDE_FASTS,
   GUIDE_SAINTS,
+  fastWithArticle,
   guidePage,
   nextFeastDate,
   saintFeast,
@@ -19,7 +20,7 @@ import {
 import { dateOnly, fixedDate, journeyDay, type ChurchCalendar, type SeasonId, type SeasonInstance } from "@/lib/fastingSeasons";
 import { ocaLivesUrl } from "@/content/myPatrons";
 import { ocaSaintSearchUrl } from "@/lib/patronSaints";
-import { LOOK_AROUND_STATE } from "@/lib/appEvents";
+import { LOOK_AROUND_STATE, ONBOARDING_KEY } from "@/lib/appEvents";
 import { useSettings } from "@/hooks/useSettings";
 import { getStoredItem } from "@/lib/deviceStorage";
 import { BEEN_HERE_KEY } from "@/lib/recentPlaces";
@@ -106,14 +107,11 @@ function Section({ title, children }: { title: string; children: ReactNode }) {
   );
 }
 
-// The key setup writes (ONBOARDING_KEY in QuickStartDialog), written out so this page does not load setup's code.
-const ONBOARDING_DONE_KEY = "onboarding:quickstart_done";
-
 // For visitors from the web. Inside the app shell, someone who has not used the app yet (a reader from a search) still
 // gets a quiet way to install it; anyone who has used it sees nothing here.
 function KeepItInTheApp({ line }: { line: string }) {
   const inShell = useContext(InShell);
-  const [newcomer] = useState(() => inShell && !getStoredItem<boolean>(ONBOARDING_DONE_KEY) && !getStoredItem<boolean>(BEEN_HERE_KEY));
+  const [newcomer] = useState(() => inShell && !getStoredItem<boolean>(ONBOARDING_KEY) && !getStoredItem<boolean>(BEEN_HERE_KEY));
   if (inShell) {
     if (!newcomer) return null;
     return (
@@ -249,7 +247,7 @@ function FastPage({ id }: { id: SeasonId }) {
   ].filter(Boolean);
   return (
     <article>
-      <PageHead title={`The ${season.name} ${season.start.getFullYear()}`} parent={FEASTS_PARENT} className={css.head} />
+      <PageHead title={`${fastWithArticle(season.id, season.name, true)} ${season.start.getFullYear()}`} parent={FEASTS_PARENT} className={css.head} />
       <p className={classes("scripture-text", css.lead)}>
         {dates.join("; ")}. {season.length === 1 ? "One day." : `${season.length} days.`}
       </p>
@@ -275,7 +273,7 @@ function FastPage({ id }: { id: SeasonId }) {
           ))}
         </ol>
       </Section>
-      <KeepItInTheApp line={`Keep the ${season.name} day by day: each morning the app opens on that day's prayer and practice.`} />
+      <KeepItInTheApp line={`Keep ${fastWithArticle(season.id, season.name)} day by day: each morning the app opens on that day's prayer and practice.`} />
     </article>
   );
 }
@@ -295,6 +293,7 @@ function SaintPage({ slug }: { slug: string }) {
       <div className={css.leadGap} />
       <Section title="The prayer">
         <p className={classes("scripture-text drop-cap", css.prayer)}>{saint.prayer}</p>
+        <p className={css.advice}>A short prayer written for this app. Your parish has the saint&rsquo;s troparion and kontakion.</p>
       </Section>
       {feast ? (
         <Section title="Feast day">
@@ -338,7 +337,7 @@ function FeastsIndex() {
           {feasts.map(({ feast, next }) => (
             <li key={feast.slug}>
               <Link to={`/feasts/${feast.slug}`} className={css.entryLink}>{feast.name}</Link>
-              <span className={css.entryNote}>, {format(next, "MMMM d, yyyy")}</span>
+              <span className={css.entryDate}>{format(next, "MMMM d, yyyy")}</span>
             </li>
           ))}
         </ul>
@@ -347,8 +346,8 @@ function FeastsIndex() {
         <ul className={css.entries}>
           {fasts.map((season) => (
             <li key={season.id}>
-              <Link to={`/fasts/${season.id}`} className={css.entryLink}>The {season.name}</Link>
-              <span className={css.entryNote}>, {fastRange(season, now)}</span>
+              <Link to={`/fasts/${season.id}`} className={css.entryLink}>{fastWithArticle(season.id, season.name, true)}</Link>
+              <span className={css.entryDate}>{fastRange(season, now)}</span>
             </li>
           ))}
         </ul>

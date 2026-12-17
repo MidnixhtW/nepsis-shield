@@ -72,6 +72,8 @@ export function DailyReflection() {
   const { today, query: q, retry } = useDailyCalendar();
   // Keep an open journal attached to its original day when the calendar rolls over.
   const [dayKey] = useState(() => format(today, "yyyy-MM-dd"));
+  const rolledOver = dayKey !== format(today, "yyyy-MM-dd");
+  const longDate = format(new Date(`${dayKey}T12:00:00`), "MMMM d, yyyy");
 
   const [saveEnabled, setSaveEnabled] = useState(() => getStoredItem<boolean>(saveEnabledKey()) ?? false);
   const [note, setNote] = useState(() => (saveEnabled ? "" : readDraft(dayKey)));
@@ -212,10 +214,9 @@ export function DailyReflection() {
     <Card className={css.card}>
       <div className={css.top}>
         <div>
-          <h2 className={css.title}>Journal</h2>
-          <p className={classes(css.muted, css.intro)}>
-            One question for the day and a few honest sentences. Journal date: {dayKey}.
-            {dayKey !== format(today, "yyyy-MM-dd") ? " Your open note stays on this date; reopen Journal to start today’s note." : ""}
+          <p className={css.muted}>
+            One question for today, and a few lines in answer.
+            {rolledOver ? ` This note stays on ${longDate}. Reopen Journal to start today’s note.` : ""}
           </p>
         </div>
         <p className={classes(css.status, saveStatusClass)}>{saveStatus}</p>
@@ -313,9 +314,9 @@ export function DailyReflection() {
           </Accordion>
 
           <div>
-            <p className={css.label}>Journal</p>
+            <p className={css.label}>{rolledOver ? `Note for ${longDate}` : "Today’s note"}</p>
             <Textarea
-              aria-label={`Journal for ${dayKey}`}
+              aria-label={rolledOver ? `Note for ${longDate}` : "Today’s note"}
               value={note}
               onChange={(e) => setNote(e.target.value)}
               placeholder="Two or three sentences"

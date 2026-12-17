@@ -83,6 +83,36 @@ function pageStyles(pagePath) {
     .join("\n    ");
 }
 
+// Structured data for search engines: where a guide page sits (home, its index, the page). The site itself is described
+// once, on the home page, below.
+const PARENTS = {
+  feasts: { path: "/feasts", name: "Feasts and fasts" },
+  fasts: { path: "/feasts", name: "Feasts and fasts" },
+  saints: { path: "/saint-prayers", name: "Prayers to the saints" },
+};
+
+function jsonLd(data) {
+  // "<" is escaped so no text in the data can close the script element.
+  return `<script type="application/ld+json">${JSON.stringify(data).replace(/</g, "\\u003c")}</script>`;
+}
+
+function breadcrumb(meta, url) {
+  const [section, slug] = meta.path.slice(1).split("/");
+  const parent = slug ? PARENTS[section] : null;
+  if (!parent) return "";
+  const name = meta.title.replace(/ – Nepsis Shield$/, "").replace(/: [^:]*$/, "");
+  const items = [
+    { name: "Nepsis Shield", item: `${entry.SITE_ORIGIN}/` },
+    { name: parent.name, item: `${entry.SITE_ORIGIN}${parent.path}` },
+    { name, item: url },
+  ];
+  return jsonLd({
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: items.map((entryItem, index) => ({ "@type": "ListItem", position: index + 1, ...entryItem })),
+  });
+}
+
 let written = 0;
 for (const meta of entry.PUBLIC_ROUTES) {
   const url = entry.canonicalUrl(meta);
@@ -106,6 +136,8 @@ for (const meta of entry.PUBLIC_ROUTES) {
   // Shared links show the page's own description, not the site's.
   html = replaceOnce(html, /<meta property="og:description" content="[^"]*" \/>/, `<meta property="og:description" content="${escape(meta.description)}" />`, "og:description");
   html = replaceOnce(html, /<meta name="twitter:description" content="[^"]*" \/>/, `<meta name="twitter:description" content="${escape(meta.description)}" />`, "twitter:description");
+  const crumbs = breadcrumb(meta, url);
+  if (crumbs) html = html.replace("</head>", `  ${crumbs}\n  </head>`);
   if (body) {
     const styles = pageStyles(meta.path);
     if (styles) html = html.replace("</head>", `  ${styles}\n  </head>`);
@@ -119,12 +151,46 @@ for (const meta of entry.PUBLIC_ROUTES) {
   written += 1;
 }
 
-// A sitemap, so crawlers find every public page even if they never follow a footer link.
+// The home page says what the site is, for search results. The app's other screens share this file, and share its
+// canonical link to the home page, so the description fits them too.
+await writeFile(
+  path.join(dist, "index.html"),
+  shell.replace(
+    "</head>",
+    `  ${jsonLd({
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      name: "Nepsis Shield",
+      url: `${entry.SITE_ORIGIN}/`,
+      description: "A free Orthodox Christian prayer book for every day, and for those who serve.",
+      inLanguage: "en",
+    })}\n  </head>`,
+  ),
+);
+
+// Addresses that are not pages get this file, with a real 404 status (Vercel serves 404.html for any path no rewrite
+// sends elsewhere), so search engines do not record a missing page as a copy of the home page. The app still starts
+// on top of it and shows its own "Page not found".
+let notFound = shell;
+notFound = replaceOnce(notFound, /<title>[^<]*<\/title>/, "<title>Page not found: Nepsis Shield</title>", "<title>");
+notFound = notFound.replace(/\s*<link rel="canonical" href="[^"]*" \/>/, "").replace(/\s*<meta property="og:url" content="[^"]*" \/>/, "");
+notFound = notFound.replace("</head>", `  <meta name="robots" content="noindex" />\n  </head>`);
+notFound = replaceOnce(
+  notFound,
+  /<div id="root">[\s\S]*?<\/div>\s*<\/div>/,
+  `<div id="root"><div class="boot-shell"><h1>Page not found</h1><p>There is no page at this address.</p><nav aria-label="Site"><a href="/today">Go to Today</a><a href="/">Home</a></nav></div></div>`,
+  "#root boot shell",
+);
+await writeFile(path.join(dist, "404.html"), notFound);
+
+// A sitemap, so crawlers find every public page even if they never follow a footer link. Every page is rebuilt with
+// each deploy, so the build date is each page's last change.
+const builtOn = new Date().toISOString().slice(0, 10);
 const sitemapUrls = [`${entry.SITE_ORIGIN}/`, ...entry.PUBLIC_ROUTES.map((meta) => entry.canonicalUrl(meta))];
 await writeFile(
   path.join(dist, "sitemap.xml"),
   `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${sitemapUrls
-    .map((url) => `  <url><loc>${url}</loc></url>`)
+    .map((url) => `  <url><loc>${url}</loc><lastmod>${builtOn}</lastmod></url>`)
     .join("\n")}\n</urlset>\n`,
 );
 
@@ -149,4 +215,4 @@ for (const folder of ["illustrations", "icons/tiles"]) {
 await writeFile(path.join(dist, "asset-list.json"), `${JSON.stringify(assets)}\n`);
 
 await rm(serverOut, { recursive: true, force: true });
-console.log(`prerender: wrote ${written} pages, sitemap.xml, version.json and asset-list.json`);
+console.log(`prerender: wrote ${written} pages, 404.html, sitemap.xml, version.json and asset-list.json`);

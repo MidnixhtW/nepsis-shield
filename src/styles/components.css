@@ -1,4 +1,4 @@
-/* The few class names TSX still uses that are not plain Tailwind utilities. */
+/* Global class names the components share: the focus ring, flat surfaces and the few helpers TSX uses directly. */
 @layer components {
   .app-shell, .app-page { position: relative; }
   /* An icon is a painted panel: square corners and a 1px keyline, never a shadow. */

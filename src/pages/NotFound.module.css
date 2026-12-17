@@ -18,7 +18,7 @@
   word-break: break-all;
   font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   font-size: var(--text-sm);
-  line-height: 1.4rem;
+  line-height: var(--leading-body);
 }
 
 .action {

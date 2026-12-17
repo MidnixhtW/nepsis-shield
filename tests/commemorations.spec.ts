@@ -51,7 +51,7 @@ test("during a fast the rule card is compact and can be expanded", async ({ page
     );
   });
   await page.goto("/today");
-  await expect(page.getByText("Rule:")).toBeVisible();
+  await expect(page.getByRole("region", { name: "Rule of prayer" })).toContainText("Rule of the Jesus Prayer");
   await page.getByRole("button", { name: "Show rule" }).click();
   await expect(page.getByRole("button", { name: /^Change version/ })).toBeVisible();
 });

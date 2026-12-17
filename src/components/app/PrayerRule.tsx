@@ -157,7 +157,7 @@ export function PrayerRule() {
     <Card className={css.card}>
       <div className={css.header}>
         <div>
-          <h2 className={css.title}>My prayer rule</h2>
+          <h2 className={css.title}>Rule of prayer</h2>
           <p className={css.intro}>
             Begin with a rule you can keep on your worst day. Add to it only with your priest's blessing.
           </p>
@@ -168,9 +168,10 @@ export function PrayerRule() {
 
       <div className={css.body}>
         <div className={css.modeBox}>
-          <p className={css.modeLabel}>Rule mode</p>
+          <p id="rule-length-label" className={css.modeLabel}>Length</p>
           <ToggleGroup
             type="single"
+            aria-labelledby="rule-length-label"
             value={prefs.mode}
             onValueChange={(value) => value && setPrefs((p) => ({ ...p, mode: value as RuleMode }))}
             className={css.modes}
@@ -219,14 +220,14 @@ export function PrayerRule() {
               if (Object.values(before).some(Boolean)) toastUndo("Today's ticks were cleared.", () => setProgress(before));
             }}
           >
-            Reset today
+            Clear today's ticks
           </Button>
         </div>
 
         <Accordion type="multiple" className={css.accordion}>
           <AccordionItem value="customize" className={css.accordionItem}>
             <AccordionTrigger className={css.customizeTrigger}>
-              Customize
+              Change the steps
             </AccordionTrigger>
             <AccordionContent className={css.panelBody}>
               <div className={css.panel}>

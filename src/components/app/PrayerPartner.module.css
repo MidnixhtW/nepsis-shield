@@ -8,13 +8,13 @@
 
 .partnerName {
   font-size: var(--text-sm);
-  line-height: 1.4rem;
+  line-height: var(--leading-body);
   font-weight: 600;
 }
 
 .muted {
   font-size: var(--text-sm);
-  line-height: 1.4rem;
+  line-height: var(--leading-body);
   color: hsl(var(--ink-soft));
 }
 
@@ -29,7 +29,7 @@
   align-items: center;
   gap: var(--space-2);
   font-size: var(--text-sm);
-  line-height: 1.4rem;
+  line-height: var(--leading-body);
   font-weight: 600;
   color: hsl(var(--gilt));
 }
@@ -61,7 +61,7 @@
   font-weight: var(--heading-weight);
   letter-spacing: var(--heading-tracking);
   font-size: var(--text-base);
-  line-height: 1.65rem;
+  line-height: var(--leading-body);
 }
 
 .openTitle {
@@ -71,7 +71,7 @@
 .openHint {
   display: block;
   font-size: var(--text-sm);
-  line-height: 1.4rem;
+  line-height: var(--leading-body);
   color: hsl(var(--ink-soft));
 }
 

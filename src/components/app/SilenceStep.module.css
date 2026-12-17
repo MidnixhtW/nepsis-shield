@@ -13,12 +13,12 @@
 
 .verse {
   font-size: var(--text-lg);
-  line-height: 1.75rem;
+  line-height: var(--leading-snug);
 }
 
 .count {
   font-size: var(--text-sm);
-  line-height: 1.4rem;
+  line-height: var(--leading-body);
   font-variant-numeric: tabular-nums;
   color: hsl(var(--ink-soft));
 }

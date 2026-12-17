@@ -27,7 +27,7 @@
 
 .description {
   font-size: var(--text-sm);
-  line-height: 1.4rem;
+  line-height: var(--leading-body);
 }
 
 .description p {

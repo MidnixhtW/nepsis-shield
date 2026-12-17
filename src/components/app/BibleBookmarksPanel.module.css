@@ -4,15 +4,15 @@
 
 .title {
   font-size: var(--text-base);
-  line-height: 1.65rem;
+  line-height: var(--leading-body);
   font-weight: 600;
-  letter-spacing: -0.025em;
+  letter-spacing: var(--heading-tracking);
 }
 
 .note {
   margin-top: var(--space-1);
   font-size: var(--text-sm);
-  line-height: 1.4rem;
+  line-height: var(--leading-body);
   color: hsl(var(--ink-soft));
 }
 
@@ -36,7 +36,7 @@
 
 .fieldLabel {
   font-size: var(--text-sm);
-  line-height: 1.4rem;
+  line-height: var(--leading-body);
   font-weight: 500;
   color: hsl(var(--ink));
 }
@@ -56,7 +56,7 @@
   border: 1px solid hsl(var(--rule) / 0.6);
   border-radius: var(--radius);
   font-size: var(--text-xs);
-  line-height: 1.15rem;
+  line-height: var(--leading-snug);
   font-weight: 600;
 }
 
@@ -90,14 +90,14 @@
 
 .rowRef {
   font-size: var(--text-sm);
-  line-height: 1.4rem;
+  line-height: var(--leading-body);
   font-weight: 600;
 }
 
 .rowMeta {
   margin-top: var(--space-1);
   font-size: var(--text-sm);
-  line-height: 1.4rem;
+  line-height: var(--leading-body);
   color: hsl(var(--ink-soft));
 }
 
@@ -119,6 +119,6 @@
 .empty {
   margin-top: var(--space-5);
   font-size: var(--text-sm);
-  line-height: 1.4rem;
+  line-height: var(--leading-body);
   color: hsl(var(--ink-soft));
 }

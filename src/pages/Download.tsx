@@ -5,8 +5,10 @@ import { InShell } from "@/components/app/PageContainer";
 import { PageHead } from "@/components/app/PageHead";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { clearInstallPrompt, isStandalone, subscribeToInstallPrompt, type BeforeInstallPromptEvent } from "@/components/app/PwaInstallCard";
-import { LOOK_AROUND_STATE } from "@/lib/appEvents";
-import { APK_DOWNLOAD_IS_DIRECT, APK_DOWNLOAD_URL } from "@/lib/apkDownload";
+import { LOOK_AROUND_STATE, ONBOARDING_KEY } from "@/lib/appEvents";
+import { APK_CHANNEL, APK_DOWNLOAD_IS_DIRECT, APK_DOWNLOAD_URL } from "@/lib/apkDownload";
+import { getStoredItem } from "@/lib/deviceStorage";
+import { BEEN_HERE_KEY } from "@/lib/recentPlaces";
 import { INSTALL_PAGE_URL } from "@/lib/publicSite";
 import { useCopied } from "@/hooks/useCopied";
 import { toast } from "sonner";
@@ -39,6 +41,10 @@ export default function Download() {
   const [copied, markCopied] = useCopied();
   // The page draws its own main landmark (RouteShell is told so with pageHasMain); in the shell it skips the page frame.
   const inShell = useContext(InShell);
+  // Someone arriving from a search or a shared link has no app to go back to and no Me page yet.
+  const [newcomer] = useState(() => !getStoredItem<boolean>(ONBOARDING_KEY) && !getStoredItem<boolean>(BEEN_HERE_KEY));
+  // The Android file and its note only matter where it can be installed.
+  const offerApk = APK_DOWNLOAD_IS_DIRECT && device !== "iphone";
 
   useEffect(() => {
     setDevice(detectDevice());
@@ -87,13 +93,8 @@ export default function Download() {
       <main id="main-content" className={inShell ? css.body : css.main}>
         <section>
           <PageHead
-            title="Keep Nepsis Shield on your phone"
-            parent={{ to: "/me", label: "Me" }}
-            actions={
-              <Button asChild variant="outline" size="sm">
-                <Link to="/today" state={LOOK_AROUND_STATE}>Back to app</Link>
-              </Button>
-            }
+            title={device === "desktop" ? "Keep Nepsis Shield on your phone or computer" : "Keep Nepsis Shield on your phone"}
+            parent={newcomer ? undefined : { to: "/me", label: "Me" }}
             className={css.head}
           />
           <p className={css.lead}>
@@ -113,11 +114,18 @@ export default function Download() {
                 {actionLabel}
               </Button>
             )}
-            {APK_DOWNLOAD_IS_DIRECT && device !== "iphone" ? (
+            {offerApk ? (
               <a href={APK_DOWNLOAD_URL} className={css.quietLink}>
-                Or download the Android app
+                {APK_CHANNEL === "release"
+                  ? "Or download the Android app"
+                  : "Or download the Android test version (a later version may need a fresh install)"}
               </a>
             ) : null}
+            {installed ? null : (
+              <Button asChild variant="outline" size="sm">
+                <Link to="/today" state={LOOK_AROUND_STATE}>{newcomer ? "Open the app" : "Back to app"}</Link>
+              </Button>
+            )}
           </div>
         </section>
 
@@ -139,7 +147,7 @@ export default function Download() {
           </div>
         </section>
 
-        {APK_DOWNLOAD_IS_DIRECT ? (
+        {offerApk ? (
           <p className={css.apkNote}>
             The Android app comes straight from the project, outside the Play Store, so Android asks once to allow installs from your
             browser. You can turn that back off afterward.

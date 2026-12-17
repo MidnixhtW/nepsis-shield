@@ -20,7 +20,7 @@
   border: 1px solid;
   padding: var(--space-3) var(--space-4);
   font-size: var(--text-sm);
-  line-height: 1.4rem;
+  line-height: var(--leading-body);
   font-weight: 500;
 }
 

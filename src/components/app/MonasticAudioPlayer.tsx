@@ -221,7 +221,7 @@ export function MonasticAudioPlayer() {
 
                 {showMixer ? (
                   <div className={css.panel}>
-                    <p className={css.panelNote}>A quiet sound under the prayer, made on your phone.</p>
+                    <p className={css.panelNote}>A soft sound under the prayer, made on this device.</p>
                     <div className={css.ambients}>
                       {ambientTracks.map((option) => {
                         const active = ambientTrack?.id === option.id;

@@ -74,10 +74,12 @@ export function TodayOverview({ onNavigate, onOpenRoute }: {
   const [groundOpen, setGroundOpen] = useState(() => typeof window !== "undefined" && window.location.hash === "#ground");
 
   // With no signal and nothing saved for today, the bundled name-day list still knows some of the day's saints.
-  // The list is Orthodox (St. Seraphim, St. Xenia and others are not on Eastern Catholic calendars), so it is left out
-  // for Melkite and Byzantine Catholic users.
+  // Melkite and Byzantine Catholic users get only the saints before 1054, whom their calendars share (St. Seraphim,
+  // St. Xenia and later saints are not on them).
   const church = churchDate(today, settings.calendarMode);
-  const bundledSaints = isEasternCatholic(tradition) ? [] : nameDaySaints
+  const easternCatholic = isEasternCatholic(tradition);
+  const bundledSaints = nameDaySaints
+    .filter((saint) => !(easternCatholic && saint.orthodoxOnly))
     .filter((saint) => saint.month === church.getMonth() + 1 && saint.day === church.getDate())
     .map((saint) => saint.name);
 
@@ -121,6 +123,22 @@ export function TodayOverview({ onNavigate, onOpenRoute }: {
           {!isRuleSetUp() || askTradition
             ? null
             : !isEasternCatholic(tradition) && !getStoredItem<boolean>(INQUIRER_DISMISSED_KEY) ? <InquirerOffer /> : <ReminderOffer />}
+          {/* The rule comes right after the first block, so what setup made is near the top. */}
+          <section aria-labelledby="your-rule" className={css.rule}>
+            <h2 id="your-rule" className={css.bandTitle}>Rule of prayer</h2>
+            <div className={css.ruleGrid}>
+              <div className={css.ruleColumn}>
+                <TodayLamps />
+                {/* Only a rule the person built in setup. Until then the SetupRuleCard above stands in, so Today never names a
+                    plan they haven't chosen. */}
+                {isRuleSetUp() && getStoredRuleOfVigilance() ? <RuleOfVigilanceCard onNavigate={onNavigate} compact /> : null}
+                <LearnReviewCard />
+              </div>
+              <div className={css.ruleColumn}>
+                <BackupReminderCard />
+              </div>
+            </div>
+          </section>
         </div>
 
         <section aria-labelledby="church-today" className={css.rest}>
@@ -252,22 +270,6 @@ export function TodayOverview({ onNavigate, onOpenRoute }: {
           </TodayFold>
         </section>
       </div>
-
-      <section aria-labelledby="your-rule" className={css.rule}>
-        <h2 id="your-rule" className={css.bandTitle}>Rule of prayer</h2>
-        <div className={css.ruleGrid}>
-          <div className={css.ruleColumn}>
-            <TodayLamps />
-            {/* Only a rule the person built in setup. Until then the SetupRuleCard above stands in, so Today never names a
-                plan they haven't chosen. */}
-            {isRuleSetUp() && getStoredRuleOfVigilance() ? <RuleOfVigilanceCard onNavigate={onNavigate} compact /> : null}
-            <LearnReviewCard />
-          </div>
-          <div className={css.ruleColumn}>
-            <BackupReminderCard />
-          </div>
-        </div>
-      </section>
     </div>
   );
 }

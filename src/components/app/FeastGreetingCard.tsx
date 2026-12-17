@@ -24,7 +24,7 @@ export function FeastGreetingCard({ today, calendar }: { today: Date; calendar: 
       await navigator.clipboard.writeText(text);
       markCopied();
     } catch (error) {
-      if ((error as Error)?.name !== "AbortError") toast.error("Couldn't open sharing on this phone.");
+      if ((error as Error)?.name !== "AbortError") toast.error("Couldn't open sharing on this device.");
     }
   }
 

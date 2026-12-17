@@ -4,7 +4,7 @@
   flex-shrink: 0;
   place-items: center;
   border-radius: 9999px;
-  transition: transform 150ms var(--ease);
+  transition: transform var(--fast) var(--ease);
 }
 
 .ring:active {
@@ -51,7 +51,7 @@
 }
 
 .progress {
-  transition: stroke-dashoffset 150ms var(--ease);
+  transition: stroke-dashoffset var(--fast) var(--ease);
 }
 
 .progressLarge {

@@ -38,7 +38,7 @@
   font-family: var(--font-heading);
   letter-spacing: var(--heading-tracking);
   font-size: var(--text-base);
-  line-height: 1.65rem;
+  line-height: var(--leading-body);
   font-weight: 600;
 }
 
@@ -62,7 +62,7 @@
   row-gap: var(--space-2);
   padding: var(--space-6) var(--space-5);
   font-size: var(--text-sm);
-  line-height: 1.4rem;
+  line-height: var(--leading-body);
   color: hsl(var(--ink-soft));
 }
 
@@ -104,7 +104,7 @@
 .keepLine {
   max-width: 32rem;
   font-size: var(--text-base);
-  line-height: 1.65rem;
+  line-height: var(--leading-body);
 }
 
 .keepActions {
@@ -118,7 +118,7 @@
   height: 3rem;
   padding-inline: var(--space-6);
   font-size: var(--text-base);
-  line-height: 1.65rem;
+  line-height: var(--leading-body);
   font-weight: 600;
 }
 
@@ -130,7 +130,7 @@
 .keepNote {
   margin-top: var(--space-3);
   font-size: var(--text-sm);
-  line-height: 1.4rem;
+  line-height: var(--leading-body);
   color: hsl(var(--ink-soft));
 }
 
@@ -138,7 +138,7 @@
 .keepQuiet {
   padding-block: var(--space-5);
   font-size: var(--text-sm);
-  line-height: 1.4rem;
+  line-height: var(--leading-body);
   color: hsl(var(--ink-soft));
 }
 
@@ -167,14 +167,14 @@
 .lead {
   margin-top: var(--space-3);
   font-size: var(--text-base);
-  line-height: 1.65rem;
+  line-height: var(--leading-body);
   color: hsl(var(--ink) / 0.85);
 }
 
 .greeting {
   margin-top: var(--space-4);
   font-size: var(--text-base);
-  line-height: 1.65rem;
+  line-height: var(--leading-body);
 }
 
 .greetingWords {
@@ -221,7 +221,7 @@
 
 .dayDate {
   font-size: var(--text-sm);
-  line-height: 1.4rem;
+  line-height: var(--leading-body);
   color: hsl(var(--ink-soft));
 }
 
@@ -265,7 +265,14 @@
 }
 
 .entryNote {
+  composes: figures from global;
   color: hsl(var(--ink-soft));
+}
+
+/* The date sits on its own line under the name. */
+.entryDate {
+  composes: entryNote;
+  display: block;
 }
 
 @media (min-width: 40rem) {

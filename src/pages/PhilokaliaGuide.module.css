@@ -20,7 +20,7 @@
 .sectionTitle {
   margin-bottom: var(--space-4);
   font-size: var(--text-base);
-  line-height: 1.65rem;
+  line-height: var(--leading-body);
   font-weight: 600;
 }
 
@@ -41,7 +41,7 @@
 
 .quiet {
   font-size: var(--text-sm);
-  line-height: 1.4rem;
+  line-height: var(--leading-body);
   color: hsl(var(--ink-soft));
 }
 
@@ -64,7 +64,7 @@
 .quoteLine {
   font-family: var(--font-heading);
   font-size: var(--text-base);
-  line-height: 1.65rem;
+  line-height: var(--leading-body);
   font-style: italic;
 }
 
@@ -78,7 +78,7 @@
 
 .patronPrayer {
   font-size: var(--text-base);
-  line-height: 1.65rem;
+  line-height: var(--leading-body);
 }
 
 .patronLink {
@@ -87,7 +87,7 @@
   align-items: center;
   gap: var(--space-2);
   font-size: var(--text-xs);
-  line-height: 1.15rem;
+  line-height: var(--leading-snug);
   font-weight: 600;
   color: hsl(var(--ink));
   text-decoration: underline;
@@ -108,7 +108,7 @@
 
 .patronName {
   font-size: var(--text-base);
-  line-height: 1.65rem;
+  line-height: var(--leading-body);
   font-weight: 600;
 }
 
@@ -127,14 +127,14 @@
 .patronItemName {
   display: block;
   font-size: var(--text-sm);
-  line-height: 1.4rem;
+  line-height: var(--leading-body);
   font-weight: 600;
 }
 
 .patronItemFeast {
   display: block;
   font-size: var(--text-xs);
-  line-height: 1.15rem;
+  line-height: var(--leading-snug);
   font-weight: 400;
   color: hsl(var(--ink-soft));
 }
@@ -182,7 +182,7 @@
 
 .speaker {
   font-size: var(--text-xs);
-  line-height: 1.15rem;
+  line-height: var(--leading-snug);
   font-weight: 600;
   color: hsl(var(--ink-soft));
 }
@@ -235,7 +235,7 @@
   justify-content: space-between;
   gap: var(--space-3);
   font-size: var(--text-sm);
-  line-height: 1.4rem;
+  line-height: var(--leading-body);
   color: hsl(var(--ink-soft));
 }
 
@@ -285,7 +285,7 @@
 .linkTitle {
   display: block;
   font-size: var(--text-sm);
-  line-height: 1.4rem;
+  line-height: var(--leading-body);
   font-weight: 600;
 }
 
@@ -306,7 +306,7 @@
 
 .suggestion {
   font-size: var(--text-sm);
-  line-height: 1.4rem;
+  line-height: var(--leading-body);
 }
 
 .ruleGrid {

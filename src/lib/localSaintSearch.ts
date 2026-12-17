@@ -1,5 +1,6 @@
 import { getStoredItem, setStoredItem } from "@/lib/deviceStorage";
 import type { CalendarMode } from "@/lib/settings";
+import { slugify } from "@/lib/churchGuide";
 import { findPatronNeeds, patronNeeds, scorePatronNeed, tokenizeSaintQuery, type PatronNeed } from "@/lib/patronSaints";
 
 const DAILY_SAINT_INDEX_KEY = "saints:daily-index:v1";
@@ -24,6 +25,10 @@ export type LocalSaintNameResult = {
   calendarMode?: CalendarMode;
   sourceUrl?: string;
   updatedAt?: number;
+  /** Patron saints have a page in the app, at /saints/<slug>. */
+  slug?: string;
+  /** Other words the saint is found by (the patron list's search names). */
+  search?: string;
 };
 
 export type LocalSaintSearchResults = {
@@ -98,21 +103,21 @@ function storedDailySaintResults(): LocalSaintNameResult[] {
   );
 }
 
+// One result per saint page, under the saint's full name ("Saint Nicholas of Japan", not "Nicholas Japan").
 function patronSaintNameResults(): LocalSaintNameResult[] {
-  return patronNeeds.flatMap((item) =>
-    item.search
-      .split(/\s+(?:and|&)\s+|,\s*/i)
-      .map((name) => name.trim())
-      .filter(Boolean)
-      .map((name) => ({ name, source: "patron" as const })),
-  );
+  const bySlug = new Map<string, LocalSaintNameResult>();
+  for (const item of patronNeeds) {
+    const slug = slugify(item.saints);
+    if (!bySlug.has(slug)) bySlug.set(slug, { name: item.saints, source: "patron", slug, search: item.search });
+  }
+  return [...bySlug.values()];
 }
 
 function scoreSaintName(result: LocalSaintNameResult, query: string) {
   const tokens = tokenizeSaintQuery(query);
   if (!tokens.length) return 0;
 
-  const haystack = [result.name, result.dateKey, result.calendarMode].filter(Boolean).join(" ").toLowerCase();
+  const haystack = [result.name, result.search, result.dateKey, result.calendarMode].filter(Boolean).join(" ").toLowerCase();
   const normalizedQuery = normalizeName(query);
   const normalizedName = normalizeName(result.name);
   let score = normalizedName === normalizedQuery ? 20 : normalizedName.includes(normalizedQuery) ? 8 : 0;

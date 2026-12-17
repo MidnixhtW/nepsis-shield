@@ -1,22 +1,17 @@
 import { useEffect, useRef } from "react";
 import { useLocation } from "react-router";
-import { SITE_NAME, canonicalUrl, routeMeta } from "@/lib/routeMeta";
+import { APP_SECTIONS, SITE_NAME, canonicalUrl, routeMeta } from "@/lib/routeMeta";
 
 function setMeta(selector: string, attribute: "content" | "href", value: string) {
   document.head.querySelector(selector)?.setAttribute(attribute, value);
 }
 
-// App pages that share the home page's metadata for crawlers still get their own tab title, so a screen reader, the
-// tab strip and history can tell them apart. A view inside a hub (/pray?tab=counter) takes its heading's words.
-const SECTION_TITLES: Record<string, string> = {
-  "/today": "Today",
-  "/pray": "Pray",
-  "/read": "Read",
-  "/learn": "Learn",
-  "/me": "Me",
-  "/settings": "Settings",
-  "/philokalia": "Philokalia guide",
-};
+// App pages that share the home page's canonical link still get their own tab title and description, so a screen
+// reader, the tab strip, history and a shared link can tell them apart. A view inside a hub (/pray?tab=counter) takes
+// its heading's words for its title.
+const SECTION_TITLES: Record<string, string> = Object.fromEntries(
+  Object.entries(APP_SECTIONS).map(([path, section]) => [path, section.name]),
+);
 
 function withSite(name: string) {
   return `${name} – ${SITE_NAME}`;
@@ -65,10 +60,17 @@ export function RouteMetaSync() {
     const url = canonicalUrl(meta);
     const path = pathname.length > 1 ? pathname.replace(/\/+$/, "") : pathname;
     const section = SECTION_TITLES[path];
-    document.title = section ? withSite(section) : meta.title;
+    const title = section ? withSite(section) : meta.title;
+    const description = APP_SECTIONS[path]?.description ?? meta.description;
+    document.title = title;
     setMeta('link[rel="canonical"]', "href", url);
     setMeta('meta[property="og:url"]', "content", url);
-    setMeta('meta[name="description"]', "content", meta.description);
+    setMeta('meta[name="description"]', "content", description);
+    // Shared links show the page's own words, not the site's.
+    setMeta('meta[property="og:title"]', "content", title);
+    setMeta('meta[name="twitter:title"]', "content", title);
+    setMeta('meta[property="og:description"]', "content", description);
+    setMeta('meta[name="twitter:description"]', "content", description);
   }, [pathname]);
 
   useEffect(() => {

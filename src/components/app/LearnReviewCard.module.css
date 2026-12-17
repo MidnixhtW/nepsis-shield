@@ -16,7 +16,7 @@
 
 .title {
   font-size: var(--text-sm);
-  line-height: 1.4rem;
+  line-height: var(--leading-body);
   font-weight: 600;
 }
 
@@ -25,6 +25,6 @@
   text-overflow: ellipsis;
   white-space: nowrap;
   font-size: var(--text-xs);
-  line-height: 1.15rem;
+  line-height: var(--leading-snug);
   color: hsl(var(--ink-soft));
 }

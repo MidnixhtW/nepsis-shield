@@ -39,7 +39,7 @@
 }
 
 .wide {
-  max-width: 72rem;
+  max-width: var(--page-width);
 }
 
 .policies {

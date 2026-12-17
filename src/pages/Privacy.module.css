@@ -27,7 +27,7 @@
 
 .cardTitle {
   font-size: var(--text-base);
-  line-height: 1.65rem;
+  line-height: var(--leading-body);
   font-weight: 600;
 }
 
@@ -42,7 +42,7 @@
   margin-top: var(--space-4);
   border-block: 1px solid hsl(var(--rule) / 0.6);
   font-size: var(--text-sm);
-  line-height: 1.4rem;
+  line-height: var(--leading-body);
 }
 
 .sources > * + * {
@@ -100,14 +100,14 @@
 
 .warningTitle {
   font-size: var(--text-sm);
-  line-height: 1.4rem;
+  line-height: var(--leading-body);
   font-weight: 600;
 }
 
 .warningText {
   margin-top: var(--space-1);
   font-size: var(--text-xs);
-  line-height: 1.15rem;
+  line-height: var(--leading-snug);
   color: hsl(var(--ink-soft));
 }
 
@@ -130,7 +130,7 @@
 .backupTitle {
   font-family: var(--font-ui);
   font-size: var(--text-sm);
-  line-height: 1.4rem;
+  line-height: var(--leading-body);
   font-weight: 600;
   letter-spacing: normal;
 }
@@ -138,7 +138,7 @@
 .hint {
   margin-top: var(--space-1);
   font-size: var(--text-sm);
-  line-height: 1.4rem;
+  line-height: var(--leading-body);
   color: hsl(var(--ink-soft));
 }
 
@@ -185,14 +185,14 @@
 
 .undoNote {
   font-size: var(--text-xs);
-  line-height: 1.15rem;
+  line-height: var(--leading-snug);
   color: hsl(var(--ink-soft));
 }
 
 .footnote {
   margin-top: var(--space-5);
   font-size: var(--text-sm);
-  line-height: 1.4rem;
+  line-height: var(--leading-body);
   color: hsl(var(--ink-soft));
 }
 

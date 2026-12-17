@@ -17,9 +17,9 @@
 /* Heads the whole screen section. */
 .title {
   font-size: var(--text-lg);
-  line-height: 1.75rem;
+  line-height: var(--leading-snug);
   font-weight: 600;
-  letter-spacing: -0.025em;
+  letter-spacing: var(--heading-tracking);
 }
 
 .separator {
@@ -47,7 +47,7 @@
 
 .date {
   font-size: var(--text-sm);
-  line-height: 1.4rem;
+  line-height: var(--leading-body);
   font-weight: 600;
 }
 
@@ -64,7 +64,7 @@
 
 .sourceLabel {
   font-size: var(--text-sm);
-  line-height: 1.4rem;
+  line-height: var(--leading-body);
   font-weight: 500;
   color: hsl(var(--ink));
 }
@@ -115,6 +115,6 @@
 .credit {
   overflow-wrap: break-word;
   font-size: var(--text-sm);
-  line-height: 1.4rem;
+  line-height: var(--leading-body);
   color: hsl(var(--ink-soft));
 }

@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Link } from "react-router";
 import { Check } from "@/components/icons";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { Button } from "@/components/ui/button";
@@ -7,6 +8,13 @@ import { BACKGROUNDS, GLOSSARY, JOURNEY_STAGES } from "@/content/becomingOrthodo
 import { getStoredItem, setStoredItem } from "@/lib/deviceStorage";
 import { classes } from "@/lib/classes";
 import css from "./BecomingOrthodox.module.css";
+
+// Steps that point to another page in the app ("Learn > Find a parish") get a link under the list, since a step is
+// itself a checkbox and cannot hold a link.
+const STEP_LINKS: Array<{ mention: string; label: string; to: string }> = [
+  { mention: "Learn > Find a parish", label: "Find a parish", to: "/learn?tab=parish" },
+  { mention: "Learn > Divine Liturgy", label: "Divine Liturgy", to: "/learn?tab=liturgy" },
+];
 import { useCopied } from "@/hooks/useCopied";
 import { toast } from "sonner";
 
@@ -52,7 +60,7 @@ export function BecomingOrthodox() {
         markCopied();
       }
     } catch (error) {
-      if ((error as Error)?.name !== "AbortError") toast.error("Couldn't open sharing on this phone.");
+      if ((error as Error)?.name !== "AbortError") toast.error("Couldn't open sharing on this device.");
     }
   }
 
@@ -120,6 +128,18 @@ export function BecomingOrthodox() {
             );
           })}
         </ul>
+        {(() => {
+          const links = STEP_LINKS.filter((link) => stage.steps.some((step) => step.includes(link.mention)));
+          return links.length ? (
+            <p className={css.stepLinks}>
+              {links.map((link) => (
+                <Link key={link.to} to={link.to} className={css.stepLink}>
+                  Open {link.label}
+                </Link>
+              ))}
+            </p>
+          ) : null;
+        })()}
 
         <div className={css.actions}>
           {index < JOURNEY_STAGES.length - 1 ? (

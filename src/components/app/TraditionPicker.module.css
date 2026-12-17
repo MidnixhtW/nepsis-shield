@@ -27,7 +27,7 @@
   font-weight: var(--heading-weight);
   letter-spacing: var(--heading-tracking);
   font-size: var(--text-base);
-  line-height: 1.65rem;
+  line-height: var(--leading-body);
 }
 
 .titleSelected {
@@ -37,19 +37,31 @@
 .description {
   display: block;
   font-size: var(--text-sm);
-  line-height: 1.4rem;
+  line-height: var(--leading-body);
   color: hsl(var(--ink-soft));
 }
 
-.check {
-  font-size: var(--text-lg);
+.mark {
+  display: grid;
+  width: 1.75rem;
+  height: 1.75rem;
   flex-shrink: 0;
-  color: hsl(var(--gilt));
-  opacity: 0;
+  place-items: center;
+  border: var(--hairline);
+  border-radius: 9999px;
+  background-color: hsl(var(--page));
+  color: transparent;
+  transition: background-color var(--fast) var(--ease), border-color var(--fast) var(--ease), color var(--fast) var(--ease);
 }
 
-.checkSelected {
-  opacity: 1;
+.markSelected {
+  border-color: hsl(var(--ink));
+  background-color: hsl(var(--ink));
+  color: hsl(var(--page));
+}
+
+.check {
+  font-size: 1rem;
 }
 
 .prompt {
@@ -64,7 +76,7 @@
 .promptLead {
   margin-top: var(--space-1);
   font-size: var(--text-sm);
-  line-height: 1.4rem;
+  line-height: var(--leading-body);
   color: hsl(var(--ink-soft));
 }
 

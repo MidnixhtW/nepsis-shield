@@ -3,7 +3,7 @@ import { ChunkBoundary } from "@/components/app/ChunkBoundary";
 import { OfflineDaysKeeper } from "@/components/app/OfflineDaysKeeper";
 import { Toaster } from "@/components/ui/sonner";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { BrowserRouter, Routes, Route } from "react-router";
+import { BrowserRouter, Navigate, Routes, Route } from "react-router";
 import { Analytics, type BeforeSendEvent } from "@vercel/analytics/react";
 import NotFound from "./pages/NotFound";
 import { ThemeProvider } from "@/components/app/ThemeProvider";
@@ -22,26 +22,10 @@ import { RouteShell } from "@/components/app/RouteShell";
 
 // Pages other than Today load on demand, keeping the first download small.
 // The landing page and the app are separate chunks, so a first visit downloads only what it shows.
-const loadIndex = () => import("./pages/Index");
-const Index = lazy(loadIndex);
+// The tabs are not fetched ahead here: the service worker already stores every file in asset-list.json for offline
+// use, and running the tabs' code on a page that does not show them only slows that page's first paint.
+const Index = lazy(() => import("./pages/Index"));
 const Home = lazy(() => import("./pages/Home"));
-// Warm the app chunk once the page is idle, so the service worker has it and Today opens offline even if this visit
-// only saw the landing page.
-if (typeof window !== "undefined") {
-  // Today first, then the prayer, reading, learning and Me tabs, so a first visit leaves the whole app ready offline.
-  const warm = () => {
-    loadIndex()
-      .then(() => Promise.all([
-        import("@/components/app/PrayerHub"),
-        import("@/components/app/ReadHub"),
-        import("@/components/app/LearnHub"),
-        import("@/components/app/MeHub"),
-      ]))
-      .catch(() => {});
-  };
-  if ("requestIdleCallback" in window) window.requestIdleCallback(warm, { timeout: 4000 });
-  else setTimeout(warm, 2500);
-}
 const Privacy = lazy(() => import("./pages/Privacy"));
 const About = lazy(() => import("./pages/About"));
 const Legal = lazy(() => import("./pages/Legal"));
@@ -114,6 +98,8 @@ const App = () => (
             <Route path="/feasts" element={<RouteShell section="learn"><ChurchGuide /></RouteShell>} />
             <Route path="/feasts/:slug" element={<RouteShell section="learn"><ChurchGuide /></RouteShell>} />
             <Route path="/fasts/:slug" element={<RouteShell section="learn"><ChurchGuide /></RouteShell>} />
+            {/* The fasts are listed with the feasts. */}
+            <Route path="/fasts" element={<Navigate to="/feasts" replace />} />
             <Route path="/saint-prayers" element={<RouteShell section="learn"><ChurchGuide /></RouteShell>} />
             <Route path="/philokalia" element={<PhilokaliaRoute />} />
             <Route path="/:section" element={<Index />} />

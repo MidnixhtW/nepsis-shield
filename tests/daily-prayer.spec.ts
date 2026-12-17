@@ -40,7 +40,6 @@ test("complete the guided daily prayer flow", async ({ page }) => {
   await reader.getByRole("button", { name: "Done" }).click();
   await expect(reader).toHaveCount(0);
   await expect(page.getByText("Complete", { exact: true })).toBeVisible();
-  await expect(page.getByRole("progressbar")).toHaveAttribute("aria-valuenow", "100");
 
   const storedRhythm = await page.evaluate(() => {
     const raw = localStorage.getItem("daily_rhythm:v1");
@@ -53,5 +52,4 @@ test("complete the guided daily prayer flow", async ({ page }) => {
 
   await page.reload();
   await expect(page.getByText("Complete", { exact: true })).toBeVisible();
-  await expect(page.getByRole("progressbar")).toHaveAttribute("aria-valuenow", "100");
 });

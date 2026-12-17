@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
+import { Link } from "react-router";
 import { ChevronDown } from "@/components/icons";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -81,9 +82,8 @@ export function RuleOfVigilanceCard({
     return (
       <Card className={css.compact}>
         <p className={css.compactText}>
-          <span className={css.muted}>Rule: </span>
           <span className={css.strong}>{rule.title}</span>
-          <span className={css.muted}>, {rule.variantLabel}</span>
+          {rule.variantLabel ? <span className={css.muted}> ({rule.variantLabel})</span> : null}
         </p>
         {/* Pray now above already begins the prayers, so this line only opens the rule. */}
         <Button type="button" variant="outline" size="sm" aria-expanded={false} onClick={() => setExpanded(true)}>
@@ -121,6 +121,10 @@ export function RuleOfVigilanceCard({
               {rule.primaryAction}
             </div>
           )}
+          {/* The rule lives in one place, under Me. */}
+          <p className={css.changeLine}>
+            <Link to="/me?tab=rule" className={css.changeLink}>Change your rule</Link>
+          </p>
         </div>
 
         <dl className={css.rows}>

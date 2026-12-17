@@ -27,5 +27,7 @@
   --ease: cubic-bezier(0.2, 0, 0, 1);
   --fast: 120ms;
   --medium: 200ms;
+  --slow: 300ms; /* sheets that travel the height of the screen */
   --hairline: 1px solid hsl(var(--rule));
+  --scrim: rgb(0 0 0 / 0.7); /* behind dialogs and sheets, the same in every theme */
 }

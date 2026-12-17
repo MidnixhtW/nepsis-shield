@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { format } from "date-fns";
-import { ExternalLink } from "@/components/icons";
+import { ChevronDown, ChevronRight, ExternalLink } from "@/components/icons";
 import { useDailyCalendar } from "@/hooks/useDailyCalendar";
 import { DailyContentStatus } from "@/components/app/DailyContentStatus";
 import { Button } from "@/components/ui/button";
@@ -77,7 +77,7 @@ export default function Saints() {
         parent={{ to: "/learn", label: "Learn" }}
         actions={
           <Button asChild variant="outline" size="sm">
-            <a href="https://www.oca.org/saints/lives" target="_blank" rel="noopener noreferrer"><span className="sr-only"> (opens in a new tab) </span>OCA Lives <ExternalLink className={css.iconAfter} /></a>
+            <a href="https://www.oca.org/saints/lives" target="_blank" rel="noopener noreferrer">Lives on oca.org <ExternalLink className={css.iconAfter} /><span className="sr-only"> (opens in a new tab)</span></a>
           </Button>
         }
       />
@@ -102,8 +102,8 @@ export default function Saints() {
                 />
                 {saintSearch ? (
                   <Button asChild>
-                    <a href={ocaSaintSearchUrl(ocaSearchQuery)} target="_blank" rel="noopener noreferrer"><span className="sr-only"> (opens in a new tab) </span>
-                      Search OCA lives <ExternalLink className={css.iconAfter} />
+                    <a href={ocaSaintSearchUrl(ocaSearchQuery)} target="_blank" rel="noopener noreferrer">
+                      Lives on oca.org <ExternalLink className={css.iconAfter} /><span className="sr-only"> (opens in a new tab)</span>
                     </a>
                   </Button>
                 ) : null}
@@ -119,14 +119,30 @@ export default function Saints() {
 
             {matchingSaintNames.length ? (
               <div className={classes(css.rows, css.nameResults)}>
-                {matchingSaintNames.map((item) => (
+                {matchingSaintNames.map((item) => item.slug ? (
+                  // A saint with a page here opens it; the rest search the OCA's lives of the saints.
+                  <Button
+                    key={`${item.source}:${item.slug}`}
+                    asChild
+                    variant="ghost"
+                    className={classes("btn-wrap", css.row)}
+                  >
+                    <Link to={`/saints/${item.slug}`}>
+                      <span className={css.rowText}>
+                        <span className={css.rowName}>{item.name}</span>
+                        <span className={css.rowSource}>Patron list</span>
+                      </span>
+                      <ChevronRight className={css.icon} />
+                    </Link>
+                  </Button>
+                ) : (
                   <Button
                     key={`${item.source}:${item.dateKey ?? "patron"}:${item.name}`}
                     asChild
                     variant="ghost"
                     className={classes("btn-wrap", css.row)}
                   >
-                    <a href={ocaSaintSearchUrl(item.name)} target="_blank" rel="noopener noreferrer"><span className="sr-only"> (opens in a new tab) </span>
+                    <a href={ocaSaintSearchUrl(item.name)} target="_blank" rel="noopener noreferrer">
                       <span className={css.rowText}>
                         <span className={css.rowName}>{item.name}</span>
                         <span className={css.rowSource}>
@@ -137,7 +153,7 @@ export default function Saints() {
                               : `Commemorated ${item.dateKey}`}
                         </span>
                       </span>
-                      <ExternalLink className={css.icon} />
+                      <ExternalLink className={css.icon} /><span className="sr-only"> (opens in a new tab)</span>
                     </a>
                   </Button>
                 ))}
@@ -175,6 +191,7 @@ export default function Saints() {
                       <h3 className={css.patronSaints}>{item.saints}</h3>
                     </div>
                     <p className={css.patronNote}>{item.note}</p>
+                    <ChevronDown className={css.patronChevron} />
                   </summary>
 
                   <div className={css.patronBody}>
@@ -182,8 +199,8 @@ export default function Saints() {
                     <div className={css.patronActions}>
                       <CopyPrayerButton prayer={item.prayer} />
                       <Button asChild variant="ghost" size="sm">
-                        <a href={ocaSaintSearchUrl(item.search)} target="_blank" rel="noopener noreferrer"><span className="sr-only"> (opens in a new tab) </span>
-                          Read life <ExternalLink className={css.iconAfter} />
+                        <a href={ocaSaintSearchUrl(item.search)} target="_blank" rel="noopener noreferrer">
+                          Read life <ExternalLink className={css.iconAfter} /><span className="sr-only"> (opens in a new tab)</span>
                         </a>
                       </Button>
                     </div>
@@ -233,9 +250,9 @@ export default function Saints() {
                     variant="ghost"
                     className={classes("btn-wrap", css.row, css.rowCompact)}
                   >
-                    <a href={ocaSaintSearchUrl(s)} target="_blank" rel="noopener noreferrer"><span className="sr-only"> (opens in a new tab) </span>
+                    <a href={ocaSaintSearchUrl(s)} target="_blank" rel="noopener noreferrer">
                       <span className={css.commemoration}>{s}</span>
-                      <ExternalLink className={css.icon} />
+                      <ExternalLink className={css.icon} /><span className="sr-only"> (opens in a new tab)</span>
                     </a>
                   </Button>
                 ))

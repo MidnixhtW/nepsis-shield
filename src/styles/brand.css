@@ -31,9 +31,8 @@
     --focus: 34 62% 27%;
     --rubric: 6 75% 34%;
     --brass: 38 50% 34%;
-    --field: 80 18% 14%;
     --success: 140 40% 25%;
-    --season: 215 34% 34%;
+    --season: 215 34% 34%; /* A fallback only: the season rules below set --season for every theme. */
     --shadow-pop: 0 0 0 1px hsl(var(--rule)), 0 2px 6px hsl(30 15% 9% / 0.1);
     --radius: 0.25rem;
   }
@@ -63,9 +62,7 @@
     --focus: 222 62% 32%;
     --rubric: 4 70% 38%;
     --brass: 34 60% 32%;
-    --field: 222 30% 18%;
     --success: 150 42% 25%;
-    --season: 215 34% 34%;
     --shadow-pop: 0 0 0 1px hsl(var(--rule)), 0 2px 6px hsl(222 45% 14% / 0.1);
   }
 
@@ -94,9 +91,7 @@
     --focus: 38 70% 25%;
     --rubric: 6 70% 28%;
     --brass: 38 60% 26%;
-    --field: 210 10% 18%;
     --success: 140 44% 22%;
-    --season: 215 34% 30%;
     --shadow-pop: 0 0 0 1px hsl(var(--rule)), 0 2px 6px hsl(210 12% 10% / 0.12);
   }
 
@@ -125,9 +120,7 @@
     --focus: 42 82% 28%;
     --rubric: 356 76% 38%;
     --brass: 42 70% 30%;
-    --field: 40 20% 16%;
     --success: 140 44% 25%;
-    --season: 356 70% 40%;
     --shadow-pop: 0 0 0 1px hsl(var(--rule)), 0 2px 6px hsl(0 0% 8% / 0.1);
   }
 
@@ -156,9 +149,7 @@
     --focus: 192 64% 24%;
     --rubric: 4 68% 32%;
     --brass: 38 56% 28%;
-    --field: 195 30% 16%;
     --success: 150 46% 22%;
-    --season: 192 50% 28%;
     --shadow-pop: 0 0 0 1px hsl(var(--rule)), 0 2px 6px hsl(195 48% 11% / 0.12);
   }
 
@@ -167,19 +158,19 @@
     color-scheme: dark;
     --page: 25 28% 6%;
     --ink: 38 36% 86%;
-    --leaf: 25 22% 10%;
+    --leaf: 25 22% 14%;
     --leaf-ink: 38 36% 86%;
-    --float: 25 22% 10%;
+    --float: 25 22% 14%;
     --float-ink: 38 36% 86%;
     --action: 8 66% 62%;
     --on-action: 25 30% 7%;
-    --quiet: 25 18% 15%;
+    --quiet: 25 18% 18%;
     --on-quiet: 38 36% 86%;
-    --wash: 25 18% 13%;
+    --wash: 25 18% 16%;
     --ink-soft: 35 16% 66%;
     --gilt: 42 76% 58%;
     --on-gilt: 25 30% 7%;
-    --hover: 25 18% 14%;
+    --hover: 25 18% 17%;
     --danger: 356 62% 66%;
     --on-danger: 25 30% 7%;
     --rule: 25 16% 20%;
@@ -187,9 +178,7 @@
     --focus: 42 76% 58%;
     --rubric: 8 68% 64%;
     --brass: 40 56% 56%;
-    --field: 25 20% 9%;
     --success: 140 32% 58%;
-    --season: 42 60% 58%;
     --shadow-pop: 0 0 0 1px hsl(var(--rule)), 0 2px 8px hsl(0 0% 0% / 0.4);
   }
 
@@ -198,19 +187,19 @@
     color-scheme: dark;
     --page: 74 22% 9%;
     --ink: 52 28% 86%;
-    --leaf: 74 18% 12%;
+    --leaf: 74 18% 14%;
     --leaf-ink: 52 28% 86%;
-    --float: 74 18% 12%;
+    --float: 74 18% 14%;
     --float-ink: 52 28% 86%;
     --action: 42 56% 56%;
     --on-action: 74 30% 7%;
-    --quiet: 74 14% 17%;
+    --quiet: 74 14% 18%;
     --on-quiet: 52 28% 86%;
-    --wash: 74 14% 15%;
+    --wash: 74 14% 16%;
     --ink-soft: 60 12% 67%;
     --gilt: 42 56% 56%;
     --on-gilt: 74 30% 7%;
-    --hover: 74 14% 16%;
+    --hover: 74 14% 17%;
     --danger: 356 62% 68%;
     --on-danger: 74 30% 7%;
     --rule: 74 12% 22%;
@@ -218,9 +207,7 @@
     --focus: 42 56% 56%;
     --rubric: 8 62% 66%;
     --brass: 42 56% 56%;
-    --field: 74 20% 10%;
     --success: 120 30% 58%;
-    --season: 120 30% 58%;
     --shadow-pop: 0 0 0 1px hsl(var(--rule)), 0 2px 8px hsl(0 0% 0% / 0.4);
   }
 
@@ -229,19 +216,19 @@
     color-scheme: dark;
     --page: 275 26% 8%;
     --ink: 270 22% 88%;
-    --leaf: 275 22% 12%;
+    --leaf: 275 22% 14%;
     --leaf-ink: 270 22% 88%;
-    --float: 275 22% 12%;
+    --float: 275 22% 14%;
     --float-ink: 270 22% 88%;
     --action: 350 58% 66%;
     --on-action: 275 30% 7%;
-    --quiet: 275 18% 17%;
+    --quiet: 275 18% 18%;
     --on-quiet: 270 22% 88%;
-    --wash: 275 18% 15%;
+    --wash: 275 18% 16%;
     --ink-soft: 270 12% 70%;
     --gilt: 275 44% 74%;
     --on-gilt: 275 30% 7%;
-    --hover: 275 18% 16%;
+    --hover: 275 18% 17%;
     --danger: 356 64% 70%;
     --on-danger: 275 30% 7%;
     --rule: 275 16% 23%;
@@ -249,9 +236,7 @@
     --focus: 275 44% 74%;
     --rubric: 350 60% 68%;
     --brass: 40 48% 60%;
-    --field: 275 20% 10%;
     --success: 140 32% 60%;
-    --season: 275 44% 74%;
     --shadow-pop: 0 0 0 1px hsl(var(--rule)), 0 2px 8px hsl(0 0% 0% / 0.4);
   }
 
@@ -260,9 +245,9 @@
     color-scheme: dark;
     --page: 222 48% 9%;
     --ink: 215 28% 90%;
-    --leaf: 222 42% 13%;
+    --leaf: 222 42% 14%;
     --leaf-ink: 215 28% 90%;
-    --float: 222 42% 13%;
+    --float: 222 42% 14%;
     --float-ink: 215 28% 90%;
     --action: 4 72% 68%;
     --on-action: 222 50% 8%;
@@ -280,9 +265,7 @@
     --focus: 210 18% 78%;
     --rubric: 4 72% 70%;
     --brass: 40 46% 62%;
-    --field: 222 40% 11%;
     --success: 140 34% 62%;
-    --season: 205 66% 66%;
     --shadow-pop: 0 0 0 1px hsl(var(--rule)), 0 2px 8px hsl(0 0% 0% / 0.45);
   }
 
@@ -311,9 +294,7 @@
     --focus: 6 85% 64%;
     --rubric: 6 85% 64%;
     --brass: 6 70% 58%;
-    --field: 0 45% 5%;
     --success: 6 70% 58%;
-    --season: 6 85% 64%;
     --shadow-pop: 0 0 0 1px hsl(var(--rule));
   }
 

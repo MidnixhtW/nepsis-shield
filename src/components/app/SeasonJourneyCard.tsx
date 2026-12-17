@@ -53,7 +53,7 @@ function ShareSeasonButton({ season }: { season: SeasonInstance }) {
       markCopied();
     } catch (error) {
       // Closing the share sheet is not an error worth reporting.
-      if ((error as Error)?.name !== "AbortError") toast.error("Couldn't open sharing on this phone.");
+      if ((error as Error)?.name !== "AbortError") toast.error("Couldn't open sharing on this device.");
     }
   }
 
@@ -131,9 +131,9 @@ function KeepingTogether({ season }: { season: SeasonInstance }) {
 function FastEnding({ season }: { season: SeasonInstance }) {
   return (
     <Card className={classes(css.card, css.cardRoomy)} aria-labelledby="season-ending-title">
-      <h2 id="season-ending-title" className={css.title}>
+      <h3 id="season-ending-title" className={css.title}>
         {FEAST_AFTER_FAST[season.id] ?? season.name}
-      </h2>
+      </h3>
       <p className={css.meta}>{season.id === "holy-week" ? season.name : `The ${season.name}`} is complete.</p>
       <p className={css.endNote}>
         The feast is for everyone, whatever the fast was.
@@ -235,9 +235,9 @@ export function SeasonJourneyCard({ today, calendar }: { today: Date; calendar: 
       <section className={css.section} aria-labelledby="season-journey-title">
         {/* The banner above takes the journey's named day ("Sunday of the Forefathers") or the season as Today's heading,
             so the card does not repeat it. When the banner names another feast, the card keeps the day's title. */}
-        <h2 id="season-journey-title" className={css.title}>
+        <h3 id="season-journey-title" className={css.title}>
           {todayHeading(today, calendar).source === "feast" ? day.title : "Verse and practice"}
-        </h2>
+        </h3>
         {bodyOpen ? (
           <div id="season-day-body" className={css.body}>
             <DayBody day={day} />
@@ -295,9 +295,9 @@ export function SeasonJourneyCard({ today, calendar }: { today: Date; calendar: 
     const firstDay = journeyDay(season, 0, calendar);
     return (
       <Card className={css.card} aria-labelledby="season-journey-title">
-        <h2 id="season-journey-title" className={classes(css.title, css.titleStrong)}>
+        <h3 id="season-journey-title" className={classes(css.title, css.titleStrong)}>
           {season.name} begins {format(season.start, "EEEE, MMMM d")}
-        </h2>
+        </h3>
         <p className={css.meta}>Coming up, {daysUntil === 1 ? "tomorrow" : `in ${daysUntil} days`}</p>
         <p className={css.summary}>{season.summary}</p>
         <div className={css.upcomingRow}>
@@ -317,7 +317,7 @@ export function SeasonJourneyCard({ today, calendar }: { today: Date; calendar: 
         {showAll ? (
           <div className={css.preview}>
             <div>
-              <h3 className={css.firstDayTitle}>{firstDay.title}</h3>
+              <h4 className={css.firstDayTitle}>{firstDay.title}</h4>
               <p className={css.meta}>Day 1</p>
               <div className={css.firstDayBody}>
                 <DayBody day={firstDay} />

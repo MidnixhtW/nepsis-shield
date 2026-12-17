@@ -17,13 +17,13 @@
 
 .textarea:disabled {
   cursor: not-allowed;
-  opacity: 0.5;
+  opacity: 0.6;
 }
 
 @media (min-width: 48rem) {
   .textarea {
     font-size: var(--text-sm);
-    line-height: 1.4rem;
+    line-height: var(--leading-snug);
   }
 }
 }

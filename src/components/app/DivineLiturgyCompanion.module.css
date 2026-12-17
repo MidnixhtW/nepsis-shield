@@ -7,7 +7,7 @@
   font-size: var(--text-xl);
   line-height: var(--leading-tight);
   font-weight: 600;
-  letter-spacing: -0.025em;
+  letter-spacing: var(--heading-tracking);
 }
 
 .intro {
@@ -42,9 +42,9 @@
 
 .partsTitle {
   font-size: var(--text-base);
-  line-height: 1.65rem;
+  line-height: var(--leading-body);
   font-weight: 600;
-  letter-spacing: -0.025em;
+  letter-spacing: var(--heading-tracking);
 }
 
 .parts {
@@ -68,15 +68,15 @@
   flex-shrink: 0;
   text-align: right;
   font-size: var(--text-base);
-  line-height: 1.65rem;
+  line-height: var(--leading-body);
   color: hsl(var(--ink-soft));
 }
 
 .partTitle {
   font-size: var(--text-sm);
-  line-height: 1.4rem;
+  line-height: var(--leading-body);
   font-weight: 600;
-  letter-spacing: -0.025em;
+  letter-spacing: var(--heading-tracking);
 }
 
 .partCue {
@@ -104,9 +104,9 @@
 
 .cardTitle {
   font-size: var(--text-base);
-  line-height: 1.65rem;
+  line-height: var(--leading-body);
   font-weight: 600;
-  letter-spacing: -0.025em;
+  letter-spacing: var(--heading-tracking);
 }
 
 .cues {
@@ -143,7 +143,7 @@
   gap: var(--space-3);
   padding-block: var(--space-3);
   font-size: var(--text-sm);
-  line-height: 1.4rem;
+  line-height: var(--leading-body);
   font-weight: 500;
 }
 
@@ -168,4 +168,13 @@
   font-size: var(--text-sm);
   line-height: var(--leading-body);
   color: hsl(var(--ink-soft));
+}
+
+.inlineLink {
+  display: inline-flex;
+  min-height: var(--tap);
+  align-items: center;
+  color: hsl(var(--ink));
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }

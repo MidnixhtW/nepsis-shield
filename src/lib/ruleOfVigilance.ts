@@ -87,8 +87,9 @@ export const ruleVariants: Record<VigilanceNeed, RuleVariant[]> = {
       description: "Short prayers after days away from prayer.",
       pastoralNote: "Begin small, and return to Christ one breath at a time.",
       practice: "When restless, pray the Jesus Prayer slowly, attending to the words. Leave any method of breathing to your spiritual father.",
-      primaryAction: "Open daily prayers",
-      target: { section: "pray", tab: "daily" },
+      // A rule of the Jesus Prayer opens on the prayer rope.
+      primaryAction: "Open the prayer rope",
+      target: { section: "pray", tab: "counter" },
     },
     {
       id: "anxious",
@@ -170,7 +171,7 @@ export const ruleVariants: Record<VigilanceNeed, RuleVariant[]> = {
   sleep: [
     {
       id: "descent",
-      label: "Quiet descent",
+      label: "Before sleep",
       description: "Put the day down before sleep.",
       pastoralNote: "Let the day end without argument. Place unfinished things before God and rest as one held by mercy.",
       practice: "Phone down 30 minutes before bed; end with the Prayer of St. Symeon.",
@@ -318,7 +319,7 @@ const rhythmCopy: Record<VigilanceRhythm, Pick<RuleOfVigilance, "morning" | "mid
   morning: {
     morning: "Morning Offering, 5 minutes: make the sign of the Cross, pray the Trisagion, and read the day’s Epistle or Gospel.",
     midday: "One-minute watchfulness pause: 12 Jesus Prayers before the next task.",
-    evening: "Brief evening examination of conscience: thank God for one mercy, confess one wound, and entrust tomorrow to Him.",
+    evening: "Brief evening examination of conscience: thank God for one mercy, name one sin to God, and entrust tomorrow to Him.",
   },
   midday: {
     morning: "Short rising prayer: 'Lord, bless this day and teach me to be watchful.'",
@@ -347,7 +348,7 @@ function pressureLine(role: ResponderMode, needs: VigilanceNeed[]) {
   if (role === "chaplain") return "Under pressure: listen first, speak softly, and remember you are not the Savior.";
   if (needs.includes("anger")) return "Under pressure: unclench your hands, say nothing for one breath, and ask Christ to guard your words.";
   if (needs.includes("sleep")) return "Under pressure: dim the room, put the phone down, breathe slowly, and let the prayer become simple.";
-  return "Under pressure: breathe once, pray simply, and take only the next faithful step.";
+  return "Under pressure: breathe once, pray, and do only the next thing.";
 }
 
 /** The needs a rule was built from, including rules saved before multi-select. */

@@ -241,6 +241,7 @@ export function PrayerReminders() {
             <div className={css.rowMain}>
               <Switch
                 aria-label={`${prayerLabels[key]} reminder`}
+                aria-describedby={`reminder-status-${key}`}
                 checked={isOn(key)}
                 disabled={busy !== null}
                 onCheckedChange={(checked) => void toggle(key, checked)}
@@ -248,7 +249,8 @@ export function PrayerReminders() {
               <div>
                 <p className={css.rowLabel}>{prayerLabels[key]}</p>
                 {prayerHints[key] ? <p className={css.rowHint}>{prayerHints[key]}</p> : null}
-                <p role="status" className={css.rowHint}>{statusLine(key)}</p>
+                {/* Not a live region: the switch already says on or off, and the line is read with it as its description. */}
+                <p id={`reminder-status-${key}`} className={css.rowHint}>{statusLine(key)}</p>
               </div>
             </div>
             <div className={css.rowControls}>

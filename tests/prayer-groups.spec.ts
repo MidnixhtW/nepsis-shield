@@ -36,7 +36,8 @@ test("create a group, share a request, and mark prayer", async ({ page }) => {
   await expect(page.getByRole("heading", { level: 1, name: "Prayer groups" })).toBeVisible();
   await page.getByLabel("Group name").fill("Our family");
   await page.locator("#group-member-name").fill("Anna");
-  await expect(page.getByRole("button", { name: "Create group" })).toBeDisabled();
+  await page.getByRole("button", { name: "Create group" }).click();
+  await expect(page.getByText("Tick the box above to agree before you go on.")).toBeVisible();
   await page.getByRole("checkbox", { name: /I agree/ }).check();
   await page.getByRole("button", { name: "Create group" }).click();
 
@@ -74,7 +75,6 @@ test("groups explain when the service is not switched on", async ({ page }) => {
   await page.goto("/me?tab=groups");
   await page.getByLabel("Group name").fill("Our family");
   await page.locator("#group-member-name").fill("Anna");
-  await expect(page.getByRole("button", { name: "Create group" })).toBeDisabled();
   await page.getByRole("checkbox", { name: /I agree/ }).check();
   await page.getByRole("button", { name: "Create group" }).click();
   await expect(page.getByText("Prayer groups are not switched on yet.")).toBeVisible();

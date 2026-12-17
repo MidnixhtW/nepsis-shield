@@ -18,8 +18,12 @@
   background-color: hsl(var(--ink));
 }
 
+/* Title and description on the left, the round mark beside the title on the right. */
 .choice {
-  min-height: 8rem;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  column-gap: var(--space-3);
   border: var(--hairline);
   border-radius: var(--radius);
   background-color: hsl(var(--leaf));
@@ -41,6 +45,8 @@
 
 /* Only the selection mark sits in the head, at the right. */
 .choiceHead {
+  grid-column: 2;
+  grid-row: 1 / span 2;
   display: flex;
   justify-content: flex-end;
 }
@@ -66,7 +72,7 @@
 
 .choiceOrder {
   font-size: var(--text-sm);
-  line-height: 1.4rem;
+  line-height: var(--leading-body);
   font-weight: 700;
 }
 
@@ -75,14 +81,17 @@
 }
 
 .choiceTitle {
-  margin-top: var(--space-4);
+  grid-column: 1;
+  grid-row: 1;
   display: block;
   font-size: var(--text-base);
-  line-height: 1.65rem;
+  line-height: var(--leading-body);
   font-weight: 600;
 }
 
 .choiceDescription {
+  grid-column: 1;
+  grid-row: 2;
   margin-top: var(--space-1);
   display: block;
   font-size: var(--text-sm);
@@ -108,7 +117,7 @@
 .previewSubtitle {
   margin-top: var(--space-1);
   font-size: var(--text-sm);
-  line-height: 1.4rem;
+  line-height: var(--leading-body);
   color: hsl(var(--ink-soft));
 }
 
@@ -123,7 +132,7 @@
 .previewLabel {
   margin-top: var(--space-5);
   font-size: var(--text-sm);
-  line-height: 1.4rem;
+  line-height: var(--leading-body);
   font-weight: 500;
   color: hsl(var(--ink));
 }
@@ -147,7 +156,7 @@
 
 .previewRowLabel {
   font-size: var(--text-sm);
-  line-height: 1.4rem;
+  line-height: var(--leading-body);
   font-weight: 600;
   color: hsl(var(--ink));
 }
@@ -172,7 +181,7 @@
 
 .soFarLabel {
   font-size: var(--text-xs);
-  line-height: 1.15rem;
+  line-height: var(--leading-snug);
   font-weight: 600;
   color: hsl(var(--ink));
 }
@@ -180,7 +189,7 @@
 .soFarTitle {
   margin-top: var(--space-1);
   font-size: var(--text-base);
-  line-height: 1.65rem;
+  line-height: var(--leading-body);
   font-weight: 600;
 }
 
@@ -198,7 +207,7 @@
 
 .soFarRowLabel {
   font-size: var(--text-xs);
-  line-height: 1.15rem;
+  line-height: var(--leading-snug);
   font-weight: 600;
   color: hsl(var(--ink-soft));
 }
@@ -294,7 +303,7 @@
   font-size: var(--text-title);
   line-height: 1.1;
   font-weight: 600;
-  letter-spacing: -0.025em;
+  letter-spacing: var(--heading-tracking);
 }
 
 /* Each step focuses its title so a screen reader starts there; a ring around a heading would read as a control. */
@@ -402,7 +411,7 @@
 .needCount {
   margin-top: var(--space-2);
   font-size: var(--text-xs);
-  line-height: 1.15rem;
+  line-height: var(--leading-snug);
   font-weight: 600;
   color: hsl(var(--gilt));
 }
@@ -421,7 +430,7 @@
 
 .remindLabel {
   font-size: var(--text-sm);
-  line-height: 1.4rem;
+  line-height: var(--leading-body);
   font-weight: 600;
 }
 
@@ -432,7 +441,7 @@
   background-color: hsl(var(--page));
   padding-inline: var(--space-3);
   font-size: var(--text-sm);
-  line-height: 1.4rem;
+  line-height: var(--leading-body);
 }
 
 .time:disabled {
@@ -474,7 +483,7 @@
   text-overflow: ellipsis;
   white-space: nowrap;
   font-size: var(--text-sm);
-  line-height: 1.4rem;
+  line-height: var(--leading-body);
   color: hsl(var(--ink-soft));
 }
 
@@ -482,13 +491,14 @@
   height: 3.5rem;
   flex: 1 1 0%;
   font-size: var(--text-base);
-  line-height: 1.65rem;
+  line-height: var(--leading-body);
   font-weight: 700;
   color: hsl(var(--on-action));
 }
 
+/* Disabled: the plain look every disabled main action has (button.module.css), with readable soft ink. */
 .continue:disabled {
-  opacity: 0.5;
+  color: hsl(var(--ink-soft));
 }
 
 @media (min-width: 40rem) {
@@ -531,6 +541,21 @@
 @media (min-width: 64rem) {
   .choices {
     grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+/* Short landscape screens and high zoom: the whole step scrolls as one page and Continue follows the content, instead
+   of the step squeezing into a strip between a fixed header and footer. */
+@media (max-height: 30rem) {
+  .dialog {
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  .frame,
+  .scroll {
+    flex: none;
+    overflow: visible;
   }
 }
 

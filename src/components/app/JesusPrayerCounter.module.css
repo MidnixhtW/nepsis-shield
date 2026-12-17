@@ -8,14 +8,20 @@
 }
 
 .top {
+  max-width: 28rem;
+  margin-inline: auto;
   display: flex;
   align-items: flex-start;
   justify-content: flex-end;
   gap: var(--space-3);
 }
 
-.dialog {
-  border-radius: var(--radius);
+/* On a phone the dialog is a bottom sheet with square bottom corners (dialog.module.css); only the centred dialog
+   rounds all four. */
+@media (min-width: 40rem) {
+  .dialog {
+    border-radius: var(--radius);
+  }
 }
 
 .ruleForm {
@@ -29,6 +35,8 @@
 }
 
 .body {
+  max-width: 28rem;
+  margin-inline: auto;
   display: grid;
   gap: var(--space-4);
 }
@@ -44,7 +52,7 @@
 .count {
   font-family: var(--font-heading);
   font-size: var(--text-2xl);
-  line-height: 2.25rem;
+  line-height: var(--leading-tight);
   font-variant-numeric: lining-nums tabular-nums;
 }
 
@@ -63,7 +71,7 @@
 
 .left {
   font-size: var(--text-sm);
-  line-height: 1.4rem;
+  line-height: var(--leading-body);
   color: hsl(var(--ink-soft));
 }
 
@@ -80,17 +88,6 @@
 .outlined {
   border-color: hsl(var(--rule));
   border-radius: var(--radius);
-}
-
-.add {
-  background-color: hsl(var(--action));
-  color: hsl(var(--on-action));
-}
-
-@media (hover: hover) {
-  .add:hover {
-    background-color: hsl(var(--action) / 0.9);
-  }
 }
 
 .quiet {
@@ -133,7 +130,7 @@
 
 .settingName {
   font-size: var(--text-sm);
-  line-height: 1.4rem;
+  line-height: var(--leading-body);
   font-weight: 600;
 }
 
@@ -149,7 +146,7 @@
   border-radius: var(--radius);
   padding-inline: var(--space-3);
   font-size: var(--text-xs);
-  line-height: 1.15rem;
+  line-height: var(--leading-snug);
 }
 
 .pulse[data-state="on"] {
@@ -164,7 +161,7 @@
 .settingLabel {
   display: block;
   font-size: var(--text-sm);
-  line-height: 1.4rem;
+  line-height: var(--leading-body);
   font-weight: 600;
 }
 
@@ -192,13 +189,13 @@
 
 .rememberTitle {
   font-size: var(--text-sm);
-  line-height: 1.4rem;
+  line-height: var(--leading-body);
   font-weight: 500;
 }
 
 .rememberNote {
   font-size: var(--text-sm);
-  line-height: 1.4rem;
+  line-height: var(--leading-body);
   color: hsl(var(--ink-soft));
 }
 
@@ -220,7 +217,7 @@
   align-items: center;
   min-height: var(--tap);
   font-size: var(--text-sm);
-  line-height: 1.4rem;
+  line-height: var(--leading-body);
   color: hsl(var(--ink));
   text-decoration: underline;
   text-decoration-color: hsl(var(--rule));

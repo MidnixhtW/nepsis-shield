@@ -113,7 +113,7 @@ export function PrayerRopeLoop({
       <svg viewBox={`0 0 ${W} ${H}`} className={css.drawing} aria-hidden>
         {/* Re-keyed on each count so the tug animation replays. */}
         <g key={count} className={css.tug}>
-          <path d={cord} fill="none" stroke="#0e0e10" strokeWidth={3} />
+          <path d={cord} fill="none" stroke="#0e0e10" strokeWidth={3} className={css.cord} />
 
           {placed.map(({ unit, x, y, deg }, i) => {
             if (unit.kind === "bead") {
@@ -139,14 +139,14 @@ export function PrayerRopeLoop({
                 {artMissing ? (
                   <circle r={size * 0.36} fill={lit ? "#d8b26a" : "#0e0e10"} />
                 ) : (
-                  <image href={ILLUSTRATION.woolKnot} x={-size / 2} y={-size / 2} width={size} height={size} style={lit ? { filter: LIT_KNOT } : undefined} onError={onArtError} />
+                  <image href={ILLUSTRATION.woolKnot} x={-size / 2} y={-size / 2} width={size} height={size} className={css.wool} style={lit ? { filter: LIT_KNOT } : undefined} onError={onArtError} />
                 )}
                 {current ? <circle r={knotSize * 0.66} fill="none" stroke="#d8b26a" strokeWidth={2} /> : null}
               </g>
             );
           })}
 
-          <path d={`M${CX - 14} ${CY + RY - 3}Q${CX} ${CY + RY + 4} ${CX + 14} ${CY + RY - 3}`} fill="none" stroke="#0e0e10" strokeWidth={3} />
+          <path d={`M${CX - 14} ${CY + RY - 3}Q${CX} ${CY + RY + 4} ${CX + 14} ${CY + RY - 3}`} fill="none" stroke="#0e0e10" strokeWidth={3} className={css.cord} />
           {artMissing ? (
             <circle cx={CX} cy={CY + RY + 11} r={8} fill="#a8733f" />
           ) : (

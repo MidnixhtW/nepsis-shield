@@ -101,13 +101,13 @@ export function ReadingPlans() {
       id: "psalter",
       title: "Psalter (weekly kathismata)",
       description:
-        "A simple weekly rhythm. Opens the equivalent Psalms in KJV numbering; your liturgical Psalter may use LXX numbering. If you miss a day, carry on in peace.",
+        "The whole Psalter each week. Psalms open in the Bible's numbering, which can be one off from your Psalter. If you miss a day, carry on in peace.",
       todayLabel: psalterToday.label,
       refToOpen: psalterToday.ref,
     },
     {
       id: "gospels",
-      title: "Gospels (1 chapter/day)",
+      title: "Gospels, a chapter a day",
       description:
         "A starter plan that walks straight through the four Gospels.",
       todayLabel: gospelRef,

@@ -10,7 +10,7 @@
   min-width: 0;
   flex: 1 1 0%;
   font-size: var(--text-sm);
-  line-height: 1.4rem;
+  line-height: var(--leading-body);
 }
 
 .muted {
@@ -63,7 +63,7 @@
 .subtitle {
   margin-top: var(--space-1);
   font-size: var(--text-sm);
-  line-height: 1.4rem;
+  line-height: var(--leading-body);
   color: hsl(var(--ink-soft));
 }
 
@@ -74,7 +74,7 @@
   gap: var(--space-1);
   border-radius: var(--radius);
   font-size: var(--text-sm);
-  line-height: 1.4rem;
+  line-height: var(--leading-body);
   font-weight: 600;
   color: hsl(var(--ink));
   text-decoration-line: underline;
@@ -130,6 +130,23 @@
   color: hsl(var(--on-action));
 }
 
+.changeLine {
+  margin-top: var(--space-3);
+  font-size: var(--text-sm);
+  line-height: var(--leading-body);
+}
+
+/* Inline text link: padding gives it a full tap height without moving the line. */
+.changeLink {
+  display: inline-block;
+  padding-block: var(--space-2);
+  font-weight: 600;
+  color: hsl(var(--ink));
+  text-decoration: underline;
+  text-decoration-color: hsl(var(--rule));
+  text-underline-offset: 3px;
+}
+
 .beginPlaceholder {
   margin-top: var(--space-5);
   display: inline-flex;
@@ -140,7 +157,7 @@
   background-color: hsl(var(--wash) / 0.3);
   padding-inline: var(--space-5);
   font-size: var(--text-sm);
-  line-height: 1.4rem;
+  line-height: var(--leading-body);
   font-weight: 600;
   color: hsl(var(--ink-soft));
 }
@@ -159,7 +176,7 @@
 
 .rowLabel {
   font-size: var(--text-sm);
-  line-height: 1.4rem;
+  line-height: var(--leading-body);
   font-weight: 600;
   color: hsl(var(--ink));
 }

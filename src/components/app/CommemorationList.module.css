@@ -15,16 +15,16 @@
 
 .title {
   font-size: var(--text-lg);
-  line-height: 1.75rem;
+  line-height: var(--leading-snug);
   font-weight: 600;
-  letter-spacing: -0.025em;
+  letter-spacing: var(--heading-tracking);
 }
 
 .listTitle {
   font-size: var(--text-base);
-  line-height: 1.65rem;
+  line-height: var(--leading-body);
   font-weight: 600;
-  letter-spacing: -0.025em;
+  letter-spacing: var(--heading-tracking);
 }
 
 .intro {
@@ -37,7 +37,7 @@
 .hint {
   margin-top: var(--space-1);
   font-size: var(--text-sm);
-  line-height: 1.4rem;
+  line-height: var(--leading-body);
   color: hsl(var(--ink-soft));
 }
 
@@ -56,9 +56,29 @@
     grid-template-columns: 1fr 1fr auto;
   }
 
+  /* The date of repose takes its own row, with its label above and what it does below. */
   .formDeparted {
-    grid-template-columns: 1fr 1fr auto auto;
+    grid-template-columns: 1fr 1fr;
   }
+
+  .formDeparted .repose {
+    grid-column: 1 / -1;
+  }
+
+  .formDeparted > button {
+    justify-self: start;
+  }
+}
+
+.repose {
+  display: grid;
+  gap: var(--space-1);
+}
+
+.reposeHint {
+  font-size: var(--text-sm);
+  line-height: var(--leading-body);
+  color: hsl(var(--ink-soft));
 }
 
 .names {
@@ -86,20 +106,20 @@
 .nameLabel {
   display: block;
   font-size: var(--text-base);
-  line-height: 1.65rem;
+  line-height: var(--leading-body);
 }
 
 .note {
   display: block;
   font-size: var(--text-xs);
-  line-height: 1.15rem;
+  line-height: var(--leading-snug);
   color: hsl(var(--ink-soft));
 }
 
 .memorial {
   display: block;
   font-size: var(--text-xs);
-  line-height: 1.15rem;
+  line-height: var(--leading-snug);
   color: hsl(var(--gilt));
 }
 
@@ -110,6 +130,6 @@
 .empty {
   margin-top: var(--space-4);
   font-size: var(--text-sm);
-  line-height: 1.4rem;
+  line-height: var(--leading-body);
   color: hsl(var(--ink-soft));
 }

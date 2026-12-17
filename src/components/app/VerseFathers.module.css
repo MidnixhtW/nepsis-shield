@@ -8,7 +8,7 @@
   vertical-align: middle;
   font-family: var(--font-ui);
   font-size: var(--text-xs);
-  line-height: 1.15rem;
+  line-height: var(--leading-snug);
   font-weight: 600;
   color: hsl(var(--ink));
   text-decoration: underline;
@@ -33,7 +33,7 @@
 .father {
   font-family: var(--font-ui);
   font-size: var(--text-sm);
-  line-height: 1.4rem;
+  line-height: var(--leading-body);
   font-weight: 600;
 }
 
@@ -52,6 +52,6 @@
 .credit {
   font-family: var(--font-ui);
   font-size: var(--text-sm);
-  line-height: 1.4rem;
+  line-height: var(--leading-body);
   color: hsl(var(--ink-soft));
 }

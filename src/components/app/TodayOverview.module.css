@@ -54,7 +54,7 @@
 .note {
   margin-top: var(--space-1);
   font-size: var(--text-sm);
-  line-height: 1.4rem;
+  line-height: var(--leading-body);
   color: hsl(var(--ink-soft));
 }
 
@@ -65,7 +65,7 @@
 .passages {
   margin-top: var(--space-2);
   font-size: var(--text-base);
-  line-height: 1.65rem;
+  line-height: var(--leading-body);
   font-weight: 600;
 }
 
@@ -79,7 +79,7 @@
 .unavailable {
   margin-top: var(--space-2);
   font-size: var(--text-sm);
-  line-height: 1.4rem;
+  line-height: var(--leading-body);
   color: hsl(var(--ink-soft));
 }
 
@@ -97,7 +97,7 @@
   display: grid;
   gap: var(--space-2);
   font-size: var(--text-base);
-  line-height: 1.65rem;
+  line-height: var(--leading-body);
 }
 
 .patron {
@@ -106,7 +106,7 @@
   width: fit-content;
   align-items: center;
   font-size: var(--text-xs);
-  line-height: 1.15rem;
+  line-height: var(--leading-snug);
   font-weight: 600;
   color: hsl(var(--gilt));
 }
@@ -118,7 +118,7 @@
 
 .livesLabel {
   font-size: var(--text-sm);
-  line-height: 1.4rem;
+  line-height: var(--leading-body);
   font-weight: 600;
   color: hsl(var(--ink-soft));
 }
@@ -139,7 +139,7 @@
   padding: var(--space-2) var(--space-4);
   border-radius: var(--radius);
   font-size: var(--text-base);
-  line-height: 1.65rem;
+  line-height: var(--leading-body);
   font-weight: 600;
 }
 
@@ -168,7 +168,7 @@
 
 .fast {
   font-size: var(--text-base);
-  line-height: 1.65rem;
+  line-height: var(--leading-body);
 }
 
 .sourceActions {
@@ -186,7 +186,7 @@
 .bandTitle {
   padding-top: var(--space-4);
   border-top: var(--hairline);
-  font-size: var(--text-2xl);
+  font-size: var(--text-xl);
   line-height: var(--leading-snug);
 }
 
@@ -195,7 +195,12 @@
 }
 
 .rule {
-  padding-top: var(--space-6);
+  min-width: 0;
+}
+
+/* Now that the band sits high on the page, it is left out while none of its cards has anything to show. */
+.rule:not(:has(.ruleColumn > *)) {
+  display: none;
 }
 
 .ruleGrid {
@@ -205,7 +210,8 @@
   gap: var(--space-5);
 }
 
-@media (min-width: 48rem) {
+/* Two columns on a tablet. From 64rem the rule sits in the narrow lead column, so it goes back to one. */
+@media (min-width: 48rem) and (max-width: 63.99rem) {
   .ruleGrid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }

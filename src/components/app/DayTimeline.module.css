@@ -14,7 +14,7 @@
   gap: var(--space-3);
   padding-block: var(--space-2);
   border-top: var(--hairline);
-  color: hsl(var(--ink-soft));
+  color: hsl(var(--ink));
   text-decoration: none;
 }
 
@@ -27,16 +27,8 @@
   line-height: var(--leading-snug);
 }
 
-.row[data-current] {
-  color: hsl(var(--ink));
-}
-
 .row[data-current] .label {
   font-weight: 600;
-}
-
-.row[data-done] {
-  color: hsl(var(--ink));
 }
 
 /* A plain word in the margin at body size: the current hour's line is bold, and its "now" is in rubric red. */

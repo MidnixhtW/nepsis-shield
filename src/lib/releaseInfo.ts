@@ -29,8 +29,8 @@ export const RELEASE_NOTES: ReleaseNote[] = [
     title: "Reminders as notifications",
     changes: [
       "Prayer reminders now arrive as real notifications in the browser and the web app too, not only in the Android app. On iPhone, add the app to your Home Screen first.",
-      "When a new version is ready, the app tells you and offers a refresh, so you never pray with an old copy.",
-      "Five shield prayers sit right under Begin on Today: Angry, Anxious, Tempted, Tired and Proud, one tap each.",
+      "When a new version is ready, the app tells you and offers a refresh.",
+      "Five shield prayers sit right under Begin on Today: Angry, Anxious, Tempted, Tired and Proud, one tap each (since changed).",
       "Lectio Divina: pray slowly with today's Gospel in four steps, from Pray or from Today's readings.",
       "Prayers shared by Catholics and Orthodox, a Western prayers section with the Litany of Humility, and the Way of the Cross. The Litany can be added to morning prayers, and Western Rite users can set an Angelus reminder at noon.",
       "A saying of the Fathers after each prayer, an Offline ready badge when readings come from your saved copy, and larger buttons and clearer text throughout.",
@@ -62,7 +62,7 @@ export const RELEASE_NOTES: ReleaseNote[] = [
     changes: [
       "Today opens with the prayers for this hour: morning, evening or night, with how long they take and a Begin button that opens them full screen.",
       "Pray and Learn now open on large tiles, each one tap from its practice or topic, with a way back at the top.",
-      "A new Me tab in place of More: a quiet week of dots for the days you prayed (no streak to keep up), your favorites, recently opened places, your rule, names, journal and groups, and Settings.",
+      "A new Me tab in place of More: a week of dots for the days you prayed (since removed), your favorites, recently opened places, your rule, names, journal and groups, and Settings.",
       "Star any practice, service or topic to keep it on Me and on Today.",
       "Read aloud now has a small player above the tabs, with pause, skip and stop, and keeps reading while you move around the app. Daily readings and the saint stories for children can be read aloud too.",
       "Recorded readers: the morning, evening and night prayers, St. Seraphim's rule and the saint stories are now read by recorded voices (Abba, Anna, Timba and Maria), made with ElevenLabs. Choose your reader in Settings or in the full-screen prayer. They play in the Android app too.",
@@ -90,7 +90,7 @@ export const RELEASE_NOTES: ReleaseNote[] = [
       "Memorial days: add the date someone reposed to see their 3rd, 9th and 40th days and yearly anniversaries, plus the Saturdays of Souls, with reminders.",
       "Name days: choose your patron saint in Settings and Today greets you on the eve and the day, on the New or Old Calendar.",
       "Feast greetings on Today for Pascha, the Ascension, the Nativity and Theophany, with a button to send the greeting.",
-      "Learn is now four groups (Start, Faith, Worship, Resources), laid out the same way as Pray.",
+      "Learn is now four groups (Start, Faith, Worship, Resources), laid out the same way as Pray (since changed).",
       "On busy days Today shows two occasions and folds the rest behind “Also today”.",
       "Faster first load: pages you open less often now load only when you open them.",
       "Security update for the Android app, and unused parts removed.",

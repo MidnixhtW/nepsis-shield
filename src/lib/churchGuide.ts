@@ -103,6 +103,18 @@ function fastName(id: SeasonId) {
   return seasonsForYear(2026, "gregorian").find((season) => season.id === id)?.name ?? id;
 }
 
+/** "the Nativity Fast", but "Great Lent" and "Holy Week", which take no article. */
+export function fastWithArticle(id: SeasonId, name: string, capital = false) {
+  if (id === "great-lent" || id === "holy-week") return name;
+  return `${capital ? "The" : "the"} ${name}`;
+}
+
+// Search results cut titles past about 60 characters, so a long feast name drops the words after it.
+function feastTitle(name: string) {
+  const full = `${name}: date and meaning – ${SITE}`;
+  return full.length <= 60 ? full : `${name} – ${SITE}`;
+}
+
 export const GUIDE_PAGES: GuidePage[] = [
   {
     kind: "hub",
@@ -125,7 +137,7 @@ export const GUIDE_PAGES: GuidePage[] = [
     slug: feast.slug,
     path: `/feasts/${feast.slug}`,
     name: feast.name,
-    title: `${feast.name}: date and meaning – ${SITE}`,
+    title: feastTitle(feast.name),
     description: `${feast.about[0]} This year's date on the New and Old Calendars.`.slice(0, 300),
   })),
   ...GUIDE_FASTS.map<GuidePage>((id) => ({
@@ -133,8 +145,8 @@ export const GUIDE_PAGES: GuidePage[] = [
     slug: id,
     path: `/fasts/${id}`,
     name: fastName(id),
-    title: `The ${fastName(id)}: dates, rules and a prayer for each day – ${SITE}`,
-    description: `When the ${fastName(id)} begins and ends this year on the New and Old Calendars, with a short prayer for each day.`,
+    title: `${fastWithArticle(id, fastName(id), true)}: dates and daily prayer – ${SITE}`,
+    description: `When ${fastWithArticle(id, fastName(id))} begins and ends this year on the New and Old Calendars, with a short prayer for each day.`,
   })),
   ...GUIDE_SAINTS.map<GuidePage>((saint) => ({
     kind: "saint",

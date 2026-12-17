@@ -20,7 +20,7 @@
   background: hsl(var(--leaf) / 0.6);
   text-align: left;
   font-size: var(--text-sm);
-  line-height: 1.4rem;
+  line-height: var(--leading-body);
 }
 
 .moreText {

@@ -13,7 +13,7 @@ export function ShareCardButton({ card, fileName, label = "Share" }: { card: Sha
       const result = await shareCard(card, fileName);
       if (result === "saved") toast.success("Image saved.");
     } catch (error) {
-      if ((error as Error)?.name !== "AbortError") toast.error("Couldn't make the image on this phone.");
+      if ((error as Error)?.name !== "AbortError") toast.error("Couldn't make the image on this device.");
     } finally {
       setBusy(false);
     }

@@ -1,4 +1,5 @@
-import { useCallback, useEffect, useMemo, useRef, useState, type KeyboardEvent } from "react";
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type KeyboardEvent } from "react";
+import { createPortal } from "react-dom";
 import { format } from "date-fns";
 import { DarkPrayerRope } from "@/components/app/DarkPrayerRope";
 import { PrayerRopeLoop } from "@/components/app/PrayerRopeLoop";
@@ -60,12 +61,17 @@ function isInteractiveTarget(target: EventTarget | null) {
   return tag === "input" || tag === "textarea" || tag === "select" || target.isContentEditable;
 }
 
+/** The id of the page head slot where the counter puts its "Daily count" button. */
+export const COUNTER_HEAD_SLOT = "counter-head-actions";
+
 export function JesusPrayerCounter() {
   const dayKey = useMemo(() => format(new Date(), "yyyy-MM-dd"), []);
   const [count, setCount] = useState(0);
   // 0 means no number has been set. The count is shown alone until a rule is saved.
   const [goal, setGoal] = useState(0);
   const [ruleOpen, setRuleOpen] = useState(false);
+  const [headSlot, setHeadSlot] = useState<HTMLElement | null>(null);
+  useLayoutEffect(() => setHeadSlot(document.getElementById(COUNTER_HEAD_SLOT)), []);
   const [clickOn, setClickOn] = useState(ropeClickOn);
   const [goalDraft, setGoalDraft] = useState("");
   const [saveEnabled, setSaveEnabled] = useState(true);
@@ -151,58 +157,63 @@ export function JesusPrayerCounter() {
     if (e.key === "-") setCount((c) => Math.max(0, c - 1));
   }
 
+  // "Daily count" sits in the page head beside the favourite star (PrayerHub leaves a slot there), so the rope starts
+  // higher on a phone. Without the slot it falls back to the top of the card.
+  const dailyCount = (
+    <Dialog open={ruleOpen} onOpenChange={setRuleOpen}>
+      <DialogTrigger asChild>
+        <Button variant="outline" size="sm">
+          Daily count
+        </Button>
+      </DialogTrigger>
+      <DialogContent className={css.dialog}>
+        {/* The number field sits above the note, high in the sheet, so a phone keyboard does not cover it. */}
+        <DialogHeader>
+          <DialogTitle>Daily count</DialogTitle>
+        </DialogHeader>
+        <div className={css.ruleForm}>
+          <Input
+            value={goalDraft}
+            onChange={(e) => setGoalDraft(e.target.value)}
+            onFocus={(e) => {
+              const field = e.currentTarget;
+              window.setTimeout(() => field.scrollIntoView({ block: "center" }), 300);
+            }}
+            inputMode="numeric"
+            aria-label="Prayers each day"
+            placeholder="No set number"
+            className={css.ruleInput}
+          />
+          <Button
+            onClick={() => {
+              // An empty field removes the number and goes back to the count alone.
+              const n = Number(goalDraft);
+              const g = n > 0 ? Math.min(10000, Math.round(n)) : 0;
+              setGoal(g);
+              if (saveEnabled) {
+                if (g) setStoredItem(goalKey(), String(g));
+                else removeStoredItem(goalKey());
+              }
+              setGoalDraft(g ? String(g) : "");
+              setRuleOpen(false);
+            }}
+          >
+            Save
+          </Button>
+        </div>
+        <DialogDescription>
+          Ask your spiritual father or priest how many to pray, and keep a number you can hold every day. The
+          count helps attention. There is nothing to make up after a missed day.
+        </DialogDescription>
+      </DialogContent>
+    </Dialog>
+  );
+
   return (
     <div className={css.page}>
+      {headSlot ? createPortal(dailyCount, headSlot) : null}
       <Card className={css.card} onKeyDown={onCardKeyDown}>
-        <div className={css.top}>
-          <Dialog open={ruleOpen} onOpenChange={setRuleOpen}>
-            <DialogTrigger asChild>
-              <Button variant="outline" size="sm">
-                Daily count
-              </Button>
-            </DialogTrigger>
-            <DialogContent className={css.dialog}>
-              {/* The number field sits above the note, high in the sheet, so a phone keyboard does not cover it. */}
-              <DialogHeader>
-                <DialogTitle>Daily count</DialogTitle>
-              </DialogHeader>
-              <div className={css.ruleForm}>
-                <Input
-                  value={goalDraft}
-                  onChange={(e) => setGoalDraft(e.target.value)}
-                  onFocus={(e) => {
-                    const field = e.currentTarget;
-                    window.setTimeout(() => field.scrollIntoView({ block: "center" }), 300);
-                  }}
-                  inputMode="numeric"
-                  aria-label="Prayers each day"
-                  placeholder="No set number"
-                  className={css.ruleInput}
-                />
-                <Button
-                  onClick={() => {
-                    // An empty field removes the number and goes back to the count alone.
-                    const n = Number(goalDraft);
-                    const g = n > 0 ? Math.min(10000, Math.round(n)) : 0;
-                    setGoal(g);
-                    if (saveEnabled) {
-                      if (g) setStoredItem(goalKey(), String(g));
-                      else removeStoredItem(goalKey());
-                    }
-                    setGoalDraft(g ? String(g) : "");
-                    setRuleOpen(false);
-                  }}
-                >
-                  Save
-                </Button>
-              </div>
-              <DialogDescription>
-                Ask your spiritual father or priest how many to pray, and keep a number you can hold every day. The
-                count helps attention. Missing a day carries no penalty here.
-              </DialogDescription>
-            </DialogContent>
-          </Dialog>
-        </div>
+        {headSlot ? null : <div className={css.top}>{dailyCount}</div>}
 
         <div className={css.body}>
           <div className={css.counter}>
@@ -253,15 +264,19 @@ export function JesusPrayerCounter() {
           <div className={css.pair}>
             <Button
               onClick={() => setCount((c) => Math.max(0, c - 1))}
+              disabled={count === 0}
+              aria-label="Take back one prayer"
               variant="outline"
               className={classes(css.big, css.outlined)}
             >
-              -1
+              −1
             </Button>
             <Button
               onClick={knot}
               disabled={waiting}
-              className={classes(css.big, css.add)}
+              aria-label="Count one prayer"
+              variant="outline"
+              className={classes(css.big, css.outlined)}
             >
               +1
             </Button>
@@ -362,7 +377,7 @@ export function JesusPrayerCounter() {
                       <div>
                         <p className={css.rememberTitle}>Remember on this device</p>
                         <p className={css.rememberNote}>
-                          Kept only on this phone. Each day's count clears after 14 days.
+                          Kept only on this device. Each day's count clears after 14 days.
                         </p>
                       </div>
                       <Switch
@@ -404,7 +419,7 @@ export function JesusPrayerCounter() {
                       variant="outline"
                       className={classes(css.big, css.outlined)}
                     >
-                      -10
+                      −10
                     </Button>
                     <Button
                       onClick={() => {

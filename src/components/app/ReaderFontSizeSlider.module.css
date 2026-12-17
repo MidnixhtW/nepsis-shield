@@ -3,8 +3,10 @@
   display: flex;
   width: 100%;
   align-items: center;
+  min-height: var(--tap);
   padding-block: var(--space-2);
-  touch-action: none;
+  /* A vertical swipe that starts on the slider still scrolls the page. */
+  touch-action: pan-y;
   user-select: none;
 }
 
@@ -32,4 +34,12 @@
   border-radius: 9999px;
   background: hsl(var(--page));
   outline-offset: 2px;
+  position: relative;
+}
+
+/* The thumb is drawn at 20px but takes a 44px touch. */
+.thumb::after {
+  content: "";
+  position: absolute;
+  inset: -12px;
 }

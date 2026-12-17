@@ -84,15 +84,16 @@ export function StillnessTimer() {
   return (
     <Card className={css.card}>
       <h2 className={css.title}>Stillness timer</h2>
-      <p className={css.intro}>A few quiet minutes for prayer or Scripture.</p>
+      <p className={css.intro}>A few minutes for prayer or Scripture.</p>
 
       <div className={css.body}>
         <div>
-          <p className={css.label}>
+          <p id="stillness-duration" className={css.label}>
             Duration
           </p>
           <ToggleGroup
             type="single"
+            aria-labelledby="stillness-duration"
             value={String(minutes)}
             onValueChange={(v) => {
               if (!v) return;

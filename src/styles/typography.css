@@ -1,13 +1,13 @@
 /* Book-style reading face (Alegreya) for Scripture, prayers and titles; controls and small labels are in Atkinson Hyperlegible Next. */
 @layer components {
   .scripture-text {
-    font-family: "Alegreya Variable", Georgia, "Times New Roman", serif;
+    font-family: var(--font-heading);
     font-weight: 400;
     line-height: 1.75;
     letter-spacing: 0;
     font-variant-numeric: oldstyle-nums;
     /* A book's measure: about 60 characters a line, so the eye never hunts for the next line. */
-    max-width: 62ch;
+    max-width: var(--measure);
     font-optical-sizing: auto;
     text-wrap: pretty;
   }
@@ -18,7 +18,7 @@
 
   /* Rubrics, as in the Church's service books: titles, directions and repeat marks in rubric red. */
   .rubric {
-    font-family: "Alegreya Variable", Georgia, "Times New Roman", serif;
+    font-family: var(--font-heading);
     font-size: 1em;
     font-style: italic;
     line-height: 1.5;
@@ -29,7 +29,7 @@
   .drop-cap::first-letter {
     float: left;
     margin: 0.06em 0.12em 0 0;
-    font-family: "Alegreya Variable", Georgia, "Times New Roman", serif;
+    font-family: var(--font-heading);
     font-size: 3.1em;
     font-weight: 600;
     line-height: 0.82;
@@ -43,6 +43,15 @@
     font-weight: 500;
     letter-spacing: 0.01em;
     line-height: 1.4;
+  }
+
+  /* Figures (times, dates, years, counts) in the heading face, whose zero has no slash. Lining and tabular, so a
+     changing time or count keeps its width. Put the class on the span that holds the figures, or in a module write
+     "composes: figures from global". Time fields take it here, since their text cannot carry a class. */
+  .figures,
+  input:is([type="time"], [type="date"]) {
+    font-family: var(--font-heading);
+    font-variant-numeric: lining-nums tabular-nums;
   }
 
   /* Step numbers and counts, set in the condensed face loaded for the duty tools. */

@@ -16,15 +16,15 @@
 
 .title {
   font-size: var(--text-lg);
-  line-height: 1.75rem;
+  line-height: var(--leading-snug);
   font-weight: 600;
-  letter-spacing: -0.025em;
+  letter-spacing: var(--heading-tracking);
 }
 
 .lead {
   margin-top: var(--space-1);
   font-size: var(--text-sm);
-  line-height: 1.4rem;
+  line-height: var(--leading-body);
   color: hsl(var(--ink-soft));
 }
 
@@ -39,14 +39,14 @@
 
 .groupTitle {
   font-size: var(--text-base);
-  line-height: 1.65rem;
+  line-height: var(--leading-body);
   font-weight: 600;
   color: hsl(var(--ink));
 }
 
 .moreTitle {
   font-size: var(--text-sm);
-  line-height: 1.4rem;
+  line-height: var(--leading-body);
   font-weight: 500;
   color: hsl(var(--ink));
 }
@@ -90,7 +90,7 @@
 
 .locatorHint {
   font-size: var(--text-xs);
-  line-height: 1.15rem;
+  line-height: var(--leading-snug);
   color: hsl(var(--ink-soft));
 }
 
@@ -104,6 +104,6 @@
 
 .noteText {
   font-size: var(--text-sm);
-  line-height: 1.4rem;
+  line-height: var(--leading-body);
   color: hsl(var(--ink-soft));
 }

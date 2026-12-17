@@ -25,14 +25,14 @@
   font-weight: var(--heading-weight);
   letter-spacing: var(--heading-tracking);
   font-size: var(--text-lg);
-  line-height: 1.75rem;
+  line-height: var(--leading-snug);
 }
 
 .hint {
   display: block;
   margin-top: 2px;
   font-size: var(--text-sm);
-  line-height: 1.4rem;
+  line-height: var(--leading-body);
   color: hsl(var(--ink-soft));
 }
 

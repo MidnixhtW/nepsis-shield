@@ -132,7 +132,7 @@ export function ReaderVoiceSettings() {
         <span className={css.readerText}>
           <span className={css.readerName}>Ison under the reading</span>
           <span className={css.isonNote}>
-            A quiet held note beneath the prayers read aloud, as in Byzantine chant. Made on your phone; nothing to download.
+            A held note beneath the prayers read aloud, as in Byzantine chant. Made on this device, with nothing to download.
           </span>
         </span>
         <Switch aria-label="Ison under the reading" checked={ison} onCheckedChange={setIsonEnabled} />

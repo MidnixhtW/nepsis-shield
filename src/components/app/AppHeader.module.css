@@ -1,4 +1,6 @@
 .header {
+  /* A size container, so the name can drop out when large text leaves no room for it (below). */
+  container-type: inline-size;
   display: flex;
   min-width: 0;
   align-items: center;
@@ -32,8 +34,33 @@
   font-weight: 600;
   letter-spacing: var(--heading-tracking);
   font-size: var(--text-base);
-  line-height: 1.65rem;
+  line-height: var(--leading-body);
   color: hsl(var(--ink));
+}
+
+/* Off Today, the name is seen only from 1120px; narrower, the mark stands alone and the name is still read. */
+@media (max-width: 69.99rem) {
+  .nameWide {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+
+/* At 150% text and up on a phone the bar is too narrow for the whole name, so it goes rather than showing "N.". The
+   name is hidden only from sight, so the seal link is still read as "Nepsis Shield". */
+@container (max-width: 17.5rem) {
+  .name {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
 }
 
 /* Never wider than what the mark leaves, so the menu button cannot be pushed off screen. When even the mark alone
@@ -66,7 +93,7 @@
   padding-inline: var(--space-3);
   font-family: var(--font-ui);
   font-size: var(--text-sm);
-  line-height: 1.4rem;
+  line-height: var(--leading-body);
   font-weight: 600;
   color: hsl(var(--ink));
 }
@@ -116,6 +143,11 @@
 
 .lastItem {
   border-width: 0;
+}
+
+.helpClose {
+  margin-top: var(--space-2);
+  width: 100%;
 }
 
 /* Menu */
@@ -183,7 +215,7 @@
 .sectionTitle {
   padding: 0 var(--space-3) var(--space-2);
   font-size: var(--text-xs);
-  line-height: 1.15rem;
+  line-height: var(--leading-snug);
   font-weight: 600;
   color: hsl(var(--ink-soft));
 }
@@ -203,7 +235,7 @@
   padding: var(--space-2) var(--space-3);
   text-align: left;
   font-size: var(--text-sm);
-  line-height: 1.4rem;
+  line-height: var(--leading-body);
 }
 
 .rowButton {
@@ -243,7 +275,7 @@
   text-overflow: ellipsis;
   white-space: nowrap;
   font-size: var(--text-xs);
-  line-height: 1.15rem;
+  line-height: var(--leading-snug);
   color: hsl(var(--ink-soft));
 }
 
@@ -257,7 +289,7 @@
   gap: var(--space-3);
   padding-inline: var(--space-3);
   font-size: var(--text-sm);
-  line-height: 1.4rem;
+  line-height: var(--leading-body);
   color: hsl(var(--ink));
 }
 
@@ -280,6 +312,6 @@
   border-top: 1px solid hsl(var(--rule) / 0.45);
   padding: var(--space-3) var(--space-3) 0;
   font-size: var(--text-xs);
-  line-height: 1.15rem;
+  line-height: var(--leading-snug);
   color: hsl(var(--ink-soft));
 }

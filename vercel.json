@@ -18,8 +18,15 @@
       "destination": "/:section/:slug.html"
     },
     {
-      "source": "/((?!api/).*)",
+      "source": "/:app(today|pray|read|learn|me|settings|philokalia|prayers|counter|reflection|readings|catechesis)",
       "destination": "/index.html"
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/fasts",
+      "destination": "/feasts",
+      "permanent": true
     }
   ],
   "headers": [

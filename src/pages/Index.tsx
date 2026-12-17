@@ -102,11 +102,11 @@ function isLearnTab(x: string | null): x is LearnTab {
 }
 
 function resumeLabel(to: SectionTarget) {
-  if (to.section === "pray") return to.tab === "daily" ? "Continue prayer" : "Return to Prayer";
+  if (to.section === "pray") return to.tab === "daily" ? "Continue prayer" : "Back to Pray";
   if (to.section === "read") return "Continue reading";
-  if (to.section === "learn") return "Return to tools";
-  if (to.section === "me") return "Return to Me";
-  return "Return to Today";
+  if (to.section === "learn") return "Back to Learn";
+  if (to.section === "me") return "Back to Me";
+  return "Back to Today";
 }
 
 const Index = () => {
@@ -187,7 +187,7 @@ const Index = () => {
 
     saveGlobalResume({
       label: resumeLabel(to),
-      helper: to.section === "today" ? "Home base" : "Last place you opened.",
+      helper: to.section === "today" ? "Today's prayers and readings." : "Last place you opened.",
       target: { section: to.section, tab: to.tab, read: to.read },
     });
 

@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import { ChevronRight } from "@/components/icons";
 import { Link } from "react-router";
 import { buttonVariants } from "@/components/ui/button";
@@ -139,12 +140,13 @@ export function continueTile(groups: LauncherGroup[], recent: { to: string }[]):
 }
 
 // Shown above an open practice: the shared page header, with the section as its parent and the practice's star.
-export function SectionBackBar({ backTo, backLabel, title, favoriteTo }: { backTo: string; backLabel: string; title: string; favoriteTo?: string }) {
+/** actions: the page's own controls, shown before the favourite star. */
+export function SectionBackBar({ backTo, backLabel, title, favoriteTo, actions }: { backTo: string; backLabel: string; title: string; favoriteTo?: string; actions?: ReactNode }) {
   return (
     <PageHead
       title={title}
       parent={{ to: backTo, label: backLabel }}
-      actions={favoriteTo ? <FavoriteStar to={favoriteTo} label={title} /> : undefined}
+      actions={actions || favoriteTo ? <>{actions}{favoriteTo ? <FavoriteStar to={favoriteTo} label={title} /> : null}</> : undefined}
       className={css.intro}
     />
   );

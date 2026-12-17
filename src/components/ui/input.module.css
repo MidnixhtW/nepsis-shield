@@ -15,7 +15,7 @@
   border-width: 0;
   background-color: transparent;
   font-size: var(--text-sm);
-  line-height: 1.4rem;
+  line-height: var(--leading-body);
   font-weight: 500;
   color: hsl(var(--ink));
 }
@@ -26,13 +26,13 @@
 
 .input:disabled {
   cursor: not-allowed;
-  opacity: 0.5;
+  opacity: 0.6;
 }
 
 @media (min-width: 48rem) {
   .input {
     font-size: var(--text-sm);
-    line-height: 1.4rem;
+    line-height: var(--leading-snug);
   }
 }
 }

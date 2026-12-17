@@ -35,7 +35,7 @@
 
 .hint {
   font-size: var(--text-xs);
-  line-height: 1.15rem;
+  line-height: var(--leading-snug);
 }
 
 /* The heading face's figures: the interface face draws a slashed zero. */
@@ -49,18 +49,18 @@
 
 .footer {
   font-size: var(--text-sm);
-  line-height: 1.4rem;
+  line-height: var(--leading-body);
 }
 
 .toggle {
   position: absolute;
-  right: var(--space-3);
+  right: max(var(--space-3), env(safe-area-inset-right));
   top: max(0.75rem, env(safe-area-inset-top));
   min-height: var(--tap);
   border-radius: var(--radius);
   padding-inline: var(--space-3);
   font-size: var(--text-xs);
-  line-height: 1.15rem;
+  line-height: var(--leading-snug);
 }
 
 .leave {

@@ -66,7 +66,7 @@
   text-overflow: ellipsis;
   white-space: nowrap;
   font-size: var(--text-sm);
-  line-height: 1.4rem;
+  line-height: var(--leading-body);
 }
 
 .miniTitle {
@@ -111,7 +111,7 @@
 
 .topLabel {
   font-size: var(--text-sm);
-  line-height: 1.4rem;
+  line-height: var(--leading-body);
   font-weight: 600;
 }
 
@@ -157,13 +157,13 @@
   font-size: var(--text-title);
   line-height: 1.1;
   font-weight: 600;
-  letter-spacing: -0.025em;
+  letter-spacing: var(--heading-tracking);
 }
 
 .subtitle {
   margin-top: var(--space-2);
   font-size: var(--text-base);
-  line-height: 1.65rem;
+  line-height: var(--leading-body);
   color: hsl(var(--ink-soft));
 }
 
@@ -173,7 +173,7 @@
   gap: var(--space-2);
   margin-top: var(--space-2);
   font-size: var(--text-sm);
-  line-height: 1.4rem;
+  line-height: var(--leading-body);
   font-weight: 600;
   color: hsl(var(--ink));
 }
@@ -189,7 +189,7 @@
   max-width: 28rem;
   margin: var(--space-3) auto 0;
   font-size: var(--text-base);
-  line-height: 1.65rem;
+  line-height: var(--leading-body);
   color: hsl(var(--ink-soft));
 }
 
@@ -211,7 +211,7 @@
 
 .partTitle {
   font-size: var(--text-sm);
-  line-height: 1.4rem;
+  line-height: var(--leading-body);
   font-weight: 600;
   color: hsl(var(--ink));
 }
@@ -231,7 +231,7 @@
   display: flex;
   justify-content: space-between;
   font-size: var(--text-sm);
-  line-height: 1.4rem;
+  line-height: var(--leading-body);
   /* The heading face's figures: the interface face draws a slashed zero. */
   font-family: var(--font-heading);
   font-variant-numeric: lining-nums tabular-nums;
@@ -278,7 +278,7 @@
   border: var(--hairline);
   border-radius: var(--radius);
   font-size: var(--text-sm);
-  line-height: 1.4rem;
+  line-height: var(--leading-body);
   font-weight: 600;
   color: hsl(var(--ink-soft));
 }
@@ -328,7 +328,7 @@
 
 .panelNote {
   font-size: var(--text-sm);
-  line-height: 1.4rem;
+  line-height: var(--leading-body);
   color: hsl(var(--ink-soft));
 }
 
@@ -361,7 +361,7 @@
   width: 3rem;
   text-align: right;
   font-size: var(--text-sm);
-  line-height: 1.4rem;
+  line-height: var(--leading-body);
   /* The heading face's figures: the interface face draws a slashed zero. */
   font-family: var(--font-heading);
   font-variant-numeric: lining-nums tabular-nums;
@@ -387,7 +387,7 @@
 
 .choicesTitle {
   font-size: var(--text-sm);
-  line-height: 1.4rem;
+  line-height: var(--leading-body);
   font-weight: 600;
   color: hsl(var(--ink-soft));
 }
@@ -435,7 +435,7 @@
 .trackSubtitle {
   display: block;
   font-size: var(--text-sm);
-  line-height: 1.4rem;
+  line-height: var(--leading-body);
   color: hsl(var(--ink-soft));
 }
 
@@ -456,6 +456,6 @@
 .footnote {
   margin-top: var(--space-3);
   font-size: var(--text-sm);
-  line-height: 1.4rem;
+  line-height: var(--leading-body);
   color: hsl(var(--ink-soft));
 }

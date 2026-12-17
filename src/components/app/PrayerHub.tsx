@@ -5,7 +5,7 @@ import { DailyPrayerFlow } from "@/components/app/DailyPrayerFlow";
 import { PrayerRule } from "@/components/app/PrayerRule";
 import { PrayerBook } from "@/components/app/PrayerBook";
 import { CommemorationList } from "@/components/app/CommemorationList";
-import { JesusPrayerCounter } from "@/components/app/JesusPrayerCounter";
+import { COUNTER_HEAD_SLOT, JesusPrayerCounter } from "@/components/app/JesusPrayerCounter";
 import { DailyReflection } from "@/components/app/DailyReflection";
 import { PreparationChecklist } from "@/components/app/PreparationChecklist";
 import { StillnessTimer } from "@/components/app/StillnessTimer";
@@ -71,7 +71,7 @@ const launcher: LauncherGroup[] = [
     title: "At home",
     tiles: [
       { to: "/pray?tab=family", label: "Family", hint: "Evening prayer and saint stories" },
-      { to: "/pray?tab=sleep", label: "Sleep", hint: "Quiet prayers for the night" },
+      { to: "/pray?tab=sleep", label: "Sleep", hint: "Prayers for the night" },
     ],
   },
 ];
@@ -183,7 +183,11 @@ export function PrayerHub({ tab }: { tab: PrayerTab | null }) {
   const personal = isPersonalTab(tab);
   return (
     <div className={css.practice}>
-      <SectionBackBar backTo={personal ? "/me" : "/pray"} backLabel={personal ? "Me" : "Pray"} title={titles[tab]} favoriteTo={`${personal ? "/me" : "/pray"}?tab=${tab}`} />
+      <SectionBackBar backTo={personal ? "/me" : "/pray"} backLabel={personal ? "Me" : "Pray"} title={titles[tab]}
+        favoriteTo={`${personal ? "/me" : "/pray"}?tab=${tab}`}
+        // The counter puts its "Daily count" button here, beside the star, so the rope starts higher on a phone.
+        actions={tab === "counter" ? <span id={COUNTER_HEAD_SLOT} className={css.headSlot} /> : undefined}
+      />
       {content[tab]}
     </div>
   );

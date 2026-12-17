@@ -3,17 +3,17 @@
   position: fixed;
   inset: 0;
   z-index: 50;
-  background-color: rgb(0 0 0 / 0.7);
+  background-color: var(--scrim);
 }
 
 .overlay[data-state="open"],
 .content[data-state="open"] {
-  animation: fadeIn 150ms ease-out;
+  animation: fadeIn var(--fast) var(--ease);
 }
 
 .overlay[data-state="closed"],
 .content[data-state="closed"] {
-  animation: fadeOut 150ms ease-out;
+  animation: fadeOut var(--fast) var(--ease);
 }
 
 .content {
@@ -68,7 +68,7 @@
 
 .description {
   font-size: var(--text-sm);
-  line-height: 1.4rem;
+  line-height: var(--leading-body);
   color: hsl(var(--ink-soft));
 }
 

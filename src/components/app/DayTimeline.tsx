@@ -6,8 +6,9 @@ import css from "./DayTimeline.module.css";
 
 // The day's practice set out like the order of the day in a prayer book: four lines, each a place to go, with a
 // plain lowercase word at the right when it is said or when its hour has come. At midnight the words clear again: nothing
-// carries over to the next day, so there is no streak to keep or lose.
-export function DayTimeline() {
+// carries over to the next day, so there is no streak to keep or lose. `skip` leaves out the hour the card above
+// already offers, so the same prayer is not listed twice in a row.
+export function DayTimeline({ skip }: { skip?: string }) {
   const now = useNow();
   const { today, lastNight } = useDailyRhythm();
   const hour = currentPrayerHour(now);
@@ -19,11 +20,12 @@ export function DayTimeline() {
     { key: "night", label: "Night prayers", to: "/pray?tab=daily&begin=night", done: nightSaid, current: hour === "night" },
   ];
   const doneCount = steps.filter((step) => step.done).length;
+  const shown = steps.filter((step) => step.key !== skip);
 
   return (
     <nav aria-label={`Today's prayer: ${doneCount} of ${steps.length} said`} className={css.nav}>
       <ol className={css.order}>
-        {steps.map((step) => {
+        {shown.map((step) => {
           const status = step.done ? "said" : step.current ? "now" : "";
           return (
             <li key={step.key}>

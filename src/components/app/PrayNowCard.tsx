@@ -35,9 +35,10 @@ const MODE_NAMES: Record<PrayerMode, string> = {
   watch: "The Watch rule",
 };
 
+// "about 2 minutes", with the figure in the heading face (the interface face draws a slashed zero).
 function lengthFor(time: PrayerTime, mode: PrayerMode) {
   const minutes = prayerMinutes(time, mode);
-  return minutes === 1 ? "About a minute." : `About ${minutes} minutes.`;
+  return minutes === 1 ? "about a minute" : <>about <span className="figures">{minutes}</span> minutes</>;
 }
 
 export function PrayNowCard() {
@@ -67,9 +68,7 @@ export function PrayNowCard() {
             </p>
           ) : western ? null : (
             <p className={css.meta}>
-              <span className={css.minutes}>
-                {MODE_NAMES[mode]}, {lengthFor(time, mode).replace(/^About/, "about").replace(/\.$/, "")}.
-              </span>{" "}
+              {MODE_NAMES[mode]}, {lengthFor(time, mode)}.{" "}
               <Link to="/pray?tab=daily" className={css.change}>
                 Change length
               </Link>
@@ -83,7 +82,8 @@ export function PrayNowCard() {
           </Link>
         </Button>
       </div>
-      <DayTimeline />
+      {/* The hour offered above is not listed again below it. A Western office is a different prayer, so it stays. */}
+      <DayTimeline skip={western ? undefined : time} />
       {favorites.length ? (
         <nav aria-label="Favorites" className={css.favorites}>
           {favorites.slice(0, 6).map((favorite) => (

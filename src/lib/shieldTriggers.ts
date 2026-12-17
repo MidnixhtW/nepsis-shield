@@ -26,7 +26,7 @@ export const helpItems: HelpItem[] = [
     key: "tempted",
     label: "Tempted",
     passion: "Temptation",
-    line: "Interrupt the spiral.",
+    line: "Stop and pray before the next thought.",
     target: { section: "pray", tab: "prep" },
   },
   {
@@ -53,7 +53,7 @@ export const helpItems: HelpItem[] = [
     key: "tired",
     label: "Tired",
     passion: "Weariness",
-    line: "Use the short rule.",
+    line: "Pray the short version of your rule of prayer.",
     target: { section: "pray", tab: "daily" },
   },
   {
@@ -65,7 +65,7 @@ export const helpItems: HelpItem[] = [
   {
     key: "sleepless",
     label: "Can't sleep",
-    line: "Quiet prayers for the night.",
+    line: "Prayers for the night.",
     target: { section: "pray", tab: "sleep" },
   },
   {
@@ -76,7 +76,7 @@ export const helpItems: HelpItem[] = [
   },
   {
     key: "dry",
-    label: "Dry",
+    label: "Spiritually dry",
     line: "Read one passage.",
     target: { section: "read", read: "daily" },
   },

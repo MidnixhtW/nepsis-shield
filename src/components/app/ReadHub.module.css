@@ -29,7 +29,7 @@
   border-bottom: 2px solid transparent;
   padding-inline: var(--space-4);
   font-size: var(--text-sm);
-  line-height: 1.4rem;
+  line-height: var(--leading-body);
   color: hsl(var(--ink-soft));
   text-decoration: none;
 }

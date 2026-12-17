@@ -1,5 +1,8 @@
+import { useState } from "react";
 import { Link } from "react-router";
-import { LOOK_AROUND_STATE } from "@/lib/appEvents";
+import { LOOK_AROUND_STATE, ONBOARDING_KEY } from "@/lib/appEvents";
+import { getStoredItem } from "@/lib/deviceStorage";
+import { BEEN_HERE_KEY } from "@/lib/recentPlaces";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { PageContainer } from "@/components/app/PageContainer";
@@ -8,6 +11,8 @@ import { CURRENT_BUILD, CURRENT_VERSION, RELEASE_NOTES } from "@/lib/releaseInfo
 import css from "./ReleaseNotes.module.css";
 
 export default function ReleaseNotes() {
+  // Someone arriving from a search or a shared link has no app to go back to yet.
+  const [newcomer] = useState(() => !getStoredItem<boolean>(ONBOARDING_KEY) && !getStoredItem<boolean>(BEEN_HERE_KEY));
   return (
     <PageContainer>
       <PageHead
@@ -15,7 +20,7 @@ export default function ReleaseNotes() {
         parent={{ to: "/about", label: "About" }}
         actions={
           <>
-            <Button asChild variant="outline" size="sm"><Link to="/today" state={LOOK_AROUND_STATE}>Back to app</Link></Button>
+            <Button asChild variant="outline" size="sm"><Link to="/today" state={LOOK_AROUND_STATE}>{newcomer ? "Open the app" : "Back to app"}</Link></Button>
             <Button asChild variant="outline" size="sm"><Link to="/download">Install</Link></Button>
           </>
         }

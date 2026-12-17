@@ -2,9 +2,23 @@
   position: relative;
   display: block;
   width: 100%;
-  max-width: 19rem;
+  /* Small enough that the whole loop and its count fit on one phone screen (the drawing is 300 by 486). */
+  max-width: clamp(12rem, calc((100dvh - 20rem) * 300 / 486), 19rem);
   margin-inline: auto;
   border-radius: var(--radius);
+  /* No double-tap zoom on iPhone, so two quick taps count two knots. */
+  touch-action: manipulation;
+}
+
+/* On Night watch the page is black, so the black cord would vanish: it takes the soft red ink to show the loop. */
+:global(html.night-watch) .cord {
+  stroke: hsl(var(--ink-soft));
+}
+
+/* The same lift RopeArt gives the knots on the dark themes, so the black wool reads on a near-black page. A lit knot's
+   own filter (set inline) replaces this one. */
+:global(html:is(.dark, .vigil, .lenten, .midnight, .night-watch)) .wool {
+  filter: brightness(1.9) sepia(0.25);
 }
 
 .drawing {
@@ -50,13 +64,13 @@
   line-height: 2.5rem;
   font-weight: 600;
   font-variant-numeric: lining-nums tabular-nums;
-  letter-spacing: -0.025em;
+  letter-spacing: var(--heading-tracking);
 }
 
 .line {
   margin-top: var(--space-1);
   font-size: var(--text-sm);
-  line-height: 1.4rem;
+  line-height: var(--leading-body);
   color: hsl(var(--ink-soft));
 }
 

@@ -73,7 +73,7 @@ export default function FieldManual() {
       <div className={css.cards}>
         {/* Search first: someone under pressure should reach their card in two taps, not by scrolling. */}
         <Card className={css.searchCard}>
-          <label htmlFor="manual-search" className={css.searchLabel}>What do you need right now?</label>
+          <label htmlFor="manual-search" className={css.searchLabel}>Search the guide</label>
           <div className={css.searchField}>
             <Search className={css.searchIcon} />
             <Input
@@ -128,8 +128,8 @@ export default function FieldManual() {
 
         {shownRoles.length ? (
           <Card className={css.card}>
-            <h2 className={css.cardTitle}>Briefs by role</h2>
-            <p className={css.cardLead}>For daily use, before a shift or after a call. Your role is open.</p>
+            <h2 className={css.cardTitle}>Prayers by role</h2>
+            <p className={css.cardLead}>For before a shift or after a call. Your role from Settings is open below.</p>
             <Accordion type="single" collapsible className={css.accordion} defaultValue={q && shownRoles.length === 1 ? shownRoles[0].mode : (openRole ?? mode)} key={`roles-${q}-${open}`}>
               {shownRoles.map((section) => {
                 const copy = `${section.title}\n${section.focus}\n\nPrayer:\n${section.prayer}\n\nChecklist:\n${section.checklist.map((item, i) => `${i + 1}. ${item}`).join("\n")}\n\nAfter:\n${section.after}`;
@@ -140,7 +140,6 @@ export default function FieldManual() {
                     </AccordionTrigger>
                     <AccordionContent className={css.content}>
                       <div>
-                        <h3 className={css.briefTitle}>{section.title}</h3>
                         <p className={css.focus}>{section.focus}</p>
                         <blockquote className={classes("scripture-text", css.briefPrayer)}>{section.prayer}</blockquote>
                         <ul className={classes(css.steps, css.checklist)}>
@@ -148,7 +147,7 @@ export default function FieldManual() {
                         </ul>
                         <p className={css.after}><span className={css.afterLabel}>After:</span> {section.after}</p>
                         <Button type="button" size="sm" variant="outline" className={css.copyBrief} onClick={() => copyText(section.title, copy)}>
-                          Copy brief
+                          Copy prayer and steps
                         </Button>
                       </div>
                     </AccordionContent>

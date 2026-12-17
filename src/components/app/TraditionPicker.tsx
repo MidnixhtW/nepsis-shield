@@ -34,7 +34,10 @@ export function TraditionPicker({ onChosen }: { onChosen?: (tradition: Tradition
                 <span className={classes(css.title, selected && css.titleSelected)}>{option.title}</span>
                 <span className={css.description}>{option.description}</span>
               </span>
-              <Check aria-hidden className={classes(css.check, selected && css.checkSelected)} />
+              {/* The same round mark as the other setup choices: an empty ring until chosen, so the rows read as choices. */}
+              <span aria-hidden className={classes(css.mark, selected && css.markSelected)}>
+                <Check className={css.check} />
+              </span>
             </button>
           </div>
         );

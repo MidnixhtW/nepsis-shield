@@ -1,6 +1,8 @@
-import type { ReactNode } from "react";
+import { useState, type ReactNode } from "react";
 import { Link, NavLink } from "react-router";
-import { LOOK_AROUND_STATE } from "@/lib/appEvents";
+import { LOOK_AROUND_STATE, ONBOARDING_KEY } from "@/lib/appEvents";
+import { getStoredItem } from "@/lib/deviceStorage";
+import { BEEN_HERE_KEY } from "@/lib/recentPlaces";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { PageContainer } from "@/components/app/PageContainer";
@@ -92,7 +94,7 @@ const PRIVACY: Section[] = [
     body: (
       <>
         <p>
-          Settings, your prayer rule, counts, reflections and confession notes, reading progress, favorites, prayers you are learning, and the days
+          Settings, your rule of prayer, counts, reflections and confession notes, reading progress, favorites, prayers you are learning, and the days
           and recordings saved for offline use are kept in your browser's or phone's storage. They never leave the device unless you export them.
           Encrypted backups are locked with a passphrase only you know; we cannot open them.
         </p>
@@ -116,7 +118,7 @@ const PRIVACY: Section[] = [
         <List
           items={[
             <>
-              <span className={css.term}>Local storage:</span> settings, your prayer rule, progress, favorites, notes,
+              <span className={css.term}>Local storage:</span> settings, your rule of prayer, progress, favorites, notes,
               prayers you are learning, and the prayer groups you belong to. It stays until you delete it.
             </>,
             <>
@@ -163,7 +165,7 @@ const PRIVACY: Section[] = [
           close the group, which deletes it at once.
         </p>
         <p>
-          <span className={css.term}>Prayer reminder notifications (only if you turn them on).</span> If you turn on prayer reminders in a browser or the web app, our server keeps what it needs to send them: the push address your browser gives us (it does not name you), your time zone, the reminder times you chose, and the date each reminder last went out. Turning every reminder off deletes it at once, and it is deleted automatically if you do not open the app for four months. The Android app's reminders never leave your phone. Notifications are
+          <span className={css.term}>Prayer reminder notifications (only if you turn them on).</span> If you turn on prayer reminders in a browser or the web app, our server keeps what it needs to send them: the address your browser gives us for notifications (it does not name you), your time zone, the reminder times you chose, and the date each reminder last went out. Turning every reminder off deletes it at once, and it is deleted automatically if you do not open the app for four months. The Android app's reminders never leave your phone. Notifications are
           delivered through your browser's own push service (Google, Apple, Mozilla or Microsoft), which sees only an encrypted message.
         </p>
         <p>
@@ -241,7 +243,7 @@ const PRIVACY: Section[] = [
     body: (
       <p>
         Connections use HTTPS, group links are long random codes, the creator's key is stored only as a one-way hash, and backups can be encrypted
-        on your device. No system is perfectly secure, so treat a group link like a house key and share it only with people you trust.
+        on your device (PBKDF2 and AES-GCM). No system is perfectly secure, so treat a group link like a house key and share it only with people you trust.
       </p>
     ),
   },
@@ -380,6 +382,8 @@ const CONTENT: Record<LegalDoc, Section[]> = { privacy: PRIVACY, terms: TERMS, c
 /** The Privacy Policy and Terms of Use, in plain words, and the short page left at the old Cookie Policy address. */
 export default function Legal({ doc }: { doc: LegalDoc }) {
   const meta = DOCS[doc];
+  // Someone arriving from a search or a shared link has no app to go back to yet.
+  const [newcomer] = useState(() => !getStoredItem<boolean>(ONBOARDING_KEY) && !getStoredItem<boolean>(BEEN_HERE_KEY));
   return (
     <PageContainer width="compact">
       <PageHead
@@ -387,7 +391,7 @@ export default function Legal({ doc }: { doc: LegalDoc }) {
         parent={{ to: "/about", label: "About" }}
         actions={
           <Button asChild variant="outline" size="sm">
-            <Link to="/today" state={LOOK_AROUND_STATE}>Back to app</Link>
+            <Link to="/today" state={LOOK_AROUND_STATE}>{newcomer ? "Open the app" : "Back to app"}</Link>
           </Button>
         }
       />

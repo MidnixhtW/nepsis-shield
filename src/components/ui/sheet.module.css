@@ -3,15 +3,15 @@
   position: fixed;
   inset: 0;
   z-index: 50;
-  background-color: rgb(0 0 0 / 0.7);
+  background-color: var(--scrim);
 }
 
 .overlay[data-state="open"] {
-  animation: fadeIn 150ms;
+  animation: fadeIn var(--fast) var(--ease);
 }
 
 .overlay[data-state="closed"] {
-  animation: fadeOut 150ms;
+  animation: fadeOut var(--fast) var(--ease);
 }
 
 .content {
@@ -29,11 +29,11 @@
 }
 
 .content[data-state="open"] {
-  animation: slideIn 300ms cubic-bezier(0.32, 0.72, 0, 1);
+  animation: slideIn var(--slow) var(--ease);
 }
 
 .content[data-state="closed"] {
-  animation: slideOut 200ms cubic-bezier(0.32, 0.72, 0, 1);
+  animation: slideOut var(--medium) var(--ease);
 }
 
 /* Reduced motion: the menu fades in place instead of sliding. */
@@ -97,7 +97,7 @@
 
 .description {
   font-size: var(--text-sm);
-  line-height: 1.4rem;
+  line-height: var(--leading-body);
   color: hsl(var(--ink-soft));
 }
 

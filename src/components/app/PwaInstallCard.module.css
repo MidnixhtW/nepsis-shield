@@ -14,9 +14,9 @@
 
 .title {
   font-size: var(--text-lg);
-  line-height: 1.75rem;
+  line-height: var(--leading-snug);
   font-weight: 600;
-  letter-spacing: -0.025em;
+  letter-spacing: var(--heading-tracking);
 }
 
 .status {
@@ -66,7 +66,7 @@
   border-radius: var(--radius);
   padding: var(--space-2) var(--space-4);
   font-size: var(--text-sm);
-  line-height: 1.4rem;
+  line-height: var(--leading-body);
   font-weight: 600;
   color: hsl(var(--ink));
 }
@@ -83,7 +83,7 @@
   display: grid;
   gap: var(--space-3);
   font-size: var(--text-sm);
-  line-height: 1.4rem;
+  line-height: var(--leading-body);
 }
 
 @media (min-width: 40rem) {

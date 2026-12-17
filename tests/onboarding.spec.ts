@@ -48,7 +48,7 @@ test("create a personalized daily rule during onboarding", async ({ page }) => {
   await expect(onboarding.getByLabel("Rule so far")).toContainText("Rule for daily prayer");
   await onboarding.getByRole("button", { name: "Continue" }).click();
 
-  await onboarding.getByRole("radio", { name: /Two-minute rule/ }).click();
+  await onboarding.getByRole("radio", { name: /Two minutes, three times a day/ }).click();
   await onboarding.getByRole("button", { name: "Continue" }).click();
 
   await expect(onboarding.getByText("Rule of prayer", { exact: true })).toBeVisible();
@@ -82,7 +82,7 @@ test("skipping setup stays on Today and leaves a way back to setup", async ({ pa
   await expect(page.getByRole("region", { name: "Set up a rule of prayer" }).getByRole("button", { name: "Set up", exact: true })).toBeVisible();
 });
 
-test("from a public page, Back to app opens Today to look around, and setup is one tap away", async ({ page }) => {
+test("from a public page, Open the app opens Today to look around, and setup is one tap away", async ({ page }) => {
   await page.addInitScript(() => {
     if (!sessionStorage.getItem("test:cleared")) {
       localStorage.clear();
@@ -91,7 +91,7 @@ test("from a public page, Back to app opens Today to look around, and setup is o
     sessionStorage.setItem("nepsis-shield:st-michael-intro-seen:historic-icon-v1", "true");
   });
   await page.goto("/about");
-  await page.getByRole("link", { name: "Back to app", exact: true }).click();
+  await page.getByRole("link", { name: "Open the app", exact: true }).click();
   await expect(page).toHaveURL(/\/today$/);
   await expect(page.getByRole("dialog")).toHaveCount(0);
 

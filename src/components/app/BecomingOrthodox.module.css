@@ -11,7 +11,7 @@
   font-size: var(--text-xl);
   line-height: var(--leading-tight);
   font-weight: 600;
-  letter-spacing: -0.025em;
+  letter-spacing: var(--heading-tracking);
 }
 
 .intro {
@@ -87,13 +87,13 @@
   font-size: var(--text-lg);
   line-height: var(--leading-tight);
   font-weight: 600;
-  letter-spacing: -0.025em;
+  letter-spacing: var(--heading-tracking);
 }
 
 .stageMeta {
   margin-top: var(--space-1);
   font-size: var(--text-sm);
-  line-height: 1.4rem;
+  line-height: var(--leading-body);
   color: hsl(var(--ink-soft));
 }
 
@@ -107,7 +107,7 @@
 .subhead {
   margin-top: var(--space-5);
   font-size: var(--text-sm);
-  line-height: 1.4rem;
+  line-height: var(--leading-body);
   font-weight: 600;
 }
 
@@ -147,7 +147,7 @@
   padding-block: var(--space-3);
   text-align: left;
   font-size: var(--text-sm);
-  line-height: 1.4rem;
+  line-height: var(--leading-body);
 }
 
 @media (hover: hover) {
@@ -183,6 +183,23 @@
   text-decoration-line: line-through;
 }
 
+.stepLinks {
+  margin-top: var(--space-2);
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+  font-size: var(--text-sm);
+}
+
+.stepLink {
+  display: inline-flex;
+  min-height: var(--tap);
+  align-items: center;
+  color: hsl(var(--ink));
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
 .actions {
   margin-top: var(--space-5);
   display: flex;
@@ -192,13 +209,13 @@
 
 .groupTrigger {
   font-size: var(--text-base);
-  line-height: 1.65rem;
+  line-height: var(--leading-body);
   font-weight: 600;
 }
 
 .backgroundTrigger {
   font-size: var(--text-sm);
-  line-height: 1.4rem;
+  line-height: var(--leading-body);
   font-weight: 600;
 }
 
@@ -220,7 +237,7 @@
 
 .term {
   font-size: var(--text-sm);
-  line-height: 1.4rem;
+  line-height: var(--leading-body);
   font-weight: 600;
 }
 

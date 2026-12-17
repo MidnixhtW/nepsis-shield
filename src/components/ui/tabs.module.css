@@ -2,7 +2,7 @@
 .list {
   display: flex;
   max-width: 100%;
-  touch-action: pan-x;
+  touch-action: pan-x pan-y;
   align-items: stretch;
   justify-content: flex-start;
   overflow-x: auto;
@@ -28,7 +28,7 @@
   border-bottom: 2px solid transparent;
   padding-inline: var(--space-4);
   font-size: var(--text-sm);
-  line-height: 1.4rem;
+  line-height: var(--leading-body);
   color: hsl(var(--ink-soft));
 }
 

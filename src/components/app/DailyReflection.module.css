@@ -9,27 +9,16 @@
   gap: var(--space-4);
 }
 
-.title {
-  font-size: var(--text-lg);
-  line-height: 1.75rem;
-  font-weight: 600;
-  letter-spacing: -0.025em;
-}
-
 .muted {
   font-size: var(--text-sm);
-  line-height: 1.4rem;
+  line-height: var(--leading-body);
   color: hsl(var(--ink-soft));
-}
-
-.intro {
-  margin-top: var(--space-1);
 }
 
 .status {
   flex-shrink: 0;
   font-size: var(--text-sm);
-  line-height: 1.4rem;
+  line-height: var(--leading-body);
   font-weight: 500;
 }
 
@@ -85,7 +74,7 @@
 
 .label {
   font-size: var(--text-sm);
-  line-height: 1.4rem;
+  line-height: var(--leading-body);
   font-weight: 500;
   color: hsl(var(--ink));
 }

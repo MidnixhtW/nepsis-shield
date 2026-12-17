@@ -49,14 +49,21 @@
   top: 50%;
 }
 
+/* A small chip on the page colour, so the words stay readable where they cross a bead. */
 .hint {
   pointer-events: none;
   position: absolute;
-  inset-inline: 0;
+  left: 50%;
   bottom: var(--space-2);
+  max-width: calc(100% - var(--space-4));
+  width: max-content;
+  transform: translateX(-50%);
+  border-radius: var(--radius);
+  background-color: hsl(var(--page));
+  padding-inline: var(--space-2);
   text-align: center;
   font-size: var(--text-sm);
-  line-height: 1.4rem;
+  line-height: var(--leading-body);
   color: hsl(var(--ink-soft));
 }
 
@@ -104,6 +111,6 @@
 
 .holdHint {
   font-size: var(--text-sm);
-  line-height: 1.4rem;
+  line-height: var(--leading-body);
   color: hsl(var(--ink-soft));
 }

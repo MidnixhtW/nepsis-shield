@@ -12,6 +12,16 @@ const Toaster = ({ ...props }: ToasterProps) => {
   return (
     <Sonner
       theme={toasterTheme}
+      // On a phone the toast sits above the bottom tabs (their height from AppShell.module.css), not over them.
+      mobileOffset={{ bottom: "calc(var(--space-2) + 3rem + var(--space-1) + 1px + env(safe-area-inset-bottom) + var(--space-2))" }}
+      // Sonner's own colour variables, set from the theme so the toast is not a white card on a dark page.
+      style={
+        {
+          "--normal-bg": "hsl(var(--page))",
+          "--normal-text": "hsl(var(--ink))",
+          "--normal-border": "hsl(var(--rule))",
+        } as React.CSSProperties
+      }
       toastOptions={{
         classNames: {
           toast: css.toast,

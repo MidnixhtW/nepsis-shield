@@ -6,7 +6,7 @@
 .groupTitle {
   margin-bottom: var(--space-3);
   font-size: var(--text-lg);
-  line-height: 1.75rem;
+  line-height: var(--leading-snug);
 }
 
 .groupTitleList {
@@ -29,11 +29,13 @@
   display: none;
 }
 
+/* On wider screens the row lines up with the page. 4px of room on each side keeps the focus ring from being clipped
+   by the scrolling row. */
 @media (min-width: 40rem) {
   .shelf {
-    margin-inline: 0;
-    scroll-padding-inline: 0;
-    padding-inline: 0;
+    margin: -4px -4px 0;
+    scroll-padding-inline: 4px;
+    padding: 4px 4px var(--space-2);
   }
 }
 
@@ -52,6 +54,14 @@
 .tile {
   display: block;
   border-radius: calc(var(--radius) / 2);
+  transition: background-color var(--fast) var(--ease);
+}
+
+/* The same wash as the list rows below, showing round the title. */
+@media (hover: hover) {
+  .tile:hover {
+    background-color: hsl(var(--hover));
+  }
 }
 
 .tileFrame {
@@ -74,6 +84,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .tile,
   .tileArt {
     transition: none;
   }
@@ -235,7 +246,7 @@
   font-family: var(--font-heading);
   font-variant-numeric: oldstyle-nums;
   font-size: var(--text-xs);
-  line-height: 1.15rem;
+  line-height: var(--leading-snug);
   color: hsl(var(--ink-soft));
 }
 

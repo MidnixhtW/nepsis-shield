@@ -22,7 +22,7 @@ const needs: Array<{ id: Need; label: string; line: string }> = [
   { id: "peace", label: "Peace", line: "Steadiness and calm in prayer." },
   { id: "discipline", label: "Discipline", line: "A small daily rule." },
   { id: "scripture", label: "Scripture", line: "Read and reflect." },
-  { id: "temptation", label: "Temptation", line: "Interrupt the spiral." },
+  { id: "temptation", label: "Temptation", line: "Stop and pray before the next thought." },
   { id: "sleep", label: "Sleep", line: "Close the day with prayer." },
   { id: "learn", label: "Learn", line: "Understand the faith." },
 ];
@@ -57,8 +57,8 @@ const routes: Record<Need, Array<{ label: string; line: string; to: string }>> =
   ],
   sleep: [
     { label: "Sleep mode", line: "Night prayer, dim screen, timer.", to: "/pray?tab=sleep" },
-    { label: "Evening prayer", line: "Use the daily prayer flow at night.", to: "/pray?tab=daily" },
-    { label: "Stillness", line: "A quiet timer if sleep is delayed.", to: "/pray?tab=counter" },
+    { label: "Evening prayer", line: "Open the evening prayers.", to: "/pray?tab=daily" },
+    { label: "Stillness", line: "A timer for when sleep will not come.", to: "/pray?tab=counter" },
   ],
   learn: [
     { label: "Start guide", line: "The simplest overview.", to: "/learn?tab=welcome" },

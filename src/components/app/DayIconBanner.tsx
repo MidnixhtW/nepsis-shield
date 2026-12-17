@@ -53,8 +53,8 @@ export function DayIconBanner({
   const headingIsDate = ordinary && !firstSaint;
   const line = [
     headingIsDate ? clockTime(now, role) : clockDate(now, role, today),
-    westernSeason ?? "",
     named.time,
+    westernSeason ?? "",
     !ordinary && firstSaint ? `We remember ${firstSaint}` : "",
   ]
     .filter(Boolean)
@@ -109,6 +109,8 @@ export function DayIconBanner({
               width={icon.width}
               height={icon.height}
               decoding="async"
+              // Usually the largest thing on the first screen, so the browser fetches it before other images.
+              fetchPriority="high"
               // A definite height before the file arrives, so the words below do not jump when it loads. The stylesheet
               // caps it to part of the screen, or less where the phone is too narrow for the icon's proportions.
               style={{ "--icon-ratio": (icon.height / icon.width).toFixed(4) } as CSSProperties}
@@ -141,7 +143,7 @@ function ShareDayButton({ card }: { card: ShareCardInput }) {
       const result = await shareCard(card, "today.png");
       if (result === "saved") toast.success("Image saved.");
     } catch (error) {
-      if ((error as Error)?.name !== "AbortError") toast.error("Couldn't make the image on this phone.");
+      if ((error as Error)?.name !== "AbortError") toast.error("Couldn't make the image on this device.");
     } finally {
       setBusy(false);
     }

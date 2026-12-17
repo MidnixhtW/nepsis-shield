@@ -252,7 +252,7 @@ function PatronShelf() {
 }
 
 const GREETING_CONNECTED = "Ask plainly. Answers come from Claude, guided to speak from Scripture and the Fathers. Bring anything weighty to your priest.";
-const GREETING_OFFLINE = "Ask plainly; this guide will answer from its built-in Orthodox source notes.";
+const GREETING_OFFLINE = "Ask a question. Answers come from Orthodox notes kept in the app.";
 
 export default function PhilokaliaGuide() {
   const [input, setInput] = useState("");
@@ -340,7 +340,7 @@ export default function PhilokaliaGuide() {
   return (
     <PageContainer width="wide">
       <PageHead
-        title="Philokalia Guide"
+        title="Philokalia guide"
         parent={{ to: "/learn", label: "Learn" }}
       />
 
@@ -351,12 +351,12 @@ export default function PhilokaliaGuide() {
               <TabsTrigger value="ask" className={css.tab}>Ask</TabsTrigger>
               <TabsTrigger value="patrons" className={css.tab}>Patrons</TabsTrigger>
               <TabsTrigger value="sources" className={css.tab}>Sources</TabsTrigger>
-              <TabsTrigger value="rule" className={css.tab}>Rule</TabsTrigger>
+              <TabsTrigger value="rule" className={css.tab}>How to use</TabsTrigger>
             </TabsList>
 
             <TabsContent value="ask" className={css.tabPanel}>
               <div className={css.stack}>
-                <SectionCard title="Ask Philokalia Guide">
+                <SectionCard title="Ask the guide">
                   <div className={css.messages}>
                     {messages.map((message, index) => (
                       <div
@@ -364,7 +364,7 @@ export default function PhilokaliaGuide() {
                         className={classes(css.message, message.role !== "guide" && css.messageMine)}
                       >
                         <p className={css.speaker}>
-                          {message.role === "guide" ? "Philokalia Guide" : "You"}
+                          {message.role === "guide" ? "Guide" : "You"}
                         </p>
                         <p className={css.messageText}>{message.text}</p>
                       </div>

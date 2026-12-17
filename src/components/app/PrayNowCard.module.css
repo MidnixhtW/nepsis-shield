@@ -21,14 +21,8 @@
 .meta {
   margin-top: var(--space-1);
   font-size: var(--text-sm);
-  line-height: 1.4rem;
+  line-height: var(--leading-body);
   color: hsl(var(--ink-soft));
-}
-
-/* Minute counts in the heading face with old-style figures: no slashed zeros. */
-.minutes {
-  font-family: var(--font-heading);
-  font-variant-numeric: oldstyle-nums;
 }
 
 .change {
@@ -53,7 +47,7 @@
   flex-shrink: 0;
   padding-inline: var(--space-6);
   font-size: var(--text-base);
-  line-height: 1.65rem;
+  line-height: var(--leading-body);
   font-weight: 600;
 }
 
@@ -79,7 +73,7 @@
   border: var(--hairline);
   border-radius: var(--radius);
   font-size: var(--text-sm);
-  line-height: 1.4rem;
+  line-height: var(--leading-body);
   font-weight: 600;
 }
 

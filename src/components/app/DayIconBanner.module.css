@@ -140,7 +140,7 @@
   text-wrap: balance;
   font-family: var(--font-heading);
   font-size: var(--text-base);
-  line-height: 1.65rem;
+  line-height: var(--leading-body);
   color: hsl(var(--ink-soft));
   font-variant-numeric: oldstyle-nums;
 }

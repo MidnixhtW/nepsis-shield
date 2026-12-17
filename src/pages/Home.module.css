@@ -7,7 +7,7 @@
 .header {
   margin-inline: auto;
   display: flex;
-  max-width: 72rem;
+  max-width: var(--page-width);
   align-items: center;
   justify-content: space-between;
   gap: var(--space-4);
@@ -32,7 +32,7 @@
   font-family: var(--font-heading);
   letter-spacing: var(--heading-tracking);
   font-size: var(--text-base);
-  line-height: 1.65rem;
+  line-height: var(--leading-body);
   font-weight: 600;
 }
 
@@ -40,17 +40,22 @@
   height: 3.5rem;
   padding-inline: var(--space-6);
   font-size: var(--text-base);
-  line-height: 1.65rem;
+  line-height: var(--leading-body);
   font-weight: 700;
   color: hsl(var(--on-action));
 }
 
+/* The hero starts on the same left edge as the header and the sections below; its lines keep a reading width. */
 .hero {
   margin-inline: auto;
-  max-width: 42rem;
+  max-width: var(--page-width);
   padding-inline: var(--space-5);
   padding-bottom: var(--space-6);
   padding-top: var(--space-6);
+}
+
+.hero > * {
+  max-width: 42rem;
 }
 
 .heroLive {
@@ -75,14 +80,14 @@
   margin-top: var(--space-4);
   min-height: 3.3rem;
   font-size: var(--text-base);
-  line-height: 1.65rem;
+  line-height: var(--leading-body);
   color: hsl(var(--ink));
 }
 
 .about {
   margin-inline: auto;
   display: grid;
-  max-width: 72rem;
+  max-width: var(--page-width);
   align-items: start;
   column-gap: 4rem;
   row-gap: var(--space-6);
@@ -98,7 +103,7 @@
 .aboutText {
   margin-top: var(--space-5);
   font-size: var(--text-base);
-  line-height: 1.65rem;
+  line-height: var(--leading-body);
   color: hsl(var(--ink));
 }
 
@@ -118,7 +123,7 @@
 .excerptLine {
   margin-top: var(--space-3);
   font-size: var(--text-lg);
-  line-height: 1.75rem;
+  line-height: var(--leading-snug);
 }
 
 .excerptRubric {
@@ -128,7 +133,7 @@
 .excerptPrayer {
   margin-top: var(--space-2);
   font-size: var(--text-base);
-  line-height: 1.65rem;
+  line-height: var(--leading-body);
   color: hsl(var(--ink) / 0.9);
 }
 
@@ -139,14 +144,14 @@
 .footerNav {
   margin-inline: auto;
   display: flex;
-  max-width: 72rem;
+  max-width: var(--page-width);
   flex-wrap: wrap;
   align-items: center;
   column-gap: var(--space-5);
   row-gap: var(--space-2);
   padding: var(--space-6) var(--space-4);
   font-size: var(--text-sm);
-  line-height: 1.4rem;
+  line-height: var(--leading-body);
   color: hsl(var(--ink-soft));
 }
 
@@ -169,7 +174,7 @@
   border-top: var(--hairline);
   padding-top: var(--space-4);
   font-size: var(--text-xs);
-  line-height: 1.15rem;
+  line-height: var(--leading-snug);
 }
 
 @media (min-width: 40rem) {
@@ -179,6 +184,7 @@
   }
 
   .hero {
+    padding-inline: var(--space-6);
     padding-top: var(--space-6);
   }
 

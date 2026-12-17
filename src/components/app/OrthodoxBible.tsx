@@ -50,6 +50,19 @@ function bollsFirst(base: TextTranslation) {
   return base === "nkjv" || base === "lxx";
 }
 
+const TRANSLATION_NAMES: Record<string, string> = {
+  web: "World English Bible",
+  kjv: "King James Version",
+  nkjv: "New King James Version",
+  lxx: "Brenton Septuagint",
+  "en-engbrent": "Brenton Septuagint",
+  dra: "Douay-Rheims",
+};
+
+function translationName(id: string) {
+  return TRANSLATION_NAMES[id.toLowerCase()] ?? id.toUpperCase();
+}
+
 export function OrthodoxBible() {
   // OSB-aligned mode (book list), public text sources
   const [base, setBase] = useState<BaseTranslation>("orthodox");
@@ -75,8 +88,8 @@ export function OrthodoxBible() {
   const [bookmarkSort, setBookmarkSort] = useState<BookmarkSort>("recent");
 
   // Track which upstream source was used for the currently displayed passage.
-  const [browseSource, setBrowseSource] = useState<FallbackSource>("bible-api");
-  const [refSource, setRefSource] = useState<FallbackSource>("bible-api");
+  const [, setBrowseSource] = useState<FallbackSource>("bible-api");
+  const [, setRefSource] = useState<FallbackSource>("bible-api");
 
   const book = useMemo(() => getBookByName(bookName), [bookName]);
   const apiBookName = apiNameForBook(book);
@@ -543,10 +556,9 @@ export function OrthodoxBible() {
 
           <div className={css.privacyRow}>
             <div>
-              <p className={css.privacyLabel}>Memorize mode</p>
-              <p className={css.muted}>Hide verse numbers to focus.</p>
+              <p className={css.privacyLabel}>Hide verse numbers</p>
             </div>
-            <Switch aria-label="Bible memorize mode" checked={memorizeMode} onCheckedChange={setMemorizeMode} />
+            <Switch aria-label="Hide verse numbers" checked={memorizeMode} onCheckedChange={setMemorizeMode} />
           </div>
 
           {saveEnabled ? (
@@ -667,7 +679,7 @@ export function OrthodoxBible() {
                       </Button>
                     </div>
                     <p className={css.muted}>{textAvailabilityNote}</p>
-                    <p className={css.muted}>Tip: focus the reading text, then use J/K to change chapters.</p>
+                    <p className={css.keyTip}>Tip: focus the reading text, then use J and K to change chapters.</p>
                   </div>
                 </div>
 
@@ -712,13 +724,6 @@ export function OrthodoxBible() {
                     {copied === "browse" ? "Copied" : "Copy"}
                   </Button>
 
-                  {browseSource === "bible-api" ? (
-                    <Button asChild variant="outline" className={css.toolButton}>
-                      <a href={browseUrl} target="_blank" rel="noopener noreferrer"><span className="sr-only"> (opens in a new tab) </span>
-                        Open JSON <ExternalLink className={css.trailingIcon} />
-                      </a>
-                    </Button>
-                  ) : null}
                 </div>
               </div>
             </Card>
@@ -733,7 +738,7 @@ export function OrthodoxBible() {
                     ) : null}
                   </div>
                   <p className={css.note}>
-                    Translation: “{browseQuery.data?.translation_id || translation}”
+                    Translation: {translationName(browseQuery.data?.translation_id || translation)}
                   </p>
                 </div>
               </div>
@@ -861,13 +866,6 @@ export function OrthodoxBible() {
                   >
                     {copied === "ref" ? "Copied" : "Copy"}
                   </Button>
-                  {refSource === "bible-api" ? (
-                    <Button asChild variant="outline" className={css.outline}>
-                      <a href={refUrl} target="_blank" rel="noopener noreferrer"><span className="sr-only"> (opens in a new tab) </span>
-                        Open JSON <ExternalLink className={css.trailingIcon} />
-                      </a>
-                    </Button>
-                  ) : null}
                 </div>
               </div>
 

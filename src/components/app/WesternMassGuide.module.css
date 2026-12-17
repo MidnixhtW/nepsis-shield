@@ -26,7 +26,7 @@
 
 .partTitle {
   font-size: var(--text-base);
-  line-height: 1.65rem;
+  line-height: var(--leading-body);
   font-weight: 600;
 }
 
@@ -44,7 +44,7 @@
   width: fit-content;
   min-height: var(--tap);
   font-size: var(--text-sm);
-  line-height: 1.4rem;
+  line-height: var(--leading-body);
   color: hsl(var(--ink));
   text-decoration: underline;
   text-decoration-color: hsl(var(--rule));

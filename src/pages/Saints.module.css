@@ -19,7 +19,7 @@
 
 .cardTitle {
   font-size: var(--text-base);
-  line-height: 1.65rem;
+  line-height: var(--leading-body);
   font-weight: 600;
 }
 
@@ -33,7 +33,7 @@
 .quiet {
   margin-top: var(--space-1);
   font-size: var(--text-sm);
-  line-height: 1.4rem;
+  line-height: var(--leading-body);
   color: hsl(var(--ink-soft));
 }
 
@@ -102,7 +102,7 @@
   margin-top: var(--space-1);
   display: block;
   font-size: var(--text-xs);
-  line-height: 1.15rem;
+  line-height: var(--leading-snug);
   font-weight: 400;
   color: hsl(var(--ink-soft));
 }
@@ -150,19 +150,51 @@
   display: none;
 }
 
+/* The accordion chevron at the right, as on /field-manual, so the row reads as something that opens. It turns over when open. */
+.patronSummary {
+  position: relative;
+  padding-right: var(--space-6);
+}
+
+.patronChevron {
+  position: absolute;
+  right: var(--space-1);
+  top: 1rem;
+  width: 1rem;
+  height: 1rem;
+  color: hsl(var(--ink-soft));
+  transition: transform var(--fast) var(--ease);
+}
+
+.patron[open] > .patronSummary > .patronChevron {
+  transform: rotate(180deg);
+}
+
+@media (hover: hover) {
+  .patronSummary:hover {
+    background-color: hsl(var(--hover));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .patronChevron {
+    transition: none;
+  }
+}
+
 .patronNeed {
-  font-size: var(--text-sm);
-  line-height: 1.4rem;
-  font-weight: 600;
-  color: hsl(var(--ink));
+  font-size: var(--text-xs);
+  line-height: var(--leading-snug);
+  font-weight: 500;
+  color: hsl(var(--ink-soft));
 }
 
 .patronSaints {
   margin-top: var(--space-1);
-  font-family: var(--font-ui);
-  font-size: var(--text-sm);
-  line-height: 1.4rem;
-  font-weight: 500;
+  font-family: var(--font-heading);
+  font-size: var(--text-base);
+  line-height: var(--leading-snug);
+  font-weight: 600;
   letter-spacing: normal;
   color: hsl(var(--ink));
 }
@@ -180,7 +212,7 @@
 
 .patronPrayer {
   font-size: var(--text-base);
-  line-height: 1.65rem;
+  line-height: var(--leading-body);
   color: hsl(var(--ink));
 }
 
@@ -235,20 +267,20 @@
   min-height: var(--tap);
   align-items: center;
   font-size: var(--text-xs);
-  line-height: 1.15rem;
+  line-height: var(--leading-snug);
   font-weight: 500;
   color: hsl(var(--ink-soft));
 }
 
 .status {
   font-size: var(--text-sm);
-  line-height: 1.4rem;
+  line-height: var(--leading-body);
   color: hsl(var(--ink-soft));
 }
 
 .error {
   font-size: var(--text-sm);
-  line-height: 1.4rem;
+  line-height: var(--leading-body);
   color: hsl(var(--danger));
 }
 

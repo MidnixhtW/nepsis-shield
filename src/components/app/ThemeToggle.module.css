@@ -10,9 +10,12 @@
   width: 2.5rem;
 }
 
+/* Fills its row. In a row with a label (Settings) it takes the space the label leaves, so "Theme" never wraps. */
 .triggerRow {
   height: var(--tap);
   width: 100%;
+  flex: 1 1 0%;
+  min-width: 0;
   justify-content: space-between;
   padding-inline: var(--space-3);
   font-weight: 600;
@@ -59,7 +62,7 @@
 .menuLabel {
   padding: var(--space-2);
   font-size: var(--text-sm);
-  line-height: 1.4rem;
+  line-height: var(--leading-body);
   font-weight: 600;
 }
 

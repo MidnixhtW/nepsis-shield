@@ -97,7 +97,11 @@ export function ThemeToggle({
 
               <span className={css.choiceText}>
                 <span className={css.choiceName}>{option.label}</span>
-                <span className={css.choiceDescription}>{option.description}</span>
+                <span className={css.choiceDescription}>
+                  {option.description}
+                  {/* The note is a second sentence, so a screen reader hears a full stop between them. */}
+                  {option.note ? <span className="sr-only">.</span> : null}
+                </span>
                 {/* A page cannot dim the screen itself, so Night watch asks for it. */}
                 {option.note ? <span className={css.choiceNote}>{option.note}</span> : null}
               </span>

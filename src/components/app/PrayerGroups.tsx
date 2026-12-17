@@ -69,7 +69,7 @@ async function shareInvite(group: { id: string; name: string }) {
     await navigator.clipboard.writeText(`${text} ${url}`);
     return true;
   } catch (error) {
-    if ((error as Error)?.name !== "AbortError") toast.error("Couldn't share the invite right now.");
+    if ((error as Error)?.name !== "AbortError") toast.error("Couldn't open sharing on this device.");
     return false;
   }
 }
@@ -86,10 +86,10 @@ function PrivacyNote() {
 }
 
 // Prayer requests can show a person's faith and health, so nothing is sent until the person agrees.
-function ConsentCheck({ id, checked, onChange }: { id: string; checked: boolean; onChange: (checked: boolean) => void }) {
+function ConsentCheck({ id, checked, onChange, invalid }: { id: string; checked: boolean; onChange: (checked: boolean) => void; invalid?: boolean }) {
   return (
     <div className={css.consent}>
-      <Checkbox id={id} checked={checked} onCheckedChange={(value) => onChange(value === true)} className={css.consentBox} required />
+      <Checkbox id={id} checked={checked} onCheckedChange={(value) => onChange(value === true)} className={css.consentBox} required aria-required aria-invalid={invalid || undefined} />
       <Label htmlFor={id} className={css.consentLabel}>
         I agree that the group's name, my first name, and the requests and prayer marks I add are kept on the Nepsis Shield server and shown to
         anyone with the group's link, as the{" "}
@@ -134,7 +134,7 @@ export function PrayerGroups() {
         <div className={css.groups}>
           {groups.map((group) => (
             <Card key={group.id} className={css.group}>
-              <h3 className={css.cardTitle}>{group.name}</h3>
+              <h2 className={css.cardTitle}>{group.name}</h2>
               <p className={css.meta}>You pray here as {group.memberName}{group.adminKey ? ", you started this group" : ""}</p>
               <Button type="button" variant="outline" className={css.openButton} onClick={() => setParam("group", group.id)}>
                 Open {group.name}
@@ -150,16 +150,32 @@ export function PrayerGroups() {
   );
 }
 
+type Missing = "group" | "member" | "consent" | null;
+
+const MISSING_TEXT = {
+  group: "Add a name for the group.",
+  member: "Add the first name the group will see.",
+  consent: "Tick the box above to agree before you go on.",
+} as const;
+
 function CreateGroup({ onCreated }: { onCreated: (group: SavedGroup) => void }) {
   const [name, setName] = useState("");
   const [memberName, setMemberName] = useState("");
   const [agreed, setAgreed] = useState(false);
   const [busy, setBusy] = useState(false);
   const [problem, setProblem] = useState<string | null>(null);
+  const [missing, setMissing] = useState<Missing>(null);
 
   async function submit(event: FormEvent) {
     event.preventDefault();
-    if (!agreed) return;
+    // The button stays enabled so a keyboard can reach it; pressing it with a gap says what is missing.
+    const gap = !name.trim() ? "group" : !memberName.trim() ? "member" : !agreed ? "consent" : null;
+    setMissing(gap);
+    if (gap) {
+      setProblem(MISSING_TEXT[gap]);
+      document.getElementById(gap === "group" ? "group-name" : gap === "member" ? "group-member-name" : "group-create-consent")?.focus();
+      return;
+    }
     setBusy(true);
     setProblem(null);
     try {
@@ -174,19 +190,19 @@ function CreateGroup({ onCreated }: { onCreated: (group: SavedGroup) => void }) 
 
   return (
     <Card className={css.card}>
-      <h3 className={css.cardTitle}>Start a group</h3>
-      <form className={css.createForm} onSubmit={(event) => void submit(event)}>
+      <h2 className={css.cardTitle}>Start a group</h2>
+      <form className={css.createForm} noValidate onSubmit={(event) => void submit(event)}>
         <div className={css.field}>
           <Label htmlFor="group-name">Group name</Label>
-          <Input id="group-name" value={name} maxLength={60} required placeholder="Our family" onChange={(event) => setName(event.target.value)} />
+          <Input id="group-name" value={name} maxLength={60} required aria-required aria-invalid={missing === "group" || undefined} placeholder="Our family" onChange={(event) => setName(event.target.value)} />
         </div>
         <div className={css.field}>
           <Label htmlFor="group-member-name">First name</Label>
-          <Input id="group-member-name" value={memberName} maxLength={40} required autoComplete="given-name" onChange={(event) => setMemberName(event.target.value)} />
+          <Input id="group-member-name" value={memberName} maxLength={40} required aria-required aria-invalid={missing === "member" || undefined} autoComplete="given-name" onChange={(event) => setMemberName(event.target.value)} />
         </div>
-        <ConsentCheck id="group-create-consent" checked={agreed} onChange={setAgreed} />
+        <ConsentCheck id="group-create-consent" checked={agreed} onChange={setAgreed} invalid={missing === "consent"} />
         {problem ? <p id="group-create-problem" className={css.problem} role="alert">{problem}</p> : null}
-        <Button type="submit" className={css.fit} disabled={busy || !name.trim() || !memberName.trim() || !agreed} aria-describedby={problem ? "group-create-problem" : undefined}>
+        <Button type="submit" className={css.fit} disabled={busy} aria-describedby={problem ? "group-create-problem" : undefined}>
           Create group
         </Button>
       </form>
@@ -200,9 +216,17 @@ function JoinGroup({ id, onJoined, onCancel }: { id: string; onJoined: (id: stri
   const [busy, setBusy] = useState(false);
   const [problem, setProblem] = useState<string | null>(null);
 
+  const [missing, setMissing] = useState<Missing>(null);
+
   async function submit(event: FormEvent) {
     event.preventDefault();
-    if (!agreed) return;
+    const gap = !memberName.trim() ? "member" : !agreed ? "consent" : null;
+    setMissing(gap);
+    if (gap) {
+      setProblem(MISSING_TEXT[gap]);
+      document.getElementById(gap === "member" ? "join-member-name" : "group-join-consent")?.focus();
+      return;
+    }
     setBusy(true);
     setProblem(null);
     try {
@@ -225,15 +249,15 @@ function JoinGroup({ id, onJoined, onCancel }: { id: string; onJoined: (id: stri
         <h2 className={css.viewTitle}>Join a prayer group</h2>
         <p className={css.joinIntro}>Someone invited you to pray with them. Choose the first name the group will see.</p>
       </div>
-      <form className={css.joinForm} onSubmit={(event) => void submit(event)}>
+      <form className={css.joinForm} noValidate onSubmit={(event) => void submit(event)}>
         <div className={css.field}>
           <Label htmlFor="join-member-name">First name</Label>
-          <Input id="join-member-name" value={memberName} maxLength={40} required autoComplete="given-name" onChange={(event) => setMemberName(event.target.value)} />
+          <Input id="join-member-name" value={memberName} maxLength={40} required aria-required aria-invalid={missing === "member" || undefined} autoComplete="given-name" onChange={(event) => setMemberName(event.target.value)} />
         </div>
-        <ConsentCheck id="group-join-consent" checked={agreed} onChange={setAgreed} />
+        <ConsentCheck id="group-join-consent" checked={agreed} onChange={setAgreed} invalid={missing === "consent"} />
         {problem ? <p id="group-join-problem" className={css.problem} role="alert">{problem}</p> : null}
         <div className={css.actions}>
-          <Button type="submit" disabled={busy || !memberName.trim() || !agreed} aria-describedby={problem ? "group-join-problem" : undefined}>Join group</Button>
+          <Button type="submit" disabled={busy} aria-describedby={problem ? "group-join-problem" : undefined}>Join group</Button>
           <Button type="button" variant="ghost" onClick={onCancel}>Not now</Button>
         </div>
       </form>

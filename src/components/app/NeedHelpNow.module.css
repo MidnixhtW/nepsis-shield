@@ -15,7 +15,7 @@
 .lead {
   margin-top: var(--space-1);
   font-size: var(--text-base);
-  line-height: 1.65rem;
+  line-height: var(--leading-body);
   color: hsl(var(--ink));
 }
 
@@ -31,7 +31,7 @@
   height: 3rem;
   width: 100%;
   font-size: var(--text-base);
-  line-height: 1.65rem;
+  line-height: var(--leading-body);
   font-weight: 600;
 }
 

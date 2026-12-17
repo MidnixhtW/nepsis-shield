@@ -5,7 +5,7 @@
 
 .intro {
   font-size: var(--text-sm);
-  line-height: 1.4rem;
+  line-height: var(--leading-body);
   color: hsl(var(--ink-soft));
 }
 
@@ -48,7 +48,7 @@
   font-size: var(--text-lg);
   line-height: var(--leading-tight);
   font-weight: 600;
-  letter-spacing: -0.025em;
+  letter-spacing: var(--heading-tracking);
 }
 
 @media (min-width: 40rem) {
@@ -60,7 +60,7 @@
 .saint {
   margin-top: var(--space-1);
   font-size: var(--text-sm);
-  line-height: 1.4rem;
+  line-height: var(--leading-body);
   color: hsl(var(--ink-soft));
 }
 
@@ -96,6 +96,6 @@
 .count {
   margin-inline-start: auto;
   font-size: var(--text-xs);
-  line-height: 1.15rem;
+  line-height: var(--leading-snug);
   color: hsl(var(--ink-soft));
 }

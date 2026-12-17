@@ -20,3 +20,9 @@
   display: block;
   user-select: none;
 }
+
+/* On the dark themes the black wool sits on a near-black page, so the knots are lifted to a dark brown that still
+   reads as wool. A lit knot's own filter (set inline) replaces this one. */
+:global(html:is(.dark, .vigil, .lenten, .midnight, .night-watch)) .wool {
+  filter: brightness(1.9) sepia(0.25);
+}

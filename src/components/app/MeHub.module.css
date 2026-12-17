@@ -20,7 +20,7 @@
 .sectionTitle {
   margin-bottom: var(--space-2);
   font-size: var(--text-lg);
-  line-height: 1.75rem;
+  line-height: var(--leading-snug);
 }
 
 .list {
@@ -100,7 +100,7 @@
   text-overflow: ellipsis;
   white-space: nowrap;
   font-size: var(--text-sm);
-  line-height: 1.4rem;
+  line-height: var(--leading-body);
   color: hsl(var(--ink-soft));
 }
 
@@ -137,7 +137,7 @@
 
 .version {
   font-size: var(--text-xs);
-  line-height: 1.15rem;
+  line-height: var(--leading-snug);
   font-weight: 500;
   color: hsl(var(--ink-soft));
 }

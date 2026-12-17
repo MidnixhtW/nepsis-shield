@@ -63,8 +63,8 @@ const sections: Array<{ title: string; body: React.ReactNode; full?: boolean }> 
     full: true,
   },
   {
-    title: "Your own rule",
-    body: "A prayer rule, a prayer rope counter, a stillness timer, a private journal, preparation for confession and reading plans. The app helps you keep a rule; it does not replace your priest or your parish.",
+    title: "Rule of prayer",
+    body: "A rule of prayer, a prayer rope counter, a stillness timer, a private journal, preparation for confession and reading plans. The app helps you keep a rule; it does not replace your priest or your parish.",
     full: true,
   },
 ];

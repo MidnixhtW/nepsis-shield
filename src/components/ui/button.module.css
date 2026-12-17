@@ -9,16 +9,18 @@
   border-radius: var(--radius);
   border: 1px solid transparent;
   font-size: var(--text-sm);
-  line-height: 1.4rem;
+  line-height: var(--leading-body);
   font-weight: 600;
   transition-property: color, background-color, border-color, text-decoration-color, fill, stroke;
   transition-duration: var(--fast);
   transition-timing-function: var(--ease);
+  /* No double-tap zoom on iPhone, so fast taps (the rope's +1) each count. */
+  touch-action: manipulation;
 }
 
 .button:disabled {
   pointer-events: none;
-  opacity: 0.5;
+  opacity: 0.6;
 }
 
 .button svg {
@@ -44,6 +46,14 @@
   background-color: hsl(var(--action) / 0.8);
 }
 
+/* A disabled main action is never red: a plain field with readable soft ink, so it does not look like a pale action. */
+.primary:disabled {
+  opacity: 1;
+  border-color: hsl(var(--field-line));
+  background-color: hsl(var(--wash));
+  color: hsl(var(--ink-soft));
+}
+
 /* Everything else a person can do. */
 .outline {
   border-color: hsl(var(--field-line));
@@ -51,9 +61,10 @@
   color: hsl(var(--ink));
 }
 
+/* Pressing reads stronger than hovering. */
 .outline:active,
 .ghost:active {
-  background-color: hsl(var(--hover) / 0.7);
+  background-color: hsl(var(--quiet));
 }
 
 .secondary {
@@ -97,7 +108,7 @@
   }
   .outline:active,
   .ghost:active {
-    background-color: hsl(var(--hover) / 0.7);
+    background-color: hsl(var(--quiet));
   }
   .destructive:hover {
     background-color: hsl(var(--danger));
@@ -128,7 +139,7 @@
   height: 3rem;
   padding-inline: var(--space-5);
   font-size: var(--text-base);
-  line-height: 1.65rem;
+  line-height: var(--leading-body);
 }
 
 .sizeIcon {

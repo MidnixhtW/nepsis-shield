@@ -24,7 +24,7 @@ export class ChunkBoundary extends Component<Props, State> {
     return (
       <div role="alert" className={css.alert}>
         <p className={css.title}>This screen needs a signal the first time</p>
-        <p className={css.body}>Once it opens with a connection, it stays on this phone for offline use. Today is ready now.</p>
+        <p className={css.body}>Once it opens with a connection, it stays on this device for offline use. Today is ready now.</p>
         <div className={css.actions}>
           <Button type="button" onClick={() => window.location.reload()}>
             Reload screen

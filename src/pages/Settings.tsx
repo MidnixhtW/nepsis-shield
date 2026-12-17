@@ -195,7 +195,7 @@ export default function Settings() {
                 </div>
               </div>
               <div className={css.field}>
-                <Label htmlFor="calendar-mode" className={css.fieldLabel}>Mode</Label>
+                <Label htmlFor="calendar-mode" className={css.fieldLabel}>Calendar</Label>
                 <Select value={settings.calendarMode} onValueChange={saveCalendarMode}>
                   <SelectTrigger id="calendar-mode" aria-describedby="calendar-mode-help" className={css.select}>
                     <SelectValue placeholder="Choose calendar" />
@@ -238,7 +238,7 @@ export default function Settings() {
               </div>
               <div className={css.field}>
                 <Label htmlFor="responder-mode" className={css.fieldLabel}>
-                  Default role
+                  Role
                 </Label>
                 <Select value={responderMode} onValueChange={saveResponderMode}>
                   <SelectTrigger id="responder-mode" aria-describedby="role-help" className={classes(css.select, css.selectSoft)}>

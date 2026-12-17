@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router";
-import { LOOK_AROUND_STATE } from "@/lib/appEvents";
+import { LOOK_AROUND_STATE, ONBOARDING_KEY } from "@/lib/appEvents";
+import { BEEN_HERE_KEY } from "@/lib/recentPlaces";
 
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -8,6 +9,7 @@ import { Input } from "@/components/ui/input";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 
 import {
+  getStoredItem,
   hasAnyLegacyPlaintextSensitiveNotes,
   hasLegacyPlaintextSensitiveData,
 } from "@/lib/deviceStorage";
@@ -184,6 +186,8 @@ function isValidValueForKey(key: string, raw: string): boolean {
 }
 
 export default function Privacy() {
+  // Someone arriving from a search or a shared link has no app to go back to and no Me page yet.
+  const [newcomer] = useState(() => !getStoredItem<boolean>(ONBOARDING_KEY) && !getStoredItem<boolean>(BEEN_HERE_KEY));
   const [legacyPlaintextDetected, setLegacyPlaintextDetected] = useState(false);
   const [exportPass, setExportPass] = useState("");
   const [importPass, setImportPass] = useState("");
@@ -329,8 +333,8 @@ export default function Privacy() {
     <PageContainer>
       <PageHead
         title="Data and backup"
-        parent={{ to: "/me", label: "Me" }}
-        actions={<Button asChild variant="outline" size="sm"><Link to="/today" state={LOOK_AROUND_STATE}>Back to app</Link></Button>}
+        parent={newcomer ? undefined : { to: "/me", label: "Me" }}
+        actions={<Button asChild variant="outline" size="sm"><Link to="/today" state={LOOK_AROUND_STATE}>{newcomer ? "Open the app" : "Back to app"}</Link></Button>}
       />
       <p className={css.notice}>
         <span className={css.strong}>Independent project:</span> Nepsis Shield is not an official app of the Orthodox Church in America.
@@ -381,7 +385,7 @@ export default function Privacy() {
             <section>
               <h3 className={css.detailTitle}>Prayer reminders, only if you turn them on</h3>
               <p className={css.detailText}>
-                If you turn on prayer reminders in a browser or the web app, our server keeps what it needs to send them: the push address your browser gives us (it does not name you), your time zone, the reminder times you chose, and the date each reminder last went out. Turning every reminder off deletes it at once, and it is deleted automatically if you do not open the app for four months. The Android app's reminders never leave your phone.
+                If you turn on prayer reminders in a browser or the web app, our server keeps what it needs to send them: the address your browser gives us for notifications (it does not name you), your time zone, the reminder times you chose, and the date each reminder last went out. Turning every reminder off deletes it at once, and it is deleted automatically if you do not open the app for four months. The Android app's reminders never leave your phone.
               </p>
             </section>
 
@@ -393,7 +397,7 @@ export default function Privacy() {
             </section>
 
             <p>
-              Requests are sent with <span className={css.strong}>no-referrer</span>, and copies are kept on this device so the same thing is not asked twice. The full details are in the{" "}
+              Requests do not tell these sites which page you came from, and copies are kept on this device so the same thing is not asked twice. The full details are in the{" "}
               <Link to="/privacy-policy" className={css.link}>Privacy Policy</Link>.
             </p>
           </div>
@@ -402,7 +406,7 @@ export default function Privacy() {
         <Card id="backup" className={classes(css.card, css.anchored)}>
           <h2 className={css.cardTitle}>Encrypted backup</h2>
           <p className={css.text}>
-            A backup file of your journal notes, confession preparation (checks and notes), the Jesus Prayer counter, prayer rule
+            A backup file of your journal notes, confession preparation (checks and notes), the Jesus Prayer counter, rule of prayer
             progress, Bible bookmarks, reading plans and settings, locked with a passphrase. Nothing else is included. Do not keep
             sensitive notes as copied text or screenshots.
           </p>
@@ -492,7 +496,7 @@ export default function Privacy() {
           </div>
 
           <p className={css.footnote}>
-            The backup is encrypted with your passphrase (PBKDF2 and AES-GCM). A short or common passphrase can be guessed offline by anyone who gets the file or the browser&rsquo;s storage, so a strong one is required. If you forget it, the backup cannot be opened.
+            The backup is encrypted with your passphrase. A short or common passphrase can be guessed offline by anyone who gets the file or the browser&rsquo;s storage, so a strong one is required. If you forget it, the backup cannot be opened.
           </p>
         </Card>
       </div>

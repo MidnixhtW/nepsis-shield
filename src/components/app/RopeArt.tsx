@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { classes } from "@/lib/classes";
 import { ILLUSTRATION, LIT_KNOT } from "@/lib/illustrations";
 import css from "./RopeArt.module.css";
 
@@ -27,7 +28,7 @@ export function WoolKnot({ size = 26, lit = false, current = false }: { size?: n
       {missing ? (
         <DrawnUnit size={size} fill={lit ? "#d8b26a" : "#0e0e10"} />
       ) : (
-        <img src={ILLUSTRATION.woolKnot} alt="" aria-hidden width={size} height={size} draggable={false} className={css.picture} style={lit ? { filter: LIT_KNOT } : undefined} onError={() => setMissing(true)} />
+        <img src={ILLUSTRATION.woolKnot} alt="" aria-hidden width={size} height={size} draggable={false} className={classes(css.picture, css.wool)} style={lit ? { filter: LIT_KNOT } : undefined} onError={() => setMissing(true)} />
       )}
     </span>
   );

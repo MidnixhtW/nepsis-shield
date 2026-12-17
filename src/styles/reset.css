@@ -1,4 +1,4 @@
-/* A small reset in place of Tailwind's preflight. */
+/* A small reset: box sizing, margins and form controls that inherit the page font. */
 @layer reset {
   *, *::before, *::after { box-sizing: border-box; margin: 0; border: 0 solid hsl(var(--rule)); }
   html { -webkit-text-size-adjust: 100%; tab-size: 4; }

@@ -1,9 +1,11 @@
-import { useContext, type ReactNode } from "react";
+import { useContext, useState, type ReactNode } from "react";
 import { Link } from "react-router";
 import { Button } from "@/components/ui/button";
 import { InShell } from "@/components/app/PageContainer";
 import { PageHead } from "@/components/app/PageHead";
-import { LOOK_AROUND_STATE } from "@/lib/appEvents";
+import { LOOK_AROUND_STATE, ONBOARDING_KEY } from "@/lib/appEvents";
+import { getStoredItem } from "@/lib/deviceStorage";
+import { BEEN_HERE_KEY } from "@/lib/recentPlaces";
 import { CURRENT_VERSION } from "@/lib/releaseInfo";
 import { CONTACT_URL, OPERATOR_NAME } from "@/lib/publicSite";
 import { classes } from "@/lib/classes";
@@ -34,14 +36,16 @@ function Source({ name, href, children }: { name: string; href: string; children
 // from sits folded at the end, for anyone who wants it.
 export default function About() {
   const inShell = useContext(InShell);
+  // Someone arriving from a search or a shared link has no app to go back to and no Me page yet.
+  const [newcomer] = useState(() => !getStoredItem<boolean>(ONBOARDING_KEY) && !getStoredItem<boolean>(BEEN_HERE_KEY));
   const body = (
     <>
       <PageHead
         title="About Nepsis Shield"
-        parent={{ to: "/me", label: "Me" }}
+        parent={newcomer ? undefined : { to: "/me", label: "Me" }}
         actions={
           <Button asChild variant="outline" size="sm">
-            <Link to="/today" state={LOOK_AROUND_STATE}>Back to app</Link>
+            <Link to="/today" state={LOOK_AROUND_STATE}>{newcomer ? "Open the app" : "Back to app"}</Link>
           </Button>
         }
         className={css.head}
@@ -53,7 +57,7 @@ export default function About() {
             God and guarding the heart.
           </p>
           <p>
-            Everyone keeps watch over something, whether a family, a household, their own heart, or a post. The app gives daily prayer,
+            Everyone keeps watch over someone: a family, their own heart, a post. The app gives daily prayer,
             Scripture, the saints and the fasts to all of them, under the protection of St Michael the Archangel.
           </p>
           <p>

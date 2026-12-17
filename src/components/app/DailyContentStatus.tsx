@@ -18,7 +18,7 @@ export function DailyContentStatus({ date, data, failed, refreshing, onRetry }: 
     return (
       <div className={css.savedRow}>
         <span role="status" className={css.savedNote}>
-          Saved {format(new Date(data.cache.savedAt), "MMM d")} for offline use
+          Saved <span className="figures">{format(new Date(data.cache.savedAt), "MMM d")}</span> for offline use
         </span>
         <button
           type="button"
@@ -35,9 +35,18 @@ export function DailyContentStatus({ date, data, failed, refreshing, onRetry }: 
   return (
     <div className={css.notice}>
       <p role="status" className={css.message}>
-        {data?.cache
-          ? `The daily calendar could not be refreshed. Showing the copy for ${format(data.date, "MMMM d, yyyy")} (${data.calendarMode === "julian" ? "Old" : "New"} Calendar), saved ${format(new Date(data.cache.savedAt), "MMM d, h:mm a")}.`
-          : `Couldn't load the calendar for ${format(date, "MMMM d, yyyy")}. Prayers and saved days still open with no signal.`}
+        {data?.cache ? (
+          <>
+            The daily calendar could not be refreshed. Showing the copy for{" "}
+            <span className="figures">{format(data.date, "MMMM d, yyyy")}</span> ({data.calendarMode === "julian" ? "Old" : "New"} Calendar),
+            saved <span className="figures">{format(new Date(data.cache.savedAt), "MMM d, h:mm a")}</span>.
+          </>
+        ) : (
+          <>
+            Couldn&rsquo;t load the calendar for <span className="figures">{format(date, "MMMM d, yyyy")}</span>. Prayers and saved days
+            still open with no signal.
+          </>
+        )}
       </p>
       <div className={css.actions}>
         <Button type="button" size="sm" variant="outline" disabled={refreshing} onClick={() => void onRetry()}>

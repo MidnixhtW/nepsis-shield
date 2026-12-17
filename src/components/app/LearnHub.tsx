@@ -52,9 +52,6 @@ function buildLauncher(serving: boolean, tradition: Tradition = "orthodox"): Lau
         { to: "/learn?tab=stories", art: "george", label: "Saint stories", hint: "One-minute stories to swipe and hear" },
         { to: "/saints", art: "nicholas", label: "Lives and name days", hint: "The saints of each day, and name days" },
         { to: "/saint-prayers", art: "pentecost", label: "Prayers to the saints", hint: "A prayer to each patron saint" },
-        serving
-          ? { to: "/learn?tab=serve", art: "michael", label: "Prayer on duty", hint: "Prayer before, during and after a shift" }
-          : { to: "/learn?tab=serve", art: "michael", label: "Faith at work", hint: "Prayer for the working day" },
       ],
     },
     {
@@ -66,6 +63,9 @@ function buildLauncher(serving: boolean, tradition: Tradition = "orthodox"): Lau
         { to: "/learn?tab=hymns", label: "Hymns of the day", hint: "Troparia and kontakia" },
         { to: "/feasts", label: "Feasts and fasts", hint: "The great feasts and the fasts of the year" },
         { to: "/philokalia", label: "Philokalia guide", hint: "The Fathers on watchfulness" },
+        serving
+          ? { to: "/learn?tab=serve", label: "Prayer on duty", hint: "Prayer before, during and after a shift" }
+          : { to: "/learn?tab=serve", label: "Faith at work", hint: "Prayer for the working day" },
       ],
     },
     {

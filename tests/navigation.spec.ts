@@ -3,9 +3,9 @@ import { expect, test } from "./fixtures";
 test("Me holds Settings, and the header menu holds search and the theme picker", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/today");
-  await page.getByRole("navigation", { name: "Mobile primary navigation" }).getByRole("link", { name: /Go to Me/ }).click();
+  await page.getByRole("navigation", { name: "Mobile primary navigation" }).getByRole("link", { name: "Me", exact: true }).click();
   await expect(page).toHaveURL(/\/me$/);
-  await expect(page.getByRole("heading", { name: "Prayer life" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Me", exact: true })).toBeVisible();
   await expect(page.getByRole("link", { name: /^Settings/ }).first()).toBeVisible();
   await page.getByRole("button", { name: "Open menu" }).click();
   const menu = page.getByRole("dialog");
@@ -22,14 +22,14 @@ test("More under When it's hard on Today opens the Help panel", async ({ page })
 test("Pray opens on tiles, and old links still open their practice", async ({ page }) => {
   await page.goto("/pray?tab=sleep");
   await expect(page.getByRole("heading", { name: "Sleep", level: 1 })).toBeVisible();
-  await page.getByRole("link", { name: "Pray", exact: true }).click();
+  await page.getByRole("navigation", { name: "Breadcrumb" }).getByRole("link", { name: "Pray", exact: true }).click();
   await expect(page).toHaveURL(/\/pray$/);
   // Your own lists live on Me now, and open back to Me.
   await page.goto("/me");
   await page.getByRole("link", { name: /^Prayer list/ }).click();
   await expect(page).toHaveURL(/tab=names/);
   await expect(page.getByRole("heading", { name: "Names to remember" })).toBeVisible();
-  await page.getByRole("link", { name: "Me", exact: true }).click();
+  await page.getByRole("navigation", { name: "Breadcrumb" }).getByRole("link", { name: "Me", exact: true }).click();
   await expect(page).toHaveURL(/\/me$/);
 });
 

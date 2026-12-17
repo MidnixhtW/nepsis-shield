@@ -8,7 +8,6 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
-import { Progress } from "@/components/ui/progress";
 import { Switch } from "@/components/ui/switch";
 import { getStoredItem, setStoredItem } from "@/lib/deviceStorage";
 import { COMMEMORATIONS_CHANGED_EVENT, commemorationStep, getCommemorations } from "@/lib/commemorations";
@@ -222,6 +221,7 @@ export function DailyPrayerFlow() {
   const ison = useIsonEnabled();
   // The one-line explanation of the chant drone shows until it has been tried once.
   const [soundOpen, setSoundOpen] = useState(false);
+  const soundButtonRef = useRef<HTMLButtonElement>(null);
   const [droneHintSeen, setDroneHintSeenState] = useState(() => getStoredItem<boolean>("reader:drone-hint-seen") === true);
   const setDroneHintSeen = (seen: boolean) => {
     setDroneHintSeenState(seen);
@@ -230,7 +230,6 @@ export function DailyPrayerFlow() {
   const done = completed[progressKey] ?? !!rhythm.today.prayers[time];
   const current = steps[Math.min(stepIndex, steps.length - 1)];
   const silent = isSilence(current);
-  const progress = done ? 100 : Math.round(((stepIndex + 1) / steps.length) * 100);
 
   // After Back or Next, focus moves to the step's heading so a screen reader announces the new step. At the end it
   // moves to the result: the closing screen in full screen, or the "prayed" note in the page.
@@ -401,14 +400,14 @@ export function DailyPrayerFlow() {
             <AccordionContent>
               <div className={css.lengthRow}>
                 <div>
-                  <p className={css.strong}>Prayer rule length</p>
+                  <p className={css.strong}>Length</p>
                   <p className={classes(css.muted, css.lengthNote)}>
                     The Watch rule takes about a minute. St. Seraphim's rule suits shifts and deployments. Short, Standard and Longer
                     are for busy days, ordinary days and days with more room.
                   </p>
                 </div>
                 <SlidingToggle
-                  label="Prayer rule length"
+                  label="Length"
                   options={[
                     { id: "watch" as PrayerMode, label: "Watch (1 min)" },
                     { id: "seraphim" as PrayerMode, label: "St. Seraphim" },
@@ -503,10 +502,6 @@ export function DailyPrayerFlow() {
           </div>
         </div>
 
-        <div className={css.progressWrap}>
-          <Progress value={progress} aria-label="Prayer progress" aria-valuetext={done ? "Prayer complete" : `Step ${stepIndex + 1} of ${steps.length}`} className={css.progress} />
-        </div>
-
         <div
           className={classes(css.reader, readerPrefs.night ? css.readerNight : readerPrefs.focus && css.readerFocus)}
         >
@@ -580,6 +575,13 @@ export function DailyPrayerFlow() {
               else if (opener?.isConnected) opener.focus();
               else headingRef.current?.focus();
             }}
+            // Escape closes the Sound panel first, if it is open, and only then the whole prayer.
+            onEscapeKeyDown={(event) => {
+              if (!soundOpen) return;
+              event.preventDefault();
+              setSoundOpen(false);
+              soundButtonRef.current?.focus();
+            }}
             ref={sessionRef}
             className={classes(css.session, readerPrefs.night && css.sessionNight, readerPrefs.redLight && css.sessionRed)}
             style={{ "--session-text": SESSION_TEXT_SIZES[textSize] } as React.CSSProperties}
@@ -612,13 +614,13 @@ export function DailyPrayerFlow() {
                 size="sm"
                 aria-expanded={soundOpen}
                 aria-controls="reader-sound"
+                ref={soundButtonRef}
                 className={css.soundButton}
                 onClick={() => setSoundOpen((open) => !open)}
               >
                 Sound
               </Button>
             </header>
-            <Progress value={progress} aria-hidden className={classes(css.column, css.sessionProgress)} />
             {soundOpen ? (
               <div id="reader-sound" className={classes(css.column, css.sound)}>
                 <Button

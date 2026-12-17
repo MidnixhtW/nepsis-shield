@@ -45,7 +45,7 @@
   display: grid;
   gap: var(--space-4);
   font-size: var(--text-base);
-  line-height: 1.65rem;
+  line-height: var(--leading-body);
   color: hsl(var(--ink) / 0.9);
 }
 
@@ -69,7 +69,7 @@
   column-gap: var(--space-5);
   font-family: var(--font-ui);
   font-size: var(--text-sm);
-  line-height: 1.4rem;
+  line-height: var(--leading-body);
 }
 
 .pageLink {
@@ -97,7 +97,7 @@
   font-weight: var(--heading-weight);
   letter-spacing: var(--heading-tracking);
   font-size: var(--text-base);
-  line-height: 1.65rem;
+  line-height: var(--leading-body);
 }
 
 .sourcesSummary::-webkit-details-marker {
@@ -106,7 +106,7 @@
 
 .sourcesToggle {
   color: hsl(var(--ink-soft));
-  transition: transform 300ms var(--ease);
+  transition: transform var(--slow) var(--ease);
 }
 
 .sources[open] .sourcesToggle {
@@ -124,6 +124,6 @@
   display: grid;
   gap: var(--space-3);
   font-size: var(--text-base);
-  line-height: 1.65rem;
+  line-height: var(--leading-body);
 }
 

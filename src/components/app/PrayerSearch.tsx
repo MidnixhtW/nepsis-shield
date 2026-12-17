@@ -39,7 +39,7 @@ export function PrayerSearch() {
   return (
     <section
       role="search"
-      aria-label="Find a prayer"
+      aria-label="Find a prayer or page"
       className={css.search}
       onBlur={(event) => {
         if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setOpen(false);
@@ -60,8 +60,8 @@ export function PrayerSearch() {
             if (event.key === "Enter" && results[0]) navigate(results[0].to);
             if (event.key === "Escape") setQuery("");
           }}
-          placeholder="Find a prayer"
-          aria-label="Find a prayer by name"
+          placeholder="Find a prayer or page"
+          aria-label="Find a prayer or page by name"
           aria-describedby={`${id}-status`}
           autoComplete="off"
           enterKeyHint="go"

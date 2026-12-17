@@ -4,15 +4,15 @@
 
 .title {
   font-size: var(--text-base);
-  line-height: 1.65rem;
+  line-height: var(--leading-body);
   font-weight: 600;
-  letter-spacing: -0.025em;
+  letter-spacing: var(--heading-tracking);
 }
 
 .intro {
   margin-top: var(--space-1);
   font-size: var(--text-sm);
-  line-height: 1.4rem;
+  line-height: var(--leading-body);
   color: hsl(var(--ink-soft));
 }
 
@@ -24,7 +24,7 @@
 
 .label {
   font-size: var(--text-sm);
-  line-height: 1.4rem;
+  line-height: var(--leading-body);
   font-weight: 500;
   color: hsl(var(--ink));
 }
@@ -38,6 +38,7 @@
 }
 
 .preset {
+  composes: figures from global;
   height: var(--tap);
   padding-inline: var(--space-3);
   border: 1px solid hsl(var(--rule) / 0.6);
@@ -63,11 +64,11 @@
 }
 
 .kept {
+  composes: figures from global;
   margin-top: var(--space-1);
   font-size: var(--text-sm);
-  line-height: 1.4rem;
+  line-height: var(--leading-body);
   color: hsl(var(--ink-soft));
-  font-variant-numeric: tabular-nums;
 }
 
 .done {
@@ -75,14 +76,14 @@
   height: 4rem;
   width: 100%;
   font-size: var(--text-base);
-  line-height: 1.65rem;
+  line-height: var(--leading-body);
 }
 
 .remaining {
+  composes: figures from global;
   font-size: var(--text-lg);
-  line-height: 1.75rem;
+  line-height: var(--leading-snug);
   font-weight: 600;
-  font-variant-numeric: tabular-nums;
 }
 
 .progress {
@@ -103,7 +104,7 @@
   min-width: 8rem;
   flex: 1 1 0%;
   font-size: var(--text-base);
-  line-height: 1.65rem;
+  line-height: var(--leading-body);
 }
 
 .reset {

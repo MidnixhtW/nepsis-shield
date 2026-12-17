@@ -14,7 +14,7 @@ type AudioShelf = {
 const shelves: AudioShelf[] = [
   {
     title: "Daily listening",
-    description: "Short Orthodox audio for the drive, the chores or a quiet morning.",
+    description: "Short Orthodox audio for the drive, the chores or an early morning.",
     links: [
       {
         label: "Ancient Faith Radio",
@@ -101,7 +101,7 @@ export function OrthodoxAudioLibrary() {
       <Card>
         <h2 className={css.title}>Orthodox audio for the whole day</h2>
         <p className={css.lead}>
-          Listen to the morning, evening and night prayers read aloud, with the words on screen, or to Ancient Faith Radio live: chant and hymns day and night, or talks. Add a quiet ambient sound and a sleep timer.
+          Listen to the morning, evening and night prayers read aloud, with the words on screen, or to Ancient Faith Radio live: chant and hymns day and night, or talks. Add a soft background sound and a sleep timer.
         </p>
         <div className={css.actions}>
           <Button type="button" variant="outline" className={css.action} onClick={openSanctuary}>

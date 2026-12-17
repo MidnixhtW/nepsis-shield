@@ -1,8 +1,7 @@
-import { type ReactNode, useEffect, useRef, useState } from "react";
-import { Menu, Search } from "@/components/icons";
+import { lazy, Suspense, useEffect, useRef, useState } from "react";
+import { Menu } from "@/components/icons";
 import { Link, useNavigate, useSearchParams } from "react-router";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
 import {
   Sheet,
   SheetClose,
@@ -16,137 +15,15 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/
 import { NeedHelpNow } from "@/components/app/NeedHelpNow";
 import { ProtectionPsalm } from "@/components/app/ProtectionPsalm";
 import { BrandMark } from "@/components/app/BrandMark";
-import { ThemeToggle } from "@/components/app/ThemeToggle";
 
 import { unlockPhilokaliaGuide } from "@/lib/philokaliaUnlock";
 import { OPEN_HELP_EVENT, OPEN_MENU_EVENT } from "@/lib/appEvents";
-import { searchIndex, useSearchIndex } from "@/lib/prayerSearch";
-import { CURRENT_VERSION } from "@/lib/releaseInfo";
-import { useSettings } from "@/hooks/useSettings";
-import { currentSeason } from "@/lib/fastingSeasons";
-import { seasonTimeLine } from "@/lib/dayIcon";
-import { liturgicalSeason, SEASON_LABELS } from "@/lib/liturgicalSeason";
-import { SeasonRibbon } from "@/components/app/SeasonRibbon";
 import { t } from "@/i18n";
+import { classes } from "@/lib/classes";
 import css from "./AppHeader.module.css";
 
-// Written out so the setup screens stay out of the first download; the type keeps it equal to the one in QuickStartDialog.
-const START_TUTORIAL_EVENT: typeof import("@/components/app/QuickStartDialog").START_TUTORIAL_EVENT = "nepsis:start-tutorial";
-
-function startTutorial() {
-  window.dispatchEvent(new Event(START_TUTORIAL_EVENT));
-}
-
-function MenuLink({ to, label, description }: { to: string; label: string; description?: string }) {
-  return (
-    <SheetClose asChild>
-      <Link to={to} className={css.row}>
-        <span className={css.rowText}>
-          <span className={css.rowLabel}>{label}</span>
-          {description ? <span className={css.rowMeta}>{description}</span> : null}
-        </span>
-      </Link>
-    </SheetClose>
-  );
-}
-
-function MenuSection({ title, children }: { title: string; children: ReactNode }) {
-  return (
-    <section className={css.section}>
-      <h3 className={css.sectionTitle}>
-        {title}
-      </h3>
-      <div className={css.sectionBody}>{children}</div>
-    </section>
-  );
-}
-
-// Where the Church year stands, behind the season's ribbon: "Nativity Fast, fifth week". Nothing on an ordinary day.
-function SeasonLine() {
-  const { settings } = useSettings();
-  const today = new Date();
-  const active = currentSeason(today, settings.calendarMode);
-  const line = active
-    ? seasonTimeLine(today, settings.calendarMode)
-    : SEASON_LABELS[liturgicalSeason(today, settings.calendarMode)];
-  if (!line) return null;
-  return (
-    <p className={css.season}>
-      <SeasonRibbon />
-      <span className={css.seasonLine}>{line}</span>
-    </p>
-  );
-}
-
-// The menu: a search across every part of the app and its prayers (the same one as on Pray), then a few places that
-// are not in the tab bar. It shows at every width, so the app-wide search is there on a desktop too.
-function MenuLinks() {
-  const [query, setQuery] = useState("");
-  const { entries, load } = useSearchIndex();
-  const { settings } = useSettings();
-  const results = searchIndex(entries, query, { westernRite: settings.westernRite });
-  const count = results.length === 1 ? "1 result" : `${results.length} results`;
-
-  return (
-    <div className={css.links}>
-      <div className={css.search}>
-        <Search aria-hidden className={css.searchIcon} />
-        <Input
-          type="search"
-          value={query}
-          onChange={(event) => setQuery(event.target.value)}
-          onFocus={load}
-          placeholder="Find a prayer or page"
-          aria-label="Find a prayer or a part of the app"
-          className={css.searchInput}
-        />
-      </div>
-      <p aria-live="polite" className="sr-only">{query.trim() ? (results.length ? count : "No results") : ""}</p>
-
-      {query.trim() ? (
-        <MenuSection title={results.length ? `Found ${results.length}` : "Nothing found"}>
-          {results.length ? (
-            results.map((entry) => <MenuLink key={entry.id} to={entry.to} label={entry.title} description={entry.where} />)
-          ) : (
-            <>
-              <p className={css.empty}>Try another word, such as prayer, fast or Bible, or look here.</p>
-              <MenuLink to="/saints" label="Search the saints" description="Lives and patron saints" />
-              <MenuLink to="/field-manual" label="Search the Life and service guide" description="Prayers for duty, stress, grief and more" />
-            </>
-          )}
-        </MenuSection>
-      ) : (
-        <>
-          {/* Everything else has one home in the tabs: prayer in Pray, your own lists and Settings in Me. */}
-          <MenuSection title="Church year">
-            <SeasonLine />
-          </MenuSection>
-
-          <MenuSection title="Appearance">
-            <div className={css.inset}>
-              <ThemeToggle variant="row" />
-            </div>
-          </MenuSection>
-
-          <MenuSection title="Getting started">
-            <SheetClose asChild>
-              <button type="button" className={`${css.row} ${css.rowButton}`} onClick={startTutorial}>
-                <span className={css.rowText}>
-                  <span className={css.rowLabelQuiet}>Take the tour again</span>
-                  <span className={`${css.rowMeta} ${css.rowMetaTight}`}>Replay first-time setup</span>
-                </span>
-              </button>
-            </SheetClose>
-          </MenuSection>
-        </>
-      )}
-
-      <p className={css.version}>
-        Version {CURRENT_VERSION}
-      </p>
-    </div>
-  );
-}
+// The menu's search index and version line load only when the menu first opens.
+const MenuLinks = lazy(() => import("@/components/app/AppMenuLinks"));
 
 // Radix starts on the first button, which skips the 988 line above it. Start on the card's heading instead, so the
 // crisis line is the first thing read and the next thing tabbed to.
@@ -232,6 +109,11 @@ function HelpNowButton() {
               <AccordionContent><ProtectionPsalm /></AccordionContent>
             </AccordionItem>
           </Accordion>
+          <SheetClose asChild>
+            <Button type="button" variant="outline" className={css.helpClose}>
+              Close
+            </Button>
+          </SheetClose>
         </div>
       </SheetContent>
     </Sheet>
@@ -264,10 +146,8 @@ export function AppHeader({ compact = false }: { compact?: boolean }) {
     <header className={css.header}>
       <Link to="/today" className={css.home}>
         <BrandMark detail="simple" className={css.mark} />
-        <span className="sr-only">{compact ? "Nepsis Shield, go to Today" : ""}</span>
-        <span className={css.name} hidden={compact}>
-          Nepsis Shield
-        </span>
+        {/* On the other tabs the name shows only from 1120px; below that it is read but not seen. */}
+        <span className={classes(css.name, compact && css.nameWide)}>Nepsis Shield</span>
       </Link>
 
       <div className={css.actions}>
@@ -286,6 +166,7 @@ export function AppHeader({ compact = false }: { compact?: boolean }) {
                 {/* Seven taps on the name open the Philokalia Guide. */}
                 <button
                   type="button"
+                  tabIndex={-1}
                   className={css.brandButton}
                   onClick={handleSecretTap}
                 >
@@ -297,7 +178,9 @@ export function AppHeader({ compact = false }: { compact?: boolean }) {
               <SheetDescription className="sr-only">Menu</SheetDescription>
             </SheetHeader>
             <div className={css.menuBody}>
-              <MenuLinks />
+              <Suspense fallback={null}>
+                <MenuLinks />
+              </Suspense>
             </div>
           </SheetContent>
         </Sheet>

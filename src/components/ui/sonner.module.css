@@ -1,22 +1,29 @@
-@layer ui {
-.toast {
-  background-color: hsl(var(--page));
-  color: hsl(var(--ink));
-  border-color: hsl(var(--rule));
+/* Sonner injects its own unlayered styles with attribute selectors, so these rules stay outside @layer and repeat
+   those attributes to win. The toast's colours come from the theme through Sonner's variables (set in sonner.tsx). */
+:global([data-sonner-toaster]) .toast:global([data-sonner-toast]) {
   box-shadow: var(--shadow-pop);
 }
 
-.description {
+:global([data-sonner-toaster]) .description {
   color: hsl(var(--ink-soft));
 }
 
-.actionButton {
-  background-color: hsl(var(--action));
-  color: hsl(var(--on-action));
+/* Undo and the like: a plain quiet button in the theme's colours, never the red of the main action. */
+:global([data-sonner-toast][data-styled="true"]) .actionButton:global([data-button]),
+:global([data-sonner-toast][data-styled="true"]) .cancelButton:global([data-button]) {
+  height: auto;
+  min-height: 2rem;
+  border-radius: var(--radius);
+  padding-inline: var(--space-3);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  background-color: hsl(var(--quiet));
+  color: hsl(var(--on-quiet));
 }
 
-.cancelButton {
-  background-color: hsl(var(--wash));
-  color: hsl(var(--ink-soft));
-}
+@media (pointer: coarse) {
+  :global([data-sonner-toast][data-styled="true"]) .actionButton:global([data-button]),
+  :global([data-sonner-toast][data-styled="true"]) .cancelButton:global([data-button]) {
+    min-height: var(--tap);
+  }
 }

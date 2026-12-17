@@ -1,3 +1,4 @@
+import { Link } from "react-router";
 import { ExternalLink } from "@/components/icons";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -12,7 +13,7 @@ const liturgyFlow = [
   {
     title: "Before Liturgy",
     cue: "Arrive early, light a candle if appropriate, venerate icons, and quiet your phone.",
-    response: "Pray: Lord, have mercy. Help me stand before You with attention.",
+    response: "Pray, “Lord, have mercy. Help me stand before You with attention.”",
   },
   {
     title: "The Little Entrance",
@@ -107,7 +108,7 @@ export function DivineLiturgyCompanion() {
           What happens at each part of the service, and what the people do.
         </p>
         <div className={css.actions}>
-          <Button asChild className="btn-wrap">
+          <Button asChild variant="outline" className="btn-wrap">
             <a href={easternCatholic ? CANTOR_INSTITUTE.href : "https://www.oca.org/orthodoxy/the-orthodox-faith/worship/the-divine-liturgy"} target="_blank" rel="noopener noreferrer">
               {easternCatholic ? "Read the Cantor Institute guide" : "Read the OCA guide"} <ExternalLink aria-hidden />
               <span className="sr-only"> (opens in a new tab)</span>
@@ -117,6 +118,18 @@ export function DivineLiturgyCompanion() {
             Live chant radio
           </Button>
         </div>
+      </Card>
+
+      <Card className={css.card}>
+        <h3 className={css.cardTitle}>If you are new</h3>
+        <ul className={css.cues}>
+          {cues.map((cue) => (
+            <li key={cue}>{cue}</li>
+          ))}
+        </ul>
+        <p className={css.cardText}>
+          <Link to="/learn?tab=welcome" className={css.inlineLink}>Becoming Orthodox, with what to expect at a first visit</Link>
+        </p>
       </Card>
 
       <div className={css.columns}>
@@ -140,15 +153,6 @@ export function DivineLiturgyCompanion() {
         </Card>
 
         <div className={css.aside}>
-          <Card className={css.card}>
-            <h3 className={css.cardTitle}>If you are new</h3>
-            <ul className={css.cues}>
-              {cues.map((cue) => (
-                <li key={cue}>{cue}</li>
-              ))}
-            </ul>
-          </Card>
-
           <Card className={css.card}>
             <h3 className={css.cardTitle}>Communion preparation</h3>
             <p className={css.cardText}>

@@ -21,3 +21,8 @@
     gap: var(--space-5);
   }
 }
+
+/* Holds a tab's own button in the page head (the counter's "Daily count"); it adds no box of its own. */
+.headSlot {
+  display: contents;
+}

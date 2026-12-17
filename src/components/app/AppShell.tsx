@@ -130,8 +130,8 @@ export function AppShell({
       </a>
 
       <div className={css.topBar}>
-        {/* Today carries the name and date; the other tabs get a slimmer bar so their own heading leads. */}
-        <div className={classes(css.topBarInner, section === "today" && css.topBarToday)}>
+        {/* One bar height on every tab, so the tabs do not move as you switch. */}
+        <div className={css.topBarInner}>
           <div className={css.topBarHeader}>{header}</div>
           <div className={css.topBarNav}>
             <ShellNavigation section={section} items={items} onSectionChange={onSectionChange} desktop />

@@ -100,8 +100,8 @@ h1, h2, h3, h4, .font-display {
 
   :where(a, button, input, textarea, select, [role="button"], [data-state]) {
     transition-property: color, background-color, border-color, opacity, box-shadow;
-    transition-duration: 120ms;
-    transition-timing-function: cubic-bezier(0.2, 0, 0, 1);
+    transition-duration: var(--fast);
+    transition-timing-function: var(--ease);
   }
 
   ::selection {

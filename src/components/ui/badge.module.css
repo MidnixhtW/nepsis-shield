@@ -7,7 +7,7 @@
   border: var(--hairline);
   padding: 2px var(--space-2);
   font-size: var(--text-xs);
-  line-height: 1.15rem;
+  line-height: var(--leading-snug);
   font-weight: 500;
   color: hsl(var(--ink-soft));
 }

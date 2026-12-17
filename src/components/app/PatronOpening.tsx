@@ -31,12 +31,14 @@ export function PatronOpening() {
 
   if (!patron) {
     return (
-      <p className={classes("scripture-text", css.invite)}>
-        Glory to God for all things.{" "}
-        <Link to="/settings" className={css.inviteLink}>
-          Choose a patron saint
-        </Link>
-      </p>
+      <div className={css.invite}>
+        <p className="scripture-text">Glory to God for all things.</p>
+        <p>
+          <Link to="/settings" className={css.inviteLink}>
+            Choose a patron saint.
+          </Link>
+        </p>
+      </div>
     );
   }
 

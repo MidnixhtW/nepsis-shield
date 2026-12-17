@@ -127,11 +127,24 @@ const PRAYER_BOOK_PARTS: Array<{ section: string; part: string; prayers: Array<{
   { section: "saints", part: "Saints and intercessions", prayers: [{ title: "Short prayers to the Theotokos", keywords: "mary mother of god" }] },
 ];
 
+// Other names people type for the prayers in Learn by heart.
+const BY_HEART_KEYWORDS: Record<string, string> = {
+  "heavenly-king": "holy spirit comforter spirit of truth",
+  trisagion: "trisagion holy god holy mighty holy immortal",
+  "our-father": "our father lords prayer",
+  creed: "nicene creed symbol of faith i believe",
+  "psalm-50": "psalm 51 have mercy on me o god miserere",
+  "psalm-90": "psalm 91 protection",
+  "truly-meet": "axion estin theotokos",
+  "beneath-compassion": "sub tuum theotokos",
+};
+
 async function buildFullIndex(): Promise<SearchEntry[]> {
-  const [{ SAINT_PRAYERS }, { SHARED_PRAYERS, WESTERN_PRAYERS }, { manualEntries, roleSections }] = await Promise.all([
+  const [{ SAINT_PRAYERS }, { SHARED_PRAYERS, WESTERN_PRAYERS }, { manualEntries, roleSections }, { PRAYERS_TO_LEARN }] = await Promise.all([
     import("@/content/prayerBookTexts"),
     import("@/content/sharedPrayers"),
     import("@/content/fieldManual"),
+    import("@/content/prayersToLearn"),
   ]);
   const where = (part: string) => `Prayer texts, ${part}`;
   const book: SearchEntry[] = PRAYER_BOOK_PARTS.flatMap(({ section, part, prayers }) =>
@@ -164,6 +177,14 @@ async function buildFullIndex(): Promise<SearchEntry[]> {
     keywords: `${saint.subtitle ?? ""} saint intercession`,
     orthodoxOnly: saint.churches?.includes("orthodox") ?? false,
   }));
+  // The core prayers by name ("O Heavenly King", "creed"), each opening its own text in Learn by heart.
+  const byHeart: SearchEntry[] = PRAYERS_TO_LEARN.map((prayer) => ({
+    id: `byheart:${prayer.id}`,
+    title: prayer.title,
+    where: "Learn, Learn by heart",
+    to: `/learn?tab=byheart&prayer=${prayer.id}`,
+    keywords: BY_HEART_KEYWORDS[prayer.id],
+  }));
   const guide = "Life and service guide";
   const situations: SearchEntry[] = manualEntries.map((entry) => ({
     id: `guide:${entry.id}`,
@@ -179,7 +200,7 @@ async function buildFullIndex(): Promise<SearchEntry[]> {
     to: `/field-manual?open=${section.mode}`,
     keywords: `${section.title} role brief daily before a shift after a call duty work checklist`,
   }));
-  return [...BASE_ENTRIES, ...book, ...shared, ...western, ...saints, ...situations, ...briefs];
+  return [...BASE_ENTRIES, ...book, ...byHeart, ...shared, ...western, ...saints, ...situations, ...briefs];
 }
 
 let fullIndex: SearchEntry[] | null = null;

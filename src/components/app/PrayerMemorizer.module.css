@@ -17,7 +17,7 @@
 .reading,
 .framedReading,
 .reviewReading {
-  font-family: "Alegreya Variable", Georgia, serif;
+  font-family: var(--font-heading);
   font-size: var(--text-base);
   line-height: 2rem;
 }
@@ -44,7 +44,7 @@
 .slips {
   min-height: 1.25rem;
   font-size: var(--text-sm);
-  line-height: 1.4rem;
+  line-height: var(--leading-body);
   color: hsl(var(--ink-soft));
 }
 
@@ -62,9 +62,9 @@
   background-color: hsl(var(--leaf));
   padding: var(--space-2) var(--space-3);
   text-align: left;
-  font-family: "Alegreya Variable", Georgia, serif;
+  font-family: var(--font-heading);
   font-size: var(--text-base);
-  line-height: 1.65rem;
+  line-height: var(--leading-body);
 }
 
 @media (hover: hover) {
@@ -118,14 +118,14 @@
 
 .statusLine {
   font-size: var(--text-sm);
-  line-height: 1.4rem;
+  line-height: var(--leading-body);
   font-weight: 500;
   color: hsl(var(--ink));
 }
 
 .muted {
   font-size: var(--text-sm);
-  line-height: 1.4rem;
+  line-height: var(--leading-body);
   color: hsl(var(--ink-soft));
 }
 
@@ -143,7 +143,7 @@
   align-items: center;
   gap: var(--space-1);
   font-size: var(--text-sm);
-  line-height: 1.4rem;
+  line-height: var(--leading-body);
   font-weight: 600;
   color: hsl(var(--ink));
 }
@@ -164,13 +164,13 @@
   font-size: var(--text-xl);
   line-height: var(--leading-tight);
   font-weight: 600;
-  letter-spacing: -0.025em;
+  letter-spacing: var(--heading-tracking);
 }
 
 .meta {
   margin-top: var(--space-1);
   font-size: var(--text-sm);
-  line-height: 1.4rem;
+  line-height: var(--leading-body);
   color: hsl(var(--ink-soft));
 }
 
@@ -194,7 +194,7 @@
 
 .sectionLabel {
   font-size: var(--text-xs);
-  line-height: 1.15rem;
+  line-height: var(--leading-snug);
   font-weight: 600;
   color: hsl(var(--ink));
 }
@@ -235,7 +235,7 @@
 
 .reviewTitle {
   font-size: var(--text-lg);
-  line-height: 1.75rem;
+  line-height: var(--leading-snug);
   font-weight: 600;
 }
 
@@ -261,7 +261,7 @@
   min-width: 0;
   flex: 1 1 0%;
   font-size: var(--text-sm);
-  line-height: 1.4rem;
+  line-height: var(--leading-body);
   font-weight: 600;
 }
 
@@ -272,7 +272,7 @@
 
 .groupTitle {
   font-size: var(--text-xs);
-  line-height: 1.15rem;
+  line-height: var(--leading-snug);
   font-weight: 600;
   color: hsl(var(--ink-soft));
 }
@@ -312,7 +312,7 @@
 .prayerStatus {
   flex-shrink: 0;
   font-size: var(--text-xs);
-  line-height: 1.15rem;
+  line-height: var(--leading-snug);
   color: hsl(var(--ink-soft));
 }
 
@@ -329,7 +329,7 @@
 
 .prayerHint {
   font-size: var(--text-xs);
-  line-height: 1.15rem;
+  line-height: var(--leading-snug);
   color: hsl(var(--ink-soft));
 }
 

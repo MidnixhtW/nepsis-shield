@@ -13,7 +13,7 @@ const FAKE_DAY = {
 test("the length chosen in the prayer is the one Today names and begins", async ({ page }) => {
   await page.goto("/pray?tab=daily");
   await page.getByRole("button", { name: /Length and reading options/ }).click();
-  await page.getByRole("radiogroup", { name: "Prayer rule length" }).getByRole("radio", { name: "Watch (1 min)" }).click();
+  await page.getByRole("radiogroup", { name: "Length", exact: true }).getByRole("radio", { name: "Watch (1 min)" }).click();
   await page.goto("/today");
   await expect(page.getByText(/The Watch rule, about a minute\./)).toBeVisible();
   await page.getByRole("link", { name: /^Begin/ }).click();

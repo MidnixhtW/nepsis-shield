@@ -6,16 +6,16 @@
 
 .settingsTitle {
   font-size: var(--text-base);
-  line-height: 1.65rem;
+  line-height: var(--leading-body);
   font-weight: 600;
-  letter-spacing: -0.025em;
+  letter-spacing: var(--heading-tracking);
 }
 
 .settingsNote,
 .cardSaint {
   margin-top: var(--space-1);
   font-size: var(--text-sm);
-  line-height: 1.4rem;
+  line-height: var(--leading-body);
   color: hsl(var(--ink-soft));
 }
 
@@ -56,7 +56,7 @@
   border-radius: var(--radius);
   text-align: left;
   font-size: var(--text-sm);
-  line-height: 1.4rem;
+  line-height: var(--leading-body);
 }
 
 @media (hover: hover) {
@@ -72,7 +72,7 @@
 .suggestionDate {
   flex-shrink: 0;
   font-size: var(--text-xs);
-  line-height: 1.15rem;
+  line-height: var(--leading-snug);
   color: hsl(var(--ink-soft));
 }
 
@@ -83,7 +83,7 @@
   gap: var(--space-2);
   margin-top: var(--space-4);
   font-size: var(--text-sm);
-  line-height: 1.4rem;
+  line-height: var(--leading-body);
 }
 
 .nextLabel,
@@ -111,13 +111,13 @@
 
 .cardPrayer {
   margin-top: var(--space-2);
-  font-size: 1.05rem;
+  font-size: var(--text-base);
 }
 
 .cardNote {
   margin-top: var(--space-2);
   font-size: var(--text-sm);
-  line-height: 1.4rem;
+  line-height: var(--leading-body);
   color: hsl(var(--ink-soft));
 }
 

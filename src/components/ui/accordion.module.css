@@ -24,7 +24,7 @@
   height: 1rem;
   flex-shrink: 0;
   color: hsl(var(--ink-soft));
-  transition: transform 150ms var(--ease);
+  transition: transform var(--fast) var(--ease);
 }
 
 .trigger[data-state="open"] > .chevron {
@@ -40,12 +40,12 @@
 .content {
   overflow: hidden;
   font-size: var(--text-sm);
-  line-height: 1.4rem;
+  line-height: var(--leading-body);
 }
 
 /* The panel takes its full height at once and fades in, so nothing below re-lays out frame by frame. */
 .content[data-state="open"] {
-  animation: panelIn 150ms var(--ease);
+  animation: panelIn var(--fast) var(--ease);
 }
 
 .content[data-state="closed"] {

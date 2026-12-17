@@ -53,7 +53,9 @@ test("Today shows the day's prayer as a line that fills in", async ({ page }) =>
   await page.goto("/today");
   const line = page.getByRole("navigation", { name: /Today's prayer/ });
   await expect(line).toHaveAccessibleName("Today's prayer: 0 of 4 said");
-  await expect(line.getByRole("link", { name: "Morning prayers: now" })).toBeVisible();
+  // The card above offers the hour itself, so the line lists the rest of the day.
+  await expect(page.getByRole("region", { name: "Morning prayers" }).getByRole("link", { name: "Begin" })).toBeVisible();
+  await expect(line.getByRole("link", { name: "The day's readings: not yet" })).toBeVisible();
   await page.goto("/read?read=daily");
   await expect.poll(() => page.evaluate(() => localStorage.getItem("daily_rhythm:v1") ?? ""), { timeout: 20_000 }).toContain('"reading":true');
   await page.goto("/today");

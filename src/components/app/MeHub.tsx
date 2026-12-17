@@ -75,7 +75,7 @@ export function MeHub() {
           </ul>
         ) : (
           <p className={css.empty}>
-            Tap the star on any prayer, service or topic to add it to Favorites, here and on Today.
+            Use the star on any prayer, service or topic to add it to Favorites, here and on Today.
           </p>
         )}
       </Section>

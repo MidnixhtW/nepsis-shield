@@ -38,7 +38,7 @@ async function sendInvite(group: SavedGroup) {
     await navigator.clipboard.writeText(`${text} ${url}`);
     return true;
   } catch (error) {
-    if ((error as Error)?.name !== "AbortError") toast.error("Couldn't share the invite.");
+    if ((error as Error)?.name !== "AbortError") toast.error("Couldn't open sharing on this device.");
     return false;
   }
 }

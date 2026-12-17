@@ -35,9 +35,11 @@ import { getTradition, isEasternCatholic, traditionChosen } from "@/lib/traditio
 import { useTheme } from "next-themes";
 import { THEME_CHOSEN_KEY, followsSystemAppearance, systemChurchYearTheme } from "@/components/app/ThemeProvider";
 import { CHURCH_YEAR_DESCRIPTION, CHURCH_YEAR_LABEL, ThemeSwatch, themeChoices, type ThemeColours } from "@/components/app/ThemeSwatch";
+import { ONBOARDING_KEY } from "@/lib/appEvents";
 import css from "./QuickStartDialog.module.css";
 
-export const ONBOARDING_KEY = "onboarding:quickstart_done";
+// The key lives in appEvents so pages can read it without loading this dialog; it is re-exported for older imports.
+export { ONBOARDING_KEY };
 // Skipping setup waits until the next visit, and SetupRuleCard on Today brings it back.
 const DEFERRED_KEY = "onboarding:deferred";
 
@@ -110,22 +112,22 @@ const rhythmOptions: RhythmOption[] = [
   {
     id: "morning",
     title: "Morning prayer",
-    description: "Begin before the noise gathers.",
+    description: "A few minutes when you wake.",
   },
   {
     id: "midday",
-    title: "Midday return",
-    description: "Use the chotki when the day is already moving.",
+    title: "Midday",
+    description: "A few Jesus Prayers on the prayer rope.",
   },
   {
     id: "evening",
     title: "Evening prayer",
-    description: "Let the day settle into prayer before sleep.",
+    description: "A few minutes before bed.",
   },
   {
     id: "small",
-    title: "Two-minute rule",
-    description: "Three short check-ins for commutes, shifts, classes, and busy weeks.",
+    title: "Two minutes, three times a day",
+    description: "For commutes, shifts, classes and busy weeks.",
   },
 ];
 
@@ -233,7 +235,8 @@ function ThemeChoices({ label }: { label: string }) {
 
 // The pressure line is written "Under pressure: ...", which repeats the row's own label.
 function withoutLabel(text: string) {
-  return text.replace(/^Under pressure:\s*/i, "");
+  const rest = text.replace(/^Under pressure:\s*/i, "");
+  return rest.charAt(0).toUpperCase() + rest.slice(1);
 }
 
 function RulePreview({ rule, onVariantChange }: { rule: RuleOfVigilance; onVariantChange: (variant: string) => void }) {
@@ -249,7 +252,7 @@ function RulePreview({ rule, onVariantChange }: { rule: RuleOfVigilance; onVaria
   return (
     <div className={css.preview}>
       <Dialog.Title asChild>
-        <h2 className={css.previewTitle}>Rule of prayer</h2>
+        <h1 className={css.previewTitle}>Rule of prayer</h1>
       </Dialog.Title>
       <p className={css.previewSubtitle}>{rule.title}</p>
       <p className={css.previewNote}>{rule.pastoralNote}</p>
@@ -274,7 +277,7 @@ function RuleSoFar({ rule }: { rule: RuleOfVigilance }) {
     ["Under pressure", withoutLabel(rule.underPressure)],
   ];
   return (
-    <aside aria-label="Rule so far" aria-live="polite" className={css.soFar}>
+    <aside aria-label="Rule so far" className={css.soFar}>
       <p className={css.soFarLabel}>Rule so far</p>
       <p className={css.soFarTitle}>{rule.title}</p>
       <dl className={css.soFarRows}>
@@ -546,14 +549,14 @@ export function QuickStartDialog({ children }: { children: ReactNode }) {
               <div className={css.narrow}>
                 <Dialog.Title asChild>
                   <h1 className={css.pageTitle}>
-                    Role
+                    What is your work?
                   </h1>
                 </Dialog.Title>
                 <p className={css.lead}>
                   Most people choose Everyday life. If you serve in the military, police, fire, EMS, dispatch, corrections, or as a chaplain, choose it and the app adds support for your work.
                 </p>
               </div>
-              <div role="radiogroup" aria-label="Role" className={css.choices} onKeyDown={radioGroupKeyDown}>
+              <div role="radiogroup" aria-label="What is your work?" className={css.choices} onKeyDown={radioGroupKeyDown}>
                 {responderModeOrder.map((role, index) => {
                   const selected = selectedRole === role;
                   return (

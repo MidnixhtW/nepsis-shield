@@ -12,11 +12,11 @@
 }
 
 .content[data-state="open"] {
-  animation: fadeIn 150ms;
+  animation: fadeIn var(--fast) var(--ease);
 }
 
 .content[data-state="closed"] {
-  animation: fadeOut 150ms;
+  animation: fadeOut var(--fast) var(--ease);
 }
 
 .item {
@@ -29,7 +29,7 @@
   border-radius: calc(var(--radius) / 2);
   padding: var(--space-2);
   font-size: var(--text-sm);
-  line-height: 1.4rem;
+  line-height: var(--leading-body);
   outline: none;
 }
 
@@ -52,7 +52,7 @@
 .label {
   padding: var(--space-2);
   font-size: var(--text-xs);
-  line-height: 1.15rem;
+  line-height: var(--leading-snug);
   font-weight: 500;
   color: hsl(var(--ink-soft));
 }

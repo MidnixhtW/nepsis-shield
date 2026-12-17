@@ -1,6 +1,6 @@
 .intro {
   margin-bottom: var(--space-5);
-  max-width: 65ch;
+  max-width: var(--measure);
   font-size: var(--text-base);
   line-height: var(--leading-body);
 }
@@ -20,7 +20,7 @@
 
 .searchLabel {
   font-size: var(--text-base);
-  line-height: 1.65rem;
+  line-height: var(--leading-body);
   font-weight: 600;
 }
 
@@ -43,26 +43,26 @@
   border-radius: var(--radius);
   padding-left: 2.5rem;
   font-size: var(--text-base);
-  line-height: 1.65rem;
+  line-height: var(--leading-body);
 }
 
 .status {
   margin-top: var(--space-2);
   font-size: var(--text-sm);
-  line-height: 1.4rem;
+  line-height: var(--leading-body);
   color: hsl(var(--ink-soft));
 }
 
 .cardTitle {
   font-size: var(--text-lg);
-  line-height: 1.75rem;
+  line-height: var(--leading-snug);
   font-weight: 700;
 }
 
 .cardLead {
   margin-top: var(--space-1);
   font-size: var(--text-base);
-  line-height: 1.65rem;
+  line-height: var(--leading-body);
   color: hsl(var(--ink-soft));
 }
 
@@ -76,7 +76,7 @@
   min-height: 3rem;
   text-align: left;
   font-size: var(--text-base);
-  line-height: 1.65rem;
+  line-height: var(--leading-body);
 }
 
 .trigger:hover {
@@ -94,7 +94,7 @@
 
 .subtitle {
   font-size: var(--text-sm);
-  line-height: 1.4rem;
+  line-height: var(--leading-body);
   font-weight: 600;
   color: hsl(var(--ink-soft));
 }
@@ -108,7 +108,7 @@
 
 .subheading {
   font-size: var(--text-sm);
-  line-height: 1.4rem;
+  line-height: var(--leading-body);
   font-weight: 600;
 }
 
@@ -135,12 +135,6 @@
 
 .copy {
   width: fit-content;
-}
-
-.briefTitle {
-  font-size: var(--text-base);
-  line-height: 1.65rem;
-  font-weight: 600;
 }
 
 .focus {

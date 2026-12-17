@@ -30,7 +30,7 @@
   font-size: var(--text-xl);
   line-height: var(--leading-tight);
   font-weight: 600;
-  letter-spacing: -0.025em;
+  letter-spacing: var(--heading-tracking);
 }
 
 .intro {
@@ -117,7 +117,7 @@
   border-radius: var(--radius);
   padding-inline: var(--space-3);
   font-size: var(--text-sm);
-  line-height: 1.4rem;
+  line-height: var(--leading-body);
   font-weight: 600;
 }
 
