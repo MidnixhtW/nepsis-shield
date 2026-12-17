@@ -14,6 +14,16 @@ export const CURRENT_VERSION = __APP_VERSION__.replace(/\.0$/, "");
 // Newest first. Written for the people using the app, not for developers.
 export const RELEASE_NOTES: ReleaseNote[] = [
   {
+    version: "1.5",
+    date: "December 17, 2026",
+    title: "Ten looks, and easier to find your way",
+    changes: [
+      "Ten themes drawn from church life: Parchment, Gesso and lapis, Athos stone, Paschal, Theophany, Vigil, Olive and brass, Lenten, Midnight and Night watch. Setup now asks which one you want, and Follow the Church year changes it with the seasons.",
+      "Your rule, prayer list, journal and groups now live under Me, and every page lights the tab it belongs to.",
+      "Each page has a link back to where it sits, and the search box shows the places you opened last.",
+    ],
+  },
+  {
     version: "1.4",
     date: "November 24, 2026",
     title: "Reminders as notifications",

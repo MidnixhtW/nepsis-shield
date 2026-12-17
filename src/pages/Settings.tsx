@@ -145,7 +145,7 @@ export default function Settings() {
 
   return (
     <PageContainer>
-      <PageHead title="Settings" />
+      <PageHead title="Settings" parent={{ to: "/me", label: "Me" }} />
 
       <nav aria-label="Settings sections" className={css.index}>
         <ul className={css.indexList}>

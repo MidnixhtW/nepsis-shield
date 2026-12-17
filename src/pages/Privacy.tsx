@@ -111,7 +111,7 @@ const RAW_APP_KEYS: Record<string, (raw: string) => boolean> = {
     return !!parsed && typeof parsed === "object" && Array.isArray(parsed.completedLines);
   },
   "nepsis-shield:philokalia-guide-unlocked": (raw) => raw === "true",
-  "ortho-companion:tactical-appearance": (raw) => ["seasonal", "seasonal-light", "dark", "parchment", "red-dark", "blue-cream", "lenten", "midnight", "paschal", "night-watch"].includes(raw),
+  "ortho-companion:tactical-appearance": (raw) => ["seasonal", "seasonal-light", "dark", "parchment", "red-dark", "blue-cream", "lenten", "midnight", "paschal", "night-watch", "athos", "theophany", "vigil"].includes(raw),
 };
 function parseJsonSafe(raw: string | null): unknown {
   if (!raw) return null;
@@ -329,6 +329,7 @@ export default function Privacy() {
     <PageContainer>
       <PageHead
         title="Data and backup"
+        parent={{ to: "/me", label: "Me" }}
         actions={<Button asChild variant="outline" size="sm"><Link to="/today" state={LOOK_AROUND_STATE}>Back to app</Link></Button>}
       />
       <p className={css.notice}>

@@ -1,9 +1,11 @@
-import { useEffect, type ReactNode } from "react";
+import { useContext, useEffect, type ReactNode } from "react";
 import { Link, useLocation } from "react-router";
 import { format } from "date-fns";
 import { ExternalLink } from "@/components/icons";
 import { Button } from "@/components/ui/button";
 import { BrandMark } from "@/components/app/BrandMark";
+import { InShell } from "@/components/app/PageContainer";
+import { PageHead } from "@/components/app/PageHead";
 import { GREAT_FEASTS } from "@/content/greatFeasts";
 import {
   GUIDE_FASTS,
@@ -43,7 +45,29 @@ function useGuideMeta(page: GuidePage) {
   }, [page]);
 }
 
+const siteNav = (
+  <footer className={css.footer}>
+    <nav aria-label="Site" className={css.footerNav}>
+      <Link to="/feasts" className={css.footerLink}>Feasts and fasts</Link>
+      <Link to="/saint-prayers" className={css.footerLink}>Prayers to the saints</Link>
+      <Link to="/about" className={css.footerLink}>About</Link>
+      <Link to="/download" className={css.footerLink}>Install</Link>
+    </nav>
+  </footer>
+);
+
+// Opened from the web, the page carries its own masthead and main landmark. Inside the app shell, the shell's header
+// and tab bar take their place.
 function Shell({ children }: { children: ReactNode }) {
+  const inShell = useContext(InShell);
+  if (inShell) {
+    return (
+      <div>
+        {children}
+        {siteNav}
+      </div>
+    );
+  }
   return (
     <div className={css.page}>
       <header className={css.header}>
@@ -60,14 +84,7 @@ function Shell({ children }: { children: ReactNode }) {
       <main id="main-content" className={css.main}>
         {children}
       </main>
-      <footer className={css.footer}>
-        <nav aria-label="Site" className={css.footerNav}>
-          <Link to="/feasts" className={css.footerLink}>Feasts and fasts</Link>
-          <Link to="/saint-prayers" className={css.footerLink}>Prayers to the saints</Link>
-          <Link to="/about" className={css.footerLink}>About</Link>
-          <Link to="/download" className={css.footerLink}>Install</Link>
-        </nav>
-      </footer>
+      {siteNav}
     </div>
   );
 }
@@ -81,7 +98,10 @@ function Section({ title, children }: { title: string; children: ReactNode }) {
   );
 }
 
+// For visitors from the web; inside the app it would point at the app itself.
 function KeepItInTheApp({ line }: { line: string }) {
+  const inShell = useContext(InShell);
+  if (inShell) return null;
   return (
     <section className={css.keep}>
       <p className={classes("scripture-text", css.keepLine)}>{line}</p>
@@ -98,13 +118,9 @@ function KeepItInTheApp({ line }: { line: string }) {
   );
 }
 
-function Breadcrumb({ to, label }: { to: string; label: string }) {
-  return (
-    <Link to={to} className={css.breadcrumb}>
-      {label}
-    </Link>
-  );
-}
+const FEASTS_PARENT = { to: "/feasts", label: "Feasts and fasts" };
+const SAINT_PRAYERS_PARENT = { to: "/saint-prayers", label: "Prayers to the saints" };
+const LEARN_PARENT = { to: "/learn", label: "Learn" };
 
 // Feast
 
@@ -116,8 +132,7 @@ function FeastPage({ slug }: { slug: string }) {
   const following = nextFeastDate(feast, new Date(next.getFullYear() + 1, 0, 1), "gregorian");
   return (
     <article>
-      <Breadcrumb to="/feasts" label="Feasts and fasts" />
-      <h1 className={css.title}>{feast.name}</h1>
+      <PageHead title={feast.name} parent={FEASTS_PARENT} className={css.head} />
       <p className={classes("scripture-text", css.lead)}>
         {feast.fixed
           ? `Next kept on ${format(next, LONG)} on the New Calendar, and ${format(nextOld, LONG)} on the Old Calendar.`
@@ -164,10 +179,7 @@ function FastPage({ id }: { id: SeasonId }) {
   const days = Array.from({ length: season.length }, (_, index) => ({ index, day: journeyDay(season, index, "gregorian") }));
   return (
     <article>
-      <Breadcrumb to="/feasts" label="Feasts and fasts" />
-      <h1 className={css.title}>
-        The {season.name} {season.start.getFullYear()}
-      </h1>
+      <PageHead title={`The ${season.name} ${season.start.getFullYear()}`} parent={FEASTS_PARENT} className={css.head} />
       <p className={classes("scripture-text", css.lead)}>
         {format(season.start, "MMMM d")} to {format(season.end, LONG)} on the New Calendar
         {seasonOld && seasonOld.start.getTime() !== season.start.getTime()
@@ -210,8 +222,7 @@ function SaintPage({ slug }: { slug: string }) {
   const year = new Date().getFullYear();
   return (
     <article>
-      <Breadcrumb to="/saint-prayers" label="Prayers to the saints" />
-      <h1 className={css.title}>Prayer to {saint.name.replace(/^Holy /, "the Holy ")}</h1>
+      <PageHead title={`Prayer to ${saint.name.replace(/^Holy /, "the Holy ")}`} parent={SAINT_PRAYERS_PARENT} className={css.head} />
       <p className={classes("scripture-text", css.lead)}>
         Asked for help {saint.needs.map((item) => item.note.replace(/\.$/, "").replace(/^For /, "for ")).join("; ")}.
       </p>
@@ -246,7 +257,7 @@ function FeastsIndex() {
   const fasts = GUIDE_FASTS.map((id) => upcomingFast(id, now, "gregorian")).filter((season) => season !== null);
   return (
     <article>
-      <h1 className={css.indexTitle}>Feasts and fasts of the Orthodox Church</h1>
+      <PageHead title="Feasts and fasts of the Orthodox Church" parent={LEARN_PARENT} className={css.head} />
       <p className={classes("scripture-text", css.lead)}>Pascha, the Twelve Great Feasts and the fasts of the year, soonest first. Dates are on the New Calendar; each page gives the Old Calendar too.</p>
       <div className={css.leadGap} />
       <Section title="The great feasts">
@@ -278,7 +289,7 @@ function SaintsIndex() {
   const saints = [...GUIDE_SAINTS].sort((a, b) => a.name.replace(/^(Saints?|Holy) /, "").localeCompare(b.name.replace(/^(Saints?|Holy) /, "")));
   return (
     <article>
-      <h1 className={css.indexTitle}>Prayers to the saints</h1>
+      <PageHead title="Prayers to the saints" parent={LEARN_PARENT} className={css.head} />
       <p className={classes("scripture-text", css.lead)}>Short prayers to the saints Orthodox Christians ask for help, each with what they are asked for.</p>
       <div className={css.leadGap} />
       <Section title="Saints by name">

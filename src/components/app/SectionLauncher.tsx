@@ -1,6 +1,6 @@
 import { ChevronRight } from "@/components/icons";
 import { Link } from "react-router";
-import { Button, buttonVariants } from "@/components/ui/button";
+import { buttonVariants } from "@/components/ui/button";
 import { FavoriteStar } from "@/components/app/FavoriteStar";
 import { PageHead } from "@/components/app/PageHead";
 import css from "./SectionLauncher.module.css";
@@ -138,19 +138,15 @@ export function continueTile(groups: LauncherGroup[], recent: { to: string }[]):
   return undefined;
 }
 
-// Shown above an open practice: a way back to the tiles, the practice's name, and its star.
+// Shown above an open practice: the shared page header, with the section as its parent and the practice's star.
 export function SectionBackBar({ backTo, backLabel, title, favoriteTo }: { backTo: string; backLabel: string; title: string; favoriteTo?: string }) {
   return (
-    <div className={css.backBar}>
-      <Button asChild variant="ghost" size="sm" className={css.backButton}>
-        <Link to={backTo}>
-          {backLabel}
-        </Link>
-      </Button>
-      <ChevronRight aria-hidden className={css.crumb} />
-      <h1 className={css.backTitle}>{title}</h1>
-      {favoriteTo ? <FavoriteStar to={favoriteTo} label={title} /> : null}
-    </div>
+    <PageHead
+      title={title}
+      parent={{ to: backTo, label: backLabel }}
+      actions={favoriteTo ? <FavoriteStar to={favoriteTo} label={title} /> : undefined}
+      className={css.intro}
+    />
   );
 }
 

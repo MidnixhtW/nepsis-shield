@@ -24,7 +24,7 @@ test("the Hours can jump straight to the Sixth Hour", async ({ page }) => {
 
 test("a memorial day links to the Panikhida", async ({ page }) => {
   await page.clock.setFixedTime(new Date(2026, 10, 3, 9, 0));
-  await page.goto("/pray?tab=names");
+  await page.goto("/me?tab=names");
   await page.getByRole("textbox", { name: "Add a name: For the repose of" }).fill("Helen");
   await page.getByLabel("Date of repose (optional)").fill("2026-11-02");
   await page.getByRole("button", { name: "Add", exact: true }).last().click();

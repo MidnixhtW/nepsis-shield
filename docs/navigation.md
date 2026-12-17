@@ -1,0 +1,104 @@
+# Navigation
+
+How the app is laid out, and the one header every page below a tab uses.
+
+## The five tabs
+
+Every place belongs to one tab, and that tab is lit while it is open.
+
+### Today `/today`
+
+- The hour's prayer, the day's feast, readings and saints, all on `/today` itself
+
+### Pray `/pray`
+
+- Morning, evening and night prayers `/pray?tab=daily&begin=morning` (and `evening`, `night`)
+- Jesus Prayer `/pray?tab=counter`
+- Lectio Divina `/pray?tab=lectio`
+- Services `/pray?tab=services`
+- Prayer texts `/pray?tab=prayers`
+- Confession `/pray?tab=prep`
+- Holy Communion `/pray?tab=communion`
+- Family `/pray?tab=family`
+- Sleep `/pray?tab=sleep`
+- Western Rite parishes also see the Western offices, Rosary and Angelus, novenas and the Way of the Cross under `/pray?tab=...`
+
+### Read `/read`
+
+- Daily readings `/read?read=daily`
+- Bible `/read?read=bible`
+- Reading plans `/read?read=plans`
+
+### Learn `/learn`
+
+- Next step, with its suggested path and guided paths `/learn?tab=path`, `/learn?tab=challenges`
+- Becoming Orthodox `/learn?tab=welcome` (for Eastern Catholics it sits under More as How people become Orthodox)
+- The Western Rite Mass, for Western Rite parishes `/learn?tab=mass`
+- Saint stories `/learn?tab=stories`
+- Lives and name days `/saints`
+- Prayers to the saints `/saint-prayers`, each saint at `/saints/<slug>`
+- Faith at work, or On duty for those who serve `/learn?tab=serve`
+- Life and service guide `/field-manual`, opened from Faith at work
+- Learn by heart `/learn?tab=byheart`
+- Questions and answers `/learn?tab=qa`
+- Divine Liturgy `/learn?tab=liturgy`
+- Hymns of the day `/learn?tab=hymns`
+- Feasts and fasts `/feasts`, each at `/feasts/<slug>` and `/fasts/<slug>`
+- Philokalia guide `/philokalia`
+- Find a parish `/learn?tab=parish`
+- Audio `/learn?tab=audio`
+- Library `/learn?tab=library`
+
+### Me `/me`
+
+- Favorites and recently opened, on `/me` itself
+- Rule of prayer `/me?tab=rule`
+- Prayer list `/me?tab=names`
+- Journal `/me?tab=journal`
+- Prayer groups `/me?tab=groups`
+- Settings `/settings`
+- Data and backup `/privacy`
+- Install and share `/download`
+- About `/about`
+- Release notes `/release-notes`, under About
+- Privacy Policy, Terms of Use and Cookies `/privacy-policy`, `/terms`, `/cookies`, under About
+
+## The page header
+
+Every page below a tab starts with `PageHead` (`src/components/app/PageHead.tsx`). Open practices inside a hub use `SectionBackBar`, which draws the same `PageHead`.
+
+From top to bottom:
+
+1. The parent row, when the page has a parent. A plain text link in ink-soft with a small left chevron, 44px tall, inside `nav aria-label="Breadcrumb"`. It reads the parent's name ("Pray", "Learn", "Me", "About", "Feasts and fasts", "Prayers to the saints").
+2. The title, as the page's only `h1`, at `--text-title`. It wraps and is never cut off. It has `id="page-title"` and `tabIndex={-1}` so the router can move focus to it. Up to three quiet actions sit on the same row (outline or ghost buttons, size `sm` or `icon`). The favorite star goes here.
+3. The page's one-line lead, only if the page already has one. No eyebrow above the title and no subtitle under it.
+
+```tsx
+<PageHead title="Settings" parent={{ to: "/me", label: "Me" }} />
+
+// An open practice in a hub, with its star
+<SectionBackBar backTo="/learn" backLabel="Learn" title="Audio" favoriteTo="/learn?tab=audio" />
+```
+
+| Prop | Type | Use |
+| --- | --- | --- |
+| `title` | `string` | The page's plain name, the same words as the row or tile that opens it |
+| `parent` | `{ to: string; label: string }` | The place one level up. Leave it out on hubs |
+| `actions` | `ReactNode` | Up to three quiet buttons |
+| `className` | `string` | Spacing only, such as `margin-bottom: 0` when a lead line follows |
+
+When to give a parent row:
+
+- A practice inside Pray, Learn or Me gets its hub (`/pray`, `/learn`, `/me`).
+- A page with its own address gets the hub that lists it: Settings, Data and backup, Install and About go to Me. Lives of the Saints, the Life and service guide, the Philokalia guide and the two Church year indexes go to Learn.
+- Release notes and the policy pages go to About.
+- A feast or fast goes to Feasts and fasts. A saint's prayer goes to Prayers to the saints.
+- The five hubs have no parent row. Their title is the tab's name.
+
+## Rules
+
+- One place per thing. A practice has one tile or row, in one hub. Other screens may link to it, but they open that same address.
+- The address matches the lit tab. A page under `/me?tab=...` lights Me. A page with its own address lights the tab whose hub lists it.
+- Every page past the landing page has the tab bar. Pages with their own address sit inside `RouteShell`.
+- Hubs have no parent row.
+- One `h1` per page, from `PageHead`. Sections below it start at `h2`.

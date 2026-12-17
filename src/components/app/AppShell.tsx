@@ -3,7 +3,7 @@ import { BrandSeal } from "@/components/app/BrandMark";
 import { CenserIcon, ChurchDomeIcon, GospelBookIcon, VigilLampIcon } from "@/components/app/OrthodoxMotifs";
 import { classes } from "@/lib/classes";
 import { enterTab, leaveTab } from "@/lib/tabScroll";
-import { Link } from "react-router";
+import { Link, useLocation, useNavigate } from "react-router";
 import { ReadAloudBar } from "@/components/app/ReadAloudBar";
 import { useReadAloud } from "@/lib/readAloud";
 import { t, type MessageKey } from "@/i18n";
@@ -36,6 +36,8 @@ function ShellNavigation({
   onSectionChange: (section: AppSection) => void;
   desktop?: boolean;
 }) {
+  const location = useLocation();
+  const navigate = useNavigate();
   return (
     <nav
       aria-label={desktop ? t("nav.primary") : t("nav.primaryMobile")}
@@ -55,9 +57,12 @@ function ShellNavigation({
               // Let the browser handle a new tab or window.
               if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
               event.preventDefault();
-              // Tapping the tab already open returns to its top, the way native tab bars behave.
+              // Tapping the tab already open goes back to its first screen, or to the top of it if already there,
+              // the way native tab bars behave.
               if (current) {
-                window.scrollTo({ top: 0, left: 0, behavior: "auto" });
+                const atRoot = location.pathname === `/${key}` && !location.search;
+                if (atRoot) window.scrollTo({ top: 0, left: 0, behavior: "auto" });
+                else navigate(`/${key}`);
                 return;
               }
               leaveTab(section);
@@ -83,12 +88,16 @@ export function AppShell({
   section,
   onSectionChange,
   children,
+  pageHasMain = false,
 }: {
   header?: ReactNode;
   section: AppSection;
   onSectionChange: (section: AppSection) => void;
   children: ReactNode;
+  /** The page inside draws its own main landmark (About, Download), so the shell wraps it in a plain div. */
+  pageHasMain?: boolean;
 }) {
+  const Main = pageHasMain ? "div" : "main";
   // Leave room at the bottom for the read-aloud bar while it shows.
   const reading = !!useReadAloud().title;
   const items = useMemo(
@@ -105,6 +114,7 @@ export function AppShell({
           const main = document.getElementById("main-content");
           if (!main) return;
           event.preventDefault();
+          if (!main.hasAttribute("tabindex")) main.setAttribute("tabindex", "-1");
           main.focus();
           main.scrollIntoView();
         }}
@@ -124,13 +134,13 @@ export function AppShell({
       </div>
 
       {/* No entrance animation here: switching tabs is the most frequent act in the app, and native tabs switch at once. */}
-      <main
-        id="main-content"
-        tabIndex={-1}
+      <Main
+        id={pageHasMain ? undefined : "main-content"}
+        tabIndex={pageHasMain ? undefined : -1}
         className={classes(css.main, reading && css.mainReading)}
       >
         {children}
-      </main>
+      </Main>
 
       <div className={css.desktopPlayer}>
         <ReadAloudBar />

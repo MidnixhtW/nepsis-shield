@@ -6,6 +6,7 @@ import { PatronOpening } from "@/components/app/PatronOpening";
 import { PrayerPartner } from "@/components/app/PrayerPartner";
 import { useFavorites } from "@/lib/favorites";
 import { useRecentPlaces } from "@/lib/recentPlaces";
+import { currentAddress } from "@/lib/personalTabs";
 import { CURRENT_VERSION } from "@/lib/releaseInfo";
 import { PolicyLinks } from "@/components/app/PolicyLinks";
 import { PageHead } from "@/components/app/PageHead";
@@ -52,7 +53,10 @@ function timeAgo(at: number) {
 
 export function MeHub() {
   const favorites = useFavorites();
-  const recent = useRecentPlaces();
+  // Places opened before rule, names, journal and groups moved to Me were kept with their old addresses.
+  const recent = useRecentPlaces()
+    .map((place) => ({ ...place, to: currentAddress(place.to) }))
+    .filter((place, index, all) => all.findIndex((other) => other.to === place.to) === index);
 
   return (
     <div className={css.hub}>
@@ -88,10 +92,10 @@ export function MeHub() {
 
       <Section title="Yours">
         <ul className={css.twoColumns}>
-          <Row to="/pray?tab=rule" label="Rule of prayer" hint="Length and steps" />
-          <Row to="/pray?tab=names" label="Prayer list" hint="Names of the living and the departed" />
-          <Row to="/pray?tab=journal" label="Journal" hint="Notes and the evening examination of conscience" />
-          <Row to="/pray?tab=groups" label="Prayer groups" hint="Groups you have joined" />
+          <Row to="/me?tab=rule" label="Rule of prayer" hint="Length and steps" />
+          <Row to="/me?tab=names" label="Prayer list" hint="Names of the living and the departed" />
+          <Row to="/me?tab=journal" label="Journal" hint="Notes and the evening examination of conscience" />
+          <Row to="/me?tab=groups" label="Prayer groups" hint="Groups you have joined" />
         </ul>
       </Section>
 

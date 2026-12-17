@@ -12,6 +12,7 @@ export default function ReleaseNotes() {
     <PageContainer>
       <PageHead
         title="Release notes"
+        parent={{ to: "/about", label: "About" }}
         actions={
           <>
             <Button asChild variant="outline" size="sm"><Link to="/today" state={LOOK_AROUND_STATE}>Back to app</Link></Button>

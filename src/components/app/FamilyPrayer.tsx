@@ -167,7 +167,7 @@ function ParentNotes() {
         <h4 className={css.groupTitle}>Pray for each other during the day</h4>
         <p className={css.cardLead}>A family prayer group lets everyone share requests and see who has prayed, even when you are apart.</p>
         <Button asChild variant="outline" size="sm" className={css.groupButton}>
-          <Link to="/pray?tab=groups">Start a family group</Link>
+          <Link to="/me?tab=groups">Start a family group</Link>
         </Button>
       </div>
     </Card>

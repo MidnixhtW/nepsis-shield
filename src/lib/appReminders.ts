@@ -70,7 +70,7 @@ function candidates(day: Date, calendar: ChurchCalendar, names: number): Partial
     out.lamps = {
       title: "Light a lamp",
       body: `For the ${names === 1 ? "name" : `${names} names`} you carry in prayer.`,
-      to: "/pray?tab=names",
+      to: "/me?tab=names",
     };
   }
   return out;

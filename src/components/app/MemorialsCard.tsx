@@ -109,7 +109,7 @@ export function MemorialsCard({ today }: { today: Date }) {
           <Link to="/pray?tab=services&service=panikhida">Pray the Panikhida</Link>
         </Button>
         <Button asChild variant="ghost" size="sm">
-          <Link to="/pray?tab=names">Open names</Link>
+          <Link to="/me?tab=names">Open names</Link>
         </Button>
         {nativeOn ? (
           <span className={css.status}>

@@ -6,7 +6,7 @@
     animation: lamp-flicker 3.2s ease-in-out infinite;
   }
 
-  html:is(.dark, .seasonal, .midnight, .lenten, .red-dark) .lamp-lit {
+  html:is(.dark, .seasonal, .midnight, .lenten, .vigil, .night-watch) .lamp-lit {
     color: hsl(40 92% 62%);
   }
 

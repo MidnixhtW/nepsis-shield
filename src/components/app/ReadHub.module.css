@@ -10,12 +10,37 @@
   }
 }
 
+/* The same underlined row as the tabs elsewhere, drawn with links so each part has its own address. */
 .tabs {
+  display: flex;
   width: 100%;
+  align-items: stretch;
+  border-bottom: var(--hairline);
 }
 
 .tab {
+  margin-bottom: -1px;
+  display: inline-flex;
+  min-height: var(--tap);
   flex: 1 1 0%;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+  border-bottom: 2px solid transparent;
+  padding-inline: var(--space-4);
+  font-size: var(--text-sm);
+  line-height: 1.4rem;
+  color: hsl(var(--ink-soft));
+  text-decoration: none;
+}
+
+.tab:focus-visible {
+  outline-offset: -2px;
+}
+
+.tab[aria-current="page"] {
+  border-bottom-color: hsl(var(--action));
+  color: hsl(var(--ink));
 }
 
 .panel {

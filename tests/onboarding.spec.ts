@@ -29,6 +29,15 @@ test("create a personalized daily rule during onboarding", async ({ page }) => {
   await expect(html).toHaveAttribute("data-role", "ems");
   await onboarding.getByRole("button", { name: "Continue" }).click(); // calling and calendar (keep New Calendar)
 
+  // The theme applies as it is picked, behind the dialog.
+  await expect(onboarding.getByRole("heading", { name: "How should it look?" })).toBeVisible();
+  await expect(onboarding.getByText("Step 4 of 7.", { exact: false })).toBeVisible();
+  await expect(onboarding.getByRole("radio", { name: /^Follow the Church year/ })).toHaveAttribute("aria-checked", "true");
+  await onboarding.getByRole("radio", { name: /^Vigil/ }).click();
+  await expect(html).toHaveClass(/\bvigil\b/);
+  await expect(onboarding.getByRole("radio", { name: /^Vigil/ })).toHaveAttribute("aria-checked", "true");
+  await onboarding.getByRole("button", { name: "Continue" }).click();
+
   await onboarding.getByRole("button", { name: /Morning and evening prayers/ }).click();
   // The rule takes shape on screen as choices are made.
   await expect(onboarding.getByLabel("Rule so far")).toContainText("Rule for daily prayer");
@@ -77,8 +86,7 @@ test("from a public page, Back to app opens Today to look around, and setup is o
     sessionStorage.setItem("nepsis-shield:st-michael-intro-seen:historic-icon-v1", "true");
   });
   await page.goto("/about");
-  // About's link back to the app reads "Today".
-  await page.getByRole("link", { name: "Today", exact: true }).click();
+  await page.getByRole("link", { name: "Back to app", exact: true }).click();
   await expect(page).toHaveURL(/\/today$/);
   await expect(page.getByRole("dialog")).toHaveCount(0);
 

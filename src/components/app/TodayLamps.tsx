@@ -42,7 +42,7 @@ export function TodayLamps() {
           </li>
         ))}
       </ul>
-      <Link to="/pray?tab=names" className={css.edit}>
+      <Link to="/me?tab=names" className={css.edit}>
         {names.length > SHOWN ? `All ${names.length} names` : "Edit the list"}
       </Link>
     </Card>

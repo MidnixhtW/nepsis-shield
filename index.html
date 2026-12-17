@@ -6,8 +6,10 @@
     <style>@layer reset, base, components, ui;</style>
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="referrer" content="no-referrer" />
-    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#F5F3EF" />
-    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#10110E" />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#F3EFE7" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#140F0B" />
+    <!-- Puts the saved theme on <html> before the first paint (an inline script would break the CSP). -->
+    <script src="/theme-boot.js"></script>
     <meta name="description" content="Nepsis Shield: a free Orthodox Christian companion for prayer, Scripture, the saints, and the fasts, for everyday life and for those who serve." />
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -33,24 +35,32 @@
     <link rel="manifest" href="/manifest.webmanifest" />
     <title>Nepsis Shield</title>
     <style>
-      /* Boot screen shown until React mounts and replaces #root's contents. Day or Night page colours by the
-         phone's setting, so a light page never opens on a dark flash. In the lowest layer, so the app's own
-         page colours win the moment its stylesheet loads. */
+      /* Boot screen shown until React mounts and replaces #root's contents. The saved theme's colours, or Parchment
+         and Vigil by the phone's setting before any theme is saved, so the page never opens on the wrong colour.
+         In the lowest layer, so the app's own page colours win the moment its stylesheet loads. */
       @layer reset {
-      html { color-scheme: light dark; }
-      html, body { margin: 0; background: #F5F3EF; color: #1E1915; }
-      .boot-shell { min-height: 100vh; min-height: 100dvh; display: grid; place-content: center; justify-items: center; gap: 14px; padding: 24px; box-sizing: border-box; text-align: center; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
-      .boot-shell svg { width: 88px; height: 88px; color: #1E1915; }
-      .boot-shell h1 { margin: 6px 0 0; font: 600 22px/1.2 Georgia, "Times New Roman", serif; }
-      .boot-shell p { margin: 0; max-width: 30rem; font-size: 15px; line-height: 1.5; color: #5D544C; }
-      .boot-shell .boot-status { font-size: 13px; }
-      .boot-shell nav a { color: #A52F1D; margin: 0 8px; font-size: 14px; }
+      html { color-scheme: light dark; --boot-page: #F3EFE7; --boot-ink: #1A1714; --boot-soft: #564C43; --boot-mark: #1A1714; --boot-link: #982316; }
       @media (prefers-color-scheme: dark) {
-        html, body { background: #10110E; color: #E4DED3; }
-        .boot-shell svg { color: #C7A560; }
-        .boot-shell p { color: #B0ABA0; }
-        .boot-shell nav a { color: #DE6F5E; }
+        html { --boot-page: #140F0B; --boot-ink: #E8DFCE; --boot-soft: #B6AB9A; --boot-mark: #E5B443; --boot-link: #E27565; }
       }
+      /* The saved theme, set by theme-boot.js. Copies of each theme's page, ink, soft ink, accent and rubric. */
+      html[data-boot="parchment"] { color-scheme: light; --boot-page: #F3EFE7; --boot-ink: #1A1714; --boot-soft: #564C43; --boot-mark: #1A1714; --boot-link: #982316; }
+      html[data-boot="blue-cream"] { color-scheme: light; --boot-page: #F8F6F2; --boot-ink: #141D34; --boot-soft: #454C5F; --boot-mark: #141D34; --boot-link: #A5261D; }
+      html[data-boot="athos"] { color-scheme: light; --boot-page: #D8DBDE; --boot-ink: #16191D; --boot-soft: #3B4045; --boot-mark: #16191D; --boot-link: #791F15; }
+      html[data-boot="paschal"] { color-scheme: light; --boot-page: #FFFFFF; --boot-ink: #141414; --boot-soft: #56524D; --boot-mark: #141414; --boot-link: #AB1721; }
+      html[data-boot="theophany"] { color-scheme: light; --boot-page: #DEECED; --boot-ink: #0F232A; --boot-soft: #344A51; --boot-mark: #0F232A; --boot-link: #89221A; }
+      html[data-boot="vigil"] { color-scheme: dark; --boot-page: #140F0B; --boot-ink: #E8DFCE; --boot-soft: #B6AB9A; --boot-mark: #E5B443; --boot-link: #E27565; }
+      html[data-boot="dark"] { color-scheme: dark; --boot-page: #1A1C12; --boot-ink: #E5E3D1; --boot-soft: #B5B5A1; --boot-mark: #CEA850; --boot-link: #DE8173; }
+      html[data-boot="lenten"] { color-scheme: dark; --boot-page: #150F1A; --boot-ink: #E0DAE7; --boot-soft: #B2A9BC; --boot-mark: #C2A0DA; --boot-link: #DE7C8D; }
+      html[data-boot="midnight"] { color-scheme: dark; --boot-page: #0C1322; --boot-ink: #DEE4ED; --boot-soft: #ACB6C3; --boot-mark: #BDC7D1; --boot-link: #EA837B; }
+      html[data-boot="night-watch"] { color-scheme: dark; --boot-page: #000000; --boot-ink: #F16555; --boot-soft: #DF5849; --boot-mark: #F16555; --boot-link: #F16555; }
+      html, body { margin: 0; background: var(--boot-page); color: var(--boot-ink); }
+      .boot-shell { min-height: 100vh; min-height: 100dvh; display: grid; place-content: center; justify-items: center; gap: 14px; padding: 24px; box-sizing: border-box; text-align: center; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+      .boot-shell svg { width: 88px; height: 88px; color: var(--boot-mark); }
+      .boot-shell h1 { margin: 6px 0 0; font: 600 22px/1.2 Georgia, "Times New Roman", serif; }
+      .boot-shell p { margin: 0; max-width: 30rem; font-size: 15px; line-height: 1.5; color: var(--boot-soft); }
+      .boot-shell .boot-status { font-size: 13px; }
+      .boot-shell nav a { color: var(--boot-link); margin: 0 8px; font-size: 14px; }
       }
     </style>
     <noscript><style>.boot-shell .boot-status { display: none; }</style></noscript>

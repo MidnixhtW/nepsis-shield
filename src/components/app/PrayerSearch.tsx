@@ -5,6 +5,7 @@ import { ChevronRight, Search } from "@/components/icons";
 import { Input } from "@/components/ui/input";
 import { useSettings } from "@/hooks/useSettings";
 import { searchIndex, useSearchIndex } from "@/lib/prayerSearch";
+import { useRecentPlaces } from "@/lib/recentPlaces";
 import css from "./PrayerSearch.module.css";
 
 function ResultRow({ to, title, where }: { to: string; title: string; where: string }) {
@@ -28,12 +29,22 @@ export function PrayerSearch() {
   const { settings } = useSettings();
   const navigate = useNavigate();
   const id = useId();
+  const recent = useRecentPlaces().slice(0, 4);
+  // While the box is open and empty, offer the places opened last instead of a blank list.
+  const [open, setOpen] = useState(false);
   const typed = query.trim();
   const results = typed ? searchIndex(entries, typed, { westernRite: settings.westernRite, easternCatholic: isEasternCatholic(getTradition(settings)) }) : [];
   const status = !typed ? "" : !results.length ? "No results" : results.length === 1 ? "1 result" : `${results.length} results`;
 
   return (
-    <section role="search" aria-label="Find a prayer" className={css.search}>
+    <section
+      role="search"
+      aria-label="Find a prayer"
+      className={css.search}
+      onBlur={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setOpen(false);
+      }}
+    >
       <div className={css.field}>
         <Search aria-hidden className={css.icon} />
         <Input
@@ -41,7 +52,10 @@ export function PrayerSearch() {
           type="search"
           value={query}
           onChange={(event) => setQuery(event.target.value)}
-          onFocus={load}
+          onFocus={() => {
+            load();
+            setOpen(true);
+          }}
           onKeyDown={(event) => {
             if (event.key === "Enter" && results[0]) navigate(results[0].to);
             if (event.key === "Escape") setQuery("");
@@ -58,6 +72,17 @@ export function PrayerSearch() {
       <p id={`${id}-status`} aria-live="polite" className={typed ? css.status : "sr-only"}>
         {status}
       </p>
+
+      {open && !typed && recent.length ? (
+        <div>
+          <p className={css.status}>Opened lately</p>
+          <ul className={css.list} aria-label="Opened lately">
+            {recent.map((place) => (
+              <ResultRow key={place.to} to={place.to} title={place.label} where={place.area} />
+            ))}
+          </ul>
+        </div>
+      ) : null}
 
       {typed && results.length ? (
         <ul className={css.list} aria-label="Search results">

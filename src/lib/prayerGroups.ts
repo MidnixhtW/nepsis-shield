@@ -31,7 +31,7 @@ function apiBase() {
 }
 
 export function inviteLink(id: string) {
-  return `${PUBLIC_SITE_URL}/pray?tab=groups&join=${id}`;
+  return `${PUBLIC_SITE_URL}/me?tab=groups&join=${id}`;
 }
 
 function newMemberId() {

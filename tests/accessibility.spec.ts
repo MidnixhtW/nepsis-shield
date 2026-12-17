@@ -13,7 +13,7 @@ const routes = [
   "/privacy-policy",
   "/terms",
   "/cookies",
-  "/pray?tab=groups",
+  "/me?tab=groups",
   "/download",
   "/field-manual",
 ] as const;

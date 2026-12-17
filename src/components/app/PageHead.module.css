@@ -9,6 +9,38 @@
   }
 }
 
+/* The way up: a plain text link to the parent place, a full tap tall, pulled up so the title keeps its spacing. */
+.crumbs {
+  margin-top: calc(var(--space-2) * -1);
+  margin-bottom: var(--space-1);
+}
+
+.parent {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  gap: var(--space-1);
+  margin-inline-start: -0.25rem;
+  padding-inline-end: var(--space-2);
+  font-size: var(--text-sm);
+  color: hsl(var(--ink-soft));
+  text-decoration: none;
+}
+
+@media (hover: hover) {
+  .parent:hover {
+    color: hsl(var(--ink));
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+}
+
+.parentIcon {
+  width: 1rem;
+  height: 1rem;
+  flex-shrink: 0;
+}
+
 .bar {
   display: flex;
   flex-wrap: wrap;

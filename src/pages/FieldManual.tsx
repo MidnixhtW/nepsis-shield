@@ -55,6 +55,7 @@ export default function FieldManual() {
     <PageContainer width="wide">
       <PageHead
         title="Life and service guide"
+        parent={{ to: "/learn", label: "Learn" }}
         actions={
           <Button asChild variant="outline" size="sm"><Link to="/pray?tab=prayers">Open prayer book</Link></Button>
         }

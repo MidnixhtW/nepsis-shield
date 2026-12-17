@@ -38,7 +38,7 @@ const routes: Record<Need, Array<{ label: string; line: string; to: string }>> =
   peace: [
     { label: "Jesus Prayer", line: "Begin slowly, with attention to the words.", to: "/pray?tab=counter" },
     { label: "Sleep mode", line: "Use at night when your mind will not settle.", to: "/pray?tab=sleep" },
-    { label: "Journal", line: "Write one sentence and let it rest.", to: "/pray?tab=journal" },
+    { label: "Journal", line: "Write one sentence and let it rest.", to: "/me?tab=journal" },
   ],
   discipline: [
     { label: "Daily prayer", line: "The simplest repeatable rule.", to: "/pray?tab=daily" },
@@ -48,7 +48,7 @@ const routes: Record<Need, Array<{ label: string; line: string; to: string }>> =
   scripture: [
     { label: "Daily readings", line: "Start with what the Church gives today.", to: "/read?read=daily" },
     { label: "Bible", line: "Browse a passage directly.", to: "/read?read=bible" },
-    { label: "Journal", line: "Save one phrase to carry.", to: "/pray?tab=journal" },
+    { label: "Journal", line: "Save one phrase to carry.", to: "/me?tab=journal" },
   ],
   temptation: [
     { label: "Jesus Prayer", line: "A fast interruption for the moment.", to: "/pray?tab=counter" },

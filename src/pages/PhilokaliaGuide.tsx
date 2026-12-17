@@ -341,7 +341,7 @@ export default function PhilokaliaGuide() {
     <PageContainer width="wide">
       <PageHead
         title="Philokalia Guide"
-        actions={<Button asChild variant="outline" size="sm"><Link to="/today">Today</Link></Button>}
+        parent={{ to: "/learn", label: "Learn" }}
       />
 
       <div className={css.layout}>

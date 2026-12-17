@@ -12,6 +12,7 @@ test("setup accepts several needs and a rule version that can be changed later",
   await onboarding.getByRole("button", { name: "Continue" }).click(); // how do you pray
   await onboarding.getByRole("button", { name: /Old Calendar/ }).click();
   await onboarding.getByRole("button", { name: "Continue" }).click(); // calling and calendar
+  await onboarding.getByRole("button", { name: "Continue" }).click(); // how should it look (keep the default)
 
   const next = onboarding.getByRole("button", { name: "Continue" });
   await expect(next).toBeDisabled();

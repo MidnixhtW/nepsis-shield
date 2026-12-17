@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { getStoredItem, setStoredItem } from "@/lib/deviceStorage";
 import { DESTINATIONS, type Destination } from "@/lib/destinations";
 import { takeLegacyPinnedPrayerIds } from "@/lib/dailyHabits";
+import { currentAddress } from "@/lib/personalTabs";
 
 // Places in the app the person starred, kept on this device. Each favorite is a link inside the app.
 export const FAVORITES_KEY = "favorites:v1";
@@ -16,9 +17,15 @@ function isFavorite(value: unknown): value is Favorite {
   return typeof item.to === "string" && item.to.startsWith("/") && typeof item.label === "string" && typeof item.area === "string";
 }
 
+// Favorites saved before rule, names, journal and groups moved to Me keep working under their new address.
 function readFavorites(): Favorite[] {
   const saved = getStoredItem<unknown>(FAVORITES_KEY);
-  return Array.isArray(saved) ? saved.filter(isFavorite).slice(0, MAX_FAVORITES) : [];
+  if (!Array.isArray(saved)) return [];
+  return saved
+    .filter(isFavorite)
+    .map((item) => ({ ...item, to: currentAddress(item.to) }))
+    .filter((item, index, all) => all.findIndex((other) => other.to === item.to) === index)
+    .slice(0, MAX_FAVORITES);
 }
 
 // A prayer from the prayer book's list, as a link that opens the prayer book with that prayer shown first.

@@ -32,7 +32,7 @@ import { isPersonalTab } from "@/lib/personalTabs";
 
 export type PrayerTab = "daily" | "rule" | "family" | "prayers" | "names" | "services" | "groups" | "counter" | "prep" | "communion" | "journal" | "sleep" | "rosary" | "stations" | "lectio" | "compline-west" | "lauds-west" | "vespers-west" | "novena";
 
-// Rule, names, journal and groups are reached from Me but keep their /pray?tab= addresses for old links.
+// Rule, names, journal and groups live under Me (/me?tab=names); Index renders them there with Me lit.
 const ROSARY_TILE = { to: "/pray?tab=rosary", label: "Rosary and Angelus", hint: "Western Rite devotions" };
 const COMPLINE_WEST_TILE = { to: "/pray?tab=compline-west", label: "Western Compline", hint: "The Western prayer before sleep" };
 const WESTERN_OFFICE: LauncherGroup = {
@@ -183,7 +183,7 @@ export function PrayerHub({ tab }: { tab: PrayerTab | null }) {
   const personal = isPersonalTab(tab);
   return (
     <div className={css.practice}>
-      <SectionBackBar backTo={personal ? "/me" : "/pray"} backLabel={personal ? "Me" : "Pray"} title={titles[tab]} favoriteTo={`/pray?tab=${tab}`} />
+      <SectionBackBar backTo={personal ? "/me" : "/pray"} backLabel={personal ? "Me" : "Pray"} title={titles[tab]} favoriteTo={`${personal ? "/me" : "/pray"}?tab=${tab}`} />
       {content[tab]}
     </div>
   );

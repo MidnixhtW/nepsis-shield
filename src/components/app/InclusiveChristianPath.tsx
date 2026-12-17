@@ -150,7 +150,7 @@ export function InclusiveChristianPath({ compact = false }: { compact?: boolean 
                 Reading plans
               </PathButton>
               <PathButton to="/pray?tab=counter">Jesus Prayer</PathButton>
-              <PathButton to="/pray?tab=journal">
+              <PathButton to="/me?tab=journal">
                 Reflection
               </PathButton>
             </div>

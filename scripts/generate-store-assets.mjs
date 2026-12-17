@@ -75,7 +75,7 @@ const shots = [
       },
     },
     run: async (page) => {
-      await page.goto(`${base}/pray?tab=names`, { waitUntil: "networkidle" });
+      await page.goto(`${base}/me?tab=names`, { waitUntil: "networkidle" });
       await page.getByRole("heading", { name: "For the health of" }).scrollIntoViewIfNeeded();
       await page.evaluate(() => window.scrollBy(0, -140));
     },

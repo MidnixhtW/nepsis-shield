@@ -1,7 +1,7 @@
 import { expect, test } from "./fixtures";
 
 test("names added to the list are prayed in the daily prayer flow", async ({ page }) => {
-  await page.goto("/pray?tab=names");
+  await page.goto("/me?tab=names");
   await page.getByRole("textbox", { name: "Add a name: For the health of" }).fill("Nicholas");
   await page.getByRole("button", { name: "Add", exact: true }).first().click();
   await page.getByRole("textbox", { name: "Add a name: For the repose of" }).fill("Helen");

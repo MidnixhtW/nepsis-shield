@@ -2,7 +2,7 @@ import { expect, test } from "./fixtures";
 
 test("a repose date shows the next memorial and a card on Today", async ({ page }) => {
   await page.clock.setFixedTime(new Date(2026, 10, 3, 9, 0)); // November 3, 2026
-  await page.goto("/pray?tab=names");
+  await page.goto("/me?tab=names");
   await page.getByRole("textbox", { name: "Add a name: For the repose of" }).fill("Helen");
   await page.getByLabel("Date of repose (optional)").fill("2026-11-02");
   await page.getByRole("button", { name: "Add", exact: true }).last().click();
@@ -45,7 +45,7 @@ test("Prepare includes Communion preparation", async ({ page }) => {
 
 test("a busy day shows two occasions and folds the rest", async ({ page }) => {
   await page.clock.setFixedTime(new Date(2026, 11, 25, 9, 0)); // Nativity, December 25, 2026
-  await page.goto("/pray?tab=names");
+  await page.goto("/me?tab=names");
   await page.getByRole("textbox", { name: "Add a name: For the repose of" }).fill("Helen");
   await page.getByLabel("Date of repose (optional)").fill("2026-12-23");
   await page.getByRole("button", { name: "Add", exact: true }).last().click();

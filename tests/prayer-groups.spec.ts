@@ -32,7 +32,7 @@ async function fakeGroupService(page: Page) {
 
 test("create a group, share a request, and mark prayer", async ({ page }) => {
   await fakeGroupService(page);
-  await page.goto("/pray?tab=groups");
+  await page.goto("/me?tab=groups");
   await expect(page.getByRole("heading", { level: 1, name: "Prayer groups" })).toBeVisible();
   await page.getByLabel("Group name").fill("Our family");
   await page.locator("#group-member-name").fill("Anna");
@@ -57,7 +57,9 @@ test("create a group, share a request, and mark prayer", async ({ page }) => {
 test("an invite link lets someone join under their own name", async ({ page }) => {
   const store = await fakeGroupService(page);
   const group = await createGroup(store, { name: "St. Michael parish" });
+  // Invites shared before groups moved to Me still work: the old address forwards with its parameters.
   await page.goto(`/pray?tab=groups&join=${group.id}`);
+  await expect(page).toHaveURL(new RegExp(`/me\\?tab=groups&join=${group.id}$`));
   await expect(page.getByRole("heading", { name: "Join a prayer group" })).toBeVisible();
   await page.locator("#join-member-name").fill("Peter");
   await page.getByRole("checkbox", { name: /I agree/ }).check();
@@ -69,7 +71,7 @@ test("an invite link lets someone join under their own name", async ({ page }) =
 
 test("groups explain when the service is not switched on", async ({ page }) => {
   await page.route("**/api/groups**", (route) => route.fulfill({ status: 503, contentType: "application/json", body: JSON.stringify({ error: "Prayer groups are not switched on yet." }) }));
-  await page.goto("/pray?tab=groups");
+  await page.goto("/me?tab=groups");
   await page.getByLabel("Group name").fill("Our family");
   await page.locator("#group-member-name").fill("Anna");
   await expect(page.getByRole("button", { name: "Create group" })).toBeDisabled();

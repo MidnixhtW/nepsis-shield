@@ -4,7 +4,7 @@ import { useLocation, useNavigate } from "react-router";
 import { ArrowLeft, Check } from "@/components/icons";
 import { Button } from "@/components/ui/button";
 import { classes } from "@/lib/classes";
-import { getStoredItem, setStoredItem } from "@/lib/deviceStorage";
+import { getStoredItem, removeStoredItem, setStoredItem } from "@/lib/deviceStorage";
 import {
   getStoredResponderMode,
   responderModeLabels,
@@ -31,6 +31,9 @@ import { useSettings } from "@/hooks/useSettings";
 import type { CalendarMode } from "@/lib/settings";
 import { TraditionPicker } from "@/components/app/TraditionPicker";
 import { getTradition, isEasternCatholic, traditionChosen } from "@/lib/tradition";
+import { useTheme } from "next-themes";
+import { THEME_CHOSEN_KEY, followsSystemAppearance, systemChurchYearTheme } from "@/components/app/ThemeProvider";
+import { CHURCH_YEAR_DESCRIPTION, CHURCH_YEAR_LABEL, ThemeSwatch, themeChoices, type ThemeColours } from "@/components/app/ThemeSwatch";
 import css from "./QuickStartDialog.module.css";
 
 export const ONBOARDING_KEY = "onboarding:quickstart_done";
@@ -54,9 +57,9 @@ function defer() {
 }
 export const START_TUTORIAL_EVENT = "nepsis:start-tutorial";
 
-// Six short screens. Church comes first because the prayers, fasting notes and calendar follow it. Theme lives in the
-// menu, and the calendar shares a screen with the calling.
-type OnboardingStep = "welcome" | "church" | "about" | "need" | "rhythm" | "rule";
+// Seven short screens. Church comes first because the prayers, fasting notes and calendar follow it. The calendar
+// shares a screen with the calling, and the theme comes after them.
+type OnboardingStep = "welcome" | "church" | "about" | "look" | "need" | "rhythm" | "rule";
 
 type NeedOption = {
   id: VigilanceNeed;
@@ -69,7 +72,7 @@ type RhythmOption = {
   description: string;
 };
 
-const steps: OnboardingStep[] = ["welcome", "church", "about", "need", "rhythm", "rule"];
+const steps: OnboardingStep[] = ["welcome", "church", "about", "look", "need", "rhythm", "rule"];
 
 const calendarOptions: Array<{ id: CalendarMode; title: string; description: string }> = [
   {
@@ -171,6 +174,52 @@ function SelectionCard({
       <span className={css.choiceTitle}>{title}</span>
       <span className={css.choiceDescription}>{description}</span>
     </button>
+  );
+}
+
+// The ten themes under "Follow the Church year", which stays checked until another is picked, so the phone's light or
+// dark setting decides what shows first. Each pick applies at once, so the app changes behind the dialog.
+function ThemeChoices({ labelledBy }: { labelledBy: string }) {
+  const { theme, setTheme } = useTheme();
+  const auto = followsSystemAppearance(theme) || theme === "seasonal" || theme === "seasonal-light";
+  const options: Array<{ value: string; label: string; description: string; colours?: ThemeColours }> = [
+    { value: "auto", label: CHURCH_YEAR_LABEL, description: CHURCH_YEAR_DESCRIPTION },
+    ...themeChoices,
+  ];
+
+  function choose(value: string) {
+    if (value === "auto") {
+      removeStoredItem(THEME_CHOSEN_KEY);
+      setTheme(systemChurchYearTheme());
+      return;
+    }
+    setStoredItem(THEME_CHOSEN_KEY, true);
+    setTheme(value);
+  }
+
+  return (
+    <div role="radiogroup" aria-labelledby={labelledBy} className={css.looks}>
+      {options.map((option) => {
+        const selected = option.value === "auto" ? auto : !auto && theme === option.value;
+        return (
+          <button
+            key={option.value}
+            type="button"
+            role="radio"
+            aria-checked={selected}
+            onClick={() => choose(option.value)}
+            className={css.look}
+          >
+            <ThemeSwatch colours={option.colours} size="large" />
+            <span className={css.lookHead}>
+              <span className={css.lookName}>{option.label}</span>
+              <Check aria-hidden className={css.lookCheck} />
+            </span>
+            <span className={css.lookDescription}>{option.description}</span>
+          </button>
+        );
+      })}
+    </div>
   );
 }
 
@@ -493,6 +542,22 @@ export function QuickStartDialog({ children }: { children: ReactNode }) {
                   />
                 ))}
               </div>
+            </section>
+          ) : null}
+
+          {step === "look" ? (
+            <section>
+              <div className={css.narrow}>
+                <Dialog.Title asChild>
+                  <h1 id="setup-look-title" className={css.pageTitle}>
+                    How should it look?
+                  </h1>
+                </Dialog.Title>
+                <p className={css.lead}>
+                  Tap a theme to see it now. Follow the Church year changes with the seasons. You can change this later in Settings.
+                </p>
+              </div>
+              <ThemeChoices labelledBy="setup-look-title" />
             </section>
           ) : null}
 

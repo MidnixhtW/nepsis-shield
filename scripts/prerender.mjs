@@ -92,6 +92,8 @@ await writeFile(path.join(dist, "version.json"), `${JSON.stringify({ version: pk
 const assets = (await readdir(path.join(dist, "assets")))
   .filter((name) => /\.(js|css)$/.test(name) || /-latin-[a-z0-9]+-(normal|italic)-[^.]+\.woff2$/.test(name))
   .map((name) => `/assets/${name}`);
+// The theme script runs before the app on every page, so the first paint is the right colour offline too.
+assets.push("/theme-boot.js");
 await writeFile(path.join(dist, "asset-list.json"), `${JSON.stringify(assets)}\n`);
 
 await rm(serverOut, { recursive: true, force: true });

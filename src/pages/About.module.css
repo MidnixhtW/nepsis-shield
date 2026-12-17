@@ -4,32 +4,30 @@
   color: hsl(var(--ink));
 }
 
-.header {
-  margin-inline: auto;
-  display: flex;
-  max-width: 42rem;
-  align-items: center;
-  padding-inline: var(--space-3);
-  padding-top: max(0.75rem, env(safe-area-inset-top));
-}
-
-.back {
-  padding-inline: var(--space-3);
-}
-
 .main {
   margin-inline: auto;
   display: grid;
   max-width: 42rem;
   gap: var(--space-6);
-  padding: var(--space-6) var(--space-4) 5rem;
+  padding: max(var(--space-6), env(safe-area-inset-top)) var(--space-4) 5rem;
 }
 
-.title {
-  padding-top: var(--space-1);
-  text-wrap: balance;
-  font-size: var(--text-title);
-  line-height: 1.1;
+.body {
+  margin-inline: auto;
+  display: grid;
+  max-width: 42rem;
+  gap: var(--space-6);
+}
+
+/* The grid gap sets the space under the shared page header. */
+.head {
+  margin-bottom: 0;
+}
+
+@media (min-width: 40rem) {
+  .head {
+    margin-bottom: 0;
+  }
 }
 
 .section {
@@ -127,8 +125,3 @@
   line-height: 1.65rem;
 }
 
-@media (min-width: 40rem) {
-  .main {
-    padding-top: var(--space-6);
-  }
-}

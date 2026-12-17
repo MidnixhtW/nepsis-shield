@@ -67,7 +67,7 @@ const legacyMap: Record<
 > = {
   prayers: { section: "pray", tab: "prayers" },
   counter: { section: "pray", tab: "counter" },
-  reflection: { section: "pray", tab: "journal" },
+  reflection: { section: "me", tab: "journal" },
   readings: { section: "read" },
   catechesis: { section: "learn" },
   today: { section: "today" },
@@ -105,6 +105,7 @@ function resumeLabel(to: SectionTarget) {
   if (to.section === "pray") return to.tab === "daily" ? "Continue prayer" : "Return to Prayer";
   if (to.section === "read") return "Continue reading";
   if (to.section === "learn") return "Return to tools";
+  if (to.section === "me") return "Return to Me";
   return "Return to Today";
 }
 
@@ -120,7 +121,14 @@ const Index = () => {
   useEffect(preloadTabs, []);
 
   const params = useParams();
-  const [searchParams, setSearchParams] = useSearchParams();
+  const [searchParams] = useSearchParams();
+
+  // Rule, names, journal and groups moved from Pray to Me. An old /pray?tab=names link (a saved favorite, a shared
+  // group invite with &join=) opens the same screen at its new address, keeping its other parameters.
+  const movedToMe = params.section === "pray" && isPersonalTab(searchParams.get("tab"));
+  useEffect(() => {
+    if (movedToMe) navigate(`/me?${searchParams.toString()}`, { replace: true });
+  }, [movedToMe, navigate, searchParams]);
 
   useEffect(() => {
     const raw = params.section;
@@ -166,10 +174,12 @@ const Index = () => {
     return <NotFound />;
   }
 
-  function navigateTo(to: SectionTarget) {
+  function navigateTo(target: SectionTarget) {
+    // Older targets still name Pray for the tools that now live under Me.
+    const to: SectionTarget = target.section === "pray" && isPersonalTab(target.tab) ? { ...target, section: "me" } : target;
     const next = new URLSearchParams(searchParams);
 
-    if ((to.section === "pray" || to.section === "learn") && to.tab) next.set("tab", to.tab);
+    if ((to.section === "pray" || to.section === "learn" || to.section === "me") && to.tab) next.set("tab", to.tab);
     else next.delete("tab");
 
     if (to.section === "read" && to.read) next.set("read", to.read);
@@ -194,23 +204,19 @@ const Index = () => {
 
   // With no ?tab= the Pray and Learn tabs open on their tiles.
   const tabRaw = searchParams.get("tab");
-  const prayerTab: PrayerTab | null = isPrayerTab(tabRaw) ? tabRaw : null;
+  const prayerTab: PrayerTab | null = isPrayerTab(tabRaw) && !isPersonalTab(tabRaw) ? tabRaw : null;
+  // Me opens on its own page, or on one of your own tools when ?tab= names one.
+  const meTab: PrayerTab | null = isPersonalTab(tabRaw) ? tabRaw : null;
   const learnTab: LearnTab | null = isLearnTab(tabRaw) ? tabRaw : null;
 
   const readTabRaw = searchParams.get("read");
   const readTab: ReadTab = isReadTab(readTabRaw) ? readTabRaw : "daily";
 
-  function setReadTab(t: ReadTab) {
-    const next = new URLSearchParams(searchParams);
-    next.set("read", t);
-    setSearchParams(next, { replace: true });
-  }
-
   return (
     <QuickStartDialog>
     <AppShell
       header={<AppHeader compact={section !== "today"} />}
-      section={section === "pray" && isPersonalTab(prayerTab) ? "me" : section}
+      section={section}
       onSectionChange={onSectionChange}
     >
       {/* The player loads on its own, so it never holds back the page behind the placeholder. */}
@@ -229,16 +235,16 @@ const Index = () => {
             </div>
           ) : null}
 
-          {section === "pray" ? (
+          {section === "pray" && !movedToMe ? (
             <PrayerHub key={prayerTab ?? "home"} tab={prayerTab} />
           ) : null}
           {section === "read" ? (
-            <ReadHub tab={readTab} onTabChange={setReadTab} />
+            <ReadHub tab={readTab} />
           ) : null}
           {section === "learn" ? (
             <LearnHub key={learnTab ?? "home"} tab={learnTab} />
           ) : null}
-          {section === "me" ? <MeHub /> : null}
+          {section === "me" ? (meTab ? <PrayerHub key={meTab} tab={meTab} /> : <MeHub />) : null}
 
         </div>
       </Suspense>

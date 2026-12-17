@@ -69,38 +69,6 @@
   padding: var(--space-3);
 }
 
-.swatch {
-  display: grid;
-  height: 1rem;
-  width: 1rem;
-  flex-shrink: 0;
-  place-items: center;
-  border-radius: 9999px;
-  border: 1px solid hsl(var(--ink) / 0.25);
-}
-
-.swatchDot {
-  height: 0.375rem;
-  width: 0.375rem;
-  border-radius: 9999px;
-}
-
-/* Half night, half day: the "Match my phone" swatch. */
-.splitSwatch {
-  display: flex;
-  height: 1rem;
-  width: 1rem;
-  flex-shrink: 0;
-  overflow: hidden;
-  border-radius: 9999px;
-  border: 1px solid hsl(var(--ink) / 0.25);
-}
-
-.splitHalf {
-  height: 100%;
-  width: 50%;
-}
-
 .choiceText {
   min-width: 0;
   flex: 1 1 0%;

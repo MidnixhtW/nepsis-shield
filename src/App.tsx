@@ -75,7 +75,7 @@ function pathOnly(event: BeforeSendEvent): BeforeSendEvent | null {
 }
 
 function PhilokaliaRoute() {
-  return isPhilokaliaUnlocked() ? <PhilokaliaGuide /> : <NotFound />;
+  return isPhilokaliaUnlocked() ? <RouteShell section="learn"><PhilokaliaGuide /></RouteShell> : <NotFound />;
 }
 
 const App = () => (
@@ -98,22 +98,23 @@ const App = () => (
           <Suspense fallback={<div className="boot-shell" role="status" aria-label="Loading Nepsis Shield" />}>
           <Routes>
             <Route path="/" element={<Home />} />
-            <Route path="/privacy" element={<Privacy />} />
-
-            <Route path="/about" element={<About />} />
-            <Route path="/privacy-policy" element={<Legal doc="privacy" />} />
-            <Route path="/terms" element={<Legal doc="terms" />} />
-            <Route path="/cookies" element={<Legal doc="cookies" />} />
-            <Route path="/download" element={<Download />} />
-            <Route path="/field-manual" element={<RouteShell section="today"><FieldManual /></RouteShell>} />
-            <Route path="/release-notes" element={<ReleaseNotes />} />
+            {/* Every page past the landing page keeps the tab bar, with the tab it belongs to lit. */}
+            <Route path="/privacy" element={<RouteShell section="me"><Privacy /></RouteShell>} />
+            <Route path="/about" element={<RouteShell section="me" pageHasMain><About /></RouteShell>} />
+            <Route path="/privacy-policy" element={<RouteShell section="me"><Legal doc="privacy" /></RouteShell>} />
+            <Route path="/terms" element={<RouteShell section="me"><Legal doc="terms" /></RouteShell>} />
+            <Route path="/cookies" element={<RouteShell section="me"><Legal doc="cookies" /></RouteShell>} />
+            <Route path="/download" element={<RouteShell section="me" pageHasMain><Download /></RouteShell>} />
+            {/* Reached from Learn's Faith at work and On duty. */}
+            <Route path="/field-manual" element={<RouteShell section="learn"><FieldManual /></RouteShell>} />
+            <Route path="/release-notes" element={<RouteShell section="me"><ReleaseNotes /></RouteShell>} />
             <Route path="/settings" element={<RouteShell section="me"><Settings /></RouteShell>} />
             <Route path="/saints" element={<RouteShell section="learn"><Saints /></RouteShell>} />
-            <Route path="/saints/:slug" element={<ChurchGuide />} />
-            <Route path="/feasts" element={<ChurchGuide />} />
-            <Route path="/feasts/:slug" element={<ChurchGuide />} />
-            <Route path="/fasts/:slug" element={<ChurchGuide />} />
-            <Route path="/saint-prayers" element={<ChurchGuide />} />
+            <Route path="/saints/:slug" element={<RouteShell section="learn"><ChurchGuide /></RouteShell>} />
+            <Route path="/feasts" element={<RouteShell section="learn"><ChurchGuide /></RouteShell>} />
+            <Route path="/feasts/:slug" element={<RouteShell section="learn"><ChurchGuide /></RouteShell>} />
+            <Route path="/fasts/:slug" element={<RouteShell section="learn"><ChurchGuide /></RouteShell>} />
+            <Route path="/saint-prayers" element={<RouteShell section="learn"><ChurchGuide /></RouteShell>} />
             <Route path="/philokalia" element={<PhilokaliaRoute />} />
             <Route path="/:section" element={<Index />} />
             {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}

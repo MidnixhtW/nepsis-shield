@@ -1,5 +1,5 @@
 import * as React from "react";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { ThemeProvider as NextThemesProvider, useTheme } from "next-themes";
 import { useCurrentDay } from "@/hooks/useCurrentDay";
 import { useSettings } from "@/hooks/useSettings";
@@ -7,14 +7,37 @@ import { liturgicalSeason } from "@/lib/liturgicalSeason";
 import { useResponderMode } from "@/lib/responderMode";
 import { getStoredItem } from "@/lib/deviceStorage";
 
-export const APP_THEMES = ["seasonal", "seasonal-light", "dark", "parchment", "red-dark", "blue-cream", "lenten", "midnight", "paschal", "night-watch"] as const;
+/**
+ * The ten themes, plus seasonal and seasonal-light: "Follow the Church year", which wears one of the ten by season
+ * (see brand.css), light or dark as the phone is set. public/theme-boot.js keeps a copy of these ids for first paint.
+ */
+export const APP_THEMES = ["seasonal", "seasonal-light", "parchment", "blue-cream", "athos", "paschal", "theophany", "vigil", "dark", "lenten", "midnight", "night-watch"] as const;
 
-/** New installs follow the Church year; a Military role starts on Olive & Brass (see first-time setup). */
+/** New installs follow the Church year. */
 export const DEFAULT_THEME: AppTheme = "seasonal";
 
 /** Themes with a light background; the rest are dark. */
-export const LIGHT_THEMES: readonly string[] = ["parchment", "blue-cream", "paschal", "seasonal-light"];
+export const LIGHT_THEMES: readonly string[] = ["parchment", "blue-cream", "athos", "paschal", "theophany", "seasonal-light"];
 export type AppTheme = (typeof APP_THEMES)[number];
+
+/** Ids no longer offered, and the theme each one moved to. */
+export const RETIRED_THEMES: Record<string, AppTheme> = { "red-dark": "vigil" };
+
+const THEME_STORAGE_KEY = "ortho-companion:tactical-appearance";
+/** The last season seen, so public/theme-boot.js can paint the Church year's theme before the app loads. */
+const BOOT_SEASON_KEY = "nepsis:boot-season";
+
+function moveRetiredTheme() {
+  try {
+    const stored = window.localStorage.getItem(THEME_STORAGE_KEY);
+    const next = stored ? RETIRED_THEMES[stored] : undefined;
+    if (!stored || !next) return;
+    window.localStorage.setItem(THEME_STORAGE_KEY, next);
+    document.documentElement.classList.remove(stored);
+  } catch {
+    // Without storage there is no saved theme to move.
+  }
+}
 
 /** Set when the person picks a palette. Until then the Church Year theme follows the phone's light or dark mode. */
 export const THEME_CHOSEN_KEY = "nepsis:theme-chosen";
@@ -49,28 +72,36 @@ function SystemAppearanceSync() {
 function ThemeClassSync() {
   const { theme } = useTheme();
 
-  // Dark themes also need the "dark" class (Tailwind's dark: styles). next-themes rewrites the class list
-  // when the theme changes, which can drop it, so put it back whenever the classes change.
+  // Dark themes also need the "dark" class (brand.css and component styles read it). next-themes rewrites the class
+  // list when the theme changes, which can drop it, so put it back whenever the classes change. The browser and
+  // Android status bar take the page colour, read again whenever the theme or the season changes it.
   useEffect(() => {
     const root = document.documentElement;
+    // The boot screen's colours are done with once the app is drawing.
+    delete root.dataset.boot;
     const shouldBeDark = !!theme && !LIGHT_THEMES.includes(theme);
+    let frame = 0;
+    const paintBar = () => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        const page = getComputedStyle(root).getPropertyValue("--page").trim();
+        if (!page) return;
+        for (const meta of document.querySelectorAll<HTMLMetaElement>('meta[name="theme-color"]')) {
+          if (meta.content !== `hsl(${page})`) meta.content = `hsl(${page})`;
+        }
+      });
+    };
     const sync = () => {
       if (root.classList.contains("dark") !== shouldBeDark) root.classList.toggle("dark", shouldBeDark);
+      paintBar();
     };
     sync();
     const observer = new MutationObserver(sync);
-    observer.observe(root, { attributes: true, attributeFilter: ["class"] });
-    return () => observer.disconnect();
-  }, [theme]);
-
-  // Keep the browser and Android status bar the colour of the page, read once the theme's classes are applied.
-  useEffect(() => {
-    const frame = requestAnimationFrame(() => {
-      const page = getComputedStyle(document.documentElement).getPropertyValue("--page").trim();
-      if (!page) return;
-      for (const meta of document.querySelectorAll<HTMLMetaElement>('meta[name="theme-color"]')) meta.content = `hsl(${page})`;
-    });
-    return () => cancelAnimationFrame(frame);
+    observer.observe(root, { attributes: true, attributeFilter: ["class", "data-season"] });
+    return () => {
+      observer.disconnect();
+      cancelAnimationFrame(frame);
+    };
   }, [theme]);
 
   return null;
@@ -96,6 +127,11 @@ function SeasonalThemeSync() {
   useEffect(() => {
     const root = document.documentElement;
     root.dataset.season = season;
+    try {
+      window.localStorage.setItem(BOOT_SEASON_KEY, season);
+    } catch {
+      // The next first paint shows the season's usual theme a moment late.
+    }
     if (role === "civilian") delete root.dataset.role;
     else root.dataset.role = role;
   }, [season, role]);
@@ -104,6 +140,8 @@ function SeasonalThemeSync() {
 }
 
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
+  // Before next-themes reads the saved theme, so a retired id never reaches it.
+  useState(moveRetiredTheme);
   return (
     <NextThemesProvider
       attribute="class"

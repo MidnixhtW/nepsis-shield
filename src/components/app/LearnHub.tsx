@@ -27,8 +27,8 @@ import css from "./LearnHub.module.css";
 
 export type LearnTab = "welcome" | "path" | "challenges" | "creed" | "byheart" | "guide" | "qa" | "liturgy" | "audio" | "library" | "hymns" | "parish" | "serve" | "stories" | "mass";
 
-// welcome, path and challenges are the parts of "Next step"; guide and serve are old names for one page.
-// Eastern Catholics see the Orthodox road under More, for reference, rather than as their next step.
+// path and challenges are the parts of "Next step"; welcome is Becoming Orthodox, its own page; guide and serve are old
+// names for one page. Eastern Catholics see the Orthodox road under More, for reference, rather than as their next step.
 const BECOMING_ORTHODOX = { to: "/learn?tab=welcome", art: "theophany", label: "Becoming Orthodox", hint: "From a first visit to baptism" };
 const ORTHODOX_FOR_REFERENCE = { to: "/learn?tab=welcome", art: "theophany", label: "How people become Orthodox", hint: "The Orthodox road, for reference" };
 
@@ -39,9 +39,7 @@ function buildLauncher(serving: boolean, tradition: Tradition = "orthodox"): Lau
       title: "Start",
       tiles: [
         { to: "/learn?tab=path", label: "Next step", hint: "A path for you, and short guided paths" },
-        ...(easternCatholic
-          ? [{ to: "/learn?tab=liturgy", label: "Byzantine prayer life", hint: "The Divine Liturgy, step by step" }]
-          : [{ ...BECOMING_ORTHODOX, art: undefined }]),
+        ...(easternCatholic ? [] : [{ ...BECOMING_ORTHODOX, art: undefined }]),
         ...(tradition === "western-rite"
           ? [{ to: "/learn?tab=mass", label: "The Western Rite Mass", hint: "The Liturgy of St. Tikhon, part by part" }]
           : []),
@@ -52,6 +50,7 @@ function buildLauncher(serving: boolean, tradition: Tradition = "orthodox"): Lau
       tiles: [
         { to: "/learn?tab=stories", art: "george", label: "Saint stories", hint: "One-minute stories to swipe and hear" },
         { to: "/saints", art: "nicholas", label: "Lives and name days", hint: "The saints of each day, and name days" },
+        { to: "/saint-prayers", art: "pentecost", label: "Prayers to the saints", hint: "A prayer to each patron saint" },
         serving
           ? { to: "/learn?tab=serve", art: "michael", label: "On duty", hint: "Prayer before, during and after a shift" }
           : { to: "/learn?tab=serve", art: "michael", label: "Faith at work", hint: "Prayer for the working day" },
@@ -64,6 +63,7 @@ function buildLauncher(serving: boolean, tradition: Tradition = "orthodox"): Lau
         { to: "/learn?tab=qa", label: "Questions and answers", hint: "Short answers on the faith" },
         { to: "/learn?tab=liturgy", label: "Divine Liturgy", hint: "Follow the service step by step" },
         { to: "/learn?tab=hymns", label: "Hymns of the day", hint: "Troparia and kontakia" },
+        { to: "/feasts", label: "Feasts and fasts", hint: "The great feasts and the fasts of the year" },
         { to: "/philokalia", label: "Philokalia guide", hint: "The Fathers on watchfulness" },
       ],
     },
@@ -81,20 +81,14 @@ function buildLauncher(serving: boolean, tradition: Tradition = "orthodox"): Lau
 
 const NEXT_STEP_VIEWS: Array<{ tab: LearnTab; label: string }> = [
   { tab: "path", label: "Suggested path" },
-  { tab: "welcome", label: "Becoming Orthodox" },
   { tab: "challenges", label: "Guided paths" },
 ];
 
 function NextStep({ tab }: { tab: LearnTab }) {
-  const { settings } = useSettings();
-  const easternCatholic = isEasternCatholic(getTradition(settings));
-  const views = NEXT_STEP_VIEWS.filter((view) => !(easternCatholic && view.tab === "welcome" && tab !== "welcome")).map((view) =>
-    easternCatholic && view.tab === "welcome" ? { ...view, label: "How people become Orthodox" } : view,
-  );
   return (
     <div className={css.stack}>
       <nav aria-label="Next step" className={css.steps}>
-        {views.map((view) => (
+        {NEXT_STEP_VIEWS.map((view) => (
           <Link
             key={view.tab}
             to={`/learn?tab=${view.tab}`}
@@ -106,12 +100,7 @@ function NextStep({ tab }: { tab: LearnTab }) {
           </Link>
         ))}
       </nav>
-      {tab === "welcome" ? (
-        <>
-          <BecomingOrthodox />
-          <InclusiveChristianPath />
-        </>
-      ) : tab === "challenges" ? (
+      {tab === "challenges" ? (
         <PrayerChallenges />
       ) : (
         <PersonalizedPath />
@@ -129,7 +118,12 @@ const onDuty = (
 );
 
 const content: Record<LearnTab, ReactNode> = {
-  welcome: <NextStep tab="welcome" />,
+  welcome: (
+    <div className={css.stack}>
+      <BecomingOrthodox />
+      <InclusiveChristianPath />
+    </div>
+  ),
   path: <NextStep tab="path" />,
   challenges: <NextStep tab="challenges" />,
   // The old Creed address opens the Creed in Learn by heart.
@@ -177,8 +171,9 @@ export function LearnHub({ tab }: { tab: LearnTab | null }) {
   }
 
   const workTitle = serving ? "On duty" : "Faith at work";
+  const easternCatholic = isEasternCatholic(getTradition(settings));
   const titles: Record<LearnTab, string> = {
-    welcome: "Next step",
+    welcome: easternCatholic ? ORTHODOX_FOR_REFERENCE.label : BECOMING_ORTHODOX.label,
     path: "Next step",
     challenges: "Next step",
     creed: "Learn by heart",

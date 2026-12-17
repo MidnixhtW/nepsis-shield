@@ -74,6 +74,7 @@ export default function Saints() {
     <PageContainer width="compact">
       <PageHead
         title="Lives of the Saints"
+        parent={{ to: "/learn", label: "Learn" }}
         actions={
           <Button asChild variant="outline" size="sm">
             <a href="https://www.oca.org/saints/lives" target="_blank" rel="noopener noreferrer"><span className="sr-only"> (opens in a new tab) </span>OCA Lives <ExternalLink className={css.iconAfter} /></a>

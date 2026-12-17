@@ -1,7 +1,8 @@
-import { useEffect, useState } from "react";
+import { useContext, useEffect, useState } from "react";
 import { Link } from "react-router";
-import { ArrowLeft } from "@/components/icons";
 import { Button } from "@/components/ui/button";
+import { InShell } from "@/components/app/PageContainer";
+import { PageHead } from "@/components/app/PageHead";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { clearInstallPrompt, isStandalone, subscribeToInstallPrompt, type BeforeInstallPromptEvent } from "@/components/app/PwaInstallCard";
 import { LOOK_AROUND_STATE } from "@/lib/appEvents";
@@ -36,6 +37,8 @@ export default function Download() {
   const [prompt, setPrompt] = useState<BeforeInstallPromptEvent | null>(null);
   const [stepsOpen, setStepsOpen] = useState(false);
   const [copied, markCopied] = useCopied();
+  // The page draws its own main landmark (RouteShell is told so with pageHasMain); in the shell it skips the page frame.
+  const inShell = useContext(InShell);
 
   useEffect(() => {
     setDevice(detectDevice());
@@ -80,18 +83,19 @@ export default function Download() {
   }
 
   return (
-    <div className={css.page}>
-      <header className={css.header}>
-        <Button asChild variant="ghost" className={css.back}>
-          <Link to="/today" state={LOOK_AROUND_STATE}>
-            <ArrowLeft /> Today
-          </Link>
-        </Button>
-      </header>
-
-      <main id="main-content" className={css.main}>
-        <section className={css.intro}>
-          <h1 className={css.title}>Keep Nepsis Shield on your phone</h1>
+    <div className={inShell ? undefined : css.page}>
+      <main id="main-content" className={inShell ? css.body : css.main}>
+        <section>
+          <PageHead
+            title="Keep Nepsis Shield on your phone"
+            parent={{ to: "/me", label: "Me" }}
+            actions={
+              <Button asChild variant="outline" size="sm">
+                <Link to="/today" state={LOOK_AROUND_STATE}>Back to app</Link>
+              </Button>
+            }
+            className={css.head}
+          />
           <p className={css.lead}>
             It opens from your home screen like any app, and the prayers and the next two weeks of the calendar are there with no signal.
           </p>

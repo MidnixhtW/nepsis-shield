@@ -1,7 +1,8 @@
-import type { ReactNode } from "react";
+import { useContext, type ReactNode } from "react";
 import { Link } from "react-router";
-import { ArrowLeft } from "@/components/icons";
 import { Button } from "@/components/ui/button";
+import { InShell } from "@/components/app/PageContainer";
+import { PageHead } from "@/components/app/PageHead";
 import { LOOK_AROUND_STATE } from "@/lib/appEvents";
 import { CURRENT_VERSION } from "@/lib/releaseInfo";
 import { CONTACT_URL, OPERATOR_NAME } from "@/lib/publicSite";
@@ -32,18 +33,19 @@ function Source({ name, href, children }: { name: string; href: string; children
 // About, set like the front matter of a prayer book: what it is, what it is not, who made it. Where the texts come
 // from sits folded at the end, for anyone who wants it.
 export default function About() {
-  return (
-    <div className={css.page}>
-      <header className={css.header}>
-        <Button asChild variant="ghost" className={css.back}>
-          <Link to="/today" state={LOOK_AROUND_STATE}>
-            <ArrowLeft /> Today
-          </Link>
-        </Button>
-      </header>
-
-      <main id="main-content" className={css.main}>
-        <h1 className={css.title}>About Nepsis Shield</h1>
+  const inShell = useContext(InShell);
+  const body = (
+    <>
+      <PageHead
+        title="About Nepsis Shield"
+        parent={{ to: "/me", label: "Me" }}
+        actions={
+          <Button asChild variant="outline" size="sm">
+            <Link to="/today" state={LOOK_AROUND_STATE}>Back to app</Link>
+          </Button>
+        }
+        className={css.head}
+      />
 
         <Section id="what-it-is" title="What it is">
           <p>
@@ -147,6 +149,20 @@ export default function About() {
             </li>
           </ul>
         </details>
+    </>
+  );
+  // The page draws its own main landmark (RouteShell is told so with pageHasMain); in the shell it skips the page frame.
+  if (inShell) {
+    return (
+      <main id="main-content" className={css.body}>
+        {body}
+      </main>
+    );
+  }
+  return (
+    <div className={css.page}>
+      <main id="main-content" className={css.main}>
+        {body}
       </main>
     </div>
   );

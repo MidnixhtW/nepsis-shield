@@ -1,0 +1,46 @@
+/* A theme's page with a line of its ink and a dot of its accent. Flat colour only. */
+.swatch {
+  display: flex;
+  width: 2.25rem;
+  height: 1.5rem;
+  flex-shrink: 0;
+  overflow: hidden;
+  border: 1px solid hsl(var(--ink) / 0.3);
+  border-radius: var(--radius);
+}
+
+.large {
+  width: 100%;
+  height: 3rem;
+}
+
+.half {
+  display: flex;
+  flex: 1 1 0%;
+  align-items: center;
+  gap: var(--space-1);
+  padding-inline: var(--space-1);
+}
+
+.large .half {
+  gap: var(--space-2);
+  padding-inline: var(--space-3);
+}
+
+.ink {
+  height: 0.1875rem;
+  flex: 1 1 0%;
+  border-radius: 1px;
+}
+
+.accent {
+  width: 0.4375rem;
+  height: 0.4375rem;
+  flex-shrink: 0;
+  border-radius: 9999px;
+}
+
+.large .accent {
+  width: 0.75rem;
+  height: 0.75rem;
+}
