@@ -105,7 +105,7 @@ const App = () => (
             <Route path="/terms" element={<RouteShell section="me"><Legal doc="terms" /></RouteShell>} />
             <Route path="/cookies" element={<RouteShell section="me"><Legal doc="cookies" /></RouteShell>} />
             <Route path="/download" element={<RouteShell section="me" pageHasMain><Download /></RouteShell>} />
-            {/* Reached from Learn's Faith at work and On duty. */}
+            {/* Reached from Learn's Faith at work and Prayer on duty. */}
             <Route path="/field-manual" element={<RouteShell section="learn"><FieldManual /></RouteShell>} />
             <Route path="/release-notes" element={<RouteShell section="me"><ReleaseNotes /></RouteShell>} />
             <Route path="/settings" element={<RouteShell section="me"><Settings /></RouteShell>} />

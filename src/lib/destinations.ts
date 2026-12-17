@@ -41,7 +41,7 @@ export const DESTINATIONS: Destination[] = [
   { label: "Find a parish", to: "/learn?tab=parish", area: "Learn", keywords: "church near me directory" },
   { label: "Library", to: "/learn?tab=library", area: "Learn", keywords: "articles faith oca eparchy" },
   { label: "Rosary and Angelus", to: "/pray?tab=rosary", area: "Pray", keywords: "western rite hail mary mysteries beads regina caeli catholic" },
-  { label: "On duty / Faith at work", to: "/learn?tab=serve", area: "Learn", keywords: "military police fire ems dispatch chaplain first responders duty work shift daily guide serve" },
+  { label: "Prayer on duty / Faith at work", to: "/learn?tab=serve", area: "Learn", keywords: "military police fire ems dispatch chaplain first responders duty work shift daily guide serve" },
   { label: "Saint stories", to: "/learn?tab=stories", area: "Learn", keywords: "story stories listen audio short nicholas seraphim herman cuthbert" },
   { label: "Saints", to: "/saints", area: "Library", keywords: "lives patron warrior name day" },
   { label: "Saints of the West", to: "/saints#west", area: "Library", keywords: "western rite benedict patrick martin gregory ambrose columba britain ireland celtic english" },

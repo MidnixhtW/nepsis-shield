@@ -12,6 +12,8 @@ import { SeasonJourneyCard } from "@/components/app/SeasonJourneyCard";
 import { SetupRuleCard, isRuleSetUp } from "@/components/app/SetupRuleCard";
 import { TodayLamps } from "@/components/app/TodayLamps";
 import { ReminderOffer } from "@/components/app/ReminderOffer";
+import { INQUIRER_DISMISSED_KEY, InquirerOffer } from "@/components/app/InquirerOffer";
+import { getStoredItem } from "@/lib/deviceStorage";
 import { ChurchYearLookBack } from "@/components/app/ChurchYearLookBack";
 import { BackupReminderCard } from "@/components/app/BackupReminderCard";
 import { MemorialsCard } from "@/components/app/MemorialsCard";
@@ -113,7 +115,8 @@ export function TodayOverview({ onNavigate, onOpenRoute }: {
               for anyone who skipped it there. */}
           {!isRuleSetUp() ? <SetupRuleCard /> : askTradition ? <TraditionPrompt onAnswered={() => setAnswered(true)} /> : null}
           {/* Only once setup is done, so a newcomer sees one invitation at a time. */}
-          {isRuleSetUp() ? <ReminderOffer /> : null}
+          {/* The road into the Church first (inquirers would otherwise have to find it under Learn), then reminders. */}
+          {!isRuleSetUp() ? null : !isEasternCatholic(tradition) && !getStoredItem<boolean>(INQUIRER_DISMISSED_KEY) ? <InquirerOffer /> : <ReminderOffer />}
         </div>
 
         <section aria-labelledby="church-today" className={css.rest}>

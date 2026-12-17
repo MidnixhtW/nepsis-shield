@@ -37,9 +37,10 @@ function buildLauncher(serving: boolean, tradition: Tradition = "orthodox"): Lau
   return [
     {
       title: "Start",
+      // Inquirers come here first, so the road into the Church leads the list.
       tiles: [
-        { to: "/learn?tab=path", label: "Next step", hint: "A path for you, and short guided paths" },
         ...(easternCatholic ? [] : [{ ...BECOMING_ORTHODOX, art: undefined }]),
+        { to: "/learn?tab=path", label: "Next step", hint: "A path for you, and short guided paths" },
         ...(tradition === "western-rite"
           ? [{ to: "/learn?tab=mass", label: "The Western Rite Mass", hint: "The Liturgy of St. Tikhon, part by part" }]
           : []),
@@ -52,7 +53,7 @@ function buildLauncher(serving: boolean, tradition: Tradition = "orthodox"): Lau
         { to: "/saints", art: "nicholas", label: "Lives and name days", hint: "The saints of each day, and name days" },
         { to: "/saint-prayers", art: "pentecost", label: "Prayers to the saints", hint: "A prayer to each patron saint" },
         serving
-          ? { to: "/learn?tab=serve", art: "michael", label: "On duty", hint: "Prayer before, during and after a shift" }
+          ? { to: "/learn?tab=serve", art: "michael", label: "Prayer on duty", hint: "Prayer before, during and after a shift" }
           : { to: "/learn?tab=serve", art: "michael", label: "Faith at work", hint: "Prayer for the working day" },
       ],
     },
@@ -159,7 +160,9 @@ export function LearnHub({ tab }: { tab: LearnTab | null }) {
   const recent = useRecentPlaces();
   const { settings } = useSettings();
   const groups = buildLauncher(serving, getTradition(settings));
-  const lead = continueTile(groups, recent);
+  // The lead card picks up where you left off, so say so; otherwise it reads as a repeat of a tile below.
+  const last = continueTile(groups, recent);
+  const lead = last ? { ...last, cta: "Continue", duration: "Where you left off" } : undefined;
 
   if (!tab) {
     return (
@@ -170,7 +173,7 @@ export function LearnHub({ tab }: { tab: LearnTab | null }) {
     );
   }
 
-  const workTitle = serving ? "On duty" : "Faith at work";
+  const workTitle = serving ? "Prayer on duty" : "Faith at work";
   const easternCatholic = isEasternCatholic(getTradition(settings));
   const titles: Record<LearnTab, string> = {
     welcome: easternCatholic ? ORTHODOX_FOR_REFERENCE.label : BECOMING_ORTHODOX.label,
