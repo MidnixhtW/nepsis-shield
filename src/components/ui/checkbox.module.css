@@ -1,10 +1,20 @@
 @layer ui {
 .checkbox {
+  position: relative;
   width: 1rem;
   height: 1rem;
   flex-shrink: 0;
   border-radius: calc(var(--radius) / 2);
   border: 1px solid hsl(var(--field-line));
+}
+
+/* On touch screens the hit area grows to 44px without changing the drawn box. */
+@media (pointer: coarse) {
+  .checkbox::after {
+    content: "";
+    position: absolute;
+    inset: calc((var(--tap) - 1rem) / -2);
+  }
 }
 
 .checkbox:disabled {

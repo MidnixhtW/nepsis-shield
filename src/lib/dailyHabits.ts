@@ -335,8 +335,21 @@ export function addCustomRuleStep(label: string) {
   return true;
 }
 
+/** Removes the step and returns it with its place, so it can be put back with restoreCustomRuleStep. */
 export function removeCustomRuleStep(id: string) {
+  const index = getStore().customRuleSteps.findIndex((item) => item.id === id);
+  const removed = index >= 0 ? getStore().customRuleSteps[index] : null;
   mutateStore((store) => {
     store.customRuleSteps = store.customRuleSteps.filter((item) => item.id !== id);
+  });
+  return removed ? { step: removed, index } : null;
+}
+
+export function restoreCustomRuleStep(step: CustomRuleStep, index: number) {
+  mutateStore((store) => {
+    if (store.customRuleSteps.some((item) => item.id === step.id)) return;
+    const next = [...store.customRuleSteps];
+    next.splice(Math.min(index, next.length), 0, step);
+    store.customRuleSteps = next.slice(-12);
   });
 }

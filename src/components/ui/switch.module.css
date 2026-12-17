@@ -16,6 +16,7 @@
   .switch::after {
     content: "";
     position: absolute;
+    z-index: 1;
     inset-block: calc(var(--space-3) * -1);
     inset-inline: 0;
   }

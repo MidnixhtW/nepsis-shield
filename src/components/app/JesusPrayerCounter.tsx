@@ -24,8 +24,11 @@ import {
   clearStoredByPrefix,
   getStoredItem,
   removeStoredItem,
+  restoreStoredSnapshot,
   setStoredItem,
+  snapshotStored,
 } from "@/lib/deviceStorage";
+import { toastUndo } from "@/lib/undoToast";
 import { classes } from "@/lib/classes";
 import css from "./JesusPrayerCounter.module.css";
 
@@ -367,11 +370,19 @@ export function JesusPrayerCounter() {
                           variant="outline"
                           className={css.outlined}
                           onClick={() => {
+                            const saved = snapshotStored(["jesus_prayer_count:"], [goalKey()]);
+                            const before = { count, goal };
                             clearStoredByPrefix("jesus_prayer_count:");
                             removeStoredItem(goalKey());
                             setCount(0);
                             setGoal(0);
                             setGoalDraft("");
+                            toastUndo("Saved counts and your rule number were cleared.", () => {
+                              restoreStoredSnapshot(saved);
+                              setCount(before.count);
+                              setGoal(before.goal);
+                              setGoalDraft(before.goal ? String(before.goal) : "");
+                            });
                           }}
                         >
                           Clear saved counts
@@ -400,7 +411,11 @@ export function JesusPrayerCounter() {
                     </Button>
                   </div>
                   <Button
-                    onClick={() => setCount(0)}
+                    onClick={() => {
+                      const before = count;
+                      setCount(0);
+                      if (before > 0) toastUndo("Today's count was reset.", () => setCount(before));
+                    }}
                     variant="ghost"
                     className={classes(css.reset, css.quiet)}
                   >

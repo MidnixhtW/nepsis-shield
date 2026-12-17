@@ -20,8 +20,11 @@ import {
   clearStoredByPrefix,
   getLegacyPlaintextSensitiveNote,
   getStoredItem,
+  restoreStoredSnapshot,
   setStoredItem,
+  snapshotStored,
 } from "@/lib/deviceStorage";
+import { toastUndo } from "@/lib/undoToast";
 import type { EncryptedBlob } from "@/lib/cryptoVault";
 import { decryptString, encryptString } from "@/lib/cryptoVault";
 import { isStrongPassphrase, strongPassphraseMessage } from "@/lib/passphraseStrength";
@@ -53,6 +56,8 @@ export function DailyReflection() {
   const [passphrase, setPassphrase] = useState("");
   const [locked, setLocked] = useState(false);
   const [legacyPlaintextNote, setLegacyPlaintextNote] = useState<string | null>(null);
+  // Shown under the passphrase field and read with it, instead of a toast that disappears.
+  const [passError, setPassError] = useState<string | null>(null);
 
   useEffect(() => {
     cleanupStoredByPrefix("reflection:", NOTE_TTL_MS);
@@ -85,9 +90,10 @@ export function DailyReflection() {
     if (!saveEnabled || legacyPlaintextNote === null) return;
 
     if (!isStrongPassphrase(passphrase)) {
-      toast.error(strongPassphraseMessage);
+      setPassError(strongPassphraseMessage);
       return;
     }
+    setPassError(null);
 
     try {
       const blob = await encryptString(legacyPlaintextNote, passphrase);
@@ -114,9 +120,10 @@ export function DailyReflection() {
     }
 
     if (!isStrongPassphrase(passphrase)) {
-      toast.error(strongPassphraseMessage);
+      setPassError(strongPassphraseMessage);
       return;
     }
+    setPassError(null);
 
     const stored = getStoredItem<StoredNote>(keyForDay(dayKey));
 
@@ -130,7 +137,7 @@ export function DailyReflection() {
       setNote(raw);
       setLocked(false);
     } catch {
-      toast.error("That passphrase does not open these notes.");
+      setPassError("That passphrase does not open these notes. Check it and try again, or delete saved notes below to start over.");
     }
   }
 
@@ -192,9 +199,10 @@ export function DailyReflection() {
 
       {q.isLoading ? (
         <p className={css.muted}>Loading today&rsquo;s prompt…</p>
-      ) : q.data ? (
+      ) : (
+        // The journal does not need the calendar; only the day's question and the oca.org link do.
         <div className={css.body}>
-          <p className={css.prompt}>{prompt}</p>
+          {prompt ? <p className={css.prompt}>{prompt}</p> : null}
 
           <Accordion type="single" collapsible className={css.privacy}>
             <AccordionItem value="privacy">
@@ -226,7 +234,12 @@ export function DailyReflection() {
                           type="password"
                           aria-label="Journal encryption passphrase"
                           value={passphrase}
-                          onChange={(e) => setPassphrase(e.target.value)}
+                          onChange={(e) => {
+                            setPassphrase(e.target.value);
+                            setPassError(null);
+                          }}
+                          aria-invalid={passError ? true : undefined}
+                          aria-describedby={passError ? "journal-pass-error" : undefined}
                           placeholder="Enter a strong passphrase"
                           className={css.passphraseInput}
                         />
@@ -235,6 +248,7 @@ export function DailyReflection() {
                         {legacyPlaintextNote !== null ? "Encrypt older note" : "Unlock"}
                       </Button>
                     </div>
+                    {passError ? <p id="journal-pass-error" role="alert" className={css.passError}>{passError}</p> : null}
                     <PassphraseMeter passphrase={passphrase} className={css.meter} />
                     <p className={classes(css.muted, css.spaced)}>
                       Use at least 12 characters. A short or common passphrase can be guessed by anyone who gets this device&rsquo;s storage or a backup.
@@ -247,11 +261,18 @@ export function DailyReflection() {
                     type="button"
                     variant="destructive"
                     onClick={() => {
+                      const saved = snapshotStored(["reflection:"]);
+                      const before = { note, legacyPlaintextNote, locked };
                       clearStoredByPrefix("reflection:");
                       setNote("");
                       setLegacyPlaintextNote(null);
                       setLocked(false);
-                      toast.success("Journal notes deleted.");
+                      toastUndo("Journal notes deleted.", () => {
+                        restoreStoredSnapshot(saved);
+                        setNote(before.note);
+                        setLegacyPlaintextNote(before.legacyPlaintextNote);
+                        setLocked(before.locked);
+                      });
                     }}
                   >
                     Delete saved notes
@@ -281,29 +302,31 @@ export function DailyReflection() {
             </p>
           </div>
 
-          <div className={css.actions}>
-            <Button
-              type="button"
-              onClick={() => {
-                if (legacyPlaintextNote !== null) {
-                  toast.error("Encrypt the older note before writing.");
-                  return;
-                }
-                setNote((n) => (n ? n : `${prompt}\n\n` + "• "));
-                if (saveEnabled) setLocked(false);
-              }}
-            >
-              Add today&rsquo;s prompt
-            </Button>
-            <Button asChild variant="outline">
-              <a href={q.data.sources.ocaDailyUrl} target="_blank" rel="noopener noreferrer">
-                The day on oca.org <ExternalLink />
-                <span className="sr-only"> (opens in a new tab)</span>
-              </a>
-            </Button>
-          </div>
+          {q.data ? (
+            <div className={css.actions}>
+              <Button
+                type="button"
+                onClick={() => {
+                  if (legacyPlaintextNote !== null) {
+                    toast.error("Encrypt the older note before writing.");
+                    return;
+                  }
+                  setNote((n) => (n ? n : `${prompt}\n\n` + "• "));
+                  if (saveEnabled) setLocked(false);
+                }}
+              >
+                Add today&rsquo;s prompt
+              </Button>
+              <Button asChild variant="outline">
+                <a href={q.data.sources.ocaDailyUrl} target="_blank" rel="noopener noreferrer">
+                  The day on oca.org <ExternalLink />
+                  <span className="sr-only"> (opens in a new tab)</span>
+                </a>
+              </Button>
+            </div>
+          ) : null}
         </div>
-      ) : null}
+      )}
     </Card>
   );
 }

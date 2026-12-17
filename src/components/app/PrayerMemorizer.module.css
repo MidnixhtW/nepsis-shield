@@ -138,6 +138,7 @@
 
 .back {
   display: inline-flex;
+  min-height: var(--tap);
   width: fit-content;
   align-items: center;
   gap: var(--space-1);

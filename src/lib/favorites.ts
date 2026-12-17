@@ -82,6 +82,15 @@ export function toggleFavorite(item: Favorite) {
   save(list.some((favorite) => favorite.to === item.to) ? list.filter((favorite) => favorite.to !== item.to) : [item, ...list]);
 }
 
+/** Puts a removed favorite back at its old place. */
+export function restoreFavorite(item: Favorite, index: number) {
+  const list = getFavorites();
+  if (list.some((favorite) => favorite.to === item.to)) return;
+  const next = [...list];
+  next.splice(Math.min(index, next.length), 0, item);
+  save(next);
+}
+
 export function favoriteFor(to: string): Favorite {
   const known: Destination | undefined = DESTINATIONS.find((destination) => destination.to === to);
   return known ? { to, label: known.label, area: known.area } : { to, label: to, area: "App" };

@@ -127,6 +127,13 @@
   height: var(--tap);
 }
 
+.passError {
+  margin-top: var(--space-2);
+  font-size: var(--text-sm);
+  line-height: var(--leading-body);
+  color: hsl(var(--danger));
+}
+
 .meter {
   margin-top: var(--space-3);
 }

@@ -18,9 +18,12 @@ import {
   cleanupStoredByPrefix,
   getStoredItem,
   removeStoredItem,
+  restoreStoredSnapshot,
   setStoredItem,
+  snapshotStored,
 } from "@/lib/deviceStorage";
-import { addCustomRuleStep, removeCustomRuleStep, useDailyRhythm } from "@/lib/dailyHabits";
+import { addCustomRuleStep, removeCustomRuleStep, restoreCustomRuleStep, useDailyRhythm } from "@/lib/dailyHabits";
+import { toastUndo } from "@/lib/undoToast";
 import { createSimpleIcs, downloadTextFile } from "@/lib/ics";
 import { currentSeason } from "@/lib/fastingSeasons";
 import { useSettings } from "@/hooks/useSettings";
@@ -210,7 +213,11 @@ export function PrayerRule() {
           <Button
             variant="outline"
             className={css.outlined}
-            onClick={() => setProgress({})}
+            onClick={() => {
+              const before = progress;
+              setProgress({});
+              if (Object.values(before).some(Boolean)) toastUndo("Today's ticks were cleared.", () => setProgress(before));
+            }}
           >
             Reset today
           </Button>
@@ -233,6 +240,7 @@ export function PrayerRule() {
                         if (event.key === "Enter") addCustomStep();
                       }}
                       placeholder="Add a prayer or intention"
+                      aria-label="Custom step"
                       className={css.addInput}
                     />
                     <Button type="button" onClick={addCustomStep}>
@@ -249,7 +257,10 @@ export function PrayerRule() {
                             variant="ghost"
                             size="icon"
                             className={css.removeStep}
-                            onClick={() => removeCustomRuleStep(step.id)}
+                            onClick={() => {
+                              const removed = removeCustomRuleStep(step.id);
+                              if (removed) toastUndo(`${step.label} was removed.`, () => restoreCustomRuleStep(removed.step, removed.index));
+                            }}
                           >
                             <Trash />
                             <span className="sr-only">Remove custom step</span>
@@ -380,10 +391,17 @@ export function PrayerRule() {
                       variant="outline"
                       className={css.outlined}
                       onClick={() => {
+                        const saved = snapshotStored(["prayer_rule:progress:"], [prefsKey()]);
+                        const before = { prefs, progress };
                         removeStoredItem(prefsKey());
                         cleanupStoredByPrefix("prayer_rule:progress:", 0);
                         setPrefs(DEFAULT_PREFS);
                         setProgress({});
+                        toastUndo("Saved rule settings and ticks were cleared.", () => {
+                          restoreStoredSnapshot(saved);
+                          setPrefs(before.prefs);
+                          setProgress(before.progress);
+                        });
                       }}
                     >
                       Clear saved data

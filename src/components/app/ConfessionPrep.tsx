@@ -19,8 +19,11 @@ import {
   getLegacyPlaintextSensitiveValue,
   getStoredItem,
   removeStoredItem,
+  restoreStoredSnapshot,
   setStoredItem,
+  snapshotStored,
 } from "@/lib/deviceStorage";
+import { toastUndo } from "@/lib/undoToast";
 import type { EncryptedBlob } from "@/lib/cryptoVault";
 import { decryptJson, decryptString, encryptJson } from "@/lib/cryptoVault";
 import { isStrongPassphrase, strongPassphraseMessage } from "@/lib/passphraseStrength";
@@ -291,8 +294,15 @@ export function ConfessionPrep() {
           type="button"
           variant="outline"
           onClick={() => {
+            const before = { checks, note };
             setChecks({});
             setNote("");
+            if (before.note || Object.values(before.checks).some(Boolean)) {
+              toastUndo("The checklist and notes were cleared.", () => {
+                setChecks(before.checks);
+                setNote(before.note);
+              });
+            }
           }}
           disabled={isSavedLocked}
         >
@@ -303,13 +313,22 @@ export function ConfessionPrep() {
           variant="ghost"
           className={css.quiet}
           onClick={() => {
+            const saved = snapshotStored(["confess:"]);
+            const before = { checks, note, legacyPlaintextNote, legacyPlaintextChecks, locked };
             cleanupStoredByPrefix("confess:", 0);
             setChecks({});
             setNote("");
             setLegacyPlaintextNote(null);
             setLegacyPlaintextChecks(null);
             setLocked(false);
-            toast.success("Confession notes deleted.");
+            toastUndo("Confession notes deleted.", () => {
+              restoreStoredSnapshot(saved);
+              setChecks(before.checks);
+              setNote(before.note);
+              setLegacyPlaintextNote(before.legacyPlaintextNote);
+              setLegacyPlaintextChecks(before.legacyPlaintextChecks);
+              setLocked(before.locked);
+            });
           }}
         >
           Delete saved notes

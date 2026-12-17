@@ -28,8 +28,12 @@ import { ReaderFontSizeSlider } from "@/components/app/ReaderFontSizeSlider";
 import {
   getStoredItem,
   removeStoredItem,
+  restoreStoredSnapshot,
   setStoredItem,
+  snapshotStored,
 } from "@/lib/deviceStorage";
+import { insertAt, toastUndo } from "@/lib/undoToast";
+import { TextSkeleton } from "@/components/app/TextSkeleton";
 import { useCopied } from "@/hooks/useCopied";
 import { toast } from "sonner";
 import { fetchJsonCached } from "@/lib/privacyFetch";
@@ -552,9 +556,15 @@ export function OrthodoxBible() {
                 variant="outline"
                 className={css.outline}
                 onClick={() => {
+                  const saved = snapshotStored([], [lastReadKey(), bookmarksKey()]);
+                  const before = bookmarks;
                   removeStoredItem(lastReadKey());
                   removeStoredItem(bookmarksKey());
                   setBookmarks([]);
+                  toastUndo("Bookmarks and your last place were cleared.", () => {
+                    restoreStoredSnapshot(saved);
+                    setBookmarks(before);
+                  });
                 }}
               >
                 Clear saved data
@@ -732,7 +742,7 @@ export function OrthodoxBible() {
 
               {browseQuery.isError ? (
                 <div className={css.failure}>
-                  <p className={css.error}>
+                  <p role="alert" className={css.error}>
                     Couldn't load {bookName} {chapter}. Chapters you have already opened still read offline.
                   </p>
                   <Button variant="outline" disabled={browseQuery.isFetching} onClick={() => void browseQuery.refetch()}>{browseQuery.isFetching ? "Reloading…" : "Reload chapter"}</Button>
@@ -750,7 +760,10 @@ export function OrthodoxBible() {
                   </Button>
                 </div>
               ) : browseQuery.isLoading ? (
-                <p className={css.muted}>Loading {bookName} {chapter}…</p>
+                <div role="status">
+                  <p className={css.muted}>Loading {bookName} {chapter}…</p>
+                  <TextSkeleton lines={8} />
+                </div>
               ) : browseVerses.length ? (
                 <div data-bible-reader tabIndex={0} aria-label={`${browseTitle} reading text; J for previous chapter, K for next chapter`} className={classes(readerClass, css.readerFocusable)} style={readerStyle}>
                   {browseVerses.map((v, idx) => (
@@ -770,7 +783,9 @@ export function OrthodoxBible() {
                   ))}
                 </div>
               ) : (
-                <p className={css.muted}>No text returned.</p>
+                <p className={css.muted}>
+                  This translation has no text for {bookName} {chapter}. Choose another translation above, or another chapter.
+                </p>
               )}
 
               {memorizeMode ? (
@@ -860,13 +875,16 @@ export function OrthodoxBible() {
 
               {refQuery.isError ? (
                 <div className={css.refFailure}>
-                  <p role="status" className={css.error}>
+                  <p role="alert" className={css.error}>
                     Couldn't load that passage. Check your signal, or choose another translation.
                   </p>
                   <Button variant="outline" className={css.retry} disabled={refQuery.isFetching} onClick={() => void refQuery.refetch()}>{refQuery.isFetching ? "Reloading…" : "Reload passage"}</Button>
                 </div>
               ) : refQuery.isLoading ? (
-                <p className={css.muted}>Loading {refSubmitted}…</p>
+                <div role="status">
+                  <p className={css.muted}>Loading {refSubmitted}…</p>
+                  <TextSkeleton lines={4} />
+                </div>
               ) : (refQuery.data?.verses?.length ?? 0) ? (
                 <div className={readerClass} style={readerStyle}>
                   {(refQuery.data?.verses ?? []).map((v, idx) => (
@@ -886,7 +904,11 @@ export function OrthodoxBible() {
                   ))}
                 </div>
               ) : (
-                <p className={css.muted}>No text returned.</p>
+                <p className={css.muted}>
+                  {refSubmitted.trim()
+                    ? `Nothing came back for “${refSubmitted.trim()}”. Check the book name and numbers, as in John 1:1-5, or choose another translation.`
+                    : "Type a reference above, such as John 1:1-5, and press Enter."}
+                </p>
               )}
 
               {memorizeMode ? (
@@ -917,7 +939,13 @@ export function OrthodoxBible() {
               setBase(b.base);
               setTab("browse");
             }}
-            onRemove={(b) => setBookmarks((prev) => prev.filter((x) => !(x.ref === b.ref && x.base === b.base)))}
+            onRemove={(b) => {
+              const index = bookmarks.findIndex((x) => x.ref === b.ref && x.base === b.base);
+              setBookmarks((prev) => prev.filter((x) => !(x.ref === b.ref && x.base === b.base)));
+              toastUndo(`The bookmark for ${b.ref} was removed.`, () =>
+                setBookmarks((prev) => (prev.some((x) => x.ref === b.ref && x.base === b.base) ? prev : insertAt(prev, index, b))),
+              );
+            }}
           />
         </TabsContent>
       </Tabs>

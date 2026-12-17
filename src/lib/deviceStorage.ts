@@ -164,6 +164,21 @@ export function clearStoredByPrefix(prefix: string) {
   }
 }
 
+/** Raw copies of the stored values under these prefixes and keys, so a clear can be undone with restoreStoredSnapshot. */
+export function snapshotStored(prefixes: string[], keys: string[] = []): Array<[string, string]> {
+  const snapshot: Array<[string, string]> = [];
+  for (const k of safeKeys()) {
+    if (!keys.includes(k) && !prefixes.some((prefix) => k.startsWith(prefix))) continue;
+    const raw = safeGetItem(k);
+    if (raw !== null) snapshot.push([k, raw]);
+  }
+  return snapshot;
+}
+
+export function restoreStoredSnapshot(snapshot: Array<[string, string]>) {
+  for (const [k, raw] of snapshot) safeSetItem(k, raw);
+}
+
 function tryParseDayKey(s: string): number | null {
   // Accepts YYYY-MM-DD
   const m = s.match(/^(\d{4})-(\d{2})-(\d{2})$/);

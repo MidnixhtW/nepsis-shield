@@ -1,5 +1,6 @@
 import { Star } from "@/components/icons";
-import { favoriteFor, toggleFavorite, useFavorites } from "@/lib/favorites";
+import { favoriteFor, restoreFavorite, toggleFavorite, useFavorites } from "@/lib/favorites";
+import { toastUndo } from "@/lib/undoToast";
 import { classes } from "@/lib/classes";
 import css from "./FavoriteStar.module.css";
 
@@ -19,7 +20,9 @@ export function FavoriteStar({ to, label, className }: { to: string; label?: str
       onClick={(event) => {
         event.preventDefault();
         event.stopPropagation();
+        const index = favorites.findIndex((favorite) => favorite.to === to);
         toggleFavorite({ ...item, label: name });
+        if (index >= 0) toastUndo(`${name} was removed from Favorites.`, () => restoreFavorite(favorites[index], index));
       }}
       className={classes(css.star, className)}
     >

@@ -6,6 +6,7 @@ import { Separator } from "@/components/ui/separator";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Button } from "@/components/ui/button";
 import { getStoredItem, setStoredItem, removeStoredItem } from "@/lib/deviceStorage";
+import { toastUndo } from "@/lib/undoToast";
 import css from "./PreparationChecklist.module.css";
 
 type PrepProgress = Record<string, boolean>;
@@ -80,7 +81,11 @@ export function PreparationChecklist() {
           type="button"
           variant="outline"
           className={css.outline}
-          onClick={() => setProgress({})}
+          onClick={() => {
+            const before = progress;
+            setProgress({});
+            if (Object.values(before).some(Boolean)) toastUndo("This week's ticks were cleared.", () => setProgress(before));
+          }}
         >
           Reset this week
         </Button>
@@ -88,7 +93,13 @@ export function PreparationChecklist() {
           type="button"
           variant="ghost"
           className={css.quiet}
-          onClick={() => removeStoredItem(storageKey(weekKey))}
+          onClick={() => {
+            // Clear the screen too, or the next tick would save the old ones again.
+            const before = progress;
+            removeStoredItem(storageKey(weekKey));
+            setProgress({});
+            toastUndo("Saved ticks were cleared from this device.", () => setProgress(before));
+          }}
         >
           Clear saved data
         </Button>

@@ -31,12 +31,14 @@ import {
   joinGroup,
   markPrayed,
   removeRequest,
+  rememberGroup,
   type GroupView,
   type SavedGroup,
 } from "@/lib/prayerGroups";
 import { useCopied } from "@/hooks/useCopied";
 import { toast } from "sonner";
 import { classes } from "@/lib/classes";
+import { toastUndo } from "@/lib/undoToast";
 import css from "./PrayerGroups.module.css";
 
 const MAX_REQUEST = 280;
@@ -153,16 +155,18 @@ function CreateGroup({ onCreated }: { onCreated: (group: SavedGroup) => void }) 
   const [memberName, setMemberName] = useState("");
   const [agreed, setAgreed] = useState(false);
   const [busy, setBusy] = useState(false);
+  const [problem, setProblem] = useState<string | null>(null);
 
   async function submit(event: FormEvent) {
     event.preventDefault();
     if (!agreed) return;
     setBusy(true);
+    setProblem(null);
     try {
       const group = await createGroup(name, memberName);
       onCreated(group);
     } catch (error) {
-      toast.error(errorText(error));
+      setProblem(`${errorText(error)} Your group was not created. Try again when you have a signal.`);
     } finally {
       setBusy(false);
     }
@@ -181,7 +185,8 @@ function CreateGroup({ onCreated }: { onCreated: (group: SavedGroup) => void }) 
           <Input id="group-member-name" value={memberName} maxLength={40} required autoComplete="given-name" onChange={(event) => setMemberName(event.target.value)} />
         </div>
         <ConsentCheck id="group-create-consent" checked={agreed} onChange={setAgreed} />
-        <Button type="submit" className={css.fit} disabled={busy || !name.trim() || !memberName.trim() || !agreed}>
+        {problem ? <p id="group-create-problem" className={css.problem} role="alert">{problem}</p> : null}
+        <Button type="submit" className={css.fit} disabled={busy || !name.trim() || !memberName.trim() || !agreed} aria-describedby={problem ? "group-create-problem" : undefined}>
           Create group
         </Button>
       </form>
@@ -193,16 +198,22 @@ function JoinGroup({ id, onJoined, onCancel }: { id: string; onJoined: (id: stri
   const [memberName, setMemberName] = useState("");
   const [agreed, setAgreed] = useState(false);
   const [busy, setBusy] = useState(false);
+  const [problem, setProblem] = useState<string | null>(null);
 
   async function submit(event: FormEvent) {
     event.preventDefault();
     if (!agreed) return;
     setBusy(true);
+    setProblem(null);
     try {
       const group = await joinGroup(id, memberName);
       onJoined(group.id);
     } catch (error) {
-      toast.error(errorText(error));
+      setProblem(
+        error instanceof GroupServiceError && error.status === 404
+          ? "This invite link no longer opens a group. It may have been closed, or the link was cut short. Ask for a new link."
+          : `${errorText(error)} You have not joined yet. Try again when you have a signal.`,
+      );
     } finally {
       setBusy(false);
     }
@@ -220,8 +231,9 @@ function JoinGroup({ id, onJoined, onCancel }: { id: string; onJoined: (id: stri
           <Input id="join-member-name" value={memberName} maxLength={40} required autoComplete="given-name" onChange={(event) => setMemberName(event.target.value)} />
         </div>
         <ConsentCheck id="group-join-consent" checked={agreed} onChange={setAgreed} />
+        {problem ? <p id="group-join-problem" className={css.problem} role="alert">{problem}</p> : null}
         <div className={css.actions}>
-          <Button type="submit" disabled={busy || !memberName.trim() || !agreed}>Join group</Button>
+          <Button type="submit" disabled={busy || !memberName.trim() || !agreed} aria-describedby={problem ? "group-join-problem" : undefined}>Join group</Button>
           <Button type="button" variant="ghost" onClick={onCancel}>Not now</Button>
         </div>
       </form>
@@ -256,8 +268,10 @@ function GroupDetail({ group, onBack }: { group: SavedGroup; onBack: () => void 
     try {
       await action();
       await load();
+      return true;
     } catch (error) {
       toast.error(errorText(error));
+      return false;
     } finally {
       setBusy(false);
     }
@@ -337,10 +351,41 @@ function GroupDetail({ group, onBack }: { group: SavedGroup; onBack: () => void 
                     <span className={css.requestBy}>
                       {item.by}, {new Date(item.created).toLocaleDateString(undefined, { month: "short", day: "numeric" })}
                     </span>
-                    {item.mine || group.adminKey ? (
-                      <Button type="button" variant="ghost" size="sm" aria-label={`Remove the request from ${item.by}`} onClick={() => void run(() => removeRequest(group, item.id))}>
+                    {item.mine ? (
+                      // Your own request comes off at once; Undo shares the same words again.
+                      <Button
+                        type="button"
+                        variant="ghost"
+                        size="sm"
+                        disabled={busy}
+                        aria-label={`Remove the request from ${item.by}`}
+                        onClick={() =>
+                          void run(() => removeRequest(group, item.id)).then((removed) => {
+                            if (removed) toastUndo("Your request was removed.", () => void run(() => addRequest(group, item.text)));
+                          })
+                        }
+                      >
                         <Trash />
                       </Button>
+                    ) : group.adminKey ? (
+                      // Someone else's words cannot be put back under their name, so ask first.
+                      <AlertDialog>
+                        <AlertDialogTrigger asChild>
+                          <Button type="button" variant="ghost" size="sm" disabled={busy} aria-label={`Remove the request from ${item.by}`}>
+                            <Trash />
+                          </Button>
+                        </AlertDialogTrigger>
+                        <AlertDialogContent>
+                          <AlertDialogHeader>
+                            <AlertDialogTitle>Remove this request?</AlertDialogTitle>
+                            <AlertDialogDescription>{item.by} asked for this prayer. It is deleted for everyone in the group and cannot be brought back.</AlertDialogDescription>
+                          </AlertDialogHeader>
+                          <AlertDialogFooter>
+                            <AlertDialogCancel>Keep it</AlertDialogCancel>
+                            <AlertDialogAction onClick={() => void run(() => removeRequest(group, item.id))}>Remove</AlertDialogAction>
+                          </AlertDialogFooter>
+                        </AlertDialogContent>
+                      </AlertDialog>
                     ) : null}
                   </div>
                 </li>
@@ -353,7 +398,16 @@ function GroupDetail({ group, onBack }: { group: SavedGroup; onBack: () => void 
       ) : null}
 
       <div className={css.actions}>
-        <Button type="button" variant="ghost" size="sm" onClick={() => { forgetGroup(group.id); onBack(); }}>
+        <Button
+          type="button"
+          variant="ghost"
+          size="sm"
+          onClick={() => {
+            forgetGroup(group.id);
+            onBack();
+            toastUndo(`You left ${group.name} on this device.`, () => rememberGroup(group));
+          }}
+        >
           Leave this group on this device
         </Button>
         {group.adminKey ? (

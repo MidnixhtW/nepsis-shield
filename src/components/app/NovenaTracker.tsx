@@ -8,6 +8,7 @@ import { Label } from "@/components/ui/label";
 import { getStoredItem, setStoredItem } from "@/lib/deviceStorage";
 import { markerHaptic } from "@/lib/haptics";
 import { classes } from "@/lib/classes";
+import { insertAt, toastUndo } from "@/lib/undoToast";
 import css from "./NovenaTracker.module.css";
 
 // Nine days of prayer for one intention. Kept only on this device. A missed day does not reset anything: the novena
@@ -55,7 +56,18 @@ export function NovenaTracker() {
   }
 
   function remove(id: string) {
+    const index = novenas.findIndex((novena) => novena.id === id);
+    const removed = novenas[index];
     setNovenas((list) => list.filter((novena) => novena.id !== id));
+    if (!removed) return;
+    toastUndo("The novena was removed.", () => {
+      // Written to storage too, in case this page has closed since.
+      const stored = getStoredItem<Novena[]>(KEY) ?? [];
+      if (stored.some((novena) => novena.id === removed.id)) return;
+      const restored = insertAt(stored, index, removed);
+      setStoredItem(KEY, restored);
+      setNovenas(restored);
+    });
   }
 
   return (

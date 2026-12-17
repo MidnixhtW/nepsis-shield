@@ -17,6 +17,7 @@ import { toast } from "sonner";
 import { searchNameDaySaints, type NameDaySaint } from "@/content/nameDaySaints";
 import { WESTERN_SAINTS } from "@/content/westernSaints";
 import { classes } from "@/lib/classes";
+import { toastUndo } from "@/lib/undoToast";
 import css from "./NameDay.module.css";
 import { ExternalLink } from "@/components/icons";
 
@@ -164,9 +165,19 @@ export function PatronSaintSettings() {
             size="sm"
             className={css.clear}
             onClick={() => {
+              const before = patron;
               setPatronSaint(null);
               setName("");
               setPicked(false);
+              if (before) {
+                toastUndo(`${before.name} was cleared as your patron saint.`, () => {
+                  setPatronSaint(before);
+                  setName(before.name);
+                  setMonth(before.month);
+                  setDay(before.day);
+                  setPicked(true);
+                });
+              }
             }}
           >
             Clear

@@ -94,6 +94,7 @@
 
 .open {
   height: var(--tap);
+  min-width: var(--tap);
 }
 
 .markDone {

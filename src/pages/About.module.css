@@ -74,6 +74,7 @@
 .pageLink {
   display: inline-flex;
   min-height: var(--tap);
+  min-width: var(--tap);
   align-items: center;
   text-decoration: underline;
   text-underline-offset: 4px;

@@ -8,6 +8,7 @@ import { nextMemorial, parseDay } from "@/lib/memorials";
 import { LampButton } from "@/components/app/LampButton";
 import { useLitLamps } from "@/lib/vigilLamps";
 import { classes } from "@/lib/classes";
+import { insertAt, toastUndo } from "@/lib/undoToast";
 import css from "./CommemorationList.module.css";
 import { useSettings } from "@/hooks/useSettings";
 import { getTradition, traditionWord } from "@/lib/tradition";
@@ -122,7 +123,7 @@ function NameList({
           ))}
         </ul>
       ) : (
-        <p className={css.empty}>No names yet.</p>
+        <p className={css.empty}>No names yet. Add one above and it is remembered in the daily prayers.</p>
       )}
     </Card>
   );
@@ -165,7 +166,17 @@ export function CommemorationList() {
               [config.key]: [...list[config.key], { id: newId(), name, ...(note ? { note } : {}), ...(reposed ? { reposed } : {}) }],
             })
           }
-          onRemove={(id) => update({ ...list, [config.key]: list[config.key].filter((entry) => entry.id !== id) })}
+          onRemove={(id) => {
+            const index = list[config.key].findIndex((entry) => entry.id === id);
+            const removed = list[config.key][index];
+            update({ ...list, [config.key]: list[config.key].filter((entry) => entry.id !== id) });
+            if (!removed) return;
+            toastUndo(`${removed.name} was removed from the list.`, () => {
+              const current = getCommemorations();
+              if (current[config.key].some((entry) => entry.id === removed.id)) return;
+              update({ ...current, [config.key]: insertAt(current[config.key], index, removed) });
+            });
+          }}
         />
       ))}
 

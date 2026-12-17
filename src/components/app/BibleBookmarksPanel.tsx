@@ -99,7 +99,9 @@ export function BibleBookmarksPanel({
           ))}
         </ul>
       ) : (
-        <p className={css.empty}>Chapters you bookmark from Browse show here.</p>
+        <p className={css.empty}>
+          {query.trim() ? `No bookmarks match “${query.trim()}”. Try a book name, such as John.` : "Chapters you bookmark from Browse show here."}
+        </p>
       )}
     </Card>
   );

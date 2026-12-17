@@ -52,6 +52,11 @@ export function forgetGroup(id: string) {
   saveGroups(getSavedGroups().filter((group) => group.id !== id));
 }
 
+/** Puts a group that was left on this device back, with its member id and any admin key. */
+export function rememberGroup(group: SavedGroup) {
+  saveGroups([group, ...getSavedGroups().filter((saved) => saved.id !== group.id)]);
+}
+
 async function call<T>(method: "GET" | "POST", query: string, body?: unknown, memberId?: string): Promise<T> {
   let response: Response;
   try {

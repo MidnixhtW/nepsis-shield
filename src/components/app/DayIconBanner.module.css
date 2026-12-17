@@ -49,7 +49,9 @@
 
 .credit {
   display: inline-block;
-  padding-block: var(--space-2);
+  /* 44px to tap, the caption's spacing unchanged. */
+  padding-block: calc(var(--space-2) + 5px);
+  margin-block: -5px;
   text-decoration: none;
 }
 

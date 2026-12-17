@@ -71,7 +71,7 @@
 
 .sourceTrigger {
   width: 100%;
-  height: 2.5rem;
+  height: var(--tap);
   border-radius: var(--radius);
 }
 
