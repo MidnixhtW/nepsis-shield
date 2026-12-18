@@ -14,14 +14,27 @@ export const CURRENT_VERSION = __APP_VERSION__.replace(/\.0$/, "");
 // Newest first. Written for the people using the app, not for developers.
 export const RELEASE_NOTES: ReleaseNote[] = [
   {
+    version: "1.6.1",
+    date: "December 18, 2026",
+    title: "Steadier prayer screens, and no visit counts",
+    changes: [
+      "The website no longer counts visits. There is no analytics and no cookies.",
+      "In the Rosary, Next keeps the new prayer in view, and the end is read out to screen readers. Night watch now turns the rosary and the prayer rope fully red.",
+      "Praying in the dark on a phone that cannot vibrate, like iPhone, gives two soft taps at each decade or marker. You can turn the sound off in the same place.",
+      "The Bible reader stops at the last chapter of each book and says plainly when you are offline.",
+      "On tablets and phones held sideways, the tabs sit in a rail on the left so they are always in reach.",
+      "The play control is called Listen everywhere, and Sleep has one red button.",
+    ],
+  },
+  {
     version: "1.6",
     date: "December 18, 2026",
     title: "Dark only, in black, gold and wine",
     changes: [
-      "The app is now dark only. Iconostasis, black, gold and wine, is the new default; Vigil, Midnight and Night watch stay. Light themes and Follow the Church year move to Iconostasis.",
-      "Today opens on a framed card for the hour with the day's icon, and you can swipe to the readings and the fast. Four framed buttons sit under it.",
-      "The pictures on the tiles and saints are real icons from the Church's own tradition, with their credits on About.",
-      "Every prayer now has a Listen button. Prayers with a recording play it; the rest use your device's voice until they are recorded.",
+      "The app is now dark only. The new default is Iconostasis, in black, gold and wine red. Vigil, Midnight and Night watch stay. If you used a light theme or Follow the Church year, the app now shows Iconostasis, and you can pick another in Settings.",
+      "Today opens on a framed card for the hour with the day's icon, and you can swipe to the readings and the fast. Under it are buttons for Favorites, My rule, Recent and Help now.",
+      "Today and many tiles now show historic icons. The other tiles show a painting or a gold mark, and most saints show their initial, until their icons are added.",
+      "Every prayer now has a Listen button. Prayers with a recording play it, and the rest use your device's voice until they are recorded.",
     ],
   },
   {

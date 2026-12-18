@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { classes } from "@/lib/classes";
-import { ILLUSTRATION, LIT_KNOT } from "@/lib/illustrations";
+import { ILLUSTRATION } from "@/lib/illustrations";
+import { NightRedFilter, useNightRedFilter } from "@/components/app/NightRedFilter";
 import { alongCurve } from "@/lib/curvePlace";
 import css from "./PrayerRopeLoop.module.css";
 
@@ -84,6 +85,7 @@ export function PrayerRopeLoop({
   // Offline before the photographs were cached, the rope is drawn plainly instead of showing broken pictures.
   const [artMissing, setArtMissing] = useState(false);
   const onArtError = () => setArtMissing(true);
+  const night = useNightRedFilter();
   // An SVG image that fails to load does not always fire its own error event, so the pictures are checked once here.
   useEffect(() => {
     let live = true;
@@ -110,14 +112,15 @@ export function PrayerRopeLoop({
       )}
       style={{ WebkitTapHighlightColor: "transparent" }}
     >
-      <svg viewBox={`0 0 ${W} ${H}`} className={css.drawing} aria-hidden>
+      <svg viewBox={`0 0 ${W} ${H}`} className={css.drawing} style={night.style} aria-hidden>
+        <NightRedFilter id={night.id} />
         {/* Re-keyed on each count so the tug animation replays. */}
         <g key={count} className={css.tug}>
-          <path d={cord} fill="none" stroke="#0e0e10" strokeWidth={3} className={css.cord} />
+          <path d={cord} fill="none" strokeWidth={3} className={css.cord} />
 
           {placed.map(({ unit, x, y, deg }, i) => {
             if (unit.kind === "bead") {
-              if (artMissing) return <circle key={`b${i}`} cx={x} cy={y} r={beadSize * 0.4} fill="#a8733f" />;
+              if (artMissing) return <circle key={`b${i}`} cx={x} cy={y} r={beadSize * 0.4} className={css.drawnBead} />;
               return (
                 <image
                   key={`b${i}`}
@@ -127,6 +130,7 @@ export function PrayerRopeLoop({
                   width={beadSize}
                   height={beadSize}
                   transform={`translate(${x} ${y}) rotate(${deg + 90})`}
+                  className={css.art}
                   onError={onArtError}
                 />
               );
@@ -137,22 +141,22 @@ export function PrayerRopeLoop({
             return (
               <g key={`k${unit.index}`} transform={`translate(${x} ${y}) rotate(${deg})`}>
                 {artMissing ? (
-                  <circle r={size * 0.36} fill={lit ? "#d8b26a" : "#0e0e10"} />
+                  <circle r={size * 0.36} className={lit ? css.drawnLit : css.drawnKnot} />
                 ) : (
-                  <image href={ILLUSTRATION.woolKnot} x={-size / 2} y={-size / 2} width={size} height={size} className={css.wool} style={lit ? { filter: LIT_KNOT } : undefined} onError={onArtError} />
+                  <image href={ILLUSTRATION.woolKnot} x={-size / 2} y={-size / 2} width={size} height={size} className={lit ? css.lit : css.wool} onError={onArtError} />
                 )}
-                {current ? <circle r={knotSize * 0.66} fill="none" stroke="#d8b26a" strokeWidth={2} /> : null}
+                {current ? <circle r={knotSize * 0.66} fill="none" strokeWidth={2} className={css.here} /> : null}
               </g>
             );
           })}
 
-          <path d={`M${CX - 14} ${CY + RY - 3}Q${CX} ${CY + RY + 4} ${CX + 14} ${CY + RY - 3}`} fill="none" stroke="#0e0e10" strokeWidth={3} className={css.cord} />
+          <path d={`M${CX - 14} ${CY + RY - 3}Q${CX} ${CY + RY + 4} ${CX + 14} ${CY + RY - 3}`} fill="none" strokeWidth={3} className={css.cord} />
           {artMissing ? (
-            <circle cx={CX} cy={CY + RY + 11} r={8} fill="#a8733f" />
+            <circle cx={CX} cy={CY + RY + 11} r={8} className={css.drawnBead} />
           ) : (
             <>
-              <image href={ILLUSTRATION.woodBead} x={CX - 10} y={CY + RY + 1} width={20} height={20} onError={onArtError} />
-              <image href={ILLUSTRATION.ropeCross} x={CX - 50} y={CY + RY + 14} width={100} height={100} onError={onArtError} />
+              <image href={ILLUSTRATION.woodBead} x={CX - 10} y={CY + RY + 1} width={20} height={20} className={css.art} onError={onArtError} />
+              <image href={ILLUSTRATION.ropeCross} x={CX - 50} y={CY + RY + 14} width={100} height={100} className={css.art} onError={onArtError} />
             </>
           )}
         </g>

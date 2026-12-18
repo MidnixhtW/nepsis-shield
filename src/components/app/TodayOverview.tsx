@@ -27,7 +27,7 @@ import { FeastGreetingCard } from "@/components/app/FeastGreetingCard";
 import { GroundResetDialog } from "@/components/app/GroundMeNow";
 import { TodayMoments } from "@/components/app/TodayMoments";
 import { FathersSayingCard } from "@/components/app/FathersSayingCard";
-import { TodayFeatured } from "@/components/app/PrayNowCard";
+import { TodayFeatured, featuredShowsSeason } from "@/components/app/PrayNowCard";
 import { TodayQuickRow } from "@/components/app/TodayQuickRow";
 import { VerseOfDayCard } from "@/components/app/VerseOfDayCard";
 import { PatronCard } from "@/components/app/PatronCard";
@@ -106,14 +106,17 @@ export function TodayOverview({ onNavigate, onOpenRoute }: {
   const fastRule = q.data ? (q.data.fasting.exception ? fastBadge(q.data.fasting).label : q.data.fasting.description) : "";
   return (
     <div className={css.page}>
+      {/* The page's name for screen readers and the outline. The cards below are its h2s. */}
+      <h1 className="sr-only">Today</h1>
       <div className={css.columns}>
         <div className={css.lead}>
-          {/* The prayer for the hour leads, as the first of the featured cards in the gold frame, and is the page's first
-              heading. At night it is the night prayers, with Sleep. The day's feast or season follows, smaller. */}
+          {/* The prayer for the hour leads, as the first of the featured cards in the gold frame. At night it is the night
+              prayers, with Sleep. The day's feast or season follows, smaller, and leaves out a fast the cards already name. */}
           <div className={css.featured}>
             <TodayFeatured today={today} calendar={settings.calendarMode} data={q.data} />
             <DayIconBanner
               compact
+              seasonShown={featuredShowsSeason(today, settings.calendarMode)}
               headingLevel="h2"
               today={today}
               calendar={settings.calendarMode}
@@ -129,13 +132,6 @@ export function TodayOverview({ onNavigate, onOpenRoute }: {
           <VerseOfDayCard data={q.data} />
           <PatronCard hideWhenEmpty />
           <FathersSayingCard today={today} />
-          <section aria-labelledby="when-hard" className={css.hard}>
-            <h2 id="when-hard" className={css.sectionTitle}>When it&rsquo;s hard</h2>
-            <div id="ground" className={css.triggers}>
-              <ShieldTriggers />
-            </div>
-            <GroundResetDialog open={groundOpen} onOpenChange={setGroundOpen} />
-          </section>
           {/* Before setup, the setup card (whose first screen asks how they pray). After it, the church question alone,
               for anyone who skipped it there. */}
           {!isRuleSetUp() ? <SetupRuleCard /> : askTradition ? <TraditionPrompt onAnswered={() => setAnswered(true)} /> : null}
@@ -151,26 +147,36 @@ export function TodayOverview({ onNavigate, onOpenRoute }: {
               : shouldOfferFirstVisit(now)
                 ? <FirstVisitOffer now={now} />
                 : !getStoredItem<boolean>(INQUIRER_DISMISSED_KEY) ? <InquirerOffer /> : <ReminderOffer />}
-          {/* The rule comes right after the first block, so what setup made is near the top. */}
-          <section aria-labelledby="your-rule" className={css.rule}>
-            <h2 id="your-rule" className={css.bandTitle}>Rule of prayer</h2>
-            <div className={css.ruleGrid}>
-              <div className={css.ruleColumn}>
-                {/* The rest of the day's order. The hour offered in the card at the top is not listed again; a Western
-                    office is a different prayer, so it stays. */}
-                <DayTimeline skip={western ? undefined : recommendedTime(now)} />
-                <TodayLamps />
-                {/* Only a rule the person built in setup. Until then the SetupRuleCard above stands in, so Today never names a
-                    plan they haven't chosen. */}
-                {isRuleSetUp() && getStoredRuleOfVigilance() ? <RuleOfVigilanceCard onNavigate={onNavigate} compact /> : null}
-                <LearnReviewCard />
-              </div>
-              <div className={css.ruleColumn}>
-                <BackupReminderCard />
-              </div>
-            </div>
-          </section>
         </div>
+
+        {/* What to do in a hard moment, after the day's first block. On a wide screen it sits in the right column, last. */}
+        <section aria-labelledby="when-hard" className={css.hard}>
+          <h2 id="when-hard" className={css.sectionTitle}>When it&rsquo;s hard</h2>
+          <div id="ground" className={css.triggers}>
+            <ShieldTriggers />
+          </div>
+          <GroundResetDialog open={groundOpen} onOpenChange={setGroundOpen} />
+        </section>
+        {/* The rule comes right after the first block, so what setup made is near the top. On a wide screen it sits
+            under "The Church today" in the right column, so the two columns end near each other. */}
+        <section aria-labelledby="your-rule" className={css.rule}>
+          <h2 id="your-rule" className={css.bandTitle}>Rule of prayer</h2>
+          <div className={css.ruleGrid}>
+            <div className={css.ruleColumn}>
+              {/* The rest of the day's order. The hour offered in the card at the top is not listed again; a Western
+                  office is a different prayer, so it stays. */}
+              <DayTimeline skip={western ? undefined : recommendedTime(now)} />
+              <TodayLamps />
+              {/* Only a rule the person built in setup. Until then the SetupRuleCard above stands in, so Today never names a
+                  plan they haven't chosen. */}
+              {isRuleSetUp() && getStoredRuleOfVigilance() ? <RuleOfVigilanceCard onNavigate={onNavigate} compact /> : null}
+              <LearnReviewCard />
+            </div>
+            <div className={css.ruleColumn}>
+              <BackupReminderCard />
+            </div>
+          </div>
+        </section>
 
         <section aria-labelledby="church-today" className={css.rest}>
           <h2 id="church-today" className={css.bandTitle}>The Church today</h2>

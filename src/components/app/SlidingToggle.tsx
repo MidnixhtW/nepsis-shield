@@ -45,6 +45,7 @@ export function SlidingToggle<T extends string>({
   }
 
   return (
+    // eslint-disable-next-line jsx-a11y/interactive-supports-focus -- Roving tab stop: focus sits on the radios and the group only handles arrow keys (WAI-ARIA radio group).
     <div
       ref={row}
       role="radiogroup"

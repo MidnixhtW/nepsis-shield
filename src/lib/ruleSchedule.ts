@@ -88,6 +88,11 @@ export function hourPlan(schedule: RuleSchedule, hour: PrayerTime): HourPlan & {
   return { anchor, time: ANCHOR_TIMES[anchor], chosen: false };
 }
 
+/** The time a reminder for this hour starts at: the rule's time on Me, so Me, Settings and setup agree. */
+export function ruleReminderTime(hour: PrayerTime) {
+  return hourPlan(getRuleSchedule(), hour).time;
+}
+
 export function setHourPlan(hour: PrayerTime, plan: HourPlan) {
   if (!TIME_PATTERN.test(plan.time)) return;
   const schedule = getRuleSchedule();

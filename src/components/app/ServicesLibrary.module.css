@@ -73,10 +73,6 @@
   margin-top: var(--space-4);
 }
 
-.buttonIcon {
-  margin-inline-end: var(--space-2);
-}
-
 .readerHeader {
   display: flex;
   align-items: flex-start;

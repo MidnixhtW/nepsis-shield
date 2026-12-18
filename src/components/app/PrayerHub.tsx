@@ -169,10 +169,17 @@ export function PrayerHub({ tab }: { tab: PrayerTab | null }) {
     // No lead card: Today already offers the prayers for the hour, so Pray opens with search and then the tiles.
     // Lectio Divina is a Latin method (Guigo II), offered to the Western Rite and to Eastern Catholics. The tab still
     // opens from a direct link.
-    const lectio = settings.westernRite || isEasternCatholic(getTradition(settings));
-    const offered = lectio
-      ? groups
-      : groups.map((group) => ({ ...group, tiles: group.tiles.filter((tile) => tile.to !== "/pray?tab=lectio") }));
+    // For Eastern Catholics it goes last in "With the Church", after the Byzantine services; the Western Rite keeps it in Pray now.
+    const easternCatholic = isEasternCatholic(getTradition(settings));
+    const lectio = settings.westernRite || easternCatholic;
+    const isLectio = (tile: LauncherGroup["tiles"][number]) => tile.to === "/pray?tab=lectio";
+    const lectioTile = groups.flatMap((group) => group.tiles).find(isLectio);
+    const withoutLectio = groups.map((group) => ({ ...group, tiles: group.tiles.filter((tile) => !isLectio(tile)) }));
+    const offered = !lectio
+      ? withoutLectio
+      : easternCatholic && lectioTile
+        ? withoutLectio.map((group) => (group.title === "With the Church" ? { ...group, tiles: [...group.tiles, lectioTile] } : group))
+        : groups;
     const feast = feastTile(new Date(), settings.calendarMode);
     const listed = feast
       ? offered.map((group) => (group.title === "With the Church" ? { ...group, tiles: [feast, ...group.tiles] } : group))

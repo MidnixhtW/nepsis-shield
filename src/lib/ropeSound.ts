@@ -2,7 +2,7 @@ import { getStoredItem, setStoredItem } from "@/lib/deviceStorage";
 import { silentOn } from "@/lib/silent";
 
 // A soft wooden click for each knot, for phones that cannot vibrate from a web page (iPhone). Made on the phone with
-// the Web Audio API, so there is no sound file to download. Off unless chosen on the Jesus Prayer page.
+// the Web Audio API, so there is no sound file to download. Off unless chosen on the Jesus Prayer page, or in the dark on a phone that cannot vibrate.
 export const ROPE_CLICK_KEY = "jesus_prayer_click";
 
 export function ropeClickOn() {
@@ -11,6 +11,38 @@ export function ropeClickOn() {
 
 export function setRopeClick(on: boolean) {
   setStoredItem(ROPE_CLICK_KEY, on);
+}
+
+// Praying in the dark has its own sound switch. A phone that cannot vibrate from a web page (iPhone) would otherwise
+// give no sign at all at the end of a decade, so there the taps are on unless the person turns them off.
+export const DARK_CLICK_KEY = "dark_prayer_click";
+
+/** `vibrates` comes from haptics' canVibrate(). */
+export function darkClickOn(vibrates: boolean) {
+  const saved = getStoredItem<boolean>(DARK_CLICK_KEY);
+  if (typeof saved === "boolean") return saved;
+  return !vibrates;
+}
+
+export function setDarkClick(on: boolean) {
+  setStoredItem(DARK_CLICK_KEY, on);
+}
+
+// Set while a dark prayer screen is open, so its taps follow the dark switch rather than the knot click switch.
+let inTheDark = false;
+let darkSound = false;
+
+export function enterDarkSound(on: boolean) {
+  inTheDark = true;
+  darkSound = on;
+}
+
+export function leaveDarkSound() {
+  inTheDark = false;
+}
+
+function clicking() {
+  return inTheDark ? darkSound || ropeClickOn() : ropeClickOn();
 }
 
 let ctx: AudioContext | null = null;
@@ -44,11 +76,11 @@ function tick(at: number, frequency: number, level: number) {
 }
 
 export function knotClick() {
-  if (ropeClickOn()) tick(0, 2200, 0.9);
+  if (clicking()) tick(0, 2200, 0.9);
 }
 
 export function markerClick() {
-  if (!ropeClickOn()) return;
+  if (!clicking()) return;
   tick(0, 900, 1.1);
   tick(0.12, 900, 1.1);
 }

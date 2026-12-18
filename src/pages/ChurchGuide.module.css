@@ -258,9 +258,22 @@
   text-underline-offset: 2px;
 }
 
+/* In the feast, fast and saint lists each name is a full-height tap target and looks like a link, not a heading:
+   underlined in the gold rule colour, and the line brightens on hover. */
+:is(.entries, .saintEntries) .entryLink {
+  display: inline-flex;
+  min-height: var(--tap);
+  align-items: center;
+  text-decoration: underline;
+  text-decoration-color: hsl(var(--gilt) / 0.7);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+
 @media (hover: hover) {
   .entryLink:hover {
     text-decoration: underline;
+    text-decoration-color: hsl(var(--gilt));
   }
 }
 

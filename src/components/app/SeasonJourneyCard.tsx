@@ -16,7 +16,10 @@ import {
   type ChurchCalendar,
   type JourneyDay,
   type SeasonInstance,
+  seasonFastingNote,
 } from "@/lib/fastingSeasons";
+import { getTradition, isEasternCatholic } from "@/lib/tradition";
+import { useSettings } from "@/hooks/useSettings";
 import { createAllDayEventsIcs, downloadTextFile } from "@/lib/ics";
 import { isNativeReminderUnavailable, scheduleSeasonReminders } from "@/lib/systemPrayerReminders";
 import { classes } from "@/lib/classes";
@@ -223,37 +226,43 @@ export function SeasonJourneyCard({ today, calendar }: { today: Date; calendar: 
   const upcoming = useMemo(() => (active ? null : nextSeason(today, calendar)), [active, today, calendar]);
   const ended = useMemo(() => (active ? null : recentlyEndedFast(today, calendar)), [active, today, calendar]);
 
+  const easternCatholic = isEasternCatholic(getTradition(useSettings().settings));
+
   if (active) {
     const { season, index } = active;
     const day = journeyDay(season, index, calendar);
+    const title = todayHeading(today, calendar).source === "feast" ? day.title : "Verse and practice";
 
     return (
       <section className={css.section} aria-labelledby="season-journey-title">
         {/* The banner above takes the journey's named day ("Sunday of the Forefathers") or the season as Today's heading,
             so the card does not repeat it. When the banner names another feast, the card keeps the day's title. */}
+        {/* On a phone the day's verse and practice start folded, and the heading itself is the button that opens them,
+            so the name is said once. */}
         <h3 id="season-journey-title" className={css.title}>
-          {todayHeading(today, calendar).source === "feast" ? day.title : "Verse and practice"}
+          {bodyOpen ? (
+            title
+          ) : (
+            <button
+              type="button"
+              aria-expanded={false}
+              aria-controls="season-day-body"
+              onClick={() => setBodyOpen(true)}
+              className={classes(css.link, css.toggle, css.titleToggle)}
+            >
+              {title} <ChevronDown className={css.chevron} />
+            </button>
+          )}
         </h3>
         {bodyOpen ? (
           <div id="season-day-body" className={css.body}>
             <DayBody day={day} />
           </div>
-        ) : (
-          // On a phone the day's verse and practice start folded.
-          <button
-            type="button"
-            aria-expanded={false}
-            aria-controls="season-day-body"
-            onClick={() => setBodyOpen(true)}
-            className={classes(css.link, css.toggle, css.openBody)}
-          >
-            Today&rsquo;s verse and practice <ChevronDown className={css.chevron} />
-          </button>
-        )}
+        ) : null}
 
 
         <p className={css.fastingNote}>
-          {season.fastingNote}
+          {seasonFastingNote(season, easternCatholic)}
         </p>
 
         <KeepingTogether season={season} />

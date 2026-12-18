@@ -144,7 +144,9 @@ export function AppShell({
 
       <div className={css.dock}>
         <div className={css.dockInner}>
-          <ReadAloudBar />
+          <div className={css.dockPlayer}>
+            <ReadAloudBar />
+          </div>
           <ShellNavigation section={section} items={items} onSectionChange={onSectionChange} />
         </div>
       </div>

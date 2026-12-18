@@ -12,9 +12,11 @@ export type ReadAloudState = {
   parts: ReadAloudPart[];
   index: number;
   playing: boolean;
+  /** True while a recording is being fetched and has not started to sound yet. */
+  waiting: boolean;
 };
 
-const IDLE: ReadAloudState = { title: null, parts: [], index: 0, playing: false };
+const IDLE: ReadAloudState = { title: null, parts: [], index: 0, playing: false, waiting: false };
 let state: ReadAloudState = IDLE;
 const listeners = new Set<() => void>();
 // Each start gets a new id, so a cancelled part's end event cannot move the new reading along.
@@ -72,12 +74,14 @@ function silence() {
   if (player) {
     player.onended = null;
     player.onerror = null;
+    player.onplaying = null;
     player.pause();
   }
   if (canReadAloud()) window.speechSynthesis.cancel();
 }
 
 function speakText(text: string, id: number, index: number) {
+  if (state.waiting) setState({ ...state, waiting: false });
   if (!canReadAloud()) {
     playFrom(index + 1);
     return;
@@ -102,7 +106,7 @@ function playFrom(index: number, resumeAudio = false) {
   }
   const part = state.parts[index];
   if (!resumeAudio) silence();
-  setState({ ...state, index, playing: true });
+  setState({ ...state, index, playing: true, waiting: !!part.audio });
 
   if (part.audio) {
     const original = part.audio;
@@ -116,6 +120,9 @@ function playFrom(index: number, resumeAudio = false) {
       }
       audio.onended = () => {
         if (id === runId && state.playing) playFrom(index + 1);
+      };
+      audio.onplaying = () => {
+        if (id === runId && state.waiting) setState({ ...state, waiting: false });
       };
       // If the recording cannot be played (offline and not saved, say), the device voice reads it instead.
       audio.onerror = () => {
@@ -137,7 +144,7 @@ export function startNarration(title: string, items: ReadAloudPart[], options: {
   const parts = items.flatMap((item) => (item.audio ? [item] : splitForSpeech([item.text]).map((text) => ({ text }))));
   if (!parts.length || !canPlayItems(parts)) return;
   onFinished = options.onEnd ?? null;
-  state = { title, parts, index: 0, playing: true };
+  state = { title, parts, index: 0, playing: true, waiting: false };
   playFrom(0);
 }
 
@@ -151,7 +158,7 @@ export function pauseReadAloud() {
   runId++;
   if (player) player.pause();
   if (canReadAloud()) window.speechSynthesis.cancel();
-  setState({ ...state, playing: false });
+  setState({ ...state, playing: false, waiting: false });
 }
 
 export function resumeReadAloud() {

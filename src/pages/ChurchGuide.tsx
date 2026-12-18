@@ -17,7 +17,7 @@ import {
   upcomingFast,
   type GuidePage,
 } from "@/lib/churchGuide";
-import { FEAST_AFTER_FAST, dateOnly, fixedDate, journeyDay, type ChurchCalendar, type SeasonId, type SeasonInstance } from "@/lib/fastingSeasons";
+import { FEAST_AFTER_FAST, dateOnly, fixedDate, journeyDay, seasonFastingNote, type ChurchCalendar, type SeasonId, type SeasonInstance } from "@/lib/fastingSeasons";
 import { SHARED_PRAYERS, type SharedPrayer } from "@/content/sharedPrayers";
 import { fastBadge } from "@/components/app/DayIconBanner";
 import { FastRemindersButton, ShareSeasonButton } from "@/components/app/SeasonJourneyCard";
@@ -27,6 +27,7 @@ import { ocaLivesUrl } from "@/content/myPatrons";
 import { ocaSaintSearchUrl } from "@/lib/patronSaints";
 import { LOOK_AROUND_STATE, ONBOARDING_KEY } from "@/lib/appEvents";
 import { useSettings } from "@/hooks/useSettings";
+import { getTradition, isEasternCatholic, traditionWord } from "@/lib/tradition";
 import { getStoredItem } from "@/lib/deviceStorage";
 import { BEEN_HERE_KEY } from "@/lib/recentPlaces";
 import { SITE_ORIGIN } from "@/lib/routeMeta";
@@ -271,7 +272,8 @@ function TodayInTheFast({ season, index, calendar }: { season: SeasonInstance; i
       </div>
       {day.prayer ? (
         <figure>
-          <ListenButton name={day.prayer.source} lines={[day.prayer.text]} />
+          {/* Named for the day, not the citation, so the player does not read out "Isaiah 9:6 (LXX, Brenton)". */}
+          <ListenButton name={`Today's prayer in ${fastWithArticle(season.id, season.name)}`} lines={[day.prayer.text]} />
           <blockquote className={classes("scripture-text", css.dayPrayer)}>{day.prayer.text}</blockquote>
           <figcaption className={css.prayerSource}>{day.prayer.source}</figcaption>
         </figure>
@@ -283,6 +285,7 @@ function TodayInTheFast({ season, index, calendar }: { season: SeasonInstance; i
 
 function FastPage({ id }: { id: SeasonId }) {
   const calendar = useChurchCalendar();
+  const easternCatholic = isEasternCatholic(getTradition(useSettings().settings));
   const inShell = useContext(InShell);
   const now = new Date();
   const seasonNew = upcomingFast(id, now, "gregorian");
@@ -323,8 +326,8 @@ function FastPage({ id }: { id: SeasonId }) {
         <p>{season.summary}</p>
       </Section>
       <Section title="How it is kept">
-        <p>{season.fastingNote}</p>
-        <p className={css.advice}>Ask your priest how to keep it with your health, work and duty in mind.</p>
+        <p>{seasonFastingNote(season, easternCatholic)}</p>
+        <p className={css.advice}>Ask your {easternCatholic ? "pastor" : "priest"} how to keep it with your health, work and duty in mind.</p>
       </Section>
       {prayers.length ? (
         <Section title="The season's prayer">
@@ -437,6 +440,7 @@ function SaintPage({ slug }: { slug: string }) {
 
 function FeastsIndex() {
   const calendar = useChurchCalendar();
+  const tradition = getTradition(useSettings().settings);
   const now = new Date();
   const feasts = GREAT_FEASTS.map((feast) => ({ feast, next: nextFeastDate(feast, now, calendar) })).sort((a, b) => a.next.getTime() - b.next.getTime());
   // Soonest first, so a fast already under way comes at the top.
@@ -445,7 +449,8 @@ function FeastsIndex() {
     .sort((a, b) => a.start.getTime() - b.start.getTime());
   return (
     <article>
-      <PageHead title="Feasts and fasts of the Orthodox Church" parent={LEARN_PARENT} className={css.head} />
+      {/* The prerendered page keeps "Orthodox" (the default); an Eastern Catholic reader sees "Byzantine" once settings load. */}
+      <PageHead title={`Feasts and fasts of the ${traditionWord(tradition)} Church`} parent={LEARN_PARENT} className={css.head} />
       <p className={classes("scripture-text", css.lead)}>
         Pascha, the Twelve Great Feasts and the fasts of the year, soonest first. Dates are on {CALENDAR_NAMES[calendar]}, the calendar chosen
         in Settings; each page gives the other calendars too.

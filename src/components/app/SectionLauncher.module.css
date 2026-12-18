@@ -35,6 +35,8 @@
 }
 
 .tile {
+  /* The name band's height, shared with the plate above it: a one line name, two hint lines and the minutes. */
+  --band: 6.5rem;
   display: flex;
   width: 100%;
   min-height: var(--tap);
@@ -69,7 +71,7 @@
    place's gold mark, above the band. The frame is the art file itself, laid as a border image. */
 .plate {
   position: absolute;
-  inset: var(--space-2) var(--space-2) calc(6rem + var(--space-2));
+  inset: var(--space-2) var(--space-2) calc(var(--band) + var(--space-2));
   display: flex;
   align-items: center;
   justify-content: center;
@@ -101,7 +103,7 @@
 .band {
   position: relative;
   display: flex;
-  min-height: 6rem;
+  min-height: var(--band);
   flex-direction: column;
   gap: 2px;
   border-top: var(--hairline);

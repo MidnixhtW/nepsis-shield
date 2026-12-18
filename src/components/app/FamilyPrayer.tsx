@@ -1,12 +1,10 @@
 import { useState } from "react";
 import { Link } from "react-router";
-import { Stop, Volume } from "@/components/icons";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { CHILD_PRAYERS, EVENING_PRAYER, PARENT_NOTES, SAINT_STORIES, ST_TIKHON } from "@/content/familyPrayer";
 import { classes } from "@/lib/classes";
-import { canPlayItems, startNarration, stopReadAloud, useReadAloud } from "@/lib/readAloud";
 import { clipUrl, useReader } from "@/lib/narration";
 import { spokenText } from "@/lib/narrationText";
 import css from "./FamilyPrayer.module.css";
@@ -128,7 +126,6 @@ function PrayersToLearn() {
 }
 
 function SaintStories() {
-  const reading = useReadAloud();
   const [reader] = useReader();
   // The story as read aloud: its title, the story, and the lesson. A recording is used when there is one.
   const listen = (story: (typeof SAINT_STORIES)[number]) => {
@@ -150,19 +147,7 @@ function SaintStories() {
             </AccordionTrigger>
             <AccordionContent>
               <div className={css.story}>
-                {canPlayItems([listen(story)]) ? (
-                  <Button
-                    type="button"
-                    variant="outline"
-                    size="sm"
-                    className={css.listen}
-                    aria-pressed={reading.title === story.title}
-                    onClick={() => (reading.title === story.title ? stopReadAloud() : startNarration(story.title, [listen(story)]))}
-                  >
-                    {reading.title === story.title ? <Stop /> : <Volume />}
-                    {reading.title === story.title ? "Stop" : "Read it to me"}
-                  </Button>
-                ) : null}
+                <ListenButton name={story.title} parts={[listen(story)]} />
                 {story.story.map((paragraph) => (
                   <p key={paragraph.slice(0, 24)} className={`scripture-text ${css.storyText}`}>{paragraph}</p>
                 ))}

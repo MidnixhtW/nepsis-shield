@@ -42,5 +42,5 @@ test("a place with no icon shows its gold mark in the framed plate, and Find a p
 test("About credits the pictures", async ({ page }) => {
   await page.goto("/about");
   await page.getByText("Where the pictures come from").click();
-  await expect(page.getByText(/Paintings and ornaments made for Nepsis Shield/)).toBeVisible();
+  await expect(page.getByText(/Made for Nepsis Shield with ElevenLabs/)).toBeVisible();
 });

@@ -17,8 +17,8 @@ test("the Reader setting plays recorded prayers in the chosen voice", async ({ p
   await readers.getByRole("radio", { name: /Timba/ }).click();
   await expect(readers.getByRole("radio", { name: /Timba/ })).toHaveAttribute("aria-checked", "true");
 
-  // "Hear" plays that reader's recording of the opening prayers.
-  await page.getByRole("button", { name: "Hear Timba" }).click();
+  // "Listen" plays that reader's recording of the opening prayers.
+  await page.getByRole("button", { name: "Listen to a sample of Timba" }).click();
   await expect.poll(() => page.evaluate(() => (window as unknown as { __played: string[] }).__played.join(" "))).toMatch(/\/audio\/timba\/[0-9a-f]{16}\.mp3/);
   await expect(page.getByRole("region", { name: "Reading aloud" })).toContainText("Sample: Timba");
 

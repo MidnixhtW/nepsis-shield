@@ -146,10 +146,35 @@
 }
 
 .emptyLine {
-  margin-top: var(--space-2);
+  display: block;
+  margin-top: var(--space-1);
   font-size: var(--text-sm);
   line-height: var(--leading-snug);
   color: hsl(var(--ink));
+}
+
+/* Where to go to fill the shelf, in gold with the shelf heading's chevron, so the empty card reads as a way on. */
+.emptyAction {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  font-size: var(--text-sm);
+  line-height: var(--leading-snug);
+  font-weight: 600;
+  color: hsl(var(--gilt));
+}
+
+.emptyChevron {
+  width: 1rem;
+  height: 1rem;
+  flex-shrink: 0;
+}
+
+@media (hover: hover) {
+  .cardLink:hover .emptyAction {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
 }
 
 /* The star sits on the picture's top corner, on a leaf so it reads over any icon. */

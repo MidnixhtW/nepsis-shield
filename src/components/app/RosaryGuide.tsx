@@ -13,7 +13,11 @@ import { clipUrl, useReader } from "@/lib/narration";
 import { spokenText } from "@/lib/narrationText";
 import { canPlayItems, startNarration, stopReadAloud, useReadAloud, type ReadAloudPart } from "@/lib/readAloud";
 import { dayKey, mysteryDays, mysterySetForDay, useRosaryPattern, type RosaryPattern } from "@/lib/rosarySchedule";
-import { knotHaptic, markerHaptic } from "@/lib/haptics";
+import { canVibrate, knotHaptic, markerHaptic } from "@/lib/haptics";
+import { darkClickOn, setDarkClick } from "@/lib/ropeSound";
+import { Switch } from "@/components/ui/switch";
+import { useSettings } from "@/hooks/useSettings";
+import { getTradition, isEasternCatholic } from "@/lib/tradition";
 import { classes } from "@/lib/classes";
 import css from "./RosaryGuide.module.css";
 
@@ -24,10 +28,15 @@ function isPaschaltide(date: Date) {
   return today >= pascha && today <= addDays(pascha, 49);
 }
 
-function WesternRiteNote() {
+// Who prays the Rosary differs by church, so the note under the title follows the tradition chosen in Settings.
+function RiteNote() {
+  const { settings } = useSettings();
+  const easternCatholic = isEasternCatholic(getTradition(settings));
   return (
     <p className={css.riteNote}>
-      Prayed in Western Rite Orthodox parishes, with the fifteen traditional mysteries. Follow your parish.
+      {easternCatholic
+        ? "A Latin devotion that many Eastern Catholics also pray. Follow your parish."
+        : "Prayed in Western Rite Orthodox parishes, with the fifteen traditional mysteries. Follow your parish."}
     </p>
   );
 }
@@ -53,6 +62,15 @@ function RosaryCounter() {
   const narration = useMemo(() => listen(reader, rosaryNarration(setId)), [reader, setId]);
   const units = useMemo(() => rosaryUnits(steps), [steps]);
   const [dark, setDark] = useState(false);
+  const vibrates = canVibrate();
+  const [darkSound, setDarkSound] = useState(() => darkClickOn(vibrates));
+  // Read by screen readers: the step after Previous, and the end of the Rosary. It stays mounted so the end is heard.
+  const [announcement, setAnnouncement] = useState("");
+  const stepHeadingRef = useRef<HTMLHeadingElement>(null);
+  const nextRef = useRef<HTMLButtonElement>(null);
+  const finishedRef = useRef<HTMLDivElement>(null);
+  // Set by the Next button when it moves to a new prayer, so the new prayer's heading is brought into view and focused.
+  const followStep = useRef(false);
 
   const finished = stepIndex >= steps.length;
   const step = steps[Math.min(stepIndex, steps.length - 1)];
@@ -91,9 +109,10 @@ function RosaryCounter() {
     setSetId(next);
     setStepIndex(0);
     setBead(0);
+    setAnnouncement("");
   }
 
-  function advance() {
+  function advance(fromNext = false) {
     if (finished) return;
     const arriving = done + 1;
     if (arriving >= units.length || isRosaryMarker(units[arriving])) markerHaptic();
@@ -102,10 +121,33 @@ function RosaryCounter() {
       setBead(bead + 1);
       return;
     }
+    followStep.current = fromNext;
     setStepIndex(stepIndex + 1);
     setBead(0);
-    if (stepIndex + 1 >= steps.length) setDark(false);
+    if (stepIndex + 1 >= steps.length) {
+      setDark(false);
+      setAnnouncement(`Amen. You have prayed the ${mysterySets[setId].label}.`);
+    }
   }
+
+  // After Next opens a new prayer, its heading goes to the top of the screen (the Next bar stays at the foot) and takes
+  // focus, so the prayer is read from its first line. At the end, focus goes to the closing words.
+  useEffect(() => {
+    if (finished) {
+      finishedRef.current?.focus({ preventScroll: true });
+      finishedRef.current?.scrollIntoView({ block: "nearest" });
+      return;
+    }
+    if (!followStep.current) return;
+    followStep.current = false;
+    const heading = stepHeadingRef.current;
+    if (!heading) return;
+    heading.focus({ preventScroll: true });
+    const top = heading.getBoundingClientRect().top;
+    const nextTop = nextRef.current?.getBoundingClientRect().top ?? 0;
+    // scroll-padding on the page keeps the heading clear of the top bar.
+    if (top < 80 || nextTop > window.innerHeight) heading.scrollIntoView({ block: "start" });
+  }, [stepIndex, finished]);
 
   // The dark screen keeps one handler for its whole life, so it always reaches the latest bead.
   const advanceRef = useRef(advance);
@@ -131,6 +173,7 @@ function RosaryCounter() {
     const previous = steps[stepIndex - 1];
     setStepIndex(stepIndex - 1);
     setBead(previous.repeat - 1);
+    setAnnouncement(previous.title);
   }
 
   function readAll() {
@@ -152,8 +195,8 @@ function RosaryCounter() {
               <Stop /> Stop
             </Button>
           ) : (
-            <Button type="button" variant="outline" size="sm" onClick={readAll}>
-              <Volume /> Read it to me
+            <Button type="button" variant="outline" size="sm" onClick={readAll} aria-label={`Listen to ${title}`}>
+              <Volume /> Listen
             </Button>
           )
         ) : null}
@@ -200,10 +243,10 @@ function RosaryCounter() {
 
       <Separator className={css.separator} />
 
-      <RosaryBeads units={units} current={finished ? totalBeads : done} label={beadLabel} onTap={advance} />
+      <RosaryBeads units={units} current={finished ? totalBeads : done} label={beadLabel} onTap={() => advance()} />
 
       {finished ? (
-        <div className={css.finished}>
+        <div ref={finishedRef} tabIndex={-1} className={css.finished}>
           <p className={css.amen}>Amen.</p>
           <p className={css.finishedNote}>You have prayed the {mysterySets[setId].label}.</p>
           <Button type="button" variant="outline" className={css.again} onClick={() => restart()}>
@@ -212,34 +255,53 @@ function RosaryCounter() {
         </div>
       ) : (
         <div className={css.praying}>
-          <div aria-live="polite">
-            <h3 className={css.stepTitle}>{step.title}</h3>
+          <div>
+            <h3 ref={stepHeadingRef} tabIndex={-1} className={css.stepTitle}>{step.title}</h3>
             {step.note ? <p className={css.stepNote}>{step.note}</p> : null}
           </div>
 
-          <p className={css.prayerText}>{step.text}</p>
+          <p className={classes("scripture-text", css.prayerText)}>{step.text}</p>
 
           <div className={css.controls}>
             <Button type="button" variant="outline" onClick={back} disabled={stepIndex === 0 && bead === 0} aria-label="Previous bead">
               <ChevronLeft />
             </Button>
-            <Button type="button" className={`tap ${css.nextBead}`} onClick={advance}>
+            <Button ref={nextRef} type="button" className={`tap ${css.nextBead}`} onClick={() => advance(true)}>
               {step.repeat > 1 ? `Next bead (${bead + 1} of ${step.repeat})` : "Next"}
             </Button>
           </div>
 
           <div className={css.darkPanel}>
-            <p className={css.darkTitle}>Pray in the dark</p>
+            <h3 className={css.darkTitle}>Pray in the dark</h3>
             <p className={css.darkLine}>
-              The screen goes fully black. Tap anywhere for each bead, and feel a firm pulse after the tenth Hail Mary
-              of every decade. Hold for a second to leave; you pick up where you left off.
+              {vibrates
+                ? "The screen goes fully black. Tap anywhere for each bead, and feel a firm pulse after the tenth Hail Mary of every decade."
+                : "The screen goes fully black. Tap anywhere for each bead. With sound on, you hear two soft taps after the tenth Hail Mary of every decade."}{" "}
+              Hold for a second to leave. You pick up where you left off.
             </p>
+            <label className={css.darkSound}>
+              <span>
+                <span className={css.darkSoundLabel}>Sound in the dark</span>
+                <span className={css.darkSoundHelp}>A soft tap for each bead and two at each decade. Keep the volume low.</span>
+              </span>
+              <Switch
+                aria-label="Sound in the dark"
+                checked={darkSound}
+                onCheckedChange={(on) => {
+                  setDarkSound(on);
+                  setDarkClick(on);
+                }}
+              />
+            </label>
             <Button type="button" variant="outline" className={css.darkButton} onClick={() => setDark(true)}>
               Begin in the dark
             </Button>
           </div>
         </div>
       )}
+      <p className="sr-only" aria-live="polite">
+        {announcement}
+      </p>
       {dark && !finished ? (
         <DarkPrayerRope
           count={done}
@@ -250,7 +312,7 @@ function RosaryCounter() {
           name="Rosary"
           unit="beads"
           shownLabel={beadLabel || step.title}
-          footer="A firm pulse after each decade"
+          footer={vibrates ? "A firm pulse after each decade" : darkSound ? "Two soft taps after each decade" : "Sound is off"}
         />
       ) : null}
     </Card>
@@ -282,14 +344,15 @@ function AngelusCard() {
             variant="outline"
             size="sm"
             onClick={() => (reading.title === name ? stopReadAloud() : startNarration(name, parts))}
+            aria-label={reading.title === name ? undefined : `Listen to ${name}`}
           >
             {reading.title === name ? <Stop /> : <Volume />}
-            {reading.title === name ? "Stop" : "Read it to me"}
+            {reading.title === name ? "Stop" : "Listen"}
           </Button>
         ) : null}
       </div>
       <Separator className={css.separator} />
-      <div className={css.antiphon}>
+      <div className={classes("scripture-text", css.antiphon)}>
         {prayer.lines.map((line, index) => (
           <p key={index} className={classes(line.startsWith("R.") && css.response, line.startsWith("Let us pray") && css.collect)}>
             {line}
@@ -304,7 +367,7 @@ function AngelusCard() {
 export function RosaryGuide() {
   return (
     <div className={css.page}>
-      <WesternRiteNote />
+      <RiteNote />
       <RosaryCounter />
       <AngelusCard />
     </div>

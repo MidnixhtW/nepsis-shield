@@ -1,13 +1,17 @@
 import { expect, test } from "./fixtures";
 
-test("Today names the fast and its day in one line under the icon", async ({ page }) => {
+test("Today names the fast and its week once, on the fast card", async ({ page }) => {
   // Friday 20 November 2026: the sixth day of the Nativity Fast (New Calendar).
   await page.clock.setFixedTime(new Date(2026, 10, 20, 18, 0));
   await page.goto("/today");
+  const fast = page.getByRole("region", { name: "Featured" }).getByRole("region", { name: "Nativity Fast" });
+  await expect(fast).toContainText("First week");
+  // The day's block under the cards names the day instead, without the fast or its week.
   const day = page.getByRole("region", { name: "Today's feast or season" });
-  await expect(day.getByRole("heading", { level: 2 })).toHaveText("Nativity Fast");
-  await expect(day).toContainText("Fri, Nov 20 · first week");
-  // The fast is named once there, not again on the prayer below it.
+  await expect(day.getByRole("heading", { level: 2 })).toHaveText("Friday, November 20");
+  await expect(day).not.toContainText("Nativity Fast");
+  await expect(day).not.toContainText(/first week/i);
+  // Nor is it named on the prayer card.
   await expect(page.locator("section[aria-labelledby=pray-now-title]")).not.toContainText("Nativity Fast");
 });
 
@@ -28,11 +32,11 @@ test("full-screen prayer reads aloud from a round button in the footer", async (
   });
   await page.goto("/pray?tab=daily&begin=morning");
   const dialog = page.getByRole("dialog");
-  const ring = dialog.getByRole("button", { name: "Read aloud" });
+  const ring = dialog.getByRole("button", { name: "Listen", exact: true });
   await ring.click();
-  await expect(dialog.getByRole("button", { name: "Stop reading" })).toHaveAttribute("aria-pressed", "true");
-  await dialog.getByRole("button", { name: "Stop reading" }).click();
-  await expect(dialog.getByRole("button", { name: "Read aloud" })).toBeVisible();
+  await expect(ring).toHaveAttribute("aria-pressed", "true");
+  await ring.click();
+  await expect(ring).toHaveAttribute("aria-pressed", "false");
 });
 
 test("the Jesus Prayer counts on a ring you tap", async ({ page }) => {
@@ -52,7 +56,7 @@ test("Today shows the day's prayer as a line that fills in", async ({ page }) =>
   await page.clock.setFixedTime(new Date(2026, 9, 13, 7, 0));
   await page.goto("/today");
   const line = page.getByRole("navigation", { name: /Today's prayer/ });
-  await expect(line).toHaveAccessibleName("Today's prayer: 0 of 4 said");
+  await expect(line).toHaveAccessibleName("Today's prayer: 0 of 3 said");
   // The card above offers the hour itself, so the line lists the rest of the day.
   await expect(page.getByRole("region", { name: "Morning prayers" }).getByRole("link", { name: "Begin" })).toBeVisible();
   await expect(line.getByRole("link", { name: "The day's readings: not yet" })).toBeVisible();

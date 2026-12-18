@@ -1,0 +1,25 @@
+/* Each featured card's icon credit, under its own frame, so the caption always names the picture on screen. */
+.credit {
+  margin-top: var(--space-1);
+  font-size: var(--text-xs);
+  line-height: var(--leading-snug);
+  letter-spacing: 0.02em;
+  color: hsl(var(--ink-soft));
+}
+
+.creditLink {
+  display: inline-block;
+  /* 44px to tap, the caption's spacing unchanged. */
+  padding-block: calc(var(--space-2) + 5px);
+  margin-block: -5px;
+  color: inherit;
+  text-decoration: none;
+}
+
+@media (hover: hover) {
+  .creditLink:hover {
+    color: hsl(var(--ink));
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+}

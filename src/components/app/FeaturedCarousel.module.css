@@ -127,11 +127,11 @@
   color: hsl(var(--ink));
 }
 
-/* "Change length" in the line: a full-height tap area that does not make the band taller. */
+/* "Change length" in the line: a full-height tap area that does not make the band taller. The area is a layer over
+   the link, so the focus ring wraps the words alone and does not cross the line above. */
 .lineLink {
+  position: relative;
   display: inline-block;
-  padding-block: 0.75rem;
-  margin-block: -0.75rem;
   font-weight: 600;
   color: hsl(var(--ink));
   text-decoration: underline;
@@ -139,16 +139,23 @@
   text-underline-offset: 3px;
 }
 
+.lineLink::before {
+  content: "";
+  position: absolute;
+  inset: calc((var(--tap) - 100%) / -2) 0;
+}
+
 /* The round ivory button at the band's right end: Begin on the prayer, open on the others. */
 .play {
   position: relative;
   display: inline-flex;
   flex: none;
-  width: 3.5rem;
-  height: 3.5rem;
+  width: 4rem;
+  height: 4rem;
   align-items: center;
   justify-content: center;
-  border: 2px solid hsl(var(--page) / 0.6);
+  /* A gold ring, as in the mockup, so the disc reads as the card's main control. */
+  border: 2px solid hsl(var(--gilt));
   border-radius: 9999px;
   background: hsl(var(--ink));
   color: hsl(var(--page));
@@ -174,13 +181,13 @@
 
 @media (hover: hover) {
   .playDone:hover {
-    background: hsl(var(--page));
+    background: hsl(var(--gilt) / 0.18);
   }
 }
 
 .glyph {
-  width: 1.75rem;
-  height: 1.75rem;
+  width: 2rem;
+  height: 2rem;
 }
 
 /* The play triangle looks centred when nudged toward its point. */
@@ -271,6 +278,6 @@
 
 /* Night watch keeps everything dim red, and a border image cannot be filtered, so the gold braid becomes a thin line. */
 :global(html.night-watch) .frame {
-  border-image: none;
+  /* The border shorthand also resets border-image to none. */
   border: 2px solid hsl(var(--gilt) / 0.6);
 }

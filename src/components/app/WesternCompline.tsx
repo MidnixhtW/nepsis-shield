@@ -1,5 +1,4 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { Stop, Volume } from "@/components/icons";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Progress } from "@/components/ui/progress";
@@ -11,7 +10,7 @@ import css from "./WesternCompline.module.css";
 import { westernOfficeNarration } from "@/content/westernOffice";
 import { clipUrl, useReader } from "@/lib/narration";
 import { spokenText } from "@/lib/narrationText";
-import { canPlayItems, startNarration, stopReadAloud, useReadAloud } from "@/lib/readAloud";
+import { ListenButton } from "@/components/app/ListenButton";
 
 // The Western offices for Western Rite users, one part per screen: morning prayer, evening prayer and Compline. The
 // Byzantine prayers stay in Daily prayers; these are their Western counterparts.
@@ -56,7 +55,6 @@ export function WesternEveningPrayer() {
 function WesternOffice({ steps, intro, endTitle, endLine, label }: OfficeProps) {
   // Read aloud part by part in the chosen voice, from the recordings when they exist and the phone's voice otherwise.
   const [reader] = useReader();
-  const reading = useReadAloud();
   const narration = useMemo(
     () => westernOfficeNarration(steps).map((lines) => ({ text: spokenText(lines), audio: clipUrl(reader, lines) })),
     [reader, steps],
@@ -82,17 +80,7 @@ function WesternOffice({ steps, intro, endTitle, endLine, label }: OfficeProps) 
     <div className={css.page}>
       <div className={css.header}>
         <p className={css.intro}>{intro}</p>
-        {canPlayItems(narration) ? (
-          reading.title === label ? (
-            <Button type="button" variant="outline" size="sm" onClick={stopReadAloud}>
-              <Stop /> Stop
-            </Button>
-          ) : (
-            <Button type="button" variant="outline" size="sm" onClick={() => startNarration(label, narration)}>
-              <Volume /> Read it to me
-            </Button>
-          )
-        ) : null}
+        <ListenButton name={label} parts={narration} placement="none" />
       </div>
 
 

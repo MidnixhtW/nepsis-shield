@@ -1,18 +1,12 @@
+/* A full tap target with any pointer: 44px is the floor the app keeps for every control. */
 .star {
   display: grid;
-  height: 2.25rem;
-  width: 2.25rem;
+  height: var(--tap);
+  width: var(--tap);
   flex-shrink: 0;
   place-items: center;
   border-radius: var(--radius);
   color: hsl(var(--ink-soft));
-}
-
-@media (pointer: coarse) {
-  .star {
-    height: var(--tap);
-    width: var(--tap);
-  }
 }
 
 @media (hover: hover) {

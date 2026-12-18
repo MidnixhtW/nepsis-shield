@@ -41,10 +41,12 @@
   }
 }
 
+/* A load failure is a notice, not an alarm: plain ink, like Today's offline line. Red stays for rubrics and the
+   one main action. */
 .error {
   font-size: var(--text-sm);
   line-height: var(--leading-body);
-  color: hsl(var(--danger));
+  color: hsl(var(--ink));
 }
 
 .label {
@@ -287,7 +289,7 @@
    shows through it. */
 .barWrap {
   position: sticky;
-  top: var(--bible-bar-top, 0px);
+  top: var(--bible-bar-top, 0);
   z-index: 20;
   margin-inline: calc(var(--space-2) * -1);
   padding: var(--space-2);
@@ -443,6 +445,11 @@
   gap: var(--space-2);
   padding-top: var(--space-4);
   border-top: var(--hairline);
+}
+
+/* Stays at the right end when there is no previous chapter to its left. */
+.nextChapter {
+  margin-left: auto;
 }
 
 .refForm {

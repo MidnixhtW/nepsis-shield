@@ -238,11 +238,3 @@
   font-size: var(--text-xl);
   line-height: var(--leading-tight);
 }
-
-.compactCredit {
-  margin-top: var(--space-1);
-  font-size: var(--text-xs);
-  line-height: var(--leading-snug);
-  letter-spacing: 0.02em;
-  color: hsl(var(--ink-soft));
-}

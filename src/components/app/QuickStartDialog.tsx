@@ -36,7 +36,7 @@ import { useTheme } from "next-themes";
 import { DEFAULT_THEME, THEME_CHOSEN_KEY } from "@/components/app/ThemeProvider";
 import { ThemeSwatch, themeChoices } from "@/components/app/ThemeSwatch";
 import { ONBOARDING_KEY } from "@/lib/appEvents";
-import { RULE_SETTLES_LINE } from "@/lib/ruleSchedule";
+import { RULE_SETTLES_LINE, ruleReminderTime } from "@/lib/ruleSchedule";
 import css from "./QuickStartDialog.module.css";
 
 // The key lives in appEvents so pages can read it without loading this dialog; it is re-exported for older imports.
@@ -200,6 +200,7 @@ function ThemeChoices({ label }: { label: string }) {
   }
 
   return (
+    // eslint-disable-next-line jsx-a11y/interactive-supports-focus -- Roving tab stop: focus sits on the radios and the group only handles arrow keys (WAI-ARIA radio group).
     <div role="radiogroup" aria-label={label} className={css.looks} onKeyDown={radioGroupKeyDown}>
       {options.map((option, index) => {
         const selected = option.value === current;
@@ -324,7 +325,7 @@ export function QuickStartDialog({ children }: { children: ReactNode }) {
   const canRemind = Capacitor.isNativePlatform() && Capacitor.isPluginAvailable("LocalNotifications");
   const [remind, setRemind] = useState(false);
   const reminderKey = selectedRhythm === "evening" ? "night" : "morning";
-  const [remindAt, setRemindAt] = useState<Record<"morning" | "night", string>>({ morning: "07:00", night: "21:30" });
+  const [remindAt, setRemindAt] = useState<Record<"morning" | "night", string>>(() => ({ morning: ruleReminderTime("morning"), night: ruleReminderTime("night") }));
   const scrollArea = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -375,7 +376,7 @@ export function QuickStartDialog({ children }: { children: ReactNode }) {
 
   function chooseRole(role: ResponderMode) {
     setSelectedRole(role);
-    // Every role keeps the same look; the role only tints its accent color (see seasonal.css).
+    // Every role keeps the same look and colours; the role shapes settings such as 24-hour times, not the theme.
     setStoredResponderMode(role);
   }
 
@@ -520,6 +521,7 @@ export function QuickStartDialog({ children }: { children: ReactNode }) {
                     : "Fasts, feasts, and readings follow it. Nativity on December 25 is New Calendar; on January 7, Old Calendar. Not sure? Keep New Calendar."}
                 </p>
               </div>
+              {/* eslint-disable-next-line jsx-a11y/interactive-supports-focus -- Roving tab stop: focus sits on the radios and the group only handles arrow keys (WAI-ARIA radio group). */}
               <div role="radiogroup" aria-label="Calendar" className={css.choices} onKeyDown={radioGroupKeyDown}>
                 {calendarChoices.map((option, index) => {
                   const selected = settings.calendarMode === option.id;
@@ -550,6 +552,7 @@ export function QuickStartDialog({ children }: { children: ReactNode }) {
                   Most people choose Everyday life. If you serve in the military, police, fire, EMS, dispatch, corrections, or as a chaplain, choose it and the app adds support for your work.
                 </p>
               </div>
+              {/* eslint-disable-next-line jsx-a11y/interactive-supports-focus -- Roving tab stop: focus sits on the radios and the group only handles arrow keys (WAI-ARIA radio group). */}
               <div role="radiogroup" aria-label="What is your work?" className={css.choices} onKeyDown={radioGroupKeyDown}>
                 {responderModeOrder.map((role, index) => {
                   const selected = selectedRole === role;
@@ -632,6 +635,7 @@ export function QuickStartDialog({ children }: { children: ReactNode }) {
                   Choose a rhythm you can keep. A small rule kept in peace is a good beginning.
                 </p>
               </div>
+              {/* eslint-disable-next-line jsx-a11y/interactive-supports-focus -- Roving tab stop: focus sits on the radios and the group only handles arrow keys (WAI-ARIA radio group). */}
               <div role="radiogroup" aria-label="When you can pray" className={css.choices} onKeyDown={radioGroupKeyDown}>
                 {rhythmOptions.map((option, index) => (
                   <SelectionCard

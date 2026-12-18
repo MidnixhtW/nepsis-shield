@@ -372,9 +372,9 @@ export default function Privacy() {
 
           <div className={css.details}>
             <section>
-              <h3 className={css.detailTitle}>Visit counts on the website</h3>
+              <h3 className={css.detailTitle}>No visit counts</h3>
               <p className={css.detailText}>
-                nepsisshield.com counts page visits with Vercel Web Analytics so we know which parts of the app are used. It uses no cookies, does not identify you, and never sees anything you write or save in the app: prayers, names, notes, and progress stay on this device. Browsers that send Do Not Track or Global Privacy Control are not counted. The Android app does not count visits.
+                The website and the Android app count nothing about your visits. There is no analytics script, no cookies and no tracking.
               </p>
             </section>
 

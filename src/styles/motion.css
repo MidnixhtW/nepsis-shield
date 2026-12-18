@@ -1,13 +1,9 @@
 /* Ambient motion is limited to the vigil lamp, the breathing ring and the prayer rope's tug. */
 @layer base {
-  /* The bright flame reads on dark pages but is about 1.6:1 on Day's paper, so light pages get a deeper amber (3.8:1). */
+  /* Every theme is dark, so the flame is the bright amber. */
   .lamp-lit {
-    color: hsl(32 90% 38%);
-    animation: lamp-flicker 3.2s ease-in-out infinite;
-  }
-
-  html:is(.dark, .seasonal, .midnight, .lenten, .vigil, .night-watch) .lamp-lit {
     color: hsl(40 92% 62%);
+    animation: lamp-flicker 3.2s ease-in-out infinite;
   }
 
   /* Night watch keeps every colour red, the flame included, so the eyes stay adjusted to the dark. */
@@ -16,7 +12,8 @@
   }
 
   /* Night watch prints every picture in dim red, so the gold leaf of an icon does not undo dark adaptation.
-     saturate(16) pushes green and blue below zero, leaving roughly (0.47 L, 0, 0). */
+     saturate(16) pushes green and blue below zero, leaving roughly (0.47 L, 0, 0). The SVG drawings of the rosary and
+     the prayer rope cannot take this filter in Safari, so they carry their own (NightRedFilter.tsx). */
   html.night-watch img {
     filter: grayscale(1) brightness(0.078) sepia(1) hue-rotate(-48deg) saturate(16);
   }

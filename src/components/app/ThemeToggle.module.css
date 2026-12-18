@@ -12,10 +12,13 @@
 
 /* Fills its row. In a row with a label (Settings) it takes the space the label leaves, so "Theme" never wraps. */
 .triggerRow {
-  height: var(--tap);
+  height: auto;
+  min-height: var(--tap);
+  padding-block: var(--space-1);
   width: 100%;
   flex: 1 1 0%;
-  min-width: 0;
+  /* Never narrower than the theme name: at large text the row wraps and the button takes a line of its own. */
+  min-width: fit-content;
   justify-content: space-between;
   padding-inline: var(--space-3);
   font-weight: 600;
@@ -36,10 +39,11 @@
   height: 18px;
 }
 
+/* The theme name is never cut short; past 200% text it may break rather than lose its end. */
 .current {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  min-width: 0;
+  white-space: normal;
+  overflow-wrap: anywhere;
 }
 
 .chevron {

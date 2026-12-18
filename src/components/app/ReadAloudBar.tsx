@@ -6,7 +6,7 @@ import { Close, Pause, Play, SkipBack, SkipForward } from "@/components/icons";
 
 // The small player above the tabs while something is being read aloud, so listening goes on as you move around.
 export function ReadAloudBar({ className }: { className?: string }) {
-  const { title, parts, index, playing } = useReadAloud();
+  const { title, parts, index, playing, waiting } = useReadAloud();
   if (!title) return null;
 
   return (
@@ -18,7 +18,9 @@ export function ReadAloudBar({ className }: { className?: string }) {
       <div className={css.body}>
         <p className={css.title}>{title}</p>
         <p className={css.status} aria-live="polite">
-          {playing ? "Reading" : "Paused"}, {index + 1} of {parts.length}
+          {waiting ? "Loading" : playing ? "Reading" : "Paused"}
+          {/* A single prayer has no parts to count. */}
+          {parts.length > 1 ? `, ${index + 1} of ${parts.length}` : null}
         </p>
       </div>
       {/* Sized for gloves: 56px for each control, 64px for pause and play, 8px apart. */}

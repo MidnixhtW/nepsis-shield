@@ -18,3 +18,26 @@
   font-size: 15px;
   font-weight: 500;
 }
+
+/* The cord and the ring around the current bead take the theme's gilt (silver on Midnight, red on Night watch); the
+   cord a little softer, as tan cord beside gold. */
+.cord {
+  stroke: hsl(var(--gilt) / 0.78);
+}
+
+.here {
+  stroke: hsl(var(--gilt));
+}
+
+.lit {
+  filter: brightness(1.35);
+}
+
+/* Night watch: the painted beads, cross, icon and angels in dim red (NightRedFilter), prayed beads brighter. */
+:global(html.night-watch) .art {
+  filter: var(--night-art);
+}
+
+:global(html.night-watch) .lit {
+  filter: var(--night-lit);
+}

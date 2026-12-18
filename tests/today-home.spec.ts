@@ -10,7 +10,8 @@ test("Today opens on the prayer for the hour as one card with the day's icon and
   await page.clock.setFixedTime(new Date(2026, 9, 13, 7, 0));
   await page.goto("/today");
   const card = page.getByRole("region", { name: "Morning prayers" });
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Morning prayers");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Today");
+  await expect(card.getByRole("heading", { level: 2 })).toHaveText("Morning prayers");
   await expect(card.getByRole("img")).toBeVisible();
   const begin = card.getByRole("link", { name: "Begin" });
   await expect(begin).toHaveAttribute("href", "/pray?tab=daily&begin=morning");
@@ -23,10 +24,11 @@ test("Today opens on the prayer for the hour as one card with the day's icon and
   expect(icon && box && box.y + box.height / 2 > icon.y + icon.height * 0.6).toBeTruthy();
   await expect(begin).toHaveAccessibleName("Begin Morning prayers");
 
-  // The feast or season follows the card, as a smaller heading, with the icon's credit.
+  // The card carries its own icon's credit. The feast or season follows the cards, as a smaller heading, without one.
+  await expect(card.getByRole("link", { name: /^Icon:/ })).toBeVisible();
   const day = page.getByRole("region", { name: "Today's feast or season" });
   await expect(day.getByRole("heading", { level: 2 })).toBeVisible();
-  await expect(day.getByRole("link", { name: /^Icon:/ })).toBeVisible();
+  await expect(day.getByRole("link", { name: /^Icon:/ })).toHaveCount(0);
   await expect(day.getByRole("img")).toHaveCount(0);
 });
 

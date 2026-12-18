@@ -183,10 +183,6 @@
   gap: var(--space-3);
 }
 
-.listen {
-  width: fit-content;
-}
-
 .storyText {
   font-size: var(--text-base);
   line-height: var(--leading-body);

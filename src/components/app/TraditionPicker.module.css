@@ -47,7 +47,8 @@
   height: 1.75rem;
   flex-shrink: 0;
   place-items: center;
-  border: var(--hairline);
+  /* ink-soft, not the separator rule: a control boundary needs 3:1 against the page. */
+  border: 2px solid hsl(var(--ink-soft));
   border-radius: 9999px;
   background-color: hsl(var(--page));
   color: transparent;

@@ -7,7 +7,6 @@ import { SERVICES, isServiceId, type ServiceInfo } from "@/content/services";
 import type { ServiceBlock } from "@/content/services/types";
 import { getStoredItem, setStoredItem } from "@/lib/deviceStorage";
 import { classes } from "@/lib/classes";
-import { canPlayItems, startNarration, stopReadAloud, useReadAloud } from "@/lib/readAloud";
 import { serviceNarration } from "@/content/services/narration";
 import { clipUrl, useReader } from "@/lib/narration";
 import { spokenText } from "@/lib/narrationText";
@@ -16,7 +15,7 @@ import { AddToMyPrayers } from "@/components/app/AddToMyPrayers";
 import { serviceTitle } from "@/lib/myPrayers";
 import { placementKey, serviceFit } from "@/lib/prayerPlacement";
 import css from "./ServicesLibrary.module.css";
-import { Stop, Volume } from "@/components/icons";
+import { ListenButton } from "@/components/app/ListenButton";
 
 const FONT_KEY = "services:font-size";
 
@@ -71,14 +70,11 @@ function ServiceReader({ service, onBack }: { service: ServiceInfo; onBack: () =
   const [blocks, setBlocks] = useState<ServiceBlock[] | null>(null);
   const [failed, setFailed] = useState(false);
   const [fontSize, setFontSize] = useState(readFontSize);
-  const reading = useReadAloud();
-  const speaking = reading.title === service.title;
   const [reader] = useReader();
   const narration = useMemo(
     () => serviceNarration(blocks ?? []).map((lines) => ({ text: spokenText(lines), audio: clipUrl(reader, lines) })),
     [blocks, reader],
   );
-  const canSpeak = canPlayItems(narration);
 
   useEffect(() => {
     let cancelled = false;
@@ -111,15 +107,6 @@ function ServiceReader({ service, onBack }: { service: ServiceInfo; onBack: () =
 
   // Read the service aloud part by part: the chosen reader's recording where there is one, the phone's voice otherwise.
   // Instructions are skipped. The player bar keeps going between screens.
-  function toggleSpeech() {
-    if (!canSpeak || !blocks) return;
-    if (speaking) {
-      stopReadAloud();
-      return;
-    }
-    startNarration(service.title, narration);
-  }
-
   return (
     <article className={css.stack} aria-labelledby="service-title">
       <div>
@@ -155,12 +142,7 @@ function ServiceReader({ service, onBack }: { service: ServiceInfo; onBack: () =
             <ReaderFontSizeSlider value={fontSize} onChange={changeFont} label="Service text size" />
           </div>
         </div>
-        {canSpeak && blocks ? (
-          <Button type="button" variant="outline" size="sm" className={css.readAloud} aria-pressed={speaking} onClick={() => toggleSpeech()}>
-            {speaking ? <Stop className={css.buttonIcon} /> : <Volume className={css.buttonIcon} />}
-            {speaking ? "Stop reading" : "Read aloud"}
-          </Button>
-        ) : null}
+        {blocks ? <ListenButton name={service.title} parts={narration} className={css.readAloud} /> : null}
       </Card>
 
       <Card className={css.textCard}>

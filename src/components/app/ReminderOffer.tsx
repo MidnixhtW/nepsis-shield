@@ -1,8 +1,9 @@
 import { useEffect, useState } from "react";
-import { Button } from "@/components/ui/button";
-import { Card } from "@/components/ui/card";
+import { Close } from "@/components/icons";
+import { GoldIcon } from "@/components/app/GoldIcon";
 import { getStoredItem, setStoredItem } from "@/lib/deviceStorage";
 import { turnOnPrayerReminder } from "@/lib/prayerReminderPrefs";
+import { ruleReminderTime } from "@/lib/ruleSchedule";
 import { getScheduledPrayerReminders, nativeRemindersAvailable } from "@/lib/systemPrayerReminders";
 import { webPushActive, webPushSupported } from "@/lib/webPush";
 import { Link } from "react-router";
@@ -16,7 +17,7 @@ const DISMISSED_KEY = "reminder-offer:dismissed";
 // told to add the app to the Home Screen first. "No thanks" puts it away for good; Settings has every reminder.
 export function ReminderOffer() {
   const [show, setShow] = useState<"native" | "web" | null>(null);
-  const [time, setTime] = useState("07:00");
+  const [time, setTime] = useState(() => ruleReminderTime("morning"));
   const [busy, setBusy] = useState(false);
 
   useEffect(() => {
@@ -63,48 +64,45 @@ export function ReminderOffer() {
     );
   }
 
-  if (show === "web") {
-    return (
-      <Card className={css.card} role="region" aria-label="Prayer reminders">
-        <div>
-          <p className={css.title}>Reminders to pray</p>
-          <p className={css.text}>Pick a time for morning, evening or night prayers and get one notification a day.</p>
-        </div>
-        <div className={css.actions}>
-          <Button type="button" variant="ghost" size="sm" onClick={putAway}>
-            No thanks
-          </Button>
-          <Button asChild size="sm">
-            <Link to="/settings#prayer-reminders" onClick={putAway}>
+  // The mockup's notice banner: a wine panel with the gold double line, a gold mark, two lines and a close button. It
+  // is the one notice on Today, and its action is a plain link, so Today's one red action stays Begin.
+  return (
+    <section className={css.banner} aria-labelledby="reminder-offer-title">
+      <span aria-hidden className={css.medallion}>
+        <GoldIcon name="bell" className={css.medallionIcon} />
+      </span>
+      <div className={css.bannerWords}>
+        <p id="reminder-offer-title" className={css.bannerTitle}>
+          {show === "web" ? "Reminders to pray" : "A reminder for morning prayers?"}
+        </p>
+        {show === "web" ? (
+          <p className={css.bannerText}>
+            Pick a time for morning, evening or night prayers and get one notification a day.{" "}
+            <Link to="/settings#prayer-reminders" onClick={putAway} className={css.bannerLink}>
               Set reminders
             </Link>
-          </Button>
-        </div>
-      </Card>
-    );
-  }
-
-  return (
-    <Card className={css.card} role="region" aria-label="Morning prayer reminder">
-      <div>
-        <p className={css.title}>A reminder for morning prayers?</p>
-        <p className={css.text}>One notification a day, at the time you choose. Change it any time in Settings.</p>
+          </p>
+        ) : (
+          <>
+            <p className={css.bannerText}>One notification a day, at the time you choose. Change it any time in Settings.</p>
+            <div className={css.bannerActions}>
+              <input
+                type="time"
+                value={time}
+                aria-label="Reminder time"
+                onChange={(event) => setTime(event.target.value || time)}
+                className={css.bannerTime}
+              />
+              <button type="button" disabled={busy} onClick={() => void turnOn()} className={css.bannerButton}>
+                Turn on
+              </button>
+            </div>
+          </>
+        )}
       </div>
-      <div className={css.actions}>
-        <input
-          type="time"
-          value={time}
-          aria-label="Reminder time"
-          onChange={(event) => setTime(event.target.value || time)}
-          className={css.time}
-        />
-        <Button type="button" variant="ghost" size="sm" onClick={putAway}>
-          No thanks
-        </Button>
-        <Button type="button" size="sm" disabled={busy} onClick={() => void turnOn()}>
-          Turn on
-        </Button>
-      </div>
-    </Card>
+      <button type="button" onClick={putAway} aria-label="No thanks, hide reminders" className={css.close}>
+        <Close className={css.closeIcon} />
+      </button>
+    </section>
   );
 }

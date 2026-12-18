@@ -16,7 +16,7 @@ test("the end of the daily prayers lets the person put the phone down", async ({
   await expect(reader.getByText("You can put the phone down.")).toBeVisible();
   // Nothing more is suggested: no readings, no next prayers. Only a quiet way back to Today.
   await expect(reader.getByRole("link", { name: "Today's readings" })).toHaveCount(0);
-  await expect(reader.getByText(/come later today/)).toHaveCount(0);
+  await expect(reader.getByText(/later today/)).toHaveCount(0);
   await reader.getByRole("link", { name: "Back to Today" }).click();
   await expect(page).toHaveURL(/\/today$/);
 });

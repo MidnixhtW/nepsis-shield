@@ -19,7 +19,7 @@ export const themeChoices: ThemeChoice[] = [
   { value: "iconostasis", label: "Iconostasis", description: "Gold and wine red on black, like an icon screen by lamplight", colours: { page: "#0E0D0B", ink: "#EDE3CF", accent: "#D9B86A" } },
   { value: "vigil", label: "Vigil", description: "Candle gold on brown-black", colours: { page: "#140F0B", ink: "#E8DFCE", accent: "#E5B443" } },
   { value: "midnight", label: "Midnight", description: "Silver on the deep blue of night", colours: { page: "#0C1322", ink: "#DEE4ED", accent: "#BDC7D1" } },
-  { value: "night-watch", label: "Night watch (red only)", description: "Keeps your eyes adjusted to the dark", note: "Lower your brightness too.", colours: { page: "#000000", ink: "#F16555", accent: "#F16555" } },
+  { value: "night-watch", label: "Night watch", description: "Red only on pure black, to keep your eyes used to the dark", note: "Lower your brightness too.", colours: { page: "#000000", ink: "#F16555", accent: "#F16555" } },
 ];
 
 /** A small page in the theme's colours: a line of ink and a dot of its accent. */

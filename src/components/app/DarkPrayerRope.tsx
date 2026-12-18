@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { knotHaptic, markerHaptic } from "@/lib/haptics";
+import { canVibrate, knotHaptic, markerHaptic } from "@/lib/haptics";
+import { darkClickOn, enterDarkSound, leaveDarkSound } from "@/lib/ropeSound";
 import { classes } from "@/lib/classes";
 import { useWakeLock } from "@/lib/wakeLock";
 import css from "./DarkPrayerRope.module.css";
@@ -57,6 +58,12 @@ export function DarkPrayerRope({
   }, []);
 
   useWakeLock(true);
+
+  // Taps and pulses in the dark follow the dark sound switch (on by default where the phone cannot vibrate).
+  useEffect(() => {
+    enterDarkSound(darkClickOn(canVibrate()));
+    return leaveDarkSound;
+  }, []);
 
   useEffect(() => {
     const previousOverflow = document.body.style.overflow;

@@ -35,8 +35,9 @@ export function MeShelf({
   /** The full view this shelf comes from. */
   to: string;
   cards: ShelfCard[];
-  /** Shown as one placeholder card when there are no cards. */
-  empty?: { mark: GoldMark; line: string };
+  /** Shown as one placeholder card when there are no cards. It links onward (`to`, named by `action`), so an empty
+      shelf is never a dead end. */
+  empty?: { mark: GoldMark; line: string; to: string; action: string };
 }) {
   return (
     <section aria-labelledby={id} className={css.shelf}>
@@ -70,10 +71,16 @@ export function MeShelf({
       ) : empty ? (
         <div className={css.row}>
           <div className={css.card}>
-            <span className={css.picture}>
-              <TilePicture mark={empty.mark} artClass={css.art} plateClass={css.plate} markClass={css.mark} />
-            </span>
-            <p className={css.emptyLine}>{empty.line}</p>
+            <Link to={empty.to} className={css.cardLink}>
+              <span className={css.picture}>
+                <TilePicture mark={empty.mark} artClass={css.art} plateClass={css.plate} markClass={css.mark} />
+              </span>
+              <span className={css.emptyLine}>{empty.line}</span>
+              <span className={css.emptyAction}>
+                {empty.action}
+                <ChevronRight aria-hidden className={css.emptyChevron} />
+              </span>
+            </Link>
           </div>
         </div>
       ) : null}

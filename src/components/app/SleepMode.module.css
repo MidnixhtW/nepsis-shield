@@ -110,9 +110,12 @@
   border-radius: var(--radius);
 }
 
+/* Selected the way the Rosary's choices are: a gilt edge on the quiet fill. Red is kept for Start alone. */
 .length[data-state="on"] {
-  background: hsl(var(--action));
-  color: hsl(var(--on-action));
+  border-color: hsl(var(--gilt));
+  background: hsl(var(--quiet));
+  color: hsl(var(--ink));
+  font-weight: 600;
 }
 
 .clock {

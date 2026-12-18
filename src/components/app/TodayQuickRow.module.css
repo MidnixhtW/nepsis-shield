@@ -19,9 +19,11 @@
   min-width: 0;
 }
 
-/* A wine black panel inside the painted gold double line with its corner flourishes (frame-square.webp, drawn as
-   the button's background so it scales with the square). */
+/* A wine black panel inside the painted gold double line with its corner flourishes (frame-square.webp). The art is
+   drawn as a nine-slice border image, so the corners keep a fixed small size and the middle stays clear for the icon
+   and the word at every width. The slice is the flourish's own extent in the art (160 of 509 pixels). */
 .button {
+  --corner: clamp(0.875rem, 4.4vw, 1.5rem);
   display: flex;
   width: 100%;
   aspect-ratio: 1;
@@ -31,11 +33,12 @@
   align-items: center;
   justify-content: center;
   gap: var(--space-1);
-  padding: 14% var(--space-1) 12%;
+  border-style: solid;
+  border-color: transparent;
+  border-width: var(--corner);
+  border-image: url("/art/ornaments/frame-square.webp") 160 / var(--corner) stretch;
   border-radius: var(--radius);
-  background:
-    url("/art/ornaments/frame-square.webp") center / 100% 100% no-repeat,
-    hsl(var(--quiet));
+  background-color: hsl(var(--quiet));
   color: hsl(var(--on-quiet));
   font-size: var(--text-sm);
   line-height: var(--leading-tight);
@@ -43,18 +46,20 @@
   text-align: center;
   text-decoration: none;
   touch-action: manipulation;
-  transition: background-color var(--fast) var(--ease), transform var(--fast) var(--ease);
+  transition: background-color var(--fast) var(--ease), color var(--fast) var(--ease), transform var(--fast) var(--ease);
 }
 
+/* Hover and press warm the panel with the frame's gold and turn the word gold, a change that can be seen. */
 .button:active {
-  transform: scale(0.98);
+  transform: scale(0.96);
+  background-color: hsl(var(--gilt) / 0.22);
+  color: hsl(var(--gilt));
 }
 
 @media (hover: hover) {
   .button:hover {
-    background:
-      url("/art/ornaments/frame-square.webp") center / 100% 100% no-repeat,
-      hsl(var(--quiet) / 0.75);
+    background-color: hsl(var(--gilt) / 0.16);
+    color: hsl(var(--gilt));
   }
 }
 
@@ -69,21 +74,32 @@
 }
 
 .icon {
-  width: min(2.75rem, 46%);
+  width: min(2.75rem, 52%);
   height: auto;
   aspect-ratio: 1;
   flex-shrink: 1;
   min-height: 0;
 }
 
+/* The word may reach into the side borders, where only the thin double line runs, but never breaks inside a word. */
 .label {
-  max-width: 100%;
-  overflow-wrap: anywhere;
+  max-width: calc(100% + var(--corner) * 1.4);
+  margin-inline: calc(var(--corner) * -0.7);
+  overflow-wrap: normal;
+  word-break: keep-all;
+  hyphens: none;
 }
 
-/* Night watch keeps everything dim red, and a background image cannot be filtered, so the gold frame becomes a line. */
-:global(html.night-watch) .button,
-:global(html.night-watch) .button:hover {
-  background: hsl(var(--quiet));
+/* Phones: the label one step smaller, so the longest one fits between the side lines. */
+@media (max-width: 29.99rem) {
+  .button {
+    font-size: var(--text-xs);
+  }
+}
+
+/* Night watch keeps everything dim red, and a border image cannot be filtered, so the gold frame becomes a line. */
+:global(html.night-watch) .button {
+  /* The border shorthand also resets border-image to none; the width keeps the same clear middle. */
   border: 1px solid hsl(var(--gilt) / 0.6);
+  padding: calc(var(--corner) - 1px);
 }

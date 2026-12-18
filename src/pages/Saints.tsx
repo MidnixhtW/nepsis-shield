@@ -14,6 +14,7 @@ import { toast } from "sonner";
 import { PageContainer } from "@/components/app/PageContainer";
 import { PageHead } from "@/components/app/PageHead";
 import { WesternSaintsCard } from "@/components/app/WesternSaintsCard";
+import { CrisisActions } from "@/components/app/CrisisResources";
 import { Link } from "react-router";
 import { classes } from "@/lib/classes";
 import { getTradition, isEasternCatholic } from "@/lib/tradition";
@@ -42,17 +43,23 @@ function CopyPrayerButton({ prayer }: { prayer: string }) {
   );
 }
 
+// The lists come from several sources, some writing "St." and some "Saint". The list says "Saint" throughout.
+function saintName(name: string) {
+  return name.replace(/^Sts\.\s+/, "Saints ").replace(/^St\.\s+/, "Saint ");
+}
+
 const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 
 // One saint in the list: the round mark, the name in the heading face, the date, one line, and where it opens. A saint
-// with a page here opens it; the rest open the life on the OCA's website.
+// with a page here opens it; the rest open the life on the OCA's website, and say so under the name.
 function SaintRow({ saint, today }: { saint: BrowsedSaint; today: Date }) {
+  const leaves = !saint.slug;
   const isToday = saint.today || (saint.date ? isSameDay(saint.date, today) : false);
   const inner = (
     <>
       <SaintPlate name={saint.name} slug={saint.slug} />
       <span className={css.saintText}>
-        <span className={css.saintName}>{saint.name}</span>
+        <span className={css.saintName}>{saintName(saint.name)}</span>
         {saint.date || isToday ? (
           <span className={css.saintDate}>
             <Calendar className={css.dateGlyph} />
@@ -63,6 +70,11 @@ function SaintRow({ saint, today }: { saint: BrowsedSaint; today: Date }) {
           </span>
         ) : null}
         {saint.line ? <span className={css.saintLine}>{saint.line}</span> : null}
+        {leaves ? (
+          <span className={css.saintLine}>
+            The life on oca.org<span className="sr-only">, opens in a new tab</span>
+          </span>
+        ) : null}
       </span>
     </>
   );
@@ -77,7 +89,6 @@ function SaintRow({ saint, today }: { saint: BrowsedSaint; today: Date }) {
         <a href={ocaSaintSearchUrl(saint.search)} target="_blank" rel="noopener noreferrer" className={css.saintRow}>
           {inner}
           <ExternalLink className={css.rowGlyph} />
-          <span className="sr-only"> (the life on oca.org, opens in a new tab)</span>
         </a>
       )}
     </li>
@@ -297,8 +308,9 @@ export default function Saints() {
           ) : null}
 
           <p className={css.care}>
-            If you may harm yourself or someone else, call emergency services now or tell someone you trust. In the U.S., call or text <a href="tel:988" className={css.careLink}>988</a>. Prayer and treatment are not enemies.
+            If you may harm yourself or someone else, call emergency services now or tell someone you trust. In the U.S., call or text 988. Prayer and treatment are not enemies.
           </p>
+          <CrisisActions />
         </Card>
 
         <WesternSaintsCard />

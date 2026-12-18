@@ -13,6 +13,7 @@ import {
 } from "@/lib/systemPrayerReminders";
 import { toast } from "sonner";
 import { REMINDER_PREFS_KEY } from "@/lib/prayerReminderPrefs";
+import { ruleReminderTime } from "@/lib/ruleSchedule";
 import { useSettings } from "@/hooks/useSettings";
 import { syncWebPush, webPushActive, webPushSupported, type PushReminders, type PushResult } from "@/lib/webPush";
 import css from "./PrayerReminders.module.css";
@@ -21,14 +22,26 @@ type PrayerTime = "morning" | "evening" | "night" | "scroll" | "angelus";
 type ReminderPrefs = Record<PrayerTime, { enabled: boolean; time: string }>;
 
 
-// Off until the person turns one on, so a switch that looks on always means a reminder is set.
-const DEFAULT_REMINDERS: ReminderPrefs = {
-  morning: { enabled: false, time: "07:00" },
-  evening: { enabled: false, time: "18:00" },
-  night: { enabled: false, time: "21:30" },
-  scroll: { enabled: false, time: "22:30" },
-  angelus: { enabled: false, time: "12:00" },
-};
+// Off until the person turns one on, so a switch that looks on always means a reminder is set. The three hours of
+// prayer start at the rule's times (ruleSchedule.ts), the same ones Me shows.
+function defaultReminders(): ReminderPrefs {
+  return {
+    morning: { enabled: false, time: ruleReminderTime("morning") },
+    evening: { enabled: false, time: ruleReminderTime("evening") },
+    night: { enabled: false, time: ruleReminderTime("night") },
+    scroll: { enabled: false, time: "22:30" },
+    angelus: { enabled: false, time: "12:00" },
+  };
+}
+
+// Times this page used to start at before it followed the rule. A reminder still off at one of these was never set,
+// so it moves to the rule's time.
+const OLD_DEFAULTS: Partial<Record<PrayerTime, string>> = { morning: "07:00", evening: "18:00", night: "21:30" };
+
+function withDefault(key: PrayerTime, fallback: ReminderPrefs[PrayerTime], saved?: Partial<ReminderPrefs[PrayerTime]>) {
+  const merged = { ...fallback, ...saved };
+  return !merged.enabled && OLD_DEFAULTS[key] === merged.time ? { ...merged, time: fallback.time } : merged;
+}
 
 const prayerLabels: Record<PrayerTime, string> = {
   morning: "Morning prayer",
@@ -78,7 +91,7 @@ function displayTime(time: string) {
 
 export function PrayerReminders() {
   const native = nativeRemindersAvailable();
-  const [reminders, setReminders] = useState<ReminderPrefs>(DEFAULT_REMINDERS);
+  const [reminders, setReminders] = useState<ReminderPrefs>(defaultReminders);
   const [hydrated, setHydrated] = useState(false);
   const [busy, setBusy] = useState<PrayerTime | null>(null);
   const [downloaded, setDownloaded] = useState<Partial<Record<PrayerTime, string>>>({});
@@ -94,12 +107,13 @@ export function PrayerReminders() {
   useEffect(() => {
     const savedReminders = getStoredItem<Partial<ReminderPrefs>>(REMINDER_PREFS_KEY);
     if (savedReminders) {
+      const fallback = defaultReminders();
       setReminders({
-        morning: { ...DEFAULT_REMINDERS.morning, ...savedReminders.morning },
-        evening: { ...DEFAULT_REMINDERS.evening, ...savedReminders.evening },
-        night: { ...DEFAULT_REMINDERS.night, ...savedReminders.night },
-        scroll: { ...DEFAULT_REMINDERS.scroll, ...savedReminders.scroll },
-        angelus: { ...DEFAULT_REMINDERS.angelus, ...savedReminders.angelus },
+        morning: withDefault("morning", fallback.morning, savedReminders.morning),
+        evening: withDefault("evening", fallback.evening, savedReminders.evening),
+        night: withDefault("night", fallback.night, savedReminders.night),
+        scroll: withDefault("scroll", fallback.scroll, savedReminders.scroll),
+        angelus: withDefault("angelus", fallback.angelus, savedReminders.angelus),
       });
     }
     setHydrated(true);

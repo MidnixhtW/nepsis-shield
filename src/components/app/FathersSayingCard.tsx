@@ -9,7 +9,7 @@ import css from "./FathersSayingCard.module.css";
 export function FathersSayingCard({ today }: { today: Date }) {
   const saying = sayingForDay(today);
   return (
-    <section className={css.section} role="region" aria-label="A word from the Fathers">
+    <section className={css.section} aria-label="A word from the Fathers">
       <img src="/art/ornaments/divider-fleur.webp" alt="" width={586} height={148} decoding="async" loading="lazy" className={css.divider} />
       <figure className={css.figure}>
         <figcaption className={css.who}>{saying.who}</figcaption>

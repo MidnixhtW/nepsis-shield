@@ -2,7 +2,7 @@ import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { VerseFathers } from "@/components/app/VerseFathers";
 import { Bookmark, ChevronDown, ChevronLeft, ChevronRight, ExternalLink, More, Search } from "@/components/icons";
-import { BIBLE_BOOKS, getBookByName } from "@/lib/bible/books";
+import { BIBLE_BOOKS, getBookByName, lastChapter } from "@/lib/bible/books";
 import {
   apiNameForBook,
   effectiveBase,
@@ -99,6 +99,10 @@ export function OrthodoxBible() {
   const [, setRefSource] = useState<FallbackSource>("bible-api");
 
   const book = useMemo(() => getBookByName(bookName), [bookName]);
+  // The last chapter the steppers reach; a book missing from the list keeps them open.
+  const finalChapter = book?.chapters ?? Number.POSITIVE_INFINITY;
+  // Read at render: a failed load re-renders, and that is when the error line needs it.
+  const offline = typeof navigator !== "undefined" && !navigator.onLine;
   const apiBookName = apiNameForBook(book);
   const translation = translationForBook(book, base);
 
@@ -187,12 +191,13 @@ export function OrthodoxBible() {
       }
       if (e.key.toLowerCase() === "k") {
         e.preventDefault();
-        setChapter((c) => c + 1);
+        // No further than the book's last chapter.
+        setChapter((c) => Math.min(lastChapter(bookName) ?? c + 1, c + 1));
       }
     }
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, [tab]);
+  }, [tab, bookName]);
 
   const browseRef = `${apiBookName} ${chapter}`;
   const browseUrl = useMemo(
@@ -246,6 +251,9 @@ export function OrthodoxBible() {
       }
     },
     enabled: Boolean(apiBookName),
+    // Always try once, even with no signal: a chapter read before comes from the device's own cache, and one that
+    // was not fails at once with the offline line instead of waiting in a paused skeleton.
+    networkMode: "offlineFirst",
   });
 
   const refBook = useMemo(() => {
@@ -319,6 +327,7 @@ export function OrthodoxBible() {
       }
     },
     enabled: Boolean(refSubmitted.trim()),
+    networkMode: "offlineFirst",
   });
 
   const browseVerses = browseQuery.data?.verses ?? [];
@@ -460,7 +469,8 @@ export function OrthodoxBible() {
 
   function openChapter(nextBook: string, nextChapter: number) {
     setBookName(nextBook);
-    setChapter(Math.max(1, nextChapter));
+    // Between the first chapter and the book's last; a typed number past the end opens the last chapter.
+    setChapter(Math.min(lastChapter(nextBook) ?? Infinity, Math.max(1, nextChapter)));
     setTab("browse");
   }
 
@@ -548,6 +558,7 @@ export function OrthodoxBible() {
         </div>
 
         {pickerOpen ? (
+          // eslint-disable-next-line jsx-a11y/no-static-element-interactions -- Escape from any control in the panel closes it and returns focus.
           <div id="bible-picker" className={css.panel} onKeyDown={(e) => closeOnEscape(e, () => setPickerOpen(false), pillRef)}>
             <div className={css.bookChapter}>
               <div className={css.field}>
@@ -606,6 +617,7 @@ export function OrthodoxBible() {
                     variant="outline"
                     className={css.chapterStep}
                     aria-label="Next Bible chapter"
+                    disabled={chapter >= finalChapter}
                     onClick={() => openChapter(bookName, chapter + 1)}
                   >
                     <ChevronRight aria-hidden="true" className={css.smallIcon} />
@@ -622,6 +634,7 @@ export function OrthodoxBible() {
         ) : null}
 
         {moreOpen ? (
+          // eslint-disable-next-line jsx-a11y/no-static-element-interactions -- Escape from any control in the panel closes it and returns focus.
           <div id="bible-more" className={css.panel} onKeyDown={(e) => closeOnEscape(e, () => setMoreOpen(false), moreRef)}>
             <div className={css.field}>
               <p className={css.label}>Base text</p>
@@ -710,22 +723,30 @@ export function OrthodoxBible() {
 
           {browseQuery.isError ? (
             <div className={css.failure}>
+              {/* Name the likely cause. The canon note shows only for the Orthodox books a public text may lack, and
+                  only with a signal, since offline the cause is plain. */}
               <p role="alert" className={css.error}>
-                Couldn't load {bookName} {chapter}. Chapters you have already opened still read offline.
+                {offline
+                  ? `You're offline, and ${bookName} ${chapter} isn't saved on this device yet. Chapters you have already opened still read offline.`
+                  : `Couldn't load ${bookName} ${chapter}. Check your signal and try again. Chapters you have already opened still read offline.`}
               </p>
               <Button variant="outline" disabled={browseQuery.isFetching} onClick={() => void browseQuery.refetch()}>{browseQuery.isFetching ? "Reloading…" : "Reload chapter"}</Button>
-              <p className={css.muted}>
-                Some books of the Orthodox canon are missing from the public texts this reader uses. The OCA explains the canon:
-              </p>
-              <Button asChild variant="outline" className={css.outline}>
-                <a
-                  href="https://www.oca.org/questions/scripture/canon-of-scripture"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                ><span className="sr-only"> (opens in a new tab) </span>
-                  OCA canon explanation <ExternalLink className={css.trailingIcon} />
-                </a>
-              </Button>
+              {book?.deuterocanon && !offline ? (
+                <>
+                  <p className={css.muted}>
+                    Some books of the Orthodox canon are missing from the public texts this reader uses. The OCA explains the canon:
+                  </p>
+                  <Button asChild variant="outline" className={css.outline}>
+                    <a
+                      href="https://www.oca.org/questions/scripture/canon-of-scripture"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    ><span className="sr-only"> (opens in a new tab) </span>
+                      OCA canon explanation <ExternalLink className={css.trailingIcon} />
+                    </a>
+                  </Button>
+                </>
+              ) : null}
             </div>
           ) : browseQuery.isLoading ? (
             <div role="status">
@@ -733,7 +754,7 @@ export function OrthodoxBible() {
               <TextSkeleton lines={8} />
             </div>
           ) : browseVerses.length ? (
-            <div data-bible-reader tabIndex={0} aria-label={`${browseTitle} reading text; J for previous chapter, K for next chapter`} className={classes(readerClass, css.readerFocusable)} style={readerStyle}>
+            <div data-bible-reader tabIndex={0} role="region" aria-label={`${browseTitle} reading text; J for previous chapter, K for next chapter`} className={classes(readerClass, css.readerFocusable)} style={readerStyle}>
               {renderVerses(browseVerses, false, () => bookName)}
             </div>
           ) : (
@@ -748,13 +769,18 @@ export function OrthodoxBible() {
             </div>
           ) : null}
 
+          {/* Each button says which way it goes; none shows before the first chapter or after the last. */}
           <nav aria-label="Chapters" className={css.chapterNav}>
-            <Button type="button" variant="outline" className={css.toolButton} disabled={chapter === 1} onClick={() => openChapter(bookName, chapter - 1)}>
-              <ChevronLeft aria-hidden="true" className={css.smallIcon} /> Chapter {Math.max(1, chapter - 1)}
-            </Button>
-            <Button type="button" variant="outline" className={css.toolButton} onClick={() => openChapter(bookName, chapter + 1)}>
-              Chapter {chapter + 1} <ChevronRight aria-hidden="true" className={css.smallIcon} />
-            </Button>
+            {chapter > 1 ? (
+              <Button type="button" variant="outline" className={css.toolButton} aria-label={`Previous chapter, ${chapter - 1}`} onClick={() => openChapter(bookName, chapter - 1)}>
+                <ChevronLeft aria-hidden="true" className={css.smallIcon} /> Chapter {chapter - 1}
+              </Button>
+            ) : null}
+            {chapter < finalChapter ? (
+              <Button type="button" variant="outline" className={classes(css.toolButton, css.nextChapter)} aria-label={`Next chapter, ${chapter + 1}`} onClick={() => openChapter(bookName, chapter + 1)}>
+                Chapter {chapter + 1} <ChevronRight aria-hidden="true" className={css.smallIcon} />
+              </Button>
+            ) : null}
           </nav>
         </section>
       ) : null}

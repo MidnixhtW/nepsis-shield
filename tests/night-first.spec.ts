@@ -8,8 +8,9 @@ test("at night Today leads with the night prayers and one tap into Sleep", async
   await page.goto("/today");
   const night = page.getByRole("region", { name: "Night prayers" });
   await expect(night.getByRole("link", { name: "Begin" })).toBeVisible();
-  // The night prayers are the page's first heading; the day's icon and feast follow them.
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Night prayers");
+  // The page is called Today; the night prayers are its first card heading, and the day's icon and feast follow them.
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Today");
+  await expect(page.getByRole("heading", { level: 2 }).first()).toHaveText("Night prayers");
   await night.getByRole("link", { name: "Sleep" }).click();
   await expect(page).toHaveURL(/\/pray\?tab=sleep$/);
 });

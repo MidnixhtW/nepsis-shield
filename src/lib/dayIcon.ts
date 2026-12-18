@@ -51,7 +51,7 @@ function commons(file: string, alt: string, credit: string) {
   const [width, height] = SIZES[localName(file)] ?? [600, 800];
   const name = encodeURIComponent(file.replace(/ /g, "_"));
   return {
-    imageUrl: `/icons/days/${localName(file)}.jpg`,
+    imageUrl: `/icons/days/${localName(file)}.webp`,
     sourceUrl: `https://commons.wikimedia.org/wiki/File:${name}`,
     alt,
     credit,

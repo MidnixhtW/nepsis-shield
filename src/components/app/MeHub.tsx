@@ -272,7 +272,7 @@ function MeShelves() {
         title="Favorites"
         to="/me?view=favorites"
         cards={favorites.slice(0, SHELF_MAX).map((favorite) => placeCard(favorite, favorite.area, <FavoriteStar to={favorite.to} label={favorite.label} />))}
-        empty={{ mark: "star", line: FAVORITES_EMPTY }}
+        empty={{ mark: "star", line: FAVORITES_EMPTY, to: "/pray?tab=prayers", action: "Find a prayer" }}
       />
 
       <MeShelf
@@ -280,7 +280,7 @@ function MeShelves() {
         title="Recently opened"
         to="/me?view=recent"
         cards={recent.slice(0, SHELF_MAX).map((place) => placeCard(place, `${place.area}, ${timeAgo(place.at).toLowerCase()}`))}
-        empty={{ mark: "clock", line: "The prayers and pages you open show here." }}
+        empty={{ mark: "clock", line: "The prayers and pages you open show here.", to: "/pray", action: "Go to Pray" }}
       />
 
       {offline.length ? <MeShelf id="shelf-offline" title="Saved for offline" to="/me?view=offline" cards={offline} /> : null}

@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState, type FormEvent } from "react";
+import { useCallback, useEffect, useRef, useState, type FormEvent } from "react";
 import { Check, ChevronRight } from "@/components/icons";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -108,6 +108,11 @@ export function PrayerPartner() {
   const [name, setName] = useState("");
   const [busy, setBusy] = useState(false);
   const [open, setOpen] = useState(false);
+  const nameInput = useRef<HTMLInputElement>(null);
+  // The row that opened the form is gone once it shows, so focus moves to the name field rather than being lost.
+  useEffect(() => {
+    if (open) nameInput.current?.focus();
+  }, [open]);
 
   useEffect(() => {
     const refresh = () => setPartners(getSavedGroups().filter(isPartner));
@@ -162,7 +167,7 @@ export function PrayerPartner() {
         <form className={css.form} onSubmit={(event) => void start(event)}>
           <div className={css.field}>
             <Label htmlFor="partner-name">First name</Label>
-            <Input id="partner-name" value={name} maxLength={30} required autoComplete="given-name" autoFocus onChange={(event) => setName(event.target.value)} />
+            <Input ref={nameInput} id="partner-name" value={name} maxLength={30} required autoComplete="given-name" onChange={(event) => setName(event.target.value)} />
           </div>
           <Button type="submit" variant="outline" className={css.invite} disabled={busy || !name.trim()}>
             Invite a friend

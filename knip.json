@@ -1,0 +1,17 @@
+{
+  "$schema": "https://unpkg.com/knip@6/schema.json",
+  "entry": [
+    "api/*.ts",
+    "scripts/**/*.{mjs,ts}",
+    "src/prerender/entry.tsx"
+  ],
+  "project": [
+    "src/**/*.{ts,tsx}",
+    "api/**/*.ts",
+    "scripts/**/*.{mjs,ts}",
+    "tests/**/*.ts"
+  ],
+  "ignoreDependencies": [
+    "@capacitor/android"
+  ]
+}

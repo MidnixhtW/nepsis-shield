@@ -4,7 +4,6 @@ import { OfflineDaysKeeper } from "@/components/app/OfflineDaysKeeper";
 import { Toaster } from "@/components/ui/sonner";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Navigate, Routes, Route } from "react-router";
-import { Analytics, type BeforeSendEvent } from "@vercel/analytics/react";
 import NotFound from "./pages/NotFound";
 import { ThemeProvider } from "@/components/app/ThemeProvider";
 import { AccessibilityPreferences } from "@/components/app/AccessibilityPreferences";
@@ -38,26 +37,11 @@ const PhilokaliaGuide = lazy(() => import("@/pages/PhilokaliaGuide"));
 const ChurchGuide = lazy(() => import("@/pages/ChurchGuide"));
 const Pause = lazy(() => import("@/pages/Pause"));
 
-const queryClient = new QueryClient();
-
-// Cookie-free visit counts (Vercel Web Analytics), only on the public website: not in the
-// Android app, local builds, or tests. The script is served from the site's own domain.
-const countVisits =
-  import.meta.env.PROD &&
-  typeof window !== "undefined" &&
-  /(^|\.)nepsisshield\.com$|\.vercel\.app$/.test(window.location.hostname);
-
-// Browsers that ask not to be tracked (Do Not Track or Global Privacy Control) are not counted at all.
-const asksNotToBeTracked =
-  typeof navigator !== "undefined" &&
-  ((navigator as Navigator & { globalPrivacyControl?: boolean }).globalPrivacyControl === true || navigator.doNotTrack === "1");
-
-// Only the page's path is counted: the part after "?" or "#" can hold a prayer group's private invite link.
-function pathOnly(event: BeforeSendEvent): BeforeSendEvent | null {
-  if (asksNotToBeTracked) return null;
-  const url = new URL(event.url);
-  return { ...event, url: `${url.origin}${url.pathname}` };
-}
+// One retry while online, none offline: without a signal three retries with backoff only hold a loading skeleton
+// for eight seconds before the offline message the reader needs (the Bible reader on a plane).
+const queryClient = new QueryClient({
+  defaultOptions: { queries: { retry: (failureCount) => failureCount < 1 && navigator.onLine } },
+});
 
 function PhilokaliaRoute() {
   return isPhilokaliaUnlocked() ? <RouteShell section="learn"><PhilokaliaGuide /></RouteShell> : <NotFound />;
@@ -70,7 +54,6 @@ const App = () => (
       <AudioProvider>
         <OfflineDaysKeeper />
         <Toaster />
-        {countVisits ? <Analytics mode="production" beforeSend={pathOnly} /> : null}
         <BrowserRouter>
           <ConnectionStatusBanner />
           <ScrollToTop />

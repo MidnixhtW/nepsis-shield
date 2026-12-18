@@ -175,11 +175,8 @@ const PRIVACY: Section[] = [
           the server counts requests from each IP address for one minute and then forgets them, and Vercel may keep short-lived technical logs.
         </p>
         <p>
-          <span className={css.term}>Visit counts on the website.</span> {PUBLIC_SITE_URL.replace("https://www.", "")} counts
-          page visits with <A href="https://vercel.com/docs/analytics/privacy-policy">Vercel Web Analytics</A> so we know which parts are used. It
-          records the page's path (never the part after "?" or "#", where group links live), the site you came from, your browser, operating
-          system, device type and country. It uses no cookies and does not follow you to other sites. If your browser sends Do Not Track or
-          Global Privacy Control, the visit is not counted at all. The Android app does not count visits.
+          <span className={css.term}>No visit counts.</span> Neither the website nor the Android app counts visits. We use no analytics
+          service and set no cookies.
         </p>
         <p>
           <span className={css.term}>Read-aloud.</span> Recorded voices are files from our own site. If you choose your
@@ -210,7 +207,7 @@ const PRIVACY: Section[] = [
       <List
         items={[
           "Prayer groups and web reminder notifications: your consent, which you can withdraw by removing your requests or turning reminders off.",
-          "Keeping the service safe (rate limits) and counting website visits: our legitimate interest in running a small free service, kept to the minimum described above.",
+          "Keeping the service safe (rate limits): our legitimate interest in running a small free service, kept to the minimum described above.",
         ]}
       />
     ),

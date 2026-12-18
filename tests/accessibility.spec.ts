@@ -1,12 +1,20 @@
 import AxeBuilder from "@axe-core/playwright";
+import type { Page } from "@playwright/test";
 import { expect, test } from "./fixtures";
 
 const routes = [
   "/today",
   "/pray?tab=daily",
+  "/pray?tab=rosary",
+  "/pray?tab=prayers&prayer=jesus",
+  "/pray?tab=sleep",
+  "/pause",
   "/read?read=daily",
+  "/read?read=bible",
   "/learn?tab=creed",
   "/learn?tab=byheart",
+  "/saints",
+  "/me",
   "/settings",
   "/about",
   "/privacy",
@@ -18,14 +26,29 @@ const routes = [
   "/field-manual",
 ] as const;
 
+const WCAG_TAGS = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"];
+
+// The readings, Bible text and calendar come from these hosts; the test runs without them, as on a weak signal.
+async function offlineSources(page: Page) {
+  for (const host of ["https://orthocal.info/**", "https://bible-api.com/**", "https://bolls.life/**"]) {
+    await page.route(host, (route) => route.fulfill({ status: 503, body: "" }));
+  }
+}
+
+async function seriousViolations(page: Page) {
+  const results = await new AxeBuilder({ page }).withTags(WCAG_TAGS).analyze();
+  return results.violations
+    .filter((violation) => violation.impact === "serious" || violation.impact === "critical")
+    .map(({ id, impact, help, nodes }) => ({ id, impact, help, targets: nodes.map((node) => node.target.join(" ")) }));
+}
+
 for (const route of routes) {
-  test(`${route} has no critical accessibility violations`, async ({ page }) => {
+  test(`${route} has no serious or critical accessibility violations`, async ({ page }) => {
+    await offlineSources(page);
     await page.goto(route, { waitUntil: "domcontentloaded" });
-    const results = await new AxeBuilder({ page })
-      .withTags(["wcag2a", "wcag2aa", "wcag21aa"])
-      .analyze();
-    const critical = results.violations.filter((violation) => violation.impact === "critical");
-    expect(critical, JSON.stringify(critical, null, 2)).toEqual([]);
+    await expect(page.locator("#main-content, main").first()).toBeVisible();
+    const found = await seriousViolations(page);
+    expect(found, JSON.stringify(found, null, 2)).toEqual([]);
   });
 }
 
@@ -44,7 +67,8 @@ test("keyboard users can reveal and use the skip link", async ({ page, browserNa
   await expect(page.locator("#main-content")).toBeFocused();
 });
 
-test("large text and high contrast preserve critical accessibility", async ({ page }) => {
+test("large text and high contrast keep serious and critical accessibility clean", async ({ page }) => {
+  await offlineSources(page);
   await page.addInitScript(() => {
     localStorage.setItem("app:settings", JSON.stringify({
       __wrapped: 1,
@@ -63,7 +87,6 @@ test("large text and high contrast preserve critical accessibility", async ({ pa
   await page.goto("/learn?tab=creed", { waitUntil: "domcontentloaded" });
   await expect(page.locator("html")).toHaveClass(/a11y-large-text/);
   await expect(page.locator("html")).toHaveClass(/a11y-high-contrast/);
-  const results = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21aa"]).analyze();
-  const critical = results.violations.filter((violation) => violation.impact === "critical");
-  expect(critical, JSON.stringify(critical, null, 2)).toEqual([]);
+  const found = await seriousViolations(page);
+  expect(found, JSON.stringify(found, null, 2)).toEqual([]);
 });

@@ -1,9 +1,9 @@
-import { Stop, Volume } from "@/components/icons";
+import { Play, Stop, Volume } from "@/components/icons";
 import { Button } from "@/components/ui/button";
 import { classes } from "@/lib/classes";
 import { clipUrl, useReader } from "@/lib/narration";
 import { spokenText } from "@/lib/narrationText";
-import { canPlayItems, startNarration, stopReadAloud, useReadAloud, type ReadAloudPart } from "@/lib/readAloud";
+import { canPlayItems, resumeReadAloud, startNarration, stopReadAloud, useReadAloud, type ReadAloudPart } from "@/lib/readAloud";
 import css from "./ListenButton.module.css";
 
 /** One spoken part: the chosen reader's recording of these lines (Abba's when that reader has none), else the device voice. */
@@ -31,18 +31,23 @@ export function ListenButton({ name, lines, sequence, parts, placement = "start"
   const reading = useReadAloud();
   const items = parts ?? (sequence ?? (lines ? [lines] : [])).filter((part) => part.length).map((part) => listenPart(reader, part));
   if (!canPlayItems(items)) return null;
-  const playing = reading.title === name;
+  // This prayer is in the player: sounding, paused from the player bar, or waiting for its recording to load.
+  const active = reading.title === name;
+  const paused = active && !reading.playing;
+  const waiting = active && reading.playing && reading.waiting;
+  const label = !active ? "Listen" : paused ? "Resume" : waiting ? "Loading" : "Stop";
   return (
     <Button
       type="button"
       variant="ghost"
       size="sm"
       className={classes(css.listen, placement === "start" && css.start, placement === "end" && css.end, className)}
-      aria-label={playing ? `Stop reading ${name}` : `Listen to ${name}`}
-      onClick={() => (playing ? stopReadAloud() : startNarration(name, items))}
+      aria-label={!active ? `Listen to ${name}` : paused ? `Resume ${name}` : `Stop listening to ${name}`}
+      aria-busy={waiting || undefined}
+      onClick={() => (!active ? startNarration(name, items) : paused ? resumeReadAloud() : stopReadAloud())}
     >
-      {playing ? <Stop /> : <Volume />}
-      <span className={css.label}>{playing ? "Stop" : "Listen"}</span>
+      {!active ? <Volume /> : paused ? <Play /> : <Stop className={classes(waiting && css.waiting)} />}
+      <span className={css.label}>{label}</span>
     </Button>
   );
 }

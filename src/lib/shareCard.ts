@@ -85,10 +85,11 @@ export async function renderShareCard(input: ShareCardInput): Promise<Blob> {
   const ctx = canvas.getContext("2d");
   if (!ctx) throw new Error("Canvas unavailable");
 
-  const background = themeColor("--page", "#F3EFE7");
-  const foreground = themeColor("--ink", "#1A1714");
-  const rubric = themeColor("--rubric", "#982316");
-  const border = themeColor("--rule", "#D1C9BD");
+  // Fallbacks are the Iconostasis colours, the default theme, in case a token cannot be read.
+  const background = themeColor("--page", "#0E0D0B");
+  const foreground = themeColor("--ink", "#EDE3CF");
+  const rubric = themeColor("--rubric", "#E0675F");
+  const border = themeColor("--rule", "#5A4A2A");
 
   // A flat page, as in the app: no gradient, no glow.
   ctx.fillStyle = background;
@@ -176,7 +177,7 @@ export async function renderShareCard(input: ShareCardInput): Promise<Blob> {
   ctx.textBaseline = "middle";
   ctx.fillText("Nepsis Shield", MARGIN + sealSize + 24, sealY + sealSize / 2 + 2);
   // The address, small and quiet, on the same line at the right margin.
-  ctx.fillStyle = themeColor("--ink-soft", "#5C544B");
+  ctx.fillStyle = themeColor("--ink-soft", "#B9AC93");
   ctx.font = '500 36px "Alegreya Variable", Georgia, serif';
   ctx.textAlign = "right";
   ctx.fillText(ADDRESS, WIDTH - MARGIN, sealY + sealSize / 2 + 2);

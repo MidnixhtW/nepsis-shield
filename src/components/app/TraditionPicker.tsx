@@ -13,6 +13,7 @@ export function TraditionPicker({ onChosen }: { onChosen?: (tradition: Tradition
   const { settings, updateSettings } = useSettings();
   const current = traditionChosen(settings) ? getTradition(settings) : null;
   return (
+    // eslint-disable-next-line jsx-a11y/interactive-supports-focus -- Roving tab stop: focus sits on the radios and the group only handles arrow keys (WAI-ARIA radio group).
     <div role="radiogroup" aria-label="How do you pray?" className={css.list} onKeyDown={(event) => radioGroupKeyDown(event, false)}>
       {TRADITION_OPTIONS.map((option, index) => {
         const selected = current === option.id;

@@ -37,3 +37,133 @@
   font-size: var(--text-sm);
   line-height: var(--leading-body);
 }
+
+/* The notice banner on Today (the owner's mockup): a wine panel inside a gold double line, a gold mark in a ring, the
+   two lines, and a close button at the right. Its action is a link or a quiet button, never the red fill. */
+.banner {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-2) var(--space-3) var(--space-4);
+  border: 1px solid hsl(var(--gilt) / 0.8);
+  border-radius: var(--radius);
+  background-color: hsl(var(--banner));
+  /* The inner of the two gold lines, drawn just inside the outer one. */
+  box-shadow: inset 0 0 0 3px hsl(var(--banner)), inset 0 0 0 4px hsl(var(--gilt) / 0.45);
+  color: hsl(var(--on-banner));
+}
+
+.medallion {
+  display: inline-flex;
+  width: 3rem;
+  height: 3rem;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid hsl(var(--gilt) / 0.8);
+  border-radius: 9999px;
+}
+
+.medallionIcon {
+  width: 2rem;
+  height: 2rem;
+}
+
+.bannerWords {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.bannerTitle {
+  font-size: var(--text-base);
+  line-height: var(--leading-snug);
+  font-weight: 600;
+}
+
+.bannerText {
+  font-size: var(--text-sm);
+  line-height: var(--leading-body);
+  color: hsl(var(--on-banner) / 0.88);
+}
+
+/* A full-height tap area on the inline link that does not make the line taller. */
+.bannerLink {
+  display: inline-block;
+  padding-block: 0.6875rem;
+  margin-block: -0.6875rem;
+  font-weight: 600;
+  color: hsl(var(--on-banner));
+  text-decoration: underline;
+  text-decoration-color: hsl(var(--gilt));
+  text-underline-offset: 3px;
+}
+
+@media (hover: hover) {
+  .bannerLink:hover {
+    color: hsl(var(--gilt));
+  }
+}
+
+.bannerActions {
+  margin-top: var(--space-2);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.bannerTime {
+  height: var(--tap);
+  border: 1px solid hsl(var(--gilt) / 0.6);
+  border-radius: var(--radius);
+  background-color: hsl(var(--page) / 0.4);
+  padding-inline: var(--space-3);
+  color: hsl(var(--on-banner));
+  font-size: var(--text-sm);
+  line-height: var(--leading-body);
+}
+
+.bannerButton {
+  display: inline-flex;
+  min-height: var(--tap);
+  align-items: center;
+  padding-inline: var(--space-4);
+  border: 1px solid hsl(var(--gilt));
+  border-radius: var(--radius);
+  color: hsl(var(--on-banner));
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+
+.bannerButton:disabled {
+  opacity: 0.6;
+}
+
+@media (hover: hover) {
+  .bannerButton:hover {
+    background-color: hsl(var(--gilt) / 0.16);
+  }
+}
+
+.close {
+  display: inline-flex;
+  width: var(--tap);
+  height: var(--tap);
+  align-items: center;
+  justify-content: center;
+  align-self: start;
+  border-radius: 9999px;
+  color: hsl(var(--gilt));
+}
+
+@media (hover: hover) {
+  .close:hover {
+    background-color: hsl(var(--page) / 0.3);
+  }
+}
+
+.closeIcon {
+  width: 1.375rem;
+  height: 1.375rem;
+}

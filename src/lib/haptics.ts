@@ -10,6 +10,12 @@ function vibrate(pattern: number | number[]) {
   if (typeof navigator !== "undefined" && "vibrate" in navigator) navigator.vibrate(pattern);
 }
 
+/** Whether this phone can give a pulse at all: the Android app and browsers with the vibration API (not iPhone Safari). */
+export function canVibrate() {
+  if (Capacitor.isNativePlatform()) return true;
+  return typeof navigator !== "undefined" && "vibrate" in navigator;
+}
+
 /** The lightest touch, for turning a page of the prayers or lighting a lamp. */
 export function softHaptic() {
   if (silentOn()) return;

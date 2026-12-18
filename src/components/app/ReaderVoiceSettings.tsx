@@ -63,7 +63,7 @@ function OfflineReader({ reader, name }: { reader: ReaderId; name: string }) {
             Remove from device
           </Button>
         ) : (
-          <Button type="button" size="sm" disabled={progress !== null} onClick={() => void save()}>
+          <Button type="button" variant="outline" size="sm" disabled={progress !== null} onClick={() => void save()}>
             {progress !== null ? `Saving ${progress} of ${total}…` : `Save ${name} for offline`}
           </Button>
         )}
@@ -86,17 +86,18 @@ export function ReaderVoiceSettings() {
     <Card id="reader" className={css.card}>
       <div className={css.header}>
         <div>
-          <h2 className={css.title}>Reader</h2>
+          <h3 className={css.title}>Reader</h3>
           <p className={css.note}>
             Who reads the prayers and saint stories aloud. Anything not yet recorded is read by your device's voice.
           </p>
         </div>
       </div>
       <Separator className={css.separator} />
+      {/* eslint-disable-next-line jsx-a11y/interactive-supports-focus -- Roving tab stop: focus sits on the radios and the group only handles arrow keys (WAI-ARIA radio group). */}
       <div role="radiogroup" aria-label="Reader" className={css.readers} onKeyDown={radioGroupKeyDown}>
         {READERS.map((item, index) => {
           const selected = reader === item.id;
-          // "Hear" only where that reader can be heard: a recorded sample, or the device's own voice.
+          // "Listen" only where that reader can be heard: a recorded sample, or the device's own voice.
           const playable = item.id === "device" ? canReadAloud() : !!clipUrl(item.id, SAMPLE, true);
           return (
             <div
@@ -120,8 +121,8 @@ export function ReaderVoiceSettings() {
                 </span>
               </button>
               {playable ? (
-                <Button type="button" variant="ghost" size="sm" className={css.hear} onClick={() => sample(item.id)} aria-label={`Hear ${item.name}`}>
-                  Hear
+                <Button type="button" variant="ghost" size="sm" className={css.hear} onClick={() => sample(item.id)} aria-label={`Listen to a sample of ${item.name}`}>
+                  Listen
                 </Button>
               ) : null}
             </div>

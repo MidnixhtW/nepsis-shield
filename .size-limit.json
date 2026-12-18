@@ -1,0 +1,10 @@
+[
+  { "name": "Main chunk (index)", "path": "dist/assets/index-*.js", "gzip": true, "limit": "97 kB" },
+  { "name": "PrayerHub", "path": "dist/assets/PrayerHub-*.js", "gzip": true, "limit": "70 kB" },
+  { "name": "vendor-react", "path": "dist/assets/vendor-react-*.js", "gzip": true, "limit": "67 kB" },
+  { "name": "LearnHub", "path": "dist/assets/LearnHub-*.js", "gzip": true, "limit": "40 kB" },
+  { "name": "vendor-ui", "path": "dist/assets/vendor-ui-*.js", "gzip": true, "limit": "36 kB" },
+  { "name": "vendor-utils", "path": "dist/assets/vendor-utils-*.js", "gzip": true, "limit": "30 kB" },
+  { "name": "Main stylesheet", "path": "dist/assets/index-*.css", "gzip": true, "limit": "11 kB" },
+  { "name": "All JavaScript", "path": "dist/assets/*.js", "gzip": true, "limit": "645 kB" }
+]

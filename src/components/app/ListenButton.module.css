@@ -21,3 +21,21 @@
 .end {
   margin-inline-end: calc(-1 * var(--space-3));
 }
+
+/* While a recording loads, the stop mark breathes so the button shows it heard the tap. */
+.waiting {
+  animation: listen-wait 1.2s ease-in-out infinite;
+}
+
+@keyframes listen-wait {
+  50% {
+    opacity: 0.35;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .waiting {
+    animation: none;
+    opacity: 0.6;
+  }
+}

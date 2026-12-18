@@ -29,7 +29,7 @@ test("a Prayer texts block still plays a recording made with its title", async (
   await listen.click();
   await expect.poll(() => played(page)).toContain("/audio/abba/53ad909b969f2791.mp3");
   await expect(page.getByRole("region", { name: "Reading aloud" })).toContainText("Repentance");
-  await expect(page.getByRole("button", { name: "Stop reading Repentance" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Stop listening to Repentance" })).toBeVisible();
 });
 
 test("shared prayers and the prayers to the saints can be heard", async ({ page }) => {

@@ -45,9 +45,12 @@ export default function About() {
         title="About Nepsis Shield"
         parent={newcomer ? undefined : { to: "/me", label: "Me" }}
         actions={
-          <Button asChild variant="outline" size="sm">
-            <Link to="/today" state={LOOK_AROUND_STATE}>{newcomer ? "Open the app" : "Back to app"}</Link>
-          </Button>
+          // Someone who has used the app already has the Me link above and the tab bar, so only a newcomer gets a way in.
+          newcomer ? (
+            <Button asChild variant="outline" size="sm">
+              <Link to="/today" state={LOOK_AROUND_STATE}>Open the app</Link>
+            </Button>
+          ) : undefined
         }
         className={css.head}
       />
@@ -110,7 +113,6 @@ export default function About() {
             <Link to="/terms" className={css.pageLink}>Terms of Use</Link>
             <Link to="/download" className={css.pageLink}>Install</Link>
           </p>
-          <p className={css.quiet}>© {new Date().getFullYear()} {OPERATOR_NAME}</p>
         </Section>
 
         <Section id="how-it-is-made" title="How this app is made">
@@ -120,16 +122,17 @@ export default function About() {
             vision. Timers use Barlow Condensed.
           </p>
           <p>
-            The icons are public-domain works from{" "}
+            The historic icons are public-domain works from{" "}
             <a href="https://commons.wikimedia.org" target="_blank" rel="noopener noreferrer" className={css.link}>
               Wikimedia Commons<span className="sr-only"> (opens in a new tab)</span>
             </a>
-            . Copies are kept on this site, and each caption links to the icon&rsquo;s Commons page.
+            . Copies are kept on this site. Today and many tiles show them now. The other tiles show a painting or a gold mark, and
+            most saints their initial, until their icons are added.
           </p>
           <p>
             The mark is the round shield the soldier saints George, Demetrius and Theodore carry in their icons, with the three-bar
             eight-pointed cross, its footrest raised toward the penitent thief, and IC XC NIKA, &ldquo;Jesus Christ conquers&rdquo;, as on the prosphora seal. The shield, the tab icons and the prayer
-            rope drawings were made with ElevenLabs image generation.
+            rope and rosary drawings were made with ElevenLabs image generation.
           </p>
         </Section>
 
@@ -150,8 +153,8 @@ export default function About() {
               Public Bible libraries that supply the Scripture text for each reading.
             </Source>
             <Source name="Wikimedia Commons" href="https://commons.wikimedia.org">
-              The icons on Today, on the tiles and beside the saints, public-domain works kept on this site, each linked to its
-              Commons page.
+              The historic icons on Today and on the tiles, public-domain works kept on this site. More will follow on the
+              other tiles and beside the saints.
             </Source>
             <li className={css.quiet}>
               New King James Version® copyright © 1982 by Thomas Nelson. Brenton&rsquo;s Septuagint, the KJV, the WEB and the
@@ -184,12 +187,14 @@ export default function About() {
               </li>
             ))}
             <li className={css.quiet}>
-              Paintings and ornaments made for Nepsis Shield with ElevenLabs: the gold marks, the frames and dividers, and the
-              pictures of a church, a library and a monastery on a hill. The icons of Christ, the Mother of God and the saints are
-              all historic works.
+              Made for Nepsis Shield with ElevenLabs: the gold marks, the frames and dividers, the pictures of a church, a library
+              and a monastery on a hill, and the prayer rope and rosary drawings, with the small icon of the Mother of God and the
+              two angels on the rosary. Every other icon of Christ, the Mother of God and the saints is a historic work.
             </li>
           </ul>
         </details>
+
+        <p className={classes(css.quiet, css.copyright)}>© {new Date().getFullYear()} {OPERATOR_NAME}</p>
     </>
   );
   // The page draws its own main landmark (RouteShell is told so with pageHasMain); in the shell it skips the page frame.

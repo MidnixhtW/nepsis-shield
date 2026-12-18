@@ -15,6 +15,3 @@ export const ILLUSTRATION = {
   theotokosIcon: "/illustrations/rosary-icon.webp",
   angel: "/illustrations/rosary-angel.webp",
 } as const;
-
-/** A counted knot catches the lamp's warm light: the black wool turns a dark gold. */
-export const LIT_KNOT = "sepia(1) saturate(2.4) brightness(2.1)";

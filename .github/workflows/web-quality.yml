@@ -42,12 +42,20 @@ jobs:
       - name: Typecheck
         run: pnpm typecheck
 
-      # The workflow has no separate ESLint step; this sits with the other static checks.
+      - name: Lint TypeScript and JSX (including jsx-a11y)
+        run: pnpm lint
+
+      - name: Lint CSS (stylelint, no gradients)
+        run: pnpm lint:css
+
       - name: Check for AI-look patterns (all caps, wide tracking, gradients, blur)
         run: pnpm lint:tells
 
       - name: Build production app
         run: pnpm build
+
+      - name: Check bundle size budgets
+        run: pnpm size
 
       - name: Install Playwright browsers
         run: pnpm exec playwright install --with-deps chromium firefox webkit

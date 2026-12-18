@@ -5,8 +5,8 @@ import { DarkPrayerRope } from "@/components/app/DarkPrayerRope";
 import { PrayerRopeLoop } from "@/components/app/PrayerRopeLoop";
 import { HoldToContinue, RopeTrack } from "@/components/app/RopeTrack";
 import { SlidingToggle } from "@/components/app/SlidingToggle";
-import { knotHaptic, markerHaptic, ruleDoneHaptic } from "@/lib/haptics";
-import { ropeClickOn, setRopeClick } from "@/lib/ropeSound";
+import { canVibrate, knotHaptic, markerHaptic, ruleDoneHaptic } from "@/lib/haptics";
+import { darkClickOn, ropeClickOn, setDarkClick, setRopeClick } from "@/lib/ropeSound";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -75,6 +75,8 @@ export function JesusPrayerCounter() {
   const [headSlot, setHeadSlot] = useState<HTMLElement | null>(null);
   useLayoutEffect(() => setHeadSlot(document.getElementById(COUNTER_HEAD_SLOT)), []);
   const [clickOn, setClickOn] = useState(ropeClickOn);
+  const vibrates = canVibrate();
+  const [darkSound, setDarkSound] = useState(() => darkClickOn(vibrates));
   const [goalDraft, setGoalDraft] = useState("");
   const [saveEnabled, setSaveEnabled] = useState(true);
 
@@ -306,8 +308,9 @@ export function JesusPrayerCounter() {
                 <DialogHeader>
                   <DialogTitle>Rope settings</DialogTitle>
                   <DialogDescription>
-                    In the dark the screen goes fully black. Tap anywhere for each knot and feel a firm pulse at every
-                    marker. Hold for a second to leave.
+                    {vibrates
+                      ? "In the dark the screen goes fully black. Tap anywhere for each knot and feel a firm pulse at every marker. Hold for a second to leave."
+                      : "In the dark the screen goes fully black. Tap anywhere for each knot and hear two soft taps at every marker. Hold for a second to leave."}
                   </DialogDescription>
                 </DialogHeader>
                 <div className={css.settingsList}>
@@ -369,6 +372,23 @@ export function JesusPrayerCounter() {
                         setClickOn(on);
                         setRopeClick(on);
                         if (on) knotHaptic();
+                      }}
+                    />
+                  </label>
+
+                  <label className={classes(css.setting, css.switchRow)}>
+                    <span className={css.settingText}>
+                      <span className={css.settingLabel}>Sound in the dark</span>
+                      <span className={classes(css.settingHelp, css.settingHelpBody)}>
+                        A soft tap for each knot and two at each marker while the screen is black. Keep the volume low.
+                      </span>
+                    </span>
+                    <Switch
+                      aria-label="Sound in the dark"
+                      checked={darkSound}
+                      onCheckedChange={(on) => {
+                        setDarkSound(on);
+                        setDarkClick(on);
                       }}
                     />
                   </label>

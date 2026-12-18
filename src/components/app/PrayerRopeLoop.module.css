@@ -10,15 +10,54 @@
   touch-action: manipulation;
 }
 
+/* The rope's own colours, from the theme: black wool (the page black), amber wood (brass) and the gold of the ring
+   around the current knot (gilt, which is silver on Midnight and red on Night watch). */
+.cord {
+  stroke: hsl(var(--page));
+}
+
 /* On Night watch the page is black, so the black cord would vanish: it takes the soft red ink to show the loop. */
 :global(html.night-watch) .cord {
   stroke: hsl(var(--ink-soft));
 }
 
-/* The same lift RopeArt gives the knots on the dark themes, so the black wool reads on a near-black page. A lit knot's
-   own filter (set inline) replaces this one. */
-:global(html:is(.dark, .vigil, .lenten, .midnight, .night-watch)) .wool {
+.here {
+  stroke: hsl(var(--gilt));
+}
+
+.drawnKnot {
+  fill: hsl(var(--rule));
+}
+
+.drawnLit {
+  fill: hsl(var(--gilt));
+}
+
+.drawnBead {
+  fill: hsl(var(--brass));
+}
+
+/* The same lift RopeArt gives the knots, so the black wool reads on a near-black page. */
+.wool {
   filter: brightness(1.9) sepia(0.25);
+}
+
+/* A counted knot catches the lamp's warm light: the black wool turns a dark gold. */
+.lit {
+  filter: sepia(1) saturate(2.4) brightness(2.1);
+}
+
+/* Night watch: every picture in dim red (NightRedFilter), prayed knots brighter than the rest. */
+:global(html.night-watch) .art {
+  filter: var(--night-art);
+}
+
+:global(html.night-watch) .wool {
+  filter: var(--night-wool);
+}
+
+:global(html.night-watch) .lit {
+  filter: var(--night-lit);
 }
 
 .drawing {

@@ -119,6 +119,11 @@
   }
 }
 
+/* No box of its own, so the bottom row's gap is unchanged when nothing plays. */
+.dockPlayer {
+  display: contents;
+}
+
 .dockInner {
   pointer-events: auto;
   margin-inline: auto;
@@ -171,9 +176,6 @@
   .topBar {
     position: static;
   }
-  .dock {
-    position: static;
-  }
 }
 
 /* While someone types, the keyboard already takes half the screen: the tabs step aside until the field loses focus. */
@@ -209,7 +211,7 @@
   white-space: nowrap;
   border-radius: 0;
   background-color: transparent;
-  padding-inline: var(--space-1);
+  padding-inline: 0;
   color: hsl(var(--ink-soft));
 }
 
@@ -279,11 +281,13 @@
   opacity: 1;
 }
 
+/* Never cut: at 200% text a name may reach past its column's padding, but every name is one short word and
+   the next one starts well clear. */
 .tabLabel {
-  max-width: 100%;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  font-size: var(--text-xs);
+  max-width: none;
+  overflow: visible;
+  /* A touch smaller than the token only on a narrow phone at large text, so five names keep a gap between them. */
+  font-size: min(var(--text-xs), calc(0.19rem + 5.15vw));
   font-weight: 500;
   line-height: 1;
   color: hsl(var(--ink-soft));
@@ -302,5 +306,70 @@
   .tabIcon,
   .tab::before {
     transition: none;
+  }
+}
+
+/* Medium widths (tablets, small windows) and short landscape screens: the five tabs stand in a rail at the left
+   edge, always in reach, and the page keeps its full height. Kept last in this file so it overrides the rules above. Phones in portrait keep the bottom row; from 1120px
+   with room to spare the tabs sit in the top bar. */
+@media (min-width: 40rem) and (max-width: 1119.98px), (max-height: 30rem) and (orientation: landscape) {
+  .shell {
+    --rail: 5.5rem;
+    padding-left: calc(var(--rail) + env(safe-area-inset-left));
+  }
+  .topBarInner,
+  .main {
+    padding-left: var(--space-5);
+  }
+  .topBarNav {
+    display: none;
+  }
+  .dock {
+    display: block;
+    top: 0;
+    bottom: 0;
+    inset-inline: 0 auto;
+    width: calc(var(--rail) + env(safe-area-inset-left));
+    overflow-y: auto;
+    border-top: 0;
+    border-right: 1px solid hsl(var(--rule) / 0.8);
+    padding: max(var(--space-3), env(safe-area-inset-top)) 0 max(var(--space-3), env(safe-area-inset-bottom))
+      env(safe-area-inset-left);
+  }
+  .dockInner {
+    min-height: 100%;
+    max-width: none;
+    align-content: center;
+  }
+  /* The player sits at the foot of the page instead, clear of the rail. */
+  .dockPlayer {
+    display: none;
+  }
+  .desktopPlayer {
+    display: block;
+    padding-left: calc(var(--rail) + env(safe-area-inset-left) + var(--space-4));
+  }
+  .nav {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-1);
+    max-width: none;
+  }
+  .tab {
+    height: auto;
+    min-height: 3.5rem;
+    padding-block: var(--space-1);
+  }
+  .tab::before {
+    left: 0;
+    top: 50%;
+    height: 2.5rem;
+    width: 2px;
+    transform: translateY(-50%);
+  }
+  .main {
+    padding-bottom: var(--space-6);
+  }
+  .mainReading {
+    padding-bottom: 7rem;
   }
 }

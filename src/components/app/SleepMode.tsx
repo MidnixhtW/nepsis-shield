@@ -119,7 +119,7 @@ export function SleepMode() {
           <Button type="button" variant={dimmed ? "secondary" : "outline"} onClick={() => setDimmed((v) => !v)}>
             {dimmed ? "Brighten" : "Dim"}
           </Button>
-          <Button type="button" variant={completedToday ? "secondary" : "default"} onClick={completeNight}>
+          <Button type="button" variant={completedToday ? "secondary" : "outline"} onClick={completeNight}>
             {completedToday ? "Done tonight" : "Mark done"}
           </Button>
         </div>
@@ -142,6 +142,7 @@ export function SleepMode() {
             </Button>
             <Button
               type="button"
+              variant="outline"
               className={css.stepButton}
               onClick={() => {
                 if (stepIndex === steps.length - 1) {
@@ -158,8 +159,8 @@ export function SleepMode() {
 
         <div className={css.side}>
           <div>
-            <p className={classes(css.label, dimmed && css.dimmedText)}>Timer length</p>
-            <ToggleGroup type="single" disabled={running} value={String(minutes)} onValueChange={(v) => v && updateMinutes(Number(v) as typeof durations[number])} className={css.lengths}>
+            <p id="sleep-length-label" className={classes(css.label, dimmed && css.dimmedText)}>Timer length</p>
+            <ToggleGroup aria-labelledby="sleep-length-label" type="single" disabled={running} value={String(minutes)} onValueChange={(v) => v && updateMinutes(Number(v) as typeof durations[number])} className={css.lengths}>
               {durations.map((duration) => (
                 <ToggleGroupItem key={duration} value={String(duration)} className={css.length}>
                   {duration} min

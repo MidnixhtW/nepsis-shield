@@ -122,7 +122,7 @@ const seasonText: Record<SeasonId, { name: string; summary: string; fastingNote:
   "apostles-fast": {
     name: "Apostles' Fast",
     summary: "A lighter fast that leads to the feast of the Holy Apostles Peter and Paul.",
-    fastingNote: "A lighter fast; on many days fish is allowed. Ask your priest how your parish keeps it.",
+    fastingNote: "A lighter fast. Fish is allowed on many days, though not on Wednesdays and Fridays. Ask your priest how your parish keeps it.",
   },
   "dormition-fast": {
     name: "Dormition Fast",
@@ -132,9 +132,17 @@ const seasonText: Record<SeasonId, { name: string; summary: string; fastingNote:
   "nativity-fast": {
     name: "Nativity Fast",
     summary: "Forty days of preparation for the birth of Christ.",
-    fastingNote: "A moderate fast; fish is allowed on many days until the final days before Nativity. Follow your parish calendar.",
+    fastingNote: "A moderate fast. Wednesdays and Fridays are kept without fish, and fish is allowed on many other days until the last five days before Nativity. Follow your parish calendar.",
   },
 };
+
+/**
+ * The season's fasting note for this person. The notes follow the Orthodox Typikon, and Eastern Catholic eparchies often
+ * keep the fasts more lightly, so they also get a line sending them to their pastor.
+ */
+export function seasonFastingNote(season: { fastingNote: string }, easternCatholic: boolean) {
+  return easternCatholic ? `${season.fastingNote} Your eparchy may ask less, so follow your pastor.` : season.fastingNote;
+}
 
 function instance(id: SeasonId, start: Date, end: Date): SeasonInstance {
   return {

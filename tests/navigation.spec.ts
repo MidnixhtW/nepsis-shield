@@ -58,7 +58,7 @@ test("a starred practice shows on Me and Today, and Recently opened lists it", a
 test("Begin on Today opens the prayer for the hour full screen", async ({ page }) => {
   await page.clock.setFixedTime(new Date(2026, 10, 5, 19, 0));
   await page.goto("/today");
-  await expect(page.getByRole("heading", { name: "Evening prayers", level: 1 })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Evening prayers", level: 2 })).toBeVisible();
   await page.getByRole("link", { name: "Begin" }).click();
   await expect(page.getByRole("dialog").getByText(/Evening prayers?, 1 of/)).toBeVisible();
   await expect(page).toHaveURL(/tab=daily$/);

@@ -29,7 +29,7 @@ export function FeatureSlide({ titleId, titleLevel = "h2", tag, title, line, pic
   const Title = titleLevel;
   const Glyph = action.kind === "done" ? Check : action.kind === "open" ? ArrowRight : Play;
   return (
-    <section aria-labelledby={titleId} aria-roledescription="slide" className={classes(css.slide, className)}>
+    <section aria-labelledby={titleId} className={classes(css.slide, className)}>
       <div className={css.frame}>
         <div className={css.inner}>
           <img
@@ -69,12 +69,17 @@ function prefersReducedMotion() {
 
 /**
  * The featured cards on Today, one at a time. Swipe or scroll sideways, use the dots, or the arrow keys while focus is
- * inside. It never moves on its own.
+ * inside. It never moves on its own. Each card is a slide named "2 of 3"; the cards out of view are inert, so a screen
+ * reader and Tab reach only the one shown, and a change the person makes is said once in a polite status line.
  */
 export function FeaturedCarousel({ slides }: { slides: { key: string; name: string; node: ReactNode }[] }) {
   const track = useRef<HTMLDivElement>(null);
   const dots = useRef<(HTMLButtonElement | null)[]>([]);
   const [active, setActive] = useState(0);
+  // Set when the person moves the carousel, so the status line speaks then and not when the page opens.
+  const [moved, setMoved] = useState(false);
+  // The card whose button should take focus once it is no longer inert (arrow keys on a card's button).
+  const focusNext = useRef<number | null>(null);
   const count = slides.length;
 
   const go = useCallback(
@@ -84,6 +89,7 @@ export function FeaturedCarousel({ slides }: { slides: { key: string; name: stri
       const next = Math.max(0, Math.min(count - 1, index));
       el.scrollTo({ left: next * el.clientWidth, behavior: prefersReducedMotion() ? "auto" : "smooth" });
       setActive(next);
+      setMoved(true);
     },
     [count],
   );
@@ -96,7 +102,12 @@ export function FeaturedCarousel({ slides }: { slides: { key: string; name: stri
     const onScroll = () => {
       cancelAnimationFrame(frame);
       frame = requestAnimationFrame(() => {
-        if (el.clientWidth) setActive(Math.max(0, Math.min(count - 1, Math.round(el.scrollLeft / el.clientWidth))));
+        if (!el.clientWidth) return;
+        const settled = Math.max(0, Math.min(count - 1, Math.round(el.scrollLeft / el.clientWidth)));
+        setActive((current) => {
+          if (current !== settled) setMoved(true);
+          return settled;
+        });
       });
     };
     el.addEventListener("scroll", onScroll, { passive: true });
@@ -105,6 +116,13 @@ export function FeaturedCarousel({ slides }: { slides: { key: string; name: stri
       cancelAnimationFrame(frame);
     };
   }, [count]);
+
+  // A card's button can take focus only once its card is no longer inert.
+  useEffect(() => {
+    if (focusNext.current !== active) return;
+    focusNext.current = null;
+    track.current?.children[active]?.querySelector<HTMLElement>(`.${css.play}`)?.focus({ preventScroll: true });
+  }, [active]);
 
   // A card that falls out of the list (the feast ends at midnight) never leaves the track past its end.
   useEffect(() => {
@@ -120,19 +138,30 @@ export function FeaturedCarousel({ slides }: { slides: { key: string; name: stri
     const next = Math.max(0, Math.min(count - 1, active + (event.key === "ArrowRight" ? 1 : -1)));
     go(next);
     if (target.closest(`.${css.dots}`)) dots.current[next]?.focus();
-    else track.current?.children[next]?.querySelector<HTMLElement>(`.${css.play}`)?.focus({ preventScroll: true });
+    else focusNext.current = next;
   }
 
   if (!count) return null;
   return (
+    // eslint-disable-next-line jsx-a11y/no-noninteractive-element-interactions -- Arrow keys pressed on a slide's button or a dot are handled here for the whole carousel.
     <section aria-roledescription="carousel" aria-label="Featured" className={css.carousel} onKeyDown={onKeyDown}>
       <div ref={track} className={css.track} style={{ "--slides": count } as CSSProperties}>
-        {slides.map((slide) => (
-          <div key={slide.key} className={css.cell}>
+        {slides.map((slide, index) => (
+          <div
+            key={slide.key}
+            role="group"
+            aria-roledescription="slide"
+            aria-label={`${index + 1} of ${count}`}
+            inert={index !== active}
+            className={css.cell}
+          >
             {slide.node}
           </div>
         ))}
       </div>
+      <p aria-live="polite" className="sr-only">
+        {moved && slides[active] ? `${slides[active].name}, ${active + 1} of ${count}` : ""}
+      </p>
       {count > 1 ? (
         <div role="group" aria-label="Featured cards" className={css.dots}>
           {slides.map((slide, index) => (

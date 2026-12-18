@@ -127,3 +127,9 @@
   line-height: var(--leading-body);
 }
 
+
+/* The copyright closes the page, after the folded sources. */
+.copyright {
+  font-family: var(--font-ui);
+  font-size: var(--text-sm);
+}

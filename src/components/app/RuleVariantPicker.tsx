@@ -19,6 +19,7 @@ export function RuleVariantPicker({
   const active = variants.find((variant) => variant.id === value)?.id ?? variants[0].id;
 
   return (
+    // eslint-disable-next-line jsx-a11y/interactive-supports-focus -- Roving tab stop: focus sits on the radios and the group only handles arrow keys (WAI-ARIA radio group).
     <div role="radiogroup" aria-label="Version of this rule" className={classes(css.picker, className)} onKeyDown={radioGroupKeyDown}>
       {variants.map((variant, index) => {
         const selected = variant.id === active;

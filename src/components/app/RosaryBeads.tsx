@@ -3,6 +3,7 @@ import type { RosaryBeadKind } from "@/lib/rosaryBeads";
 import { classes } from "@/lib/classes";
 import { ILLUSTRATION } from "@/lib/illustrations";
 import { alongCurve, type Placed as OnCurve } from "@/lib/curvePlace";
+import { NightRedFilter, useNightRedFilter } from "@/components/app/NightRedFilter";
 import css from "./RosaryBeads.module.css";
 
 type Placed = OnCurve & { kind: RosaryBeadKind };
@@ -68,6 +69,7 @@ export function RosaryBeads({
 }) {
   const { placed, cord, pendantCord } = useMemo(() => layout(units), [units]);
   const finished = current >= units.length;
+  const night = useNightRedFilter();
 
   return (
     <button
@@ -78,12 +80,13 @@ export function RosaryBeads({
       className={classes("tap", css.beads, className)}
       style={{ WebkitTapHighlightColor: "transparent" }}
     >
-      <svg viewBox={`0 0 ${WIDTH} ${HEIGHT}`} className={css.drawing} aria-hidden="true">
-        <path d={cord} fill="none" stroke="#c4a57a" strokeWidth={2.4} strokeLinejoin="round" />
-        <path d={pendantCord} fill="none" stroke="#c4a57a" strokeWidth={2.4} strokeLinecap="round" />
+      <svg viewBox={`0 0 ${WIDTH} ${HEIGHT}`} className={css.drawing} style={night.style} aria-hidden="true">
+        <NightRedFilter id={night.id} />
+        <path d={cord} fill="none" strokeWidth={2.4} strokeLinejoin="round" className={css.cord} />
+        <path d={pendantCord} fill="none" strokeWidth={2.4} strokeLinecap="round" className={css.cord} />
 
-        <image href={ILLUSTRATION.angel} x={CX - 44} y={MEDAL_Y - 4} width={22} height={22} transform={`rotate(14 ${CX - 33} ${MEDAL_Y + 7})`} />
-        <image href={ILLUSTRATION.angel} x={CX + 22} y={MEDAL_Y - 4} width={22} height={22} transform={`rotate(-14 ${CX + 33} ${MEDAL_Y + 7})`} />
+        <image href={ILLUSTRATION.angel} x={CX - 44} y={MEDAL_Y - 4} width={22} height={22} transform={`rotate(14 ${CX - 33} ${MEDAL_Y + 7})`} className={css.art} />
+        <image href={ILLUSTRATION.angel} x={CX + 22} y={MEDAL_Y - 4} width={22} height={22} transform={`rotate(-14 ${CX + 33} ${MEDAL_Y + 7})`} className={css.art} />
 
         {placed.map((item, index) => {
           const prayed = index < current;
@@ -105,8 +108,8 @@ export function RosaryBeads({
           const lit = (prayed || isHere) && (item.kind === "small" || item.kind === "chain");
           return (
             <g key={index} opacity={!prayed && !isHere ? 0.78 : 1} transform={`translate(${item.x} ${item.y}) rotate(${turn})`}>
-              <image href={href} x={-side / 2} y={-side / 2} width={side} height={side} style={lit ? { filter: "brightness(1.35)" } : undefined} />
-              {isHere ? <ellipse rx={rx + 2.5} ry={ry + 2.5} fill="none" stroke="#f2d48a" strokeWidth={2} /> : null}
+              <image href={href} x={-side / 2} y={-side / 2} width={side} height={side} className={lit ? css.lit : css.art} />
+              {isHere ? <ellipse rx={rx + 2.5} ry={ry + 2.5} fill="none" strokeWidth={2} className={css.here} /> : null}
             </g>
           );
         })}

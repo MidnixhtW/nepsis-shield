@@ -36,7 +36,7 @@ export function AudioRing({ on, onToggle, className, large = false }: { on: bool
     <button
       type="button"
       aria-pressed={on}
-      aria-label={on ? "Stop reading" : "Read aloud"}
+      aria-label="Listen"
       onClick={onToggle}
       className={classes(
         css.ring,

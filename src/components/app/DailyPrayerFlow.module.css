@@ -520,8 +520,10 @@
   overscroll-behavior: contain;
 }
 
+/* The hour pictures are 420px wide; wider than that they would be blown up and go soft, so the band stops there. */
 .sessionArt {
   position: relative;
+  max-width: 420px;
   margin-top: var(--space-4);
   height: min(22vh, 170px);
   overflow: hidden;

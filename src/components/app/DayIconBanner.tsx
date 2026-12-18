@@ -25,6 +25,7 @@ export function DayIconBanner({
   headingLevel = "h1",
   westernSeason,
   compact = false,
+  seasonShown = false,
 }: {
   today: Date;
   calendar: ChurchCalendar;
@@ -35,8 +36,10 @@ export function DayIconBanner({
   headingLevel?: "h1" | "h2";
   /** For Western Rite users: the Western season ("Advent, first week"), said first. */
   westernSeason?: string;
-  /** On Today, under the prayer card that already shows the day's icon: the words only, smaller, with the icon's credit. */
+  /** On Today, under the featured cards that already show the icons and their credits: the words only, smaller. */
   compact?: boolean;
+  /** The featured fast card above already names the fast and its week, so the block does not say them again. */
+  seasonShown?: boolean;
 }) {
   const Heading = headingLevel;
   const icon = dayIcon(today, calendar);
@@ -44,7 +47,14 @@ export function DayIconBanner({
   const firstSaint = saints?.find(Boolean);
   // The heading names the day from the season's journey first (Lazarus Saturday, Thomas Sunday, the Procession of the
   // Cross), then a feast, then the season. The icon only gives the image.
-  const named = todayHeading(today, calendar);
+  const fromCalendar = todayHeading(today, calendar);
+  // When the fast card above names the season, the block names the day instead (its saint, or the date), and leaves
+  // out the week, which the card shows.
+  const named = seasonShown
+    ? fromCalendar.source === "season"
+      ? { heading: "", source: "ordinary" as const, time: "" }
+      : { ...fromCalendar, time: "" }
+    : fromCalendar;
   const ordinary = named.source === "ordinary";
   const heading = named.heading || (firstSaint ? firstSaint : format(today, "EEEE, MMMM d"));
   const fast = fasting ? fastBadge(fasting) : null;
@@ -101,14 +111,9 @@ export function DayIconBanner({
 
   if (compact) {
     return (
+      // Each featured card above carries its own icon's credit, so the words here have none.
       <section aria-label="Today's feast or season" className={classes(css.section, css.compact)}>
         {words}
-        <p className={css.compactCredit}>
-          <a href={icon.sourceUrl} target="_blank" rel="noopener noreferrer" className={css.credit}>
-            Icon: {icon.credit}
-            <span className="sr-only"> (opens in a new tab)</span>
-          </a>
-        </p>
       </section>
     );
   }

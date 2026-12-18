@@ -23,8 +23,9 @@
   }
 }
 
+/* A step under the band's h2 ("The Church today"). */
 .title {
-  font-size: var(--text-xl);
+  font-size: var(--text-lg);
   line-height: var(--leading-snug);
 }
 
@@ -201,8 +202,12 @@
   margin-top: var(--space-4);
 }
 
-.openBody {
-  margin-top: var(--space-2);
+/* The folded heading on a phone: the button carries the heading's own size, with the link's underline as the sign
+   that it opens. */
+.titleToggle {
+  font-size: inherit;
+  line-height: inherit;
+  text-align: start;
 }
 
 

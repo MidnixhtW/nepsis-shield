@@ -1,12 +1,12 @@
-/* The gold of the photographed rope, the same as the ring in PrayerRopeLoop; it is art, not a theme colour. */
+/* The ring around the current knot, as in PrayerRopeLoop: the theme's gilt (silver on Midnight, red on Night watch). */
 .here {
   position: absolute;
   left: 50%;
   top: 50%;
   transform: translate(-50%, -50%);
   border-radius: 9999px;
-  background-color: rgb(216 178 106 / 0.25);
-  box-shadow: 0 0 0 1.5px #d8b26a;
+  background-color: hsl(var(--gilt) / 0.25);
+  box-shadow: 0 0 0 1.5px hsl(var(--gilt));
 }
 
 .unit {
@@ -21,8 +21,38 @@
   user-select: none;
 }
 
-/* On the dark themes the black wool sits on a near-black page, so the knots are lifted to a dark brown that still
-   reads as wool. A lit knot's own filter (set inline) replaces this one. */
-:global(html:is(.dark, .vigil, .lenten, .midnight, .night-watch)) .wool {
+/* The black wool sits on a near-black page, so the knots are lifted to a dark brown that still reads as wool. */
+.wool {
   filter: brightness(1.9) sepia(0.25);
+}
+
+/* A counted knot catches the lamp's warm light: the black wool turns a dark gold. */
+.lit {
+  filter: sepia(1) saturate(2.4) brightness(2.1);
+}
+
+.drawnKnot {
+  fill: hsl(var(--rule));
+}
+
+.drawnLit {
+  fill: hsl(var(--gilt));
+}
+
+.drawnBead {
+  fill: hsl(var(--brass));
+}
+
+/* Night watch prints pictures in dim red (motion.css). The knots' own lift would undo that, so here the wool, the
+   wood and a counted knot each get the red filter at their own brightness. */
+:global(html.night-watch) .wood {
+  filter: grayscale(1) brightness(0.16) sepia(1) hue-rotate(-48deg) saturate(16);
+}
+
+:global(html.night-watch) .wool {
+  filter: grayscale(1) brightness(0.3) sepia(1) hue-rotate(-48deg) saturate(16);
+}
+
+:global(html.night-watch) .lit {
+  filter: grayscale(1) brightness(0.7) sepia(1) hue-rotate(-48deg) saturate(16);
 }

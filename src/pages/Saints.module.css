@@ -67,7 +67,9 @@
 }
 
 .patronSummary {
+  position: relative;
   min-height: var(--tap);
+  padding-right: var(--space-6);
   cursor: pointer;
   list-style: none;
   border-radius: calc(var(--radius) / 2);
@@ -79,11 +81,6 @@
 }
 
 /* The accordion chevron at the right, as on /field-manual, so the row reads as something that opens. It turns over when open. */
-.patronSummary {
-  position: relative;
-  padding-right: var(--space-6);
-}
-
 .patronChevron {
   position: absolute;
   right: var(--space-1);
@@ -167,12 +164,6 @@
 }
 
 /* Underlined like the links on About, so the number reads as a link without colour. */
-.careLink {
-  font-weight: 600;
-  text-decoration: underline;
-  text-underline-offset: 4px;
-}
-
 .status {
   font-size: var(--text-sm);
   line-height: var(--leading-body);

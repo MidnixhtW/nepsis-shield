@@ -135,18 +135,36 @@
   color: hsl(var(--ink-soft));
 }
 
+/* Set like the night prayers: the reading face (scripture-text) at reading size, a book's measure wide. */
 .prayerText {
   white-space: pre-line;
   border: var(--hairline);
   border-radius: var(--radius);
   padding: var(--space-4);
-  font-size: var(--text-sm);
-  line-height: var(--leading-body);
+  font-size: var(--text-base);
 }
 
+/* The Next bar keeps one place at the foot of the screen, above the tab dock, whatever the length of the prayer. */
 .controls {
+  position: sticky;
+  bottom: calc(var(--tab-bar-height, 4.5rem) + env(safe-area-inset-bottom));
+  z-index: 2;
   display: flex;
   gap: var(--space-2);
+  padding-block: var(--space-2);
+  background-color: hsl(var(--page));
+}
+
+/* The dock moves into the top bar on wide screens. */
+@media (min-width: 1120px) {
+  .controls {
+    bottom: 0;
+  }
+}
+
+/* Takes focus only from code, at the end, like a heading after a move. */
+.finished:focus {
+  outline: none;
 }
 
 .nextBead {
@@ -163,16 +181,42 @@
 }
 
 .darkTitle {
+  font-family: inherit;
   font-size: var(--text-sm);
   line-height: var(--leading-body);
   font-weight: 600;
 }
 
 .darkLine {
+  max-width: 65ch;
   margin-top: var(--space-1);
   font-size: var(--text-sm);
   line-height: var(--leading-body);
   color: hsl(var(--ink));
+}
+
+.darkSound {
+  margin-top: var(--space-3);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  min-height: var(--tap);
+  cursor: pointer;
+}
+
+.darkSoundLabel {
+  display: block;
+  font-size: var(--text-sm);
+  line-height: var(--leading-body);
+  font-weight: 600;
+}
+
+.darkSoundHelp {
+  display: block;
+  font-size: var(--text-xs);
+  line-height: var(--leading-snug);
+  color: hsl(var(--ink-soft));
 }
 
 .darkButton {
@@ -184,8 +228,7 @@
 .antiphon {
   display: grid;
   gap: var(--space-2);
-  font-size: var(--text-sm);
-  line-height: var(--leading-body);
+  font-size: var(--text-base);
 }
 
 .response {
