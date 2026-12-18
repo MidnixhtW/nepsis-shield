@@ -1,0 +1,305 @@
+{
+  "_note": "Public-domain icons from Wikimedia Commons, cropped and converted to WebP for Nepsis Shield. One entry per file the app uses, keyed by the slug the code asks for; 'usedBy' lists every file cut from the same Commons work.",
+  "tiles": {
+    "liturgy": {
+      "title": "Saint John Chrysostom",
+      "iconographer": "Anonymous icon painter",
+      "date": "medieval",
+      "license": "Public domain",
+      "url": "https://commons.wikimedia.org/wiki/File:John_Chrysostom_(Byzantine_museum).jpg",
+      "file": "tiles/liturgy.webp",
+      "usedBy": [
+        "tiles/liturgy"
+      ]
+    },
+    "mystical-supper": {
+      "title": "The Mystical Supper, from the iconostasis of the Kirillo-Belozersky Monastery",
+      "iconographer": "Anonymous Russian icon painter",
+      "date": "1497",
+      "license": "Public domain",
+      "url": "https://commons.wikimedia.org/wiki/File:Kirillo-Belozersky_iconostasis_12_-_Last_Supper.jpg",
+      "file": "tiles/mystical-supper.webp",
+      "usedBy": [
+        "tiles/mystical-supper"
+      ]
+    },
+    "confession": {
+      "title": "Saint Mary of Egypt",
+      "iconographer": "Russian icon painter of Mstera",
+      "date": "late 19th century",
+      "license": "Public domain",
+      "url": "https://commons.wikimedia.org/wiki/File:Icon_of_Mary_of_Egypt_(Mstera,_19th_c.).jpg",
+      "file": "tiles/confession.webp",
+      "usedBy": [
+        "tiles/confession",
+        "saints/mary-of-egypt"
+      ]
+    },
+    "three-hierarchs": {
+      "title": "The Three Holy Hierarchs",
+      "iconographer": "Anonymous Novgorod icon painter",
+      "date": "late 15th to early 16th century",
+      "license": "Public domain",
+      "url": "https://commons.wikimedia.org/wiki/File:Three_Holy_Hierarchs_(Novgorod).jpg",
+      "file": "tiles/three-hierarchs.webp",
+      "usedBy": [
+        "tiles/three-hierarchs",
+        "saints/the-three-holy-hierarchs"
+      ]
+    },
+    "romanos": {
+      "title": "Saint Romanos the Melodist, fresco in the Church of the Theotokos Peribleptos, Ohrid",
+      "iconographer": "Michael and Eutychios",
+      "date": "14th century",
+      "license": "Public domain",
+      "url": "https://commons.wikimedia.org/wiki/File:Paintings_in_the_Church_of_the_Theotokos_Peribleptos_of_Ohrid_0378.JPG",
+      "file": "tiles/romanos.webp",
+      "usedBy": [
+        "tiles/romanos",
+        "saints/romanos-the-melodist"
+      ]
+    },
+    "anthony": {
+      "title": "Saint Anthony the Great",
+      "iconographer": "Macedonian workshop",
+      "date": "1370 to 1399",
+      "license": "Public domain",
+      "url": "https://commons.wikimedia.org/wiki/File:Macedonian_workshop_-_St_Anthony_-_Google_Art_Project.jpg",
+      "file": "tiles/anthony.webp",
+      "usedBy": [
+        "tiles/anthony"
+      ]
+    },
+    "deesis": {
+      "title": "Deesis, from the Church of Saint Nicholas in Kozha",
+      "iconographer": "Anonymous icon painter",
+      "date": "13th century",
+      "license": "Public domain",
+      "url": "https://commons.wikimedia.org/wiki/File:Deesis_from_the_church_of_Nikola_ot_Koji.jpg",
+      "file": "tiles/deesis.webp",
+      "usedBy": [
+        "tiles/deesis"
+      ]
+    },
+    "divine-liturgy": {
+      "title": "The Communion of the Apostles",
+      "iconographer": "Workshop of Daniel Chorny and Andrei Rublev",
+      "date": "1420s",
+      "license": "Public domain",
+      "url": "https://commons.wikimedia.org/wiki/File:Eucharisty_with_wine_(1420s,_Sergiev_Posad).jpg",
+      "file": "tiles/divine-liturgy.webp",
+      "usedBy": [
+        "tiles/divine-liturgy"
+      ]
+    },
+    "evangelist": {
+      "title": "Saint John the Theologian and Prochorus",
+      "iconographer": "Emmanuel Lambardos",
+      "date": "1602",
+      "license": "Public domain",
+      "url": "https://commons.wikimedia.org/wiki/File:John_the_Evangelist_and_Prochorus_by_E.Lambardos_(1602).jpg",
+      "file": "tiles/evangelist.webp",
+      "usedBy": [
+        "tiles/evangelist",
+        "saints/john-the-theologian"
+      ]
+    },
+    "reading-plans": {
+      "title": "Saint Mark the Evangelist",
+      "iconographer": "Emmanuel Tzanes",
+      "date": "1657",
+      "license": "Public domain",
+      "url": "https://commons.wikimedia.org/wiki/File:Tzanes_Emmanuel_-_St_Mark_the_Evangelist_-_Google_Art_Project.jpg",
+      "file": "tiles/reading-plans.webp",
+      "usedBy": [
+        "tiles/reading-plans",
+        "saints/mark-the-evangelist"
+      ]
+    },
+    "sleep": {
+      "title": "The Guardian Angel with Saints Nicholas, Panteleimon, Seraphim of Sarov, Demetrius of Rostov and Theodosius of Chernigov",
+      "iconographer": "Circle of Mikhail Dikarev",
+      "date": "about 1900",
+      "license": "Public domain",
+      "url": "https://commons.wikimedia.org/wiki/File:Guardian_Angel_with_4_saints_circle_of_Dikariev,_circa_1900_(Sotheby%27s).jpg",
+      "file": "tiles/sleep.webp",
+      "usedBy": [
+        "tiles/sleep",
+        "saints/panteleimon"
+      ]
+    },
+    "next-step": {
+      "title": "Monks on the way to a monastery on Mount Athos",
+      "iconographer": "Hermann Corrodi",
+      "date": "by 1905",
+      "license": "Public domain",
+      "url": "https://commons.wikimedia.org/wiki/File:Hermann_Corrodi_Gang_der_M%C3%B6nche_zum_Bergkloster_Athos.jpg",
+      "file": "tiles/next-step.webp",
+      "usedBy": [
+        "tiles/next-step"
+      ]
+    }
+  },
+  "saints": {
+    "demetrios-of-thessalonica": {
+      "title": "Saint Demetrios of Thessalonica",
+      "iconographer": "Anonymous Russian icon painter",
+      "date": "early 1200s",
+      "license": "Public domain",
+      "url": "https://commons.wikimedia.org/wiki/File:Saint_Demetrios_de_Thessalonique.jpg",
+      "file": "saints/demetrios-of-thessalonica.webp",
+      "usedBy": [
+        "saints/demetrios-of-thessalonica"
+      ]
+    },
+    "barbara-the-greatmartyr": {
+      "title": "Saint Barbara",
+      "iconographer": "Anonymous icon painter",
+      "date": "15th century",
+      "license": "Public domain",
+      "url": "https://commons.wikimedia.org/wiki/File:Varvara_icon.jpg",
+      "file": "saints/barbara-the-greatmartyr.webp",
+      "usedBy": [
+        "saints/barbara-the-greatmartyr"
+      ]
+    },
+    "catherine-of-alexandria": {
+      "title": "Saint Catherine",
+      "iconographer": "Anonymous Russian icon painter",
+      "date": "19th century",
+      "license": "Public domain",
+      "url": "https://commons.wikimedia.org/wiki/File:Saint_Catherine_(Russia,_19th_c.,_Hillwood_museum).jpg",
+      "file": "saints/catherine-of-alexandria.webp",
+      "usedBy": [
+        "saints/catherine-of-alexandria"
+      ]
+    },
+    "the-three-holy-hierarchs": {
+      "title": "The Three Holy Hierarchs",
+      "iconographer": "Anonymous Novgorod icon painter",
+      "date": "late 15th to early 16th century",
+      "license": "Public domain",
+      "url": "https://commons.wikimedia.org/wiki/File:Three_Holy_Hierarchs_(Novgorod).jpg",
+      "file": "saints/the-three-holy-hierarchs.webp",
+      "usedBy": [
+        "tiles/three-hierarchs",
+        "saints/the-three-holy-hierarchs"
+      ]
+    },
+    "mary-of-egypt": {
+      "title": "Saint Mary of Egypt",
+      "iconographer": "Russian icon painter of Mstera",
+      "date": "late 19th century",
+      "license": "Public domain",
+      "url": "https://commons.wikimedia.org/wiki/File:Icon_of_Mary_of_Egypt_(Mstera,_19th_c.).jpg",
+      "file": "saints/mary-of-egypt.webp",
+      "usedBy": [
+        "tiles/confession",
+        "saints/mary-of-egypt"
+      ]
+    },
+    "alexander-nevsky": {
+      "title": "Saint Alexander Nevsky, fresco in the Cathedral of the Archangel, Moscow Kremlin",
+      "iconographer": "Anonymous painter",
+      "date": "medieval",
+      "license": "Public domain",
+      "url": "https://commons.wikimedia.org/wiki/File:Alexander_nevskiy_archangelskiy_sobor2.jpg",
+      "file": "saints/alexander-nevsky.webp",
+      "usedBy": [
+        "saints/alexander-nevsky"
+      ]
+    },
+    "olga-equal-to-the-apostles": {
+      "title": "Saint Olga, fresco in Saint Sophia's Cathedral, Kyiv",
+      "iconographer": "Unknown painter",
+      "date": "about 1700",
+      "license": "Public domain",
+      "url": "https://commons.wikimedia.org/wiki/File:Princess_Olga_-_Google_Art_Project.jpg",
+      "file": "saints/olga-equal-to-the-apostles.webp",
+      "usedBy": [
+        "saints/olga-equal-to-the-apostles"
+      ]
+    },
+    "paraskeva": {
+      "title": "Saint Paraskevi",
+      "iconographer": "Anonymous icon painter",
+      "date": "1550 to 1600",
+      "license": "Public domain",
+      "url": "https://commons.wikimedia.org/wiki/File:St_Paraskevi.tif",
+      "file": "saints/paraskeva.webp",
+      "usedBy": [
+        "saints/paraskeva"
+      ]
+    },
+    "seraphim-of-sarov": {
+      "title": "Saint Seraphim of Sarov",
+      "iconographer": "Anonymous Russian icon painter",
+      "date": "after 1903",
+      "license": "Public domain",
+      "url": "https://commons.wikimedia.org/wiki/File:Seraphim_of_Sarov_(after_1903,_priv.coll).jpg",
+      "file": "saints/seraphim-of-sarov.webp",
+      "usedBy": [
+        "saints/seraphim-of-sarov"
+      ]
+    },
+    "spyridon-of-trimythous": {
+      "title": "Saint Spyridon, mosaic at Hosios Loukas",
+      "iconographer": "Anonymous mosaicist",
+      "date": "11th century",
+      "license": "Public domain",
+      "url": "https://commons.wikimedia.org/wiki/File:Agios_Spyridon_Hosios_Loukas.jpg",
+      "file": "saints/spyridon-of-trimythous.webp",
+      "usedBy": [
+        "saints/spyridon-of-trimythous"
+      ]
+    },
+    "mark-the-evangelist": {
+      "title": "Saint Mark the Evangelist",
+      "iconographer": "Emmanuel Tzanes",
+      "date": "1657",
+      "license": "Public domain",
+      "url": "https://commons.wikimedia.org/wiki/File:Tzanes_Emmanuel_-_St_Mark_the_Evangelist_-_Google_Art_Project.jpg",
+      "file": "saints/mark-the-evangelist.webp",
+      "usedBy": [
+        "tiles/reading-plans",
+        "saints/mark-the-evangelist"
+      ]
+    },
+    "john-the-theologian": {
+      "title": "Saint John the Theologian and Prochorus",
+      "iconographer": "Emmanuel Lambardos",
+      "date": "1602",
+      "license": "Public domain",
+      "url": "https://commons.wikimedia.org/wiki/File:John_the_Evangelist_and_Prochorus_by_E.Lambardos_(1602).jpg",
+      "file": "saints/john-the-theologian.webp",
+      "usedBy": [
+        "tiles/evangelist",
+        "saints/john-the-theologian"
+      ]
+    },
+    "romanos-the-melodist": {
+      "title": "Saint Romanos the Melodist, fresco in the Church of the Theotokos Peribleptos, Ohrid",
+      "iconographer": "Michael and Eutychios",
+      "date": "14th century",
+      "license": "Public domain",
+      "url": "https://commons.wikimedia.org/wiki/File:Paintings_in_the_Church_of_the_Theotokos_Peribleptos_of_Ohrid_0378.JPG",
+      "file": "saints/romanos-the-melodist.webp",
+      "usedBy": [
+        "tiles/romanos",
+        "saints/romanos-the-melodist"
+      ]
+    },
+    "panteleimon": {
+      "title": "The Guardian Angel with Saints Nicholas, Panteleimon, Seraphim of Sarov, Demetrius of Rostov and Theodosius of Chernigov",
+      "iconographer": "Circle of Mikhail Dikarev",
+      "date": "about 1900",
+      "license": "Public domain",
+      "url": "https://commons.wikimedia.org/wiki/File:Guardian_Angel_with_4_saints_circle_of_Dikariev,_circa_1900_(Sotheby%27s).jpg",
+      "file": "saints/panteleimon.webp",
+      "usedBy": [
+        "tiles/sleep",
+        "saints/panteleimon"
+      ]
+    }
+  }
+}

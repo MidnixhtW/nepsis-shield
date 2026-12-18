@@ -12,6 +12,11 @@ import { classes } from "@/lib/classes";
 import { COMMONS_CREDITS } from "@/lib/tilePictures";
 import css from "./About.module.css";
 
+// One line per work: a Commons icon cut for both a tile and a saint is credited once.
+const COMMONS_WORKS = COMMONS_CREDITS.filter(
+  (credit, index, all) => all.findIndex((other) => (other.url ?? other.title) === (credit.url ?? credit.title)) === index,
+);
+
 function Section({ id, title, children }: { id: string; title: string; children: ReactNode }) {
   return (
     <section aria-labelledby={id} className={css.section}>
@@ -153,8 +158,8 @@ export default function About() {
               Public Bible libraries that supply the Scripture text for each reading.
             </Source>
             <Source name="Wikimedia Commons" href="https://commons.wikimedia.org">
-              The historic icons on Today and on the tiles, public-domain works kept on this site. More will follow on the
-              other tiles and beside the saints.
+              The historic icons on Today, on the tiles and beside the saints, public-domain works kept on this site. Each
+              is credited with its painter below.
             </Source>
             <li className={css.quiet}>
               New King James Version® copyright © 1982 by Thomas Nelson. Brenton&rsquo;s Septuagint, the KJV, the WEB and the
@@ -169,7 +174,7 @@ export default function About() {
             <span aria-hidden className={css.sourcesToggle}>+</span>
           </summary>
           <ul className={css.sourceList}>
-            {COMMONS_CREDITS.map((credit) => (
+            {COMMONS_WORKS.map((credit) => (
               <li key={`${credit.kind}-${credit.slug}`}>
                 {credit.url ? (
                   <a href={credit.url} target="_blank" rel="noopener noreferrer" className={classes(css.link, css.sourceLink)}>
@@ -187,8 +192,8 @@ export default function About() {
               </li>
             ))}
             <li className={css.quiet}>
-              Made for Nepsis Shield with ElevenLabs: the gold marks, the frames and dividers, the pictures of a church, a library
-              and a monastery on a hill, and the prayer rope and rosary drawings, with the small icon of the Mother of God and the
+              Made for Nepsis Shield with ElevenLabs: the gold marks, the frames and dividers, the pictures of a church and a
+              library, and the prayer rope and rosary drawings, with the small icon of the Mother of God and the
               two angels on the rosary. Every other icon of Christ, the Mother of God and the saints is a historic work.
             </li>
           </ul>

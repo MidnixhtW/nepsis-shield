@@ -14,6 +14,14 @@ export const CURRENT_VERSION = __APP_VERSION__.replace(/\.0$/, "");
 // Newest first. Written for the people using the app, not for developers.
 export const RELEASE_NOTES: ReleaseNote[] = [
   {
+    version: "1.6.2",
+    date: "December 18, 2026",
+    title: "Real icons on more tiles and saints",
+    changes: [
+      "Twelve more tiles and fourteen saints now show historic icons, among them the Mystical Supper, St Mary of Egypt, St Seraphim and St Olga. About lists each one with its painter, date and source.",
+    ],
+  },
+  {
     version: "1.6.1",
     date: "December 18, 2026",
     title: "Steadier prayer screens, and no visit counts",
