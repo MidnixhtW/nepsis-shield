@@ -59,12 +59,6 @@
   color: hsl(var(--ink-soft));
 }
 
-.listenLabel {
-  margin-left: var(--space-2);
-  font-size: var(--text-xs);
-  line-height: var(--leading-snug);
-}
-
 .lines {
   margin-top: var(--space-2);
   font-size: var(--text-base);

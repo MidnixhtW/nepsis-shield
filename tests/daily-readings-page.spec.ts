@@ -40,7 +40,7 @@ const DAY = {
   ],
 };
 
-async function openReadings(page: Page, theme = "parchment") {
+async function openReadings(page: Page, theme = "iconostasis") {
   await page.addInitScript((name) => {
     localStorage.setItem("ortho-companion:tactical-appearance", name);
     localStorage.setItem("nepsis:theme-chosen", JSON.stringify({ __wrapped: 1, v: true, ts: Date.now() }));
@@ -109,7 +109,7 @@ test("without a name from the calendar the date heads the page", async ({ page }
   await expect(page.getByRole("article", { name: "Friday, December 18" })).toBeVisible();
 });
 
-for (const theme of ["parchment", "vigil"]) {
+for (const theme of ["iconostasis", "night-watch"]) {
   for (const width of [390, 1440]) {
     test(`readings page in ${theme} at ${width}px stays inside the screen`, async ({ page }, testInfo) => {
       await page.setViewportSize({ width, height: width < 600 ? 844 : 900 });

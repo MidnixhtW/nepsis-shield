@@ -19,6 +19,7 @@ import { classes } from "@/lib/classes";
 import { getTradition, isEasternCatholic } from "@/lib/tradition";
 import { useCopied } from "@/hooks/useCopied";
 import { AddToMyPrayers } from "@/components/app/AddToMyPrayers";
+import { ListenButton } from "@/components/app/ListenButton";
 import { needTitle } from "@/lib/myPrayers";
 import { SAINT_PAGE_FIT, placementKey } from "@/lib/prayerPlacement";
 import css from "./Saints.module.css";
@@ -49,7 +50,7 @@ function SaintRow({ saint, today }: { saint: BrowsedSaint; today: Date }) {
   const isToday = saint.today || (saint.date ? isSameDay(saint.date, today) : false);
   const inner = (
     <>
-      <SaintPlate name={saint.name} />
+      <SaintPlate name={saint.name} slug={saint.slug} />
       <span className={css.saintText}>
         <span className={css.saintName}>{saint.name}</span>
         {saint.date || isToday ? (
@@ -272,6 +273,7 @@ export default function Saints() {
                   </summary>
 
                   <div className={css.patronBody}>
+                    <ListenButton name={needTitle(item.saints, item.need)} lines={[item.prayer]} />
                     <p className={classes("scripture-text", css.patronPrayer)}>{item.prayer}</p>
                     <div className={css.patronActions}>
                       <CopyPrayerButton prayer={item.prayer} />

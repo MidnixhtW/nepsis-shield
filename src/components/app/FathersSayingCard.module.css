@@ -1,33 +1,57 @@
 .section {
+  display: grid;
+  justify-items: center;
   padding-block: var(--space-4);
+  text-align: center;
+}
+
+/* The painted scroll dividers, kept small so they frame the saying rather than outweigh it. */
+.divider {
+  display: block;
+  width: min(13rem, 60%);
+  height: auto;
 }
 
 /* The father's name first, then the saying, as a quotation is set in a book. */
 .figure {
   display: flex;
   flex-direction: column;
+  align-items: center;
+  margin-block: var(--space-3);
 }
 
+/* Small capitals, spaced, in gold. */
 .who {
-  font-size: var(--text-sm);
+  font-family: var(--font-heading);
+  font-size: var(--text-base);
   line-height: var(--leading-body);
   font-weight: 600;
-  color: hsl(var(--ink-soft));
+  font-variant-caps: all-small-caps;
+  letter-spacing: 0.12em;
+  color: hsl(var(--gilt));
 }
 
 .saying {
   margin-top: var(--space-2);
-  max-width: var(--measure);
+  max-width: 34ch;
   font-size: var(--text-xl);
   line-height: var(--leading-snug);
-  text-wrap: pretty;
+  text-wrap: balance;
+  color: hsl(var(--ink));
+}
+
+@media (min-width: 40rem) {
+  .saying {
+    font-size: var(--text-2xl);
+  }
 }
 
 .footer {
-  margin-top: var(--space-4);
+  margin-top: var(--space-3);
   display: flex;
   flex-wrap: wrap;
   align-items: center;
+  justify-content: center;
   gap: var(--space-2) var(--space-4);
 }
 

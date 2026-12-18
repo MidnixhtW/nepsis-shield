@@ -27,7 +27,7 @@ import { FeastGreetingCard } from "@/components/app/FeastGreetingCard";
 import { GroundResetDialog } from "@/components/app/GroundMeNow";
 import { TodayMoments } from "@/components/app/TodayMoments";
 import { FathersSayingCard } from "@/components/app/FathersSayingCard";
-import { PrayNowCard } from "@/components/app/PrayNowCard";
+import { TodayFeatured } from "@/components/app/PrayNowCard";
 import { TodayQuickRow } from "@/components/app/TodayQuickRow";
 import { VerseOfDayCard } from "@/components/app/VerseOfDayCard";
 import { PatronCard } from "@/components/app/PatronCard";
@@ -108,10 +108,10 @@ export function TodayOverview({ onNavigate, onOpenRoute }: {
     <div className={css.page}>
       <div className={css.columns}>
         <div className={css.lead}>
-          {/* The prayer for the hour leads, as one large card with the day's icon, and is the page's first heading. At
-              night it is the night prayers, with Sleep. The day's feast or season follows it, smaller. */}
+          {/* The prayer for the hour leads, as the first of the featured cards in the gold frame, and is the page's first
+              heading. At night it is the night prayers, with Sleep. The day's feast or season follows, smaller. */}
           <div className={css.featured}>
-            <PrayNowCard lead today={today} calendar={settings.calendarMode} />
+            <TodayFeatured today={today} calendar={settings.calendarMode} data={q.data} />
             <DayIconBanner
               compact
               headingLevel="h2"

@@ -9,6 +9,8 @@ import {
 } from "@/components/ui/dialog";
 import { type ResponderMode } from "@/lib/responderMode";
 import { BreathingRing } from "@/components/app/BreathingRing";
+import { GROUND_STEPS as steps } from "@/content/groundReset";
+import { ListenButton } from "@/components/app/ListenButton";
 import css from "./GroundMeNow.module.css";
 
 const groundingLines: Record<ResponderMode, string> = {
@@ -21,25 +23,6 @@ const groundingLines: Record<ResponderMode, string> = {
   chaplain: "Presence pause: listen first, speak softly, do not carry the whole sorrow alone.",
   civilian: "Daily pause: breathe, drop your shoulders, say a short prayer, then take the next step.",
 };
-
-const steps = [
-  {
-    title: "Breathe",
-    body: "Inhale for 4, hold for 2, exhale for 6. Repeat three times before deciding anything else.",
-  },
-  {
-    title: "Orient",
-    body: "Name five things you see, four sounds you hear, and one safe next action within reach.",
-  },
-  {
-    title: "Pray",
-    body: "Lord Jesus Christ, Son of God, have mercy on me. Give me one clear breath and one faithful next step. Amen.",
-  },
-  {
-    title: "Act",
-    body: "Do only the next right thing: call for help, check your partner, document, hydrate, or step away if safe.",
-  },
-];
 
 // The four reset steps. Shown in the reset dialog, and inline during first-time setup.
 export function GroundResetPanel({ onExit, inDialog = false }: { onExit: () => void; inDialog?: boolean }) {
@@ -60,6 +43,7 @@ export function GroundResetPanel({ onExit, inDialog = false }: { onExit: () => v
         If you are in immediate danger, follow emergency procedures first. These steps are for when you are safe enough to pause.
       </Description>
 
+      {current.prayer ? <ListenButton name="Prayer for a hard moment" lines={[current.body]} /> : null}
       <div className={css.body}>
         {stepIndex === 0 ? <BreathingRing /> : null}
         {current.body}

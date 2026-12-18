@@ -23,7 +23,7 @@
   flex-shrink: 0;
   height: 2.25rem;
   width: 2.25rem;
-  color: hsl(var(--ink));
+  color: hsl(var(--gilt));
 }
 
 .name {
@@ -35,7 +35,26 @@
   letter-spacing: var(--heading-tracking);
   font-size: var(--text-base);
   line-height: var(--leading-body);
-  color: hsl(var(--ink));
+  color: hsl(var(--gilt));
+}
+
+/* On Today the name is the page's title in the gold serif, as large as the bar allows. */
+.nameTitle {
+  font-size: var(--text-xl);
+  line-height: var(--leading-tight);
+}
+
+/* On a phone the title stands alone, as on the mockup, so the whole name fits beside the three buttons. */
+@media (max-width: 39.99rem) {
+  .home:has(.nameTitle) .mark {
+    display: none;
+  }
+}
+
+@media (min-width: 40rem) {
+  .nameTitle {
+    font-size: var(--text-2xl);
+  }
 }
 
 /* Off Today, the name is seen only from 1120px; narrower, the mark stands alone and the name is still read. */
@@ -82,15 +101,45 @@
   height: 18px;
 }
 
-.menuButton {
-  color: hsl(var(--ink));
+/* The header's buttons: round, in a thin gold ring on the page colour. */
+.roundButton {
+  display: inline-flex;
+  width: var(--tap);
+  height: var(--tap);
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid hsl(var(--gilt) / 0.8);
+  border-radius: 9999px;
+  background: hsl(var(--leaf));
+  color: hsl(var(--gilt));
+  transition: background-color var(--fast) var(--ease);
 }
 
-/* Help now: a plain word, so it reads as type and not as a stock symbol. */
+@media (hover: hover) {
+  .roundButton:hover {
+    background: hsl(var(--hover));
+  }
+}
+
+.bell {
+  width: 1.625rem;
+  height: 1.625rem;
+}
+
+.menuButton {
+  border-radius: 9999px;
+  color: hsl(var(--gilt));
+}
+
+/* Help now: the same gold ring drawn round its words, so it reads as type and not as a stock symbol. */
 .helpButton {
   height: var(--tap);
   min-width: var(--tap);
-  padding-inline: var(--space-3);
+  padding-inline: var(--space-4);
+  border: 1px solid hsl(var(--gilt) / 0.8);
+  border-radius: 9999px;
+  background: hsl(var(--leaf));
   font-family: var(--font-ui);
   font-size: var(--text-sm);
   line-height: var(--leading-body);

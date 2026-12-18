@@ -97,18 +97,29 @@
   object-fit: cover;
 }
 
-/* Where there is no icon, a flat plate in the theme's quiet colour with one of the app's own marks in gilt. */
+/* Where there is no picture, a plate in the theme's quiet colour inside the gold square frame (the art file, laid as a
+   border image), with the place's gold mark. */
 .plate {
   display: grid;
   width: 100%;
   height: 100%;
   place-items: center;
-  color: hsl(var(--gilt));
+  border: 14px solid transparent;
+  border-image: url("/art/ornaments/frame-square.webp") 110 / 14px / 0 stretch;
 }
 
-.plate > svg {
-  width: 3rem;
-  height: 3rem;
+/* Night watch keeps every colour red (motion.css dims each img); a border image escapes that filter, so the gold
+   frame gives way to a plain line in the theme's own colour. */
+:global(html.night-watch) .plate {
+  border-image: none;
+  border-color: hsl(var(--field-line));
+  border-width: 1px;
+}
+
+.mark {
+  width: 4rem;
+  height: 4rem;
+  object-fit: contain;
 }
 
 .cardTitle {

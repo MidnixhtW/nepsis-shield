@@ -1,42 +1,35 @@
-import type { ComponentType, ReactNode, SVGProps } from "react";
-import { Bell, Calendar, Clock, Moon, Sun, Volume } from "@/components/icons";
+import { useEffect, useState, type ReactNode } from "react";
 import { Link } from "react-router";
 import { buttonVariants } from "@/components/ui/button";
 import { FavoriteStar } from "@/components/app/FavoriteStar";
 import { PageHead } from "@/components/app/PageHead";
-import {
-  CenserIcon,
-  ChaliceIcon,
-  ChurchDomeIcon,
-  GospelBookIcon,
-  IconPanelIcon,
-  PrayerRopeIcon,
-  SaintHaloIcon,
-  ThreeBarCrossIcon,
-  VigilLampIcon,
-} from "@/components/app/OrthodoxMotifs";
+import { classes } from "@/lib/classes";
+import { goldMark, pictureFor, type GoldMark } from "@/lib/tilePictures";
 import css from "./SectionLauncher.module.css";
 
-// The app's own marks, drawn on a plain plate when a tile has no icon of its own.
+// The gold mark on a tile's plate when the place has no picture. The names are the tiles' own; the marks are objects
+// only (a censer, a lamp, a cross), never a holy figure, so a saint or an icon panel shows the cross.
 const GLYPHS = {
-  censer: CenserIcon,
-  chalice: ChaliceIcon,
-  church: ChurchDomeIcon,
-  gospel: GospelBookIcon,
-  panel: IconPanelIcon,
-  rope: PrayerRopeIcon,
-  saint: SaintHaloIcon,
-  cross: ThreeBarCrossIcon,
-  lamp: VigilLampIcon,
-  bell: Bell,
-  calendar: Calendar,
-  clock: Clock,
-  moon: Moon,
-  sun: Sun,
-  sound: Volume,
-} satisfies Record<string, ComponentType<SVGProps<SVGSVGElement>>>;
+  censer: "censer",
+  chalice: "chalice",
+  church: "church",
+  gospel: "gospel",
+  panel: "cross",
+  rope: "rope",
+  saint: "cross",
+  cross: "cross",
+  lamp: "lamp",
+  bell: "bell",
+  calendar: "calendar",
+  clock: "clock",
+  moon: "moon",
+  sun: "sun",
+  sound: "bells",
+} satisfies Record<string, GoldMark>;
 
 export type TileGlyph = keyof typeof GLYPHS;
+
+export const glyphMark = (glyph: TileGlyph | undefined): GoldMark => GLYPHS[glyph ?? "cross"];
 
 export type LauncherTile = {
   /** In-app link the tile opens, such as /pray?tab=services. */
@@ -49,9 +42,29 @@ export type LauncherTile = {
   cta?: string;
   /** The icon that pictures it, from public/icons/tiles (e.g. "pantocrator"). */
   art?: string;
-  /** For a tile with no icon: the mark drawn on its plate. A cross unless set. */
+  /** A picture by its full address, such as the feast's own icon from public/icons/days. */
+  picture?: string;
+  /** For a tile with no picture: the gold mark on its plate. A cross unless set. */
   glyph?: TileGlyph;
 };
+
+/** A tile's picture: its own icon, else the one kept for its address (lib/tilePictures), else none. */
+export const tilePicture = (tile: LauncherTile) => (tile.art ? tileArt(tile.art) : tile.picture ?? pictureFor(tile.to));
+
+/**
+ * A picture that falls back to a plate with a gold mark when there is none or its file is missing. Decorative: the
+ * place's name is always written beside it.
+ */
+export function TilePicture({ src, mark, artClass, plateClass, markClass }: { src?: string; mark: GoldMark; artClass: string; plateClass: string; markClass: string }) {
+  const [failed, setFailed] = useState(false);
+  useEffect(() => setFailed(false), [src]);
+  if (src && !failed) return <img src={src} alt="" loading="lazy" decoding="async" className={artClass} onError={() => setFailed(true)} />;
+  return (
+    <span className={plateClass} aria-hidden>
+      <img src={goldMark(mark)} alt="" decoding="async" className={markClass} />
+    </span>
+  );
+}
 
 export const tileArt = (key: string) => `/icons/tiles/${key}.webp`;
 
@@ -70,9 +83,8 @@ export function SectionLauncher({ groups, lead }: { groups: LauncherGroup[]; lea
   );
 }
 
-// Two across on a phone, three or four on wider screens. Each tile is its picture (an icon, or a plain plate with one
-// of our marks) with the name on a solid band of the page colour across its foot, so the text reads the same in
-// every theme.
+// Two across on a phone, three or four on wider screens. Each tile is its picture (an icon, a painting, or a framed
+// plate with a gold mark) with the name on a solid band of the page colour across its foot.
 function TileGroup({ group }: { group: LauncherGroup }) {
   return (
     <section aria-labelledby={groupId(group.title)}>
@@ -91,17 +103,10 @@ function TileGroup({ group }: { group: LauncherGroup }) {
 }
 
 function Tile({ tile }: { tile: LauncherTile }) {
-  const Glyph = GLYPHS[tile.glyph ?? "cross"];
   return (
     <Link to={tile.to} className={css.tile}>
-      <span className={`icon-panel ${css.picture}`}>
-        {tile.art ? (
-          <img src={tileArt(tile.art)} alt="" loading="lazy" decoding="async" className={css.art} />
-        ) : (
-          <span className={css.plate} aria-hidden>
-            <Glyph className={css.glyph} />
-          </span>
-        )}
+      <span className={classes("icon-panel", css.picture)}>
+        <TilePicture src={tilePicture(tile)} mark={glyphMark(tile.glyph)} artClass={css.art} plateClass={css.plate} markClass={css.glyph} />
         <span className={css.band}>
           <span className={css.tileName}>{tile.label}</span>
           {tile.hint ? <span className={css.tileHint}>{tile.hint}</span> : null}
@@ -120,20 +125,21 @@ function groupId(title: string) {
 // The prayer for this hour, or where you left off: its icon uncropped, with the name and one button as the caption.
 function LeadCard({ tile }: { tile: LauncherTile }) {
   const meta = tile.duration;
+  const art = tilePicture(tile);
   return (
     <Link to={tile.to} className={css.lead}>
       <figure>
-        {tile.art ? (
+        {art ? (
           <div className={css.leadArt}>
             <img
-              src={tileArt(tile.art)}
+              src={art}
               alt=""
               decoding="async"
               className={`icon-panel ${css.leadImage}`}
             />
           </div>
         ) : null}
-        <figcaption className={tile.art ? css.leadCaption : `${css.leadCaption} ${css.leadCaptionRuled}`}>
+        <figcaption className={art ? css.leadCaption : `${css.leadCaption} ${css.leadCaptionRuled}`}>
           <span className={css.leadText}>
             <span className={css.leadTitle}>{tile.label}</span>
             {meta ? <span className={css.leadMeta}>{meta}</span> : null}

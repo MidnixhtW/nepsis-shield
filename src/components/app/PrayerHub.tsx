@@ -22,6 +22,7 @@ import { LectioDivina } from "@/components/app/LectioDivina";
 import { WesternCompline, WesternEveningPrayer, WesternMorningPrayer } from "@/components/app/WesternCompline";
 import { GREAT_FEASTS } from "@/content/greatFeasts";
 import { feastDate } from "@/lib/churchGuide";
+import { dayIcon } from "@/lib/dayIcon";
 import { isoDate, type ChurchCalendar } from "@/lib/fastingSeasons";
 import { NovenaTracker } from "@/components/app/NovenaTracker";
 import { PrayerSearch } from "@/components/app/PrayerSearch";
@@ -60,7 +61,7 @@ const launcher: LauncherGroup[] = [
       { to: "/pray?tab=lectio", art: "transfiguration", label: "Lectio Divina", hint: "Pray slowly with today's Gospel" },
     ],
   },
-  // Tiles with no icon of their own show a plain plate with one of the app's marks.
+  // Tiles with no icon of their own take a picture kept for their address (lib/tilePictures) or a plate with a gold mark.
   {
     title: "With the Church",
     tiles: [
@@ -95,7 +96,9 @@ function feastTile(now: Date, calendar: ChurchCalendar): LauncherTile | null {
   const day = isoDate(now);
   const feast = GREAT_FEASTS.find((item) => isoDate(feastDate(item, now.getFullYear(), calendar)) === day);
   if (!feast) return null;
-  return { to: `/feasts/${feast.slug}`, glyph: "panel", label: feast.name, hint: "Today's feast" };
+  // The feast's own icon, the one Today shows, when the day's icon is the feast's.
+  const icon = dayIcon(now, calendar);
+  return { to: `/feasts/${feast.slug}`, picture: icon.kind === "feast" ? icon.imageUrl : undefined, glyph: "cross", label: feast.name, hint: "Today's feast" };
 }
 
 const titles: Record<PrayerTab, string> = {

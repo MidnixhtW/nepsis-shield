@@ -4,11 +4,12 @@ import { getTradition, isEasternCatholic } from "@/lib/tradition";
 import { Link, useSearchParams } from "react-router";
 import { SHARED_PRAYERS, WESTERN_PRAYERS, type SharedPrayer } from "@/content/sharedPrayers";
 import { litanyOfHumility, LITANY_OF_HUMILITY_NOTE } from "@/content/litanyOfHumility";
-import { ExternalLink, Star, Stop, Volume } from "@/components/icons";
+import { ExternalLink, Star } from "@/components/icons";
 import { prayerNarration } from "@/content/services/narration";
+import { PRAYERS_FOR_NOW } from "@/content/prayersForNow";
 import { clipUrl, useReader } from "@/lib/narration";
 import { spokenText } from "@/lib/narrationText";
-import { canPlayItems, startNarration, stopReadAloud, useReadAloud } from "@/lib/readAloud";
+import { ListenButton } from "@/components/app/ListenButton";
 
 import {
   Accordion,
@@ -52,30 +53,18 @@ const SAME_AS_BOOK: Record<string, string> = {
   "absent-liturgy": "shared:absent-from-liturgy",
 };
 
-// Each prayer can be read aloud on its own, from the chosen reader's recording or the phone's voice.
+// Each prayer can be read aloud on its own, from the chosen reader's recording or the phone's voice. A recording
+// made with the title said first is used when there is one; otherwise the recording of the lines alone, which is
+// the same one the daily prayers play when this prayer is added to them.
 function PrayerBlock({ id, title, lines, add }: { id?: string; title: string; lines: string[]; add?: AddablePrayer | null }) {
   const [reader] = useReader();
-  const reading = useReadAloud();
   const spoken = prayerNarration(title, lines);
-  const part = { text: spokenText(spoken), audio: clipUrl(reader, spoken) };
-  const playing = reading.title === title;
+  const part = { text: spokenText(spoken), audio: clipUrl(reader, spoken) ?? clipUrl(reader, lines) };
   return (
     <div id={id} className={classes(css.panel, css.tinted)} data-prayer={prayerAnchor(title)}>
       <div className={css.panelHeader}>
         <h3 className={css.panelTitle}>{title}</h3>
-        {canPlayItems([part]) ? (
-          <Button
-            type="button"
-            variant="ghost"
-            size="sm"
-            className={css.listen}
-            aria-label={playing ? `Stop reading ${title}` : `Listen to ${title}`}
-            onClick={() => (playing ? stopReadAloud() : startNarration(title, [part]))}
-          >
-            {playing ? <Stop /> : <Volume />}
-            <span className={css.listenLabel}>{playing ? "Stop" : "Listen"}</span>
-          </Button>
-        ) : null}
+        <ListenButton name={title} parts={[part]} placement="end" className={css.listen} />
       </div>
       <div className={`scripture-text ${css.lines}`}>
         {lines.map((l, idx) => (
@@ -91,7 +80,10 @@ function SharedPrayerBlock({ prayer }: { prayer: SharedPrayer }) {
   const add = SAME_AS_BOOK[prayer.id] ? bookPrayer(SAME_AS_BOOK[prayer.id]) : sharedPrayer(prayer.id, prayer.title);
   return (
     <div className={classes(css.panel, css.tinted)} data-prayer={prayer.id}>
-      <p className={css.sharedTitle}>{prayer.title}</p>
+      <div className={css.panelHeader}>
+        <p className={css.sharedTitle}>{prayer.title}</p>
+        <ListenButton name={prayer.title} lines={prayer.lines} placement="end" className={css.listen} />
+      </div>
       <p className={css.origin}>{prayer.origin}</p>
       <div className={`scripture-text ${css.lines} ${css.linesAfterNote}`}>
         {prayer.lines.map((line, index) => (
@@ -130,38 +122,12 @@ function LinkRow({
   );
 }
 
-// Opened from a help choice (Angry, Proud, Missing church): the prayer for that moment comes first, open, above the book.
-const ST_EPHREM = SHARED_PRAYERS.find((prayer) => prayer.id === "st-ephrem");
-const FOR_NOW: Record<string, { title: string; first: string; prayers: SharedPrayer[] }> = {
-  angry: {
-    title: "When anger rises",
-    first: "Stop before you speak or act. Breathe slowly three times, and pray these words quietly.",
-    prayers: [
-      { id: "anger-jesus-prayer", title: "The Jesus Prayer", origin: "Say it slowly with each breath, as many times as you need.", lines: ["Lord Jesus Christ, Son of God, have mercy on me, a sinner."] },
-      { id: "anger-guard", title: "Guard my words", origin: "From the Life and service guide.", lines: ["Lord Jesus Christ, guard my mind, my words, and my hands. Make me watchful without fear, firm without anger, and merciful without weakness. Amen."] },
-      ...(ST_EPHREM ? [ST_EPHREM] : []),
-    ],
-  },
-  proud: {
-    title: "Asking for humility",
-    first: "Pray slowly. Let each line land before the next.",
-    prayers: [
-      ...(ST_EPHREM ? [ST_EPHREM] : []),
-      { id: "litany-of-humility", title: "Litany of Humility", origin: LITANY_OF_HUMILITY_NOTE, lines: litanyOfHumility },
-    ],
-  },
-  away: {
-    title: "When you cannot be at Liturgy",
-    first: "Turn toward your parish in heart, and pray with the Church from where you are.",
-    prayers: [{ id: "absent-liturgy", title: "When I cannot be at Liturgy", origin: "Prayed in union with the Liturgy wherever it is served today.", lines: absentFromLiturgyPrayer }],
-  },
-};
 
 export function PrayerBook({ showRule = true }: { showRule?: boolean }) {
   const [saintFilter, setSaintFilter] = useState<string>("all");
   const [searchParams] = useSearchParams();
   const { settings } = useSettings();
-  const forNowBase = FOR_NOW[searchParams.get("for") ?? ""];
+  const forNowBase = PRAYERS_FOR_NOW[searchParams.get("for") ?? ""];
   // ?section= opens one part of the book and ?find= scrolls to one prayer in it, as the prayer search links to them.
   const section = searchParams.get("section") ?? undefined;
   const find = searchParams.get("find") ?? "";
@@ -621,6 +587,7 @@ export function PrayerBook({ showRule = true }: { showRule?: boolean }) {
                             </p>
                           ) : null}
                         </div>
+                        <ListenButton name={p.title} lines={p.lines} placement="end" className={css.listen} />
                       </div>
 
                       <div className={`scripture-text ${css.lines} ${css.linesAfterNote}`}>

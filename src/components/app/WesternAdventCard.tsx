@@ -2,6 +2,7 @@ import { format } from "date-fns";
 import { Card } from "@/components/ui/card";
 import { ADVENT_WEEKS, adventStart, adventWeek } from "@/content/westernAdvent";
 import { classes } from "@/lib/classes";
+import { ListenButton } from "@/components/app/ListenButton";
 import css from "./WesternAdventCard.module.css";
 
 // The Advent wreath, for Western Rite users: shown on Today from the first Sunday of Advent until Christmas Eve, with
@@ -49,6 +50,7 @@ export function WesternAdventCard({ today }: { today: Date }) {
       </div>
       <figure className={css.collect}>
         <figcaption className={css.collectTitle}>Collect for {format(sunday, "MMMM d")}</figcaption>
+        <ListenButton name={`Collect for ${format(sunday, "MMMM d")}`} lines={[current.collect]} />
         <p className={`scripture-text ${css.collectText}`}>{current.collect}</p>
       </figure>
       <p className={css.note}>

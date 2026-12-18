@@ -16,6 +16,7 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import css from "./PrayerMemorizer.module.css";
 import { AddToMyPrayers } from "@/components/app/AddToMyPrayers";
+import { ListenButton } from "@/components/app/ListenButton";
 import { learnFit } from "@/lib/prayerPlacement";
 import { PRAYER_GROUPS, PRAYERS_TO_LEARN, findPrayerToLearn, type PrayerToLearn } from "@/content/prayersToLearn";
 import {
@@ -262,6 +263,7 @@ function PrayerPractice({ prayer }: { prayer: PrayerToLearn }) {
             <h2 className={css.title}>{prayer.title}</h2>
             <p className={css.meta}>{prayer.hint}</p>
           </div>
+          <ListenButton name={prayer.title} lines={prayer.sections} placement="end" />
         </div>
         <AddToMyPrayers prayer={learnPrayer(prayer)} className={css.addToPrayers} />
         <p className={classes("meta-label", css.knownLine)}>

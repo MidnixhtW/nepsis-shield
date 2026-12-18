@@ -1,160 +1,49 @@
-/* Theme tokens. Ten themes, each taken from something in church life, plus "Follow the Church year" (ids seasonal
-   and seasonal-light), which wears one of the ten by season: the light one or the dark one as the phone is set.
-   Every block sets every colour, so no theme shows through another. All blocks share one specificity (html or
-   html:where), so a later block wins where two match: seasonal and seasonal-light fall back to Parchment and Vigil,
-   and the season picks another theme below them. Red (action, rubric) is kept for rubrics and the one main action.
-   Old ids: red-dark became vigil (ThemeProvider and public/theme-boot.js move it). */
+/* Theme tokens. The app is dark only: four themes, each taken from something in church life. Iconostasis (black,
+   gold and wine) is the default and also the page before any theme is known. Every block sets every colour, so no
+   theme shows through another. All blocks share one specificity (html or html:where), so a later block wins where two
+   match. Red (action, rubric) is kept for rubrics and the one main action; --banner is the wine surface for the one
+   notice banner, and --text-scrim is the solid translucent band that text sits on over a picture.
+   Retired ids (the six light themes, Olive and brass "dark", Lenten, Follow the Church year "seasonal" and
+   "seasonal-light", and the older "red-dark") are moved by ThemeProvider and public/theme-boot.js. Printing keeps
+   black on white in print.css. */
 @layer base {
-  /* Parchment: warm paper, black ink, cinnabar. Also the page before any theme is known. */
+    /* Iconostasis: the black, gold and wine of an icon screen by lamplight. The default. */
   html,
-  html:where(.parchment, .seasonal-light, .seasonal-light[data-season="ordinary"], .seasonal-light[data-season="nativity-fast"]) {
-    color-scheme: light;
-    --page: 40 33% 93%;
-    --ink: 30 15% 9%;
-    --leaf: 40 40% 97%;
-    --leaf-ink: 30 15% 9%;
-    --float: 40 40% 97%;
-    --float-ink: 30 15% 9%;
-    --action: 6 75% 36%;
-    --on-action: 40 40% 97%;
-    --quiet: 38 24% 86%;
-    --on-quiet: 30 15% 9%;
-    --wash: 38 24% 88%;
-    --ink-soft: 30 12% 30%;
-    --gilt: 34 62% 27%;
-    --on-gilt: 40 40% 97%;
-    --hover: 38 24% 89%;
-    --danger: 352 60% 30%;
-    --on-danger: 40 40% 97%;
-    --rule: 36 18% 78%;
-    --field-line: 32 12% 45%;
-    --focus: 34 62% 27%;
-    --rubric: 6 75% 34%;
-    --brass: 38 50% 34%;
-    --success: 140 40% 25%;
-    --season: 215 34% 34%; /* A fallback only: the season rules below set --season for every theme. */
-    --shadow-pop: 0 0 0 1px hsl(var(--rule)), 0 2px 6px hsl(30 15% 9% / 0.1);
+  html:where(.iconostasis) {
+    color-scheme: dark;
+    --page: 40 12% 4.9%; /* #0E0D0B */
+    --ink: 40 45.5% 87.1%; /* #EDE3CF ivory */
+    --leaf: 22 18.2% 8.6%; /* #1A1512 */
+    --leaf-ink: 40 45.5% 87.1%;
+    --float: 22 18.2% 8.6%;
+    --float-ink: 40 45.5% 87.1%;
+    --action: 355 55.2% 45.5%; /* #B4343F wine red */
+    --on-action: 40 45.5% 87.1%;
+    --quiet: 349 35.5% 12.2%; /* #2A1418 wine black */
+    --on-quiet: 40 45.5% 87.1%;
+    --wash: 20 21.4% 11%; /* #221A16 */
+    --ink-soft: 39 21.3% 65.1%; /* #B9AC93 */
+    --gilt: 42 59.4% 63.3%; /* #D9B86A gold */
+    --on-gilt: 40 12% 4.9%;
+    --hover: 18 20.6% 12.4%; /* #261D19 */
+    --danger: 357 72.1% 73.3%; /* #EC8A8F */
+    --on-danger: 40 12% 4.9%;
+    --rule: 40 36.4% 25.9%; /* #5A4A2A dark gold, for lines that only separate */
+    --field-line: 40 24.4% 44.1%; /* #8C7A55, borders that mark a control */
+    --focus: 42 59.4% 63.3%;
+    --rubric: 4 67.5% 62.5%; /* #E0675F */
+    --brass: 41 50.7% 57.1%; /* #C9A55A */
+    --success: 122 28.1% 65.1%; /* #8DBF8F */
+    --banner: 350 58% 22%; /* #591822 wine, the notice banner */
+    --on-banner: 40 45.5% 87.1%;
+    --text-scrim: 0 0% 0% / 0.7; /* use as hsl(var(--text-scrim)) under text on a picture */
+    --season: 215 40% 66%; /* A fallback only: the season rules below set --season for every theme. */
+    --shadow-pop: 0 0 0 1px hsl(var(--rule)), 0 2px 8px hsl(0 0% 0% / 0.4);
     --radius: 0.25rem;
   }
 
-  /* Gesso and lapis: the white ground of an icon panel, lapis blue and ochre. */
-  html:where(.blue-cream, .seasonal-light[data-season="theotokos"]) {
-    color-scheme: light;
-    --page: 45 30% 96%;
-    --ink: 222 45% 14%;
-    --leaf: 0 0% 100%;
-    --leaf-ink: 222 45% 14%;
-    --float: 0 0% 100%;
-    --float-ink: 222 45% 14%;
-    --action: 222 62% 32%;
-    --on-action: 45 30% 97%;
-    --quiet: 222 34% 90%;
-    --on-quiet: 222 45% 14%;
-    --wash: 222 34% 92%;
-    --ink-soft: 222 16% 32%;
-    --gilt: 34 72% 30%;
-    --on-gilt: 45 30% 97%;
-    --hover: 222 34% 92%;
-    --danger: 352 62% 32%;
-    --on-danger: 45 30% 97%;
-    --rule: 222 20% 82%;
-    --field-line: 222 14% 46%;
-    --focus: 222 62% 32%;
-    --rubric: 4 70% 38%;
-    --brass: 34 60% 32%;
-    --success: 150 42% 25%;
-    --shadow-pop: 0 0 0 1px hsl(var(--rule)), 0 2px 6px hsl(222 45% 14% / 0.1);
-  }
-
-  /* Athos stone: cool limestone grey, charcoal and beeswax. */
-  html:where(.athos, .seasonal-light[data-season="lent"]) {
-    color-scheme: light;
-    --page: 210 8% 86%;
-    --ink: 210 12% 10%;
-    --leaf: 210 10% 92%;
-    --leaf-ink: 210 12% 10%;
-    --float: 210 10% 93%;
-    --float-ink: 210 12% 10%;
-    --action: 6 62% 32%;
-    --on-action: 210 10% 96%;
-    --quiet: 210 8% 79%;
-    --on-quiet: 210 12% 10%;
-    --wash: 210 8% 82%;
-    --ink-soft: 210 8% 25%;
-    --gilt: 38 70% 25%;
-    --on-gilt: 40 40% 96%;
-    --hover: 210 8% 82%;
-    --danger: 352 62% 28%;
-    --on-danger: 210 10% 96%;
-    --rule: 210 8% 70%;
-    --field-line: 210 8% 38%;
-    --focus: 38 70% 25%;
-    --rubric: 6 70% 28%;
-    --brass: 38 60% 26%;
-    --success: 140 44% 22%;
-    --shadow-pop: 0 0 0 1px hsl(var(--rule)), 0 2px 6px hsl(210 12% 10% / 0.12);
-  }
-
-  /* Paschal: white, gold and red. */
-  html:where(.paschal, .seasonal-light[data-season="pascha"], .seasonal-light[data-season="nativity"]) {
-    color-scheme: light;
-    --page: 0 0% 100%;
-    --ink: 0 0% 8%;
-    --leaf: 45 70% 96%;
-    --leaf-ink: 0 0% 8%;
-    --float: 0 0% 100%;
-    --float-ink: 0 0% 8%;
-    --action: 356 78% 40%;
-    --on-action: 0 0% 100%;
-    --quiet: 45 60% 89%;
-    --on-quiet: 0 0% 8%;
-    --wash: 45 60% 92%;
-    --ink-soft: 30 6% 32%;
-    --gilt: 42 82% 28%;
-    --on-gilt: 0 0% 100%;
-    --hover: 45 60% 93%;
-    --danger: 350 70% 32%;
-    --on-danger: 0 0% 100%;
-    --rule: 42 32% 82%;
-    --field-line: 40 14% 45%;
-    --focus: 42 82% 28%;
-    --rubric: 356 76% 38%;
-    --brass: 42 70% 30%;
-    --success: 140 44% 25%;
-    --shadow-pop: 0 0 0 1px hsl(var(--rule)), 0 2px 6px hsl(0 0% 8% / 0.1);
-  }
-
-  /* Theophany: the pale blue-green of the river, and white. */
-  html:where(.theophany, .seasonal-light[data-season="pentecost"]) {
-    color-scheme: light;
-    --page: 182 28% 90%;
-    --ink: 195 48% 11%;
-    --leaf: 180 30% 98%;
-    --leaf-ink: 195 48% 11%;
-    --float: 180 30% 98%;
-    --float-ink: 195 48% 11%;
-    --action: 4 66% 35%;
-    --on-action: 180 30% 98%;
-    --quiet: 186 28% 82%;
-    --on-quiet: 195 48% 11%;
-    --wash: 186 28% 85%;
-    --ink-soft: 195 22% 26%;
-    --gilt: 192 64% 24%;
-    --on-gilt: 180 30% 98%;
-    --hover: 186 28% 85%;
-    --danger: 352 62% 30%;
-    --on-danger: 180 30% 98%;
-    --rule: 186 20% 74%;
-    --field-line: 190 16% 38%;
-    --focus: 192 64% 24%;
-    --rubric: 4 68% 32%;
-    --brass: 38 56% 28%;
-    --success: 150 46% 22%;
-    --shadow-pop: 0 0 0 1px hsl(var(--rule)), 0 2px 6px hsl(195 48% 11% / 0.12);
-  }
-
-  /* Vigil: brown-black and candle gold. Also Follow the Church year after dark, outside the seasons below. */
-  html:where(.vigil, .seasonal) {
+  /* Vigil: brown-black and candle gold. */
+  html:where(.vigil) {
     color-scheme: dark;
     --page: 25 28% 6%;
     --ink: 38 36% 86%;
@@ -176,72 +65,17 @@
     --rule: 25 16% 20%;
     --field-line: 30 10% 46%;
     --focus: 42 76% 58%;
-    --rubric: 8 68% 64%;
+    --rubric: 8 70% 66%;
     --brass: 40 56% 56%;
     --success: 140 32% 58%;
-    --shadow-pop: 0 0 0 1px hsl(var(--rule)), 0 2px 8px hsl(0 0% 0% / 0.4);
-  }
-
-  /* Olive and brass (id "dark"): field olive drab and brass. */
-  html:where(.dark:not(.seasonal, .vigil, .lenten, .midnight, .night-watch), .seasonal[data-season="pentecost"]) {
-    color-scheme: dark;
-    --page: 74 22% 9%;
-    --ink: 52 28% 86%;
-    --leaf: 74 18% 14%;
-    --leaf-ink: 52 28% 86%;
-    --float: 74 18% 14%;
-    --float-ink: 52 28% 86%;
-    --action: 42 56% 56%;
-    --on-action: 74 30% 7%;
-    --quiet: 74 14% 18%;
-    --on-quiet: 52 28% 86%;
-    --wash: 74 14% 16%;
-    --ink-soft: 60 12% 67%;
-    --gilt: 42 56% 56%;
-    --on-gilt: 74 30% 7%;
-    --hover: 74 14% 17%;
-    --danger: 356 62% 68%;
-    --on-danger: 74 30% 7%;
-    --rule: 74 12% 22%;
-    --field-line: 70 8% 48%;
-    --focus: 42 56% 56%;
-    --rubric: 8 62% 66%;
-    --brass: 42 56% 56%;
-    --success: 120 30% 58%;
-    --shadow-pop: 0 0 0 1px hsl(var(--rule)), 0 2px 8px hsl(0 0% 0% / 0.4);
-  }
-
-  /* Lenten: the violet-black of Lenten vestments. */
-  html:where(.lenten, .seasonal[data-season="lent"], .seasonal[data-season="nativity-fast"]) {
-    color-scheme: dark;
-    --page: 275 26% 8%;
-    --ink: 270 22% 88%;
-    --leaf: 275 22% 14%;
-    --leaf-ink: 270 22% 88%;
-    --float: 275 22% 14%;
-    --float-ink: 270 22% 88%;
-    --action: 350 58% 66%;
-    --on-action: 275 30% 7%;
-    --quiet: 275 18% 18%;
-    --on-quiet: 270 22% 88%;
-    --wash: 275 18% 16%;
-    --ink-soft: 270 12% 70%;
-    --gilt: 275 44% 74%;
-    --on-gilt: 275 30% 7%;
-    --hover: 275 18% 17%;
-    --danger: 356 64% 70%;
-    --on-danger: 275 30% 7%;
-    --rule: 275 16% 23%;
-    --field-line: 275 10% 50%;
-    --focus: 275 44% 74%;
-    --rubric: 350 60% 68%;
-    --brass: 40 48% 60%;
-    --success: 140 32% 60%;
+    --banner: 25 40% 18%;
+    --on-banner: 38 36% 86%;
+    --text-scrim: 0 0% 0% / 0.7;
     --shadow-pop: 0 0 0 1px hsl(var(--rule)), 0 2px 8px hsl(0 0% 0% / 0.4);
   }
 
   /* Midnight: the deep blue of the Theotokos at night, with silver. */
-  html:where(.midnight, .seasonal[data-season="theotokos"]) {
+  html:where(.midnight) {
     color-scheme: dark;
     --page: 222 48% 9%;
     --ink: 215 28% 90%;
@@ -266,6 +100,9 @@
     --rubric: 4 72% 70%;
     --brass: 40 46% 62%;
     --success: 140 34% 62%;
+    --banner: 222 40% 24%;
+    --on-banner: 215 28% 90%;
+    --text-scrim: 0 0% 0% / 0.7;
     --shadow-pop: 0 0 0 1px hsl(var(--rule)), 0 2px 8px hsl(0 0% 0% / 0.45);
   }
 
@@ -295,60 +132,27 @@
     --rubric: 6 85% 64%;
     --brass: 6 70% 58%;
     --success: 6 70% 58%;
+    --banner: 0 50% 10%;
+    --on-banner: 6 85% 64%;
+    --text-scrim: 0 0% 0% / 0.7;
     --shadow-pop: 0 0 0 1px hsl(var(--rule));
   }
 
-  /* Season ribbon on light pages */
-  html[data-season="ordinary"] { --season: 215 34% 34%; }
-  html[data-season="lent"] { --season: 272 38% 36%; }
-  html[data-season="pascha"] { --season: 356 70% 40%; }
-  html[data-season="pentecost"] { --season: 140 46% 28%; }
-  html[data-season="theotokos"] { --season: 205 72% 32%; }
-  html[data-season="nativity-fast"] { --season: 350 58% 32%; }
-  html[data-season="nativity"] { --season: 40 72% 32%; }
-
-  /* Season ribbon on dark pages */
-  html:is(.dark, .seasonal, .vigil, .lenten, .midnight)[data-season="ordinary"] { --season: 215 40% 66%; }
-  html:is(.dark, .seasonal, .vigil, .lenten, .midnight)[data-season="lent"] { --season: 272 34% 66%; }
-  html:is(.dark, .seasonal, .vigil, .lenten, .midnight)[data-season="pascha"] { --season: 356 68% 62%; }
-  html:is(.dark, .seasonal, .vigil, .lenten, .midnight)[data-season="pentecost"] { --season: 140 40% 54%; }
-  html:is(.dark, .seasonal, .vigil, .lenten, .midnight)[data-season="theotokos"] { --season: 205 66% 62%; }
-  html:is(.dark, .seasonal, .vigil, .lenten, .midnight)[data-season="nativity-fast"] { --season: 350 38% 50%; }
-  html:is(.dark, .seasonal, .vigil, .lenten, .midnight)[data-season="nativity"] { --season: 42 72% 58%; }
+  /* Season ribbon */
+  html[data-season="ordinary"] { --season: 215 40% 66%; }
+  html[data-season="lent"] { --season: 272 34% 66%; }
+  html[data-season="pascha"] { --season: 356 68% 62%; }
+  html[data-season="pentecost"] { --season: 140 40% 54%; }
+  html[data-season="theotokos"] { --season: 205 66% 62%; }
+  html[data-season="nativity-fast"] { --season: 350 38% 50%; }
+  html[data-season="nativity"] { --season: 42 72% 58%; }
 
   /* Night watch keeps everything red */
   html.night-watch[data-season] { --season: 6 85% 64%; }
 
-  /* High contrast beats every theme: the light block by specificity, the dark block by specificity and order. */
-  /* Both blocks set every colour token, so menus, sheets and buttons lose the theme's tint too. --season is left to
-     the season rules above: it marks the Church season, and those values already read on white and on black. */
+  /* High contrast beats every theme by specificity and order: white on black. It sets every colour token, so menus,
+     sheets and buttons lose the theme's tint too. --season is left to the season rules above. */
   html.a11y-high-contrast {
-    --page: 0 0% 100%;
-    --ink: 0 0% 4%;
-    --leaf: 0 0% 100%;
-    --leaf-ink: 0 0% 4%;
-    --float: 0 0% 100%;
-    --float-ink: 0 0% 4%;
-    --action: 6 80% 32%;
-    --on-action: 0 0% 100%;
-    --quiet: 0 0% 88%;
-    --on-quiet: 0 0% 4%;
-    --wash: 0 0% 94%;
-    --ink-soft: 0 0% 20%;
-    --gilt: 34 80% 22%;
-    --on-gilt: 0 0% 100%;
-    --hover: 0 0% 90%;
-    --danger: 352 70% 28%;
-    --on-danger: 0 0% 100%;
-    --rule: 0 0% 30%;
-    --field-line: 0 0% 20%;
-    --focus: 0 0% 4%;
-    --rubric: 6 85% 30%;
-    --brass: 38 70% 24%;
-    --success: 140 60% 20%;
-    --shadow-pop: 0 0 0 1px hsl(var(--rule));
-  }
-  html.a11y-high-contrast:is(.dark, .seasonal, .vigil, .lenten, .midnight, .night-watch) {
     --page: 0 0% 0%;
     --ink: 0 0% 100%;
     --leaf: 0 0% 0%;
@@ -372,6 +176,9 @@
     --rubric: 8 90% 72%;
     --brass: 40 70% 62%;
     --success: 140 60% 60%;
+    --banner: 0 0% 10%;
+    --on-banner: 0 0% 100%;
+    --text-scrim: 0 0% 0% / 0.7;
     --shadow-pop: 0 0 0 1px hsl(var(--rule));
   }
 }

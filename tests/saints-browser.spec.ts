@@ -134,7 +134,7 @@ test("a patron the app has no page for opens the life on oca.org", async ({ page
   await expect(card).toHaveAttribute("target", "_blank");
 });
 
-for (const theme of ["parchment", "vigil"]) {
+for (const theme of ["iconostasis", "night-watch"]) {
   for (const width of [390, 1440]) {
     test(`the saints page in ${theme} at ${width}px stays inside the screen`, async ({ page }, testInfo) => {
       await page.setViewportSize({ width, height: width < 600 ? 844 : 900 });

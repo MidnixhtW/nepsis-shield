@@ -5,7 +5,7 @@ import { ArrowLeft, Check } from "@/components/icons";
 import { Button } from "@/components/ui/button";
 import { classes } from "@/lib/classes";
 import { radioGroupKeyDown, radioTabIndex } from "@/lib/radioGroupKeys";
-import { getStoredItem, removeStoredItem, setStoredItem } from "@/lib/deviceStorage";
+import { getStoredItem, setStoredItem } from "@/lib/deviceStorage";
 import {
   getStoredResponderMode,
   responderModeLabels,
@@ -33,8 +33,8 @@ import type { CalendarMode } from "@/lib/settings";
 import { TraditionPicker } from "@/components/app/TraditionPicker";
 import { getTradition, isEasternCatholic, traditionChosen } from "@/lib/tradition";
 import { useTheme } from "next-themes";
-import { THEME_CHOSEN_KEY, followsSystemAppearance, systemChurchYearTheme } from "@/components/app/ThemeProvider";
-import { CHURCH_YEAR_DESCRIPTION, CHURCH_YEAR_LABEL, ThemeSwatch, themeChoices, type ThemeColours } from "@/components/app/ThemeSwatch";
+import { DEFAULT_THEME, THEME_CHOSEN_KEY } from "@/components/app/ThemeProvider";
+import { ThemeSwatch, themeChoices } from "@/components/app/ThemeSwatch";
 import { ONBOARDING_KEY } from "@/lib/appEvents";
 import { RULE_SETTLES_LINE } from "@/lib/ruleSchedule";
 import css from "./QuickStartDialog.module.css";
@@ -187,22 +187,14 @@ function SelectionCard({
   );
 }
 
-// The ten themes under "Follow the Church year", which stays checked until another is picked, so the phone's light or
-// dark setting decides what shows first. Each pick applies at once, so the app changes behind the dialog.
+// The four themes, Iconostasis checked until another is picked. Each pick applies at once, so the app changes behind
+// the dialog.
 function ThemeChoices({ label }: { label: string }) {
   const { theme, setTheme } = useTheme();
-  const auto = followsSystemAppearance(theme) || theme === "seasonal" || theme === "seasonal-light";
-  const options: Array<{ value: string; label: string; description: string; colours?: ThemeColours }> = [
-    { value: "auto", label: CHURCH_YEAR_LABEL, description: CHURCH_YEAR_DESCRIPTION },
-    ...themeChoices,
-  ];
+  const options = themeChoices;
+  const current = options.some((item) => item.value === theme) ? theme : DEFAULT_THEME;
 
   function choose(value: string) {
-    if (value === "auto") {
-      removeStoredItem(THEME_CHOSEN_KEY);
-      setTheme(systemChurchYearTheme());
-      return;
-    }
     setStoredItem(THEME_CHOSEN_KEY, true);
     setTheme(value);
   }
@@ -210,14 +202,14 @@ function ThemeChoices({ label }: { label: string }) {
   return (
     <div role="radiogroup" aria-label={label} className={css.looks} onKeyDown={radioGroupKeyDown}>
       {options.map((option, index) => {
-        const selected = option.value === "auto" ? auto : !auto && theme === option.value;
+        const selected = option.value === current;
         return (
           <button
             key={option.value}
             type="button"
             role="radio"
             aria-checked={selected}
-            tabIndex={radioTabIndex(selected, index, auto || options.some((item) => item.value === theme))}
+            tabIndex={radioTabIndex(selected, index, true)}
             onClick={() => choose(option.value)}
             className={css.look}
           >
@@ -586,7 +578,7 @@ export function QuickStartDialog({ children }: { children: ReactNode }) {
                   </h1>
                 </Dialog.Title>
                 <p className={css.lead}>
-                  Tap a theme to see it now. Follow the Church year changes with the seasons. You can change this later in Settings.
+                  Tap a theme to see it now. You can change this later in Settings.
                 </p>
               </div>
               <ThemeChoices label="How should it look?" />

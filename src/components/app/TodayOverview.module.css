@@ -12,7 +12,7 @@
 .lead {
   display: grid;
   min-width: 0;
-  gap: var(--space-6);
+  gap: var(--space-5);
 }
 
 /* Small phones tighten so Begin and the shield prayers fit on the first screen. */
@@ -30,11 +30,11 @@
 
 }
 
-/* The prayer card and, just under it, the day's feast or season. */
+/* The featured cards and, just under their dots, the day's feast or season. */
 .featured {
   display: grid;
   min-width: 0;
-  gap: var(--space-4);
+  gap: var(--space-2);
 }
 
 .rest {

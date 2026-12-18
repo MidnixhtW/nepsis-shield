@@ -112,7 +112,7 @@ test("the bar stays under the app's top bar while reading, without covering the 
   expect(onTop).toBe(true);
 });
 
-for (const theme of ["parchment", "vigil"]) {
+for (const theme of ["iconostasis", "night-watch"]) {
   for (const width of [390, 1440]) {
     test(`the Bible reader in ${theme} at ${width}px stays inside the screen`, async ({ page }, testInfo) => {
       await page.setViewportSize({ width, height: width < 600 ? 844 : 900 });

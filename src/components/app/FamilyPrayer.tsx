@@ -11,6 +11,8 @@ import { clipUrl, useReader } from "@/lib/narration";
 import { spokenText } from "@/lib/narrationText";
 import css from "./FamilyPrayer.module.css";
 import { AddToMyPrayers } from "@/components/app/AddToMyPrayers";
+import { ListenButton } from "@/components/app/ListenButton";
+import { findPrayerToLearn } from "@/content/prayersToLearn";
 import { familyTitle } from "@/lib/myPrayers";
 import { FAMILY_FITS, placementKey } from "@/lib/prayerPlacement";
 
@@ -56,10 +58,19 @@ export function FamilyPrayer() {
   );
 }
 
+// The words of each step said in order, a step at a time, as the daily prayers play the same step when it is added.
+const TONIGHT_SPOKEN = EVENING_PRAYER.flatMap((step) => (step.say ? [step.say.split(/\n+/).filter(Boolean)] : []));
+
+// A child's prayer by the name Learn by heart gives it, or by its own words when it is short.
+function childPrayerName(prayer: (typeof CHILD_PRAYERS)[number]) {
+  return findPrayerToLearn(prayer.learnId)?.title ?? prayer.text;
+}
+
 function TonightPrayer() {
   return (
     <Card className={css.card}>
       <h3 className={css.cardTitle}>Evening prayer together, about 5 minutes</h3>
+      <ListenButton name="Evening prayer together" sequence={TONIGHT_SPOKEN} />
       <ol className={css.steps}>
         {EVENING_PRAYER.map((step, index) => (
           <li key={step.title} className={css.step}>
@@ -100,6 +111,8 @@ function PrayersToLearn() {
         {CHILD_PRAYERS.map((prayer) => (
           <li key={prayer.text} className={css.prayer}>
             <p className={`scripture-text ${css.prayerText}`}>{prayer.text}</p>
+            {/* A prayer with a blank for the child's own saint is not read aloud. */}
+            {prayer.text.includes("(") ? null : <ListenButton name={childPrayerName(prayer)} lines={[prayer.text]} />}
             <p className={css.prayerMeta}>{prayer.when}</p>
             {prayer.source ? <p className={css.prayerMeta}>From {prayer.source}</p> : null}
             {prayer.learnId ? (

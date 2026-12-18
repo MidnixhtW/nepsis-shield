@@ -107,3 +107,7 @@
     padding-inline: var(--space-6);
   }
 }
+
+.endListen {
+  margin-top: var(--space-3);
+}

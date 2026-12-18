@@ -21,6 +21,7 @@ import { useSettings } from "@/hooks/useSettings";
 import { getTradition, isEasternCatholic } from "@/lib/tradition";
 import css from "./FieldManual.module.css";
 import { AddToMyPrayers } from "@/components/app/AddToMyPrayers";
+import { ListenButton } from "@/components/app/ListenButton";
 import { roleTitle } from "@/lib/myPrayers";
 import { GUIDE_FITS, ROLE_BRIEF_FIT } from "@/lib/prayerPlacement";
 
@@ -110,6 +111,7 @@ export default function FieldManual() {
                     <div className={css.entry}>
                       <div>
                         <p className={css.subtitle}>{entry.subtitle}</p>
+                        <ListenButton name={entry.title} lines={[entry.prayer]} />
                         <p className={classes("scripture-text", css.prayer)}>{entry.prayer}</p>
                         {GUIDE_FITS[entry.id] ? (
                           <AddToMyPrayers prayer={{ id: `guide:${entry.id}`, title: entry.title, fit: GUIDE_FITS[entry.id] }} className={css.addToPrayers} />
@@ -147,6 +149,7 @@ export default function FieldManual() {
                     <AccordionContent className={css.content}>
                       <div>
                         <p className={css.focus}>{section.focus}</p>
+                        <ListenButton name={roleTitle(section.title)} lines={[section.prayer]} />
                         <blockquote className={classes("scripture-text", css.briefPrayer)}>{section.prayer}</blockquote>
                         <AddToMyPrayers prayer={{ id: `role:${section.mode}`, title: roleTitle(section.title), fit: ROLE_BRIEF_FIT }} className={css.addToPrayers} />
                         <ul className={classes(css.steps, css.checklist)}>

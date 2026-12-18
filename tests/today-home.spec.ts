@@ -17,9 +17,11 @@ test("Today opens on the prayer for the hour as one card with the day's icon and
   const box = await begin.boundingBox();
   expect(box && box.width >= 44 && Math.abs(box.width - box.height) < 1).toBeTruthy();
 
-  // Begin sits beside the icon on the plate, never on top of it.
+  // The icon fills the gold frame. Begin sits at the right end of the band along its foot, clear of the holy face.
   const icon = await card.getByRole("img").boundingBox();
-  expect(icon && box && (box.x >= icon.x + icon.width || box.x + box.width <= icon.x)).toBeTruthy();
+  expect(icon && box && box.x > icon.x + icon.width / 2 && box.x + box.width < icon.x + icon.width).toBeTruthy();
+  expect(icon && box && box.y + box.height / 2 > icon.y + icon.height * 0.6).toBeTruthy();
+  await expect(begin).toHaveAccessibleName("Begin Morning prayers");
 
   // The feast or season follows the card, as a smaller heading, with the icon's credit.
   const day = page.getByRole("region", { name: "Today's feast or season" });

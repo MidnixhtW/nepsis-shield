@@ -1,17 +1,19 @@
-import { useState, type CSSProperties } from "react";
+import { useState } from "react";
 import { Link } from "react-router";
-import { Check, Play } from "@/components/icons";
-import { ThreeBarCrossIcon } from "@/components/app/OrthodoxMotifs";
+import { format } from "date-fns";
 import { recommendedTime, type PrayerMode, type PrayerTime } from "@/content/dailyPrayerSteps";
+import { GREAT_FEASTS } from "@/content/greatFeasts";
 import { prayerMinutes, savedPrayerMode } from "@/lib/prayerLength";
 import { useDailyRhythm } from "@/lib/dailyHabits";
 import { useNow } from "@/lib/prayerHours";
 import { useSettings } from "@/hooks/useSettings";
 import { getTradition } from "@/lib/tradition";
-import { dayIcon } from "@/lib/dayIcon";
-import type { ChurchCalendar } from "@/lib/fastingSeasons";
-import { classes } from "@/lib/classes";
-import css from "./PrayNowCard.module.css";
+import { dayIcon, type DayIcon } from "@/lib/dayIcon";
+import { addDays, currentSeason, dateOnly, nextSeason, type ChurchCalendar, type SeasonInstance } from "@/lib/fastingSeasons";
+import { GUIDE_FASTS, nextFeastDate } from "@/lib/churchGuide";
+import type { DailyData } from "@/lib/orthocal";
+import { FeaturedCarousel, FeatureSlide } from "@/components/app/FeaturedCarousel";
+import css from "./FeaturedCarousel.module.css";
 
 const LABELS: Record<PrayerTime, { title: string }> = {
   morning: { title: "Morning prayers" },
@@ -37,19 +39,24 @@ const MODE_NAMES: Record<PrayerMode, string> = {
   watch: "The Watch rule",
 };
 
+// The Pantocrator holds the open Gospel, so he stands on the readings card. A real icon, like every holy image here.
+const READINGS_ICON = { src: "/icons/tiles/pantocrator.webp", width: 420, height: 560, alt: "Icon of Christ Pantocrator holding the Gospel" };
+
 // "about 2 minutes", with the figure in the heading face (the interface face draws a slashed zero).
 function lengthFor(time: PrayerTime, mode: PrayerMode) {
   const minutes = prayerMinutes(time, mode);
   return minutes === 1 ? "about a minute" : <>about <span className="figures">{minutes}</span> minutes</>;
 }
 
+function picture(icon: Pick<DayIcon, "imageUrl" | "alt" | "width" | "height">) {
+  return { src: icon.imageUrl, alt: icon.alt, width: icon.width, height: icon.height };
+}
+
 /**
- * The first thing on Today: the prayer for the hour as one large card. Its picture is the day's icon, whole, on a flat
- * plate in the theme's colours, with Begin beside it on the plate, so no button or word covers a holy face. Under the
- * plate, the prayer's name and one line of its length. `lead`: the card's title is the page's h1.
+ * The first featured card on Today: the prayer for the hour, with the day's icon filling the gold frame and Begin as
+ * the round button in its middle. `lead`: the card's title is the page's h1.
  */
 export function PrayNowCard({ lead = false, today, calendar }: { lead?: boolean; today?: Date; calendar?: ChurchCalendar } = {}) {
-  const Title = lead ? "h1" : "h2";
   const now = useNow();
   const rhythm = useDailyRhythm();
   const time = recommendedTime(now);
@@ -61,60 +68,143 @@ export function PrayNowCard({ lead = false, today, calendar }: { lead?: boolean;
   const label = western ? WESTERN[time] : LABELS[time];
   const to = western ? WESTERN[time].to : `/pray?tab=daily&begin=${time}`;
   const icon = dayIcon(today ?? now, calendar ?? settings.calendarMode);
+  // If the day's icon cannot load, the Pantocrator stands in: still a real icon, never an empty frame.
   const [failed, setFailed] = useState(false);
+  const shown = failed ? { ...READINGS_ICON, alt: "Icon of Christ Pantocrator" } : picture(icon);
+
+  const line = done
+    ? next
+      ? `Said. ${(western ? WESTERN : LABELS)[next].title} come later today.`
+      : "Said."
+    : western
+      ? undefined
+      : (
+          <>
+            {MODE_NAMES[mode]}, {lengthFor(time, mode)}.{" "}
+            <Link to="/pray?tab=daily" className={css.lineLink}>Change length</Link>
+          </>
+        );
 
   return (
-    <section aria-labelledby="pray-now-title" className={css.section}>
-      <div className={css.card}>
-        {/* The title comes first for a screen reader, so focus on it is followed by Begin; the picture is drawn above it. */}
-        <Title id="pray-now-title" className={css.title}>
-          {label.title}
-        </Title>
-        <div className={css.plate}>
-          {failed ? (
-            <span className={css.motif}>
-              <ThreeBarCrossIcon className={css.motifIcon} />
-            </span>
-          ) : (
-            <img
-              src={icon.imageUrl}
-              alt={icon.alt}
-              width={icon.width}
-              height={icon.height}
-              decoding="async"
-              // Usually the largest thing on the first screen, so the browser fetches it before other images.
-              fetchPriority="high"
-              // A definite size before the file arrives, so nothing below jumps when it loads.
-              style={{ "--icon-ratio": (icon.height / icon.width).toFixed(4) } as CSSProperties}
-              onError={() => setFailed(true)}
-              className={classes("icon-panel", css.icon)}
-            />
-          )}
-          {/* The one main action on Today, in red, low on the plate where the thumb rests. */}
-          <Link to={to} className={classes(css.begin, done && css.beginDone)}>
-            {done ? <Check className={css.beginIcon} /> : <Play className={css.beginIcon} />}
-            <span className={css.beginLabel}>{done ? "Pray again" : "Begin"}</span>
-          </Link>
-        </div>
-        {done ? (
-          <p className={css.meta}>
-            {next ? `Said. ${(western ? WESTERN : LABELS)[next].title} come later today.` : "Said."}
+    <FeatureSlide
+      titleId="pray-now-title"
+      titleLevel={lead ? "h1" : "h2"}
+      tag="Now"
+      title={label.title}
+      line={line}
+      picture={{ ...shown, priority: true, onError: failed ? undefined : () => setFailed(true) }}
+      action={{ to, label: done ? `Pray again: ${label.title}` : `Begin ${label.title}`, kind: done ? "done" : "begin" }}
+      foot={
+        // At night, one tap from the prayers into Sleep, the last thing the phone is for today.
+        time === "night" ? (
+          <p className={css.footLine}>
+            Then <Link to="/pray?tab=sleep" className={css.footLink}>Sleep</Link>, a few short prayers and the Jesus Prayer on a timer
+            as you fall asleep.
           </p>
-        ) : western ? null : (
-          <p className={css.meta}>
-            {MODE_NAMES[mode]}, {lengthFor(time, mode)}.{" "}
-            <Link to="/pray?tab=daily" className={css.change}>
-              Change length
-            </Link>
-          </p>
-        )}
-      </div>
-      {/* At night, one tap from the prayers into Sleep, the last thing the phone is for today. */}
-      {time === "night" ? (
-        <p className={css.sleep}>
-          Then <Link to="/pray?tab=sleep" className={css.change}>Sleep</Link>, a few short prayers and the Jesus Prayer on a timer as you fall asleep.
-        </p>
-      ) : null}
-    </section>
+        ) : null
+      }
+    />
   );
+}
+
+function capitalize(text: string) {
+  return text ? text.charAt(0).toUpperCase() + text.slice(1) : text;
+}
+
+const ORDINALS = ["first", "second", "third", "fourth", "fifth", "sixth", "seventh", "eighth"];
+
+// The icon of the feast a fast leads to (Great Lent keeps the Ladder, its own icon).
+function fastIcon(season: SeasonInstance, calendar: ChurchCalendar) {
+  return season.id === "great-lent" ? dayIcon(season.start, calendar) : dayIcon(addDays(season.end, 1), calendar);
+}
+
+/** The fast under way, or the next one, with its page and one line. Null in the Paschal season's gap with none near. */
+function fastSlide(today: Date, calendar: ChurchCalendar) {
+  const active = currentSeason(today, calendar);
+  if (active && GUIDE_FASTS.includes(active.season.id)) {
+    const week = active.season.id === "holy-week" ? "" : ORDINALS[Math.min(Math.floor(active.index / 7), ORDINALS.length - 1)];
+    return {
+      season: active.season,
+      tag: "Fast",
+      line: week ? `${capitalize(week)} week` : "To Pascha",
+    };
+  }
+  const upcoming = nextSeason(today, calendar);
+  if (upcoming && GUIDE_FASTS.includes(upcoming.season.id)) {
+    return { season: upcoming.season, tag: "Coming", line: `Begins ${format(upcoming.season.start, "MMMM d")}` };
+  }
+  return null;
+}
+
+/** A Great Feast kept today, with its page. */
+function feastToday(today: Date, calendar: ChurchCalendar) {
+  const day = dateOnly(today).getTime();
+  return GREAT_FEASTS.find((feast) => nextFeastDate(feast, today, calendar).getTime() === day) ?? null;
+}
+
+/**
+ * Today's featured cards: the prayer for the hour, today's readings, the fast (under way or next), and the feast when
+ * there is one. Every picture is a real icon.
+ */
+export function TodayFeatured({ today, calendar, data }: { today: Date; calendar: ChurchCalendar; data?: DailyData }) {
+  const passages = data
+    ? [data.readings.epistle, data.readings.gospel]
+        .filter(Boolean)
+        .map((reading) => reading?.display ?? reading?.short_display ?? reading?.description)
+        .filter(Boolean)
+        .join(" and ")
+    : "";
+  const fast = fastSlide(today, calendar);
+  const feast = feastToday(today, calendar);
+  const slides = [
+    { key: "pray", name: "The prayer for now", node: <PrayNowCard lead today={today} calendar={calendar} /> },
+    {
+      key: "readings",
+      name: "Daily readings",
+      node: (
+        <FeatureSlide
+          titleId="featured-readings"
+          tag="Today"
+          title="Daily readings"
+          line={passages || "The Epistle and the Gospel"}
+          picture={READINGS_ICON}
+          action={{ to: "/read?read=daily", label: "Open Daily readings", kind: "open" }}
+        />
+      ),
+    },
+  ];
+  if (fast) {
+    slides.push({
+      key: "fast",
+      name: fast.season.name,
+      node: (
+        <FeatureSlide
+          titleId="featured-fast"
+          tag={fast.tag}
+          title={fast.season.name}
+          line={fast.line}
+          picture={picture(fastIcon(fast.season, calendar))}
+          action={{ to: `/fasts/${fast.season.id}`, label: `Open ${fast.season.name}`, kind: "open" }}
+        />
+      ),
+    });
+  }
+  if (feast) {
+    const icon = dayIcon(today, calendar);
+    slides.push({
+      key: "feast",
+      name: feast.name,
+      node: (
+        <FeatureSlide
+          titleId="featured-feast"
+          tag={feast.slug === "pascha" ? "Feast of feasts" : "Great Feast"}
+          title={feast.name}
+          line={feast.greeting?.greeting}
+          picture={picture(icon)}
+          action={{ to: `/feasts/${feast.slug}`, label: `Open ${feast.name}`, kind: "open" }}
+        />
+      ),
+    });
+  }
+  return <FeaturedCarousel slides={slides} />;
 }

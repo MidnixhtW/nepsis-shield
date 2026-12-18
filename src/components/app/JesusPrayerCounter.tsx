@@ -31,6 +31,8 @@ import {
 } from "@/lib/deviceStorage";
 import { toastUndo } from "@/lib/undoToast";
 import { classes } from "@/lib/classes";
+import { ListenButton } from "@/components/app/ListenButton";
+import { jesus } from "@/content/prayerBookTexts";
 import { useWakeLock } from "@/lib/wakeLock";
 import css from "./JesusPrayerCounter.module.css";
 
@@ -244,9 +246,8 @@ export function JesusPrayerCounter() {
               </>
             )}
             {waiting ? <HoldToContinue onDone={() => setHeldMarker(count)} /> : null}
-            <p className={`scripture-text ${css.prayer}`}>
-              Lord Jesus Christ, Son of God, have mercy on me, a sinner.
-            </p>
+            <p className={`scripture-text ${css.prayer}`}>{jesus[0]}</p>
+            <ListenButton name="The Jesus Prayer" lines={jesus} placement="none" />
             {goal ? (
               <p className={css.left} aria-live="polite">
                 {count >= goal ? "Today's rule is prayed. Glory to God." : `${goal - count} left in today's rule`}

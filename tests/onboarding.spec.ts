@@ -26,18 +26,18 @@ test("create a personalized daily rule during onboarding", async ({ page }) => {
   // Every role keeps the same look; a role only tints the accent color.
   const html = page.locator("html");
   await onboarding.getByRole("radio", { name: /^Military/ }).click();
-  await expect(html).toHaveClass(/seasonal/);
+  await expect(html).toHaveClass(/iconostasis/);
   await expect(html).toHaveAttribute("data-role", "military");
   await onboarding.getByRole("radio", { name: /EMS \/ medical/ }).click();
   await expect(onboarding.getByRole("radio", { name: /EMS \/ medical/ })).toHaveAttribute("aria-checked", "true");
-  await expect(html).toHaveClass(/seasonal/);
+  await expect(html).toHaveClass(/iconostasis/);
   await expect(html).toHaveAttribute("data-role", "ems");
   await onboarding.getByRole("button", { name: "Continue" }).click(); // calling
 
   // The theme applies as it is picked, behind the dialog.
   await expect(onboarding.getByRole("heading", { name: "How should it look?" })).toBeVisible();
   await expect(onboarding.getByText("Step 5 of 8.", { exact: false })).toBeVisible();
-  await expect(onboarding.getByRole("radio", { name: /^Follow the Church year/ })).toHaveAttribute("aria-checked", "true");
+  await expect(onboarding.getByRole("radio", { name: /^Iconostasis/ })).toHaveAttribute("aria-checked", "true");
   await onboarding.getByRole("radio", { name: /^Vigil/ }).click();
   await expect(html).toHaveClass(/\bvigil\b/);
   await expect(onboarding.getByRole("radio", { name: /^Vigil/ })).toHaveAttribute("aria-checked", "true");

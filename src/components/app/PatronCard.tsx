@@ -8,17 +8,33 @@ import { classes } from "@/lib/classes";
 import { librarySaintFor } from "@/lib/localSaintSearch";
 import { nextNameDay, type PatronSaint } from "@/lib/nameDay";
 import { patronArt, saintInitial } from "@/lib/patronArt";
+import { saintIcon } from "@/lib/tilePictures";
 import { getPatronSaint, PATRON_SAINT_CHANGED_EVENT } from "@/lib/patronSaint";
 import { ocaSaintSearchUrl } from "@/lib/patronSaints";
 import css from "./PatronCard.module.css";
 
 /**
- * A saint's round mark: the app's icon of the saint when it has one, otherwise a flat plate in the theme's colours
- * with the first letter of the saint's name. Always decorative; the saint's name is written beside it.
+ * A saint's round mark: the saint's own icon from Commons when the app keeps one (public/icons/saints, by slug), else
+ * one of the app's icons that shows the saint, otherwise a plate in gold on wine with the first letter of the saint's
+ * name. Always decorative; the saint's name is written beside it.
  */
-export function SaintPlate({ name, size = "md" }: { name: string; size?: "md" | "lg" }) {
-  const art = patronArt(name);
-  if (art) return <img src={tileArt(art)} alt="" loading="lazy" decoding="async" className={classes(css.plate, css.art, size === "lg" && css.lg)} />;
+export function SaintPlate({ name, slug, size = "md" }: { name: string; slug?: string; size?: "md" | "lg" }) {
+  const key = patronArt(name);
+  const art = saintIcon(slug) ?? (key ? tileArt(key) : undefined);
+  const [failed, setFailed] = useState(false);
+  useEffect(() => setFailed(false), [art]);
+  if (art && !failed) {
+    return (
+      <img
+        src={art}
+        alt=""
+        loading="lazy"
+        decoding="async"
+        onError={() => setFailed(true)}
+        className={classes(css.plate, css.art, size === "lg" && css.lg)}
+      />
+    );
+  }
   return (
     <span className={classes(css.plate, css.letter, size === "lg" && css.lg)} aria-hidden>
       {saintInitial(name)}
@@ -65,7 +81,7 @@ export function PatronCard({ hideWhenEmpty = false, className }: { hideWhenEmpty
   const feast = format(nextNameDay(patron, new Date(), settings.calendarMode), "MMMM d");
   const body = (
     <>
-      <SaintPlate name={patron.name} size="lg" />
+      <SaintPlate name={patron.name} slug={saint?.slug} size="lg" />
       <span className={css.text}>
         <span className={classes("meta-label", css.label)}>Your patron saint</span>
         <span className={css.name}>{patron.name}</span>

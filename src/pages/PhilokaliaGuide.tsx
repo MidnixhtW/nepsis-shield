@@ -17,6 +17,7 @@ import { PageHead } from "@/components/app/PageHead";
 import { classes } from "@/lib/classes";
 import css from "./PhilokaliaGuide.module.css";
 import { AddToMyPrayers } from "@/components/app/AddToMyPrayers";
+import { ListenButton } from "@/components/app/ListenButton";
 import { SAINT_PAGE_FIT } from "@/lib/prayerPlacement";
 
 type Message = {
@@ -207,6 +208,7 @@ function PatronDetail({ patron, today }: { patron: MyPatron; today: Date }) {
         <p className={classes(css.quiet, css.quoteSource)}>{patron.lineSource}</p>
       </blockquote>
       <p><span className={css.strong}>Today: </span>{patron.practice}</p>
+      <ListenButton name={`Prayer to ${patron.name}`} lines={[patron.prayer]} />
       <p className={classes("scripture-text", css.patronPrayer)}>{patron.prayer}</p>
       <AddToMyPrayers prayer={{ id: `patron:${patron.id}`, title: patron.name, fit: SAINT_PAGE_FIT }} className={css.addToPrayers} />
       <a

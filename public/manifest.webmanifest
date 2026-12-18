@@ -11,8 +11,8 @@
     "minimal-ui",
     "browser"
   ],
-  "background_color": "#F3EFE7",
-  "theme_color": "#F3EFE7",
+  "background_color": "#0E0D0B",
+  "theme_color": "#0E0D0B",
   "orientation": "any",
   "categories": [
     "lifestyle",

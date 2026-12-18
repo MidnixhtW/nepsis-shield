@@ -1,6 +1,5 @@
-import { type ComponentType, type ReactNode, useMemo } from "react";
-import { BrandMark, BrandSeal } from "@/components/app/BrandMark";
-import { CenserIcon, ChurchDomeIcon, GospelBookIcon, VigilLampIcon } from "@/components/app/OrthodoxMotifs";
+import { type ReactNode, useMemo } from "react";
+import { GoldIcon, type GoldIconName } from "@/components/app/GoldIcon";
 import { classes } from "@/lib/classes";
 import { enterTab, leaveTab } from "@/lib/tabScroll";
 import { Link, useLocation, useNavigate } from "react-router";
@@ -11,25 +10,17 @@ import css from "./AppShell.module.css";
 
 export type AppSection = "today" | "pray" | "read" | "learn" | "me";
 
-type SectionItem = [
-  AppSection,
-  { label: MessageKey; icon: ComponentType<{ className?: string }>; aria: MessageKey },
-];
+type SectionItem = [AppSection, { label: MessageKey; icon: GoldIconName; aria: MessageKey }];
 
+// The gold icons painted for the app: a church for Today, the censer for Pray, the Gospel book for Read, an open book
+// for Learn and a person for Me, your own rule, names and journal.
 const sectionMeta: Record<AppSection, SectionItem[1]> = {
-  today: { label: "nav.today", icon: BrandSeal, aria: "nav.today.aria" },
-  pray: { label: "nav.pray", icon: CenserIcon, aria: "nav.pray.aria" },
-  read: { label: "nav.read", icon: GospelBookIcon, aria: "nav.read.aria" },
-  learn: { label: "nav.learn", icon: ChurchDomeIcon, aria: "nav.learn.aria" },
-  // Me holds your own rule, names and journal: the lamp kept burning in the icon corner at home.
-  me: { label: "nav.me", icon: VigilLampIcon, aria: "nav.me.aria" },
+  today: { label: "nav.today", icon: "church", aria: "nav.today.aria" },
+  pray: { label: "nav.pray", icon: "censer", aria: "nav.pray.aria" },
+  read: { label: "nav.read", icon: "gospel", aria: "nav.read.aria" },
+  learn: { label: "nav.learn", icon: "open-book", aria: "nav.learn.aria" },
+  me: { label: "nav.me", icon: "person", aria: "nav.me.aria" },
 };
-
-// The Today seal is a solid disc, which reads as "selected" beside the outline icons of the other tabs. It shows only
-// while Today is open; otherwise the tab wears the outline mark, like the others.
-function TodayOutline({ className }: { className?: string }) {
-  return <BrandMark detail="simple" className={className} />;
-}
 
 function ShellNavigation({
   section,
@@ -51,7 +42,6 @@ function ShellNavigation({
     >
       {items.map(([key, meta]) => {
         const current = key === section;
-        const Icon = key === "today" && !current ? TodayOutline : meta.icon;
         return (
           <Link
             key={key}
@@ -77,7 +67,7 @@ function ShellNavigation({
             }}
           >
             <span className={css.tabBody}>
-              <Icon className={css.tabIcon} />
+              <GoldIcon name={meta.icon} className={css.tabIcon} />
               <span className={css.tabLabel}>
                 {t(meta.label)}
               </span>

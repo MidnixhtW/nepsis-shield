@@ -18,39 +18,35 @@ test("the menu's Go to search finds sections by name or keyword", async ({ page 
   await expect(page.getByText("Nothing found")).toBeVisible();
 });
 
-test("every theme can be chosen, including the new ones", async ({ page }) => {
+test("every theme can be chosen, and every one is dark", async ({ page }) => {
   // The menu is for phones; wide screens reach these from the tabs.
   await page.setViewportSize({ width: 390, height: 844 });
   await page.emulateMedia({ colorScheme: "light" });
-  // Light themes carry no "dark" class. The test browser is in light mode, so Follow the Church year picks the light
-  // Church year theme.
-  const light = ["parchment", "blue-cream", "athos", "paschal", "theophany", "seasonal-light"];
-  for (const [label, cls] of [["^Parchment", "parchment"], ["^Gesso and lapis", "blue-cream"], ["^Athos stone", "athos"], ["^Paschal", "paschal"], ["^Theophany", "theophany"], ["^Vigil", "vigil"], ["^Olive and brass", "dark"], ["^Lenten", "lenten"], ["^Midnight", "midnight"], ["^Night watch", "night-watch"], ["^Follow the Church year", "seasonal-light"]] as const) {
+  for (const [label, cls] of [["^Vigil", "vigil"], ["^Midnight", "midnight"], ["^Night watch", "night-watch"], ["^Iconostasis", "iconostasis"]] as const) {
     await page.goto("/today");
     await page.getByRole("button", { name: "Open menu" }).click();
     await page.getByRole("button", { name: /^Theme: / }).click();
     await page.getByRole("menuitemradio", { name: new RegExp(label) }).click();
     const classes = async () => ((await page.locator("html").getAttribute("class")) ?? "").split(" ");
     await expect.poll(classes).toContain(cls);
-    if (!light.includes(cls)) await expect.poll(classes).toContain("dark");
-    else await expect.poll(classes).not.toContain("dark");
+    await expect.poll(classes).toContain("dark");
   }
 });
 
-test("Follow the Church year follows the phone's light or dark setting until a palette is picked", async ({ page }) => {
-  // The menu is for phones; wide screens reach these from the tabs.
+test("a light phone still opens on Iconostasis, and a retired theme moves to it", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.emulateMedia({ colorScheme: "light" });
+  await page.addInitScript(() => {
+    if (!sessionStorage.getItem("seeded")) {
+      localStorage.setItem("ortho-companion:tactical-appearance", "parchment");
+      sessionStorage.setItem("seeded", "1");
+    }
+  });
   await page.goto("/today");
   const classes = async () => ((await page.locator("html").getAttribute("class")) ?? "").split(" ");
-  await expect.poll(classes).toContain("seasonal-light");
-  await page.emulateMedia({ colorScheme: "dark" });
-  await expect.poll(classes).toContain("seasonal");
+  await expect.poll(classes).toContain("iconostasis");
   await expect.poll(classes).toContain("dark");
-  // Picking a palette stops following the phone.
-  await page.getByRole("button", { name: "Open menu" }).click();
-  await page.getByRole("button", { name: /^Theme: Follow the Church year/ }).click();
-  await page.getByRole("menuitemradio", { name: /^Midnight/ }).click();
-  await page.emulateMedia({ colorScheme: "light" });
-  await expect.poll(classes).toContain("midnight");
+  await expect.poll(classes).not.toContain("parchment");
+  expect(await page.evaluate(() => localStorage.getItem("ortho-companion:tactical-appearance"))).toBe("iconostasis");
+  expect(await page.evaluate(() => getComputedStyle(document.documentElement).colorScheme)).toBe("dark");
 });

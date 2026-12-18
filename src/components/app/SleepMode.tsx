@@ -8,29 +8,12 @@ import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { getStoredItem, setStoredItem } from "@/lib/deviceStorage";
 import { markHabitComplete } from "@/lib/dailyHabits";
 import { classes } from "@/lib/classes";
+import { SLEEP_STEPS as steps } from "@/content/sleepPrayers";
+import { ListenButton } from "@/components/app/ListenButton";
 import css from "./SleepMode.module.css";
 
 const STORE_KEY = "sleep-mode:v1";
 const durations = [3, 5, 10, 20] as const;
-
-const steps = [
-  {
-    title: "Settle",
-    body: "Put the phone down if you can. Breathe slowly and make the sign of the Cross.",
-  },
-  {
-    title: "Evening prayer",
-    body: "O Lord our God, forgive me all the sins I have committed this day in word, deed, and thought; for Thou art good and lovest mankind.",
-  },
-  {
-    title: "Entrust the night",
-    body: "Into Thy hands, O Lord Jesus Christ, I commend my soul and body. Bless me, have mercy on me, and grant me peaceful sleep.",
-  },
-  {
-    title: "Jesus Prayer",
-    body: "Lord Jesus Christ, Son of God, have mercy on me, a sinner. Repeat slowly until the timer ends or you fall asleep.",
-  },
-];
 
 type SleepStore = {
   completedDates: string[];
@@ -148,7 +131,11 @@ export function SleepMode() {
         <div>
           <h2 className={css.stepTitle}>{step.title}</h2>
           <p className={css.stepCount}>Step {stepIndex + 1} of {steps.length}</p>
-          <p className={classes(css.stepBody, dimmed && css.dimmedText)}>{step.body}</p>
+          {step.prayer ? <ListenButton name={step.title} lines={[step.body]} /> : null}
+          <p className={classes(css.stepBody, dimmed && css.dimmedText)}>
+            {step.body}
+            {step.note ? ` ${step.note}` : null}
+          </p>
           <div className={css.stepActions}>
             <Button type="button" variant="outline" className={css.stepButton} disabled={stepIndex === 0} onClick={() => setStepIndex((i) => i - 1)}>
               Back

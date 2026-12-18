@@ -2,7 +2,8 @@ import { useEffect, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Progress } from "@/components/ui/progress";
-import { STATIONS, STATIONS_CLOSE, STATIONS_RESPONSE, STATIONS_VERSICLE } from "@/content/stations";
+import { STATIONS, STATIONS_CLOSE, STATIONS_END, STATIONS_END_TITLE, STATIONS_RESPONSE, STATIONS_VERSICLE } from "@/content/stations";
+import { ListenButton } from "@/components/app/ListenButton";
 import { getStoredItem, setStoredItem } from "@/lib/deviceStorage";
 import css from "./StationsGuide.module.css";
 
@@ -52,11 +53,10 @@ export function StationsGuide() {
         {done ? (
           <div className={css.done}>
             <h2 ref={headingRef} tabIndex={-1} className={css.stepTitle}>
-              Glory to Thy Passion, O Lord
+              {STATIONS_END_TITLE}
             </h2>
-            <p className={`scripture-text ${css.doneText}`}>
-              Glory to Thy long-suffering, O Lord, glory to Thee. Keep vigil with us until the third day.
-            </p>
+            <ListenButton name={STATIONS_END_TITLE} lines={[STATIONS_END]} placement="none" className={css.endListen} />
+            <p className={`scripture-text ${css.doneText}`}>{STATIONS_END}</p>
             <Button type="button" variant="outline" className={css.again} onClick={() => go(0)}>
               Begin again
             </Button>
@@ -67,6 +67,10 @@ export function StationsGuide() {
               {station.title}
             </h2>
             <p className={css.stepMeta}><span className={css.count}>Station {index + 1} of {STATIONS.length}</span> · {station.source}</p>
+            <ListenButton
+              name={station.title}
+              lines={[`${station.title}.`, STATIONS_VERSICLE, STATIONS_RESPONSE, station.meditation, STATIONS_CLOSE]}
+            />
 
             <div className={`scripture-text ${css.reading}`}>
               <p>

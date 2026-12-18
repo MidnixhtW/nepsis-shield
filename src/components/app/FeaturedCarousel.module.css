@@ -1,0 +1,276 @@
+/* The featured cards on Today, one at a time, swiped sideways. No autoplay. */
+.carousel {
+  min-width: 0;
+}
+
+.track {
+  display: flex;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.track::-webkit-scrollbar {
+  display: none;
+}
+
+.cell {
+  flex: 0 0 100%;
+  min-width: 0;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+
+.slide {
+  min-width: 0;
+}
+
+/* The gold braided frame painted for the app: its corners are kept whole and its sides stretch to the card. The
+   slices are the art's own band widths in pixels (corner rosettes 86 wide, 110 tall), scaled by --frame. */
+.frame {
+  --frame: 0.2;
+  border-style: solid;
+  border-color: transparent;
+  border-width: calc(110px * var(--frame)) calc(86px * var(--frame));
+  border-image-source: url("/art/ornaments/frame-card.webp");
+  border-image-slice: 110 86;
+  border-image-repeat: stretch;
+  background: hsl(var(--page));
+}
+
+@media (min-width: 40rem) {
+  .frame {
+    --frame: 0.26;
+  }
+}
+
+/* The picture fills the top of the card and the words and the play button sit on a solid dark band beneath it, so
+   nothing ever covers a holy face. */
+.inner {
+  position: relative;
+  display: grid;
+  grid-template-rows: 12.5rem auto;
+  overflow: hidden;
+  background: hsl(var(--leaf));
+}
+
+/* Wider screens give the picture more room. */
+@media (min-width: 40rem) {
+  .inner {
+    grid-template-rows: 16rem auto;
+  }
+}
+
+/* Short phones keep the card low so the quick buttons stay on the first screen. */
+@media (max-width: 39.99rem) and (max-height: 760px) {
+  .inner {
+    grid-template-rows: 9.5rem auto;
+  }
+}
+
+.picture {
+  grid-row: 1;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  object-fit: cover;
+  /* Icons are portrait; the faces sit in their upper third. */
+  object-position: 50% 22%;
+}
+
+.band {
+  position: relative;
+  grid-row: 2;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-2) var(--space-4) var(--space-3);
+  background: hsl(var(--leaf));
+  border-top: 1px solid hsl(var(--gilt) / 0.5);
+}
+
+.words {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-1);
+  min-width: 0;
+}
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px var(--space-2);
+  border: 1px solid hsl(var(--gilt));
+  border-radius: calc(var(--radius) / 2);
+  font-family: var(--font-ui);
+  font-size: var(--text-xs);
+  line-height: 1.4;
+  font-weight: 600;
+  /* Ivory in the gold ring keeps small text clear on the dark band. */
+  color: hsl(var(--ink));
+}
+
+.title {
+  font-family: var(--font-heading);
+  font-size: clamp(1.5rem, 1.2rem + 1.4vw, 2.125rem);
+  line-height: 1.1;
+  font-weight: 600;
+  color: hsl(var(--gilt));
+  text-wrap: balance;
+}
+
+.line {
+  font-size: var(--text-sm);
+  line-height: var(--leading-snug);
+  color: hsl(var(--ink));
+}
+
+/* "Change length" in the line: a full-height tap area that does not make the band taller. */
+.lineLink {
+  display: inline-block;
+  padding-block: 0.75rem;
+  margin-block: -0.75rem;
+  font-weight: 600;
+  color: hsl(var(--ink));
+  text-decoration: underline;
+  text-decoration-color: hsl(var(--gilt));
+  text-underline-offset: 3px;
+}
+
+/* The round ivory button at the band's right end: Begin on the prayer, open on the others. */
+.play {
+  position: relative;
+  display: inline-flex;
+  flex: none;
+  width: 3.5rem;
+  height: 3.5rem;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid hsl(var(--page) / 0.6);
+  border-radius: 9999px;
+  background: hsl(var(--ink));
+  color: hsl(var(--page));
+  touch-action: manipulation;
+  transition: transform var(--fast) var(--ease), background-color var(--fast) var(--ease);
+}
+
+.play:active {
+  transform: scale(0.96);
+}
+
+@media (hover: hover) {
+  .play:hover {
+    background: hsl(var(--ink) / 0.9);
+  }
+}
+
+.playDone {
+  border-color: hsl(var(--gilt));
+  background: hsl(var(--page));
+  color: hsl(var(--gilt));
+}
+
+@media (hover: hover) {
+  .playDone:hover {
+    background: hsl(var(--page));
+  }
+}
+
+.glyph {
+  width: 1.75rem;
+  height: 1.75rem;
+}
+
+/* The play triangle looks centred when nudged toward its point. */
+.glyphPlay {
+  margin-left: 0.2rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .play {
+    transition: none;
+  }
+
+  .play:active {
+    transform: none;
+  }
+}
+
+.foot {
+  margin-top: var(--space-1);
+}
+
+.footLine {
+  font-size: var(--text-sm);
+  line-height: var(--leading-body);
+  color: hsl(var(--ink-soft));
+}
+
+.footLink {
+  display: inline-flex;
+  min-height: var(--tap);
+  align-items: center;
+  font-weight: 600;
+  color: hsl(var(--ink));
+  text-decoration: underline;
+  text-decoration-color: hsl(var(--field-line));
+  text-underline-offset: 3px;
+}
+
+@media (hover: hover) {
+  .footLink:hover {
+    text-decoration-color: hsl(var(--ink));
+  }
+}
+
+/* Dots under the card: each a full-size button, the mark inside small. */
+.dots {
+  display: flex;
+  justify-content: center;
+}
+
+.dot {
+  display: inline-flex;
+  width: var(--tap);
+  height: var(--tap);
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+}
+
+.dotMark {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 9999px;
+  background: hsl(var(--field-line));
+  transition: background-color var(--fast) var(--ease), transform var(--fast) var(--ease);
+}
+
+.dot[aria-current="true"] .dotMark {
+  background: hsl(var(--gilt));
+  transform: scale(1.35);
+}
+
+@media (hover: hover) {
+  .dot:hover .dotMark {
+    background: hsl(var(--ink-soft));
+  }
+
+  .dot[aria-current="true"]:hover .dotMark {
+    background: hsl(var(--gilt));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dotMark {
+    transition: none;
+  }
+}
+
+/* Night watch keeps everything dim red, and a border image cannot be filtered, so the gold braid becomes a thin line. */
+:global(html.night-watch) .frame {
+  border-image: none;
+  border: 2px solid hsl(var(--gilt) / 0.6);
+}

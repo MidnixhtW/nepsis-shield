@@ -14,6 +14,17 @@ export const CURRENT_VERSION = __APP_VERSION__.replace(/\.0$/, "");
 // Newest first. Written for the people using the app, not for developers.
 export const RELEASE_NOTES: ReleaseNote[] = [
   {
+    version: "1.6",
+    date: "December 18, 2026",
+    title: "Dark only, in black, gold and wine",
+    changes: [
+      "The app is now dark only. Iconostasis, black, gold and wine, is the new default; Vigil, Midnight and Night watch stay. Light themes and Follow the Church year move to Iconostasis.",
+      "Today opens on a framed card for the hour with the day's icon, and you can swipe to the readings and the fast. Four framed buttons sit under it.",
+      "The pictures on the tiles and saints are real icons from the Church's own tradition, with their credits on About.",
+      "Every prayer now has a Listen button. Prayers with a recording play it; the rest use your device's voice until they are recorded.",
+    ],
+  },
+  {
     version: "1.5",
     date: "December 17, 2026",
     title: "Ten looks, and easier to find your way",

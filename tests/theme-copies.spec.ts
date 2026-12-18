@@ -25,7 +25,7 @@ function near(copy: string | undefined, hex: string) {
   return [1, 3, 5].every((i) => Math.abs(parseInt(copy.slice(i, i + 2), 16) - parseInt(hex.slice(i, i + 2), 16)) <= 1);
 }
 
-const THEMES = ["parchment", "blue-cream", "athos", "paschal", "theophany", "vigil", "dark", "lenten", "midnight", "night-watch"];
+const THEMES = ["iconostasis", "vigil", "midnight", "night-watch"];
 
 /** Each theme's colours from brand.css, as hex. A block belongs to the first theme class in its selector. */
 function brandColours() {
@@ -35,7 +35,7 @@ function brandColours() {
     const [, theme, body] = block;
     if (!THEMES.includes(theme) || out[theme]) continue;
     out[theme] = {};
-    for (const decl of body.matchAll(/--([\w-]+):\s*(\d+ \d+% \d+%);/g)) out[theme][decl[1]] = hslToHex(decl[2]);
+    for (const decl of body.matchAll(/--([\w-]+):\s*([\d.]+ [\d.]+% [\d.]+%);/g)) out[theme][decl[1]] = hslToHex(decl[2]);
   }
   return out;
 }

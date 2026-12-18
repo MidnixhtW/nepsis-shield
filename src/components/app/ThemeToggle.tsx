@@ -12,12 +12,12 @@ import {
 } from "@/components/ui/dropdown-menu";
 import itemCss from "@/components/ui/dropdown-menu.module.css";
 import { classes } from "@/lib/classes";
-import { DEFAULT_THEME, THEME_CHOSEN_KEY, followsSystemAppearance, systemChurchYearTheme, type AppTheme } from "@/components/app/ThemeProvider";
-import { CHURCH_YEAR_DESCRIPTION, CHURCH_YEAR_LABEL, ThemeSwatch, themeChoices, type ThemeChoice } from "@/components/app/ThemeSwatch";
-import { removeStoredItem, setStoredItem } from "@/lib/deviceStorage";
+import { DEFAULT_THEME, THEME_CHOSEN_KEY, type AppTheme } from "@/components/app/ThemeProvider";
+import { ThemeSwatch, themeChoices, type ThemeChoice } from "@/components/app/ThemeSwatch";
+import { setStoredItem } from "@/lib/deviceStorage";
 import css from "./ThemeToggle.module.css";
 
-/** The ten themes, after "Follow the Church year". Kept under this name for older imports. */
+/** The four themes. Kept under this name for older imports. */
 export const themeOptions: ThemeChoice[] = themeChoices;
 
 const themes = themeOptions;
@@ -35,10 +35,7 @@ export function ThemeToggle({
   const activeTheme = mounted && themes.some((option) => option.value === theme)
     ? (theme as AppTheme)
     : DEFAULT_THEME;
-  // "Follow the Church year" is the default: one of the ten by season, light or dark as the phone is set.
-  const [auto, setAuto] = useState(false);
-  useEffect(() => setAuto(followsSystemAppearance(theme) || theme === "seasonal" || theme === "seasonal-light"), [theme]);
-  const activeLabel = auto ? CHURCH_YEAR_LABEL : themes.find((option) => option.value === activeTheme)?.label ?? CHURCH_YEAR_LABEL;
+  const activeLabel = themes.find((option) => option.value === activeTheme)?.label ?? themes[0].label;
 
   return (
     <DropdownMenu>
@@ -62,25 +59,9 @@ export function ThemeToggle({
         <DropdownMenuLabel className={css.menuLabel}>Theme</DropdownMenuLabel>
         <DropdownMenuSeparator />
         {/* One choice at a time, so screen readers hear each theme as checked or not, not only see the tick. */}
-        <DropdownMenuPrimitive.RadioGroup value={auto ? "auto" : activeTheme} aria-label="Theme">
-        <DropdownMenuPrimitive.RadioItem
-          value="auto"
-          className={classes(itemCss.item, css.choice)}
-          onSelect={() => {
-            removeStoredItem(THEME_CHOSEN_KEY);
-            setAuto(true);
-            setTheme(systemChurchYearTheme());
-          }}
-        >
-          <ThemeSwatch />
-          <span className={css.choiceText}>
-            <span className={css.choiceName}>{CHURCH_YEAR_LABEL}</span>
-            <span className={css.choiceDescription}>{CHURCH_YEAR_DESCRIPTION}</span>
-          </span>
-          <Check aria-hidden className={classes(css.check, auto && css.checkOn)} />
-        </DropdownMenuPrimitive.RadioItem>
+        <DropdownMenuPrimitive.RadioGroup value={activeTheme} aria-label="Theme">
         {themes.map((option) => {
-          const selected = !auto && option.value === activeTheme;
+          const selected = option.value === activeTheme;
 
           return (
             <DropdownMenuPrimitive.RadioItem
@@ -89,7 +70,6 @@ export function ThemeToggle({
               className={classes(itemCss.item, css.choice)}
               onSelect={() => {
                 setStoredItem(THEME_CHOSEN_KEY, true);
-                setAuto(false);
                 setTheme(option.value);
               }}
             >

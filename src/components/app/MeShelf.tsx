@@ -1,7 +1,8 @@
 import type { ReactNode } from "react";
 import { Link } from "react-router";
 import { ChevronRight } from "@/components/icons";
-import { tileArt } from "@/components/app/SectionLauncher";
+import { tileArt, TilePicture } from "@/components/app/SectionLauncher";
+import { pictureFor, type GoldMark } from "@/lib/tilePictures";
 import css from "./MeShelf.module.css";
 
 export type ShelfCard = {
@@ -12,9 +13,10 @@ export type ShelfCard = {
   title: string;
   /** One line under the title. */
   line: string;
-  /** An icon from public/icons/tiles ("pantocrator"). Without one the card shows a flat plate with `icon`. */
+  /** An icon from public/icons/tiles ("pantocrator"). Without one the card takes the picture kept for its address
+      (lib/tilePictures), else a plate with the gold `mark` (a cross unless set). */
   art?: string;
-  icon?: ReactNode;
+  mark?: GoldMark;
   /** A control laid over the picture's corner, such as the favorite star. Kept outside the link. */
   corner?: ReactNode;
 };
@@ -34,7 +36,7 @@ export function MeShelf({
   to: string;
   cards: ShelfCard[];
   /** Shown as one placeholder card when there are no cards. */
-  empty?: { icon: ReactNode; line: string };
+  empty?: { mark: GoldMark; line: string };
 }) {
   return (
     <section aria-labelledby={id} className={css.shelf}>
@@ -50,11 +52,13 @@ export function MeShelf({
             <li key={card.key ?? card.to} className={css.card}>
               <Link to={card.to} className={css.cardLink}>
                 <span className={css.picture}>
-                  {card.art ? (
-                    <img src={tileArt(card.art)} alt="" loading="lazy" decoding="async" className={css.art} />
-                  ) : (
-                    <span className={css.plate}>{card.icon}</span>
-                  )}
+                  <TilePicture
+                    src={card.art ? tileArt(card.art) : pictureFor(card.to)}
+                    mark={card.mark ?? "cross"}
+                    artClass={css.art}
+                    plateClass={css.plate}
+                    markClass={css.mark}
+                  />
                 </span>
                 <span className={css.cardTitle}>{card.title}</span>
                 <span className={css.cardLine}>{card.line}</span>
@@ -67,7 +71,7 @@ export function MeShelf({
         <div className={css.row}>
           <div className={css.card}>
             <span className={css.picture}>
-              <span className={css.plate}>{empty.icon}</span>
+              <TilePicture mark={empty.mark} artClass={css.art} plateClass={css.plate} markClass={css.mark} />
             </span>
             <p className={css.emptyLine}>{empty.line}</p>
           </div>

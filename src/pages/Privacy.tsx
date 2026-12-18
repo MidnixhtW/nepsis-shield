@@ -21,6 +21,7 @@ import { toast } from "sonner";
 import { PassphraseMeter } from "@/components/app/PassphraseMeter";
 import { PageContainer } from "@/components/app/PageContainer";
 import { PageHead } from "@/components/app/PageHead";
+import { APP_THEMES, RETIRED_THEMES } from "@/components/app/ThemeProvider";
 import { isStrongPassphrase, strongPassphraseMessage } from "@/lib/passphraseStrength";
 import { classes } from "@/lib/classes";
 import css from "./Privacy.module.css";
@@ -115,7 +116,7 @@ const RAW_APP_KEYS: Record<string, (raw: string) => boolean> = {
     return !!parsed && typeof parsed === "object" && Array.isArray(parsed.completedLines);
   },
   "nepsis-shield:philokalia-guide-unlocked": (raw) => raw === "true",
-  "ortho-companion:tactical-appearance": (raw) => ["seasonal", "seasonal-light", "dark", "parchment", "red-dark", "blue-cream", "lenten", "midnight", "paschal", "night-watch", "athos", "theophany", "vigil"].includes(raw),
+  "ortho-companion:tactical-appearance": (raw) => (APP_THEMES as readonly string[]).includes(raw) || raw in RETIRED_THEMES,
 };
 function parseJsonSafe(raw: string | null): unknown {
   if (!raw) return null;

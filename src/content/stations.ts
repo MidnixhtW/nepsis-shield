@@ -5,6 +5,9 @@
 export const STATIONS_VERSICLE = "We adore thee, O Christ, and we bless thee.";
 export const STATIONS_RESPONSE = "Because by thy holy Cross thou hast redeemed the world.";
 export const STATIONS_CLOSE = "Lord Jesus Christ, Son of God, have mercy on me, a sinner.";
+/** Said after the fourteenth station. */
+export const STATIONS_END_TITLE = "Glory to Thy Passion, O Lord";
+export const STATIONS_END = "Glory to Thy long-suffering, O Lord, glory to Thee. Keep vigil with us until the third day.";
 
 export type Station = { title: string; source: string; meditation: string };
 

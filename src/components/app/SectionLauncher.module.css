@@ -65,21 +65,35 @@
   transition: transform var(--medium) var(--ease);
 }
 
-/* No icon: a flat plate in the theme's quiet colour with one of the app's marks, in brass, above the band. */
+/* No picture: a plate in the theme's quiet colour (wine black in Iconostasis) inside the gold square frame, with the
+   place's gold mark, above the band. The frame is the art file itself, laid as a border image. */
 .plate {
   position: absolute;
-  inset: 0 0 6rem 0;
+  inset: var(--space-2) var(--space-2) calc(6rem + var(--space-2));
   display: flex;
   align-items: center;
   justify-content: center;
-  color: hsl(var(--brass));
+  border: 18px solid transparent;
+  border-image: url("/art/ornaments/frame-square.webp") 110 / 18px / 0 stretch;
+  background-color: hsl(var(--quiet));
+  background-clip: padding-box;
+}
+
+/* Night watch keeps every colour red (motion.css dims each img); a border image escapes that filter, so the gold
+   frame gives way to a plain line in the theme's own colour. */
+:global(html.night-watch) .plate {
+  border-image: none;
+  border-color: hsl(var(--field-line));
+  border-width: 1px;
 }
 
 .glyph {
-  width: 42%;
+  width: 62%;
   height: auto;
-  max-height: 70%;
+  max-height: 80%;
   aspect-ratio: 1;
+  object-fit: contain;
+  transition: transform var(--medium) var(--ease);
 }
 
 /* A solid band of the page colour, never a fade over the picture, so the name keeps the theme's own contrast. It
@@ -109,7 +123,8 @@
 
 @media (prefers-reduced-motion: reduce) {
   .band,
-  .art {
+  .art,
+  .glyph {
     transition: none;
   }
 

@@ -15,6 +15,7 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/
 import { NeedHelpNow } from "@/components/app/NeedHelpNow";
 import { ProtectionPsalm } from "@/components/app/ProtectionPsalm";
 import { BrandMark } from "@/components/app/BrandMark";
+import { GoldIcon } from "@/components/app/GoldIcon";
 
 import { unlockPhilokaliaGuide } from "@/lib/philokaliaUnlock";
 import { OPEN_HELP_EVENT, OPEN_MENU_EVENT } from "@/lib/appEvents";
@@ -147,15 +148,19 @@ export function AppHeader({ compact = false }: { compact?: boolean }) {
       <Link to="/today" className={css.home}>
         <BrandMark detail="simple" className={css.mark} />
         {/* On the other tabs the name shows only from 1120px; below that it is read but not seen. */}
-        <span className={classes(css.name, compact && css.nameWide)}>Nepsis Shield</span>
+        <span className={classes(css.name, compact ? css.nameWide : css.nameTitle)}>Nepsis Shield</span>
       </Link>
 
       <div className={css.actions}>
-        {/* The prayer for a hard moment and the crisis line live inside Help, so the header holds two buttons. */}
+        {/* Reminders, then Help now (the prayer for a hard moment and the crisis line), then the menu: round buttons in
+            a thin gold ring. Help keeps its words, so nobody has to guess at a symbol in a hard moment. */}
+        <Link to="/settings#prayer-reminders" aria-label="Prayer reminders" className={css.roundButton}>
+          <GoldIcon name="bell" className={css.bell} />
+        </Link>
         <HelpNowButton />
         <Sheet open={menuOpen} onOpenChange={setMenuOpen}>
           <SheetTrigger asChild>
-            <Button aria-label={t("header.menu")} size="icon" variant="ghost" className={css.menuButton}>
+            <Button aria-label={t("header.menu")} size="icon" variant="ghost" className={classes(css.roundButton, css.menuButton)}>
               <Menu className={css.barIcon} />
               <span className="sr-only">{t("header.menu")}</span>
             </Button>

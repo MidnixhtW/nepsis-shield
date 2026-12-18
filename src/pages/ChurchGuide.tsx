@@ -33,6 +33,7 @@ import { SITE_ORIGIN } from "@/lib/routeMeta";
 import NotFound from "@/pages/NotFound";
 import { classes } from "@/lib/classes";
 import { AddToMyPrayers } from "@/components/app/AddToMyPrayers";
+import { ListenButton } from "@/components/app/ListenButton";
 import { needTitle } from "@/lib/myPrayers";
 import { SAINT_PAGE_FIT, SHARED_FITS, placementKey } from "@/lib/prayerPlacement";
 import css from "./ChurchGuide.module.css";
@@ -270,6 +271,7 @@ function TodayInTheFast({ season, index, calendar }: { season: SeasonInstance; i
       </div>
       {day.prayer ? (
         <figure>
+          <ListenButton name={day.prayer.source} lines={[day.prayer.text]} />
           <blockquote className={classes("scripture-text", css.dayPrayer)}>{day.prayer.text}</blockquote>
           <figcaption className={css.prayerSource}>{day.prayer.source}</figcaption>
         </figure>
@@ -329,6 +331,7 @@ function FastPage({ id }: { id: SeasonId }) {
           {prayers.map(({ prayer, note }) => (
             <div key={prayer.id} className={css.seasonPrayer}>
               <p className={css.dayTitle}>{prayer.title}</p>
+              <ListenButton name={prayer.title} lines={prayer.lines} />
               {prayer.lines.map((line) => (
                 <p key={line} className={classes("scripture-text", css.prayer)}>{line}</p>
               ))}
@@ -403,6 +406,7 @@ function SaintPage({ slug }: { slug: string }) {
       </p>
       <div className={css.leadGap} />
       <Section title="The prayer">
+        <ListenButton name={`Prayer to ${saint.name.replace(/^Holy /, "the Holy ")}`} lines={[saint.prayer]} />
         <p className={classes("scripture-text drop-cap", css.prayer)}>{saint.prayer}</p>
         <AddToMyPrayers
           prayer={{ id: `need:${placementKey(saint.needs[0].need)}`, title: needTitle(saint.name, saint.needs[0].need), fit: SAINT_PAGE_FIT }}

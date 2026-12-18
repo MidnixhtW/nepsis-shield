@@ -1,8 +1,8 @@
 import { useEffect, useState, type ReactNode } from "react";
 import { Link, useSearchParams } from "react-router";
 import { format, parseISO } from "date-fns";
-import { ChevronRight, Clock, Moon, Sliders, Star, Sun, Volume } from "@/components/icons";
-import { CenserIcon, ChaliceIcon, ChurchDomeIcon, GospelBookIcon, SaintHaloIcon, ThreeBarCrossIcon, VigilLampIcon } from "@/components/app/OrthodoxMotifs";
+import { ChevronRight } from "@/components/icons";
+import type { GoldMark } from "@/lib/tilePictures";
 import { FavoriteStar } from "@/components/app/FavoriteStar";
 import { MeShelf, type ShelfCard } from "@/components/app/MeShelf";
 import { PatronOpening } from "@/components/app/PatronOpening";
@@ -62,7 +62,8 @@ function timeAgo(at: number) {
   return days === 1 ? "Yesterday" : `${days} days ago`;
 }
 
-// The icons the app keeps for the places that have one on Pray and Learn. Other places show a plate with the mark.
+// The icons the app keeps for the places that have one on Pray and Learn. Other places take the picture kept for
+// their address, or a plate with a gold mark.
 const PLACE_ART: Record<string, string> = {
   "/pray?tab=daily": "pantocrator",
   "/pray?tab=daily&begin=morning": "pantocrator",
@@ -79,21 +80,23 @@ const PLACE_ART: Record<string, string> = {
   "/saint-prayers": "pentecost",
 };
 
-// A plate's mark follows the place: the censer for services, the chalice for Communion, the Gospel book for
-// reading, the dome for learning, the halo for the saints, the lamp for your own tools, the cross for the rest.
-function plateMark(to: string, area: string): ReactNode {
-  if (to.startsWith("/settings") || to === "/privacy" || to === "/download" || area === "App") return <Sliders aria-hidden />;
-  if (area === "Services" || to.startsWith("/pray?tab=services")) return <CenserIcon />;
-  if (to.startsWith("/pray?tab=communion")) return <ChaliceIcon />;
-  if (area === "Read" || to.startsWith("/read")) return <GospelBookIcon />;
-  if (/saint/.test(to)) return <SaintHaloIcon />;
-  if (area === "Learn" || area === "Library") return <ChurchDomeIcon />;
-  if (area === "Me") return <VigilLampIcon />;
-  return <ThreeBarCrossIcon />;
+// A plate's gold mark follows the place: the person for the app's own pages, the censer for services, the chalice
+// for Communion, the Gospel book for reading, the church for learning, the lamp for your own tools, the cross for the
+// rest and for the saints (the marks are objects only, never a holy figure). A place with a picture of its own shows
+// that instead (lib/tilePictures).
+function plateMark(to: string, area: string): GoldMark {
+  if (to.startsWith("/settings") || to === "/privacy" || to === "/download" || area === "App") return "person";
+  if (area === "Services" || to.startsWith("/pray?tab=services")) return "censer";
+  if (to.startsWith("/pray?tab=communion")) return "chalice";
+  if (area === "Read" || to.startsWith("/read")) return "gospel";
+  if (/saint/.test(to)) return "cross";
+  if (area === "Learn" || area === "Library") return "church";
+  if (area === "Me") return "lamp";
+  return "cross";
 }
 
 function placeCard(place: { to: string; label: string; area: string }, line: string, corner?: ReactNode): ShelfCard {
-  return { to: place.to, title: place.label, line, art: PLACE_ART[place.to], icon: plateMark(place.to, place.area), corner };
+  return { to: place.to, title: place.label, line, art: PLACE_ART[place.to], mark: plateMark(place.to, place.area), corner };
 }
 
 const HOUR_TITLES: Record<PrayerTime, string> = { morning: "Morning prayers", evening: "Evening prayers", night: "Night prayers" };
@@ -127,7 +130,7 @@ function useRuleCards(): ShelfCard[] {
     to: "/me?tab=rule#my-prayers",
     title: prayer.title,
     line: ADDED_TO[prayer.hour],
-    icon: prayer.hour === "morning" ? <Sun aria-hidden /> : <Moon aria-hidden />,
+    mark: prayer.hour === "morning" ? "sun" : "moon",
   }));
   return [...hours, ...prayers];
 }
@@ -165,10 +168,10 @@ function offlineCards(kept: Offline | null): ShelfCard[] {
   const cards: ShelfCard[] = [];
   const last = kept.dates[kept.dates.length - 1];
   if (last) {
-    cards.push({ to: "/read?read=daily", title: "Calendar and readings", line: `Through ${format(parseISO(last), "MMMM d")}`, icon: <GospelBookIcon /> });
+    cards.push({ to: "/read?read=daily", title: "Calendar and readings", line: `Through ${format(parseISO(last), "MMMM d")}`, mark: "calendar" });
   }
   for (const reader of kept.readers) {
-    cards.push({ to: "/settings#reader", title: `${reader.name}'s recordings`, line: "The prayers read aloud", icon: <Volume aria-hidden /> });
+    cards.push({ to: "/settings#reader", title: `${reader.name}'s recordings`, line: "The prayers read aloud", mark: "bells" });
   }
   return cards;
 }
@@ -269,7 +272,7 @@ function MeShelves() {
         title="Favorites"
         to="/me?view=favorites"
         cards={favorites.slice(0, SHELF_MAX).map((favorite) => placeCard(favorite, favorite.area, <FavoriteStar to={favorite.to} label={favorite.label} />))}
-        empty={{ icon: <Star aria-hidden />, line: FAVORITES_EMPTY }}
+        empty={{ mark: "star", line: FAVORITES_EMPTY }}
       />
 
       <MeShelf
@@ -277,7 +280,7 @@ function MeShelves() {
         title="Recently opened"
         to="/me?view=recent"
         cards={recent.slice(0, SHELF_MAX).map((place) => placeCard(place, `${place.area}, ${timeAgo(place.at).toLowerCase()}`))}
-        empty={{ icon: <Clock aria-hidden />, line: "The prayers and pages you open show here." }}
+        empty={{ mark: "clock", line: "The prayers and pages you open show here." }}
       />
 
       {offline.length ? <MeShelf id="shelf-offline" title="Saved for offline" to="/me?view=offline" cards={offline} /> : null}

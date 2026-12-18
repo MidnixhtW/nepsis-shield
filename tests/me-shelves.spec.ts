@@ -37,8 +37,8 @@ test("a favorite shows as a card with its star, and the heading opens the full l
   await page.goto("/me");
   const favorites = page.getByRole("region", { name: "Favorites" });
   await expect(favorites.getByRole("link", { name: "Jesus Prayer Pray" })).toBeVisible();
-  // The Jesus Prayer has its icon; Services has a plate with the app's own mark.
-  await expect(favorites.locator("img")).toHaveCount(1);
+  // Each card has a picture: the Jesus Prayer its icon, Services its icon or a plate with a gold mark.
+  await expect(favorites.locator("img")).toHaveCount(2);
   await expect(favorites.getByRole("button", { name: "Remove Services from favorites" })).toBeVisible();
 
   await favorites.getByRole("link", { name: "Favorites", exact: true }).click();

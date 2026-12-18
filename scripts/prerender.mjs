@@ -206,9 +206,10 @@ const assets = (await readdir(path.join(dist, "assets")))
   .map((name) => `/assets/${name}`);
 // The theme script runs before the app on every page, so the first paint is the right colour offline too.
 assets.push("/theme-boot.js");
-// The prayer rope and the picture tiles on Pray, Learn and the prayer screens (about 1 MB), so the counter and the
-// tiles are whole the first time they are opened with no signal.
-for (const folder of ["illustrations", "icons/tiles"]) {
+// The prayer rope and the picture tiles on Pray, Learn and the prayer screens, the saints' icons, and the gold icons,
+// frames and paintings made for the app, so the counter, the tiles, the tab bar and Today are whole the first time
+// they are opened with no signal.
+for (const folder of ["illustrations", "icons/tiles", "icons/saints", "art/icons", "art/ornaments", "art/tiles"]) {
   const files = await readdir(path.join(dist, folder)).catch(() => []);
   for (const name of files.filter((file) => /\.(webp|png|jpg|svg)$/.test(file))) assets.push(`/${folder}/${name}`);
 }

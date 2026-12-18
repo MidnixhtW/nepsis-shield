@@ -9,6 +9,7 @@ import { BEEN_HERE_KEY } from "@/lib/recentPlaces";
 import { CURRENT_VERSION } from "@/lib/releaseInfo";
 import { CONTACT_URL, OPERATOR_NAME } from "@/lib/publicSite";
 import { classes } from "@/lib/classes";
+import { COMMONS_CREDITS } from "@/lib/tilePictures";
 import css from "./About.module.css";
 
 function Section({ id, title, children }: { id: string; title: string; children: ReactNode }) {
@@ -149,11 +150,43 @@ export default function About() {
               Public Bible libraries that supply the Scripture text for each reading.
             </Source>
             <Source name="Wikimedia Commons" href="https://commons.wikimedia.org">
-              The icons on Today, public-domain works kept on this site, each linked to its Commons page.
+              The icons on Today, on the tiles and beside the saints, public-domain works kept on this site, each linked to its
+              Commons page.
             </Source>
             <li className={css.quiet}>
               New King James Version® copyright © 1982 by Thomas Nelson. Brenton&rsquo;s Septuagint, the KJV, the WEB and the
               Douay-Rheims are in the public domain. Prayers are credited where they appear.
+            </li>
+          </ul>
+        </details>
+
+        <details className={css.sources}>
+          <summary className={css.sourcesSummary}>
+            Where the pictures come from
+            <span aria-hidden className={css.sourcesToggle}>+</span>
+          </summary>
+          <ul className={css.sourceList}>
+            {COMMONS_CREDITS.map((credit) => (
+              <li key={`${credit.kind}-${credit.slug}`}>
+                {credit.url ? (
+                  <a href={credit.url} target="_blank" rel="noopener noreferrer" className={classes(css.link, css.sourceLink)}>
+                    {credit.title}
+                    <span className="sr-only"> (its page on Wikimedia Commons, opens in a new tab)</span>
+                  </a>
+                ) : (
+                  credit.title
+                )}
+                <span className={css.quiet}>
+                  {[credit.iconographer, credit.date, credit.license].filter(Boolean).length
+                    ? `. ${[credit.iconographer, credit.date, credit.license].filter(Boolean).join(", ")}.`
+                    : "."}
+                </span>
+              </li>
+            ))}
+            <li className={css.quiet}>
+              Paintings and ornaments made for Nepsis Shield with ElevenLabs: the gold marks, the frames and dividers, and the
+              pictures of a church, a library and a monastery on a hill. The icons of Christ, the Mother of God and the saints are
+              all historic works.
             </li>
           </ul>
         </details>

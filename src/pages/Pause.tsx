@@ -4,6 +4,8 @@ import { BreathingRing } from "@/components/app/BreathingRing";
 import { PageHead } from "@/components/app/PageHead";
 import { Button } from "@/components/ui/button";
 import { classes } from "@/lib/classes";
+import { ListenButton } from "@/components/app/ListenButton";
+import { jesus } from "@/content/prayerBookTexts";
 import css from "./Pause.module.css";
 
 // "Pray before you scroll": a quiet page that a phone automation the person sets up (Install page) opens before a
@@ -30,7 +32,8 @@ export default function Pause() {
       <div className={css.body}>
         <BreathingRing />
         <p className={classes("rubric", css.rubric)}>Say it once, slowly, with the breath.</p>
-        <p className={classes("scripture-text", css.prayer)}>Lord Jesus Christ, Son of God, have mercy on me, a sinner.</p>
+        <p className={classes("scripture-text", css.prayer)}>{jesus[0]}</p>
+        <ListenButton name="The Jesus Prayer" lines={jesus} placement="none" />
         {done ? (
           <div className={css.after} role="status">
             <p ref={afterRef} tabIndex={-1} className={css.afterText}>Go in peace. You can switch back to your app.</p>
