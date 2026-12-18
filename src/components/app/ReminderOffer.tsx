@@ -67,7 +67,7 @@ export function ReminderOffer() {
     return (
       <Card className={css.card} role="region" aria-label="Prayer reminders">
         <div>
-          <p className={css.title}>Want reminders to pray?</p>
+          <p className={css.title}>Reminders to pray</p>
           <p className={css.text}>Pick a time for morning, evening or night prayers and get one notification a day.</p>
         </div>
         <div className={css.actions}>

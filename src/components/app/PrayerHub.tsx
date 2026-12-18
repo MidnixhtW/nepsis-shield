@@ -25,7 +25,7 @@ import { feastDate } from "@/lib/churchGuide";
 import { isoDate, type ChurchCalendar } from "@/lib/fastingSeasons";
 import { NovenaTracker } from "@/components/app/NovenaTracker";
 import { PrayerSearch } from "@/components/app/PrayerSearch";
-import { LauncherIntro, SectionBackBar, SectionLauncher, type LauncherGroup, type LauncherTile } from "@/components/app/SectionLauncher";
+import { LauncherIntro, SectionBackBar, SectionLauncher, type LauncherGroup, type LauncherTile, type TileGlyph } from "@/components/app/SectionLauncher";
 import { t } from "@/i18n";
 import { prayerMinutes } from "@/lib/prayerLength";
 import css from "./PrayerHub.module.css";
@@ -34,8 +34,8 @@ import { isPersonalTab } from "@/lib/personalTabs";
 export type PrayerTab = "daily" | "rule" | "family" | "prayers" | "names" | "services" | "groups" | "counter" | "prep" | "communion" | "journal" | "sleep" | "rosary" | "stations" | "lectio" | "compline-west" | "lauds-west" | "vespers-west" | "novena";
 
 // Rule, names, journal and groups live under Me (/me?tab=names); Index renders them there with Me lit.
-const ROSARY_TILE = { to: "/pray?tab=rosary", label: "Rosary and Angelus", hint: "Western Rite devotions" };
-const COMPLINE_WEST_TILE = { to: "/pray?tab=compline-west", label: "Western Compline", hint: "The Western prayer before sleep" };
+const ROSARY_TILE: LauncherTile = { to: "/pray?tab=rosary", glyph: "rope", label: "Rosary and Angelus", hint: "Western Rite devotions" };
+const COMPLINE_WEST_TILE: LauncherTile = { to: "/pray?tab=compline-west", glyph: "lamp", label: "Western Compline", hint: "The Western prayer before sleep" };
 const WESTERN_OFFICE: LauncherGroup = {
   title: "Pray now",
   tiles: [
@@ -44,8 +44,10 @@ const WESTERN_OFFICE: LauncherGroup = {
     { to: "/pray?tab=compline-west", art: "lamentation", label: "Compline", hint: "The Western prayer before sleep" },
   ],
 };
-const NOVENA_TILE = { to: "/pray?tab=novena", label: "Novenas", hint: "Nine days for one intention" };
-const STATIONS_TILE = { to: "/pray?tab=stations", label: "Way of the Cross", hint: "Fourteen stations, for Fridays and Lent" };
+// The Western office already uses the morning, evening and night icons, so the Byzantine hours show plain plates.
+const BYZANTINE_GLYPHS: TileGlyph[] = ["sun", "lamp", "moon"];
+const NOVENA_TILE: LauncherTile = { to: "/pray?tab=novena", glyph: "calendar", label: "Novenas", hint: "Nine days for one intention" };
+const STATIONS_TILE: LauncherTile = { to: "/pray?tab=stations", glyph: "cross", label: "Way of the Cross", hint: "Fourteen stations, for Fridays and Lent" };
 
 const launcher: LauncherGroup[] = [
   {
@@ -58,21 +60,21 @@ const launcher: LauncherGroup[] = [
       { to: "/pray?tab=lectio", art: "transfiguration", label: "Lectio Divina", hint: "Pray slowly with today's Gospel" },
     ],
   },
-  // "With the Church" and "At home" are plain hairline lists, with no icon chosen by keyword.
+  // Tiles with no icon of their own show a plain plate with one of the app's marks.
   {
     title: "With the Church",
     tiles: [
-      { to: "/pray?tab=services", label: "Services", hint: "Compline, the Hours, Akathist, Panikhida" },
-      { to: "/pray?tab=prayers", label: "Prayer texts", hint: "Saints, meals, needs of the day" },
-      { to: "/pray?tab=prep", label: "Confession", hint: "Examine the heart" },
-      { to: "/pray?tab=communion", label: "Holy Communion", hint: "Before and after" },
+      { to: "/pray?tab=services", glyph: "censer", label: "Services", hint: "Compline, the Hours, Akathist, Panikhida" },
+      { to: "/pray?tab=prayers", glyph: "gospel", label: "Prayer texts", hint: "Saints, meals, needs of the day" },
+      { to: "/pray?tab=prep", glyph: "lamp", label: "Confession", hint: "Examine the heart" },
+      { to: "/pray?tab=communion", glyph: "chalice", label: "Holy Communion", hint: "Before and after" },
     ],
   },
   {
     title: "At home",
     tiles: [
-      { to: "/pray?tab=family", label: "Family", hint: "Evening prayer and saint stories" },
-      { to: "/pray?tab=sleep", label: "Sleep", hint: "Prayers for the night" },
+      { to: "/pray?tab=family", glyph: "church", label: "Family", hint: "Evening prayer and saint stories" },
+      { to: "/pray?tab=sleep", glyph: "moon", label: "Sleep", hint: "Prayers for the night" },
     ],
   },
 ];
@@ -93,7 +95,7 @@ function feastTile(now: Date, calendar: ChurchCalendar): LauncherTile | null {
   const day = isoDate(now);
   const feast = GREAT_FEASTS.find((item) => isoDate(feastDate(item, now.getFullYear(), calendar)) === day);
   if (!feast) return null;
-  return { to: `/feasts/${feast.slug}`, label: feast.name, hint: "Today's feast" };
+  return { to: `/feasts/${feast.slug}`, glyph: "panel", label: feast.name, hint: "Today's feast" };
 }
 
 const titles: Record<PrayerTab, string> = {
@@ -155,13 +157,13 @@ export function PrayerHub({ tab }: { tab: PrayerTab | null }) {
     const groups: LauncherGroup[] = western
       ? [
           { ...launcher[0], tiles: [...WESTERN_OFFICE.tiles, ...launcher[0].tiles.slice(3)] },
-          { title: "Byzantine daily prayers", tiles: launcher[0].tiles.slice(0, 3).map((tile) => ({ ...tile, art: undefined })) },
+          { title: "Byzantine daily prayers", tiles: launcher[0].tiles.slice(0, 3).map((tile, index) => ({ ...tile, art: undefined, glyph: BYZANTINE_GLYPHS[index] })) },
           ...launcher.slice(1).map(withWestern),
         ]
       : settings.westernRite
         ? launcher.map((group) => (group.title === "With the Church" ? { ...group, tiles: [...group.tiles, rosaryTile, STATIONS_TILE, COMPLINE_WEST_TILE, NOVENA_TILE] } : group))
         : launcher;
-    // No lead card: Today already offers the prayers for the hour, so Pray opens with search and then the lists.
+    // No lead card: Today already offers the prayers for the hour, so Pray opens with search and then the tiles.
     // Lectio Divina is a Latin method (Guigo II), offered to the Western Rite and to Eastern Catholics. The tab still
     // opens from a direct link.
     const lectio = settings.westernRite || isEasternCatholic(getTradition(settings));

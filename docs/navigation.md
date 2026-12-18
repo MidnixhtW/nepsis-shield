@@ -9,6 +9,8 @@ Every place belongs to one tab, and that tab is lit while it is open.
 ### Today `/today`
 
 - The hour's prayer, the day's feast, readings and saints, all on `/today` itself
+- Four quick links under the prayer card: Favorites `/me?view=favorites`, My rule `/me?tab=rule`, Recent `/me?view=recent`, Help now (opens the Need help now panel)
+- Under the quick links: the verse of the day, one verse from today's Gospel with a link to the whole reading, then your patron saint card once you have chosen one
 
 ### Pray `/pray`
 
@@ -26,6 +28,7 @@ Every place belongs to one tab, and that tab is lit while it is open.
 
 ### Read `/read`
 
+- Pray, Read and Learn open on picture tiles with the prayer search above them. Read's tiles are the three below, and each opens with Read as its parent row. The old `/readings` address opens the daily readings
 - Daily readings `/read?read=daily`
 - Bible `/read?read=bible`
 - Reading plans `/read?read=plans`
@@ -52,7 +55,7 @@ Every place belongs to one tab, and that tab is lit while it is open.
 
 ### Me `/me`
 
-- Favorites and recently opened, on `/me` itself
+- `/me` itself is a set of shelves, each a heading that opens its full list and a row of cards under it that scrolls sideways on a phone and wraps on a wide screen: Rule of prayer (the three hours at their moments, then the added prayers; the heading opens `/me?tab=rule`), Favorites `/me?view=favorites`, Recently opened `/me?view=recent`, and Saved for offline `/me?view=offline` (the kept days of the calendar and any reader's saved recordings, shown only when something is kept). Prayer list, Journal, Prayer groups and the app pages follow as plain lists
 - Rule of prayer `/me?tab=rule`, with the prayers the person added to their daily prayers ("My added prayers", and "Add a prayer"); "When you pray" (a moment and time for each hour, one reminder each, "Set with my priest", and "Print or save" for the whole rule)
 - Prayer list `/me?tab=names`
 - Journal `/me?tab=journal`
@@ -103,7 +106,7 @@ When to give a parent row:
 - After a move to another page, or to another view inside a hub (`/pray` to `/pray?tab=services`), it moves focus to `#page-title` without scrolling, so a screen reader reads the new page's name. On a page with no `PageHead` focus goes to its first `h1`, or to `#main-content` if it has none.
 - It leaves focus alone on the first page of a visit, while a dialog is open, in a text field, and on the same page when the control that changed the address is still on screen (a radio or tab list that writes `?tab=`).
 - Sheets in the header keep that focus when a choice in them opens a page, instead of returning it to the header button.
-- Each page gets its own document title: the public pages from `src/lib/routeMeta.ts`, the five hubs, Settings and the Philokalia guide by name ("Pray – Nepsis Shield"), and a view inside a hub by its heading ("Jesus Prayer – Nepsis Shield").
+- Each page gets its own document title: the public pages from `src/lib/routeMeta.ts`, the five hubs, Settings and the Philokalia guide by name ("Pray | Nepsis Shield"), and a view inside a hub by its heading ("Jesus Prayer | Nepsis Shield").
 
 ## Rules
 

@@ -4,7 +4,18 @@ import { shareCard, type ShareCardInput } from "@/lib/shareCard";
 import { toast } from "sonner";
 
 // "Share" makes a story-sized image of this card and opens the share sheet (or saves the image).
-export function ShareCardButton({ card, fileName, label = "Share" }: { card: ShareCardInput; fileName: string; label?: string }) {
+export function ShareCardButton({
+  card,
+  fileName,
+  label = "Share",
+  variant = "outline",
+}: {
+  card: ShareCardInput;
+  fileName: string;
+  label?: string;
+  /** "ghost" where the button sits among quiet reading tools. */
+  variant?: "outline" | "ghost";
+}) {
   const [busy, setBusy] = useState(false);
 
   async function share() {
@@ -20,7 +31,7 @@ export function ShareCardButton({ card, fileName, label = "Share" }: { card: Sha
   }
 
   return (
-    <Button type="button" variant="outline" size="sm" disabled={busy} onClick={() => void share()}>
+    <Button type="button" variant={variant} size="sm" disabled={busy} onClick={() => void share()}>
       {busy ? "Making image…" : label}
     </Button>
   );

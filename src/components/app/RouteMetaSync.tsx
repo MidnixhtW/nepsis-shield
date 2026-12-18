@@ -14,7 +14,7 @@ const SECTION_TITLES: Record<string, string> = Object.fromEntries(
 );
 
 function withSite(name: string) {
-  return `${name} – ${SITE_NAME}`;
+  return `${name} | ${SITE_NAME}`;
 }
 
 const MAX_FRAMES = 90;

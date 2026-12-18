@@ -1,10 +1,42 @@
-import type { ReactNode } from "react";
-import { ChevronRight } from "@/components/icons";
+import type { ComponentType, ReactNode, SVGProps } from "react";
+import { Bell, Calendar, Clock, Moon, Sun, Volume } from "@/components/icons";
 import { Link } from "react-router";
 import { buttonVariants } from "@/components/ui/button";
 import { FavoriteStar } from "@/components/app/FavoriteStar";
 import { PageHead } from "@/components/app/PageHead";
+import {
+  CenserIcon,
+  ChaliceIcon,
+  ChurchDomeIcon,
+  GospelBookIcon,
+  IconPanelIcon,
+  PrayerRopeIcon,
+  SaintHaloIcon,
+  ThreeBarCrossIcon,
+  VigilLampIcon,
+} from "@/components/app/OrthodoxMotifs";
 import css from "./SectionLauncher.module.css";
+
+// The app's own marks, drawn on a plain plate when a tile has no icon of its own.
+const GLYPHS = {
+  censer: CenserIcon,
+  chalice: ChaliceIcon,
+  church: ChurchDomeIcon,
+  gospel: GospelBookIcon,
+  panel: IconPanelIcon,
+  rope: PrayerRopeIcon,
+  saint: SaintHaloIcon,
+  cross: ThreeBarCrossIcon,
+  lamp: VigilLampIcon,
+  bell: Bell,
+  calendar: Calendar,
+  clock: Clock,
+  moon: Moon,
+  sun: Sun,
+  sound: Volume,
+} satisfies Record<string, ComponentType<SVGProps<SVGSVGElement>>>;
+
+export type TileGlyph = keyof typeof GLYPHS;
 
 export type LauncherTile = {
   /** In-app link the tile opens, such as /pray?tab=services. */
@@ -15,53 +47,42 @@ export type LauncherTile = {
   duration?: string;
   /** The word on the lead card's button; "Begin" unless set. */
   cta?: string;
-  /** The icon that pictures it, from public/icons/tiles (e.g. "pantocrator"). Tiles with art are shown as pictures. */
+  /** The icon that pictures it, from public/icons/tiles (e.g. "pantocrator"). */
   art?: string;
+  /** For a tile with no icon: the mark drawn on its plate. A cross unless set. */
+  glyph?: TileGlyph;
 };
 
 export const tileArt = (key: string) => `/icons/tiles/${key}.webp`;
 
 export type LauncherGroup = { title: string; tiles: LauncherTile[] };
 
-// The starting screen of Pray and Learn: one lead card (what fits now, or where you left off), then every practice in
-// a few groups.
+// The starting screen of Pray, Read and Learn: an optional lead card (where you left off), then every practice as a
+// grid of picture tiles, in a few groups.
 export function SectionLauncher({ groups, lead }: { groups: LauncherGroup[]; lead?: LauncherTile | null }) {
   return (
     <div className={css.launcher}>
       {lead ? <LeadCard tile={lead} /> : null}
-      {groups.map((group) =>
-        group.tiles.every((tile) => tile.art) ? <ArtShelf key={group.title} group={group} /> : <ListGroup key={group.title} group={group} />,
-      )}
+      {groups.map((group) => (
+        <TileGroup key={group.title} group={group} />
+      ))}
     </div>
   );
 }
 
-// A swipeable row of icons, each with its name and how long it takes.
-function ArtShelf({ group }: { group: LauncherGroup }) {
+// Two across on a phone, three or four on wider screens. Each tile is its picture (an icon, or a plain plate with one
+// of our marks) with the name on a solid band of the page colour across its foot, so the text reads the same in
+// every theme.
+function TileGroup({ group }: { group: LauncherGroup }) {
   return (
     <section aria-labelledby={groupId(group.title)}>
       <h2 id={groupId(group.title)} className={css.groupTitle}>
         {group.title}
       </h2>
-      <ul className={css.shelf}>
+      <ul className={css.grid}>
         {group.tiles.map((tile) => (
-          <li key={tile.to} className={css.shelfItem}>
-            <Link
-              to={tile.to}
-              className={css.tile}
-            >
-              <span className={`icon-panel ${css.tileFrame}`}>
-                <img
-                  src={tileArt(tile.art!)}
-                  alt=""
-                  loading="lazy"
-                  decoding="async"
-                  className={css.tileArt}
-                />
-              </span>
-              <span className={css.tileName}>{tile.label}</span>
-              {tile.duration ? <span className={`meta-label ${css.tileDuration}`}>{tile.duration}</span> : null}
-            </Link>
+          <li key={tile.to} className={css.gridItem}>
+            <Tile tile={tile} />
           </li>
         ))}
       </ul>
@@ -69,30 +90,25 @@ function ArtShelf({ group }: { group: LauncherGroup }) {
   );
 }
 
-function ListGroup({ group }: { group: LauncherGroup }) {
+function Tile({ tile }: { tile: LauncherTile }) {
+  const Glyph = GLYPHS[tile.glyph ?? "cross"];
   return (
-    <section aria-labelledby={groupId(group.title)}>
-      <h2 id={groupId(group.title)} className={`${css.groupTitle} ${css.groupTitleList}`}>
-        {group.title}
-      </h2>
-      <ul className={css.list}>
-        {group.tiles.map(({ to, label, hint, duration }) => (
-          <li key={to} className={css.listItem}>
-            <Link
-              to={to}
-              className={css.row}
-            >
-              <span className={css.rowText}>
-                <span className={css.rowLabel}>{label}</span>
-                {hint ? <span className={css.rowHint}>{hint}</span> : null}
-              </span>
-              {duration ? <span className={`meta-label ${css.rowDuration}`}>{duration}</span> : null}
-              <ChevronRight aria-hidden className={css.chevron} />
-            </Link>
-          </li>
-        ))}
-      </ul>
-    </section>
+    <Link to={tile.to} className={css.tile}>
+      <span className={`icon-panel ${css.picture}`}>
+        {tile.art ? (
+          <img src={tileArt(tile.art)} alt="" loading="lazy" decoding="async" className={css.art} />
+        ) : (
+          <span className={css.plate} aria-hidden>
+            <Glyph className={css.glyph} />
+          </span>
+        )}
+        <span className={css.band}>
+          <span className={css.tileName}>{tile.label}</span>
+          {tile.hint ? <span className={css.tileHint}>{tile.hint}</span> : null}
+          {tile.duration ? <span className={`meta-label ${css.tileDuration}`}>{tile.duration}</span> : null}
+        </span>
+      </span>
+    </Link>
   );
 }
 

@@ -1,7 +1,7 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { VerseFathers } from "@/components/app/VerseFathers";
-import { ChevronDown, ChevronLeft, ChevronRight, ExternalLink } from "@/components/icons";
+import { Bookmark, ChevronDown, ChevronLeft, ChevronRight, ExternalLink, More, Search } from "@/components/icons";
 import { BIBLE_BOOKS, getBookByName } from "@/lib/bible/books";
 import {
   apiNameForBook,
@@ -11,9 +11,7 @@ import {
   type TextTranslation,
 } from "@/lib/bible/osb";
 import { Button } from "@/components/ui/button";
-import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
-import { Separator } from "@/components/ui/separator";
 import {
   Select,
   SelectContent,
@@ -22,7 +20,6 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { Switch } from "@/components/ui/switch";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { ReaderFontSizeSlider } from "@/components/app/ReaderFontSizeSlider";
 import {
@@ -81,7 +78,17 @@ export function OrthodoxBible() {
   const [memorizeMode, setMemorizeMode] = useState(false);
 
   // Reader preferences
-  const [prefs, setPrefs] = useState<ReadPrefs>({ fontSize: 16, lineWidth: "normal" });
+  // A large book size by default, as a printed Bible reads; the reader can still choose 14 to 22.
+  const [prefs, setPrefs] = useState<ReadPrefs>({ fontSize: 19, lineWidth: "normal" });
+
+  // The reader's top bar: the chapter pill opens the book and chapter picker, the round More button the rest.
+  const [pickerOpen, setPickerOpen] = useState(false);
+  const [moreOpen, setMoreOpen] = useState(false);
+  const pillRef = useRef<HTMLButtonElement>(null);
+  const moreRef = useRef<HTMLButtonElement>(null);
+  const refInputRef = useRef<HTMLInputElement>(null);
+  const focusRefInput = useRef(false);
+  const barRef = useRef<HTMLDivElement>(null);
 
   // Bookmarks UX
   const [bookmarkQuery, setBookmarkQuery] = useState("");
@@ -390,535 +397,465 @@ export function OrthodoxBible() {
     }
   }
 
+  const chapterLabel = `${bookName} ${chapter}`;
+
+  // The bar sticks just under the app's own top bar. That bar keeps one height per screen size, but it stops
+  // sticking on short landscape screens, so its bottom edge is measured rather than guessed.
+  useLayoutEffect(() => {
+    function place() {
+      const bar = barRef.current;
+      if (!bar) return;
+      let top = 0;
+      let el = document.elementFromPoint(window.innerWidth / 2, 1);
+      while (el && el !== document.body) {
+        const pos = getComputedStyle(el).position;
+        if ((pos === "sticky" || pos === "fixed") && el !== bar && !bar.contains(el)) {
+          top = Math.max(0, Math.round(el.getBoundingClientRect().bottom));
+          break;
+        }
+        el = el.parentElement;
+      }
+      bar.style.setProperty("--bible-bar-top", `${top}px`);
+    }
+    place();
+    window.addEventListener("resize", place);
+    return () => window.removeEventListener("resize", place);
+  }, []);
+
+  useEffect(() => {
+    if (tab === "reference" && focusRefInput.current) {
+      focusRefInput.current = false;
+      refInputRef.current?.focus();
+    }
+  }, [tab]);
+
+  function togglePicker() {
+    setMoreOpen(false);
+    setPickerOpen((open) => !open);
+  }
+
+  function toggleMore() {
+    setPickerOpen(false);
+    setMoreOpen((open) => !open);
+  }
+
+  function toggleSearch() {
+    setPickerOpen(false);
+    setMoreOpen(false);
+    if (tab === "reference") {
+      setTab("browse");
+    } else {
+      focusRefInput.current = true;
+      setTab("reference");
+    }
+  }
+
+  // Escape closes an open panel and puts focus back on the button that opened it.
+  function closeOnEscape(e: React.KeyboardEvent, close: () => void, trigger: React.RefObject<HTMLButtonElement | null>) {
+    if (e.key !== "Escape") return;
+    e.stopPropagation();
+    close();
+    trigger.current?.focus();
+  }
+
+  function openChapter(nextBook: string, nextChapter: number) {
+    setBookName(nextBook);
+    setChapter(Math.max(1, nextChapter));
+    setTab("browse");
+  }
+
+  function copyChapter() {
+    const text = [
+      browseTitle,
+      "",
+      ...browseVerses.map((v) =>
+        memorizeMode
+          ? (v.text?.trim() ?? "")
+          : `${v.chapter}:${v.verse} ${v.text?.trim() ?? ""}`,
+      ),
+    ].join("\n");
+    void copyText(text, "browse");
+  }
+
+  function renderVerses(verses: BibleApiVerse[], withChapter: boolean, fathersBook: (v: BibleApiVerse) => string) {
+    return verses.map((v, idx) => (
+      <div key={idx} className={css.verse}>
+        {memorizeMode ? null : (
+          <span className={css.verseNumber}>
+            {withChapter ? `${v.chapter}:${v.verse}` : v.verse}
+          </span>
+        )}
+        <span className={css.verseText}>{truncateVerse(v.text)}</span>
+        {memorizeMode ? null : <VerseFathers book={fathersBook(v)} chapter={v.chapter} verse={v.verse} />}
+      </div>
+    ));
+  }
+
   return (
     <div className={css.stack}>
-      <Card className={css.card}>
-        <div className={css.header}>
-          <div>
-            <h2 className={css.title}>Bible</h2>
-            <p className={css.note}>
-              Translations: NKJV, Septuagint (Brenton), KJV, WEB
-            </p>
-          </div>
+      <div ref={barRef} className={css.barWrap}>
+        <div role="group" aria-label="Bible reader" className={css.bar}>
+          <button
+            ref={pillRef}
+            type="button"
+            className={css.pill}
+            aria-expanded={pickerOpen}
+            aria-controls="bible-picker"
+            onClick={togglePicker}
+          >
+            <span className={css.pillText}>
+              <span className="sr-only">Choose book and chapter. Now at </span>
+              {chapterLabel}
+            </span>
+            <ChevronDown aria-hidden className={classes(css.pillChevron, pickerOpen && css.pillChevronOpen)} />
+          </button>
+
+          <button
+            type="button"
+            className={css.round}
+            aria-pressed={saveEnabled ? isBookmarked : undefined}
+            aria-label={saveEnabled ? `Bookmark ${chapterLabel}` : "Bookmarks are off on this device"}
+            disabled={!saveEnabled}
+            onClick={() => {
+              if (isBookmarked) removeBookmark(chapterLabel);
+              else addBookmark(chapterLabel);
+            }}
+          >
+            <Bookmark aria-hidden fill={isBookmarked ? "currentColor" : "none"} className={css.roundIcon} />
+          </button>
+
+          <button
+            type="button"
+            className={css.round}
+            aria-pressed={tab === "reference"}
+            aria-label="Look up a passage"
+            onClick={toggleSearch}
+          >
+            <Search aria-hidden className={css.roundIcon} />
+          </button>
+
+          <button
+            ref={moreRef}
+            type="button"
+            className={css.round}
+            aria-expanded={moreOpen}
+            aria-controls="bible-more"
+            aria-label="More reading options"
+            onClick={toggleMore}
+          >
+            <More aria-hidden className={css.roundIcon} />
+          </button>
         </div>
 
-        <Separator className={css.separator} />
+        {pickerOpen ? (
+          <div id="bible-picker" className={css.panel} onKeyDown={(e) => closeOnEscape(e, () => setPickerOpen(false), pillRef)}>
+            <div className={css.bookChapter}>
+              <div className={css.field}>
+                <p className={css.fieldLabel}>Book</p>
+                <Select value={bookName} onValueChange={(name) => openChapter(name, 1)}>
+                  <SelectTrigger aria-label="Bible book" className={css.bookTrigger}>
+                    <SelectValue placeholder="Choose a book" />
+                  </SelectTrigger>
+                  <SelectContent className={css.bookList}>
+                    <div className={css.bookGroup}>
+                      Old Testament
+                    </div>
+                    {ot.map((b) => (
+                      <SelectItem key={b.id} value={b.name}>
+                        {b.name}{b.deuterocanon ? " (Orthodox)" : ""}
+                      </SelectItem>
+                    ))}
+                    <div className={classes(css.bookGroup, css.bookGroupLater)}>
+                      New Testament
+                    </div>
+                    {nt.map((b) => (
+                      <SelectItem key={b.id} value={b.name}>
+                        {b.name}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+              </div>
 
-        <div className={css.settings}>
-          {/* Scripture comes first; the translation and the look of the page wait behind one tap. */}
-          <details className={css.options}>
-            <summary className={css.optionsSummary}>
-              Reading options
-              <ChevronDown aria-hidden className={css.optionsChevron} />
-            </summary>
-            <div className={css.optionsBody}>
-              <div className={css.baseField}>
-                <span className={css.label}>Base text</span>
+              <div className={css.field}>
+                <p className={css.fieldLabel}>Chapter</p>
+                <div className={css.chapterPicker}>
+                  <Button
+                    type="button"
+                    variant="outline"
+                    className={css.chapterStep}
+                    aria-label="Previous Bible chapter"
+                    disabled={chapter === 1}
+                    onClick={() => openChapter(bookName, chapter - 1)}
+                  >
+                    <ChevronLeft aria-hidden="true" className={css.smallIcon} />
+                  </Button>
+                  <Input
+                    aria-label="Bible chapter number"
+                    value={String(chapter)}
+                    onChange={(e) => {
+                      const n = Number(e.target.value);
+                      if (!Number.isFinite(n)) return;
+                      openChapter(bookName, Math.floor(n));
+                    }}
+                    inputMode="numeric"
+                    className={css.chapterInput}
+                  />
+                  <Button
+                    type="button"
+                    variant="outline"
+                    className={css.chapterStep}
+                    aria-label="Next Bible chapter"
+                    onClick={() => openChapter(bookName, chapter + 1)}
+                  >
+                    <ChevronRight aria-hidden="true" className={css.smallIcon} />
+                  </Button>
+                </div>
+              </div>
+            </div>
+            {textAvailabilityNote ? <p className={css.muted}>{textAvailabilityNote}</p> : null}
+            <p className={css.keyTip}>Tip: focus the reading text, then use J and K to change chapters.</p>
+            <Button type="button" variant="outline" className={css.done} onClick={() => { setPickerOpen(false); pillRef.current?.focus(); }}>
+              Done
+            </Button>
+          </div>
+        ) : null}
+
+        {moreOpen ? (
+          <div id="bible-more" className={css.panel} onKeyDown={(e) => closeOnEscape(e, () => setMoreOpen(false), moreRef)}>
+            <div className={css.field}>
+              <p className={css.label}>Base text</p>
+              <ToggleGroup
+                type="single"
+                aria-label="Bible base translation"
+                value={base}
+                onValueChange={(v) => {
+                  if (v) setBase(v as BaseTranslation);
+                }}
+                className={classes(css.actions, css.baseGroup)}
+              >
+                <ToggleGroupItem value="orthodox" className={css.option}>LXX + NKJV</ToggleGroupItem>
+                <ToggleGroupItem value="nkjv" className={css.option}>NKJV</ToggleGroupItem>
+                <ToggleGroupItem value="lxx" className={css.option}>LXX</ToggleGroupItem>
+                <ToggleGroupItem value="web" className={css.option}>WEB</ToggleGroupItem>
+                <ToggleGroupItem value="kjv" className={css.option}>KJV</ToggleGroupItem>
+              </ToggleGroup>
+            </div>
+
+            <div className={css.appearance}>
+              <div className={css.field}>
+                <p className={css.label}>Text size <span className={css.appearanceSummary}>{prefs.fontSize}px</span></p>
+                <ReaderFontSizeSlider
+                  value={prefs.fontSize}
+                  onChange={(fontSize) => setPrefs((p) => ({ ...p, fontSize }))}
+                />
+              </div>
+
+              <div className={css.field}>
+                <p className={css.label}>Line width</p>
                 <ToggleGroup
                   type="single"
-                  aria-label="Bible base translation"
-                  value={base}
+                  aria-label="Bible reading line width"
+                  value={prefs.lineWidth}
                   onValueChange={(v) => {
-                    if (v) setBase(v as BaseTranslation);
+                    if (!v) return;
+                    setPrefs((p) => ({ ...p, lineWidth: v as ReadPrefs["lineWidth"] }));
                   }}
-                  className={css.actions}
+                  className={css.widthGroup}
                 >
-                  <ToggleGroupItem
-                    value="orthodox"
-                    className={css.option}
-                  >
-                    LXX + NKJV
-                  </ToggleGroupItem>
-                  <ToggleGroupItem
-                    value="nkjv"
-                    className={css.option}
-                  >
-                    NKJV
-                  </ToggleGroupItem>
-                  <ToggleGroupItem
-                    value="lxx"
-                    className={css.option}
-                  >
-                    LXX
-                  </ToggleGroupItem>
-                  <ToggleGroupItem
-                    value="web"
-                    className={css.option}
-                  >
-                    WEB
-                  </ToggleGroupItem>
-                  <ToggleGroupItem
-                    value="kjv"
-                    className={css.option}
-                  >
-                    KJV
-                  </ToggleGroupItem>
+                  <ToggleGroupItem value="normal" className={css.widthOption}>Comfort</ToggleGroupItem>
+                  <ToggleGroupItem value="wide" className={css.widthOption}>Wide</ToggleGroupItem>
                 </ToggleGroup>
               </div>
-
-              <div>
-                <div className={css.appearanceHead}>
-                  <h3 className={css.appearanceTitle}>
-                    Reading appearance
-                  </h3>
-                  <div className={css.appearanceSummary}>
-                    {prefs.fontSize}px
-                    <span aria-hidden className={css.dot}>·</span>
-                    {prefs.lineWidth === "wide" ? "Wide" : "Comfort"}
-                  </div>
-                </div>
-
-                <div className={css.appearance}>
-                  <div className={css.field}>
-                    <p className={css.label}>Font size</p>
-                    <ReaderFontSizeSlider
-                      value={prefs.fontSize}
-                      onChange={(fontSize) => setPrefs((p) => ({ ...p, fontSize }))}
-                    />
-                  </div>
-
-                  <div className={css.field}>
-                    <p className={css.label}>Line width</p>
-                    <ToggleGroup
-                      type="single"
-                      aria-label="Bible reading line width"
-                      value={prefs.lineWidth}
-                      onValueChange={(v) => {
-                        if (!v) return;
-                        setPrefs((p) => ({ ...p, lineWidth: v as ReadPrefs["lineWidth"] }));
-                      }}
-                      className={css.widthGroup}
-                    >
-                      <ToggleGroupItem
-                        value="normal"
-                        className={css.widthOption}
-                      >
-                        Comfort
-                      </ToggleGroupItem>
-                      <ToggleGroupItem
-                        value="wide"
-                        className={css.widthOption}
-                      >
-                        Wide
-                      </ToggleGroupItem>
-                    </ToggleGroup>
-                  </div>
-                </div>
-              </div>
             </div>
-          </details>
 
-          <div className={css.actions}>
-            <Button
-              type="button"
-              variant="outline"
-              className={css.linkButton}
-              onClick={copyLinkToHere}
-            >
-              {copied === "link" ? "Copied" : "Copy link"}
-            </Button>
-
-            <Button
-              asChild
-              variant="outline"
-              className={classes("btn-wrap", css.linkButton)}
-            >
-              <a
-                href="https://www.oca.org/questions/scripture/canon-of-scripture"
-                target="_blank"
-                rel="noopener noreferrer"
-              ><span className="sr-only"> (opens in a new tab) </span>
-                OCA: Canon of Scripture <ExternalLink className={css.trailingIcon} />
-              </a>
-            </Button>
-          </div>
-
-          <p className={css.muted}>
-            New King James Version® copyright © 1982 by Thomas Nelson. Brenton's Septuagint (1851), the KJV, the WEB and the Douay-Rheims are in the public domain.
-          </p>
-        </div>
-      </Card>
-
-      <Card className={css.card}>
-        <h3 className={css.subtitle}>Privacy</h3>
-        <p className={css.note}>
-          When this is on, bookmarks and your last place are kept on this device only.
-        </p>
-
-        <div className={css.privacy}>
-          <div className={css.privacyRow}>
-            <div>
-              <p className={css.privacyLabel}>Remember on this device</p>
-              <p className={css.muted}>Your last place is forgotten after 30 days.</p>
-            </div>
-            <Switch aria-label="Remember Bible reading on this device" checked={saveEnabled} onCheckedChange={setSaveEnabled} />
-          </div>
-
-          <div className={css.privacyRow}>
-            <div>
+            <div className={css.privacyRow}>
               <p className={css.privacyLabel}>Hide verse numbers</p>
+              <Switch aria-label="Hide verse numbers" checked={memorizeMode} onCheckedChange={setMemorizeMode} />
             </div>
-            <Switch aria-label="Hide verse numbers" checked={memorizeMode} onCheckedChange={setMemorizeMode} />
-          </div>
 
-          {saveEnabled ? (
-            <div className={css.privacyClear}>
+            <div className={css.actions}>
+              <Button type="button" variant="outline" className={css.toolButton} onClick={copyChapter} disabled={!browseVerses.length}>
+                {copied === "browse" ? "Copied" : "Copy chapter"}
+              </Button>
+              <Button type="button" variant="outline" className={css.toolButton} onClick={copyLinkToHere}>
+                {copied === "link" ? "Copied" : "Copy link"}
+              </Button>
               <Button
                 type="button"
                 variant="outline"
-                className={css.outline}
+                className={css.toolButton}
+                aria-pressed={tab === "bookmarks"}
                 onClick={() => {
-                  const saved = snapshotStored([], [lastReadKey(), bookmarksKey()]);
-                  const before = bookmarks;
-                  removeStoredItem(lastReadKey());
-                  removeStoredItem(bookmarksKey());
-                  setBookmarks([]);
-                  toastUndo("Bookmarks and your last place were cleared.", () => {
-                    restoreStoredSnapshot(saved);
-                    setBookmarks(before);
-                  });
+                  setMoreOpen(false);
+                  setTab(tab === "bookmarks" ? "browse" : "bookmarks");
                 }}
               >
-                Clear saved data
+                Bookmarks
               </Button>
             </div>
+          </div>
+        ) : null}
+      </div>
+
+      {tab === "browse" ? (
+        <section aria-labelledby="bible-chapter-title" className={css.page}>
+          <div className={css.pageHead}>
+            <h2 id="bible-chapter-title" className={css.chapterTitle}>{browseTitle}</h2>
+            <p className={css.note}>
+              {translationName(browseQuery.data?.translation_id || translation)}
+              {book?.deuterocanon ? <><span aria-hidden className={css.dot}>·</span>Orthodox book</> : null}
+            </p>
+          </div>
+
+          {browseQuery.isError ? (
+            <div className={css.failure}>
+              <p role="alert" className={css.error}>
+                Couldn't load {bookName} {chapter}. Chapters you have already opened still read offline.
+              </p>
+              <Button variant="outline" disabled={browseQuery.isFetching} onClick={() => void browseQuery.refetch()}>{browseQuery.isFetching ? "Reloading…" : "Reload chapter"}</Button>
+              <p className={css.muted}>
+                Some books of the Orthodox canon are missing from the public texts this reader uses. The OCA explains the canon:
+              </p>
+              <Button asChild variant="outline" className={css.outline}>
+                <a
+                  href="https://www.oca.org/questions/scripture/canon-of-scripture"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                ><span className="sr-only"> (opens in a new tab) </span>
+                  OCA canon explanation <ExternalLink className={css.trailingIcon} />
+                </a>
+              </Button>
+            </div>
+          ) : browseQuery.isLoading ? (
+            <div role="status">
+              <p className={css.muted}>Loading {bookName} {chapter}…</p>
+              <TextSkeleton lines={8} />
+            </div>
+          ) : browseVerses.length ? (
+            <div data-bible-reader tabIndex={0} aria-label={`${browseTitle} reading text; J for previous chapter, K for next chapter`} className={classes(readerClass, css.readerFocusable)} style={readerStyle}>
+              {renderVerses(browseVerses, false, () => bookName)}
+            </div>
+          ) : (
+            <p className={css.muted}>
+              This translation has no text for {bookName} {chapter}. Choose another translation under More reading options, or another chapter.
+            </p>
+          )}
+
+          {memorizeMode ? (
+            <div className={css.hiddenNote}>
+              Verse numbers hidden
+            </div>
           ) : null}
-        </div>
-      </Card>
 
-      <Tabs value={tab} onValueChange={(v) => setTab(v as typeof tab)} className={css.tabs}>
-        <TabsList className={css.tabList}>
-          <TabsTrigger
-            value="browse"
-            className={css.tab}
-          >
-            Browse
-          </TabsTrigger>
-          <TabsTrigger
-            value="reference"
-            className={css.tab}
-          >
-            Reference
-          </TabsTrigger>
-          <TabsTrigger
-            value="bookmarks"
-            className={css.tab}
-          >
-            Bookmarks
-          </TabsTrigger>
-        </TabsList>
+          <nav aria-label="Chapters" className={css.chapterNav}>
+            <Button type="button" variant="outline" className={css.toolButton} disabled={chapter === 1} onClick={() => openChapter(bookName, chapter - 1)}>
+              <ChevronLeft aria-hidden="true" className={css.smallIcon} /> Chapter {Math.max(1, chapter - 1)}
+            </Button>
+            <Button type="button" variant="outline" className={css.toolButton} onClick={() => openChapter(bookName, chapter + 1)}>
+              Chapter {chapter + 1} <ChevronRight aria-hidden="true" className={css.smallIcon} />
+            </Button>
+          </nav>
+        </section>
+      ) : null}
 
-        <TabsContent value="browse" className={css.tabPanel}>
-          <div className={css.stack}>
-            <Card className={css.card}>
-              <div className={css.form}>
-                <div className={css.bookChapter}>
-                  <div className={css.field}>
-                    <p className={css.fieldLabel}>
-                      Book
-                    </p>
-                    <Select value={bookName} onValueChange={setBookName}>
-                      <SelectTrigger aria-label="Bible book" className={css.bookTrigger}>
-                        <SelectValue placeholder="Choose a book" />
-                      </SelectTrigger>
-                      <SelectContent className={css.bookList}>
-                        <div className={css.bookGroup}>
-                          Old Testament
-                        </div>
-                        {ot.map((b) => (
-                          <SelectItem key={b.id} value={b.name}>
-                            {b.name}{b.deuterocanon ? " (Orthodox)" : ""}
-                          </SelectItem>
-                        ))}
-                        <div className={classes(css.bookGroup, css.bookGroupLater)}>
-                          New Testament
-                        </div>
-                        {nt.map((b) => (
-                          <SelectItem key={b.id} value={b.name}>
-                            {b.name}
-                          </SelectItem>
-                        ))}
-                      </SelectContent>
-                    </Select>
-                  </div>
-
-                  <div className={css.field}>
-                    <p className={css.fieldLabel}>
-                      Chapter
-                    </p>
-                    <div className={css.chapterPicker}>
-                      <Button
-                        type="button"
-                        variant="outline"
-                        className={css.chapterStep}
-                        aria-label="Previous Bible chapter"
-                        disabled={chapter === 1}
-                        onClick={() => setChapter((c) => Math.max(1, c - 1))}
-                      >
-                        <ChevronLeft aria-hidden="true" className={css.smallIcon} />
-                      </Button>
-                      <Input
-                        aria-label="Bible chapter number"
-                        value={String(chapter)}
-                        onChange={(e) => {
-                          const n = Number(e.target.value);
-                          if (!Number.isFinite(n)) return;
-                          setChapter(Math.max(1, Math.floor(n)));
-                        }}
-                        inputMode="numeric"
-                        className={css.chapterInput}
-                      />
-                      <Button
-                        type="button"
-                        variant="outline"
-                        className={css.chapterStep}
-                        aria-label="Next Bible chapter"
-                        onClick={() => setChapter((c) => c + 1)}
-                      >
-                        <ChevronRight aria-hidden="true" className={css.smallIcon} />
-                      </Button>
-                    </div>
-                    <p className={css.muted}>{textAvailabilityNote}</p>
-                    <p className={css.keyTip}>Tip: focus the reading text, then use J and K to change chapters.</p>
-                  </div>
-                </div>
-
-                <div className={css.actions}>
-                  {saveEnabled ? (
-                    <Button
-                      variant={isBookmarked ? "secondary" : "outline"}
-                      className={css.toolButton}
-                      onClick={() => {
-                        const ref = `${bookName} ${chapter}`;
-                        if (isBookmarked) removeBookmark(ref);
-                        else addBookmark(ref);
-                      }}
-                    >
-                      {isBookmarked ? "Bookmarked" : "Bookmark"}
-                    </Button>
-                  ) : (
-                    <div className={css.bookmarkOff}>
-                      Bookmark off
-                    </div>
-                  )}
-
-                  <Button
-                    type="button"
-                    variant="outline"
-
-                    className={css.toolButton}
-                    onClick={() => {
-                      const text = [
-                        browseTitle,
-                        "",
-                        ...browseVerses.map((v) =>
-                          memorizeMode
-                            ? (v.text?.trim() ?? "")
-                            : `${v.chapter}:${v.verse} ${v.text?.trim() ?? ""}`,
-                        ),
-                      ].join("\n");
-                      void copyText(text, "browse");
-                    }}
-                    disabled={!browseVerses.length}
-                  >
-                    {copied === "browse" ? "Copied" : "Copy"}
-                  </Button>
-
-                </div>
-              </div>
-            </Card>
-
-            <Card className={css.card}>
-              <div className={css.header}>
-                <div>
-                  <div className={css.titleRow}>
-                    <h3 className={css.subtitle}>{browseTitle}</h3>
-                    {book?.deuterocanon ? (
-                      <span className={css.badge}>Orthodox book</span>
-                    ) : null}
-                  </div>
-                  <p className={css.note}>
-                    Translation: {translationName(browseQuery.data?.translation_id || translation)}
-                  </p>
-                </div>
-              </div>
-
-              <Separator className={css.separator} />
-
-              {browseQuery.isError ? (
-                <div className={css.failure}>
-                  <p role="alert" className={css.error}>
-                    Couldn't load {bookName} {chapter}. Chapters you have already opened still read offline.
-                  </p>
-                  <Button variant="outline" disabled={browseQuery.isFetching} onClick={() => void browseQuery.refetch()}>{browseQuery.isFetching ? "Reloading…" : "Reload chapter"}</Button>
-                  <p className={css.muted}>
-                    Some books of the Orthodox canon are missing from the public texts this reader uses. The OCA explains the canon:
-                  </p>
-                  <Button asChild variant="outline" className={css.outline}>
-                    <a
-                      href="https://www.oca.org/questions/scripture/canon-of-scripture"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    ><span className="sr-only"> (opens in a new tab) </span>
-                      OCA canon explanation <ExternalLink className={css.trailingIcon} />
-                    </a>
-                  </Button>
-                </div>
-              ) : browseQuery.isLoading ? (
-                <div role="status">
-                  <p className={css.muted}>Loading {bookName} {chapter}…</p>
-                  <TextSkeleton lines={8} />
-                </div>
-              ) : browseVerses.length ? (
-                <div data-bible-reader tabIndex={0} aria-label={`${browseTitle} reading text; J for previous chapter, K for next chapter`} className={classes(readerClass, css.readerFocusable)} style={readerStyle}>
-                  {browseVerses.map((v, idx) => (
-                    <div key={idx} className={css.verse}>
-                      {memorizeMode ? (
-                        <span className={css.verseText}>{truncateVerse(v.text)}</span>
-                      ) : (
-                        <>
-                          <span className={css.verseNumber}>
-                            {v.chapter}:{v.verse}
-                          </span>
-                          <span className={css.verseText}>{truncateVerse(v.text)}</span>
-                          <VerseFathers book={bookName} chapter={v.chapter} verse={v.verse} />
-                        </>
-                      )}
-                    </div>
-                  ))}
-                </div>
-              ) : (
-                <p className={css.muted}>
-                  This translation has no text for {bookName} {chapter}. Choose another translation above, or another chapter.
-                </p>
-              )}
-
-              {memorizeMode ? (
-                <div className={css.hiddenNote}>
-                  Verse numbers hidden
-                </div>
-              ) : null}
-            </Card>
+      {tab === "reference" ? (
+        <section aria-labelledby="bible-ref-title" className={css.page}>
+          <div className={css.refForm}>
+            <label htmlFor="bible-ref-input" className={css.fieldLabel}>Look up a passage</label>
+            <div className={css.refRow}>
+              <Input
+                id="bible-ref-input"
+                ref={refInputRef}
+                value={refInput}
+                onChange={(e) => setRefInput(e.target.value)}
+                placeholder="Try: John 1:1-5, Psalm 50, Tobit 1"
+                className={css.refInput}
+                enterKeyHint="search"
+                onKeyDown={(e) => {
+                  if (e.key === "Enter") setRefSubmitted(refInput);
+                }}
+              />
+              <Button className={css.read} onClick={() => setRefSubmitted(refInput)}>
+                Read
+              </Button>
+            </div>
+            <p className={css.muted}>
+              The default, LXX + NKJV, reads the Old Testament in the Septuagint (Brenton) and the New Testament in the NKJV, the pattern of the Orthodox Study Bible. Some Orthodox books may not be in every public text.
+            </p>
           </div>
-        </TabsContent>
 
-        <TabsContent value="reference" className={css.tabPanel}>
-          <div className={css.stack}>
-            <Card className={css.card}>
-              <div className={css.form}>
-                <div className={css.field}>
-                  <p className={css.fieldLabel}>
-                    Reference
-                  </p>
-                  <Input
-                    aria-label="Scripture reference"
-                    value={refInput}
-                    onChange={(e) => setRefInput(e.target.value)}
-                    placeholder="Try: John 1:1-5, Psalm 50, Tobit 1"
-                    className={css.refInput}
-                    onKeyDown={(e) => {
-                      if (e.key === "Enter") setRefSubmitted(refInput);
-                    }}
-                  />
-                  <p className={css.muted}>
-                    The default, LXX + NKJV, reads the Old Testament in the Septuagint (Brenton) and the New Testament in the NKJV, the pattern of the Orthodox Study Bible. Some Orthodox books may not be in every public text.
-                  </p>
-                </div>
-                <Button className={css.read} onClick={() => setRefSubmitted(refInput)}>
-                  Read
-                </Button>
-              </div>
-            </Card>
-
-            <Card className={css.card}>
-              <div className={classes(css.header, css.headerWrap)}>
-                <div>
-                  <div className={css.titleRow}>
-                    <h3 className={css.subtitle}>
-                      {refQuery.isLoading ? `Looking up ${refSubmitted}…` : refQuery.data?.reference || refSubmitted}
-                    </h3>
-                  </div>
-                  <p className={css.note}>
-                    Text source translation: “{refQuery.data?.translation_id || base}”
-                  </p>
-                </div>
-
-                <div className={css.actions}>
-                  <Button
-                    type="button"
-                    variant="outline"
-                    className={css.outline}
-                    onClick={() => {
-                      const title = refQuery.data?.reference || refSubmitted;
-                      const verses = refQuery.data?.verses ?? [];
-                      const text = [
-                        title,
-                        "",
-                        ...verses.map((v) =>
-                          memorizeMode
-                            ? (v.text?.trim() ?? "")
-                            : `${v.chapter}:${v.verse} ${v.text?.trim() ?? ""}`,
-                        ),
-                      ].join("\n");
-                      void copyText(text, "ref");
-                    }}
-                    disabled={!(refQuery.data?.verses?.length ?? 0)}
-                  >
-                    {copied === "ref" ? "Copied" : "Copy"}
-                  </Button>
-                </div>
-              </div>
-
-              <Separator className={css.separator} />
-
-              {refQuery.isError ? (
-                <div className={css.refFailure}>
-                  <p role="alert" className={css.error}>
-                    Couldn't load that passage. Check your signal, or choose another translation.
-                  </p>
-                  <Button variant="outline" className={css.retry} disabled={refQuery.isFetching} onClick={() => void refQuery.refetch()}>{refQuery.isFetching ? "Reloading…" : "Reload passage"}</Button>
-                </div>
-              ) : refQuery.isLoading ? (
-                <div role="status">
-                  <p className={css.muted}>Loading {refSubmitted}…</p>
-                  <TextSkeleton lines={4} />
-                </div>
-              ) : (refQuery.data?.verses?.length ?? 0) ? (
-                <div className={readerClass} style={readerStyle}>
-                  {(refQuery.data?.verses ?? []).map((v, idx) => (
-                    <div key={idx} className={css.verse}>
-                      {memorizeMode ? (
-                        <span className={css.verseText}>{truncateVerse(v.text)}</span>
-                      ) : (
-                        <>
-                          <span className={css.verseNumber}>
-                            {v.chapter}:{v.verse}
-                          </span>
-                          <span className={css.verseText}>{truncateVerse(v.text)}</span>
-                          <VerseFathers book={refBook?.name ?? v.book_name} chapter={v.chapter} verse={v.verse} />
-                        </>
-                      )}
-                    </div>
-                  ))}
-                </div>
-              ) : (
-                <p className={css.muted}>
-                  {refSubmitted.trim()
-                    ? `Nothing came back for “${refSubmitted.trim()}”. Check the book name and numbers, as in John 1:1-5, or choose another translation.`
-                    : "Type a reference above, such as John 1:1-5, and press Enter."}
-                </p>
-              )}
-
-              {memorizeMode ? (
-                <div className={css.hiddenNote}>
-                  Verse numbers hidden
-                </div>
-              ) : null}
-            </Card>
+          <div className={classes(css.pageHead, css.headerWrap)}>
+            <div>
+              <h2 id="bible-ref-title" className={css.chapterTitle}>
+                {refQuery.isLoading ? `Looking up ${refSubmitted}…` : refQuery.data?.reference || refSubmitted}
+              </h2>
+              <p className={css.note}>
+                {translationName(refQuery.data?.translation_id || base)}
+              </p>
+            </div>
+            <Button
+              type="button"
+              variant="outline"
+              className={css.toolButton}
+              onClick={() => {
+                const title = refQuery.data?.reference || refSubmitted;
+                const verses = refQuery.data?.verses ?? [];
+                const text = [
+                  title,
+                  "",
+                  ...verses.map((v) =>
+                    memorizeMode
+                      ? (v.text?.trim() ?? "")
+                      : `${v.chapter}:${v.verse} ${v.text?.trim() ?? ""}`,
+                  ),
+                ].join("\n");
+                void copyText(text, "ref");
+              }}
+              disabled={!(refQuery.data?.verses?.length ?? 0)}
+            >
+              {copied === "ref" ? "Copied" : "Copy"}
+            </Button>
           </div>
-        </TabsContent>
 
-        <TabsContent value="bookmarks" className={css.tabPanel}>
+          {refQuery.isError ? (
+            <div className={css.refFailure}>
+              <p role="alert" className={css.error}>
+                Couldn't load that passage. Check your signal, or choose another translation.
+              </p>
+              <Button variant="outline" className={css.retry} disabled={refQuery.isFetching} onClick={() => void refQuery.refetch()}>{refQuery.isFetching ? "Reloading…" : "Reload passage"}</Button>
+            </div>
+          ) : refQuery.isLoading ? (
+            <div role="status">
+              <p className={css.muted}>Loading {refSubmitted}…</p>
+              <TextSkeleton lines={4} />
+            </div>
+          ) : (refQuery.data?.verses?.length ?? 0) ? (
+            <div className={readerClass} style={readerStyle}>
+              {renderVerses(refQuery.data?.verses ?? [], true, (v) => refBook?.name ?? v.book_name)}
+            </div>
+          ) : (
+            <p className={css.muted}>
+              {refSubmitted.trim()
+                ? `Nothing came back for “${refSubmitted.trim()}”. Check the book name and numbers, as in John 1:1-5, or choose another translation.`
+                : "Type a reference above, such as John 1:1-5, and press Enter."}
+            </p>
+          )}
+
+          {memorizeMode ? (
+            <div className={css.hiddenNote}>
+              Verse numbers hidden
+            </div>
+          ) : null}
+
+          <Button type="button" variant="ghost" className={css.backLink} onClick={() => setTab("browse")}>
+            <ChevronLeft aria-hidden="true" className={css.smallIcon} /> Back to {chapterLabel}
+          </Button>
+        </section>
+      ) : null}
+
+      {tab === "bookmarks" ? (
+        <section aria-label="Bookmarks" className={css.page}>
           <BibleBookmarksPanel
             bookmarks={sortedFilteredBookmarks}
             saveEnabled={saveEnabled}
@@ -945,27 +882,65 @@ export function OrthodoxBible() {
               );
             }}
           />
-        </TabsContent>
-      </Tabs>
+          <Button type="button" variant="ghost" className={css.backLink} onClick={() => setTab("browse")}>
+            <ChevronLeft aria-hidden="true" className={css.smallIcon} /> Back to {chapterLabel}
+          </Button>
+        </section>
+      ) : null}
 
-      <Card className={css.card}>
-        <h3 className={css.subtitle}>Orthodox note</h3>
+      {/* What the reader keeps, and where the text comes from: below the reading, out of its way. */}
+      <section aria-labelledby="bible-about-title" className={css.about}>
+        <h2 id="bible-about-title" className={css.subtitle}>On this device</h2>
+        <div className={css.privacy}>
+          <div className={css.privacyRow}>
+            <div>
+              <p className={css.privacyLabel}>Remember on this device</p>
+              <p className={css.muted}>Bookmarks and your last place stay on this device only. Your last place is forgotten after 30 days.</p>
+            </div>
+            <Switch aria-label="Remember Bible reading on this device" checked={saveEnabled} onCheckedChange={setSaveEnabled} />
+          </div>
+
+          {saveEnabled ? (
+            <div className={css.privacyClear}>
+              <Button
+                type="button"
+                variant="outline"
+                className={css.outline}
+                onClick={() => {
+                  const saved = snapshotStored([], [lastReadKey(), bookmarksKey()]);
+                  const before = bookmarks;
+                  removeStoredItem(lastReadKey());
+                  removeStoredItem(bookmarksKey());
+                  setBookmarks([]);
+                  toastUndo("Bookmarks and your last place were cleared.", () => {
+                    restoreStoredSnapshot(saved);
+                    setBookmarks(before);
+                  });
+                }}
+              >
+                Clear saved data
+              </Button>
+            </div>
+          ) : null}
+        </div>
+
+        <h2 className={classes(css.subtitle, css.aboutLater)}>About the text</h2>
         <p className={css.orthodoxNote}>
           The Orthodox Study Bible reads the Old Testament from the Septuagint and the New Testament in the NKJV.
           This reader follows its book list, using public texts.
         </p>
-        <div className={css.orthodoxAction}>
-          <Button asChild className="btn-wrap">
-            <a
-              href="https://www.oca.org/questions/scripture/canon-of-scripture"
-              target="_blank"
-              rel="noopener noreferrer"
-            ><span className="sr-only"> (opens in a new tab) </span>
-              Open OCA canon explanation <ExternalLink className={css.trailingIcon} />
-            </a>
-          </Button>
-        </div>
-      </Card>
+        <a
+          className={css.textLink}
+          href="https://www.oca.org/questions/scripture/canon-of-scripture"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          OCA: Canon of Scripture<span className="sr-only"> (opens in a new tab)</span> <ExternalLink aria-hidden className={css.trailingIcon} />
+        </a>
+        <p className={css.muted}>
+          New King James Version® copyright © 1982 by Thomas Nelson. Brenton's Septuagint (1851), the KJV, the WEB and the Douay-Rheims are in the public domain.
+        </p>
+      </section>
     </div>
   );
 }

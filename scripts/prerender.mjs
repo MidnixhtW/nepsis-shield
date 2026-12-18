@@ -100,7 +100,7 @@ function breadcrumb(meta, url) {
   const [section, slug] = meta.path.slice(1).split("/");
   const parent = slug ? PARENTS[section] : null;
   if (!parent) return "";
-  const name = meta.title.replace(/ – Nepsis Shield$/, "").replace(/: [^:]*$/, "");
+  const name = meta.title.replace(/ \| Nepsis Shield$/, "").replace(/: [^:]*$/, "");
   const items = [
     { name: "Nepsis Shield", item: `${entry.SITE_ORIGIN}/` },
     { name: parent.name, item: `${entry.SITE_ORIGIN}${parent.path}` },

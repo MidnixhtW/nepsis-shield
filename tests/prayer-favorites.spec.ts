@@ -17,7 +17,9 @@ test("the star on a prayer in the prayer book adds it to Favorites on Me and Tod
   await expect(page.getByRole("region", { name: "Favorites" }).getByRole("heading", { name: "Jesus Prayer", level: 3 })).toBeVisible();
 
   await page.goto("/today");
-  await expect(page.getByRole("navigation", { name: "Favorites" }).getByRole("link", { name: "Jesus Prayer" })).toBeVisible();
+  await page.getByRole("navigation", { name: "Quick links" }).getByRole("link", { name: "Favorites" }).click();
+  await expect(page).toHaveURL(/\/me\?view=favorites$/);
+  await expect(page.getByRole("link", { name: /^Jesus Prayer/ }).first()).toBeVisible();
 });
 
 test("prayers pinned before become Favorites once, and the old pins are removed", async ({ page }) => {

@@ -12,6 +12,8 @@ export type OrthocalPassage = {
 };
 
 export type OrthocalReading = {
+  /** Where the reading is read: "Epistle", "Gospel", "Matins Gospel", "Vespers". */
+  source?: string;
   display?: string;
   short_display?: string;
   description?: string;
@@ -32,6 +34,9 @@ export type OrthocalDay = {
   abbreviated_reading_indices?: number[];
 
   // Present in some Orthocal responses; treated as optional.
+  /** The day's names in the Church year ("Friday of the 31st Week after Pentecost"). */
+  titles?: string[];
+  summary_title?: string;
   tone?: number;
   tone_desc?: string;
 };
@@ -39,6 +44,8 @@ export type OrthocalDay = {
 export type DailyData = {
   date: Date;
   calendarMode: CalendarMode;
+  /** The day's name in the Church year, as the calendar gives it, when it gives one. */
+  title?: string;
   cache?: { savedAt: number; stale: boolean };
   fasting: {
     level: number;
@@ -169,6 +176,7 @@ export async function fetchDailyData(date: Date, mode: CalendarMode = "gregorian
   return {
     date,
     calendarMode: mode,
+    title: (day.titles ?? []).map((name) => name?.trim()).find(Boolean) || day.summary_title?.trim() || undefined,
     cache,
     fasting: {
       level: fastingLevel,

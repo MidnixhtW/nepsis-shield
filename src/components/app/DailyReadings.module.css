@@ -1,105 +1,43 @@
-.skeleton {
+/* The day's readings as one page of a book: the day's name centred at the top, then each reading under its own
+   small heading, with thin rules between them. Flat, on the page itself, in every theme's own colours. */
+.page {
   display: grid;
+  gap: var(--space-5);
+  max-width: 44rem;
+  margin-inline: auto;
+  padding-block: var(--space-4) var(--space-6);
+}
+
+.head {
+  display: grid;
+  justify-items: center;
   gap: var(--space-3);
+  text-align: center;
 }
 
-.loadingLine {
-  font-size: var(--text-sm);
-  line-height: var(--leading-body);
-  color: hsl(var(--ink-soft));
-}
-
-.reading {
-  border-top: 1px solid hsl(var(--rule) / 0.6);
-  padding-top: var(--space-4);
-}
-
-.skeletonName {
-  height: 1.25rem;
-  width: 6rem;
-  border: 0;
-  border-radius: calc(var(--radius) / 2);
-}
-
-.skeletonRef {
-  margin-top: var(--space-2);
-  height: 0.875rem;
-  width: 8rem;
-  border: 0;
-  border-radius: calc(var(--radius) / 2);
-}
-
-.skeletonText {
-  margin-top: var(--space-4);
-}
-
-.readingHeader {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-3);
-}
-
-.readingName {
-  min-width: 0;
-}
-
-.readingTitle {
-  font-size: var(--text-base);
-  line-height: var(--leading-snug);
-}
-
-.reference {
-  font-size: var(--text-sm);
-  line-height: var(--leading-body);
-  color: hsl(var(--ink-soft));
-}
-
-/* Font size comes from the reader's saved preference, inline. */
-.text {
-  margin-top: var(--space-3);
-  white-space: pre-wrap;
+.dayName {
+  max-width: 30ch;
+  font-family: var(--font-heading);
+  font-size: var(--text-2xl);
+  font-weight: var(--heading-weight);
+  line-height: var(--leading-tight);
+  letter-spacing: var(--heading-tracking);
+  text-wrap: balance;
   color: hsl(var(--ink));
 }
 
-.missing {
-  margin-top: var(--space-3);
-  display: grid;
-  gap: var(--space-2);
-}
-
-.muted {
-  font-size: var(--text-sm);
-  line-height: var(--leading-body);
-  color: hsl(var(--ink-soft));
-}
-
-.fit {
-  width: fit-content;
-}
-
-.card {
-  padding-block: var(--space-5);
-}
-
-.top {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: var(--space-4);
-}
-
-.title {
-  font-size: var(--text-lg);
-  line-height: var(--leading-snug);
-  font-weight: 600;
-  letter-spacing: var(--heading-tracking);
+/* A short rule under the day's name, as under a chapter title. */
+.rule {
+  display: block;
+  width: 3rem;
+  height: 1px;
+  background: hsl(var(--ink-soft));
 }
 
 .day {
-  margin-top: var(--space-1);
   display: flex;
   flex-wrap: wrap;
+  justify-content: center;
   align-items: center;
   gap: var(--space-1);
   font-size: var(--text-sm);
@@ -107,9 +45,8 @@
   color: hsl(var(--ink-soft));
 }
 
-/* The day shown reads as the current value; the buttons beside it are quieter. */
-.day > span {
-  font-weight: 600;
+.dayValue {
+  padding-inline: var(--space-2);
   color: hsl(var(--ink));
 }
 
@@ -121,30 +58,20 @@
   text-underline-offset: 0.2em;
 }
 
-.listen {
-  flex-shrink: 0;
-}
-
-.gospelLine {
-  margin-top: var(--space-5);
-}
-
-.gospelQuote {
-  font-size: var(--text-lg);
-  line-height: var(--leading-snug);
-}
-
-.gospelRef {
-  margin-top: var(--space-2);
+/* Listen and text size: one quiet row for the whole page. */
+.pageTools {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: var(--space-1) var(--space-4);
   color: hsl(var(--ink-soft));
 }
 
 .size {
-  margin-top: var(--space-4);
   display: flex;
   align-items: center;
   gap: var(--space-1);
-  color: hsl(var(--ink-soft));
 }
 
 .sizeLabel {
@@ -170,59 +97,106 @@
   line-height: var(--leading-snug);
 }
 
-.separator {
-  margin-block: var(--space-4);
-}
-
 .readings {
   display: grid;
-  gap: var(--space-3);
 }
 
-.others {
-  width: 100%;
+/* Thin rules between readings, none above the first. */
+.reading {
+  padding-block: var(--space-5);
 }
 
-.othersTrigger {
-  text-align: left;
+.readings > .reading:first-child {
+  padding-top: var(--space-2);
 }
 
-.otherList > * + * {
+.reading + .reading {
   border-top: var(--hairline);
 }
 
-.other {
-  padding-block: var(--space-3);
-}
-
-.other:first-child {
-  padding-top: 0;
-}
-
-.otherName {
+.readingTitle {
+  font-family: var(--font-ui);
   font-size: var(--text-sm);
-  font-weight: 600;
+  font-weight: 700;
   line-height: var(--leading-snug);
-}
-
-.otherText {
-  margin-top: var(--space-2);
-  white-space: pre-wrap;
-  font-size: var(--text-sm);
-  line-height: var(--leading-body);
+  letter-spacing: 0.01em;
   color: hsl(var(--ink));
 }
 
-.otherButton {
-  margin-top: var(--space-2);
-  width: fit-content;
-}
-
-.otherMissing {
-  margin-top: var(--space-2);
+.reference {
+  margin-top: var(--space-1);
   font-size: var(--text-sm);
   line-height: var(--leading-body);
   color: hsl(var(--ink-soft));
+}
+
+/* Font size comes from the reader's saved preference, inline. The measure comes from .scripture-text. */
+.text {
+  margin-top: var(--space-4);
+  color: hsl(var(--ink));
+}
+
+.text > p + p {
+  margin-top: 0.75em;
+}
+
+/* This reading's own actions, under its text and set back so they do not compete with it. */
+.tools {
+  margin-top: var(--space-3);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1);
+  margin-inline-start: calc(var(--space-3) * -1);
+  color: hsl(var(--ink-soft));
+}
+
+.tools > * {
+  color: inherit;
+  font-weight: 400;
+}
+
+@media (hover: hover) {
+  .tools > *:hover {
+    color: hsl(var(--ink));
+  }
+}
+
+.fathers {
+  margin-top: var(--space-3);
+}
+
+.fathers:empty {
+  display: none;
+}
+
+/* The Fathers' row closes the Gospel with its own rule, so the next reading does not draw a second one. */
+.reading:has(> .fathers:not(:empty)) {
+  padding-bottom: 0;
+}
+
+.reading:has(> .fathers:not(:empty)) + .reading {
+  border-top: 0;
+}
+
+.missing {
+  margin-top: var(--space-3);
+  display: grid;
+  gap: var(--space-2);
+}
+
+.missing .tools {
+  margin-top: 0;
+}
+
+.muted {
+  font-size: var(--text-sm);
+  line-height: var(--leading-body);
+  color: hsl(var(--ink-soft));
+}
+
+.fit {
+  width: fit-content;
 }
 
 .oca {
@@ -230,7 +204,8 @@
   min-height: var(--tap);
   align-items: center;
   gap: var(--space-2);
-  align-self: start;
+  justify-self: start;
+  margin-top: var(--space-2);
   font-size: var(--text-sm);
   line-height: var(--leading-body);
   color: hsl(var(--ink-soft));
@@ -244,6 +219,33 @@
   }
 }
 
-.shareVerse {
-  margin-top: var(--space-3);
+.skeleton {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.loadingLine {
+  text-align: center;
+  font-size: var(--text-sm);
+  line-height: var(--leading-body);
+  color: hsl(var(--ink-soft));
+}
+
+.skeletonName {
+  height: 1rem;
+  width: 5rem;
+  border: 0;
+  border-radius: calc(var(--radius) / 2);
+}
+
+.skeletonRef {
+  margin-top: var(--space-2);
+  height: 0.875rem;
+  width: 8rem;
+  border: 0;
+  border-radius: calc(var(--radius) / 2);
+}
+
+.skeletonText {
+  margin-top: var(--space-4);
 }

@@ -63,12 +63,12 @@ function isSection(x: string | undefined): x is AppSection {
 
 const legacyMap: Record<
   string,
-  { section: AppSection; tab?: string }
+  { section: AppSection; tab?: string; read?: ReadTab }
 > = {
   prayers: { section: "pray", tab: "prayers" },
   counter: { section: "pray", tab: "counter" },
   reflection: { section: "me", tab: "journal" },
-  readings: { section: "read" },
+  readings: { section: "read", read: "daily" },
   catechesis: { section: "learn" },
   today: { section: "today" },
 };
@@ -141,6 +141,7 @@ const Index = () => {
     const next = new URLSearchParams(searchParams);
     if (mapped.tab) next.set("tab", mapped.tab);
     else next.delete("tab");
+    if (mapped.read) next.set("read", mapped.read);
 
     const qs = next.toString();
     navigate(qs ? `/${mapped.section}?${qs}` : `/${mapped.section}`, { replace: true });
@@ -210,7 +211,8 @@ const Index = () => {
   const learnTab: LearnTab | null = isLearnTab(tabRaw) ? tabRaw : null;
 
   const readTabRaw = searchParams.get("read");
-  const readTab: ReadTab = isReadTab(readTabRaw) ? readTabRaw : "daily";
+  // With no ?read= the Read tab opens on its tiles, like Pray and Learn.
+  const readTab: ReadTab | null = isReadTab(readTabRaw) ? readTabRaw : null;
 
   return (
     <QuickStartDialog>

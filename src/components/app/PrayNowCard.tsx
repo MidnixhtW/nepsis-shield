@@ -1,14 +1,16 @@
+import { useState, type CSSProperties } from "react";
 import { Link } from "react-router";
-import { Check } from "@/components/icons";
-import { Button } from "@/components/ui/button";
+import { Check, Play } from "@/components/icons";
+import { ThreeBarCrossIcon } from "@/components/app/OrthodoxMotifs";
 import { recommendedTime, type PrayerMode, type PrayerTime } from "@/content/dailyPrayerSteps";
 import { prayerMinutes, savedPrayerMode } from "@/lib/prayerLength";
 import { useDailyRhythm } from "@/lib/dailyHabits";
-import { useFavorites } from "@/lib/favorites";
 import { useNow } from "@/lib/prayerHours";
-import { DayTimeline } from "@/components/app/DayTimeline";
 import { useSettings } from "@/hooks/useSettings";
 import { getTradition } from "@/lib/tradition";
+import { dayIcon } from "@/lib/dayIcon";
+import type { ChurchCalendar } from "@/lib/fastingSeasons";
+import { classes } from "@/lib/classes";
 import css from "./PrayNowCard.module.css";
 
 const LABELS: Record<PrayerTime, { title: string }> = {
@@ -41,12 +43,15 @@ function lengthFor(time: PrayerTime, mode: PrayerMode) {
   return minutes === 1 ? "about a minute" : <>about <span className="figures">{minutes}</span> minutes</>;
 }
 
-/** `lead`: the card is the first thing on Today (at night), so its title is the page's h1. */
-export function PrayNowCard({ lead = false }: { lead?: boolean } = {}) {
+/**
+ * The first thing on Today: the prayer for the hour as one large card. Its picture is the day's icon, whole, on a flat
+ * plate in the theme's colours, with Begin beside it on the plate, so no button or word covers a holy face. Under the
+ * plate, the prayer's name and one line of its length. `lead`: the card's title is the page's h1.
+ */
+export function PrayNowCard({ lead = false, today, calendar }: { lead?: boolean; today?: Date; calendar?: ChurchCalendar } = {}) {
   const Title = lead ? "h1" : "h2";
   const now = useNow();
   const rhythm = useDailyRhythm();
-  const favorites = useFavorites();
   const time = recommendedTime(now);
   const mode = savedPrayerMode();
   const done = time === "night" ? !!(rhythm.lastNight?.prayers.night ?? rhythm.today.prayers.night) : !!rhythm.today.prayers[time];
@@ -55,55 +60,60 @@ export function PrayNowCard({ lead = false }: { lead?: boolean } = {}) {
   const western = getTradition(settings) === "western-rite";
   const label = western ? WESTERN[time] : LABELS[time];
   const to = western ? WESTERN[time].to : `/pray?tab=daily&begin=${time}`;
+  const icon = dayIcon(today ?? now, calendar ?? settings.calendarMode);
+  const [failed, setFailed] = useState(false);
 
   return (
     <section aria-labelledby="pray-now-title" className={css.section}>
-      {/* Begin sits low, where the thumb rests. */}
-      <div className={css.lead}>
-        <div className={css.heading}>
-          <Title id="pray-now-title" className={css.title}>
-            {label.title}
-          </Title>
-          {done ? (
-            <p className={css.meta}>
-              {next ? `Said. ${(western ? WESTERN : LABELS)[next].title} come later today.` : "Said."}
-            </p>
-          ) : western ? null : (
-            <p className={css.meta}>
-              {MODE_NAMES[mode]}, {lengthFor(time, mode)}.{" "}
-              <Link to="/pray?tab=daily" className={css.change}>
-                Change length
-              </Link>
-            </p>
+      <div className={css.card}>
+        {/* The title comes first for a screen reader, so focus on it is followed by Begin; the picture is drawn above it. */}
+        <Title id="pray-now-title" className={css.title}>
+          {label.title}
+        </Title>
+        <div className={css.plate}>
+          {failed ? (
+            <span className={css.motif}>
+              <ThreeBarCrossIcon className={css.motifIcon} />
+            </span>
+          ) : (
+            <img
+              src={icon.imageUrl}
+              alt={icon.alt}
+              width={icon.width}
+              height={icon.height}
+              decoding="async"
+              // Usually the largest thing on the first screen, so the browser fetches it before other images.
+              fetchPriority="high"
+              // A definite size before the file arrives, so nothing below jumps when it loads.
+              style={{ "--icon-ratio": (icon.height / icon.width).toFixed(4) } as CSSProperties}
+              onError={() => setFailed(true)}
+              className={classes("icon-panel", css.icon)}
+            />
           )}
-        </div>
-        <Button asChild className={css.begin} variant={done ? "outline" : "default"}>
-          <Link to={to}>
-            {done ? <Check className={css.beginIcon} /> : null}
-            {done ? "Pray again" : "Begin"}
+          {/* The one main action on Today, in red, low on the plate where the thumb rests. */}
+          <Link to={to} className={classes(css.begin, done && css.beginDone)}>
+            {done ? <Check className={css.beginIcon} /> : <Play className={css.beginIcon} />}
+            <span className={css.beginLabel}>{done ? "Pray again" : "Begin"}</span>
           </Link>
-        </Button>
+        </div>
+        {done ? (
+          <p className={css.meta}>
+            {next ? `Said. ${(western ? WESTERN : LABELS)[next].title} come later today.` : "Said."}
+          </p>
+        ) : western ? null : (
+          <p className={css.meta}>
+            {MODE_NAMES[mode]}, {lengthFor(time, mode)}.{" "}
+            <Link to="/pray?tab=daily" className={css.change}>
+              Change length
+            </Link>
+          </p>
+        )}
       </div>
       {/* At night, one tap from the prayers into Sleep, the last thing the phone is for today. */}
       {time === "night" ? (
         <p className={css.sleep}>
           Then <Link to="/pray?tab=sleep" className={css.change}>Sleep</Link>, a few short prayers and the Jesus Prayer on a timer as you fall asleep.
         </p>
-      ) : null}
-      {/* The hour offered above is not listed again below it. A Western office is a different prayer, so it stays. */}
-      <DayTimeline skip={western ? undefined : time} />
-      {favorites.length ? (
-        <nav aria-label="Favorites" className={css.favorites}>
-          {favorites.slice(0, 6).map((favorite) => (
-            <Link
-              key={favorite.to}
-              to={favorite.to}
-              className={css.favorite}
-            >
-              {favorite.label}
-            </Link>
-          ))}
-        </nav>
       ) : null}
     </section>
   );

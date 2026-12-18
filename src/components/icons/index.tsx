@@ -129,6 +129,8 @@ export const Star = make(
   <path d="M12 3.5l2.6 5.6 6 .7-4.5 4.1 1.2 6-5.3-3-5.3 3 1.2-6-4.5-4.1 6-.7z" />,
   "Star",
 );
+/* Outline by default; pass fill="currentColor" to show it set. */
+export const Bookmark = make(<path d="M6.5 3.5h11v17L12 16l-5.5 4.5z" />, "Bookmark");
 export const Eye = make(
   <>
     <path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z" />

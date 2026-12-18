@@ -14,7 +14,7 @@ function selectedWithin(container: HTMLElement | null) {
   return selection.toString().replace(/\s+/g, " ").trim();
 }
 
-// Share a line: select the words in a reading, then tap Share to make an image of them with the reference.
+// Share a line: select the words in a reading, then tap the button to make an image of them with the reference.
 export function ShareSelectionButton({
   container,
   attribution,
@@ -29,7 +29,7 @@ export function ShareSelectionButton({
   async function share() {
     const text = selectedWithin(container.current);
     if (!text) {
-      toast("Select the words, then tap Share.");
+      toast("Select some words in the reading first.");
       return;
     }
     setBusy(true);
@@ -50,12 +50,13 @@ export function ShareSelectionButton({
       type="button"
       variant="ghost"
       size="sm"
-     
+      // The visible words first, then which reading, since each reading on the page has one.
+      aria-label={busy ? undefined : `Share selected words from the ${context}`}
       disabled={busy}
       onMouseDown={(event) => event.preventDefault()}
       onClick={() => void share()}
     >
-      {busy ? "Making image…" : "Share"}
+      {busy ? "Making image…" : "Share selected words"}
     </Button>
   );
 }

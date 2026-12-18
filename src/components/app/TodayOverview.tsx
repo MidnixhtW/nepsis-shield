@@ -28,16 +28,18 @@ import { GroundResetDialog } from "@/components/app/GroundMeNow";
 import { TodayMoments } from "@/components/app/TodayMoments";
 import { FathersSayingCard } from "@/components/app/FathersSayingCard";
 import { PrayNowCard } from "@/components/app/PrayNowCard";
+import { TodayQuickRow } from "@/components/app/TodayQuickRow";
+import { VerseOfDayCard } from "@/components/app/VerseOfDayCard";
+import { PatronCard } from "@/components/app/PatronCard";
+import { DayTimeline } from "@/components/app/DayTimeline";
 import { DayIconBanner, fastBadge } from "@/components/app/DayIconBanner";
 import { LearnReviewCard } from "@/components/app/LearnReviewCard";
-import { TodayFold } from "@/components/app/TodayFold";
 import { WesternAdventCard } from "@/components/app/WesternAdventCard";
 import { ShieldTriggers } from "@/components/app/ShieldTriggers";
 import { TraditionPrompt } from "@/components/app/TraditionPicker";
 import { fastingAdvice, getTradition, isEasternCatholic, traditionChosen, westernSeasonLine } from "@/lib/tradition";
 import { churchDate, orthodoxPascha, westernPascha } from "@/lib/fastingSeasons";
 import { nameDaySaints } from "@/content/nameDaySaints";
-import { sayingForDay } from "@/content/fathersSayings";
 import { buildOcaDailyUrl, readingText } from "@/lib/orthocal";
 import { isWarriorSaint } from "@/lib/warriorSaints";
 import { saveWidgetSnapshot } from "@/lib/widgetSnapshot";
@@ -100,26 +102,33 @@ export function TodayOverview({ onNavigate, onOpenRoute }: {
   // Lectio Divina is a Latin method, offered on Today only to Western Rite and Eastern Catholic users. Others are sent
   // to the readings to read the Gospel slowly.
   const offerLectio = settings.westernRite || isEasternCatholic(tradition);
-  const saying = sayingForDay(today);
-  const sayingHint = saying.who.startsWith("Abba") ? `A saying of ${saying.who}` : "A saying of the Desert Fathers";
   // The rule in plain words ("Fish, wine and oil allowed"), the same as under the day's feast at the top.
   const fastRule = q.data ? (q.data.fasting.exception ? fastBadge(q.data.fasting).label : q.data.fasting.description) : "";
   return (
     <div className={css.page}>
       <div className={css.columns}>
         <div className={css.lead}>
-          {/* At night the prayers are the page's first heading, and the day's icon and feast follow them. */}
-          {night ? <PrayNowCard lead /> : null}
-          <DayIconBanner
-            headingLevel={night ? "h2" : "h1"}
-            today={today}
-            calendar={settings.calendarMode}
-            saints={q.data?.saints}
-            tone={western || cycleDiffers ? undefined : q.data?.tone?.value}
-            fasting={q.data?.fasting}
-            westernSeason={western ? westernSeasonLine(today, settings.calendarMode) : undefined}
-          />
-          {night ? null : <PrayNowCard />}
+          {/* The prayer for the hour leads, as one large card with the day's icon, and is the page's first heading. At
+              night it is the night prayers, with Sleep. The day's feast or season follows it, smaller. */}
+          <div className={css.featured}>
+            <PrayNowCard lead today={today} calendar={settings.calendarMode} />
+            <DayIconBanner
+              compact
+              headingLevel="h2"
+              today={today}
+              calendar={settings.calendarMode}
+              saints={q.data?.saints}
+              tone={western || cycleDiffers ? undefined : q.data?.tone?.value}
+              fasting={q.data?.fasting}
+              westernSeason={western ? westernSeasonLine(today, settings.calendarMode) : undefined}
+            />
+          </div>
+          <TodayQuickRow />
+          {/* A verse of today's Gospel from the saved day, then the patron saint once one is chosen. Both are left out
+              when there is nothing to show. */}
+          <VerseOfDayCard data={q.data} />
+          <PatronCard hideWhenEmpty />
+          <FathersSayingCard today={today} />
           <section aria-labelledby="when-hard" className={css.hard}>
             <h2 id="when-hard" className={css.sectionTitle}>When it&rsquo;s hard</h2>
             <div id="ground" className={css.triggers}>
@@ -147,6 +156,9 @@ export function TodayOverview({ onNavigate, onOpenRoute }: {
             <h2 id="your-rule" className={css.bandTitle}>Rule of prayer</h2>
             <div className={css.ruleGrid}>
               <div className={css.ruleColumn}>
+                {/* The rest of the day's order. The hour offered in the card at the top is not listed again; a Western
+                    office is a different prayer, so it stays. */}
+                <DayTimeline skip={western ? undefined : recommendedTime(now)} />
                 <TodayLamps />
                 {/* Only a rule the person built in setup. Until then the SetupRuleCard above stands in, so Today never names a
                     plan they haven't chosen. */}
@@ -283,10 +295,6 @@ export function TodayOverview({ onNavigate, onOpenRoute }: {
               </Button>
             </div>
           </section>
-
-          <TodayFold title="A word from the Fathers" hint={sayingHint}>
-            <FathersSayingCard today={today} />
-          </TodayFold>
         </section>
       </div>
     </div>

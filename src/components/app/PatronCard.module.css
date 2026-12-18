@@ -1,0 +1,117 @@
+/* The patron card: one flat leaf, the saint's round mark, a small label, the name in the heading face, the feast. */
+.card {
+  display: flex;
+  min-height: var(--tap);
+  align-items: center;
+  gap: var(--space-4);
+  border-radius: var(--radius);
+  border: var(--hairline);
+  background-color: hsl(var(--leaf));
+  padding: var(--space-3) var(--space-4);
+  color: hsl(var(--leaf-ink));
+  text-decoration: none;
+  transition: background-color var(--fast) var(--ease);
+}
+
+@media (hover: hover) {
+  .card:hover {
+    background-color: hsl(var(--hover));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card {
+    transition: none;
+  }
+}
+
+.text {
+  display: grid;
+  min-width: 0;
+  flex: 1;
+  gap: 0.125rem;
+}
+
+.label {
+  color: hsl(var(--ink-soft));
+}
+
+.name {
+  font-family: var(--font-heading);
+  font-size: var(--text-lg);
+  line-height: var(--leading-snug);
+  font-weight: 600;
+  letter-spacing: normal;
+  overflow-wrap: break-word;
+}
+
+.feast {
+  font-size: var(--text-sm);
+  line-height: var(--leading-snug);
+  color: hsl(var(--ink-soft));
+}
+
+.chevron {
+  width: 1.125rem;
+  height: 1.125rem;
+  flex-shrink: 0;
+  color: hsl(var(--ink-soft));
+}
+
+/* Before a patron is chosen: one plain line. */
+.empty {
+  font-size: var(--text-base);
+  line-height: var(--leading-body);
+}
+
+.emptyLink {
+  display: inline-flex;
+  min-height: var(--tap);
+  align-items: center;
+  gap: var(--space-1);
+  color: hsl(var(--ink));
+  text-decoration: underline;
+  text-decoration-color: hsl(var(--rule));
+  text-underline-offset: 4px;
+}
+
+@media (hover: hover) {
+  .emptyLink:hover {
+    text-decoration-color: hsl(var(--ink));
+  }
+}
+
+/* The saint's round mark, shared with the saints list. */
+.plate {
+  display: inline-flex;
+  width: var(--tap);
+  height: var(--tap);
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+}
+
+.lg {
+  width: 3.5rem;
+  height: 3.5rem;
+}
+
+.art {
+  object-fit: cover;
+  object-position: center 20%;
+  box-shadow: 0 0 0 1px hsl(var(--ink) / 0.15);
+}
+
+.letter {
+  background-color: hsl(var(--quiet));
+  color: hsl(var(--on-quiet));
+  font-family: var(--font-heading);
+  font-size: var(--text-lg);
+  font-weight: 600;
+  line-height: 1;
+}
+
+.lg.letter {
+  font-size: var(--text-xl);
+}

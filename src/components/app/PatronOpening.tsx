@@ -5,19 +5,8 @@ import { tileArt } from "@/components/app/SectionLauncher";
 import { getPatronSaint, PATRON_SAINT_CHANGED_EVENT } from "@/lib/patronSaint";
 import type { PatronSaint } from "@/lib/nameDay";
 import { classes } from "@/lib/classes";
+import { patronArt } from "@/lib/patronArt";
 import css from "./PatronOpening.module.css";
-
-// The icon the app keeps for a patron, when it has one: St Nicholas, St George, the Archangels, the Theotokos,
-// the Forerunner. Other saints show their name and feast without a picture.
-function patronArt(name: string) {
-  const n = name.toLowerCase();
-  if (n.includes("nicholas")) return "nicholas";
-  if (n.includes("george")) return "george";
-  if (/michael|gabriel|archangel/.test(n)) return "michael";
-  if (/mary|theotokos|virgin|mother of god/.test(n)) return "theotokos";
-  if (/john the baptist|forerunner/.test(n)) return "theophany";
-  return null;
-}
 
 // The top of Me: the saint whose name you bear, the way a prayer corner keeps a patron's icon. Before one is chosen,
 // a single line pointing to where to choose.

@@ -18,7 +18,7 @@ test("Today shows the date and the hour of prayer, in 24-hour time for service r
 
 test("the Help panel offers Psalm 90", async ({ page }) => {
   await page.goto("/today");
-  await page.getByRole("button", { name: "Help now" }).click();
+  await page.getByRole("banner").getByRole("button", { name: "Help now" }).click();
   await page.getByRole("button", { name: "Psalm 90, prayer of protection" }).click();
   await expect(page.getByText("He that dwells in the help of the Highest")).toBeVisible();
 });

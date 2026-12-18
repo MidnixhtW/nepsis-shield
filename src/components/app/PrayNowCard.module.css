@@ -1,26 +1,153 @@
 .section {
-}
-
-/* Begin sits at the bottom of the row, where the thumb rests. */
-.lead {
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: var(--space-4);
-}
-
-.heading {
   min-width: 0;
 }
 
-.title {
-  font-size: var(--text-xl);
+.card {
+  --begin-size: 5.5rem;
+  display: grid;
+}
+
+/* The picture: a flat plate in the theme's colours holding the day's icon, whole, and Begin beside it. The icon is
+   narrowed to leave room for Begin, so the button never sits on the icon. */
+.plate {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: var(--space-4);
+  padding: var(--space-4);
+  border: var(--hairline);
+  border-radius: var(--radius);
+  background: hsl(var(--wash));
+  container-type: inline-size;
+  /* Drawn first, above the title that comes first in the page's reading order. */
+  order: -1;
+  margin-bottom: var(--space-3);
+}
+
+/* The room the icon may take beside Begin, in the plate's own width, times the icon's proportions. */
+.icon {
+  --room: calc(100cqi - var(--begin-size) - var(--space-4) * 3);
+  display: block;
+  height: min(26svh, 15rem, calc(var(--room) * var(--icon-ratio, 1.33)));
+  width: auto;
+  max-width: var(--room);
+  box-shadow:
+    0 0 0 3px hsl(var(--wash)),
+    0 0 0 4px hsl(var(--brass) / 0.45);
+}
+
+/* Small phones keep the plate short so the quick links stay on the first screen. */
+@media (max-width: 39.99rem) and (max-height: 760px) {
+  .icon {
+    height: min(24svh, calc(var(--room) * var(--icon-ratio, 1.33)));
+  }
+}
+
+@media (min-width: 40rem) {
+  .icon {
+    height: min(36vh, 20rem, calc(var(--room) * var(--icon-ratio, 1.33)));
+  }
+}
+
+/* With no picture, the plate holds the app's own cross in brass. */
+.motif {
+  display: flex;
+  height: min(24svh, 12rem);
+  aspect-ratio: 3 / 4;
+  align-items: center;
+  justify-content: center;
+  color: hsl(var(--brass));
+}
+
+.motifIcon {
+  width: 60%;
+  height: 60%;
+}
+
+/* Begin: a large round button, red because it is the one main action on the screen. */
+.begin {
+  display: inline-flex;
+  width: var(--begin-size);
+  height: var(--begin-size);
+  flex-shrink: 0;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-1);
+  border: 1px solid transparent;
+  border-radius: 9999px;
+  background: hsl(var(--action));
+  color: hsl(var(--on-action));
+  font-size: var(--text-sm);
   line-height: var(--leading-tight);
+  font-weight: 600;
+  text-align: center;
+  text-decoration: none;
+  touch-action: manipulation;
+  transition: background-color var(--fast) var(--ease), transform var(--fast) var(--ease);
+}
+
+.begin:active {
+  background: hsl(var(--action) / 0.85);
+  transform: scale(0.97);
+}
+
+/* Once said, the prayer can be said again, but it is no longer the screen's main action, so it is not red. */
+.beginDone {
+  border-color: hsl(var(--field-line));
+  background: hsl(var(--page));
+  color: hsl(var(--ink));
+}
+
+.beginDone:active {
+  background: hsl(var(--hover));
+}
+
+@media (hover: hover) {
+  .begin:hover {
+    background: hsl(var(--action) / 0.9);
+  }
+
+  .beginDone:hover {
+    background: hsl(var(--hover));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .begin {
+    transition: none;
+  }
+
+  .begin:active {
+    transform: none;
+  }
+}
+
+.beginIcon {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+.beginLabel {
+  max-width: 4.5rem;
+}
+
+.title {
+  text-wrap: balance;
+  font-size: var(--text-title);
+  line-height: 1.1;
+}
+
+@media (max-width: 39.99rem) and (max-height: 760px) {
+  .title {
+    font-size: var(--text-xl);
+    line-height: var(--leading-tight);
+  }
 }
 
 .meta {
   margin-top: var(--space-1);
-  font-size: var(--text-sm);
+  font-size: var(--text-base);
   line-height: var(--leading-body);
   color: hsl(var(--ink-soft));
 }
@@ -36,6 +163,7 @@
   display: inline-flex;
   min-height: var(--tap);
   align-items: center;
+  font-size: var(--text-sm);
   font-weight: 600;
   color: hsl(var(--ink));
   text-decoration: underline;
@@ -48,45 +176,3 @@
     text-decoration-color: hsl(var(--ink));
   }
 }
-
-.begin {
-  height: 3rem;
-  flex-shrink: 0;
-  padding-inline: var(--space-6);
-  font-size: var(--text-base);
-  line-height: var(--leading-body);
-  font-weight: 600;
-}
-
-.beginIcon {
-  margin-right: var(--space-2);
-  width: 1rem;
-  height: 1rem;
-}
-
-.favorites {
-  margin-top: var(--space-5);
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-2);
-}
-
-.favorite {
-  display: inline-flex;
-  min-height: var(--tap);
-  align-items: center;
-  gap: var(--space-2);
-  padding: var(--space-2) var(--space-3);
-  border: var(--hairline);
-  border-radius: var(--radius);
-  font-size: var(--text-sm);
-  line-height: var(--leading-body);
-  font-weight: 600;
-}
-
-@media (hover: hover) {
-  .favorite:hover {
-    background: hsl(var(--hover));
-  }
-}
-

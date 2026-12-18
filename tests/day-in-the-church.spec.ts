@@ -5,7 +5,7 @@ test("Today names the fast and its day in one line under the icon", async ({ pag
   await page.clock.setFixedTime(new Date(2026, 10, 20, 18, 0));
   await page.goto("/today");
   const day = page.getByRole("region", { name: "Today's feast or season" });
-  await expect(day.getByRole("heading", { level: 1 })).toHaveText("Nativity Fast");
+  await expect(day.getByRole("heading", { level: 2 })).toHaveText("Nativity Fast");
   await expect(day).toContainText("Fri, Nov 20 · first week");
   // The fast is named once there, not again on the prayer below it.
   await expect(page.locator("section[aria-labelledby=pray-now-title]")).not.toContainText("Nativity Fast");

@@ -10,7 +10,7 @@ test("the feasts index lists the great feasts and the fasts, and opens a feast",
   await page.getByRole("link", { name: "Theophany, the Baptism of the Lord" }).click();
   await expect(page).toHaveURL(/\/feasts\/theophany$/);
   await expect(page.getByText(/Wednesday, January 6, 2027 on the New Calendar, and Tuesday, January 19, 2027 on the Old Calendar/)).toBeVisible();
-  await expect(page).toHaveTitle(/^Theophany, the Baptism of the Lord – Nepsis Shield/);
+  await expect(page).toHaveTitle(/^Theophany, the Baptism of the Lord \| Nepsis Shield/);
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", "https://www.nepsisshield.com/feasts/theophany");
 });
 

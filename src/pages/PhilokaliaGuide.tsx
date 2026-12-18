@@ -147,7 +147,7 @@ function guideResponse(input: string) {
   }
 
   if (includesAny(q, ["confession", "confess", "shame", "guilt", "repent"])) {
-    return `Prepare for confession simply: pray Psalm 50/51, ask God to show you the truth and do not despair, and write a short plain list of sins without long explanations or self-defense.\n\nRepentance is not self-hatred. It is returning to Christ with honesty, humility, and hope. If you feel crushed by shame, keep the preparation shorter and more concrete: what happened, what pattern you see, and what mercy you need.\n\nStart with ${sourcesToCheck} for trustworthy Orthodox background on repentance, confession, and parish life.\n\n${priestReminder}`;
+    return `Prepare for confession simply: pray Psalm 50/51, ask God to show you the truth and do not despair, and write a short plain list of sins without long explanations or self-defense.\n\nRepentance means returning to Christ with honesty, humility, and hope, and it never asks you to hate yourself. If you feel crushed by shame, keep the preparation shorter and more concrete: what happened, what pattern you see, and what mercy you need.\n\nStart with ${sourcesToCheck} for trustworthy Orthodox background on repentance, confession, and parish life.\n\n${priestReminder}`;
   }
 
   if (includesAny(q, ["pray", "prayer", "rule", "jesus prayer", "distracted", "failing"])) {

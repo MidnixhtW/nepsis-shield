@@ -1,12 +1,14 @@
 import { useEffect, useMemo, useState } from "react";
-import { format } from "date-fns";
-import { ChevronDown, ChevronRight, ExternalLink } from "@/components/icons";
+import { format, isSameDay } from "date-fns";
+import { Calendar, ChevronDown, ChevronRight, ExternalLink, Search } from "@/components/icons";
 import { useDailyCalendar } from "@/hooks/useDailyCalendar";
 import { DailyContentStatus } from "@/components/app/DailyContentStatus";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
-import { searchLocalSaintLibrary, upsertDailySaints } from "@/lib/localSaintSearch";
+import { browseSaints, searchLocalSaintLibrary, upsertDailySaints, type BrowsedSaint } from "@/lib/localSaintSearch";
+import { PatronCard, SaintPlate } from "@/components/app/PatronCard";
+import { churchDate } from "@/lib/fastingSeasons";
 import { ocaSaintSearchUrl } from "@/lib/patronSaints";
 import { toast } from "sonner";
 import { PageContainer } from "@/components/app/PageContainer";
@@ -39,10 +41,53 @@ function CopyPrayerButton({ prayer }: { prayer: string }) {
   );
 }
 
+const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+
+// One saint in the list: the round mark, the name in the heading face, the date, one line, and where it opens. A saint
+// with a page here opens it; the rest open the life on the OCA's website.
+function SaintRow({ saint, today }: { saint: BrowsedSaint; today: Date }) {
+  const isToday = saint.today || (saint.date ? isSameDay(saint.date, today) : false);
+  const inner = (
+    <>
+      <SaintPlate name={saint.name} />
+      <span className={css.saintText}>
+        <span className={css.saintName}>{saint.name}</span>
+        {saint.date || isToday ? (
+          <span className={css.saintDate}>
+            <Calendar className={css.dateGlyph} />
+            <span>
+              {saint.date ? format(saint.date, "MMMM d") : null}
+              {isToday ? <span className={css.todayMark}>{saint.date ? ", today" : "Today"}</span> : null}
+            </span>
+          </span>
+        ) : null}
+        {saint.line ? <span className={css.saintLine}>{saint.line}</span> : null}
+      </span>
+    </>
+  );
+  return (
+    <li>
+      {saint.slug ? (
+        <Link to={`/saints/${saint.slug}`} className={css.saintRow}>
+          {inner}
+          <ChevronRight className={css.rowGlyph} />
+        </Link>
+      ) : (
+        <a href={ocaSaintSearchUrl(saint.search)} target="_blank" rel="noopener noreferrer" className={css.saintRow}>
+          {inner}
+          <ExternalLink className={css.rowGlyph} />
+          <span className="sr-only"> (the life on oca.org, opens in a new tab)</span>
+        </a>
+      )}
+    </li>
+  );
+}
+
 export default function Saints() {
   const { today, settings, query: q, retry } = useDailyCalendar();
   const dayKey = format(today, "yyyy-MM-dd");
   const [search, setSearch] = useState("");
+  const [month, setMonth] = useState<number | null>(null);
   const [showAllPatrons, setShowAllPatrons] = useState(false);
 
   const currentDaily = useMemo(
@@ -64,14 +109,33 @@ export default function Saints() {
   }, [currentDaily]);
 
   const saintSearch = search.trim();
+  const year = churchDate(today, settings.calendarMode).getFullYear();
+  const saints = useMemo(
+    () => browseSaints({ query: saintSearch, month, calendar: settings.calendarMode, year, currentDaily }),
+    [saintSearch, month, settings.calendarMode, year, currentDaily],
+  );
   const localResults = useMemo(() => searchLocalSaintLibrary(saintSearch, currentDaily), [saintSearch, currentDaily]);
   const matchingPatronNeeds = localResults.patrons;
   const visiblePatronNeeds = saintSearch || showAllPatrons ? matchingPatronNeeds : matchingPatronNeeds.slice(0, 6);
   const hiddenPatronCount = Math.max(matchingPatronNeeds.length - visiblePatronNeeds.length, 0);
-  const matchingSaintNames = localResults.saintNames;
-  const ocaSearchQuery = matchingPatronNeeds[0]?.search ?? matchingSaintNames[0]?.name ?? saintSearch;
+  const ocaSearchQuery = matchingPatronNeeds[0]?.search ?? saints[0]?.search ?? saintSearch;
   // The day's list comes from the OCA calendar; Melkite and Byzantine Catholic calendars may differ.
   const easternCatholic = isEasternCatholic(getTradition(settings));
+
+  // Today's saints lead the page until a search or a month is chosen: the calendar's list when it has loaded, or the
+  // saints the app knows for today's date when there is no signal.
+  const browsing = !saintSearch && !month;
+  const todaysCalendar = q.data?.saints ?? [];
+  const todaysLibrary = useMemo(
+    () => (browsing && !todaysCalendar.length ? saints.filter((saint) => saint.date && isSameDay(saint.date, today)) : []),
+    [browsing, todaysCalendar.length, saints, today],
+  );
+
+  const countLine = saints.length
+    ? `${saints.length} ${saints.length === 1 ? "saint" : "saints"}${month ? ` in ${MONTHS[month - 1]}` : ""}${saintSearch ? " found" : ""}`
+    : saintSearch
+      ? `No saint by that name${month ? ` in ${MONTHS[month - 1]}` : ""}. Each day's saints are added here as the calendar loads on this device.`
+      : "No saints listed.";
 
   return (
     <PageContainer width="compact">
@@ -88,85 +152,95 @@ export default function Saints() {
       <div className={css.cards}>
         <DailyContentStatus date={today} data={q.data} failed={q.isError} refreshing={q.isFetching} onRetry={retry} />
 
-        <Card className={css.card}>
-          <div>
-            <div className={css.searchBody}>
-              <h2 className={css.cardTitle}>Search the saints</h2>
-              <p className={css.text}>
-                Type a saint&rsquo;s name, or a need such as grief, travel or illness.
-              </p>
-              <div className={css.searchRow}>
-                <Input
-                  aria-label="Search saints by name or need"
-                  value={search}
-                  onChange={(event) => setSearch(event.target.value)}
-                  placeholder="Search by saint or need"
-                  className={css.searchInput}
-                />
-                {saintSearch ? (
-                  <Button asChild>
-                    <a href={ocaSaintSearchUrl(ocaSearchQuery)} target="_blank" rel="noopener noreferrer">
-                      Lives on oca.org <ExternalLink className={css.iconAfter} /><span className="sr-only"> (opens in a new tab)</span>
-                    </a>
-                  </Button>
-                ) : null}
-              </div>
-            </div>
+        <PatronCard />
+
+        <div className={css.finder}>
+          <div className={css.searchField}>
+            <Search className={css.searchGlyph} />
+            <Input
+              type="search"
+              aria-label="Search saints by name or need"
+              value={search}
+              onChange={(event) => setSearch(event.target.value)}
+              placeholder="Search saints or needs"
+              className={css.searchInput}
+            />
           </div>
-        </Card>
 
-        {saintSearch ? (
-          <Card className={css.card}>
-            <h2 className={css.cardTitle}>Saints by name</h2>
-            <p className={css.quiet}>From today&rsquo;s calendar, days saved on this device and the patron list.</p>
+          <div className={css.months} role="group" aria-label="Month">
+            <button type="button" className={css.chip} aria-pressed={month === null} onClick={() => setMonth(null)}>
+              All months
+            </button>
+            {MONTHS.map((name, index) => (
+              <button
+                key={name}
+                type="button"
+                className={css.chip}
+                aria-pressed={month === index + 1}
+                aria-label={name}
+                onClick={() => setMonth(month === index + 1 ? null : index + 1)}
+              >
+                {name.slice(0, 3)}
+              </button>
+            ))}
+          </div>
 
-            {matchingSaintNames.length ? (
-              <div className={classes(css.rows, css.nameResults)}>
-                {matchingSaintNames.map((item) => item.slug ? (
-                  // A saint with a page here opens it; the rest search the OCA's lives of the saints.
-                  <Button
-                    key={`${item.source}:${item.slug}`}
-                    asChild
-                    variant="ghost"
-                    className={classes("btn-wrap", css.row)}
-                  >
-                    <Link to={`/saints/${item.slug}`}>
-                      <span className={css.rowText}>
-                        <span className={css.rowName}>{item.name}</span>
-                        <span className={css.rowSource}>Patron list</span>
-                      </span>
-                      <ChevronRight className={css.icon} />
-                    </Link>
-                  </Button>
-                ) : (
-                  <Button
-                    key={`${item.source}:${item.dateKey ?? "patron"}:${item.name}`}
-                    asChild
-                    variant="ghost"
-                    className={classes("btn-wrap", css.row)}
-                  >
-                    <a href={ocaSaintSearchUrl(item.name)} target="_blank" rel="noopener noreferrer">
-                      <span className={css.rowText}>
-                        <span className={css.rowName}>{item.name}</span>
-                        <span className={css.rowSource}>
-                          {item.source === "today"
-                            ? "Today’s commemoration"
-                            : item.source === "patron"
-                              ? "Patron list"
-                              : `Commemorated ${item.dateKey}`}
-                        </span>
-                      </span>
-                      <ExternalLink className={css.icon} /><span className="sr-only"> (opens in a new tab)</span>
-                    </a>
-                  </Button>
+          <div className={css.countRow}>
+            <p className={css.count} role="status">{countLine}</p>
+            {saintSearch ? (
+              <Button asChild variant="ghost" size="sm">
+                <a href={ocaSaintSearchUrl(ocaSearchQuery)} target="_blank" rel="noopener noreferrer">
+                  Lives on oca.org <ExternalLink className={css.iconAfter} /><span className="sr-only"> (opens in a new tab)</span>
+                </a>
+              </Button>
+            ) : null}
+          </div>
+        </div>
+
+        {browsing ? (
+          <section aria-labelledby="saints-today" className={css.listSection}>
+            <h2 id="saints-today" className={css.listTitle}>
+              Today, {format(today, "MMMM d")}
+              <span className={css.listNote}> {settings.calendarMode === "julian" ? "Old" : "New"} Calendar</span>
+            </h2>
+            {todaysCalendar.length ? (
+              <ul className={css.saintList} aria-label="Today’s commemorations">
+                {todaysCalendar.map((name) => (
+                  <SaintRow
+                    key={name}
+                    today={today}
+                    saint={{ id: `today:${name}`, name, month: null, day: null, search: name, haystack: "", date: today, today: true }}
+                  />
                 ))}
-              </div>
+              </ul>
+            ) : todaysLibrary.length ? (
+              <ul className={css.saintList} aria-label="Today’s commemorations">
+                {todaysLibrary.map((saint) => <SaintRow key={saint.id} saint={saint} today={today} />)}
+              </ul>
+            ) : q.isLoading ? (
+              <p className={css.status}>Loading today&rsquo;s saints…</p>
+            ) : q.isError ? (
+              <p className={css.status}>Today&rsquo;s full list needs a signal. The saints below are kept on this device.</p>
             ) : (
-              <p className={classes(css.quiet, css.blockNote)}>
-                No saint by that name yet. Each day&rsquo;s saints are added here as the calendar loads on this device.
-              </p>
+              <p className={css.status}>No saints listed.</p>
             )}
-          </Card>
+            {easternCatholic && todaysCalendar.length ? (
+              <p className={classes(css.quiet, css.blockNote)}>
+                From the Orthodox calendar (OCA). Your eparchy&rsquo;s calendar may list different saints.
+              </p>
+            ) : null}
+          </section>
+        ) : null}
+
+        {saints.length ? (
+          <section aria-labelledby="saints-list" className={css.listSection}>
+            <h2 id="saints-list" className={browsing ? css.listTitle : "sr-only"}>
+              {browsing ? "Through the year" : "Saints found"}
+            </h2>
+            <ul className={css.saintList}>
+              {saints.map((saint) => <SaintRow key={saint.id} saint={saint} today={today} />)}
+            </ul>
+          </section>
         ) : null}
 
         <Card className={css.card}>
@@ -226,51 +300,6 @@ export default function Saints() {
         </Card>
 
         <WesternSaintsCard />
-
-        <Card className={css.card}>
-          <details>
-            <summary className={css.todaySummary}>
-              <div className={css.todayHead}>
-                <div>
-                  <h2 className={css.cardTitle}>Today’s commemorations</h2>
-                  <p className={css.quiet}>
-                    {format(today, "MMMM d")}, {settings.calendarMode === "julian" ? "Old" : "New"} Calendar
-                  </p>
-                </div>
-                <span className={css.openHint}>Open list</span>
-              </div>
-            </summary>
-
-            <div className={classes(css.rows, css.commemorations)}>
-              {q.isLoading ? (
-                <p className={css.status}>Loading today&rsquo;s saints…</p>
-              ) : q.isError ? (
-                <p className={css.error}>Today&rsquo;s saints did not load. They need a signal.</p>
-              ) : (q.data?.saints ?? []).length ? (
-                (q.data?.saints ?? []).map((s) => (
-                  <Button
-                    key={s}
-                    asChild
-                    variant="ghost"
-                    className={classes("btn-wrap", css.row, css.rowCompact)}
-                  >
-                    <a href={ocaSaintSearchUrl(s)} target="_blank" rel="noopener noreferrer">
-                      <span className={css.commemoration}>{s}</span>
-                      <ExternalLink className={css.icon} /><span className="sr-only"> (opens in a new tab)</span>
-                    </a>
-                  </Button>
-                ))
-              ) : (
-                <p className={css.status}>No saints listed.</p>
-              )}
-            </div>
-            {easternCatholic && (q.data?.saints ?? []).length ? (
-              <p className={classes(css.quiet, css.blockNote)}>
-                From the Orthodox calendar (OCA). Your eparchy&rsquo;s calendar may list different saints.
-              </p>
-            ) : null}
-          </details>
-        </Card>
 
         <p className={css.closing}>
           To any saint: “Holy [Name], pray to God for me.”

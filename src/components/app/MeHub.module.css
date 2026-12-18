@@ -141,3 +141,16 @@
   font-weight: 500;
   color: hsl(var(--ink-soft));
 }
+
+.note {
+  max-width: var(--measure);
+  font-size: var(--text-sm);
+  line-height: var(--leading-body);
+  color: hsl(var(--ink-soft));
+}
+
+.noteLink {
+  color: hsl(var(--ink));
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}

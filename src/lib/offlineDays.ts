@@ -78,6 +78,15 @@ async function allOfflineDays(): Promise<OfflineDay[]> {
   }
 }
 
+/** The days from today on that are kept on this device for the calendar chosen, in date order ("2026-12-18"). */
+export async function keptOfflineDates(mode: CalendarMode, now = new Date()): Promise<string[]> {
+  const today = format(now, "yyyy-MM-dd");
+  return (await allOfflineDays())
+    .filter((record) => record.mode === mode && record.date >= today)
+    .map((record) => record.date)
+    .sort();
+}
+
 function addDays(date: Date, days: number) {
   const next = new Date(date);
   next.setDate(next.getDate() + days);

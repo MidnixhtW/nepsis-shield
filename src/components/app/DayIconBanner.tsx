@@ -24,6 +24,7 @@ export function DayIconBanner({
   fasting,
   headingLevel = "h1",
   westernSeason,
+  compact = false,
 }: {
   today: Date;
   calendar: ChurchCalendar;
@@ -34,6 +35,8 @@ export function DayIconBanner({
   headingLevel?: "h1" | "h2";
   /** For Western Rite users: the Western season ("Advent, first week"), said first. */
   westernSeason?: string;
+  /** On Today, under the prayer card that already shows the day's icon: the words only, smaller, with the icon's credit. */
+  compact?: boolean;
 }) {
   const Heading = headingLevel;
   const icon = dayIcon(today, calendar);
@@ -63,7 +66,7 @@ export function DayIconBanner({
   const words = (
     <>
       {/* The ribbon marks where the year stands, in the season's colour; the name itself is ink, as red means "do". */}
-      <Heading className={classes(css.title, headingLevel === "h2" && css.titleSecondary)}>
+      <Heading className={classes(css.title, headingLevel === "h2" && css.titleSecondary, compact && css.titleCompact)}>
         <SeasonRibbon className={css.ribbon} />
         <span className={css.titleText}>{heading}</span>
       </Heading>
@@ -95,6 +98,20 @@ export function DayIconBanner({
       ) : null}
     </>
   );
+
+  if (compact) {
+    return (
+      <section aria-label="Today's feast or season" className={classes(css.section, css.compact)}>
+        {words}
+        <p className={css.compactCredit}>
+          <a href={icon.sourceUrl} target="_blank" rel="noopener noreferrer" className={css.credit}>
+            Icon: {icon.credit}
+            <span className="sr-only"> (opens in a new tab)</span>
+          </a>
+        </p>
+      </section>
+    );
+  }
 
   return (
     <section aria-label="Today's feast or season" className={css.section}>

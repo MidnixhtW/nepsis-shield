@@ -23,14 +23,14 @@
   position: absolute;
   height: 100%;
   border-radius: 9999px;
-  background: hsl(var(--action));
+  background: hsl(var(--brass));
 }
 
 .thumb {
   display: block;
   width: 1.25rem;
   height: 1.25rem;
-  border: 2px solid hsl(var(--action));
+  border: 2px solid hsl(var(--brass));
   border-radius: 9999px;
   background: hsl(var(--page));
   outline-offset: 2px;

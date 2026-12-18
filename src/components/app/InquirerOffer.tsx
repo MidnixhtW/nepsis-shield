@@ -23,7 +23,7 @@ export function InquirerOffer() {
   return (
     <Card className={css.card} role="region" aria-label="New to Orthodoxy">
       <div>
-        <p className={css.title}>New to Orthodoxy?</p>
+        <p className={css.title}>If you are new to Orthodoxy</p>
         <p className={css.text}>What to expect at a first visit, and the road from inquirer to baptism.</p>
       </div>
       <div className={css.actions}>

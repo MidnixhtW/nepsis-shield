@@ -1,0 +1,156 @@
+.shelf {
+  display: grid;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.heading {
+  font-size: var(--text-lg);
+  line-height: var(--leading-snug);
+}
+
+/* The heading is the link to the full list, with the chevron after its words. */
+.headingLink {
+  display: inline-flex;
+  min-height: var(--tap);
+  align-items: center;
+  gap: var(--space-1);
+  color: hsl(var(--ink));
+}
+
+@media (hover: hover) {
+  .headingLink:hover {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+}
+
+.chevron {
+  width: 1.125rem;
+  height: 1.125rem;
+  flex-shrink: 0;
+  color: hsl(var(--ink-soft));
+}
+
+/* A phone shows a row that scrolls sideways. The padding keeps each card's focus ring inside the scroll area, and
+   the negative margin keeps the cards on the page's edge. Scrolling sideways never pulls the page back or forward. */
+.row {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 9.5rem;
+  gap: var(--space-3);
+  margin: calc(var(--space-1) * -1);
+  padding: var(--space-1);
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x proximity;
+  scroll-behavior: auto;
+  scroll-padding-inline: var(--space-1);
+  scrollbar-width: thin;
+  list-style: none;
+}
+
+/* A wide screen has room for all of them, so the row wraps into a grid and nothing scrolls. */
+@media (min-width: 48rem) {
+  .row {
+    grid-auto-flow: row;
+    grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr));
+    overflow: visible;
+  }
+}
+
+.card {
+  position: relative;
+  min-width: 0;
+  scroll-snap-align: start;
+}
+
+.cardLink {
+  display: grid;
+  gap: var(--space-1);
+  min-height: var(--tap);
+  border-radius: var(--radius);
+  color: hsl(var(--ink));
+}
+
+@media (hover: hover) {
+  .cardLink:hover .cardTitle {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+}
+
+.picture {
+  display: block;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: var(--radius);
+  background-color: hsl(var(--quiet));
+  box-shadow: 0 0 0 1px hsl(var(--ink) / 0.15);
+}
+
+.art {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Where there is no icon, a flat plate in the theme's quiet colour with one of the app's own marks in gilt. */
+.plate {
+  display: grid;
+  width: 100%;
+  height: 100%;
+  place-items: center;
+  color: hsl(var(--gilt));
+}
+
+.plate > svg {
+  width: 3rem;
+  height: 3rem;
+}
+
+.cardTitle {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  margin-top: var(--space-1);
+  font-family: var(--font-heading);
+  font-weight: var(--heading-weight);
+  letter-spacing: var(--heading-tracking);
+  font-size: var(--text-base);
+  line-height: var(--leading-tight);
+}
+
+.cardLine {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: var(--text-xs);
+  line-height: var(--leading-snug);
+  color: hsl(var(--ink-soft));
+}
+
+.emptyLine {
+  margin-top: var(--space-2);
+  font-size: var(--text-sm);
+  line-height: var(--leading-snug);
+  color: hsl(var(--ink));
+}
+
+/* The star sits on the picture's top corner, on a leaf so it reads over any icon. */
+.corner {
+  position: absolute;
+  top: var(--space-1);
+  right: var(--space-1);
+}
+
+.corner > button {
+  width: var(--tap);
+  height: var(--tap);
+  background-color: hsl(var(--leaf));
+  box-shadow: 0 0 0 1px hsl(var(--rule));
+}

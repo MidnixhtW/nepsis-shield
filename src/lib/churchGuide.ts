@@ -76,12 +76,27 @@ function nameWords(name: string) {
   return new Set(name.toLowerCase().split(/[^a-z]+/).filter((word) => !GENERIC.has(word)));
 }
 
+// Saints whose name-day entry is a different, older saint of the same name (Basil of Ostrog would take St Basil the
+// Great's January 1, Maria of Paris the Dormition). Their pages leave the feast out until it is added by hand.
+const SHARES_NAME_ONLY = new Set([
+  "Saint Luke the Surgeon of Crimea",
+  "Saint Maria of Paris",
+  "Saint Alexis Toth",
+  "Saint Nicholas of Japan",
+  "Saint Mark of Ephesus",
+  "Saint Basil of Ostrog",
+  "Saint Simeon the Myrrh-streaming",
+  "Saint Olga of Alaska",
+  "Saint Elizabeth the New Martyr",
+]);
+
 /**
  * The saint's feast (Church-calendar month and day) from the name-day list: the entry sharing the most distinctive
  * words with the saint's name, only when there is one clear best and it includes the saint's own search word.
  * Pages for saints without a clear match simply leave the feast out rather than guess.
  */
 export function saintFeast(saint: GuideSaint): { month: number; day: number } | null {
+  if (SHARES_NAME_ONLY.has(saint.name)) return null;
   const own = nameWords(saint.name);
   const key = saint.search.toLowerCase().split(/\s+/)[0];
   const scored = nameDaySaints
@@ -111,8 +126,8 @@ export function fastWithArticle(id: SeasonId, name: string, capital = false) {
 
 // Search results cut titles past about 60 characters, so a long feast name drops the words after it.
 function feastTitle(name: string) {
-  const full = `${name}: date and meaning – ${SITE}`;
-  return full.length <= 60 ? full : `${name} – ${SITE}`;
+  const full = `${name}: date and meaning | ${SITE}`;
+  return full.length <= 60 ? full : `${name} | ${SITE}`;
 }
 
 export const GUIDE_PAGES: GuidePage[] = [
@@ -121,7 +136,7 @@ export const GUIDE_PAGES: GuidePage[] = [
     slug: "feasts",
     path: "/feasts",
     name: "Feasts and fasts",
-    title: `Orthodox feasts and fasts: dates and meaning – ${SITE}`,
+    title: `Orthodox feasts and fasts: dates and meaning | ${SITE}`,
     description: "Pascha, the Twelve Great Feasts and the four fasts of the Orthodox Church year, with this year's dates on the New and Old Calendars.",
   },
   {
@@ -129,7 +144,7 @@ export const GUIDE_PAGES: GuidePage[] = [
     slug: "saint-prayers",
     path: "/saint-prayers",
     name: "Prayers to the saints",
-    title: `Prayers to the saints: Orthodox patron saints – ${SITE}`,
+    title: `Prayers to the saints: Orthodox patron saints | ${SITE}`,
     description: "Short Orthodox prayers to the patron saints for every need, with their feast days.",
   },
   ...GREAT_FEASTS.map<GuidePage>((feast) => ({
@@ -145,7 +160,7 @@ export const GUIDE_PAGES: GuidePage[] = [
     slug: id,
     path: `/fasts/${id}`,
     name: fastName(id),
-    title: `${fastWithArticle(id, fastName(id), true)}: dates and daily prayer – ${SITE}`,
+    title: `${fastWithArticle(id, fastName(id), true)}: dates and daily prayer | ${SITE}`,
     description: `When ${fastWithArticle(id, fastName(id))} begins and ends this year on the New and Old Calendars, with a short prayer for each day.`,
   })),
   ...GUIDE_SAINTS.map<GuidePage>((saint) => ({
@@ -153,7 +168,7 @@ export const GUIDE_PAGES: GuidePage[] = [
     slug: saint.slug,
     path: `/saints/${saint.slug}`,
     name: saint.name,
-    title: `Prayer to ${saint.name.replace(/^Holy /, "the Holy ")} – ${SITE}`,
+    title: `Prayer to ${saint.name.replace(/^Holy /, "the Holy ")} | ${SITE}`,
     description: `A short Orthodox prayer to ${saint.name}, ${saint.needs.map((item) => item.note.replace(/\.$/, "").replace(/^For /, "for ")).join("; ")}.`.slice(0, 300),
   })),
 ];

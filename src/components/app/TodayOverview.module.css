@@ -30,6 +30,13 @@
 
 }
 
+/* The prayer card and, just under it, the day's feast or season. */
+.featured {
+  display: grid;
+  min-width: 0;
+  gap: var(--space-4);
+}
+
 .rest {
   min-width: 0;
 }
@@ -221,6 +228,11 @@
   display: grid;
   min-width: 0;
   gap: var(--space-5);
+}
+
+/* The day's order opens the band; the band title above already gives it room. */
+.ruleColumn > :first-child {
+  margin-top: 0;
 }
 
 /* The reset sits under the prayers for the moment as a ruled row, not a box. */

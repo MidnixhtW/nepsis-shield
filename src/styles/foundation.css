@@ -43,10 +43,13 @@ h1, h2, h3, h4, .font-display {
     min-width: 0;
   }
 
+  /* clip, not hidden: hidden turns body and #root into scroll boxes that never scroll, and a sticky bar inside
+     them (the app's top bar, the Bible reader's bar) then scrolls away. Browsers without clip keep hidden. */
   html,
   body {
     width: 100%;
     overflow-x: hidden;
+    overflow-x: clip;
   }
 
   /* index.html paints the boot screen dark; the page colour must win once the styles load, or Day shows dark below short pages. */
@@ -75,6 +78,7 @@ h1, h2, h3, h4, .font-display {
   #root {
     width: 100%;
     overflow-x: hidden;
+    overflow-x: clip;
   }
 
   :where(p, a, li, h1, h2, h3, h4, h5, h6, button, span, label) {

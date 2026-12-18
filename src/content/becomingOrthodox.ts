@@ -17,7 +17,7 @@ export const JOURNEY_STAGES: JourneyStage[] = [
     id: "curious",
     title: "Curious",
     short: "Looking into it",
-    about: "You have seen something of Orthodoxy (a video, a friend, a book) and want to know more. There is no pressure and no deadline.",
+    about: "You have seen something of Orthodoxy (a video, a friend, a book) and want to know more. There is no deadline.",
     expect: [
       "You can pray Orthodox prayers now. Morning and evening prayers in this app are a good start.",
       "Videos and posts can start you off, but the Church is a parish, a priest and a community.",
@@ -111,7 +111,7 @@ export const JOURNEY_STAGES: JourneyStage[] = [
     short: "Your first year",
     about: "The newly received are called \"newly illumined.\" The first year has its own joys and its own struggles; both are normal.",
     expect: [
-      "The excitement fades for many people after a few months. Keep your rule anyway; faithfulness grows quietly.",
+      "The excitement fades for many people after a few months. Keep your rule anyway. Faithfulness grows over years, a day at a time.",
       "Fasting, confession and Communion settle into a rhythm with your priest's guidance.",
       "Stay close to your parish. Help with something: the choir, coffee hour, cleaning, visiting the sick.",
       "Be patient with family and friends who do not understand yet. Let your peace speak more than arguments.",

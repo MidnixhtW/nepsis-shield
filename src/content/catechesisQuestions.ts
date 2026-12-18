@@ -404,7 +404,7 @@ export const QA_ITEMS: QA[] = [
     q: "Why so much symbolism in worship?",
     a: [
       "The OCA Q&A addresses how Orthodox worship uses visible, embodied symbols (incense, icons, vestments) to proclaim the faith.",
-      "Symbols are not 'fake'; they are ways the Church teaches and prays with the whole person.",
+      "Through them the Church teaches and prays with the whole person: body, eyes and senses as well as the mind.",
     ].join("\n\n"),
     sourceLabel: "OCA: Function in Worship / Symbolism / Meaning (Q&A)",
     sourceUrl:

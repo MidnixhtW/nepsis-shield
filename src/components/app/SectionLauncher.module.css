@@ -9,179 +9,144 @@
   line-height: var(--leading-snug);
 }
 
-.groupTitleList {
-  margin-bottom: var(--space-2);
-}
-
-/* Art shelf: a swipeable row of icons that bleeds to the screen edge on a phone. */
-.shelf {
-  margin-inline: calc(var(--space-4) * -1);
-  display: flex;
-  scroll-snap-type: x mandatory;
-  scroll-padding-inline: var(--space-4);
+/* Tile grid: two across on a phone, three from a small tablet, four on a desktop. */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--space-3);
-  overflow-x: auto;
-  padding: 0 var(--space-4) var(--space-2);
-  scrollbar-width: none;
-}
-
-.shelf::-webkit-scrollbar {
-  display: none;
-}
-
-/* On wider screens the row lines up with the page. 4px of room on each side keeps the focus ring from being clipped
-   by the scrolling row. */
-@media (min-width: 40rem) {
-  .shelf {
-    margin: -4px -4px 0;
-    scroll-padding-inline: 4px;
-    padding: 4px 4px var(--space-2);
-  }
-}
-
-.shelfItem {
-  width: 9.5rem;
-  flex-shrink: 0;
-  scroll-snap-align: start;
 }
 
 @media (min-width: 40rem) {
-  .shelfItem {
-    width: 11rem;
+  .grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-4);
   }
+}
+
+@media (min-width: 64rem) {
+  .grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.gridItem {
+  display: flex;
+  min-width: 0;
 }
 
 .tile {
-  display: block;
-  border-radius: calc(var(--radius) / 2);
+  display: flex;
+  width: 100%;
+  min-height: var(--tap);
+  border-radius: 0;
+  color: hsl(var(--ink));
+  text-decoration: none;
+}
+
+/* The picture sets the tile's shape; the band sits over its foot and grows upward when a name wraps. */
+.picture {
+  position: relative;
+  display: flex;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  flex-direction: column;
+  justify-content: flex-end;
+  overflow: hidden;
+  background-color: hsl(var(--quiet));
+}
+
+.art {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  width: 100%;
+  object-fit: cover;
+  object-position: center 20%;
+  transition: transform var(--medium) var(--ease);
+}
+
+/* No icon: a flat plate in the theme's quiet colour with one of the app's marks, in brass, above the band. */
+.plate {
+  position: absolute;
+  inset: 0 0 6rem 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: hsl(var(--brass));
+}
+
+.glyph {
+  width: 42%;
+  height: auto;
+  max-height: 70%;
+  aspect-ratio: 1;
+}
+
+/* A solid band of the page colour, never a fade over the picture, so the name keeps the theme's own contrast. It
+   keeps one height for a name and two lines under it, so the bands in a row line up; a longer name grows it upward. */
+.band {
+  position: relative;
+  display: flex;
+  min-height: 6rem;
+  flex-direction: column;
+  gap: 2px;
+  border-top: var(--hairline);
+  background-color: hsl(var(--page));
+  padding: var(--space-2) var(--space-3) var(--space-3);
   transition: background-color var(--fast) var(--ease);
 }
 
-/* The same wash as the list rows below, showing round the title. */
 @media (hover: hover) {
-  .tile:hover {
+  .tile:hover .band {
     background-color: hsl(var(--hover));
   }
 }
 
-.tileFrame {
-  position: relative;
-  display: block;
-  aspect-ratio: 3 / 4;
-  overflow: hidden;
-  background-color: hsl(var(--wash));
-}
-
-.tileArt {
-  height: 100%;
-  width: 100%;
-  object-fit: cover;
-  transition: transform var(--medium) var(--ease);
-}
-
-.tile:active .tileArt {
+.tile:active .art,
+.tile:active .glyph {
   transform: scale(0.985);
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .tile,
-  .tileArt {
+  .band,
+  .art {
     transition: none;
+  }
+
+  .tile:active .art,
+  .tile:active .glyph {
+    transform: none;
   }
 }
 
 .tileName {
-  margin-top: var(--space-3);
   display: block;
-  padding-inline: 2px;
-  font-family: var(--font-heading);
-  font-weight: var(--heading-weight);
-  letter-spacing: var(--heading-tracking);
-  font-size: var(--text-base);
-  line-height: var(--leading-snug);
-}
-
-/* Minute counts in the heading face with old-style figures: no slashed zeros. */
-.tileDuration {
-  margin-top: 2px;
-  display: block;
-  padding-inline: 2px;
-  font-family: var(--font-heading);
-  font-variant-numeric: oldstyle-nums;
-  color: hsl(var(--ink-soft));
-}
-
-/* List group */
-.list {
-  display: grid;
-  border-top: 1px solid hsl(var(--rule) / 0.8);
-}
-
-@media (min-width: 40rem) {
-  .list {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    column-gap: var(--space-6);
-  }
-}
-
-.listItem {
-  border-bottom: 1px solid hsl(var(--rule) / 0.8);
-}
-
-.row {
-  display: flex;
-  min-height: 3.5rem;
-  align-items: center;
-  gap: var(--space-3);
-  padding-block: var(--space-3);
-  padding-inline-end: var(--space-2);
-}
-
-/* Drawn inside the row, so neighbouring rows do not cover it. */
-.row:focus-visible {
-  outline-offset: -2px;
-}
-
-@media (hover: hover) {
-  .row:hover {
-    background-color: hsl(var(--hover));
-  }
-}
-
-/* The name, and under it the one line that says what is inside. */
-.rowText {
-  display: flex;
-  min-width: 0;
-  flex: 1 1 0%;
-  flex-direction: column;
-  gap: 0.125rem;
-}
-
-.rowHint {
-  font-size: var(--text-sm);
-  line-height: var(--leading-snug);
-  color: hsl(var(--ink-soft));
-}
-
-.rowLabel {
   font-family: var(--font-heading);
   font-weight: var(--heading-weight);
   letter-spacing: var(--heading-tracking);
   font-size: var(--text-base);
   line-height: var(--leading-tight);
+  overflow-wrap: break-word;
+  hyphens: auto;
 }
 
-.rowDuration {
-  flex-shrink: 0;
-  font-family: var(--font-heading);
-  font-variant-numeric: oldstyle-nums;
+/* One line on what is inside; the whole line stays in the link's name for screen readers. */
+.tileHint {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  font-size: var(--text-xs);
+  line-height: var(--leading-snug);
   color: hsl(var(--ink-soft));
 }
 
-.chevron {
-  width: 1rem;
-  height: 1rem;
-  flex-shrink: 0;
+/* Minute counts in the heading face with old-style figures: no slashed zeros. */
+.tileDuration {
+  display: block;
+  font-family: var(--font-heading);
+  font-variant-numeric: oldstyle-nums;
   color: hsl(var(--ink-soft));
 }
 

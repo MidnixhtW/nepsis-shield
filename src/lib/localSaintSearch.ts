@@ -1,6 +1,9 @@
 import { getStoredItem, setStoredItem } from "@/lib/deviceStorage";
 import type { CalendarMode } from "@/lib/settings";
-import { slugify } from "@/lib/churchGuide";
+import { GUIDE_SAINTS, slugify } from "@/lib/churchGuide";
+import { fixedDate } from "@/lib/fastingSeasons";
+import { nameDaySaints } from "@/content/nameDaySaints";
+import { WESTERN_SAINTS } from "@/content/westernSaints";
 import { findPatronNeeds, patronNeeds, scorePatronNeed, tokenizeSaintQuery, type PatronNeed } from "@/lib/patronSaints";
 
 const DAILY_SAINT_INDEX_KEY = "saints:daily-index:v1";
@@ -184,3 +187,211 @@ export function searchLocalSaintLibrary(
 }
 
 export { findPatronNeeds };
+
+// ---- The saints browser ---------------------------------------------------------------------------------------------
+// Every saint the app itself knows, kept on the device so the list works offline: the patron list (each with a page
+// here), the Saints of the West (each with one line of the life) and the name-day saints. One entry per saint; a saint
+// found in more than one list keeps its page, its line and every name it is searched by.
+
+export type LibrarySaint = {
+  id: string;
+  name: string;
+  /** The Church-calendar feast, when the app knows it. */
+  month: number | null;
+  day: number | null;
+  /** One line about the saint, from the app's own lists. Saints without one show only their name and date. */
+  line?: string;
+  /** Patron saints have a page at /saints/<slug>. */
+  slug?: string;
+  /** What the OCA's lives search is given for this saint. */
+  search: string;
+  haystack: string;
+};
+
+/** A saint the browser lists, with the civil date of the feast on the person's calendar this year. */
+export type BrowsedSaint = LibrarySaint & { date: Date | null; today?: boolean; dateKey?: string };
+
+let library: LibrarySaint[] | null = null;
+
+// Words that say what kind of saint, not which one. "the Great" stays, so St Basil the Great and St Basil of Ostrog
+// are told apart.
+const KIND_WORDS = new Set(["saint", "saints", "sts", "the", "and", "holy", "martyr", "martyrs", "greatmartyr", "hieromartyr", "apostle", "apostles", "archangel", "archangels", "righteous", "prophet", "venerable", "blessed", "elder", "elders", "wonderworker", "equal"]);
+// Spellings the lists use for the same saint.
+const SPELLINGS: Record<string, string> = { nectarios: "nektarios", paraskevi: "paraskeva" };
+
+function distinctiveWords(text: string) {
+  return text
+    .toLowerCase()
+    .replace(/\([^)]*\)/g, " ")
+    .replace(/great\s*martyr/g, "greatmartyr")
+    .split(/[^a-z]+/)
+    .filter((word) => word.length > 2 && !KIND_WORDS.has(word))
+    .map((word) => SPELLINGS[word] ?? word);
+}
+
+function within(a: string[], b: string[]) {
+  return a.length > 0 && a.every((word) => b.includes(word));
+}
+
+/**
+ * The entries a saint's name stands for: the names share all the words of the shorter one (`also` holds other names
+ * the saint is known by). One best entry, or none when two tie.
+ */
+function matchingEntries(name: string, entries: LibrarySaint[], also: string[] = []) {
+  const own = distinctiveWords(name);
+  const known = distinctiveWords([name, ...also].join(" "));
+  return entries
+    .map((entry) => ({ entry, words: distinctiveWords(entry.name) }))
+    .filter(({ words }) => within(words, known) || within(own, words))
+    .map(({ entry, words }) => ({ entry, score: words.filter((word) => known.includes(word)).length - Math.abs(words.length - own.length) / 10 }))
+    .sort((x, y) => y.score - x.score);
+}
+
+function sameSaint(name: string, entries: LibrarySaint[], also: string[] = []) {
+  const scored = matchingEntries(name, entries, also);
+  if (!scored.length || (scored[1] && scored[1].score === scored[0].score)) return null;
+  return scored[0].entry;
+}
+
+export function saintLibrary(): LibrarySaint[] {
+  if (library) return library;
+  const entries: LibrarySaint[] = [];
+
+  for (const saint of GUIDE_SAINTS) {
+    const keywords = patronNeeds.filter((item) => slugify(item.saints) === saint.slug).flatMap((item) => [item.need, ...item.keywords]);
+    entries.push({
+      id: `patron:${saint.slug}`,
+      name: saint.name,
+      month: null,
+      day: null,
+      line: saint.needs[0]?.note,
+      slug: saint.slug,
+      search: saint.search,
+      haystack: [saint.name, saint.search, ...keywords].join(" ").toLowerCase(),
+    });
+  }
+
+  // A Western saint with a patron page gives it the feast and the line of the life.
+  for (const saint of WESTERN_SAINTS) {
+    const existing = sameSaint(saint.name, entries);
+    if (existing && (existing.month === null || (existing.month === saint.month && existing.day === saint.day))) {
+      existing.line = saint.line;
+      existing.month = saint.month;
+      existing.day = saint.day;
+      existing.haystack += ` ${saint.region} ${saint.search}`.toLowerCase();
+      continue;
+    }
+    entries.push({
+      id: `west:${slugify(saint.name)}`,
+      name: saint.name,
+      month: saint.month,
+      day: saint.day,
+      line: saint.line,
+      search: saint.search,
+      haystack: [saint.name, saint.search, saint.region].join(" ").toLowerCase(),
+    });
+  }
+
+  // A name-day saint gives its feast to the same saint's entry. Feasts of an event in a saint's life (a Nativity, a
+  // Dormition, a Synaxis) stay entries of their own.
+  for (const entry of nameDaySaints) {
+    const event = /^(nativity|dormition|synaxis)\b|\(synaxis\)/i.test(entry.name);
+    const fits = (saint: LibrarySaint) => saint.month === null || (saint.month === entry.month && saint.day === entry.day);
+    const existing = event ? null : sameSaint(entry.name, entries, entry.also);
+    // A feast kept for two saints together (Peter and Paul) gives its date to each of them.
+    const together = !event && !existing && /\band\b/i.test(entry.name)
+      ? matchingEntries(entry.name, entries).map(({ entry: saint }) => saint).filter((saint) => within(distinctiveWords(saint.name), distinctiveWords(entry.name)))
+      : [];
+    const targets = (existing ? [existing] : together.length > 1 ? together : []).filter(fits);
+    if (targets.length) {
+      for (const saint of targets) {
+        saint.month = entry.month;
+        saint.day = entry.day;
+        saint.haystack += ` ${(entry.also ?? []).join(" ")}`.toLowerCase();
+      }
+      continue;
+    }
+    entries.push({
+      id: `nameday:${slugify(entry.name)}:${entry.month}-${entry.day}`,
+      name: entry.name,
+      month: entry.month,
+      day: entry.day,
+      search: entry.name.replace(/\([^)]*\)/g, "").replace(/^(St\.|Saint)\s+/, "").trim(),
+      haystack: [entry.name, ...(entry.also ?? [])].join(" ").toLowerCase(),
+    });
+  }
+
+  library = entries;
+  return library;
+}
+
+/** The patron-list saint a stored patron's name stands for, so a card can open that saint's page. */
+export function librarySaintFor(name: string): LibrarySaint | null {
+  return sameSaint(name, saintLibrary());
+}
+
+function scoreLibrarySaint(saint: LibrarySaint, query: string) {
+  const tokens = tokenizeSaintQuery(query);
+  if (!tokens.length) return 0;
+  const normalizedQuery = normalizeName(query);
+  const normalizedName = normalizeName(saint.name);
+  let score = normalizedName.includes(normalizedQuery) ? 8 : 0;
+  for (const token of tokens) if (saint.haystack.includes(token)) score += 2;
+  return score;
+}
+
+function compareDates(a: BrowsedSaint, b: BrowsedSaint) {
+  if (a.date && b.date) return a.date.getMonth() - b.date.getMonth() || a.date.getDate() - b.date.getDate() || a.name.localeCompare(b.name);
+  if (a.date) return -1;
+  if (b.date) return 1;
+  return a.name.localeCompare(b.name);
+}
+
+/**
+ * The saints the browser lists: every saint in the library, those for one month (1 to 12, by the civil date the feast
+ * falls on in the person's calendar), or those matching a search. A search also finds the saints of today's calendar
+ * and of the days saved on this device, which the library may not hold.
+ */
+export function browseSaints(params: {
+  query: string;
+  month: number | null;
+  calendar: CalendarMode;
+  year: number;
+  currentDaily?: { dateKey: string; calendarMode: CalendarMode; saints: string[]; sourceUrl: string };
+}): BrowsedSaint[] {
+  const query = params.query.trim();
+  const withDates: BrowsedSaint[] = saintLibrary().map((saint) => ({
+    ...saint,
+    date: saint.month && saint.day ? fixedDate(params.year, saint.month, saint.day, params.calendar) : null,
+  }));
+  const inMonth = (saint: BrowsedSaint) => !params.month || (saint.date ? saint.date.getMonth() + 1 === params.month : false);
+
+  if (!query) return withDates.filter(inMonth).sort(compareDates);
+
+  const scored = withDates
+    .map((saint) => ({ saint, score: scoreLibrarySaint(saint, query) }))
+    .filter((item) => item.score > 0 && inMonth(item.saint))
+    .sort((a, b) => b.score - a.score || compareDates(a.saint, b.saint))
+    .map((item) => item.saint);
+
+  const known = new Set(scored.map((saint) => normalizeName(saint.name)));
+  const fromCalendar = searchLocalSaintNames(query, params.currentDaily)
+    .filter((item) => item.source !== "patron" && !known.has(normalizeName(item.name)))
+    .map<BrowsedSaint>((item) => {
+      const date = item.dateKey ? new Date(`${item.dateKey}T00:00:00`) : null;
+      return {
+        id: `${item.source}:${item.dateKey ?? ""}:${item.name}`,
+        name: item.name,
+        month: null,
+        day: null,
+        search: item.name,
+        haystack: item.name.toLowerCase(),
+        date: date && !Number.isNaN(date.getTime()) ? date : null,
+        today: item.source === "today",
+        dateKey: item.dateKey,
+      };
+    })
+    .filter((saint) => !params.month || (saint.date ? saint.date.getMonth() + 1 === params.month : false));
+
+  return [...scored, ...fromCalendar];
+}
