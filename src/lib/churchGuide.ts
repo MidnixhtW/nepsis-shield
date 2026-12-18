@@ -55,7 +55,7 @@ export function upcomingFast(id: SeasonId, from: Date, calendar: ChurchCalendar)
 
 // ---- Saints -------------------------------------------------------------------------------------------------------
 
-export type GuideSaint = { slug: string; name: string; needs: Array<{ need: string; note: string }>; prayer: string; search: string };
+export type GuideSaint = { slug: string; name: string; needs: Array<{ need: string; note: string }>; prayer: string; search: string; source?: string };
 
 /** One page per saint named in the patron list; a saint listed for several needs gathers them on one page. */
 export const GUIDE_SAINTS: GuideSaint[] = (() => {
@@ -64,7 +64,7 @@ export const GUIDE_SAINTS: GuideSaint[] = (() => {
     const slug = slugify(item.saints);
     const existing = bySlug.get(slug);
     if (existing) existing.needs.push({ need: item.need, note: item.note });
-    else bySlug.set(slug, { slug, name: item.saints, needs: [{ need: item.need, note: item.note }], prayer: item.prayer, search: item.search });
+    else bySlug.set(slug, { slug, name: item.saints, needs: [{ need: item.need, note: item.note }], prayer: item.prayer, search: item.search, source: item.source });
   }
   return [...bySlug.values()];
 })();

@@ -321,6 +321,16 @@ export function saintLibrary(): LibrarySaint[] {
     });
   }
 
+  // A patron saint kept only by feasts of events in his life (the Forerunner: his Synaxis and his Nativity) has no date
+  // of his own, so those feasts open his page and show his icon.
+  const undated = entries.filter((saint) => saint.slug && saint.month === null);
+  for (const entry of entries) {
+    if (entry.slug || !entry.id.startsWith("nameday:") || !/^(nativity|dormition|synaxis)\b|\(synaxis\)/i.test(entry.name)) continue;
+    const own = distinctiveWords(entry.name.replace(/^(nativity|dormition|synaxis)\s+of\s+/i, ""));
+    const pages = undated.filter((saint) => within(own, distinctiveWords(`${saint.name} ${saint.search}`)));
+    if (pages.length === 1) entry.slug = pages[0].slug;
+  }
+
   library = entries;
   return library;
 }

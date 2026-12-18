@@ -14,6 +14,14 @@ export const CURRENT_VERSION = __APP_VERSION__.replace(/\.0$/, "");
 // Newest first. Written for the people using the app, not for developers.
 export const RELEASE_NOTES: ReleaseNote[] = [
   {
+    version: "1.6.3",
+    date: "December 18, 2026",
+    title: "St Basil and St John the Forerunner",
+    changes: [
+      "St Basil the Great and St John the Forerunner now have their own pages with historic icons. St John's prayer comes from the prayer book of Sts. Cyril and Methodius Orthodox Church in Terryville, Connecticut, used with their blessing.",
+    ],
+  },
+  {
     version: "1.6.2",
     date: "December 18, 2026",
     title: "Real icons on more tiles and saints",

@@ -5,6 +5,8 @@ export type PatronNeed = {
   note: string;
   prayer: string;
   keywords: string[];
+  /** Where the prayer comes from, when it is not one written for this app. The saint's page names it. */
+  source?: string;
 };
 
 export const patronNeeds: PatronNeed[] = [
@@ -486,6 +488,16 @@ export const patronNeeds: PatronNeed[] = [
       "Holy Raphael of Brooklyn, pray to God for us. Ask Christ to unite our parish, strengthen families, and make His Church a home of peace. Amen.",
   },
   {
+    need: "Serving the poor and the sick",
+    saints: "Saint Basil the Great",
+    search: "Basil Great",
+    note: "For those who feed the hungry and care for the sick.",
+    keywords: ["poor", "hungry", "charity", "almsgiving", "generosity", "sick", "care", "hospital", "bishop", "teacher"],
+    // The saint's line in the prayer book, word for word (src/content/prayerBookTexts.ts, SAINT_PRAYERS "basil").
+    prayer: "Holy Hierarch Basil, pray to God for us.",
+    source: "the prayers to the saints in this app's prayer book",
+  },
+  {
     need: "Standing firm in Orthodox truth",
     saints: "Saint Athanasius the Great",
     search: "Athanasius Great",
@@ -709,6 +721,17 @@ export const patronNeeds: PatronNeed[] = [
     keywords: ["writing", "deadline", "clarity", "finish", "gospel", "simple", "writer", "work", "focus", "message"],
     prayer:
       "Holy Evangelist Mark, pray to God for me. Ask Christ to give clarity, focus, and words that serve truth. Amen.",
+  },
+  {
+    need: "Repentance and courage to tell the truth",
+    saints: "Saint John the Forerunner",
+    search: "John Forerunner Baptist",
+    note: "For repentance and courage to tell the truth.",
+    keywords: ["repentance", "repent", "truth", "courage", "conscience", "honesty", "baptism", "fasting", "desert", "prophet"],
+    // Copied word for word from the parish booklet; the page names it.
+    prayer:
+      "O Saint John the Baptist, preacher of repentance and Baptizer of Christ, despise us not who repent, but, together with the angelic host of heaven, pray to the Master, our Lord Jesus Christ, for us unworthy ones. Pray for us in our despondency, weakness, and sorrow, for we have fallen into many troubles and we are weighed down by the stormy thoughts of our minds. We have become dens of evil works, having no end to our sinful habits—our mind is nailed to worldly things. What we will do, we do not know. Nor do we know to whom we will flee, so that our souls might be saved, except to you, Saint John the Baptist, whom we know to be greater than any that are born before the Lord, except for the Theotokos, the Virgin Mother of God. For you, holy John, were found worthy to touch the head of Christ the King, “The Lamb of God Who takes away the sin of the world.” Therefore, pray for us before the Lord—pray that at least from this moment, the eleventh hour, we may bear the good burden and receive our reward among the last. Yes, Baptizer of Christ, revered Forerunner, last of the Prophets, first of the Martyrs, mentor of ascetics and those who fast, guide of those who flee to the desert, teacher of purity and close friend of Christ, we pray to you and we flee to you for refuge. Cast us not away from your protection, but rather raise us up who are fallen into many sins. Renew our spirit through repentance, as it were a second baptism washing away sin. Preach penitence to the cleansing of our evil deeds. Wash us, who are stained with sin and help us to enter that place where nothing impure may enter—the Kingdom of Heaven. Intercede for us before the throne of God, and show us how to give glory to the Father and to the Son and to the Holy Spirit, always, now and ever and unto ages of ages. Amen.",
+    source: "A Book of Prayers, Sts. Cyril and Methodius Orthodox Church, Terryville, Connecticut, 2014, used with permission",
   },
   {
     need: "Love and spiritual friendship",

@@ -300,6 +300,28 @@
         "tiles/sleep",
         "saints/panteleimon"
       ]
+    },
+    "basil-the-great": {
+      "title": "Saint Basil the Great with scenes from his life",
+      "iconographer": "Anonymous Russian icon painter",
+      "date": "16th century",
+      "license": "Public domain",
+      "url": "https://commons.wikimedia.org/wiki/File:%D0%92%D0%B0%D1%81%D0%B8%D0%BB%D0%B8%D0%B9_%D0%92%D0%B5%D0%BB%D0%B8%D0%BA%D0%B8%D0%B9_16%D0%B2.jpg",
+      "file": "saints/basil-the-great.webp",
+      "usedBy": [
+        "saints/basil-the-great"
+      ]
+    },
+    "john-the-forerunner": {
+      "title": "Saint John the Forerunner, icon from Macedonia",
+      "iconographer": "Anonymous icon painter",
+      "date": "14th century",
+      "license": "Public domain",
+      "url": "https://commons.wikimedia.org/wiki/File:John_the_Baptist_of_Macedonia.jpg",
+      "file": "saints/john-the-forerunner.webp",
+      "usedBy": [
+        "saints/john-the-forerunner"
+      ]
     }
   }
 }

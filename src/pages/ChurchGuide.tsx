@@ -415,7 +415,9 @@ function SaintPage({ slug }: { slug: string }) {
           prayer={{ id: `need:${placementKey(saint.needs[0].need)}`, title: needTitle(saint.name, saint.needs[0].need), fit: SAINT_PAGE_FIT }}
           className={css.addToPrayers}
         />
-        <p className={css.advice}>A short prayer written for this app. Your parish has the saint&rsquo;s troparion and kontakion.</p>
+        <p className={css.advice}>
+          {saint.source ? `From ${saint.source}.` : "A short prayer written for this app."} Your parish has the saint&rsquo;s troparion and kontakion.
+        </p>
       </Section>
       {feast ? (
         <Section title="Feast day">
