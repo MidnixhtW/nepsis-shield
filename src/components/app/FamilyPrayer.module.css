@@ -227,3 +227,8 @@
 .groupButton {
   margin-top: var(--space-3);
 }
+
+.addToPrayers {
+  margin-top: var(--space-1);
+  margin-left: calc(-1 * var(--space-3));
+}

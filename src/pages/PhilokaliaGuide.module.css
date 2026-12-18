@@ -332,3 +332,8 @@
     grid-template-columns: minmax(0, 1.45fr) minmax(18rem, 0.55fr);
   }
 }
+
+.addToPrayers {
+  margin-top: var(--space-2);
+  margin-left: calc(-1 * var(--space-3));
+}

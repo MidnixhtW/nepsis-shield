@@ -52,3 +52,8 @@
     text-decoration-color: hsl(var(--ink));
   }
 }
+
+.addToPrayers {
+  margin-top: var(--space-2);
+  margin-left: calc(-1 * var(--space-3));
+}

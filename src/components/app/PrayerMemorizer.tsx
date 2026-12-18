@@ -15,6 +15,8 @@ import {
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import css from "./PrayerMemorizer.module.css";
+import { AddToMyPrayers } from "@/components/app/AddToMyPrayers";
+import { learnFit } from "@/lib/prayerPlacement";
 import { PRAYER_GROUPS, PRAYERS_TO_LEARN, findPrayerToLearn, type PrayerToLearn } from "@/content/prayersToLearn";
 import {
   STEPS,
@@ -261,6 +263,7 @@ function PrayerPractice({ prayer }: { prayer: PrayerToLearn }) {
             <p className={css.meta}>{prayer.hint}</p>
           </div>
         </div>
+        <AddToMyPrayers prayer={learnPrayer(prayer)} className={css.addToPrayers} />
         <p className={classes("meta-label", css.knownLine)}>
           {known === total
             ? "Known"
@@ -421,6 +424,12 @@ function PrayerList() {
       ))}
     </div>
   );
+}
+
+/** A prayer to learn as one that can be added to the daily prayers, unless they already say it at every length. */
+function learnPrayer(prayer: PrayerToLearn) {
+  const fit = learnFit(prayer);
+  return fit ? { id: `learn:${prayer.id}`, title: prayer.title, fit } : null;
 }
 
 /** Learn > Learn by heart. ?prayer= opens one prayer, ?review=1 runs the reviews due today. */

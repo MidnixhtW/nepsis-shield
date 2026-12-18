@@ -6,6 +6,17 @@ export type FeastGreeting = { feast: string; greeting: string; response: string 
 
 const PASCHA: Omit<FeastGreeting, "feast"> = { greeting: "Christ is risen!", response: "Indeed He is risen!" };
 
+/** The Paschal greeting in the languages it is most often heard in North American parishes: the English and Arabic the
+ *  app already uses, and the standard Greek, Church Slavonic, Romanian and Spanish forms. For the Paschal share card. */
+export const PASCHAL_GREETINGS: Array<{ language: string; lang: string; text: string }> = [
+  { language: "English", lang: "en", text: `${PASCHA.greeting} ${PASCHA.response}` },
+  { language: "Greek", lang: "el", text: "Χριστὸς ἀνέστη! Ἀληθῶς ἀνέστη!" },
+  { language: "Church Slavonic", lang: "cu", text: "Христос воскресе! Воистину воскресе!" },
+  { language: "Romanian", lang: "ro", text: "Hristos a înviat! Adevărat a înviat!" },
+  { language: "Arabic", lang: "ar", text: "المسيحُ قام! حقًّا قام!" },
+  { language: "Spanish", lang: "es", text: "¡Cristo ha resucitado! ¡En verdad ha resucitado!" },
+];
+
 export function feastGreeting(day: Date, calendar: ChurchCalendar): FeastGreeting | null {
   const fromPascha = daysBetween(paschaFor(day.getFullYear(), calendar), day);
   // The Paschal greeting is used from Pascha through the Leave-taking (day 38).

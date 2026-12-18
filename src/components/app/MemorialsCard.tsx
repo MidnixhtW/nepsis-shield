@@ -10,6 +10,7 @@ import { createAllDayEventsIcs, downloadTextFile } from "@/lib/ics";
 import { daysUntil, memorialsFor, soulSaturdays, type Memorial } from "@/lib/memorials";
 import { isNativeReminderUnavailable, scheduleSeasonReminders } from "@/lib/systemPrayerReminders";
 import { toast } from "sonner";
+import { isMediaFastOn } from "@/lib/mediaFast";
 import css from "./MemorialsCard.module.css";
 
 /** Show the card when a memorial is this close. */
@@ -56,9 +57,9 @@ export function MemorialsCard({ today }: { today: Date }) {
     window.addEventListener(COMMEMORATIONS_CHANGED_EVENT, refresh);
     return () => window.removeEventListener(COMMEMORATIONS_CHANGED_EVENT, refresh);
   }, []);
-  // Native reminders roll forward each time Today opens.
+  // Native reminders roll forward each time Today opens, except during a media fast, when only the rule's reminders come.
   useEffect(() => {
-    if (nativeOn) void scheduleSeasonReminders(reminderList(today), "memorials");
+    if (nativeOn && !isMediaFastOn()) void scheduleSeasonReminders(reminderList(today), "memorials");
   }, [nativeOn, today, version]);
 
   // eslint-disable-next-line react-hooks/exhaustive-deps

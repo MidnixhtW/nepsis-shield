@@ -18,6 +18,7 @@ import { searchNameDaySaints, type NameDaySaint } from "@/content/nameDaySaints"
 import { WESTERN_SAINTS } from "@/content/westernSaints";
 import { classes } from "@/lib/classes";
 import { toastUndo } from "@/lib/undoToast";
+import { isMediaFastOn } from "@/lib/mediaFast";
 import css from "./NameDay.module.css";
 import { ExternalLink } from "@/components/icons";
 
@@ -195,7 +196,8 @@ export function NameDayCard({ today }: { today: Date }) {
   const status = nameDayStatus(patron, today, settings.calendarMode);
   // After a name day passes, schedule next year's reminder (Android only).
   useEffect(() => {
-    if (patron && getStoredItem<boolean>(NATIVE_KEY) === true) {
+    // Not during a media fast, when only the rule's reminders come.
+    if (patron && getStoredItem<boolean>(NATIVE_KEY) === true && !isMediaFastOn()) {
       void scheduleSeasonReminders([nameDayReminder(patron, settings.calendarMode).reminder], "nameday");
     }
   }, [patron, settings.calendarMode, today]);

@@ -10,6 +10,9 @@ import { canPlayItems, startNarration, stopReadAloud, useReadAloud } from "@/lib
 import { clipUrl, useReader } from "@/lib/narration";
 import { spokenText } from "@/lib/narrationText";
 import css from "./FamilyPrayer.module.css";
+import { AddToMyPrayers } from "@/components/app/AddToMyPrayers";
+import { familyTitle } from "@/lib/myPrayers";
+import { FAMILY_FITS, placementKey } from "@/lib/prayerPlacement";
 
 type Part = "tonight" | "learn" | "stories" | "parents";
 
@@ -68,6 +71,12 @@ function TonightPrayer() {
               <p className={css.stepWho}>{step.who}</p>
               {step.note ? <p className={css.stepNote}>{step.note}</p> : null}
               {step.say ? <p className={`scripture-text ${css.stepSay}`}>{step.say}</p> : null}
+              {FAMILY_FITS[placementKey(step.title)] ? (
+                <AddToMyPrayers
+                  prayer={{ id: `family:${placementKey(step.title)}`, title: familyTitle(step.title), fit: FAMILY_FITS[placementKey(step.title)] }}
+                  className={css.addToPrayers}
+                />
+              ) : null}
             </div>
           </li>
         ))}

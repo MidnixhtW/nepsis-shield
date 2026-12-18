@@ -213,22 +213,8 @@
   color: hsl(var(--ink));
 }
 
-.seeAll {
-  margin-top: var(--space-4);
-}
-
-.about {
-  margin-top: var(--space-1);
-}
-
-.shareRow {
-  margin-top: var(--space-4);
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--space-2);
-  border-top: var(--hairline);
-  padding-top: var(--space-4);
+.seasonLink {
+  margin-top: var(--space-3);
 }
 
 .summary {

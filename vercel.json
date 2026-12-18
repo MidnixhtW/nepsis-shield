@@ -18,7 +18,7 @@
       "destination": "/:section/:slug.html"
     },
     {
-      "source": "/:app(today|pray|read|learn|me|settings|philokalia|prayers|counter|reflection|readings|catechesis)",
+      "source": "/:app(today|pray|read|learn|me|settings|philokalia|prayers|counter|reflection|readings|catechesis|pause)",
       "destination": "/index.html"
     }
   ],

@@ -38,6 +38,7 @@ import { useSettings } from "@/hooks/useSettings";
 import { useWakeLock } from "@/lib/wakeLock";
 import type { Commemorations } from "@/lib/commemorations";
 import { classes } from "@/lib/classes";
+import { useMyPrayers, usePrayerCatalog, withAddedPrayers, type FlowStep } from "@/lib/myPrayers";
 import css from "./DailyPrayerFlow.module.css";
 
 const FLOW_PREFS_KEY = "daily_prayer_flow:prefs";
@@ -207,12 +208,16 @@ export function DailyPrayerFlow() {
     return () => window.removeEventListener(COMMEMORATIONS_CHANGED_EVENT, refresh);
   }, []);
   // Names from the Names tab are prayed just before the closing prayer.
-  const steps = useMemo(() => {
-    const built = buildFlow(time, mode, { day: today, calendar: settings.calendarMode });
+  // Prayers the person added from elsewhere in the app join Short, Standard and Longer in their place in the order.
+  const myPrayers = useMyPrayers();
+  const catalog = usePrayerCatalog(myPrayers.length > 0);
+  const steps = useMemo<FlowStep[]>(() => {
+    const base = buildFlow(time, mode, { day: today, calendar: settings.calendarMode });
+    const built = mode === "short" || mode === "standard" || mode === "long" ? withAddedPrayers(base, myPrayers, catalog, time) : base;
     const flow = mode === "standard" || mode === "long" ? withSilence(built) : built;
     const remember = commemorationStep(names);
     return remember ? [...flow.slice(0, -1), remember, flow[flow.length - 1]] : flow;
-  }, [time, mode, names, today, settings.calendarMode]);
+  }, [time, mode, names, today, settings.calendarMode, myPrayers, catalog]);
   const progressKey = `${format(today, "yyyy-MM-dd")}:${time}:${mode}`;
   // An intention for this prayer: a name from the prayer list (whose lamp is lit at the end) or a few words.
   const [intention, setIntention] = useState<Intention>(null);
@@ -449,6 +454,12 @@ export function DailyPrayerFlow() {
                   />
                 </label>
               </div>
+              <p className={classes(css.muted, css.addedLink)}>
+                {myPrayers.length ? "Prayers you added are said in their place at Short, Standard and Longer. " : "Add prayers from anywhere in the app to these prayers. "}
+                <Link to="/me?tab=rule#my-prayers" className={css.settingsLink}>
+                  {myPrayers.length ? "See my added prayers" : "Add a prayer"}
+                </Link>
+              </p>
             </AccordionContent>
           </AccordionItem>
         </Accordion>
@@ -457,10 +468,10 @@ export function DailyPrayerFlow() {
       {done ? (
         <Card className={css.card}>
           <h3 ref={doneRef} tabIndex={-1} className={css.doneTitle}>{prayerName} prayed today</h3>
-          <p className={css.muted}>Glory to God.</p>
+          <p className={css.muted}>Glory to God. You can put the phone down.</p>
           <div className={css.doneActions}>
-            <Button asChild variant="outline">
-              <Link to="/read?read=daily">Today's readings</Link>
+            <Button asChild variant="ghost">
+              <Link to="/today">Back to Today</Link>
             </Button>
           </div>
         </Card>
@@ -484,6 +495,7 @@ export function DailyPrayerFlow() {
           <div>
             <h3 ref={headingRef} tabIndex={-1} aria-label={`${done ? "Prayer complete. " : ""}Step ${stepIndex + 1} of ${steps.length}: ${current.title}`} className={css.stepTitle}>{current.title}</h3>
             <p className={css.stepCount}>Step {stepIndex + 1} of {steps.length}</p>
+            {current.added ? <p className={css.addedNote}>Added by you</p> : null}
           </div>
           <div className={css.stepTools}>
             {done ? (
@@ -677,6 +689,7 @@ export function DailyPrayerFlow() {
               <div className={css.sessionBody}>
                 {intention ? <p className={classes("rubric", css.sessionFor)}>For {intention.label}</p> : null}
                 <Dialog.Title ref={sessionTitleRef} tabIndex={-1} className={css.sessionTitle}>{current.title}</Dialog.Title>
+                {current.added ? <p className={css.addedNote}>Added by you</p> : null}
                 {stepIndex === 0 && !intention ? (
                   <IntentionPicker compact names={names} intention={intention} setIntention={setIntention} text={intentionText} setText={setIntentionText} />
                 ) : null}

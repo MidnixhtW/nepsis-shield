@@ -1,0 +1,118 @@
+.card {
+  padding-block: var(--space-5);
+}
+
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-3) var(--space-4);
+}
+
+.title {
+  font-size: var(--text-base);
+  line-height: var(--leading-body);
+  font-weight: 600;
+  letter-spacing: var(--heading-tracking);
+}
+
+.intro {
+  margin-top: var(--space-1);
+  max-width: var(--measure);
+  font-size: var(--text-sm);
+  line-height: var(--leading-body);
+  color: hsl(var(--ink-soft));
+}
+
+.addButton {
+  flex-shrink: 0;
+}
+
+.separator {
+  margin-block: var(--space-4);
+}
+
+.hours {
+  display: grid;
+  gap: var(--space-5);
+}
+
+.hourTitle,
+.groupTitle {
+  font-size: var(--text-sm);
+  line-height: var(--leading-body);
+  font-weight: 600;
+  color: hsl(var(--ink-soft));
+}
+
+.list {
+  margin-top: var(--space-2);
+  border-top: var(--hairline);
+}
+
+.item,
+.pickRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-3);
+  border-bottom: var(--hairline);
+  padding-block: var(--space-2);
+}
+
+.itemText {
+  display: grid;
+  min-width: 0;
+  flex: 1 1 12rem;
+}
+
+.itemTitle {
+  min-width: 0;
+  flex: 1 1 12rem;
+  font-size: var(--text-base);
+  line-height: var(--leading-snug);
+}
+
+.itemPlace {
+  margin-top: var(--space-1);
+  font-size: var(--text-xs);
+  line-height: var(--leading-snug);
+  color: hsl(var(--ink-soft));
+}
+
+.itemTools {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.move {
+  min-height: var(--tap);
+  max-width: 11rem;
+  cursor: pointer;
+  border: 1px solid hsl(var(--field-line));
+  border-radius: var(--radius);
+  background-color: transparent;
+  padding-inline: var(--space-2);
+  font: inherit;
+  font-size: var(--text-sm);
+  color: hsl(var(--ink));
+}
+
+.empty {
+  font-size: var(--text-sm);
+  line-height: var(--leading-body);
+  color: hsl(var(--ink-soft));
+}
+
+.picker {
+  max-width: 36rem;
+  align-content: start;
+}
+
+.groups {
+  display: grid;
+  gap: var(--space-5);
+}

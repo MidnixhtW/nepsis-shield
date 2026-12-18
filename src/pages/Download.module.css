@@ -119,13 +119,67 @@
   padding: var(--space-2);
 }
 
-.apkNote {
-  margin-top: 3.5rem;
-  border-top: 1px solid hsl(var(--rule) / 0.8);
-  padding-top: var(--space-5);
+.trust {
+  margin-top: var(--space-2);
+  max-width: 34rem;
   font-size: var(--text-sm);
   line-height: var(--leading-body);
-  color: hsl(var(--ink));
+  color: hsl(var(--ink-soft));
+}
+
+/* Right under the download button, so the steps read as part of it. */
+.apkFirst {
+  margin-top: var(--space-6);
+}
+
+.apkDownload {
+  margin-top: var(--space-5);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-2);
+}
+
+.apkSteps {
+  margin-block: var(--space-5) var(--space-4);
+}
+
+.alternative {
+  margin-top: var(--space-6);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-2);
+  border-top: var(--hairline);
+  padding-top: var(--space-5);
+}
+
+.alternativeTitle {
+  font-size: var(--text-base);
+  line-height: var(--leading-snug);
+  font-weight: 600;
+}
+
+.howTo {
+  margin-top: var(--space-5);
+  display: grid;
+  gap: var(--space-5);
+}
+
+.howToText {
+  margin-top: var(--space-1);
+  font-size: var(--text-base);
+  line-height: var(--leading-body);
+}
+
+/* The address is typed by hand into Shortcuts, so it may break anywhere rather than run off a narrow screen. */
+.address {
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.tryPause {
+  margin-top: var(--space-5);
 }
 
 .dialogTitle {

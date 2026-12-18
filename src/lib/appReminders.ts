@@ -7,6 +7,7 @@ import { getStoredItem, setStoredItem } from "@/lib/deviceStorage";
 import { FEAST_AFTER_FAST, addDays, dateOnly, recentlyEndedFast, type ChurchCalendar } from "@/lib/fastingSeasons";
 import { greatFeast } from "@/lib/greatFeasts";
 import { feastGreeting } from "@/lib/feastGreetings";
+import { isMediaFastOn } from "@/lib/mediaFast";
 import { getSettings } from "@/lib/settings";
 import { ensurePermission, getLocalNotifications } from "@/lib/systemPrayerReminders";
 
@@ -78,6 +79,8 @@ function candidates(day: Date, calendar: ChurchCalendar, names: number): Partial
 
 /** The next 30 days of reminders for the switches that are on: at most one a day, highest priority first. */
 export function planAppReminders(from: Date, prefs: AppReminderPrefs, calendar: ChurchCalendar): Planned[] {
+  // During a media fast only the rule's prayer reminders come, so none of these are planned.
+  if (isMediaFastOn()) return [];
   const list = getCommemorations();
   const names = list.living.length + list.departed.length;
   const plan: Planned[] = [];

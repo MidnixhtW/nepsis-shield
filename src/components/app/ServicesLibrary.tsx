@@ -12,6 +12,9 @@ import { serviceNarration } from "@/content/services/narration";
 import { clipUrl, useReader } from "@/lib/narration";
 import { spokenText } from "@/lib/narrationText";
 import { FavoriteStar } from "@/components/app/FavoriteStar";
+import { AddToMyPrayers } from "@/components/app/AddToMyPrayers";
+import { serviceTitle } from "@/lib/myPrayers";
+import { placementKey, serviceFit } from "@/lib/prayerPlacement";
 import css from "./ServicesLibrary.module.css";
 import { Stop, Volume } from "@/components/icons";
 
@@ -168,7 +171,7 @@ function ServiceReader({ service, onBack }: { service: ServiceInfo; onBack: () =
         ) : (
           <div className={css.text} style={{ fontSize }}>
             {blocks.map((block, index) => (
-              <ServiceBlockView key={index} block={block} index={index} />
+              <ServiceBlockView key={index} block={block} index={index} service={service} />
             ))}
           </div>
         )}
@@ -178,16 +181,36 @@ function ServiceReader({ service, onBack }: { service: ServiceInfo; onBack: () =
   );
 }
 
-function ServiceBlockView({ block, index }: { block: ServiceBlock; index: number }) {
+// A part of a service that can be said in the daily prayers (prayerPlacement.ts) has "Add to my prayers" by its heading.
+function AddPart({ service, text }: { service: ServiceInfo; text: string }) {
+  const fit = serviceFit(service.id, text);
+  if (!fit) return null;
+  return (
+    <AddToMyPrayers
+      prayer={{ id: `service:${service.id}:${placementKey(text)}`, title: serviceTitle(service.title, text), fit }}
+      className={css.addPart}
+    />
+  );
+}
+
+function ServiceBlockView({ block, index, service }: { block: ServiceBlock; index: number; service: ServiceInfo }) {
   switch (block.kind) {
     case "heading":
       return (
-        <h3 id={`service-part-${index}`} className={css.partHeading}>
-          {block.text}
-        </h3>
+        <>
+          <h3 id={`service-part-${index}`} className={css.partHeading}>
+            {block.text}
+          </h3>
+          <AddPart service={service} text={block.text} />
+        </>
       );
     case "subheading":
-      return <h4 className={css.partSubheading}>{block.text}</h4>;
+      return (
+        <>
+          <h4 className={css.partSubheading}>{block.text}</h4>
+          <AddPart service={service} text={block.text} />
+        </>
+      );
     case "rubric":
       return <p className={classes("rubric", css.rubric)}>{block.text}</p>;
     case "refrain":

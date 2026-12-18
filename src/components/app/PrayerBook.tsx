@@ -25,11 +25,35 @@ import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { PRAYER_FAVORITE_AREA, prayerFavoriteLink, toggleFavorite, useFavorites } from "@/lib/favorites";
 import { classes } from "@/lib/classes";
 import { prayerAnchor } from "@/lib/prayerSearch";
+import { AddToMyPrayers } from "@/components/app/AddToMyPrayers";
+import { BOOK_TITLES, type AddablePrayer } from "@/lib/myPrayers";
+import { BOOK_FITS, SAINT_CATEGORY_FITS, SHARED_FITS } from "@/lib/prayerPlacement";
 import css from "./PrayerBook.module.css";
 import { morningTrinity, morningFather, morningTheotokos, morningAngel, morningPatron, eveningIntro, eveningFather, eveningChrist, eveningSpirit, eveningTheotokos, nightPrayer, theotokosShort, stMichaelInvocation, stMichaelBeforeWatch, stMichaelProtection, SAINT_PRAYERS, SAINT_FILTERS, sharedPrayerBasics, repentancePrayer, griefPrayer, absentFromLiturgyPrayer, thanksgivingPrayer, mercyPrayer, beforeMeals, afterMeals, ocaOccasions, favoritePrayerOptions, prayerSources } from "@/content/prayerBookTexts";
 
+/** A prayer book block as a prayer that can be added to the daily prayers, by its id in prayerPlacement.ts. */
+function bookPrayer(key?: string): AddablePrayer | null {
+  return key && BOOK_FITS[key] ? { id: `book:${key}`, title: BOOK_TITLES[key] ?? key, fit: BOOK_FITS[key] } : null;
+}
+
+function sharedPrayer(id: string, title: string): AddablePrayer | null {
+  return SHARED_FITS[id] ? { id: `shared:${id}`, title, fit: SHARED_FITS[id] } : null;
+}
+
+// Help choices and favorites show some prayers under their own ids; these are the same prayers as in the book.
+const SAME_AS_BOOK: Record<string, string> = {
+  repentance: "shared:repentance",
+  thanksgiving: "shared:thanksgiving",
+  mercy: "shared:mercy",
+  "st-michael": "st-michael:invocation",
+  "before-sleep": "night:before-sleep",
+  theotokos: "saints:theotokos",
+  "absent-from-liturgy": "shared:absent-from-liturgy",
+  "absent-liturgy": "shared:absent-from-liturgy",
+};
+
 // Each prayer can be read aloud on its own, from the chosen reader's recording or the phone's voice.
-function PrayerBlock({ id, title, lines }: { id?: string; title: string; lines: string[] }) {
+function PrayerBlock({ id, title, lines, add }: { id?: string; title: string; lines: string[]; add?: AddablePrayer | null }) {
   const [reader] = useReader();
   const reading = useReadAloud();
   const spoken = prayerNarration(title, lines);
@@ -58,11 +82,13 @@ function PrayerBlock({ id, title, lines }: { id?: string; title: string; lines: 
           <p key={idx}>{l}</p>
         ))}
       </div>
+      <AddToMyPrayers prayer={add} className={css.addToPrayers} />
     </div>
   );
 }
 
 function SharedPrayerBlock({ prayer }: { prayer: SharedPrayer }) {
+  const add = SAME_AS_BOOK[prayer.id] ? bookPrayer(SAME_AS_BOOK[prayer.id]) : sharedPrayer(prayer.id, prayer.title);
   return (
     <div className={classes(css.panel, css.tinted)} data-prayer={prayer.id}>
       <p className={css.sharedTitle}>{prayer.title}</p>
@@ -72,6 +98,7 @@ function SharedPrayerBlock({ prayer }: { prayer: SharedPrayer }) {
           <p key={index}>{line}</p>
         ))}
       </div>
+      <AddToMyPrayers prayer={add} className={css.addToPrayers} />
     </div>
   );
 }
@@ -222,7 +249,13 @@ export function PrayerBook({ showRule = true }: { showRule?: boolean }) {
         {shownPrayers.length ? (
           <div className={classes(css.stack, css.spaced)}>
             {shownPrayers.map((prayer) => (
-              <PrayerBlock key={prayer.id} id={`favorite-prayer-${prayer.id}`} title={prayer.title} lines={prayer.lines} />
+              <PrayerBlock
+                key={prayer.id}
+                id={`favorite-prayer-${prayer.id}`}
+                title={prayer.title}
+                lines={prayer.lines}
+                add={SAME_AS_BOOK[prayer.id] ? bookPrayer(SAME_AS_BOOK[prayer.id]) : sharedPrayer(prayer.id, prayer.title)}
+              />
             ))}
           </div>
         ) : null}
@@ -254,11 +287,11 @@ export function PrayerBook({ showRule = true }: { showRule?: boolean }) {
                   </p>
                 </div>
                 <PrayerBlock title="Common starting prayers" lines={sharedPrayerBasics} />
-                <PrayerBlock title="Repentance" lines={repentancePrayer} />
-                <PrayerBlock title="Grief and hope" lines={griefPrayer} />
-                <PrayerBlock title="Thanksgiving" lines={thanksgivingPrayer} />
-                <PrayerBlock title="Mercy today" lines={mercyPrayer} />
-                <PrayerBlock title="When I cannot be at Liturgy" lines={absentFromLiturgyPrayer} />
+                <PrayerBlock title="Repentance" lines={repentancePrayer} add={bookPrayer("shared:repentance")} />
+                <PrayerBlock title="Grief and hope" lines={griefPrayer} add={bookPrayer("shared:grief")} />
+                <PrayerBlock title="Thanksgiving" lines={thanksgivingPrayer} add={bookPrayer("shared:thanksgiving")} />
+                <PrayerBlock title="Mercy today" lines={mercyPrayer} add={bookPrayer("shared:mercy")} />
+                <PrayerBlock title="When I cannot be at Liturgy" lines={absentFromLiturgyPrayer} add={bookPrayer("shared:absent-from-liturgy")} />
               </div>
             </AccordionContent>
           </AccordionItem>
@@ -348,9 +381,9 @@ export function PrayerBook({ showRule = true }: { showRule?: boolean }) {
                     </Button>
                   </div>
                 </div>
-                <PrayerBlock title="Invocation" lines={stMichaelInvocation} />
-                <PrayerBlock title="Before watch or duty" lines={stMichaelBeforeWatch} />
-                <PrayerBlock title="Protection without hatred" lines={stMichaelProtection} />
+                <PrayerBlock title="Invocation" lines={stMichaelInvocation} add={bookPrayer("st-michael:invocation")} />
+                <PrayerBlock title="Before watch or duty" lines={stMichaelBeforeWatch} add={bookPrayer("st-michael:before-watch")} />
+                <PrayerBlock title="Protection without hatred" lines={stMichaelProtection} add={bookPrayer("st-michael:protection")} />
               </div>
             </AccordionContent>
           </AccordionItem>
@@ -361,11 +394,11 @@ export function PrayerBook({ showRule = true }: { showRule?: boolean }) {
             </AccordionTrigger>
             <AccordionContent className={css.content}>
               <div className={css.stack}>
-                <PrayerBlock title="Morning Prayers" lines={morningTrinity} />
-                <PrayerBlock title="To the Father" lines={morningFather} />
-                <PrayerBlock title="To the Theotokos" lines={morningTheotokos} />
-                <PrayerBlock title="To the Guardian Angel" lines={morningAngel} />
-                <PrayerBlock title="To one's Patron Saint" lines={morningPatron} />
+                <PrayerBlock title="Morning Prayers" lines={morningTrinity} add={bookPrayer("morning:trinity")} />
+                <PrayerBlock title="To the Father" lines={morningFather} add={bookPrayer("morning:father")} />
+                <PrayerBlock title="To the Theotokos" lines={morningTheotokos} add={bookPrayer("morning:theotokos")} />
+                <PrayerBlock title="To the Guardian Angel" lines={morningAngel} add={bookPrayer("morning:angel")} />
+                <PrayerBlock title="To one's Patron Saint" lines={morningPatron} add={bookPrayer("morning:patron")} />
 
                 <Button
                   asChild
@@ -390,11 +423,11 @@ export function PrayerBook({ showRule = true }: { showRule?: boolean }) {
             </AccordionTrigger>
             <AccordionContent className={css.content}>
               <div className={css.stack}>
-                <PrayerBlock title="Evening Prayers" lines={eveningIntro} />
-                <PrayerBlock title="To the Father" lines={eveningFather} />
-                <PrayerBlock title="To Jesus Christ" lines={eveningChrist} />
-                <PrayerBlock title="To the Holy Spirit" lines={eveningSpirit} />
-                <PrayerBlock title="To the Virgin Theotokos" lines={eveningTheotokos} />
+                <PrayerBlock title="Evening Prayers" lines={eveningIntro} add={bookPrayer("evening:intro")} />
+                <PrayerBlock title="To the Father" lines={eveningFather} add={bookPrayer("evening:father")} />
+                <PrayerBlock title="To Jesus Christ" lines={eveningChrist} add={bookPrayer("evening:christ")} />
+                <PrayerBlock title="To the Holy Spirit" lines={eveningSpirit} add={bookPrayer("evening:spirit")} />
+                <PrayerBlock title="To the Virgin Theotokos" lines={eveningTheotokos} add={bookPrayer("evening:theotokos")} />
 
                 <Button
                   asChild
@@ -419,7 +452,7 @@ export function PrayerBook({ showRule = true }: { showRule?: boolean }) {
             </AccordionTrigger>
             <AccordionContent className={css.content}>
               <div className={css.stack}>
-                <PrayerBlock title="Before sleep" lines={nightPrayer} />
+                <PrayerBlock title="Before sleep" lines={nightPrayer} add={bookPrayer("night:before-sleep")} />
                 <Button
                   asChild
                   variant="outline"
@@ -543,7 +576,7 @@ export function PrayerBook({ showRule = true }: { showRule?: boolean }) {
                   </div>
                 </div>
 
-                <PrayerBlock title="Short prayers to the Theotokos" lines={theotokosShort} />
+                <PrayerBlock title="Short prayers to the Theotokos" lines={theotokosShort} add={bookPrayer("saints:theotokos")} />
 
                 <div className={classes(css.panel, css.tinted)}>
                   <p className={css.browseTitle}>
@@ -595,6 +628,8 @@ export function PrayerBook({ showRule = true }: { showRule?: boolean }) {
                           <p key={idx}>{l}</p>
                         ))}
                       </div>
+
+                      <AddToMyPrayers prayer={{ id: `saint:${p.id}`, title: p.title, fit: SAINT_CATEGORY_FITS[p.category] }} className={css.addToPrayers} />
 
                       {p.ocaTroparionUrl ? (
                         <Button

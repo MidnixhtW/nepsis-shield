@@ -85,10 +85,10 @@
 }
 
 .next {
-  margin-top: var(--space-3);
-  font-size: var(--text-sm);
+  margin-top: var(--space-6);
+  font-size: var(--text-base);
   line-height: var(--leading-body);
-  color: hsl(var(--ink-soft));
+  color: hsl(var(--ink));
 }
 
 .footer {
@@ -109,10 +109,9 @@
   padding-inline: var(--space-5);
 }
 
-.readings {
+.today {
   height: 3rem;
-  border-color: hsl(var(--rule));
-  padding-inline: var(--space-5);
+  padding-inline: var(--space-4);
 }
 
 .done {

@@ -11,6 +11,7 @@ import { useSettings } from "@/hooks/useSettings";
 import { BEEN_HERE_KEY } from "@/lib/recentPlaces";
 import { buildFlow } from "@/content/dailyPrayerSteps";
 import type { ChurchCalendar } from "@/lib/fastingSeasons";
+import { TRUST_LINE } from "@/lib/trustLine";
 import css from "./Home.module.css";
 
 // Someone who has set up their rule, or who opened the installed app, goes straight to Today.
@@ -40,11 +41,12 @@ function HeroStatement() {
     <div className={css.hero}>
       <h1 className={css.heroTitle}>Orthodox prayer for every day</h1>
       <p className={css.heroLead}>
-        Morning, evening and night prayers, the day&rsquo;s readings and saints, and the fasts of the Church year. Free, with no
-        account, and it works with no signal.
+        Morning, evening and night prayers, the day&rsquo;s readings and saints, and the fasts of the Church year. It works with
+        no signal.
       </p>
       <div className={css.heroAction}>
         <StartButton />
+        <p className={css.trust}>{TRUST_LINE}</p>
       </div>
     </div>
   );

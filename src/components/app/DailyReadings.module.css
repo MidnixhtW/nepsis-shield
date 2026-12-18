@@ -243,3 +243,7 @@
     text-decoration: underline;
   }
 }
+
+.shareVerse {
+  margin-top: var(--space-3);
+}

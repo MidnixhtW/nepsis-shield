@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import { useSettings } from "@/hooks/useSettings";
 import { getTradition, isEasternCatholic } from "@/lib/tradition";
 import { DailyPrayerFlow } from "@/components/app/DailyPrayerFlow";
+import { InviteToPray, dailyPrayerInvitation } from "@/components/app/InviteToPray";
 import { PrayerRule } from "@/components/app/PrayerRule";
 import { PrayerBook } from "@/components/app/PrayerBook";
 import { CommemorationList } from "@/components/app/CommemorationList";
@@ -186,7 +187,12 @@ export function PrayerHub({ tab }: { tab: PrayerTab | null }) {
       <SectionBackBar backTo={personal ? "/me" : "/pray"} backLabel={personal ? "Me" : "Pray"} title={titles[tab]}
         favoriteTo={`${personal ? "/me" : "/pray"}?tab=${tab}`}
         // The counter puts its "Daily count" button here, beside the star, so the rope starts higher on a phone.
-        actions={tab === "counter" ? <span id={COUNTER_HEAD_SLOT} className={css.headSlot} /> : undefined}
+        actions={
+          tab === "counter" ? <span id={COUNTER_HEAD_SLOT} className={css.headSlot} />
+          // "Keep the evening prayers with me": a link that opens the same prayers on a friend's phone.
+          : tab === "daily" ? <InviteToPray invitation={dailyPrayerInvitation} label="Invite" ariaLabel="Invite someone to pray these prayers with you" />
+          : undefined
+        }
       />
       {content[tab]}
     </div>

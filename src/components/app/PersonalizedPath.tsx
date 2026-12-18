@@ -42,7 +42,7 @@ const routes: Record<Need, Array<{ label: string; line: string; to: string }>> =
   ],
   discipline: [
     { label: "Daily prayer", line: "The simplest repeatable rule.", to: "/pray?tab=daily" },
-    { label: "Guided paths", line: "Choose a 7 or 14 day path.", to: "/learn?tab=challenges" },
+    { label: "Seasons and paths", line: "The fasts, and short paths of 7 or 14 days.", to: "/learn?tab=challenges" },
     { label: "Reading plans", line: "Add Scripture without overload.", to: "/read?read=plans" },
   ],
   scripture: [

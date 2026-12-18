@@ -14,7 +14,8 @@ import { Separator } from "@/components/ui/separator";
 import { Skeleton } from "@/components/ui/skeleton";
 import { TextSkeleton } from "@/components/app/TextSkeleton";
 import { useDelayed } from "@/hooks/useDelayed";
-import { readingText } from "@/lib/orthocal";
+import { readingText, type OrthocalReading } from "@/lib/orthocal";
+import { ShareCardButton } from "@/components/app/ShareCardButton";
 import { useNavigate } from "react-router";
 import { canReadAloud, startReadAloud, stopReadAloud, useReadAloud } from "@/lib/readAloud";
 import { useEffect, useRef, useState } from "react";
@@ -108,6 +109,27 @@ function ReadingCard({
   );
 }
 
+/**
+ * The exact verses a quoted opening sentence covers, as "Luke 13:10-11", from the reading's own verse numbers. The
+ * book's name comes from the reading's reference ("Luke 13.10-17"). Undefined when the feed gave no verse numbers.
+ */
+function verseReference(reading: OrthocalReading | undefined, sentence: string) {
+  const passages = (reading?.passage ?? []).filter((p) => p.content && p.chapter && p.verse);
+  if (!passages.length || !sentence) return undefined;
+  let length = 0;
+  let last = passages[0];
+  for (const passage of passages) {
+    last = passage;
+    length += passage.content!.replace(/\s+/g, " ").trim().length + 1;
+    if (length >= sentence.length) break;
+  }
+  const first = passages[0];
+  const book = (reading?.display ?? reading?.short_display ?? "").replace(/\s*\d+[.:].*$/, "").trim() || first.book;
+  if (!book) return undefined;
+  const end = last.chapter === first.chapter ? (last.verse === first.verse ? "" : `-${last.verse}`) : `-${last.chapter}:${last.verse}`;
+  return `${book} ${first.chapter}:${first.verse}${end}`;
+}
+
 export function DailyReadings() {
   const navigate = useNavigate();
   // Up to a week back, for a day that was missed; markHabitComplete only counts today's readings.
@@ -188,6 +210,20 @@ export function DailyReadings() {
               <blockquote className={classes("scripture-text", css.gospelQuote)}>&ldquo;{gospelLine}&rdquo;</blockquote>
               <figcaption className={classes("meta-label", css.gospelRef)}>{gospel?.short_display ?? gospel?.display}</figcaption>
             </figure>
+          ) : null}
+          {/* A card of the day's verse, or of the reference alone when the calendar gave no text for it. */}
+          {offset === 0 && (gospelLine || gospelRef) ? (
+            <div className={css.shareVerse}>
+              <ShareCardButton
+                label={gospelLine ? "Share this verse" : "Share the reading"}
+                fileName="todays-gospel.png"
+                card={
+                  gospelLine
+                    ? { context: "Today's Gospel", text: gospelLine, attribution: verseReference(gospel, gospelLine) ?? gospelRef }
+                    : { context: "Today's Gospel", text: gospelRef ?? "" }
+                }
+              />
+            </div>
           ) : null}
           <div role="group" aria-label="Text size" className={css.size}>
             <span className={css.sizeLabel}>Text size</span>

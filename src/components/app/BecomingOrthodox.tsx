@@ -1,5 +1,5 @@
-import { useState } from "react";
-import { Link } from "react-router";
+import { useEffect, useRef, useState } from "react";
+import { Link, useSearchParams } from "react-router";
 import { Check } from "@/components/icons";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { Button } from "@/components/ui/button";
@@ -31,7 +31,18 @@ function load(): JourneyStore {
 // Learn > Your next step > Becoming Orthodox: where you are on the road into the Church, what to expect, and what
 // to do next. Private to this device. Every step points back to the parish priest.
 export function BecomingOrthodox() {
-  const [store, setStore] = useState<JourneyStore>(load);
+  // "?stage=visit" (from Today on a Saturday, or Find a parish) opens that step to read. The person's own place on the
+  // road is saved only when they pick a step or tick one off.
+  const [params] = useSearchParams();
+  const asked = JOURNEY_STAGES.find((item) => item.id === params.get("stage"))?.id;
+  const [store, setStore] = useState<JourneyStore>(() => {
+    const saved = load();
+    return asked ? { ...saved, stage: asked } : saved;
+  });
+  const stageRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (asked) stageRef.current?.scrollIntoView({ block: "start" });
+  }, [asked]);
   const index = JOURNEY_STAGES.findIndex((item) => item.id === store.stage);
   const stage = JOURNEY_STAGES[index];
   const [copied, markCopied] = useCopied();
@@ -94,7 +105,7 @@ export function BecomingOrthodox() {
         </ol>
       </Card>
 
-      <Card className={css.card}>
+      <Card ref={stageRef} className={css.card}>
         <h3 className={css.stageHeading}>{stage.title}</h3>
         <p className={css.stageMeta}>Step {index + 1} of {JOURNEY_STAGES.length}, {stage.short}</p>
         <p className={css.about}>{stage.about}</p>

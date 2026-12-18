@@ -13,6 +13,10 @@ import { SetupRuleCard, isRuleSetUp } from "@/components/app/SetupRuleCard";
 import { TodayLamps } from "@/components/app/TodayLamps";
 import { ReminderOffer } from "@/components/app/ReminderOffer";
 import { INQUIRER_DISMISSED_KEY, InquirerOffer } from "@/components/app/InquirerOffer";
+import { FirstVisitOffer, shouldOfferFirstVisit } from "@/components/app/FirstVisitOffer";
+import { recommendedTime } from "@/content/dailyPrayerSteps";
+import { useNow } from "@/lib/prayerHours";
+import { useMediaFast } from "@/lib/mediaFast";
 import { getStoredItem } from "@/lib/deviceStorage";
 import { getStoredRuleOfVigilance } from "@/lib/ruleOfVigilance";
 import { ChurchYearLookBack } from "@/components/app/ChurchYearLookBack";
@@ -45,6 +49,12 @@ export function TodayOverview({ onNavigate, onOpenRoute }: {
   onOpenRoute?: (path: string) => void;
 }) {
   const { today, settings, query: q, retry } = useDailyCalendar();
+  // From the hour of the night prayers (prayerHours.ts, Compline near 21:00) Today leads with them and with Sleep, and
+  // offers nothing else, so the phone's last task of the day is to end it.
+  const now = useNow();
+  const night = recommendedTime(now) === "night";
+  // During a media fast Today leaves out its invitations and keeps only the prayers and the day.
+  const mediaFast = useMediaFast();
   // Placeholders only for a slow first load: cached days render at once, and a quick fetch shows nothing in between.
   const showSkeleton = useDelayed(q.isLoading);
   const tradition = getTradition(settings);
@@ -98,7 +108,10 @@ export function TodayOverview({ onNavigate, onOpenRoute }: {
     <div className={css.page}>
       <div className={css.columns}>
         <div className={css.lead}>
+          {/* At night the prayers are the page's first heading, and the day's icon and feast follow them. */}
+          {night ? <PrayNowCard lead /> : null}
           <DayIconBanner
+            headingLevel={night ? "h2" : "h1"}
             today={today}
             calendar={settings.calendarMode}
             saints={q.data?.saints}
@@ -106,7 +119,7 @@ export function TodayOverview({ onNavigate, onOpenRoute }: {
             fasting={q.data?.fasting}
             westernSeason={western ? westernSeasonLine(today, settings.calendarMode) : undefined}
           />
-          <PrayNowCard />
+          {night ? null : <PrayNowCard />}
           <section aria-labelledby="when-hard" className={css.hard}>
             <h2 id="when-hard" className={css.sectionTitle}>When it&rsquo;s hard</h2>
             <div id="ground" className={css.triggers}>
@@ -119,10 +132,16 @@ export function TodayOverview({ onNavigate, onOpenRoute }: {
           {!isRuleSetUp() ? <SetupRuleCard /> : askTradition ? <TraditionPrompt onAnswered={() => setAnswered(true)} /> : null}
           {/* One invitation at a time: setup, then the church question, then the road into the Church (inquirers would
               otherwise have to find it under Learn), then reminders. The road into the Church waits until the person
-              has said how they pray, and is never offered to Eastern Catholics. */}
-          {!isRuleSetUp() || askTradition
+              has said how they pray, and is never offered to Eastern Catholics. At night there is none. From Saturday
+              noon to Sunday noon, once, someone still looking for a parish is offered what a first visit is like. During a
+              media fast there is none. */}
+          {!isRuleSetUp() || askTradition || night || mediaFast
             ? null
-            : !isEasternCatholic(tradition) && !getStoredItem<boolean>(INQUIRER_DISMISSED_KEY) ? <InquirerOffer /> : <ReminderOffer />}
+            : isEasternCatholic(tradition)
+              ? <ReminderOffer />
+              : shouldOfferFirstVisit(now)
+                ? <FirstVisitOffer now={now} />
+                : !getStoredItem<boolean>(INQUIRER_DISMISSED_KEY) ? <InquirerOffer /> : <ReminderOffer />}
           {/* The rule comes right after the first block, so what setup made is near the top. */}
           <section aria-labelledby="your-rule" className={css.rule}>
             <h2 id="your-rule" className={css.bandTitle}>Rule of prayer</h2>

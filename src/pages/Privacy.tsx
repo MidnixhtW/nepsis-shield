@@ -92,6 +92,7 @@ const ALLOWED_APP_KEYS = new Set([
   "patron-saint:v1",
   "prayer-groups:v1",
   "favorites:v1",
+  "my-prayers:v1",
   "recent-places:v1",
   "read-aloud:voice",
   "learn-by-heart:v1",
@@ -103,6 +104,7 @@ const ALLOWED_APP_KEYS = new Set([
   "jesus_prayer_marker_pause",
   "parish:v1",
   "app-reminders:v1",
+  "media-fast:v1",
   "ison:on",
 ]);
 

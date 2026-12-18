@@ -115,6 +115,14 @@
   margin-top: var(--space-5);
 }
 
+.trust {
+  margin-top: var(--space-3);
+  max-width: 34rem;
+  font-size: var(--text-sm);
+  line-height: var(--leading-body);
+  color: hsl(var(--ink-soft));
+}
+
 .excerpt {
   border-top: 1px solid hsl(var(--rule) / 0.6);
   padding-top: var(--space-6);

@@ -107,3 +107,22 @@
   line-height: var(--leading-body);
   color: hsl(var(--ink-soft));
 }
+
+.inlineLink {
+  display: inline-flex;
+  min-height: var(--tap);
+  align-items: center;
+  font-size: var(--text-sm);
+  line-height: var(--leading-body);
+  font-weight: 600;
+  color: hsl(var(--ink));
+  text-decoration: underline;
+  text-decoration-color: hsl(var(--rule));
+  text-underline-offset: 3px;
+}
+
+@media (hover: hover) {
+  .inlineLink:hover {
+    text-decoration-color: hsl(var(--ink));
+  }
+}

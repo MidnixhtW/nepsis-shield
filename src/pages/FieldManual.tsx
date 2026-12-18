@@ -20,6 +20,9 @@ import { classes } from "@/lib/classes";
 import { useSettings } from "@/hooks/useSettings";
 import { getTradition, isEasternCatholic } from "@/lib/tradition";
 import css from "./FieldManual.module.css";
+import { AddToMyPrayers } from "@/components/app/AddToMyPrayers";
+import { roleTitle } from "@/lib/myPrayers";
+import { GUIDE_FITS, ROLE_BRIEF_FIT } from "@/lib/prayerPlacement";
 
 async function copyText(label: string, text: string) {
   try {
@@ -108,6 +111,9 @@ export default function FieldManual() {
                       <div>
                         <p className={css.subtitle}>{entry.subtitle}</p>
                         <p className={classes("scripture-text", css.prayer)}>{entry.prayer}</p>
+                        {GUIDE_FITS[entry.id] ? (
+                          <AddToMyPrayers prayer={{ id: `guide:${entry.id}`, title: entry.title, fit: GUIDE_FITS[entry.id] }} className={css.addToPrayers} />
+                        ) : null}
                       </div>
                       <div>
                         <h3 className={css.subheading}>Practice</h3>
@@ -142,6 +148,7 @@ export default function FieldManual() {
                       <div>
                         <p className={css.focus}>{section.focus}</p>
                         <blockquote className={classes("scripture-text", css.briefPrayer)}>{section.prayer}</blockquote>
+                        <AddToMyPrayers prayer={{ id: `role:${section.mode}`, title: roleTitle(section.title), fit: ROLE_BRIEF_FIT }} className={css.addToPrayers} />
                         <ul className={classes(css.steps, css.checklist)}>
                           {section.checklist.map((item) => <li key={item}>{item}</li>)}
                         </ul>

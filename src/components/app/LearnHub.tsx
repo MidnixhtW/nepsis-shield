@@ -10,6 +10,7 @@ import { ParishFinder } from "@/components/app/ParishFinder";
 import { DivineLiturgyCompanion } from "@/components/app/DivineLiturgyCompanion";
 import { OrthodoxAudioLibrary } from "@/components/app/OrthodoxAudioLibrary";
 import { PrayerChallenges } from "@/components/app/PrayerChallenges";
+import { SeasonPaths } from "@/components/app/SeasonPaths";
 import { PersonalizedPath } from "@/components/app/PersonalizedPath";
 import { PrayerMemorizer } from "@/components/app/PrayerMemorizer";
 import { WesternMassGuide } from "@/components/app/WesternMassGuide";
@@ -82,7 +83,7 @@ function buildLauncher(serving: boolean, tradition: Tradition = "orthodox"): Lau
 
 const NEXT_STEP_VIEWS: Array<{ tab: LearnTab; label: string }> = [
   { tab: "path", label: "Suggested path" },
-  { tab: "challenges", label: "Guided paths" },
+  { tab: "challenges", label: "Seasons and paths" },
 ];
 
 function NextStep({ tab }: { tab: LearnTab }) {
@@ -102,7 +103,10 @@ function NextStep({ tab }: { tab: LearnTab }) {
         ))}
       </nav>
       {tab === "challenges" ? (
-        <PrayerChallenges />
+        <>
+          <SeasonPaths />
+          <PrayerChallenges />
+        </>
       ) : (
         <PersonalizedPath />
       )}

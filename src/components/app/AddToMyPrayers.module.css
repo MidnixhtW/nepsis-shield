@@ -1,0 +1,11 @@
+.add {
+  min-height: var(--tap);
+  padding-inline: var(--space-3);
+  color: hsl(var(--ink-soft));
+  white-space: normal;
+  text-align: left;
+}
+
+.added {
+  color: hsl(var(--ink));
+}

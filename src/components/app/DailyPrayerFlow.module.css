@@ -682,3 +682,15 @@
     padding-block: var(--space-3);
   }
 }
+
+/* A quiet mark on a prayer the person added from elsewhere in the app. */
+.addedNote {
+  margin-top: var(--space-1);
+  font-size: var(--text-xs);
+  line-height: var(--leading-snug);
+  color: hsl(var(--ink-soft));
+}
+
+.addedLink {
+  margin-top: var(--space-4);
+}

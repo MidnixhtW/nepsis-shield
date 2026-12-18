@@ -92,7 +92,7 @@ export function MeHub() {
 
       <Section title="Yours">
         <ul className={css.twoColumns}>
-          <Row to="/me?tab=rule" label="Rule of prayer" hint="Length and steps" />
+          <Row to="/me?tab=rule" label="Rule of prayer" hint="Length, steps and prayers you added" />
           <Row to="/me?tab=names" label="Prayer list" hint="Names of the living and the departed" />
           <Row to="/me?tab=journal" label="Journal" hint="Notes and the evening examination of conscience" />
           <Row to="/me?tab=groups" label="Prayer groups" hint="Groups you have joined" />

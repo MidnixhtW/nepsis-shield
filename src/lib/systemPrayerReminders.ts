@@ -20,7 +20,7 @@ const REMINDER_TEXT: Record<keyof typeof REMINDER_IDS, { title: string; body: st
   morning: { title: "Morning prayer", body: "Offer the day to God before the noise begins.", to: "/pray?tab=daily&begin=morning" },
   evening: { title: "Evening prayer", body: "Give thanks and look back on the day.", to: "/pray?tab=daily&begin=evening" },
   night: { title: "Night prayer", body: "Into Thy hands, O Lord.", to: "/pray?tab=daily&begin=night" },
-  scroll: { title: "Before you scroll", body: "One minute of prayer first. Then the phone can wait.", to: "/pray?tab=daily&begin=night" },
+  scroll: { title: "Before you scroll", body: "One minute of prayer first. Then the phone can wait.", to: "/pause" },
   angelus: { title: "The Angelus", body: "The Angel of the Lord declared unto Mary.", to: "/pray?tab=rosary" },
 };
 

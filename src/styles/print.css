@@ -1,6 +1,7 @@
-/* Printable commemoration list: hidden on screen; when printing, only this sheet shows. */
+/* Printable sheets (the commemoration list, the rule of prayer): hidden on screen; when printing, only the sheet shows. */
 @layer components {
-  .commemoration-print {
+  .commemoration-print,
+  .rule-print {
     display: none;
   }
 
@@ -10,11 +11,14 @@
     }
 
     .commemoration-print,
-    .commemoration-print * {
+    .commemoration-print *,
+    .rule-print,
+    .rule-print * {
       visibility: visible;
     }
 
-    .commemoration-print {
+    .commemoration-print,
+    .rule-print {
       display: block;
       position: absolute;
       inset: 0 auto auto 0;
@@ -52,6 +56,41 @@
       columns: 2;
       font-size: 1.1rem;
       line-height: 1.9;
+    }
+
+    .rule-print-title {
+      font-size: 1.5rem;
+      margin: 0 0 0.25rem;
+    }
+
+    .rule-print-subtitle,
+    .rule-print-priest {
+      margin: 0 0 0.5rem;
+      font-size: 1rem;
+    }
+
+    .rule-print-hour {
+      margin-top: 1.25rem;
+      break-inside: avoid;
+    }
+
+    .rule-print-hour h2 {
+      font-size: 1.15rem;
+      border-bottom: 1px solid #000;
+      padding-bottom: 0.25rem;
+      margin: 0 0 0.25rem;
+    }
+
+    .rule-print-when {
+      margin: 0 0 0.5rem;
+      font-style: italic;
+    }
+
+    .rule-print ol {
+      list-style: decimal;
+      margin: 0;
+      padding-left: 1.5rem;
+      line-height: 1.6;
     }
   }
 }

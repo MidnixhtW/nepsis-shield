@@ -5,7 +5,8 @@ import { Separator } from "@/components/ui/separator";
 import { classes } from "@/lib/classes";
 import css from "./ParishFinder.module.css";
 import { useSettings } from "@/hooks/useSettings";
-import { getTradition } from "@/lib/tradition";
+import { getTradition, isEasternCatholic } from "@/lib/tradition";
+import { Link } from "react-router";
 
 type Locator = {
   label: string;
@@ -155,6 +156,11 @@ function primaryLocatorsFor(jurisdiction: string, ukrainian = false): Locator[] 
   ];
 }
 
+// Campus and young adult ministries. OCF is the Assembly of Bishops' campus ministry, open to every Orthodox
+// student; Y2AM is the Greek Orthodox Archdiocese's department for youth and young adults.
+const OCF: Locator = { label: "Orthodox Christian Fellowship", url: "https://www.ocf.net", hint: "Chapters at many colleges" };
+const Y2AM: Locator = { label: "Y2AM", url: "https://www.y2am.org", hint: "Greek Orthodox Archdiocese, youth and young adults" };
+
 function LocatorButtons({ items }: { items: Locator[] }) {
   return (
     <div className={css.locators}>
@@ -183,6 +189,7 @@ function LocatorButtons({ items }: { items: Locator[] }) {
 export function ParishFinder() {
   const { settings } = useSettings();
   const primary = primaryLocatorsFor(settings.jurisdiction, getTradition(settings) === "ukrainian-catholic");
+  const easternCatholic = isEasternCatholic(getTradition(settings));
   const more = uniqueByUrl(MORE_JURISDICTIONS.filter((l) => !primary.some((p) => p.url === l.url)));
 
   return (
@@ -219,6 +226,36 @@ export function ParishFinder() {
             <div className={css.groupList}>
               <LocatorButtons items={more} />
             </div>
+          </div>
+        </div>
+
+        <Separator className={css.separator} />
+
+        <div className={css.groups}>
+          <div>
+            <h3 className={css.groupTitle}>Your first visit</h3>
+            <p className={css.lead}>
+              {easternCatholic
+                ? "The Divine Liturgy step by step, so the service is easier to follow."
+                : "What happens at a first service, where to stand, and what to say to the priest afterward."}
+            </p>
+            <Link to={easternCatholic ? "/learn?tab=liturgy" : "/learn?tab=welcome&stage=visit"} className={css.inlineLink}>
+              {easternCatholic ? "Divine Liturgy" : "What to expect at a first visit"}
+            </Link>
+          </div>
+
+          {/* Eastern Catholics get the same word without the Orthodox campus links. */}
+          <div>
+            <h3 className={css.groupTitle}>For students and young adults</h3>
+            <p className={css.lead}>
+              {easternCatholic ? "" : "Many colleges have an Orthodox Christian Fellowship chapter. "}
+              After school, or after a move for work or service, ask the priest where young adults meet.
+            </p>
+            {easternCatholic ? null : (
+              <div className={css.groupList}>
+                <LocatorButtons items={settings.jurisdiction === "goarch" ? [OCF, Y2AM] : [OCF]} />
+              </div>
+            )}
           </div>
         </div>
 

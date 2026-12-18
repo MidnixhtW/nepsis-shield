@@ -7,12 +7,6 @@ import { sayingAfterPrayer } from "@/content/fathersSayings";
 import { classes } from "@/lib/classes";
 import css from "./PrayerFinished.module.css";
 
-const NEXT_LINE: Record<PrayerTime, string> = {
-  morning: "Evening prayers come later today.",
-  evening: "Night prayers come before sleep.",
-  night: "Good night. Morning prayers will be here when you wake.",
-};
-
 // Common prayer, not a count of who else is praying.
 const CHURCH_LINE: Record<PrayerTime, string> = {
   morning: "The Church prays these same prayers this morning, in every land and language.",
@@ -20,7 +14,8 @@ const CHURCH_LINE: Record<PrayerTime, string> = {
   night: "The Church prays these same prayers tonight, in every land and language.",
 };
 
-/** The quiet screen after the last step of prayer: glory to God, the Church praying alongside, today's feast or saint, what comes next. */
+/** The quiet screen after the last step of prayer: glory to God, the Church praying alongside, today's saint, and leave
+ *  to put the phone down. It suggests nothing more to do. */
 export function PrayerFinished({ time, prayerName, onDone }: { time: PrayerTime; prayerName: string; onDone: () => void }) {
   const { query } = useDailyCalendar();
   const saint = query.data?.saints[0];
@@ -44,14 +39,14 @@ export function PrayerFinished({ time, prayerName, onDone }: { time: PrayerTime;
               Today: <span className={css.saintName}>{saint}</span>.
             </p>
           ) : null}
-          <p className={css.next}>{NEXT_LINE[time]}</p>
+          <p className={css.next}>You can put the phone down.</p>
         </div>
       </div>
       <footer className={css.footer}>
         <div className={css.actions}>
-          <Button asChild variant="outline" className={css.readings}>
-            <Link to="/read?read=daily" onClick={onDone}>
-              Today's readings
+          <Button asChild variant="ghost" className={css.today}>
+            <Link to="/today" onClick={onDone}>
+              Back to Today
             </Link>
           </Button>
           <Button type="button" className={css.done} onClick={onDone}>

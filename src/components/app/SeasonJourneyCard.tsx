@@ -18,14 +18,21 @@ import {
   type SeasonInstance,
 } from "@/lib/fastingSeasons";
 import { createAllDayEventsIcs, downloadTextFile } from "@/lib/ics";
-import { PUBLIC_SITE_URL } from "@/lib/publicSite";
 import { isNativeReminderUnavailable, scheduleSeasonReminders } from "@/lib/systemPrayerReminders";
 import { classes } from "@/lib/classes";
 import { startsOpenOnWideScreen } from "@/lib/wideScreen";
-import { useCopied } from "@/hooks/useCopied";
 import { toast } from "sonner";
+import { InviteToPray } from "@/components/app/InviteToPray";
+import { isMediaFastOn } from "@/lib/mediaFast";
 import css from "./SeasonJourneyCard.module.css";
 import { todayHeading } from "@/lib/dayIcon";
+
+// "the Nativity Fast", but "Great Lent" and "Holy Week". The same as fastWithArticle in churchGuide.ts, kept here so
+// Today does not load the guide's saint and feast lists.
+function fastWithArticle(id: SeasonInstance["id"], name: string, capital = false) {
+  if (id === "great-lent" || id === "holy-week" || id === "paschal") return name;
+  return `${capital ? "The" : "the"} ${name}`;
+}
 
 /** True once native fast reminders are on, so they can be rolled forward each time the app opens. */
 const FAST_REMINDERS_KEY = "fasting-journeys:native-reminders";
@@ -38,39 +45,28 @@ function fastReminders(today: Date, calendar: ChurchCalendar) {
   });
 }
 
-// Invite others into the season: the phone's share sheet where available, otherwise copy the text.
-function ShareSeasonButton({ season }: { season: SeasonInstance }) {
-  const [copied, markCopied] = useCopied();
-  async function share() {
-    const url = `${PUBLIC_SITE_URL}/today`;
-    const text = `A free Orthodox companion for the ${season.name}: a short prayer and practice for each day.`;
-    try {
-      if (navigator.share) {
-        await navigator.share({ title: `${season.name} with Nepsis Shield`, text, url });
-        return;
-      }
-      await navigator.clipboard.writeText(`${text} ${url}`);
-      markCopied();
-    } catch (error) {
-      // Closing the share sheet is not an error worth reporting.
-      if ((error as Error)?.name !== "AbortError") toast.error("Couldn't open sharing on this device.");
-    }
-  }
-
+// Invite others into the season: a link that opens the season's own page on a friend's phone.
+export function ShareSeasonButton({ season }: { season: SeasonInstance }) {
+  const name = fastWithArticle(season.id, season.name);
   return (
-    <Button type="button" variant="ghost" size="sm" onClick={() => void share()}>
-      {copied ? "Copied" : "Invite someone"}
-    </Button>
+    <InviteToPray
+      invitation={{
+        title: fastWithArticle(season.id, season.name, true),
+        text: `Keep ${name} with me. Each day has a short prayer and practice, free and with no account.`,
+        path: `/fasts/${season.id}`,
+      }}
+    />
   );
 }
 
 // Android app: notifications the evening before each fast. Website: a calendar file with the fasts.
-function FastRemindersButton({ today, calendar }: { today: Date; calendar: ChurchCalendar }) {
+export function FastRemindersButton({ today, calendar }: { today: Date; calendar: ChurchCalendar }) {
   const [nativeOn, setNativeOn] = useState(() => getStoredItem<boolean>(FAST_REMINDERS_KEY) === true);
   const [busy, setBusy] = useState(false);
 
   useEffect(() => {
-    if (nativeOn) void scheduleSeasonReminders(fastReminders(today, calendar));
+    // During a media fast only the rule's reminders come.
+    if (nativeOn && !isMediaFastOn()) void scheduleSeasonReminders(fastReminders(today, calendar));
   }, [nativeOn, today, calendar]);
 
   async function enable() {
@@ -261,27 +257,10 @@ export function SeasonJourneyCard({ today, calendar }: { today: Date; calendar: 
         </p>
 
         <KeepingTogether season={season} />
-        {/* One main action stays in view; sharing and reminders live with the full journey. */}
-        <button
-          type="button"
-          aria-expanded={showAll}
-          onClick={() => setShowAll((open) => !open)}
-          className={classes(css.link, css.toggle, css.seeAll)}
-        >
-          See every day <ChevronDown className={classes(css.chevron, showAll && css.chevronOpen)} />
-        </button>
-        {showAll ? (
-          <>
-            <Link to={`/fasts/${season.id}`} className={classes(css.link, css.tapLink, css.about)}>
-              About the {season.name}: dates and how it is kept
-            </Link>
-            <JourneyList season={season} calendar={calendar} todayIndex={index} />
-            <div className={css.shareRow}>
-              <ShareSeasonButton season={season} />
-              <FastRemindersButton today={today} calendar={calendar} />
-            </div>
-          </>
-        ) : null}
+        {/* The whole season lives on its own page: every day, its prayers, the feast at the end. */}
+        <Link to={`/fasts/${season.id}`} className={classes(css.link, css.tapLink, css.seasonLink)}>
+          Keep {fastWithArticle(season.id, season.name)} day by day
+        </Link>
       </section>
     );
   }

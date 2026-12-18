@@ -1,7 +1,9 @@
 import { SHIELDS } from "@/components/app/drawings";
+import { PUBLIC_SITE_URL } from "@/lib/publicSite";
 
 // Story-sized (1080 x 1920) share images for Instagram, TikTok and messages, drawn on a canvas in the
-// current theme's colours. The image is made on the device from the app's own files.
+// current theme's colours. The image is made on the device from the app's own files. Only the Church's text goes on a
+// card, with the app's name and address at the foot: never anything about the person's own prayer.
 
 export type ShareCardInput = {
   /** Where the text comes from, e.g. "A word from the Fathers". Joined into the line under the text, never drawn above it. */
@@ -18,6 +20,10 @@ const WIDTH = 1080;
 const HEIGHT = 1920;
 const MARGIN = 110;
 const FOOTER = 300;
+// The app's address, small at the foot of every card: "nepsisshield.com".
+const ADDRESS = new URL(PUBLIC_SITE_URL).host.replace(/^www\./, "");
+// Arabic and Hebrew lines are set right to left, against the right margin.
+const RIGHT_TO_LEFT = /[\u0590-\u08FF]/;
 // The seal from BrandMark (1024-unit viewBox): a solid disc with the three-bar cross knocked out.
 const SEAL_PATH = SHIELDS.seal;
 
@@ -30,7 +36,9 @@ function themeColor(name: string, fallback: string, alpha = 1) {
 
 function wrap(ctx: CanvasRenderingContext2D, text: string, maxWidth: number) {
   const lines: string[] = [];
-  for (const paragraph of text.split("\n")) {
+  for (const [index, paragraph] of text.split("\n").entries()) {
+    // An empty line between paragraphs (a greeting in each language) keeps them apart; it is drawn half height.
+    if (index > 0) lines.push("");
     let line = "";
     for (const word of paragraph.split(/\s+/).filter(Boolean)) {
       const next = line ? `${line} ${word}` : word;
@@ -87,6 +95,11 @@ export async function renderShareCard(input: ShareCardInput): Promise<Blob> {
   ctx.fillRect(0, 0, WIDTH, HEIGHT);
 
   await document.fonts?.ready;
+  // The Greek and Cyrillic letters of the typeface are separate files that load only when a page uses them, so ask
+  // for the ones this card needs before drawing. Without them the card falls back to Georgia.
+  await Promise.all(
+    ["500 84px", "italic 500 44px"].map((font) => document.fonts?.load(`${font} "Alegreya Variable"`, `${input.text} ${input.attribution ?? ""} ${input.context}`).catch(() => [])),
+  );
   const image = input.imageUrl ? await loadImage(input.imageUrl) : null;
   const icon = image && canExport(image) ? image : null;
 
@@ -121,8 +134,18 @@ export async function renderShareCard(input: ShareCardInput): Promise<Blob> {
   ctx.fillStyle = foreground;
   ctx.font = `500 ${size}px "Alegreya Variable", Georgia, serif`;
   for (const line of lines) {
+    if (!line) {
+      y += size * 0.5;
+      continue;
+    }
     y += size;
-    ctx.fillText(line, MARGIN, y);
+    if (RIGHT_TO_LEFT.test(line)) {
+      ctx.save();
+      ctx.direction = "rtl";
+      ctx.textAlign = "right";
+      ctx.fillText(line, WIDTH - MARGIN, y);
+      ctx.restore();
+    } else ctx.fillText(line, MARGIN, y);
     y += size * 0.38;
   }
 
@@ -152,6 +175,12 @@ export async function renderShareCard(input: ShareCardInput): Promise<Blob> {
   ctx.font = '600 50px "Alegreya Variable", Georgia, serif';
   ctx.textBaseline = "middle";
   ctx.fillText("Nepsis Shield", MARGIN + sealSize + 24, sealY + sealSize / 2 + 2);
+  // The address, small and quiet, on the same line at the right margin.
+  ctx.fillStyle = themeColor("--ink-soft", "#5C544B");
+  ctx.font = '500 36px "Alegreya Variable", Georgia, serif';
+  ctx.textAlign = "right";
+  ctx.fillText(ADDRESS, WIDTH - MARGIN, sealY + sealSize / 2 + 2);
+  ctx.textAlign = "left";
   ctx.textBaseline = "alphabetic";
 
   return new Promise((resolve, reject) => canvas.toBlob((blob) => (blob ? resolve(blob) : reject(new Error("No image"))), "image/png"));

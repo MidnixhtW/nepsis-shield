@@ -81,6 +81,10 @@ export default function About() {
             and questions of doctrine or practice, ask your priest; if you are not Orthodox, your pastor or chaplain.
           </p>
           <p>
+            The services, prayer book, readings and lives of the saints are the Church&rsquo;s published texts. A few short prayers
+            were written for this app. Your notes, names and progress stay on this device.
+          </p>
+          <p>
             If you may harm yourself or someone else, call emergency services or a crisis line now (988 in the U.S.), or tell a
             trusted leader, chaplain or clinician.
           </p>

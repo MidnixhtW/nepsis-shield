@@ -372,3 +372,9 @@
   margin-top: var(--space-3);
   width: fit-content;
 }
+
+/* "Add to my prayers", under the prayer's last line, lined up with the text. */
+.addToPrayers {
+  margin-top: var(--space-2);
+  margin-left: calc(-1 * var(--space-3));
+}

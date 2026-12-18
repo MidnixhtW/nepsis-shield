@@ -12,7 +12,7 @@ Every place belongs to one tab, and that tab is lit while it is open.
 
 ### Pray `/pray`
 
-- Morning, evening and night prayers `/pray?tab=daily&begin=morning` (and `evening`, `night`)
+- Morning, evening and night prayers `/pray?tab=daily&begin=morning` (and `evening`, `night`). Invite, beside the star, sends someone a link that opens the same prayers
 - Jesus Prayer `/pray?tab=counter`
 - Lectio Divina `/pray?tab=lectio`
 - Services `/pray?tab=services`
@@ -21,6 +21,7 @@ Every place belongs to one tab, and that tab is lit while it is open.
 - Holy Communion `/pray?tab=communion`
 - Family `/pray?tab=family`
 - Sleep `/pray?tab=sleep`
+- Pray before you scroll `/pause`, a quiet page with one Jesus Prayer for a phone automation, set up from Install and share
 - Western Rite parishes also see the Western offices, Rosary and Angelus, novenas and the Way of the Cross under `/pray?tab=...`
 
 ### Read `/read`
@@ -31,7 +32,7 @@ Every place belongs to one tab, and that tab is lit while it is open.
 
 ### Learn `/learn`
 
-- Next step, with its suggested path and guided paths `/learn?tab=path`, `/learn?tab=challenges`
+- Next step, with its suggested path and Seasons and paths (the four fasts, then the short guided paths) `/learn?tab=path`, `/learn?tab=challenges`
 - Becoming Orthodox `/learn?tab=welcome` (for Eastern Catholics it sits under More as How people become Orthodox)
 - The Western Rite Mass, for Western Rite parishes `/learn?tab=mass`
 - Saint stories `/learn?tab=stories`
@@ -43,16 +44,16 @@ Every place belongs to one tab, and that tab is lit while it is open.
 - Questions and answers `/learn?tab=qa`
 - Divine Liturgy `/learn?tab=liturgy`
 - Hymns of the day `/learn?tab=hymns`
-- Feasts and fasts `/feasts`, each at `/feasts/<slug>` and `/fasts/<slug>`
+- Feasts and fasts `/feasts`, each at `/feasts/<slug>` and `/fasts/<slug>`. A fast's page is its one home: today's day of the fast, its prayer, every day, the feast at the end, an invitation to keep it with someone and the media fast switch. Today and Seasons and paths link to it
 - Philokalia guide `/philokalia`
-- Find a parish `/learn?tab=parish`
+- Find a parish `/learn?tab=parish`, which links the first-visit guide (`/learn?tab=welcome&stage=visit`) and, for students and young adults, OCF (and Y2AM for the Greek Orthodox Archdiocese)
 - Audio `/learn?tab=audio`
 - Library `/learn?tab=library`
 
 ### Me `/me`
 
 - Favorites and recently opened, on `/me` itself
-- Rule of prayer `/me?tab=rule`
+- Rule of prayer `/me?tab=rule`, with the prayers the person added to their daily prayers ("My added prayers", and "Add a prayer"); "When you pray" (a moment and time for each hour, one reminder each, "Set with my priest", and "Print or save" for the whole rule)
 - Prayer list `/me?tab=names`
 - Journal `/me?tab=journal`
 - Prayer groups `/me?tab=groups`

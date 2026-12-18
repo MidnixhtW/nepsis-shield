@@ -41,7 +41,9 @@ function lengthFor(time: PrayerTime, mode: PrayerMode) {
   return minutes === 1 ? "about a minute" : <>about <span className="figures">{minutes}</span> minutes</>;
 }
 
-export function PrayNowCard() {
+/** `lead`: the card is the first thing on Today (at night), so its title is the page's h1. */
+export function PrayNowCard({ lead = false }: { lead?: boolean } = {}) {
+  const Title = lead ? "h1" : "h2";
   const now = useNow();
   const rhythm = useDailyRhythm();
   const favorites = useFavorites();
@@ -59,9 +61,9 @@ export function PrayNowCard() {
       {/* Begin sits low, where the thumb rests. */}
       <div className={css.lead}>
         <div className={css.heading}>
-          <h2 id="pray-now-title" className={css.title}>
+          <Title id="pray-now-title" className={css.title}>
             {label.title}
-          </h2>
+          </Title>
           {done ? (
             <p className={css.meta}>
               {next ? `Said. ${(western ? WESTERN : LABELS)[next].title} come later today.` : "Said."}
@@ -82,6 +84,12 @@ export function PrayNowCard() {
           </Link>
         </Button>
       </div>
+      {/* At night, one tap from the prayers into Sleep, the last thing the phone is for today. */}
+      {time === "night" ? (
+        <p className={css.sleep}>
+          Then <Link to="/pray?tab=sleep" className={css.change}>Sleep</Link>, a few short prayers and the Jesus Prayer on a timer as you fall asleep.
+        </p>
+      ) : null}
       {/* The hour offered above is not listed again below it. A Western office is a different prayer, so it stays. */}
       <DayTimeline skip={western ? undefined : time} />
       {favorites.length ? (

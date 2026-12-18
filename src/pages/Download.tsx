@@ -6,10 +6,11 @@ import { PageHead } from "@/components/app/PageHead";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { clearInstallPrompt, isStandalone, subscribeToInstallPrompt, type BeforeInstallPromptEvent } from "@/components/app/PwaInstallCard";
 import { LOOK_AROUND_STATE, ONBOARDING_KEY } from "@/lib/appEvents";
-import { APK_CHANNEL, APK_DOWNLOAD_IS_DIRECT, APK_DOWNLOAD_URL } from "@/lib/apkDownload";
+import { APK_CHANNEL, APK_DOWNLOAD_IS_DIRECT, APK_DOWNLOAD_URL, APK_VERSION } from "@/lib/apkDownload";
 import { getStoredItem } from "@/lib/deviceStorage";
 import { BEEN_HERE_KEY } from "@/lib/recentPlaces";
-import { INSTALL_PAGE_URL } from "@/lib/publicSite";
+import { INSTALL_PAGE_URL, PUBLIC_SITE_URL } from "@/lib/publicSite";
+import { TRUST_LINE } from "@/lib/trustLine";
 import { useCopied } from "@/hooks/useCopied";
 import { toast } from "sonner";
 import { classes } from "@/lib/classes";
@@ -31,8 +32,27 @@ const STEPS: Record<Device, string[]> = {
   desktop: ["Look for the install icon at the right of the address bar.", "Click it, then Install.", "To put it on your phone, open this page there, or scan the code below."],
 };
 
-// Installing, one way for each device: the browser's own install where it offers one, otherwise three short steps.
-// The Android app file is a quiet link underneath, for those who want it.
+// Installing the Android app file, in Android's own words. Settings paths differ a little between phones.
+const APK_STEPS = [
+  "Open the downloaded file. It is in your notifications, or in Files under Downloads.",
+  "When Android asks, allow your browser to install apps. If it does not ask, go to Settings, Apps, Special access, Install unknown apps, and allow your browser.",
+  "Tap Install.",
+  "Open Nepsis Shield.",
+];
+
+// The quiet page a phone automation opens before a chosen app (src/pages/Pause.tsx).
+const PAUSE_URL = `${PUBLIC_SITE_URL}/pause`;
+
+// What the file is, under the Android button: "APK file, test version V12". A local build's "web-preview" is left out.
+function apkDetails() {
+  const version = APK_VERSION && APK_VERSION !== "web-preview" ? ` ${APK_VERSION}` : "";
+  return APK_CHANNEL === "release"
+    ? `APK file${version ? `, version${version}` : ""}.`
+    : `APK file, test version${version}. A later test version may need a fresh install.`;
+}
+
+// Installing, one way for each device. On Android the app file is the main way, with the home screen as the other
+// choice; on iPhone only the home screen; on a computer the browser's install, with the Android file explained below.
 export default function Download() {
   const [device, setDevice] = useState<Device>("desktop");
   const [installed, setInstalled] = useState(false);
@@ -43,8 +63,9 @@ export default function Download() {
   const inShell = useContext(InShell);
   // Someone arriving from a search or a shared link has no app to go back to and no Me page yet.
   const [newcomer] = useState(() => !getStoredItem<boolean>(ONBOARDING_KEY) && !getStoredItem<boolean>(BEEN_HERE_KEY));
-  // The Android file and its note only matter where it can be installed.
+  // The Android file is never offered on iPhone. On Android it leads; on a computer it waits below, marked for Android.
   const offerApk = APK_DOWNLOAD_IS_DIRECT && device !== "iphone";
+  const apkFirst = offerApk && device === "android" && !installed;
 
   useEffect(() => {
     setDevice(detectDevice());
@@ -109,18 +130,19 @@ export default function Download() {
                 </Button>
                 <p className={css.note}>It is already on this device.</p>
               </>
+            ) : apkFirst ? (
+              <>
+                <Button asChild className={css.primary}>
+                  <a href={APK_DOWNLOAD_URL} aria-describedby="apk-details">Download for Android</a>
+                </Button>
+                <p id="apk-details" className={css.note}>{apkDetails()}</p>
+              </>
             ) : (
               <Button type="button" onClick={() => void install()} className={css.primary}>
                 {actionLabel}
               </Button>
             )}
-            {offerApk ? (
-              <a href={APK_DOWNLOAD_URL} className={css.quietLink}>
-                {APK_CHANNEL === "release"
-                  ? "Or download the Android app"
-                  : "Or download the Android test version (a later version may need a fresh install)"}
-              </a>
-            ) : null}
+            <p className={css.trust}>{TRUST_LINE}</p>
             {installed ? null : (
               <Button asChild variant="outline" size="sm">
                 <Link to="/today" state={LOOK_AROUND_STATE}>{newcomer ? "Open the app" : "Back to app"}</Link>
@@ -128,6 +150,47 @@ export default function Download() {
             )}
           </div>
         </section>
+
+        {offerApk ? (
+          <section aria-labelledby="apk-title" className={apkFirst ? css.apkFirst : css.share}>
+            <h2 id="apk-title" className={css.shareTitle}>{apkFirst ? "Installing the Android app" : "The Android app"}</h2>
+            {apkFirst ? null : (
+              <>
+                <p className={classes("scripture-text", css.shareText)}>
+                  {device === "desktop"
+                    ? "The app file is for Android phones. Open this page on your phone to download it, or scan the code below."
+                    : "You can also install the Android app from its file."}
+                </p>
+                <div className={css.apkDownload}>
+                  <Button asChild variant="outline" className={css.shareButton}>
+                    <a href={APK_DOWNLOAD_URL} aria-describedby="apk-details">Download for Android</a>
+                  </Button>
+                  <p id="apk-details" className={css.note}>{apkDetails()}</p>
+                </div>
+              </>
+            )}
+            <ol className={classes(css.steps, css.apkSteps)}>
+              {APK_STEPS.map((step, index) => (
+                <li key={step} className={css.step}>
+                  <span className={css.stepNumber}>{index + 1}</span>
+                  <span className={classes("scripture-text", css.stepText)}>{step}</span>
+                </li>
+              ))}
+            </ol>
+            <p className={css.note}>
+              Android asks because the app is not in the Play Store yet. You can turn the setting back off afterward.
+            </p>
+            {apkFirst ? (
+              <div className={css.alternative}>
+                <h3 className={css.alternativeTitle}>Or add it to your home screen</h3>
+                <p className={css.note}>No file to install. It opens from your home screen and works with no signal too.</p>
+                <Button type="button" variant="outline" size="sm" onClick={() => void install()}>
+                  {prompt ? "Install Nepsis Shield" : "Add to Home Screen"}
+                </Button>
+              </div>
+            ) : null}
+          </section>
+        ) : null}
 
         <section aria-labelledby="share-title" className={css.share}>
           <h2 id="share-title" className={css.shareTitle}>Give it to someone</h2>
@@ -147,12 +210,37 @@ export default function Download() {
           </div>
         </section>
 
-        {offerApk ? (
-          <p className={css.apkNote}>
-            The Android app comes straight from the project, outside the Play Store, so Android asks once to allow installs from your
-            browser. You can turn that back off afterward.
+        <section aria-labelledby="pause-title" className={css.share}>
+          <h2 id="pause-title" className={css.shareTitle}>Pray before you scroll</h2>
+          <p className={classes("scripture-text", css.shareText)}>
+            If you would like a short pause before a social app, your phone can open a quiet page with one Jesus Prayer first.
+            It is your choice, and you can turn it off at any time.
           </p>
-        ) : null}
+          <div className={css.howTo}>
+            {(device === "android" ? ["android", "iphone"] : ["iphone", "android"]).map((kind) =>
+              kind === "iphone" ? (
+                <div key={kind}>
+                  <h3 className={css.alternativeTitle}>On iPhone</h3>
+                  <p className={css.howToText}>
+                    In the Shortcuts app, tap Automation, then New Automation, and choose App. Pick the apps, choose Is Opened
+                    and Run Immediately, then add the action Open URLs with <span className={css.address}>{PAUSE_URL}</span>
+                  </p>
+                </div>
+              ) : (
+                <div key={kind}>
+                  <h3 className={css.alternativeTitle}>On Android</h3>
+                  <p className={css.howToText}>
+                    Android has no setting for this. A routine app such as MacroDroid or Tasker can open{" "}
+                    <span className={css.address}>{PAUSE_URL}</span> when you open the apps you choose.
+                  </p>
+                </div>
+              ),
+            )}
+          </div>
+          <Button asChild variant="outline" size="sm" className={css.tryPause}>
+            <Link to="/pause">See the pause</Link>
+          </Button>
+        </section>
       </main>
 
       <Dialog open={stepsOpen} onOpenChange={setStepsOpen}>

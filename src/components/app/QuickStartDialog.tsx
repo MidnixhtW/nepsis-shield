@@ -36,6 +36,7 @@ import { useTheme } from "next-themes";
 import { THEME_CHOSEN_KEY, followsSystemAppearance, systemChurchYearTheme } from "@/components/app/ThemeProvider";
 import { CHURCH_YEAR_DESCRIPTION, CHURCH_YEAR_LABEL, ThemeSwatch, themeChoices, type ThemeColours } from "@/components/app/ThemeSwatch";
 import { ONBOARDING_KEY } from "@/lib/appEvents";
+import { RULE_SETTLES_LINE } from "@/lib/ruleSchedule";
 import css from "./QuickStartDialog.module.css";
 
 // The key lives in appEvents so pages can read it without loading this dialog; it is re-exported for older imports.
@@ -266,6 +267,7 @@ function RulePreview({ rule, onVariantChange }: { rule: RuleOfVigilance; onVaria
           </div>
         ))}
       </dl>
+      <p className={css.previewNote}>{RULE_SETTLES_LINE}</p>
     </div>
   );
 }

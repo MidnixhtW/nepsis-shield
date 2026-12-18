@@ -17,7 +17,12 @@ import {
   upcomingFast,
   type GuidePage,
 } from "@/lib/churchGuide";
-import { dateOnly, fixedDate, journeyDay, type ChurchCalendar, type SeasonId, type SeasonInstance } from "@/lib/fastingSeasons";
+import { FEAST_AFTER_FAST, dateOnly, fixedDate, journeyDay, type ChurchCalendar, type SeasonId, type SeasonInstance } from "@/lib/fastingSeasons";
+import { SHARED_PRAYERS, type SharedPrayer } from "@/content/sharedPrayers";
+import { fastBadge } from "@/components/app/DayIconBanner";
+import { FastRemindersButton, ShareSeasonButton } from "@/components/app/SeasonJourneyCard";
+import { MediaFast } from "@/components/app/MediaFast";
+import { useDailyCalendar } from "@/hooks/useDailyCalendar";
 import { ocaLivesUrl } from "@/content/myPatrons";
 import { ocaSaintSearchUrl } from "@/lib/patronSaints";
 import { LOOK_AROUND_STATE, ONBOARDING_KEY } from "@/lib/appEvents";
@@ -27,6 +32,9 @@ import { BEEN_HERE_KEY } from "@/lib/recentPlaces";
 import { SITE_ORIGIN } from "@/lib/routeMeta";
 import NotFound from "@/pages/NotFound";
 import { classes } from "@/lib/classes";
+import { AddToMyPrayers } from "@/components/app/AddToMyPrayers";
+import { needTitle } from "@/lib/myPrayers";
+import { SAINT_PAGE_FIT, SHARED_FITS, placementKey } from "@/lib/prayerPlacement";
 import css from "./ChurchGuide.module.css";
 
 const LONG = "EEEE, MMMM d, yyyy";
@@ -222,8 +230,58 @@ function FeastPage({ slug }: { slug: string }) {
 
 // Fast
 
+// The feast each fast leads to, with its page where the guide has one. Great Lent leads into Holy Week and Pascha.
+const FAST_LEADS_TO: Partial<Record<SeasonId, { name: string; path?: string; also?: { name: string; path: string } }>> = {
+  "great-lent": { name: "Holy Week", path: "/fasts/holy-week", also: { name: "Pascha", path: "/feasts/pascha" } },
+  "holy-week": { name: FEAST_AFTER_FAST["holy-week"] ?? "Pascha", path: "/feasts/pascha" },
+  "apostles-fast": { name: FEAST_AFTER_FAST["apostles-fast"] ?? "The Holy Apostles Peter and Paul" },
+  "dormition-fast": { name: FEAST_AFTER_FAST["dormition-fast"] ?? "The Dormition of the Theotokos", path: "/feasts/dormition" },
+  "nativity-fast": { name: FEAST_AFTER_FAST["nativity-fast"] ?? "The Nativity of Christ", path: "/feasts/nativity-of-christ" },
+};
+
+// The season's own prayers, only where the app already has the text. The Prayer of St. Ephrem is prayed from the
+// start of Great Lent through Holy Wednesday.
+const ST_EPHREM = SHARED_PRAYERS.find((prayer) => prayer.id === "st-ephrem");
+const SEASON_PRAYERS: Partial<Record<SeasonId, Array<{ prayer: SharedPrayer; note: string }>>> = ST_EPHREM
+  ? {
+      "great-lent": [{ prayer: ST_EPHREM, note: "Prayed with prostrations through Great Lent until Holy Wednesday. Take it out of your prayers again after that." }],
+      "holy-week": [{ prayer: ST_EPHREM, note: "Prayed until Holy Wednesday." }],
+    }
+  : {};
+
+// Today in the fast: the day as the Church counts it ("Nativity Fast, day 12 of 40"), the day's fasting from the
+// calendar the app keeps for offline use (left out until it has loaded), and the day's verse and practice.
+function TodayInTheFast({ season, index, calendar }: { season: SeasonInstance; index: number; calendar: ChurchCalendar }) {
+  const { query } = useDailyCalendar();
+  const day = journeyDay(season, index, calendar);
+  const badge = query.data ? fastBadge(query.data.fasting) : null;
+  const fast = badge ? (badge.kind === "free" ? "No fast today." : `Fasting today: ${badge.label.charAt(0).toLowerCase()}${badge.label.slice(1)}.`) : null;
+  return (
+    <Section title="Today">
+      <p className={css.dayCount}>
+        {season.name}, day {index + 1} of {season.length}
+      </p>
+      {/* The day's own fasting, from the calendar; how the season is kept in general is under "How it is kept". */}
+      {fast ? <p>{fast}</p> : null}
+      <div>
+        {/* Most days are titled "Nativity Fast, day 34", already said above; a named day ("Sunday of the Forefathers") shows. */}
+        {day.title.startsWith(`${season.name}, day`) ? null : <p className={css.dayTitle}>{day.title}</p>}
+        <p className={css.dayPractice}>{day.theme}</p>
+      </div>
+      {day.prayer ? (
+        <figure>
+          <blockquote className={classes("scripture-text", css.dayPrayer)}>{day.prayer.text}</blockquote>
+          <figcaption className={css.prayerSource}>{day.prayer.source}</figcaption>
+        </figure>
+      ) : null}
+      <p className={css.dayPractice}>{day.practice}</p>
+    </Section>
+  );
+}
+
 function FastPage({ id }: { id: SeasonId }) {
   const calendar = useChurchCalendar();
+  const inShell = useContext(InShell);
   const now = new Date();
   const seasonNew = upcomingFast(id, now, "gregorian");
   const seasonOld = upcomingFast(id, now, "julian");
@@ -232,6 +290,8 @@ function FastPage({ id }: { id: SeasonId }) {
   const season = calendar === "julian" ? seasonOld : calendar === "western" ? seasonRome : seasonNew;
   if (!season || !seasonNew) return <NotFound />;
   const days = Array.from({ length: season.length }, (_, index) => ({ index, day: journeyDay(season, index, calendar) }));
+  const todayIndex = Math.round((dateOnly(now).getTime() - season.start.getTime()) / 86_400_000);
+  const underWay = todayIndex >= 0 && todayIndex < season.length;
   const range = (item: SeasonInstance) =>
     item.length === 1 ? `${format(item.start, LONG)} (one day)` : `${format(item.start, "MMMM d")} to ${format(item.end, LONG)}`;
   const differs = (other: SeasonInstance | null): other is SeasonInstance =>
@@ -245,6 +305,10 @@ function FastPage({ id }: { id: SeasonId }) {
       : `${range(seasonNew)} on both the New and the Old Calendar${romeDiffers ? " with the Orthodox Pascha" : ""}`,
     oldDiffers && seasonOld ? `${range(seasonOld)} on the Old Calendar` : "",
   ].filter(Boolean);
+  const name = fastWithArticle(season.id, season.name);
+  const leadsTo = FAST_LEADS_TO[season.id];
+  const feastDay = new Date(season.end.getFullYear(), season.end.getMonth(), season.end.getDate() + 1);
+  const prayers = SEASON_PRAYERS[season.id] ?? [];
   return (
     <article>
       <PageHead title={`${fastWithArticle(season.id, season.name, true)} ${season.start.getFullYear()}`} parent={FEASTS_PARENT} className={css.head} />
@@ -252,6 +316,7 @@ function FastPage({ id }: { id: SeasonId }) {
         {dates.join("; ")}. {season.length === 1 ? "One day." : `${season.length} days.`}
       </p>
       <div className={css.leadGap} />
+      {underWay ? <TodayInTheFast season={season} index={todayIndex} calendar={calendar} /> : null}
       <Section title="The fast">
         <p>{season.summary}</p>
       </Section>
@@ -259,12 +324,44 @@ function FastPage({ id }: { id: SeasonId }) {
         <p>{season.fastingNote}</p>
         <p className={css.advice}>Ask your priest how to keep it with your health, work and duty in mind.</p>
       </Section>
+      {prayers.length ? (
+        <Section title="The season's prayer">
+          {prayers.map(({ prayer, note }) => (
+            <div key={prayer.id} className={css.seasonPrayer}>
+              <p className={css.dayTitle}>{prayer.title}</p>
+              {prayer.lines.map((line) => (
+                <p key={line} className={classes("scripture-text", css.prayer)}>{line}</p>
+              ))}
+              <AddToMyPrayers
+                prayer={SHARED_FITS[prayer.id] ? { id: `shared:${prayer.id}`, title: prayer.title, fit: SHARED_FITS[prayer.id] } : null}
+                className={css.addToPrayers}
+              />
+              <p className={css.advice}>{note}</p>
+            </div>
+          ))}
+        </Section>
+      ) : null}
+      {inShell ? (
+        <>
+          <Section title="Keep it with others">
+            <p>Send someone this page and keep {name} together. No one sees who prays or how often.</p>
+            <div className={css.shareRow}>
+              <ShareSeasonButton season={season} />
+              <FastRemindersButton today={now} calendar={calendar} />
+            </div>
+          </Section>
+          <Section title="Fewer screens">
+            <MediaFast />
+          </Section>
+        </>
+      ) : null}
       <Section title="Day by day">
         <ol className={css.days}>
           {days.map(({ index, day }) => (
-            <li key={index}>
+            <li key={index} aria-current={index === todayIndex ? "date" : undefined} className={classes(index === todayIndex && css.dayToday)}>
               <p className={css.dayDate}>
                 Day {index + 1}, {format(new Date(season.start.getFullYear(), season.start.getMonth(), season.start.getDate() + index), "EEEE, MMMM d")}
+                {index === todayIndex ? <span className={css.todayMark}>, today</span> : null}
               </p>
               <p className={css.dayTitle}>{day.title}</p>
               {day.prayer ? <p className={classes("scripture-text", css.dayPrayer)}>{day.prayer.text}</p> : null}
@@ -273,7 +370,21 @@ function FastPage({ id }: { id: SeasonId }) {
           ))}
         </ol>
       </Section>
-      <KeepItInTheApp line={`Keep ${fastWithArticle(season.id, season.name)} day by day: each morning the app opens on that day's prayer and practice.`} />
+      {leadsTo ? (
+        <Section title="At the end, the feast">
+          <p>
+            {season.id === "great-lent" ? "Great Lent ends on the Friday before Lazarus Saturday. " : ""}
+            {leadsTo.path ? <Link to={leadsTo.path} className={css.entryLink}>{leadsTo.name}</Link> : leadsTo.name}
+            {season.id === "great-lent" ? null : `, ${format(feastDay, LONG)}`}
+            {leadsTo.also ? (
+              <>
+                {" "}follows, and then <Link to={leadsTo.also.path} className={css.entryLink}>{leadsTo.also.name}</Link>.
+              </>
+            ) : "."}
+          </p>
+        </Section>
+      ) : null}
+      <KeepItInTheApp line={`Keep ${name} day by day: each morning the app opens on that day's prayer and practice.`} />
     </article>
   );
 }
@@ -293,6 +404,10 @@ function SaintPage({ slug }: { slug: string }) {
       <div className={css.leadGap} />
       <Section title="The prayer">
         <p className={classes("scripture-text drop-cap", css.prayer)}>{saint.prayer}</p>
+        <AddToMyPrayers
+          prayer={{ id: `need:${placementKey(saint.needs[0].need)}`, title: needTitle(saint.name, saint.needs[0].need), fit: SAINT_PAGE_FIT }}
+          className={css.addToPrayers}
+        />
         <p className={css.advice}>A short prayer written for this app. Your parish has the saint&rsquo;s troparion and kontakion.</p>
       </Section>
       {feast ? (

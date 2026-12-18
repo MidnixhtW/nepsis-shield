@@ -36,6 +36,7 @@ const Saints = lazy(() => import("@/pages/Saints"));
 const Settings = lazy(() => import("@/pages/Settings"));
 const PhilokaliaGuide = lazy(() => import("@/pages/PhilokaliaGuide"));
 const ChurchGuide = lazy(() => import("@/pages/ChurchGuide"));
+const Pause = lazy(() => import("@/pages/Pause"));
 
 const queryClient = new QueryClient();
 
@@ -89,6 +90,8 @@ const App = () => (
             <Route path="/terms" element={<RouteShell section="me"><Legal doc="terms" /></RouteShell>} />
             <Route path="/cookies" element={<RouteShell section="me"><Legal doc="cookies" /></RouteShell>} />
             <Route path="/download" element={<RouteShell section="me" pageHasMain><Download /></RouteShell>} />
+            {/* "Pray before you scroll": a fixed address for a phone automation to open. */}
+            <Route path="/pause" element={<RouteShell section="pray"><Pause /></RouteShell>} />
             {/* Reached from Learn's Faith at work and Prayer on duty. */}
             <Route path="/field-manual" element={<RouteShell section="learn"><FieldManual /></RouteShell>} />
             <Route path="/release-notes" element={<RouteShell section="me"><ReleaseNotes /></RouteShell>} />

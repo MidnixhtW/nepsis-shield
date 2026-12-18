@@ -16,6 +16,8 @@ import { PageContainer } from "@/components/app/PageContainer";
 import { PageHead } from "@/components/app/PageHead";
 import { classes } from "@/lib/classes";
 import css from "./PhilokaliaGuide.module.css";
+import { AddToMyPrayers } from "@/components/app/AddToMyPrayers";
+import { SAINT_PAGE_FIT } from "@/lib/prayerPlacement";
 
 type Message = {
   role: "user" | "guide";
@@ -206,6 +208,7 @@ function PatronDetail({ patron, today }: { patron: MyPatron; today: Date }) {
       </blockquote>
       <p><span className={css.strong}>Today: </span>{patron.practice}</p>
       <p className={classes("scripture-text", css.patronPrayer)}>{patron.prayer}</p>
+      <AddToMyPrayers prayer={{ id: `patron:${patron.id}`, title: patron.name, fit: SAINT_PAGE_FIT }} className={css.addToPrayers} />
       <a
         href={ocaLivesUrl(nextFeast(patron, today))}
         target="_blank"

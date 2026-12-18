@@ -16,6 +16,9 @@ import { Link } from "react-router";
 import { classes } from "@/lib/classes";
 import { getTradition, isEasternCatholic } from "@/lib/tradition";
 import { useCopied } from "@/hooks/useCopied";
+import { AddToMyPrayers } from "@/components/app/AddToMyPrayers";
+import { needTitle } from "@/lib/myPrayers";
+import { SAINT_PAGE_FIT, placementKey } from "@/lib/prayerPlacement";
 import css from "./Saints.module.css";
 
 // The button reads "Copied" for two seconds; only a failure gets a toast.
@@ -198,6 +201,7 @@ export default function Saints() {
                     <p className={classes("scripture-text", css.patronPrayer)}>{item.prayer}</p>
                     <div className={css.patronActions}>
                       <CopyPrayerButton prayer={item.prayer} />
+                      <AddToMyPrayers prayer={{ id: `need:${placementKey(item.need)}`, title: needTitle(item.saints, item.need), fit: SAINT_PAGE_FIT }} />
                       <Button asChild variant="ghost" size="sm">
                         <a href={ocaSaintSearchUrl(item.search)} target="_blank" rel="noopener noreferrer">
                           Read life <ExternalLink className={css.iconAfter} /><span className="sr-only"> (opens in a new tab)</span>
