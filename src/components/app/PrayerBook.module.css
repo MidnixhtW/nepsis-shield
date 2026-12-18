@@ -372,3 +372,25 @@
   margin-top: var(--space-2);
   margin-left: calc(-1 * var(--space-3));
 }
+
+/* Prayers from the church prayer books: line breaks inside a line are the printed lines of a litany or hymn. */
+.bookLines > p {
+  white-space: pre-line;
+}
+
+.bookRubric {
+  font-size: var(--text-sm);
+}
+
+/* The book's credit, as quiet as a source note. */
+.credit {
+  margin-top: var(--space-2);
+  font-size: var(--text-xs);
+  line-height: var(--leading-body);
+  color: hsl(var(--ink-soft));
+}
+
+/* A saint's full prayer from a church prayer book, under the short invocation. */
+.bookSaint {
+  margin-top: var(--space-4);
+}

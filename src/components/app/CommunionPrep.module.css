@@ -111,3 +111,11 @@
   color: hsl(var(--ink-soft));
   text-decoration-line: line-through;
 }
+
+/* The church prayer book a prayer comes from, as quiet as a source note. */
+.credit {
+  margin-top: var(--space-3);
+  font-size: var(--text-xs);
+  line-height: var(--leading-body);
+  color: hsl(var(--ink-soft));
+}

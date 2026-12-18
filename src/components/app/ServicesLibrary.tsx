@@ -3,7 +3,8 @@ import { useSearchParams } from "react-router";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { ReaderFontSizeSlider } from "@/components/app/ReaderFontSizeSlider";
-import { SERVICES, isServiceId, type ServiceInfo } from "@/content/services";
+import { SERVICES, loadBookServices, type ServiceInfo } from "@/content/services";
+import { useSettings } from "@/hooks/useSettings";
 import type { ServiceBlock } from "@/content/services/types";
 import { getStoredItem, setStoredItem } from "@/lib/deviceStorage";
 import { classes } from "@/lib/classes";
@@ -22,8 +23,11 @@ const FONT_KEY = "services:font-size";
 // The Church's own services to pray at home: Compline, the Hours, the Akathist, canons and the Panikhida.
 export function ServicesLibrary() {
   const [params, setParams] = useSearchParams();
+  const { settings } = useSettings();
+  const bookServices = useBookServices(settings.westernRite);
+  const services = bookServices ? [...SERVICES, ...bookServices] : SERVICES;
   const requested = params.get("service");
-  const active = isServiceId(requested) ? SERVICES.find((service) => service.id === requested) ?? null : null;
+  const active = services.find((service) => service.id === requested) ?? null;
 
   function open(id: string | null) {
     const next = new URLSearchParams(params);
@@ -43,7 +47,7 @@ export function ServicesLibrary() {
         </p>
       </Card>
       <div className={css.services}>
-        {SERVICES.map((service) => (
+        {services.map((service) => (
           <Card key={service.id} className={css.service}>
             <h2 className={css.serviceTitle}>{service.title}</h2>
             <p className={css.serviceMeta}>
@@ -59,6 +63,26 @@ export function ServicesLibrary() {
       </div>
     </div>
   );
+}
+
+// The Western Rite offices from the church prayer books, loaded only for those who pray the Western Rite.
+function useBookServices(western: boolean) {
+  const [list, setList] = useState<ServiceInfo[] | null>(null);
+  useEffect(() => {
+    if (!western) {
+      setList(null);
+      return;
+    }
+    let current = true;
+    loadBookServices().then(
+      (loaded) => current && setList(loaded),
+      () => current && setList([]),
+    );
+    return () => {
+      current = false;
+    };
+  }, [western]);
+  return list;
 }
 
 function readFontSize() {
@@ -164,9 +188,9 @@ function ServiceReader({ service, onBack }: { service: ServiceInfo; onBack: () =
 }
 
 // A part of a service that can be said in the daily prayers (prayerPlacement.ts) has "Add to my prayers" by its heading.
-function AddPart({ service, text }: { service: ServiceInfo; text: string }) {
-  const fit = serviceFit(service.id, text);
-  if (!fit) return null;
+function AddPart({ service, text }: { service?: ServiceInfo; text: string }) {
+  const fit = service ? serviceFit(service.id, text) : null;
+  if (!service || !fit) return null;
   return (
     <AddToMyPrayers
       prayer={{ id: `service:${service.id}:${placementKey(text)}`, title: serviceTitle(service.title, text), fit }}
@@ -175,7 +199,8 @@ function AddPart({ service, text }: { service: ServiceInfo; text: string }) {
   );
 }
 
-function ServiceBlockView({ block, index, service }: { block: ServiceBlock; index: number; service: ServiceInfo }) {
+/** One block of a service as the reader shows it. Without a service, no part offers "Add to my prayers". */
+export function ServiceBlockView({ block, index, service }: { block: ServiceBlock; index: number; service?: ServiceInfo }) {
   switch (block.kind) {
     case "heading":
       return (

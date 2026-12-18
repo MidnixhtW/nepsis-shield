@@ -2,6 +2,9 @@ import { useCallback, useEffect, useState } from "react";
 import { DESTINATIONS } from "@/lib/destinations";
 import { helpItems, targetPath } from "@/lib/shieldTriggers";
 import { responderModeLabels } from "@/lib/responderMode";
+import { useSettings } from "@/hooks/useSettings";
+import { bookPrayerPlace, loadBookPrayers } from "@/lib/churchBooks";
+import { loadPsalter, psalmTitle } from "@/lib/psalter";
 
 // One search for the whole app, used by the field on Pray and by the menu. It finds places (destinations), the
 // prayers in the prayer book, the Help choices with Psalm 90, and the Life and service guide. Places and Help are
@@ -139,13 +142,19 @@ const BY_HEART_KEYWORDS: Record<string, string> = {
   "beneath-compassion": "sub tuum theotokos",
 };
 
-async function buildFullIndex(): Promise<SearchEntry[]> {
-  const [{ SAINT_PRAYERS }, { SHARED_PRAYERS, WESTERN_PRAYERS }, { manualEntries, roleSections }, { PRAYERS_TO_LEARN }] = await Promise.all([
-    import("@/content/prayerBookTexts"),
-    import("@/content/sharedPrayers"),
-    import("@/content/fieldManual"),
-    import("@/content/prayersToLearn"),
-  ]);
+// The Western Rite books and the Psalter are only loaded for those who pray the Western Rite.
+async function buildFullIndex(withWestern: boolean): Promise<SearchEntry[]> {
+  const [{ SAINT_PRAYERS }, { SHARED_PRAYERS, WESTERN_PRAYERS }, { manualEntries, roleSections }, { PRAYERS_TO_LEARN }, { loadBookServices }] =
+    await Promise.all([
+      import("@/content/prayerBookTexts"),
+      import("@/content/sharedPrayers"),
+      import("@/content/fieldManual"),
+      import("@/content/prayersToLearn"),
+      import("@/content/services"),
+    ]);
+  const [bookPrayers, bookServices, psalter] = withWestern
+    ? await Promise.all([loadBookPrayers(true), loadBookServices(), loadPsalter()])
+    : [await loadBookPrayers(false), [], []];
   const where = (part: string) => `Prayer texts, ${part}`;
   const book: SearchEntry[] = PRAYER_BOOK_PARTS.flatMap(({ section, part, prayers }) =>
     prayers.map((prayer) => ({
@@ -177,6 +186,35 @@ async function buildFullIndex(): Promise<SearchEntry[]> {
     keywords: `${saint.subtitle ?? ""} saint intercession`,
     orthodoxOnly: saint.churches?.includes("orthodox") ?? false,
   }));
+  // The prayers from the church prayer books, each in the part of the prayer book (or Holy Communion) it is shown in.
+  const churchBooks: SearchEntry[] = bookPrayers.map((prayer) => {
+    const place = bookPrayerPlace(prayer);
+    const saint = prayer.saintId ? SAINT_PRAYERS.find((item) => item.id === prayer.saintId) : undefined;
+    return {
+      id: `churchbook:${prayer.id}`,
+      title: prayer.title,
+      where: saint ? where("Saints and intercessions") : place.tab ? `Pray, ${place.part}` : where(place.part),
+      to: saint ? prayerBookLink("saints", saint.id) : place.tab ? `/pray?tab=${place.tab}` : prayerBookLink(place.section, prayer.id),
+      westernOnly: prayer.westernOnly,
+    };
+  });
+  const offices: SearchEntry[] = bookServices.map((service) => ({
+    id: `service:${service.id}`,
+    title: service.title,
+    where: "Services",
+    to: `/pray?tab=services&service=${service.id}`,
+    keywords: service.when,
+    westernOnly: service.westernOnly,
+  }));
+  // Each psalm by number ("Psalm 23") and by its Latin first words.
+  const psalms: SearchEntry[] = psalter.map((psalm) => ({
+    id: `psalm:${psalm.number}`,
+    title: psalmTitle(psalm),
+    where: "The Psalter",
+    to: `/pray?tab=psalter&psalm=${psalm.number}`,
+    keywords: psalm.incipit,
+    westernOnly: true,
+  }));
   // The core prayers by name ("O Heavenly King", "creed"), each opening its own text in Learn by heart.
   const byHeart: SearchEntry[] = PRAYERS_TO_LEARN.map((prayer) => ({
     id: `byheart:${prayer.id}`,
@@ -200,39 +238,42 @@ async function buildFullIndex(): Promise<SearchEntry[]> {
     to: `/field-manual?open=${section.mode}`,
     keywords: `${section.title} role brief daily before a shift after a call duty work checklist`,
   }));
-  return [...BASE_ENTRIES, ...book, ...byHeart, ...shared, ...western, ...saints, ...situations, ...briefs];
+  return [...BASE_ENTRIES, ...book, ...byHeart, ...shared, ...western, ...saints, ...churchBooks, ...offices, ...psalms, ...situations, ...briefs];
 }
 
-let fullIndex: SearchEntry[] | null = null;
-let loading: Promise<SearchEntry[]> | null = null;
+const fullIndex: Partial<Record<"eastern" | "western", SearchEntry[]>> = {};
+const loading: Partial<Record<"eastern" | "western", Promise<SearchEntry[]>>> = {};
 
 /** Loads the prayer book and the guide into the index, once. Places and Help stay searchable if loading fails. */
-export function loadSearchIndex(): Promise<SearchEntry[]> {
-  if (fullIndex) return Promise.resolve(fullIndex);
-  loading ??= buildFullIndex().then(
-    (entries) => (fullIndex = entries),
+export function loadSearchIndex(western = false): Promise<SearchEntry[]> {
+  const key = western ? "western" : "eastern";
+  const loaded = fullIndex[key];
+  if (loaded) return Promise.resolve(loaded);
+  loading[key] ??= buildFullIndex(western).then(
+    (entries) => (fullIndex[key] = entries),
     () => {
-      loading = null;
+      delete loading[key];
       return BASE_ENTRIES;
     },
   );
-  return loading;
+  return loading[key];
 }
 
 /** The index as it stands, and a function to load the rest (call it when a search field is focused). */
 export function useSearchIndex() {
-  const [entries, setEntries] = useState<SearchEntry[]>(() => fullIndex ?? BASE_ENTRIES);
+  const western = useSettings().settings.westernRite;
+  const [entries, setEntries] = useState<SearchEntry[]>(() => fullIndex[western ? "western" : "eastern"] ?? BASE_ENTRIES);
   const [active, setActive] = useState(false);
   useEffect(() => {
     if (!active) return;
     let current = true;
-    void loadSearchIndex().then((loaded) => {
+    void loadSearchIndex(western).then((loaded) => {
       if (current) setEntries(loaded);
     });
     return () => {
       current = false;
     };
-  }, [active]);
+  }, [active, western]);
   const load = useCallback(() => setActive(true), []);
   return { entries, load };
 }

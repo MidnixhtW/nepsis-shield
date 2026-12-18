@@ -37,7 +37,7 @@ const SACRED = [
   { path: "src/content/prayersToLearn.ts", keys: ["sections"], vars: ["CREED_SECTIONS", "PSALM_90_VERSES", "PSALM_50_VERSES"], reason: "The prayer split into sections to learn, the Creed and Psalms 90 and 50. The hint is app-written and scanned." },
   { path: "src/content/sharedPrayers.ts", keys: ["lines"], reason: "Prayers shared by East and West. origin is app-written and scanned." },
   { path: "src/content/rosary.ts", keys: ["text", "scripture"], vars: ["rosaryPrayers", "angelus", "reginaCaeli"], reason: "Rosary, Angelus and Regina Caeli texts and the mystery's Gospel line. Step notes are scanned." },
-  { path: "src/content/stations.ts", keys: ["meditation"], vars: ["STATIONS_VERSICLE", "STATIONS_RESPONSE", "STATIONS_CLOSE"], reason: "The station meditations are prayers addressed to Christ; the versicle and response are liturgical." },
+  { path: "src/content/churchBooks/", keys: ["lines", "text", "blocks", "verses", "heading", "incipit", "daySection", "meditation", "prayer", "versicle", "adore", "hymn"], vars: ["ADORE", "ADORE_LATE", "STABAT_MATER", "blocks"], reason: "Prayers, offices and psalms from the four church prayer books, word for word as printed. Titles, when and summary are app-written and scanned." },
   { path: "src/content/westernMass.ts", reason: "Nothing skipped by key: body is the app's own description of each part. Quoted Mass texts inside it are dropped by the quotation rule below." },
   { path: "src/content/westernOffice.ts", keys: ["lines"], vars: ["GLORIA", "OUR_FATHER"], reason: "Western morning and evening office texts." },
   { path: "src/content/westernCompline.ts", keys: ["lines"], reason: "Western Compline texts." },

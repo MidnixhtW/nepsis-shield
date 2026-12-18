@@ -6,6 +6,7 @@
 import type { PrayerTime } from "@/content/dailyPrayerSteps";
 import type { SaintPrayer } from "@/content/prayerBookTexts";
 import type { PrayerToLearn } from "@/content/prayersToLearn";
+import type { BookPrayer, BookSection } from "@/content/churchBooks/types";
 
 // The order of the Byzantine prayer rule, first to last. An added prayer goes after everything in its own slot
 // and before the first step of a later slot.
@@ -145,7 +146,65 @@ export const SERVICE_FITS: Record<string, Fit> = {
   "akathist:kontakion": fit("theotokos"),
   "panikhida:kontakion": fit("departed"),
   "fallen-warriors:kontakion-tone-viii": fit("departed"),
+  "standrew-litany:the-litany": fit("intercessions"),
+  "ritual-litany-of-the-saints:psalm-70-deus-in-adjutorium": fit("psalms"),
+  "ritual-commendation-of-a-soul:a-pleading-of-the-passion-in-the-name-of-the-sick-person": fit("intercessions"),
+  "ritual-vespers-of-the-departed:psalm-130-de-profundis": fit("departed", "evening"),
+  "ritual-lauds-of-the-departed:psalm-51-miserere-mei-deus": fit("departed", "morning"),
+  "ritual-prayers-for-the-departed:psalm-130-de-profundis": fit("departed"),
 };
+
+// The church prayer books (src/content/churchBooks), by the section each prayer is printed in. Meals are left out:
+// they belong at table. CHURCH_BOOK_FITS below holds the prayers that go elsewhere than their section.
+export const CHURCH_BOOK_SECTION_FITS: Record<BookSection, Fit | null> = {
+  morning: fit("hour", "morning"),
+  "hours-of-day": fit("hour"),
+  table: null,
+  "before-sleep": fit("hour", "night"),
+  occasions: fit("hour"),
+  "saints-angels": fit("saints"),
+  theotokos: fit("theotokos"),
+  seasons: fit("hour"),
+  "communion-before": fit("hour"),
+  "communion-after": fit("hour"),
+  departed: fit("departed"),
+  "western-occasions": fit("hour"),
+  "western-communion": fit("other"),
+  litany: fit("other"),
+};
+
+export const CHURCH_BOOK_FITS: Record<string, Fit> = {
+  "stm-hours-first-hour-basil": fit("hour", "morning"),
+  "stm-hours-third-hour-basil": fit("hour", "morning"),
+  "stm-hours-early-evening-basil": fit("hour", "evening"),
+  "stm-hours-night-seasons-basil": fit("hour", "night"),
+  "stm-hours-two-songs-midnight": fit("hour", "night"),
+  "terryville-brief-intercession": fit("intercessions"),
+  "terryville-longer-intercession": fit("intercessions"),
+  "terryville-for-the-sick": fit("intercessions"),
+  "terryville-for-the-sick-2": fit("intercessions"),
+  "terryville-terminally-ill": fit("intercessions"),
+  "terryville-parents-for-children": fit("intercessions"),
+  "terryville-children-for-parents": fit("intercessions"),
+  "terryville-for-enemies": fit("intercessions"),
+  "terryville-before-work": fit("hour", "morning"),
+  "terryville-after-work": fit("hour", "evening"),
+  "standrew-st-michael": fit("saints"),
+  "standrew-guardian-angel": fit("saints"),
+  "standrew-sick-person": fit("intercessions"),
+  "standrew-sick-child": fit("intercessions"),
+  "standrew-before-operation": fit("intercessions"),
+  "standrew-mental-darkness": fit("intercessions"),
+  "standrew-arising-holy-trinity": fit("hour", "morning"),
+  "standrew-evening-troparia-thanksgiving": fit("hour", "evening"),
+  "ritual-for-the-sick": fit("intercessions"),
+  "ritual-prayer-for-peace": fit("intercessions"),
+  "ritual-armed-forces": fit("intercessions"),
+};
+
+export function churchBookFit(prayer: Pick<BookPrayer, "id" | "section">): Fit | null {
+  return CHURCH_BOOK_FITS[prayer.id] ?? CHURCH_BOOK_SECTION_FITS[prayer.section];
+}
 
 // Family prayer (Pray, Family), by step title: the family's evening prayer, so it joins the evening.
 export const FAMILY_FITS: Record<string, Fit> = {

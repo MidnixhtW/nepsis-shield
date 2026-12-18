@@ -1,0 +1,368 @@
+// Prayers from "Prayers for Morning, Day and Night" (St. Tikhon's Monastery Press, 2019), used with permission.
+// Only the prayers the app did not already have. Copied word for word from the book; see types.ts.
+import type { BookPrayer, BookService } from "./types";
+
+export const STM_PRAYERS: BookPrayer[] = [
+  {
+    id: "stm-morning-rising-thank-trinity",
+    title: "Rising from sleep, I thank thee, O Holy Trinity",
+    section: "morning",
+    lines: [
+      "Rising from sleep, I thank thee, O Holy Trinity. For, in the abundance of thy goodness and patience, thou hast not been angry with me, idler and sinner though I be, nor hast thou destroyed me together with my iniquities; but thou hast shown thy usual love for mankind, and hast raised me up as I lay helpless, that I might rise early and glorify thy dominion. Enlighten now the eyes of my mind and open my lips that I may study thy words, and come to understand thy commandments, and accomplish thy will, and hymn thee in heartfelt confession, and praise thine all-holy Name, of the Father and of the Son and of the Holy Spirit, now and ever and unto ages of ages. Amen.",
+    ],
+    book: "stm-2019",
+    page: 4,
+  },
+  {
+    id: "stm-morning-prayer-1-macarius",
+    title: "First Prayer, by Saint Macarius the Great",
+    section: "morning",
+    lines: [
+      "O God, cleanse me, a sinner, even though I have done nothing good before thee: yet deliver me from the evil one, and let thy will be done in me, that I may open my unworthy lips without condemnation and praise thy holy Name, of the Father and of the Son and of the Holy Spirit, now and ever and unto ages of ages. Amen.",
+    ],
+    book: "stm-2019",
+    page: 7,
+  },
+  {
+    id: "stm-morning-prayer-2-macarius",
+    title: "Second Prayer, by Saint Macarius the Great",
+    section: "morning",
+    lines: [
+      "Rising from sleep, I offer thee a midnight song, O Savior. I fall down and cry out to thee: let me not fall asleep in the death of sin, but be gracious to me, O thou who wast voluntarily crucified; and raise me quickly, for I lie in laziness, and save me as I stand at prayer; after the night’s sleep, O Christ my God, shine upon me a sinless day and save me.",
+    ],
+    book: "stm-2019",
+    page: 7,
+  },
+  {
+    id: "stm-morning-prayer-3-macarius",
+    title: "Third Prayer, by Saint Macarius the Great",
+    section: "morning",
+    lines: [
+      "Rising from sleep, I run to thee, O Master who lovest mankind; thy loving-kindness rouses me to do thy work. I pray thee: help me at all times and in all things, and deliver me from every evil of this world and from the meddling of the devil; save me and lead me into thine eternal kingdom. For thou art my Creator, the providential Giver of every good. All my hope is in thee, and to thee I give the glory, now and ever and unto ages of ages. Amen.",
+    ],
+    book: "stm-2019",
+    page: 7,
+  },
+  {
+    id: "stm-morning-prayer-4-macarius",
+    title: "Fourth Prayer, by Saint Macarius the Great",
+    section: "morning",
+    lines: [
+      "O Lord, in thine abundant goodness and great compassion thou hast granted me, thy servant, to pass the night unassailed by any evil of the enemy. O Master and Creator of all, by thy true light make me worthy to accomplish thy will with an illumined heart, now and ever and unto ages of ages. Amen.",
+    ],
+    book: "stm-2019",
+    page: 8,
+  },
+  {
+    id: "stm-morning-prayer-5-macarius",
+    title: "Fifth Prayer, by Saint Macarius the Great",
+    section: "morning",
+    lines: [
+      "O Lord, God Almighty, who dost accept the thrice-holy hymn from thy heavenly hosts: accept from me, thine unworthy servant, this song at the rising of the sun. Grant that at every season and hour of my life I may glorify thee, the Father and the Son and the Holy Spirit, now and ever and unto ages of ages. Amen.",
+    ],
+    book: "stm-2019",
+    page: 8,
+  },
+  {
+    id: "stm-morning-prayer-7-basil",
+    title: "Seventh Prayer, by Saint Basil the Great",
+    section: "morning",
+    lines: [
+      "We bless thee, O God Most High and Lord of mercies, who ever doest among us great and unsearchable things, glorious and extraordinary, which cannot be numbered, who grantest to us sleep for rest from our infirmities and repose from the burdens of our much-toiling flesh. We thank thee that thou hast not destroyed us with our sins but hast loved us as always, and though we are sunk in despair, thou hast raised us up to glorify thy might. Therefore, we implore thine incomparable goodness to enlighten the eyes of our understanding and to raise up our minds from the heavy sleep of indolence: open our mouth and fill it with thy praise, that we may be able undistracted to sing and chant and confess unto thee, who art God, glorified in all and by all, the Father without beginning, together with thine Only-begotten Son, and thine all-holy, good, and life-giving Spirit, now and ever and unto ages of ages. Amen.",
+    ],
+    book: "stm-2019",
+    page: 9,
+  },
+  {
+    id: "stm-morning-prayer-9-christ",
+    title: "Ninth Prayer, To Our Lord Jesus Christ",
+    section: "morning",
+    lines: [
+      "My most merciful and all-merciful God, O Lord Jesus Christ: in thy great love, thou didst come down and take flesh in order to save all. And so I pray thee, O Savior: save me by grace. If thou shouldst save me because of my deeds, this would not be a gift, but merely a duty. Truly, thou aboundest in compassion and art inexpressibly merciful; for thou hast said, O my Christ: ‘He who believes in me shall live and never see death.’ If faith in thee saves the desperate, behold: I believe. Save me, for thou art my God and my Creator. May faith be accounted to me in place of deeds, for thou shalt find no deeds to justify me. May my faith suffice for everything: may it answer for me; may it justify me; may it make me a partaker of thine eternal glory. Do not let Satan seize me and boast that he has torn me from thy hand and fold; but rather, Christ my Savior, save me whether I want it or not. Come quickly, hurry, for I am perishing: for thou art my God from my mother’s womb. O Lord, grant that now I may love thee as I once loved sin, and that I may labor for thee without laziness just as I once labored for Satan the deceiver. All the more shall I labor for thee, my Lord and God, Jesus Christ, all the days of my life, now and ever and unto ages of ages. Amen.",
+    ],
+    book: "stm-2019",
+    page: 11,
+  },
+  {
+    id: "stm-morning-prayer-11-theotokos",
+    title: "Eleventh Prayer, To the Most Holy Theotokos",
+    section: "morning",
+    lines: [
+      "O my Lady, most holy Theotokos, through thy holy and all-powerful prayers, drive from me, thy humble and wretched servant, despair, forgetfulness, indiscretion, indifference, and all filthy, evil, and blasphemous thoughts, removing them from my wretched heart and darkened mind. Extinguish the flame of my passions, for I am poor and wretched. Deliver me from my many wicked memories and plans, and free me from all evil activity. For thou art blessed by all generations, and thy most precious name is glorified unto ages of ages. Amen.",
+    ],
+    book: "stm-2019",
+    page: 13,
+  },
+  {
+    id: "stm-morning-closing-prayer",
+    title: "Lord Jesus Christ, Son of God, through the prayers of thy most pure Mother",
+    section: "morning",
+    lines: [
+      "Lord Jesus Christ, Son of God, through the prayers of thy most pure Mother, of my holy guardian angel, of [name of your patron saint], of [saint(s) of the day], and of all the saints: save me, a sinner. Amen.",
+    ],
+    book: "stm-2019",
+    page: 15,
+  },
+  {
+    id: "stm-table-morning-meal",
+    title: "At the Morning Meal",
+    section: "table",
+    lines: [
+      "The eyes of all creatures look to thee, O Lord, and thou givest them food and drink in due season; thou openest thy merciful hand and fillest every living thing with thy goodwill.",
+      "Glory… Now and ever… Lord, have mercy.",
+      "[thrice]",
+      "[For a layman:]",
+      "Lord Jesus Christ our God, through the prayers of our holy fathers, bless the food and drink of thy servants, for thou art holy, always, now and ever and unto ages of ages. ℟. Amen.",
+    ],
+    book: "stm-2019",
+    page: 16,
+  },
+  {
+    id: "stm-table-after-morning-meal",
+    title: "After the Morning Meal",
+    section: "table",
+    lines: [
+      "Glory to thee, O Lord; glory to thee, O Holy One; glory to thee, O King: for thou hast given us sustenance for gladness. Fill us also with the Holy Spirit, that we may come before thee well-pleasing and unashamed when thou renderest to each according to his deeds.",
+      "Glory… Now and ever… Lord, have mercy.",
+      "[thrice]",
+      "[For a layman:]",
+      "Through the prayers of our holy fathers, O Lord Jesus Christ our God, have mercy on us. ℟. Amen.",
+    ],
+    book: "stm-2019",
+    page: 16,
+  },
+  {
+    id: "stm-table-supper",
+    title: "At Supper",
+    section: "table",
+    lines: [
+      "The poor shall eat and be satisfied, and they that seek the Lord shall praise him; their hearts shall live forever.",
+      "Glory… Now and ever… Lord, have mercy.",
+      "[thrice]",
+      "[For a layman:]",
+      "Lord Jesus Christ our God, through the prayers of our holy fathers, bless the food and drink of thy servants, for thou art holy, always, now and ever and unto ages of ages. ℟. Amen.",
+    ],
+    book: "stm-2019",
+    page: 19,
+  },
+  {
+    id: "stm-table-after-supper",
+    title: "After Supper",
+    section: "table",
+    lines: [
+      "Glory to the Father and to the Son and to the Holy Spirit, now and ever and unto ages of ages. Amen.",
+      "Thy womb, O Theotokos, became a heavenly table, bearing the heavenly bread, Christ our God. Whosoever eats of him shall not perish: so said the Nourisher of all.",
+      "More honorable than the cherubim and more glorious beyond compare than the seraphim, without corruption thou gavest birth to God the Word: true Theotokos, we magnify thee.",
+      "Thou, O Lord, hast made us glad by thy creation, and in the works of thy hands will we rejoice. The light of thy countenance has been signed upon us, O Lord. Thou hast put gladness into my heart. From the fruit of their wheat and wine and oil have they been multiplied. In peace will I both lie down and sleep, for thou alone, O Lord, hast made me dwell in hope.",
+      "Glory… Now and ever… Lord, have mercy.",
+      "[thrice]",
+      "[For a layman:]",
+      "Through the prayers of our holy fathers, O Lord Jesus Christ our God, have mercy on us. ℟. Amen.",
+    ],
+    book: "stm-2019",
+    page: 19,
+  },
+  {
+    id: "stm-table-any-meal",
+    title: "A Prayer for any meal",
+    section: "table",
+    lines: [
+      "O Blessed God, who, from our youth, hast shown mercy and hast nourished us, giving food to all flesh: fill our hearts with joy and gladness, that having every sufficiency, we may become rich in every good deed, in Christ Jesus our Lord, to whom, with thee and the Holy Spirit, is due glory, dominion, honor, and worship, unto the ages. ℟. Amen.",
+    ],
+    book: "stm-2019",
+    page: 20,
+  },
+  {
+    id: "stm-hours-two-songs-midnight",
+    title: "Two Songs at Midnight",
+    section: "hours-of-day",
+    lines: [
+      "[Tone Eight]",
+      "Behold, the Bridegroom comes at midnight, and blessed is the servant whom he shall find watching. Again, unworthy is the servant whom he shall find heedless. Beware, therefore, O my soul, do not be weighed down with sleep, lest thou be given over to death, and be shut out of the kingdom. But rouse thyself, crying: Holy, Holy, Holy art thou, O God: through the Theotokos have mercy on us.",
+      "As thou dost think on that dread day, keep watch, O my soul. Light thy lamp and keep it filled with oil. Thou knowest not when thou shalt suddenly hear that voice crying out to thee: ‘Behold, the Bridegroom!’ Beware, therefore, O my soul, lest thou sleep, and find thyself knocking outside like the five virgins. Rather, keep a steadfast watch, that thou mayest greet Christ with fresh oil, and that he may grant thee the divine chamber of his glory.",
+    ],
+    book: "stm-2019",
+    page: 21,
+  },
+  {
+    id: "stm-morning-philaret-moscow",
+    title: "Morning Prayer of Saint Philaret of Moscow",
+    section: "morning",
+    lines: [
+      "My Lord, I know not what to ask of thee. Thou alone knowest my need. Thou lovest me more than I know to love thee. Father, I am thy servant: grant me all I dare not ask. I ask neither for a cross nor for comfort; I simply stand in thy presence. My heart is open to thee. Thou seest my needs, of which I myself am unaware. Look upon me and act toward me in accordance with thy mercy: smite and heal, cast down and raise up. In thy presence I stand, reverent and silent before thy holy will and thy judgments, to which I cannot attain. To thee I offer myself in sacrifice. I commend myself to thee. I have no desire except to fulfill thy will. Teach me to pray. Do thou thyself pray within me. Amen.",
+    ],
+    book: "stm-2019",
+    page: 22,
+  },
+  {
+    id: "stm-hours-first-hour-basil",
+    title: "Two Prayers for the morning, by Saint Basil the Great",
+    section: "hours-of-day",
+    lines: [
+      "[First Hour, that is, about 7 AM]",
+      "O eternal God, everlasting Light without beginning, Fashioner of all creation, Fountain of mercy, Ocean of goodness, and searchless Abyss of love for mankind: cause the light of thy countenance to shine upon us, O Lord. Dawn in our hearts, O noetic Sun of Righteousness, and fill our souls with thy delight, and teach us always to meditate on and proclaim thy judgments, and to render thee our unceasing praise, O our Master and Benefactor. Direct the work of our hands according to thy will, and help us to do those things which are well-pleasing and dear unto thee, that through us unworthy ones thy most holy Name may be glorified: of the Father and of the Son and of the Holy Spirit, one Godhead and Kingdom, to whom is due all glory, honor, and worship, unto the ages. Amen.",
+      "O thou who sendest forth the light, and it goeth; who dost make the sun to rise upon the just and the unjust, upon the evil and the good, making the morning and enlightening the world: enlighten our hearts as well, O Master of all, and grant us during the present day to be well-pleasing unto thee. Preserve us from every sin and every work of evil, delivering us from every arrow that flies by day and from every adverse power: through the prayers of our immaculate Queen, the Theotokos; of thine immaterial ministers, the heavenly hosts; and of all the saints who from the beginning have been well-pleasing unto thee. For thine it is to have mercy and to save us, O our God, and unto thee do we send up glory: to the Father and to the Son and to the Holy Spirit, now and ever and unto ages of ages. Amen.",
+    ],
+    book: "stm-2019",
+    page: 23,
+  },
+  {
+    id: "stm-hours-third-hour-basil",
+    title: "A Prayer for Mid-Morning, by Saint Basil the Great",
+    section: "hours-of-day",
+    lines: [
+      "[Third Hour, that is, about 9 AM]",
+      "O Lord our God, who hast given peace unto men and hast sent down the gift of thine All-holy Spirit upon thy disciples and apostles, and didst by thy power open their lips with the tongues of fire: open also the lips of us sinners and teach us how and for what we must pray. Be thou the helmsman of our life, O thou calm haven of the storm-tossed, and make known unto us the way wherein we should walk. Renew an upright spirit in our inmost parts and by thy ruling Spirit make steadfast our fickle mind, so that each day being led by thy good Spirit toward whatever is profitable, we may be counted worthy to accomplish thy commandments and to keep always in remembrance thy glorious coming, which searches out the deeds of men. Lend us thy power, lest we be deceived by the ruinous delights of this world: give us instead to yearn for the enjoyment of the treasures laid up for the age to come: for blessed and praised art thou in all thy saints, unto ages of ages. Amen.",
+    ],
+    book: "stm-2019",
+    page: 24,
+  },
+  {
+    id: "stm-hours-early-evening-basil",
+    title: "A Prayer for early evening, by Saint Basil the Great",
+    section: "hours-of-day",
+    lines: [
+      "Blessed art thou, O Lord Almighty, who hast illumined the day with sunlight and hast cheered and brightened the night with rays of fire, who hast granted us to pass the course of the day and to approach the threshold of night: hear our petitions and those of all thy people, and pardoning all our sins, both voluntary and involuntary, accept our evening supplications, and send down the abundant mercy of thy compassion upon thine inheritance. Defend us with thy holy angels. Arm us with the armor and the weapons of thy justice. Build for us a bulwark of thy truth. Keep thy watch over us by thy power. Deliver us from every danger and from every plot of the adversary. Grant that this present evening and the coming night and all the days of our life may be perfect, holy, peaceful, and sinless, without stumbling and vain fantasy: through the prayers of the holy Theotokos and of all the saints who from the ages have been well-pleasing unto thee. Amen.",
+    ],
+    book: "stm-2019",
+    page: 27,
+  },
+  {
+    id: "stm-hours-night-seasons-basil",
+    title: "A Prayer for the night seasons, by Saint Basil the Great",
+    section: "hours-of-day",
+    lines: [
+      "Lord, O Lord, who hast delivered us from every arrow that flieth by day, deliver us also from everything that walketh in darkness. Receive the lifting up of our hands as an evening sacrifice. Make us worthy to pass without blame through the course of the night, untempted by evil. And deliver us from all anxiety and cowardice that come to us from the devil. Grant compunction to our souls, and make our thoughts mindful of the trial at thy dread and righteous Judgment. Nail down our flesh with the fear of thee, and mortify our earthly members, that in the stillness of sleep we may be enlightened by the vision of thy judgments. Take from us every unseemly fantasy and pernicious carnal desire. Raise us up at the hour of prayer, established in faith and advancing in thy commandments: through the grace and goodness of thine Only-begotten Son, with whom thou art blessed, together with thine all-holy, good, and life-giving Spirit, now and ever and unto ages of ages. Amen.",
+    ],
+    book: "stm-2019",
+    page: 28,
+  },
+  {
+    id: "stm-hours-any-hour-joasaph",
+    title: "A Prayer for any hour, by Saint Joasaph of Belgorod",
+    section: "hours-of-day",
+    lines: [
+      "[St. Joasaph said this short prayer whenever the clock struck the hour. In this way he marked the passage of time, which runs swiftly past, never to return.]",
+      "Blessed be the day and hour at which my Lord Jesus Christ was born for my sake, endured crucifixion, and suffered death. O Lord Jesus, be present to me at the hour of my end, and receive into thy hands the wandering soul of me, thy servant N.: for the sake of the prayers of thy most pure Mother and of all thy saints, for blessed art thou unto ages of ages. Amen.",
+    ],
+    book: "stm-2019",
+    page: 29,
+  },
+  {
+    id: "stm-sleep-prayer-4-macarius",
+    title: "Fourth Prayer, by Saint Macarius the Great",
+    section: "before-sleep",
+    lines: [
+      "What shall I offer thee? Or how can I repay thee, O immortal King, the Bestower of great gifts, O generous Lord and Lover of man? Though I have been lazy in pleasing thee and have done nothing good, thou hast brought me to the close of the day now past, arranging for the conversion and salvation of my soul. Be merciful to me, a sinner who am devoid of any good deeds. Raise up my fallen soul, defiled by immeasurable sins, and remove from me every evil intention of this visible life. Thou who alone art without sin, forgive me all the sins I have committed against thee this day, in knowledge or in ignorance; in word, deed, or thought; and through any of my senses. By thy divine authority, by thine inexpressible love for mankind, and by thy power, do thou cover me and protect me from every assault of the enemy. Cleanse, O God, cleanse the multitude of my sins. Be pleased, O Lord, to deliver me from the snares of the evil one and save my passionate soul, and when thou comest in glory, do thou overshadow me with the light of thy countenance.",
+      "May my sleep be blameless and free of fantasies. Keep the thoughts of thy servant untroubled; keep far from me every satanic activity. Enlighten the reason-endowed eyes of my heart, lest I sleep unto death. Send to me an angel of peace, a guide and guardian of my soul and body, that he may deliver me from my enemies. Then when I arise from my bed, I shall offer thee prayers of thanksgiving.",
+      "Yea, O Lord, hear me, thy servant, sinful and impoverished in will and conscience. When I have risen from sleep, grant me to learn thy words, and cause thine angels to drive demonic despondency far from me, that I may bless thy holy Name and praise and glorify Mary, the most pure Theotokos, whom thou hast given to us sinners as an advocate; and receive her as she prays for us, for we know that she imitates thy love for mankind and never ceases to pray. Through her intercessions, by the sign of the precious Cross, and for the sake of all thy saints, O Jesus Christ our God, have mercy on my poor soul, for thou art holy and most glorified forever. Amen.",
+    ],
+    book: "stm-2019",
+    page: 34,
+  },
+  {
+    id: "stm-sleep-prayer-6",
+    title: "Sixth Prayer",
+    section: "before-sleep",
+    lines: [
+      "O Lord our God, in whom we have believed and upon whose Name we call more than any other name: grant relief to our souls and bodies as we go to sleep, and keep us from every fantasy and dark pleasure. Halt the onslaught of passions and quench the burning arousals of the flesh. Grant us to live chastely in word and deed, that we may embrace a life of virtue and not fall away from thy promised blessings, for blessed art thou forever. Amen.",
+    ],
+    book: "stm-2019",
+    page: 36,
+  },
+  {
+    id: "stm-sleep-prayer-7-chrysostom",
+    title: "Seventh Prayer, by Saint John Chrysostom",
+    section: "before-sleep",
+    lines: [
+      "[Supplications for the 24 hours of the day and night.]",
+      "[For the day:]",
+      "Lord, deprive me not of thy heavenly blessings. Lord, deliver me from eternal torments. Lord, whether I have sinned in thought or intent, word or deed, forgive me. Lord, deliver me from all ignorance, forgetfulness, cowardice, and callous insensitivity. Lord, deliver me from every temptation. Lord, enlighten my heart which evil desires have darkened. Lord, as a man I have sinned; do thou, as the compassionate God, have mercy on me, knowing the weakness of my soul. Lord, send thy grace to my aid, that I may glorify thy holy Name. Lord Jesus Christ, inscribe me, thy servant, in the book of life, and grant me a good end. Lord, my God, although I have done nothing good before thee, grant by thy grace that I may make a good beginning. Lord, sprinkle in my heart the dew of thy grace. Lord of heaven and earth, remember me, thy sinful, shameful, and unclean servant, in thy kingdom. Amen.",
+      "[For the night:]",
+      "Lord, accept me in repentance. Lord, do not abandon me. Lord, lead me not into temptation. Lord, grant me good thoughts. Lord, grant me tears, the remembrance of death, and compunction. Lord, give me the intention to confess my sins. Lord, grant me humility, chastity, and obedience. Lord, grant me patience, courage, and meekness. Lord, plant within me the root of all blessings: the fear of thee in my heart. Lord, grant me to love thee with my whole soul and intention, and to do thy will in all things. Lord, protect me from trials coming from men or demons or passions, and from any other unseemly thing. Lord, thou knowest thy creation and doest with it as thou wilt: may thy will be done in me, a sinner, for blessed art thou forever. Amen.",
+    ],
+    book: "stm-2019",
+    page: 37,
+  },
+  {
+    id: "stm-sleep-prayer-8-christ",
+    title: "Eighth Prayer, To Our Lord Jesus Christ",
+    section: "before-sleep",
+    lines: [
+      "Lord Jesus Christ, Son of God, for the sake of thy most honorable Mother; thy fleshless angels; thy Prophet, Forerunner, and Baptist; the divinely inspired apostles; the radiant and victorious martyrs; the venerable and God-bearing fathers; and of all the saints: deliver me from this present assault of the devil. Yea, my Lord and Creator, who desirest not the death of the sinner, but that he should turn to thee and live: grant repentance to me, wretched and unworthy, and snatch me from the jaws of the serpent, ravenous and perilous, who would devour me and drag me down to hell alive. Yea, my Lord, my Comfort, who didst put on corruptible flesh for the sake of my wretchedness, lift me up from this wretchedness and bring comfort to my wretched soul. Plant in my heart the desire to keep thy precepts, to renounce my evil deeds, and to obtain thy blessings. In thee, O Lord, have I trusted: save me.",
+    ],
+    book: "stm-2019",
+    page: 38,
+  },
+  {
+    id: "stm-sleep-prayer-9-theotokos",
+    title: "Ninth Prayer, to the Most Holy Theotokos, by Peter the Studite",
+    section: "before-sleep",
+    lines: [
+      "O most pure Mother of God, in my wretched state I fall down before thee in prayer: thou knowest, O Queen, that I constantly sin and anger thy Son and my God. But though I repent many times, and repent with trembling, yet I appear a liar before God. Shall not God smite me? — but an hour passes and I do the same things. Knowing this, my Lady, my Queen and Theotokos, I pray thee: have mercy on me, strengthen me, and grant me to do good. O my Lady Theotokos, thou knowest that I abhor my evil deeds and love the Law of my God with all my thought. But, most pure Lady! I do not understand how I can hate what I love and turn away from what is good. Do not allow my will to be done, O Most Pure, for it is not pleasing to God; but rather may the will of thy Son and my God be done. May he save and enlighten me, and give me the grace of his Holy Spirit, so that henceforth I may abandon my squalid activity and live the remainder of my life in obedience to thy Son, to whom belongs all glory, honor, and dominion, together with his Father who is without beginning and his all-holy, good, and life-giving Spirit, now and ever and unto ages of ages. Amen.",
+    ],
+    book: "stm-2019",
+    page: 39,
+  },
+  {
+    id: "stm-sleep-prayer-10-theotokos",
+    title: "Tenth Prayer, To the Most Holy Theotokos",
+    section: "before-sleep",
+    lines: [
+      "O good Mother of the good King, most pure and blessed Theotokos, Mary, pour out the mercy of thy Son and our God upon my passionate soul, and guide me toward good deeds through thy prayers, that I may pass through the remainder of my life without stain, and find paradise through thee, O Virgin Mother of God, who alone art pure and blessed.",
+    ],
+    book: "stm-2019",
+    page: 40,
+  },
+  {
+    id: "stm-sleep-verses",
+    title: "And these verses",
+    section: "before-sleep",
+    lines: [
+      "O victorious leader of triumphant hosts, we, thy servants, delivered from evil, sing our grateful thanks to thee, O Theotokos. As thou dost possess invincible might, set us free from every calamity, so that we may sing: Rejoice, O unwedded Bride!",
+      "Most glorious, ever-virgin Mother of Christ our God, present our prayer to thy Son and our God, that through thee he may save our souls.",
+      "All my hope I place in thee, O Mother of God: keep me under thy veil.",
+      "Virgin Theotokos, do not despise me, a sinner, for I am in need of thy help and intercession. My soul has hoped in thee: have mercy on me.",
+      "My hope is the Father. My refuge is the Son. My protection is the Holy Spirit. O Holy Trinity, glory to thee.",
+    ],
+    book: "stm-2019",
+    page: 41,
+  },
+  {
+    id: "stm-sleep-john-damascus",
+    title: "A Prayer of Saint John of Damascus",
+    section: "before-sleep",
+    lines: [
+      "[said while pointing to the bed:]",
+      "O Master who lovest mankind, is this bed to be my coffin? Or wilt thou grant my wretched soul to see the light of another day? Behold: before me lies the tomb, before me standeth death. I fear thy judgment and eternal torment, and yet, O Lord, I do not cease from doing evil. I always anger thee, O Lord my God, and thy most pure Mother, and all the heavenly powers, and my holy guardian angel. I know, O Lord, that I am unworthy of thy love for mankind; rather, I am worthy of every condemnation and torment. Yet save me, O Lord, whether I will it or not! For to save the righteous is no great thing, and to have mercy on the pure is nothing wonderful, for they are worthy of mercy. But make marvelous thy mercy toward me, a sinner, and so reveal thy love for mankind, lest my wickedness overcome thine inexpressible goodness and mercy. Order my life as thou wilt.",
+    ],
+    book: "stm-2019",
+    page: 42,
+  },
+  {
+    id: "stm-sleep-before-lying-down",
+    title: "Before lying down in bed",
+    section: "before-sleep",
+    lines: [
+      "Enlighten mine eyes, O Christ God, lest I sleep unto death, lest my enemy say: ‘I have prevailed over him.’",
+      "Glory to the Father…",
+      "Be my soul’s advocate, O good God, for I walk in the midst of many snares. Deliver me from them and save me in thy love for mankind.",
+      "Now and ever…",
+      "With all our heart and never-silent mouths let us praise the most glorious Mother of God, more holy than the holy angels. Let us confess her as Theotokos, for in very truth she gave birth to God made flesh, and without ceasing she prays for our souls.",
+    ],
+    book: "stm-2019",
+    page: 43,
+  },
+  {
+    id: "stm-sleep-absolve-remit",
+    title: "O God, absolve, remit, and pardon our transgressions",
+    section: "before-sleep",
+    lines: [
+      "O God, absolve, remit, and pardon our transgressions, voluntary and involuntary, committed in word or deed, thought or intention, whether in knowledge or in ignorance, whether by day or by night: forgive us everything, for thou art good and lovest mankind.",
+    ],
+    book: "stm-2019",
+    page: 44,
+  },
+];
+
+export const STM_SERVICES: BookService[] = [];

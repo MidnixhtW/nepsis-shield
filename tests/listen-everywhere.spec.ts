@@ -65,7 +65,7 @@ test("Sleep reads the prayer and not the instruction after it", async ({ page })
 
 test("Listen sits with the prayer on the other places that had none", async ({ page }) => {
   const places: Array<[string, string]> = [
-    ["/pray?tab=stations", "Listen to Jesus is condemned to death"],
+    ["/pray?tab=stations", "Listen to Stations of the Cross"],
     ["/pray?tab=family", "Listen to Evening prayer together"],
     ["/pray?tab=counter", "Listen to The Jesus Prayer"],
     ["/pause", "Listen to The Jesus Prayer"],

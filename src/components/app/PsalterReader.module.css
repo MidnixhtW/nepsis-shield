@@ -1,0 +1,91 @@
+.body {
+  font-size: var(--text-sm);
+  line-height: var(--leading-body);
+  color: hsl(var(--ink));
+}
+
+.today {
+  margin-top: var(--space-4);
+  min-height: var(--tap);
+}
+
+.offices {
+  display: grid;
+}
+
+.officeTrigger {
+  min-height: var(--tap);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  text-align: left;
+}
+
+.psalms {
+  display: grid;
+}
+
+.psalms > li + li {
+  border-top: var(--hairline);
+}
+
+.psalmRow {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-3);
+  min-height: var(--tap);
+  padding-block: var(--space-3);
+  outline-offset: 2px;
+}
+
+@media (hover: hover) {
+  .psalmRow:hover {
+    background-color: hsl(var(--hover));
+  }
+}
+
+.psalmNumber {
+  flex: none;
+  min-width: 5.5rem;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: hsl(var(--ink));
+}
+
+.incipit {
+  font-size: var(--text-sm);
+  line-height: var(--leading-body);
+  font-style: italic;
+  color: hsl(var(--ink-soft));
+}
+
+.office {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.psalmHeading {
+  margin-top: var(--space-4);
+  font-size: 1em;
+  font-weight: 600;
+}
+
+.headingIncipit {
+  font-weight: 400;
+  font-style: italic;
+  color: hsl(var(--ink-soft));
+}
+
+.part {
+  display: grid;
+  gap: var(--space-2);
+}
+
+/* Verse numbers stay small and quiet beside the text. */
+.verseNumber {
+  margin-right: 0.15em;
+  font-size: 0.7em;
+  font-variant-numeric: tabular-nums;
+  vertical-align: 0.25em;
+  color: hsl(var(--ink-soft));
+}

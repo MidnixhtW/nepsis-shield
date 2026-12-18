@@ -5,6 +5,8 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/
 import { classes } from "@/lib/classes";
 import { COMMUNION_AFTER, COMMUNION_BEFORE, type CommunionPrayer } from "@/content/communionPrayers";
 import { ListenButton } from "@/components/app/ListenButton";
+import { isRubricLine, prayedLines, rubricText, useBookPrayers } from "@/lib/churchBooks";
+import { CHURCH_BOOKS, type BookPrayer } from "@/content/churchBooks/types";
 import css from "./CommunionPrep.module.css";
 
 // Practice differs between parishes, so the checklist defers to the priest throughout.
@@ -17,7 +19,7 @@ const checklist = [
   "Arrive before the Divine Liturgy begins.",
 ];
 
-function PrayerSection({ id, title, hint, prayers }: { id: string; title: string; hint: string; prayers: CommunionPrayer[] }) {
+function PrayerSection({ id, title, hint, prayers, book }: { id: string; title: string; hint: string; prayers: CommunionPrayer[]; book: BookPrayer[] }) {
   return (
     <Card className={css.card}>
       <h3 className={css.sectionTitle}>{title}</h3>
@@ -36,6 +38,25 @@ function PrayerSection({ id, title, hint, prayers }: { id: string; title: string
             </AccordionContent>
           </AccordionItem>
         ))}
+        {/* The longer prayers from a church prayer book follow the app's own, each with its credit. */}
+        {book.map((prayer) => (
+          <AccordionItem key={prayer.id} value={prayer.id}>
+            <AccordionTrigger className={css.prayerTrigger}>{prayer.title}</AccordionTrigger>
+            <AccordionContent>
+              <ListenButton name={prayer.title} lines={prayedLines(prayer.lines)} />
+              <div className={classes("scripture-text", css.prayerText)}>
+                {prayer.lines.map((line, index) =>
+                  isRubricLine(line) ? (
+                    <p key={index} className="rubric">{rubricText(line)}</p>
+                  ) : (
+                    <p key={index}>{line}</p>
+                  ),
+                )}
+              </div>
+              <p className={css.credit}>{CHURCH_BOOKS[prayer.book].credit}</p>
+            </AccordionContent>
+          </AccordionItem>
+        ))}
       </Accordion>
     </Card>
   );
@@ -43,6 +64,7 @@ function PrayerSection({ id, title, hint, prayers }: { id: string; title: string
 
 export function CommunionPrep() {
   const [done, setDone] = useState<number[]>([]);
+  const book = useBookPrayers(false) ?? [];
 
   return (
     <div className={css.root}>
@@ -80,12 +102,14 @@ export function CommunionPrep() {
         title="Before Communion"
         hint="Said quietly as you approach the chalice, or at home beforehand."
         prayers={COMMUNION_BEFORE}
+        book={book.filter((prayer) => prayer.section === "communion-before")}
       />
       <PrayerSection
         id="after"
         title="Thanksgiving after Communion"
         hint="Stay for the thanksgiving prayers in church, or read them when you return home."
         prayers={COMMUNION_AFTER}
+        book={book.filter((prayer) => prayer.section === "communion-after")}
       />
     </div>
   );

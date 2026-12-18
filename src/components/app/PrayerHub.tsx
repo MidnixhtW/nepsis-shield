@@ -18,6 +18,7 @@ import { PrayerGroups } from "@/components/app/PrayerGroups";
 import { FamilyPrayer } from "@/components/app/FamilyPrayer";
 import { RosaryGuide } from "@/components/app/RosaryGuide";
 import { StationsGuide } from "@/components/app/StationsGuide";
+import { PsalterReader } from "@/components/app/PsalterReader";
 import { LectioDivina } from "@/components/app/LectioDivina";
 import { WesternCompline, WesternEveningPrayer, WesternMorningPrayer } from "@/components/app/WesternCompline";
 import { GREAT_FEASTS } from "@/content/greatFeasts";
@@ -32,7 +33,7 @@ import { prayerMinutes } from "@/lib/prayerLength";
 import css from "./PrayerHub.module.css";
 import { isPersonalTab } from "@/lib/personalTabs";
 
-export type PrayerTab = "daily" | "rule" | "family" | "prayers" | "names" | "services" | "groups" | "counter" | "prep" | "communion" | "journal" | "sleep" | "rosary" | "stations" | "lectio" | "compline-west" | "lauds-west" | "vespers-west" | "novena";
+export type PrayerTab = "daily" | "rule" | "family" | "prayers" | "names" | "services" | "groups" | "counter" | "prep" | "communion" | "journal" | "sleep" | "rosary" | "stations" | "lectio" | "compline-west" | "lauds-west" | "vespers-west" | "novena" | "psalter";
 
 // Rule, names, journal and groups live under Me (/me?tab=names); Index renders them there with Me lit.
 const ROSARY_TILE: LauncherTile = { to: "/pray?tab=rosary", glyph: "rope", label: "Rosary and Angelus", hint: "Western Rite devotions" };
@@ -49,6 +50,7 @@ const WESTERN_OFFICE: LauncherGroup = {
 const BYZANTINE_GLYPHS: TileGlyph[] = ["sun", "lamp", "moon"];
 const NOVENA_TILE: LauncherTile = { to: "/pray?tab=novena", glyph: "calendar", label: "Novenas", hint: "Nine days for one intention" };
 const STATIONS_TILE: LauncherTile = { to: "/pray?tab=stations", glyph: "cross", label: "Way of the Cross", hint: "Fourteen stations, for Fridays and Lent" };
+const PSALTER_TILE: LauncherTile = { to: "/pray?tab=psalter", glyph: "gospel", label: "Psalter", hint: "The psalms through the month" };
 
 const launcher: LauncherGroup[] = [
   {
@@ -121,6 +123,7 @@ const titles: Record<PrayerTab, string> = {
   "lauds-west": "Morning prayer",
   "vespers-west": "Evening prayer",
   novena: "Novenas",
+  psalter: "Psalter",
 };
 
 const content: Record<PrayerTab, ReactNode> = {
@@ -147,6 +150,7 @@ const content: Record<PrayerTab, ReactNode> = {
   "lauds-west": <WesternMorningPrayer />,
   "vespers-west": <WesternEveningPrayer />,
   novena: <NovenaTracker />,
+  psalter: <PsalterReader />,
 };
 
 export function PrayerHub({ tab }: { tab: PrayerTab | null }) {
@@ -156,7 +160,7 @@ export function PrayerHub({ tab }: { tab: PrayerTab | null }) {
     const western = settings.westernRite && settings.jurisdiction !== "melkite" && settings.jurisdiction !== "ruthenian";
     const rosaryTile = isEasternCatholic(getTradition(settings)) ? { ...ROSARY_TILE, hint: "Latin devotions" } : ROSARY_TILE;
     const withWestern = (group: LauncherGroup) =>
-      group.title === "With the Church" ? { ...group, tiles: [...group.tiles, rosaryTile, STATIONS_TILE, NOVENA_TILE] } : group;
+      group.title === "With the Church" ? { ...group, tiles: [...group.tiles, rosaryTile, STATIONS_TILE, PSALTER_TILE, NOVENA_TILE] } : group;
     const groups: LauncherGroup[] = western
       ? [
           { ...launcher[0], tiles: [...WESTERN_OFFICE.tiles, ...launcher[0].tiles.slice(3)] },
@@ -164,7 +168,7 @@ export function PrayerHub({ tab }: { tab: PrayerTab | null }) {
           ...launcher.slice(1).map(withWestern),
         ]
       : settings.westernRite
-        ? launcher.map((group) => (group.title === "With the Church" ? { ...group, tiles: [...group.tiles, rosaryTile, STATIONS_TILE, COMPLINE_WEST_TILE, NOVENA_TILE] } : group))
+        ? launcher.map((group) => (group.title === "With the Church" ? { ...group, tiles: [...group.tiles, rosaryTile, STATIONS_TILE, PSALTER_TILE, COMPLINE_WEST_TILE, NOVENA_TILE] } : group))
         : launcher;
     // No lead card: Today already offers the prayers for the hour, so Pray opens with search and then the tiles.
     // Lectio Divina is a Latin method (Guigo II), offered to the Western Rite and to Eastern Catholics. The tab still

@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { getStoredItem, setStoredItem } from "@/lib/deviceStorage";
+import { loadBookPrayers, prayedLines } from "@/lib/churchBooks";
 import type { PrayerStep, PrayerTime } from "@/content/dailyPrayerSteps";
 import type { ServiceBlock } from "@/content/services/types";
 import {
@@ -12,6 +13,7 @@ import {
   SAINT_PAGE_FIT,
   SERVICE_FITS,
   SHARED_FITS,
+  churchBookFit,
   learnFit,
   placementKey,
   slotRank,
@@ -182,6 +184,7 @@ async function buildCatalog(): Promise<CatalogPrayer[]> {
     import("@/content/myPatrons"),
     import("@/content/fieldManual"),
   ]);
+  const [churchBookPrayers, bookServices] = await Promise.all([loadBookPrayers(true), services.loadBookServices()]);
   const bookLines: Record<string, string[]> = {
     "shared:repentance": texts.repentancePrayer,
     "shared:grief": texts.griefPrayer,
@@ -218,7 +221,14 @@ async function buildCatalog(): Promise<CatalogPrayer[]> {
       orthodoxOnly: !!saint.churches?.length,
     });
   }
-  for (const service of services.SERVICES) {
+  // The church prayer books: each prayer that has a place in the daily prayers, without its rubrics.
+  for (const prayer of churchBookPrayers) {
+    const fit = churchBookFit(prayer);
+    if (!fit) continue;
+    const group = prayer.westernOnly ? "Western prayers" : prayer.saintId || prayer.section === "saints-angels" ? "Saints" : "Prayer book";
+    list.push({ id: `churchbook:${prayer.id}`, title: prayer.title, lines: prayedLines(prayer.lines), fit, group, westernOnly: prayer.westernOnly });
+  }
+  for (const service of [...services.SERVICES, ...bookServices]) {
     const parts = Object.keys(SERVICE_FITS).filter((key) => key.startsWith(`${service.id}:`));
     if (!parts.length) continue;
     const { blocks } = (await service.load()).default;
@@ -228,7 +238,7 @@ async function buildCatalog(): Promise<CatalogPrayer[]> {
       const fit = SERVICE_FITS[key];
       if (!fit || list.some((item) => item.id === `service:${key}`)) continue;
       const lines = servicePartLines(blocks, placementKey(block.text));
-      if (lines.length) list.push({ id: `service:${key}`, title: serviceTitle(service.title, block.text), lines, fit, group: "Services" });
+      if (lines.length) list.push({ id: `service:${key}`, title: serviceTitle(service.title, block.text), lines, fit, group: "Services", westernOnly: service.westernOnly });
     }
   }
   for (const prayer of learn.PRAYERS_TO_LEARN) {

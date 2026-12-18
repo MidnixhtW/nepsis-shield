@@ -1,0 +1,496 @@
+// Prayers from "A Book of Prayers", Sts. Cyril and Methodius Orthodox Church, Terryville, Connecticut, 2014.
+// Used with the blessing of the parish. Copied word for word; only the printed line breaks are joined.
+import type { BookPrayer, BookService } from "./types";
+
+export const TERRYVILLE_PRAYERS: BookPrayer[] = [
+  {
+    id: "terryville-morning-prayer",
+    title: "A Morning Prayer",
+    section: "morning",
+    lines: [
+      "Arising from sleep, I thank You, O all-holy Trinity, for in Your great goodness and longsuffering patience, You have not turned Your anger upon me, a lazy sinner, nor have You let me perish in my transgressions, but have dealt with me according to Your love for mankind. You have lifted me from my despair, that I may be vigilant and glorify Your might. Now, therefore, illumine the eyes of my mind and open my mouth that I may learn Your words, understand Your precepts, and do Your will; thus I will sing to You wholeheartedly and praise Your all-holy name of the Father and of the Son and of the Holy Spirit, now and ever and unto ages of ages. Amen.",
+    ],
+    book: "terryville-2014",
+    page: 16,
+  },
+  {
+    id: "terryville-night-prayer",
+    title: "A Night Prayer, Preparing for Sleep",
+    section: "before-sleep",
+    lines: [
+      "O Lord, God our Father, if during this day I have sinned in word, deed, or thought, forgive me in Your goodness and love. Grant me peaceful sleep; protect me from all evil and awaken me in the morning that I may glorify you, Heavenly Father, together with Your Son and Your Holy Spirit, now and ever and unto ages of ages. Amen.",
+    ],
+    book: "terryville-2014",
+    page: 18,
+  },
+  {
+    id: "terryville-brief-intercession",
+    title: "Brief Prayers of Intercession",
+    section: "occasions",
+    lines: [
+      "O Holy Saint, NAME, my heavenly patron, pray to God for me, a sinner.",
+      "Remember, O Lord, all those in need of your mercy and help, especially NAMES.",
+      "Remember, O Lord, all those who have fallen asleep in You, the Lord, in the hope of resurrection and eternal life, especially NAMES.",
+    ],
+    book: "terryville-2014",
+    page: 19,
+  },
+  {
+    id: "terryville-longer-intercession",
+    title: "A Longer Prayer of Intercession",
+    section: "occasions",
+    lines: [
+      "O Lord Jesus Christ, our God, in Your mercy and loving-kindness You regard the humble prayers of all who call upon You with their whole heart; incline Your ear and hear now my prayer, offered to You in humility:",
+      "Be mindful, O Lord, of Your Holy, Universal and Apostolic Church; confirm and strengthen the Church, increase the Church and keep the Church in peace, and preserve the Church unconquerable forever.",
+      "Be mindful, O Lord, of our Metropolitan NAME and our (Arch)Bishop NAME, of the Holy Synod of Bishops of the Orthodox Church in America, and of every bishop of the Church; be mindful, also, O Lord, of the priests and deacons, and all the clergy of the Church, whom You have established to feed the flock with Your Word; and by their prayers have mercy upon me and save me, a sinner.",
+      "Be mindful, O Lord, of all civil authorities, of the armed forces, of this town and region in which we live, and of every city and country; grant them peaceful times, so that we—in their tranquility— may lead a calm and peaceful life in all Godliness and sanctity.",
+      "Be mindful, O Lord, of my parents, of my brothers and sisters, of my relatives, and of my friends, grant that they may have mercy, life, peace, health, salvation and visitation, pardon and remission of their sins; that they may ever praise and glorify Your Holy Name.",
+      "Be mindful, O Lord, of those who travel by land, by sea, and by air; of the old and the young, the sick, the suffering, the sorrowing, the afflicted, the captives, the needy and the poor; and upon them all send forth Your mercies, for You are the Giver of all good things.",
+      "Be mindful, O Lord, of those who have departed this life in the hope of resurrection to eternal life. Grant them, O Lord, everlasting rest in blessed repose, and make their memory to be eternal.",
+      "Be mindful, O Lord, of me, Your humble servant; grant me Your grace, that I may be diligent and faithful, avoiding evil company and influence, resisting temptation; that I may lead a godly and righteous life, blameless and peaceful, ever serving You; and that I may be accounted worthy of entering the Kingdom of Heaven. Amen.",
+    ],
+    book: "terryville-2014",
+    page: 19,
+  },
+  {
+    id: "terryville-for-the-sick",
+    title: "A Prayer for the Sick",
+    section: "occasions",
+    lines: [
+      "O Holy Father, Heavenly Physician of our souls and bodies, who has sent Your only-begotten Son and our Lord Jesus Christ to heal our diseases and deliver us from death, visit and heal Your servant(s) NAME(S), granting him/her/them release from pain and restoration to health and life, that he/she/they may give thanks to You and bless Your Holy Name: of the Father, and of the Son, and of the Holy Spirit, now and ever and unto ages of ages. Amen.",
+    ],
+    book: "terryville-2014",
+    page: 21,
+  },
+  {
+    id: "terryville-for-the-sick-2",
+    title: "Another Prayer for the Sick",
+    section: "occasions",
+    lines: [
+      "O Christ, Who alone are our Defender: Visit and heal Your suffering servant NAME delivering him/her from sickness and grievous pains. Raise him/her up that he/she may sing to You and praise You without ceasing, through the prayers of the Theotokos, O You Who alone loves mankind. Amen.",
+    ],
+    book: "terryville-2014",
+    page: 21,
+  },
+  {
+    id: "terryville-terminally-ill",
+    title: "A Prayer for the Terminally Ill",
+    section: "occasions",
+    lines: [
+      "O Lord, Jesus Christ, Who suffered and died for our sins that we may live, if during our life we have sinned in word, deed, or thought, forgive us in Your goodness and love. All our hope we put in You; protect your servant NAME from all evil. We submit to Your will and into Your hands we commend our souls and bodies. For a Christian end to our lives—peaceful, without shame and suffering—and for a good account before the awesome judgment seat of Christ, we pray to You, O Lord. Bless us, be merciful to us, and grant us life eternal. Amen.",
+    ],
+    book: "terryville-2014",
+    page: 21,
+  },
+  {
+    id: "terryville-for-the-departed",
+    title: "A Prayer for the Departed",
+    section: "departed",
+    lines: [
+      "Into Your hands, O Lord, I commend the souls of Your servants NAMES, and beseech You to grant them rest in the place of Your rest, where all Your blessed Saints repose, and where the light of Your countenance shines forever. And I beseech You also to grant that our present lives may be godly, sober, and blameless; that we too may be made worthy to enter into Your heavenly Kingdom with those whom we love but see no longer; for You are the Resurrection, and the Life, and the Repose of Your departed servants, O Christ our God, and to You we ascribe glory: to the Father, and to the Son, and to the Holy Spirit, now and ever and unto ages of ages. Amen.",
+    ],
+    book: "terryville-2014",
+    page: 22,
+  },
+  {
+    id: "terryville-parents-for-children",
+    title: "A Prayer of Parents for their Children",
+    section: "occasions",
+    lines: [
+      "O God, our heavenly Father, Who loves mankind, and are most merciful and compassionate, have mercy upon our children, Your servants, NAMES, for whom we humbly pray, and commend them to Your gracious protection. Be Yourself, O God, their guide and guardian in all their endeavors; lead them in the path of Your truth, and draw them near to You, that they may lead a godly and righteous life in Your love and fear; doing Your will in all matters. Give them grace that they may be temperate, industrious, diligent, devout and charitable. Defend them against the assaults of the enemy, grant them wisdom and strength to resist all temptation and corruption of this life, and direct them in the way of salvation, to the glory of Your Son, our Savior Jesus Christ, through the intercessions of His Holy Mother, and Your blessed saints. Amen.",
+    ],
+    book: "terryville-2014",
+    page: 23,
+  },
+  {
+    id: "terryville-children-for-parents",
+    title: "A Prayer of Children for Their Parents",
+    section: "occasions",
+    lines: [
+      "Our Father, who art in Heaven, bless my father and mother and those who are in authority over me—bless them for their love and tender care for me and for all the good things I receive at their hands. Help me, I pray, to be respectful and obedient to them in all things according to Your will. Give me Your grace to perform all my duties and responsibilities carefully and faithfully, to avoid undesirable company and influence, and to resist all temptations that may come my way. Abide in me always, that I may live a sober, righteous and godly life, ever praising You, and glorifying Your Holy Name. Amen.",
+    ],
+    book: "terryville-2014",
+    page: 24,
+  },
+  {
+    id: "terryville-for-enemies",
+    title: "A Prayer for Enemies",
+    section: "occasions",
+    lines: [
+      "O Lord Jesus Christ—Who commanded us to love our enemies and those who defame and injure us, and to pray for them and forgive them—Who Yourself prayed for Your enemies, including those who crucified You: grant us, we pray, the spirit of Christian reconciliation and meekness, that we may wholeheartedly forgive every injury and be reconciled with our enemies. Grant us to overcome the wickedness and wrongdoings of others with Christian meekness and true love of our neighbor. We further beg You, O Lord, to grant to our enemies true peace and forgiveness of sins—do not allow them to leave this life without true faith and sincere conversion. Lastly, help us repay evil with goodness, and to remain safe from the temptations of the devil and from all the perils which threaten us in the form of visible and invisible enemies. Amen.",
+    ],
+    book: "terryville-2014",
+    page: 24,
+  },
+  {
+    id: "terryville-st-ioannikios",
+    title: "The Prayer of Saint Ioannikios",
+    section: "occasions",
+    lines: [
+      "The Father is my hope; the Son is my refuge; the Holy Spirit is my protector. O Holy Trinity, glory to You.",
+    ],
+    book: "terryville-2014",
+    page: 26,
+  },
+  {
+    id: "terryville-st-philaret",
+    title: "A Prayer of Saint Philaret, Metropolitan of Moscow, Asking God to meet Our Needs",
+    section: "occasions",
+    lines: [
+      "My Lord, I know not what I ought to ask of You. You and You alone know my needs. You love me more than I am able to love You. O Father, grant to me, Your servant, all which I cannot ask. I dare not ask for a “cross”, nor for consolation; I dare only to stand in Your presence. My heart is open to You. You see my needs of which I myself am unaware. Behold and lift me up. In Your presence I stand, awed and silenced by Your will and Your judgments, into which my mind cannot penetrate. To You I offer myself as a sacrifice. No other desire is mine but to fulfill Your will. Teach me how to pray. Pray Yourself within me. Amen.",
+    ],
+    book: "terryville-2014",
+    page: 26,
+  },
+  {
+    id: "terryville-acceptance-gods-will",
+    title: "A Prayer for the Acceptance of God’s Will",
+    section: "occasions",
+    lines: [
+      "O Lord, I do not know what to ask of you. You know better than me what my needs are. You love more than I know how to love. Help me to see clearly my real needs which I do not see. I open my heart to you. Examine and reveal to me my faults and sins. I put all my trust in you. I have no other desire than to fulfill your will. Teach me how to pray. Pray in me. Amen.",
+    ],
+    book: "terryville-2014",
+    page: 26,
+  },
+  {
+    id: "terryville-obedient-to-gods-will",
+    title: "A Prayer asking God to Help Us be Obedient to His Holy Will",
+    section: "occasions",
+    lines: [
+      "O Lord our God, make our hearts obedient to Your divine will; turn our eyes away from vain things so that, free from the world’s attractions, they may always look on Your glorious beauty: For You are our God, the God of compassion and salvation, and we glorify You, Father, Son, and Holy Spirit, now and forever, to the ages of ages. Amen.",
+    ],
+    book: "terryville-2014",
+    page: 27,
+  },
+  {
+    id: "terryville-repentance",
+    title: "A Prayer of Repentance",
+    section: "occasions",
+    lines: [
+      "O Lord our God, good and merciful, I acknowledge all my sins which I have committed every day of my life, in thought, word, and deed; in body and soul alike. I am truly sorry that I have ever offended You, and I sincerely repent. With tears I humbly pray You, O Lord: because of Your mercy forgive me all my past transgressions and absolve me from them. I firmly resolve, with the help of Your Grace, to amend my way of life and to sin no more; that I may walk in the way of righteousness and offer praise and glory to the Father, and to the Son, and to the Holy Spirit. Amen.",
+    ],
+    book: "terryville-2014",
+    page: 27,
+  },
+  {
+    id: "terryville-love-of-god",
+    title: "A Prayer for Love of God",
+    section: "occasions",
+    lines: [
+      "O Christ my God, set my heart on fire with love in You, that in its flame I may love You with all my heart, with all my mind, with all my soul and with all my strength—and my neighbor as myself—so that, by keeping Your commandments, I may glorify You, the Giver of every good and perfect gift. Amen.",
+    ],
+    book: "terryville-2014",
+    page: 28,
+  },
+  {
+    id: "terryville-before-work",
+    title: "A Prayer Before any Work",
+    section: "occasions",
+    lines: [
+      "O Lord Jesus Christ, the only-begotten Son of the eternal Father, You have said, “Without me you can do nothing.” In faith I embrace Your words, O Lord, and bow before Your goodness. Help me to complete the work that I am about to begin, for Your own glory: In the Name of the Father, and of the Son, and of the Holy Spirit. Amen.",
+    ],
+    book: "terryville-2014",
+    page: 29,
+  },
+  {
+    id: "terryville-after-work",
+    title: "A Prayer After any Work",
+    section: "occasions",
+    lines: [
+      "You, O Christ, are Yourself the fulfillment of all good things. Fill my soul with joy and gladness, and save me, for You are all merciful.",
+    ],
+    book: "terryville-2014",
+    page: 30,
+  },
+  {
+    id: "terryville-before-study",
+    title: "A Prayer before Lessons or Study",
+    section: "occasions",
+    lines: [
+      "O Christ, the True Light, who enlightens and sanctifies every person coming into the world, let the light of Your countenance shine upon us that we may see Your unapproachable light; and guide our steps in the way of Your commandments, through the intercessions of Your all-holy Mother and of all the Saints. Amen.",
+    ],
+    book: "terryville-2014",
+    page: 30,
+  },
+  {
+    id: "terryville-married-persons",
+    title: "A Prayer of Married Persons",
+    section: "occasions",
+    lines: [
+      "Our bountiful God, we beseech You, listen to our humble prayer, that we may ever understand that the married state is holy and that we must keep it holy. Grant Your grace that we may never sin against the faithfulness and love of this marriage. Foster between us the spirit of understanding and of peace, so that no strife, quarrel or misunderstanding, may arise between us. Grant us health and our daily bread, whereby we may further serve You. Amen.",
+    ],
+    book: "terryville-2014",
+    page: 31,
+  },
+  {
+    id: "terryville-widow-widower",
+    title: "Prayer of A Widow or Widower",
+    section: "occasions",
+    lines: [
+      "O Lord, Jesus Christ, Who through your mercy, resurrected the only son of the widow in Nain; I pray to You in need and all alone, putting my hope in God and asking for Your help. O You who fulfill our every need and complete everything we lack, grant me faith, courage, love, and understanding of Your Holy Will. Remember Your servant NAME, my departed spouse, in Your kingdom, always now and forever. Amen.",
+    ],
+    book: "terryville-2014",
+    page: 31,
+  },
+  {
+    id: "terryville-live-purely",
+    title: "A Prayer of a Person Seeking to Live Purely and Chastely",
+    section: "occasions",
+    lines: [
+      "O Lord, Jesus Christ, my God and my Savior, You Yourself—together with Your Mother, the most holy Theotokos and Ever-Virgin Mary, and Your Forerunner and Prophet, John the Baptist—are an example for me of pure and chaste living. I ask You, therefore, O Compassionate and Loving Lord, to strengthen me when temptation troubles me and strong passions seek to overwhelm me. Grant that I may remain strong in virtue and innocent in all my thoughts, words, and deeds, only doing those things that please You. Grant me to grow in wisdom and understanding that I may serve You in purity and holiness all the days of my life. Grant, also, that I may have the courage to witness to others on behalf of Your Gospel teachings. Remind me always that those who truly respect me will honor my personal commitment to live a pure and blameless life. I ask all this through the intercessions of Your most pure Mother, the Theotokos and Ever- Virgin Mary, together with Saint John the Baptist, and all the saints, especially my patron saint, Saint NAME. Amen.",
+    ],
+    book: "terryville-2014",
+    page: 31,
+  },
+  {
+    id: "terryville-against-demonic-influence",
+    title: "A Prayer Against Demonic Influence",
+    section: "occasions",
+    lines: [
+      "O Almighty God, Who delivered Your people from the bondage of the adversary, and through Your Son cast down Satan like lightning, deliver me also from every influence of unclean spirits. Command Satan to depart far from me by the power of Your only-begotten Son. Rescue me from demonic imaginings and darkness. Fill me with the light of the Holy Spirit that I may be guarded against all snares of crafty demons. Grant that an angel will always go before me and lead me to the path of righteousness all the days of my life, to the honor of Your glorious Name: Father, Son, and Holy Spirit, now and forever. Amen.",
+    ],
+    book: "terryville-2014",
+    page: 32,
+  },
+  {
+    id: "terryville-against-misuse-of-media",
+    title: "A Prayer Against the Misuse of Visual Media",
+    section: "occasions",
+    lines: [
+      "O Lord, Jesus Christ, my God and Savior— through the prayers of Your Most Pure Mother, through the protection of the honorable, heavenly, bodiless powers (the holy angels), through the prayers of my Patron Saint, NAME, and through the prayers of all the saints—preserve me from all sinful pleasures in all my senses; help me not to look at evil, impure and illicit images that will harm my soul and separate me from You; help me to cut off the desire to indulge in such unchaste activity; and help me rather to do work that is productive and pleasing to You and to Your Church, so that I may glorify You, together with Your Father, Who is without beginning, and Your Most Holy, Good and Life-creating Spirit, now and ever and unto the ages of ages. Amen.",
+    ],
+    book: "terryville-2014",
+    page: 33,
+  },
+  {
+    id: "terryville-facing-the-unknown",
+    title: "A Prayer when Facing the Unknown",
+    section: "occasions",
+    lines: [
+      "O Lord, You who steadied the hand of the Holy Apostle Peter as he began to sink into the stormy sea: If You are with me, no one is against me. Grant to me the shield of faith and the mighty armor of the Holy Spirit to protect me and guide me to do Your Holy Will. By Your grace, I follow You and the future I put into Your hands, O Lord. Amen.",
+    ],
+    book: "terryville-2014",
+    page: 33,
+  },
+  {
+    id: "terryville-need-or-trouble",
+    title: "A Prayer in Time of Need or Trouble",
+    section: "occasions",
+    lines: [
+      "O Almighty God, the Father of mercies and God of all comfort, come to my help and deliver me from this difficulty that besets me. I believe, Lord, that all trials of life are under Your care and that all things work for the good of those who love You. Take away from me fear, anxiety and distress. Help me to face and endure my difficulty with faith, courage and wisdom. Grant that this trial may bring me closer to You for You are my rock and refuge, my comfort and hope, my delight and joy. I trust in Your love and compassion. Blessed is Your name, Father, Son and Holy Spirit, now and forever. Amen.",
+    ],
+    book: "terryville-2014",
+    page: 34,
+  },
+  {
+    id: "terryville-before-traveling",
+    title: "A Prayer Before Traveling",
+    section: "occasions",
+    lines: [
+      "O Lord Jesus Christ, our God and Savior, after Your Resurrection You traveled with Your disciples, Luke and Cleopas, on the road to Emmaus and set their hearts on fire with Your grace. Travel also with us and gladden our hearts with Your presence. We know, O Lord, that we are but humble pilgrims on this earth, seeking the citizenship which is in heaven. During our journey surround us with Your holy angels and keep us safe from seen and unseen dangers. Grant that we may carry out our plans and fulfill our expectations according to Your will. Help us to see the beauty of creation and to comprehend the wonder of Your truth in all things. For You are the Way, the Truth and the Life, and to You we give thanks, praise and glory forever. Amen.",
+    ],
+    book: "terryville-2014",
+    page: 34,
+  },
+  {
+    id: "terryville-st-macarius",
+    title: "The Prayer of Saint Macarius the Egyptian",
+    section: "occasions",
+    lines: [
+      "Lord, as you will, and as you know, have mercy.",
+    ],
+    book: "terryville-2014",
+    page: 35,
+  },
+  {
+    id: "terryville-christmas-kontakion",
+    title: "The Christmas Kontakion",
+    section: "seasons",
+    lines: [
+      "Today the Virgin gives birth to the Transcendent One, and the earth offers a cave to the Unapproachable One. Angels, with shepherds, glorify Him; the wise men journey with the star. Since for our sake the Eternal God is born as a little child.",
+    ],
+    book: "terryville-2014",
+    page: 36,
+  },
+  {
+    id: "terryville-st-john-baptist",
+    title: "A Prayer to Saint John the Baptist",
+    section: "saints-angels",
+    lines: [
+      "O Saint John the Baptist, preacher of repentance and Baptizer of Christ, despise us not who repent, but, together with the angelic host of heaven, pray to the Master, our Lord Jesus Christ, for us unworthy ones. Pray for us in our despondency, weakness, and sorrow, for we have fallen into many troubles and we are weighed down by the stormy thoughts of our minds. We have become dens of evil works, having no end to our sinful habits—our mind is nailed to worldly things. What we will do, we do not know. Nor do we know to whom we will flee, so that our souls might be saved, except to you, Saint John the Baptist, whom we know to be greater than any that are born before the Lord, except for the Theotokos, the Virgin Mother of God. For you, holy John, were found worthy to touch the head of Christ the King, “The Lamb of God Who takes away the sin of the world.” Therefore, pray for us before the Lord—pray that at least from this moment, the eleventh hour, we may bear the good burden and receive our reward among the last. Yes, Baptizer of Christ, revered Forerunner, last of the Prophets, first of the Martyrs, mentor of ascetics and those who fast, guide of those who flee to the desert, teacher of purity and close friend of Christ, we pray to you and we flee to you for refuge. Cast us not away from your protection, but rather raise us up who are fallen into many sins. Renew our spirit through repentance, as it were a second baptism washing away sin. Preach penitence to the cleansing of our evil deeds. Wash us, who are stained with sin and help us to enter that place where nothing impure may enter—the Kingdom of Heaven. Intercede for us before the throne of God, and show us how to give glory to the Father and to the Son and to the Holy Spirit, always, now and ever and unto ages of ages. Amen.",
+    ],
+    book: "terryville-2014",
+    page: 37,
+    saintId: "john_forerunner",
+  },
+  {
+    id: "terryville-st-nicholas",
+    title: "A Prayer to Saint Nicholas",
+    section: "saints-angels",
+    lines: [
+      "O All-praised and all-honored hierarch, great wonderworker, saint of Christ, Father Nicholas, man of God and faithful servant, man of love, chosen vessel, strong pillar of the Church, most brilliant lamp, star that illumines and enlightens the whole world: You are a righteous man that flourished like a palm tree planted in the courts of the Lord. Dwelling in Myra you have diffused the fragrance of myrrh, and you pour out the ever flowing myrrh of the grace of God. By your presence most holy Father, the sea was sanctified when your most miraculous relics were carried to the city of Bari, from the East to the West, to praise the name of the Lord.",
+      "O most superb and most marvelous wonderworker, speedy helper, fervent intercessor, good shepherd that saves the rational flock from all dangers: We glorify and magnify you as the hope of all Christians, a fountain of miracles, a defender of the faithful, a most wise teacher, a feeder of the hungry, the gladness of those that mourn, a clother of the naked, a healer of the sick, a pilot of those that sail the sea, and a liberator of prisoners. We glorify and magnify you as the nourisher and protector of widows and orphans, a guardian of chastity, a gentle tutor of children, a support to the elderly, a guide of fasters, the rest of those that labor, and the abundant riches of the poor and needy.",
+      "Father Nicholas, hear us that pray to you and flee to your protection. Show your mediation on our behalf with the Most High, and obtain through your God-pleasing intercessions all that is useful for the salvation of our souls and bodies. Keep this holy house, together with this region and every city and town, and every country, and the people that dwell therein, from all oppression through your help. For we know that the prayer of a righteous man avails much for good; and, besides and beyond the most- holy Theotokos, we have you as a righteous mediator with the All-Merciful God, and to your fervent intercession and protection we humbly hasten.",
+      "Do you, as a watchful and good shepherd, keep us from all enemies, pestilence, earthquake, hail, famine, flood, fire, the sword, the invasion of enemies, and in all our misfortunes and affliction do you give us a helping hand and open the doors of God’s compassion; for we are unworthy to look upon the height of heaven because of the abundance of our unrighteousness. We are bound by the bonds of sin and have not done the will of our Creator nor kept His commandments.",
+      "Wherefore, we bow the knees of our broken and humble hearts to our Maker, and we ask your fatherly intercession with Him. Lest we perish with our sins, deliver us from all evil, and from every adverse thing, direct our minds and strengthen our hearts in the Orthodox Faith, which, through your mediation and intercession, neither wounds, nor threats, nor plague, nor the wrath of our Creator shall lessen. Grant that we may live a peaceful life here and see the good things in the land of the living, glorifying the Father, and the Son, and the Holy Spirit, one God glorified and worshipped in Trinity, now and forever, and unto the ages of ages. Amen.",
+    ],
+    book: "terryville-2014",
+    page: 39,
+    saintId: "nicholas",
+  },
+  {
+    id: "terryville-st-herman",
+    title: "A Prayer to Saint Herman of Alaska",
+    section: "saints-angels",
+    lines: [
+      "O most wondrous favorite of God, our Blessed Father Herman, as a good laborer you did your great spiritual work in a harsh climate in this land. In the little things you were faithful in your service to God; as the Lord said, “You have been faithful over little, I will set you over much.” And now, when this word has been fulfilled for you, the Lord has set you over our whole Church in North America as her heavenly protector. We all call on you in fervent prayer: Pray for our Holy Church. May the Lord keep the Church pure in faith. May He reveal the Church as an adornment of our land. May He protect the Church from all dark powers of the enemy. May He drive out all adversaries. May He grant us purity of Faith and beauty of soul. Grant us all the Spirit of peace and love, the Spirit of humility and meekness. Drive out the sin of pride. Save us from self-praise. Be our guard from false teachings. Give healing to the sick; to the sorrowful be a comfort. To those who hunger for spiritual truth, give the Heavenly Food, so that we may attain our true desire, receiving the good reward at the Final Judgment. With all the saints we will praise with song the Life- Creating Trinity—the ineffable Father, the true and only-begotten Son, the Comforter, Holy Spirit, now and ever and unto ages of ages. Amen.",
+    ],
+    book: "terryville-2014",
+    page: 41,
+    saintId: "herman",
+  },
+  {
+    id: "terryville-st-innocent",
+    title: "A Prayer to Saint Innocent, Enlightener of Alaska",
+    section: "saints-angels",
+    lines: [
+      "O Holy Hierarch and Father Innocent: The Lord chose you and ordained you to go and bring forth much fruit in His new vineyard on the frontiers of Russia and America. You dedicated your life to building up the Body of Christ in the New World and the Old, and brought the treasures of the Holy Apostolic Faith to Alaska and Siberia.",
+      "We, your spiritual children, bow down before you and ask you to intercede for the Holy Orthodox Church in your native and adopted lands. As you were humble and kind, help us by your prayers to be patient and generous. As you persevered under difficult circumstances in a remote and lonely region, strengthen us in our dedication to Christ and His Gospel. As you loved God and your flock and devoted your life in service to them, pray to Our Lord that our hearts may be filled with love for Him and our neighbor.",
+      "You planted the seeds of the Orthodox Faith in Alaskan soil: implore the Lord that we may be accounted worthy to continue the work you so gloriously began, to bring the Light of Christ to every corner of America. You indicated the Way into the Kingdom of Heaven by your words and example: intercede for the salvation of all of us who venerate your holy memory.",
+      "By your holy prayers may we become worthy of the precious spiritual heritage which God has entrusted to us through you, and sing eternally the praises of the Holy, Consubstantial, and Life-Creating Trinity; the Father and Creator who is without Beginning; the Son, Our Lord and Savior who became Man in order to sanctify and save us; and the Comforter, the Holy Spirit who enlightens and enlivens all, now and ever and unto ages of ages. Amen.",
+    ],
+    book: "terryville-2014",
+    page: 42,
+    saintId: "innocent_alaska",
+  },
+  {
+    id: "terryville-guardian-angel",
+    title: "A Prayer to the Guardian Angel",
+    section: "saints-angels",
+    lines: [
+      "O angel of God, my holy guardian, given to me from heaven, enlighten me this day, and save me from all evil. Instruct me in doing good deeds, and set me on the path of salvation. Amen.",
+    ],
+    book: "terryville-2014",
+    page: 44,
+  },
+  {
+    id: "terryville-guardian-angel-2",
+    title: "Another Prayer to the Guardian Angel",
+    section: "saints-angels",
+    lines: [
+      "O angel of Christ, holy guardian and protector of my soul and body, forgive me everything wherein I have offended you every day of my life, and protect me from all influence and temptation of the Evil One. May I never again anger God by my sins. Pray for me to the Lord, that He may make me worthy of the grace of the All-Holy Trinity, and of the blessed Mother of God, and of all the saints. Amen.",
+    ],
+    book: "terryville-2014",
+    page: 44,
+  },
+  {
+    id: "terryville-communion-st-basil-1",
+    title: "A Prayer of Saint Basil the Great",
+    section: "communion-before",
+    lines: [
+      "O Lord and Master Jesus Christ our God, the fountain of life and immortality, the Creator of everything visible and invisible, the eternal and everlasting Son of the eternal Father, You have come in these latter days because of the abundance of Your goodness, You have put on our human flesh and were crucified and buried for us thankless and graceless men, and through Your own blood You have renewed our human nature which is corrupted by sin. And now, O Immortal King, accept the repentance of me a sinner and incline Your ear to me and listen to my words:",
+      "I have sinned, O Lord, I have sinned before heaven and before Your Face, and I am not worthy to look upon the height of Your Glory.",
+      "I have provoked Your goodness, I have transgressed Your commandments, I have not obeyed Your statutes.",
+      "But, O Lord, since You do not remember evil, but are long-suffering and of great mercy, You have not given me over to destruction for my lawlessness, but have ever awaited my conversion.",
+      "O Lover of men, You have said by Your prophets: \"I have no pleasure in the death of the wicked, but that the wicked turn from his way and live.\"",
+      "For You do not wish, O Master, that the work of Your hands should perish, neither do You take pleasure in the destruction of men, but You desire that all men should be saved and come to the knowledge of the truth.",
+      "Therefore, although I am unworthy both of heaven and of earth and of this passing life, having wholly yielded myself to sin and defiled Your image, yet being Your creature and of Your making, I do not despair of my salvation in my wretchedness. But made bold by Your infinite compassion, I draw near.",
+      "Receive me, O Christ, Lover of mankind, as You received the prostitute, the thief, the tax collector and the prodigal. Take away the heavy burden of my sins, for You take away the sins of the world, You heal the infirmities of men, You call to Yourself and give rest to those who labor and are heavy laden.",
+      "You have not come to call the righteous, but sinners to repentance. Cleanse me from every stain of flesh and spirit. Teach me to fulfil holiness in fear of You. That having the testimony of my own conscience clean, and having communion of Your holy things, I may be united with Your Body and Blood and may have You to dwell and abide in me, with the Father and Your Holy Spirit.",
+      "O Lord Jesus Christ my God, may the communion of Your most pure and life-creating mysteries not bring me into judgment, nor may I become weak in soul and body by partaking in an unworthy manner, but grant me to receive communion of Your holy things without condemnation even to my very last breath, and by them to receive communion of the Holy Spirit, provision for the journey of eternal life, and an acceptable answer at Your dread judgment seat; that I, together with all Your chosen ones, may also be a partaker of the incorruptible blessings which You have prepared for those who love You, O Lord, in whom You are glorified forever. Amen.",
+    ],
+    book: "terryville-2014",
+    page: 45,
+  },
+  {
+    id: "terryville-communion-st-basil-2",
+    title: "Another Prayer of Saint Basil the Great",
+    section: "communion-before",
+    lines: [
+      "I know, O Lord, that I have communion unworthily of Your most pure Body and Your most precious Blood, that I am guilty and drink condemnation to myself not discerning Your Body and Blood, O my Christ and God. But daring upon Your generous loving-kindness I come to You who have said: \"He who eats my flesh and drinks my blood abides in me and I in him.\" Be merciful, therefore, O Lord, and do not rebuke me a sinner, but deal with me according to Your mercy, and let Your holy things be for my purification and healing, for enlightenment and protection, for the repulsion of every tempting thought and action of the devil which works spiritually in my fleshly members. Let them be for boldness and love for Thee, for the correction and grounding of my life, for the increase of virtue and perfection, for the fulfillment of Your commandments, for the communion of the Holy Spirit, for the journey of eternal life, for a good and acceptable answer at Your dread judgment, but not for judgment or condemnation. Amen.",
+    ],
+    book: "terryville-2014",
+    page: 47,
+  },
+  {
+    id: "terryville-communion-st-john-chrysostom",
+    title: "A Prayer of Saint John Chrysostom",
+    section: "communion-before",
+    lines: [
+      "O Lord my God, I know that I am not worthy nor sufficiently pleasing that You should come under the roof of the house of my soul, for it is entirely desolate and fallen in ruin and You will not find in me a place worthy to lay Your head. But as You humbled Yourself from on high for our sake, so now humble Yourself to my lowliness.",
+      "As You deigned to lie in a cavern, in a manger of dumb beasts, so now deign to enter in to the manger of my beastly soul, and into my soiled body.",
+      "And as You did not disdain to enter and to eat with sinners in the house of Simon the leper, so now be pleased to enter into the house of my soul, humble and leprous and sinful.",
+      "And as You did not cast out the prostitute, the sinful woman who came to touch You, so have compassion on me a sinner who comes to touch You.",
+      "And As You did not abhor the kiss of her sin- stained and unclean mouth, do not abhor my mouth, worse stained and more unclean than hers, nor my stained and shamed and unclean lips, nor my still more impure tongue.",
+      "But let the fiery coal of Your most pure Body and Your most precious Blood bring me sanctification, enlightenment and strengthening of my lowly soul and body, relief from the burden of my many transgressions, protection against every action of the devil, repulsion and victory over my wicked and evil habits, mortification of my passions, accomplishment of Your commandments, increase of Your divine grace, and inheritance of Your kingdom.",
+      "For I do not come to You in presumption, O Christ my God, but made bold by Your unutterable goodness, lest I stray far away from Your flock, O Master, and become caught by the wolf of souls.",
+      "Therefore I pray You, O Master, for You alone are holy, sanctify my soul and body, my mind and heart, my muscles and bones. Renew me entirely. Implant fear of You in my fleshly members and let Your sanctification never be removed from me.",
+      "Be my helper and defender, guide my life in peace and make me worthy to stand at Your right hand with all Your saints.",
+      "By the prayers and supplications of Your most pure Mother, of Your spiritual servants, the most pure angelic powers, and of all the saints who from all ages have been well pleasing to You. Amen.",
+    ],
+    book: "terryville-2014",
+    page: 48,
+  },
+  {
+    id: "terryville-communion-st-john-damascus-1",
+    title: "A Prayer of Saint John of Damascus",
+    section: "communion-before",
+    lines: [
+      "O Lord and Master Jesus Christ, our God, who alone has power to forgive the sins of all, do You, O Good One who loves mankind, forgive all the sins that I have committed in knowledge or in ignorance, and make me worthy to receive without condemnation Your divine, glorious, pure, and life-giving Mysteries; not to punishment or to increase of sin; but to purification and sanctification and a promise of Your Kingdom and the Life to come; as a protection and a help to overthrow the adversaries, and to blot out my many sins. For You are a God of Mercy and compassion and love toward mankind, and to You we give glory together with the Father and the Holy Spirit; now and ever, and unto ages of ages. Amen.",
+    ],
+    book: "terryville-2014",
+    page: 50,
+  },
+  {
+    id: "terryville-communion-st-john-damascus-2",
+    title: "Another Prayer of Saint John of Damascus",
+    section: "communion-before",
+    lines: [
+      "I stand before the gates of Your Temple, and yet I do not refrain from my evil thoughts. But do You, O Christ my God, who justified the publican, and had mercy on the Canaanite woman, and opened the gates of Paradise to the thief; open to me the compassion of Your love toward mankind, and receive me as I approach and touch You, like the sinful woman and the woman with the issue of blood; for the one, by embracing Your feet received the forgiveness of her sins, and the other by but touching the hem of Your garment was healed. And I, most sinful, dare to partake of Your whole Body. Let me not be consumed but receive me as You received them, and enlighten the perceptions of my soul, consuming the accusations of my sins; through the intercessions of Her that without stain or corruption gave You birth, and of the heavenly Powers; for You are blessed unto ages of ages. Amen.",
+    ],
+    book: "terryville-2014",
+    page: 51,
+  },
+  {
+    id: "terryville-thanksgiving-st-basil",
+    title: "A Prayer of Saint Basil the Great",
+    section: "communion-after",
+    lines: [
+      "O Master Christ our God, King of the ages, Maker of all things: I thank You for all the good things You have given me, especially for the communion with Your most pure and life- creating Mysteries. I pray You, O gracious Lover of Mankind: preserve me under Your protection, beneath the shadow of Your wings. Enable me, even to my last breath, to partake worthily and with a pure conscience of Your holy Things, for the remission of sins and unto life eternal. For You are the Bread of Life, the Fountain of Holiness, the Giver of all Good; and to You we give glory, with the Father and the Holy Spirit, now and ever, and unto ages of ages. Amen.",
+    ],
+    book: "terryville-2014",
+    page: 54,
+  },
+  {
+    id: "terryville-thanksgiving-st-simeon",
+    title: "A Prayer of Saint Simeon Metaphrastes",
+    section: "communion-after",
+    lines: [
+      "Freely You have given me Your Body for my food, O You Who are fire consuming the unworthy. Consume me not, O my Creator, but instead enter into my members, my veins, my heart. Consume the thorns of my transgressions. Cleanse my soul and sanctify my reasonings. Make firm my knees and body. Illumine my five senses. Nail me to the fear of You. Always protect, guard, and keep me from soul- destroying words and deeds. Cleanse me, purify me and adorn me. Give me understanding and ilumination. Show me to be a temple of your One Spirit, and not the home of many sins. May every evil thing, every carnal passion, flee from me as from a fire as I become Your tabernacle through communion. I offer You as intercessors all the saints: the leaders of the bodiless hosts, Your Forerunner, the wise apostles, and Your pure and blameless Mother. Accept their prayers in Your Love, O my Christ, and make me, Your servant, a child of light. For You are the only sanctification and light of our souls, O Good One, and to You, our Master and God, we give glory day by day.",
+    ],
+    book: "terryville-2014",
+    page: 54,
+  },
+  {
+    id: "terryville-thanksgiving-another",
+    title: "Another Prayer",
+    section: "communion-after",
+    lines: [
+      "O Lord Jesus Christ our God: let Your Holy Body be my eternal life; Your Precious Blood, my remission of sins. Let this Eucharist be my joy, health, and gladness. Make me, a sinner, worthy to stand at the right hand of Your glory at Your awesome second Coming, through the prayers of Your most pure Mother and of all the saints.",
+    ],
+    book: "terryville-2014",
+    page: 55,
+  },
+  {
+    id: "terryville-thanksgiving-theotokos",
+    title: "A Prayer to the Theotokos",
+    section: "communion-after",
+    lines: [
+      "O most holy Lady Theotokos, the light of my darkened soul, my hope, my protection, my refuge, my rest, and my joy; I thank you, for you have permitted me, the unworthy, to be a partaker of the most pure Body and precious Blood of your Son. Give the light of understanding to the eyes of my heart, you that gave birth to the True Light. Enliven me who am deadened by sin, you that gave birth to the Fountain of Immortality. Have mercy on me, O loving Mother of the merciful God. Grant me compunction and contrition of heart, humility in my thoughts, and a release from the slavery of my own reasonings. And enable me, even to my last breath, to receive the sanctification of the most pure Mysteries, for the healing of soul and body. Grant me tears of repentance and confession, that I may glorify you all the days of my life, for you are blessed and most glorified forever. Amen.",
+    ],
+    book: "terryville-2014",
+    page: 56,
+  },
+];
+
+export const TERRYVILLE_SERVICES: BookService[] = [];

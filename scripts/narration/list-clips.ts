@@ -42,7 +42,14 @@ const { GUIDE_SAINTS } = await import("../../src/lib/churchGuide.ts");
 const guide = await import("../../src/content/fieldManual.ts");
 const { roleTitle, loadPrayerCatalog } = await import("../../src/lib/myPrayers.ts");
 const { ADVENT_WEEKS } = await import("../../src/content/westernAdvent.ts");
-const stations = await import("../../src/content/stations.ts");
+const { STANDREW_STATIONS } = await import("../../src/content/churchBooks/standrewStations.ts");
+const { STM_PRAYERS } = await import("../../src/content/churchBooks/stTikhon.ts");
+const { TERRYVILLE_PRAYERS } = await import("../../src/content/churchBooks/terryville.ts");
+const { STANDREW_PRAYERS } = await import("../../src/content/churchBooks/stAndrew.ts");
+const { RITUAL_PRAYERS } = await import("../../src/content/churchBooks/orthodoxRitual.ts");
+const { default: STANDREW_PSALTER } = await import("../../src/content/churchBooks/standrewPsalter.ts");
+const { prayedLines } = await import("../../src/lib/churchBooks.ts");
+const { loadBookServices } = await import("../../src/content/services/index.ts");
 const seasons = await import("../../src/lib/fastingSeasons.ts");
 
 const ROOT = path.resolve(import.meta.dirname, "../..");
@@ -124,6 +131,12 @@ for (const [key, help] of Object.entries(PRAYERS_FOR_NOW)) {
   for (const prayer of help.prayers) add(`Prayer texts ?for=${key}: ${prayer.title}`, RANK.prayerTexts, prayer.lines);
 }
 for (const prayer of book.SAINT_PRAYERS) add(`Prayers to the saints: ${prayer.title}`, RANK.saints, prayer.lines);
+// The church prayer books (PrayerBook, a saint's page, Holy Communion): the prayed lines, rubrics left out. The
+// Prayer texts blocks also take a recording made with the title said first.
+for (const prayer of [...STM_PRAYERS, ...TERRYVILLE_PRAYERS, ...STANDREW_PRAYERS, ...RITUAL_PRAYERS]) {
+  const lines = prayedLines(prayer.lines);
+  add(`Church prayer books: ${prayer.title}`, prayer.saintId ? RANK.saints : RANK.prayerTexts, lines, prayerNarration(prayer.title, lines));
+}
 
 // The prayers said every day or in a hard moment.
 for (const prayer of [...COMMUNION_BEFORE, ...COMMUNION_AFTER]) add(`Holy Communion: ${prayer.title}`, RANK.everyday, prayer.lines);
@@ -138,7 +151,7 @@ for (const saint of GUIDE_SAINTS) add(`Saint prayer page: ${saint.name}`, RANK.s
 for (const patron of MY_PATRONS) add(`Patron shelf: ${patron.name}`, RANK.saints, [patron.prayer]);
 
 // Services, one clip per part (ServicesLibrary).
-for (const service of SERVICES) {
+for (const service of [...SERVICES, ...(await loadBookServices())]) {
   const { blocks } = (await service.load()).default;
   serviceNarration(blocks).forEach((lines, index) => add(`${service.title}, part ${index + 1}`, RANK.services, lines));
 }
@@ -158,10 +171,15 @@ for (const prayer of family.CHILD_PRAYERS) if (!prayer.text.includes("(")) add(`
 for (const entry of guide.manualEntries) add(`Life and service guide: ${entry.title}`, RANK.other, [entry.prayer]);
 for (const role of guide.roleSections) add(`Life and service guide: ${roleTitle(role.title)}`, RANK.other, [role.prayer]);
 ADVENT_WEEKS.forEach((week, index) => add(`Advent collect, week ${index + 1}`, RANK.other, [week.collect]));
-for (const station of stations.STATIONS) {
-  add(`Way of the Cross: ${station.title}`, RANK.other, [`${station.title}.`, stations.STATIONS_VERSICLE, stations.STATIONS_RESPONSE, station.meditation, stations.STATIONS_CLOSE]);
+// The Way of the Cross (StationsGuide): one part per printed heading, read as the services are.
+serviceNarration(STANDREW_STATIONS.text.blocks).forEach((lines, index) => add(`Way of the Cross, part ${index + 1}`, RANK.other, lines));
+// The Psalter (PsalterReader): each psalm, and each printed part of Psalm 119, with "Psalm N." before its first verses.
+for (const psalm of STANDREW_PSALTER) {
+  const parts = psalm.parts?.length
+    ? psalm.parts.map((part, index) => psalm.verses.filter((verse) => verse.n >= part.startVerse && verse.n < (psalm.parts?.[index + 1]?.startVerse ?? Infinity)))
+    : [psalm.verses];
+  parts.forEach((verses, index) => add(`Psalter: Psalm ${psalm.number}${parts.length > 1 ? `, part ${index + 1}` : ""}`, RANK.other, [...(index === 0 ? [`Psalm ${psalm.number}.`] : []), ...verses.map((verse) => verse.text)]));
 }
-add(`Way of the Cross: ${stations.STATIONS_END_TITLE}`, RANK.other, [stations.STATIONS_END]);
 // A fast's prayer of the day, over enough years and calendars to meet every one, and the season's prayer.
 for (let year = 2026; year <= 2030; year += 1) {
   for (const calendar of ["gregorian", "julian", "western"] as const) {

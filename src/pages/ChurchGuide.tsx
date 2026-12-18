@@ -36,7 +36,9 @@ import { classes } from "@/lib/classes";
 import { AddToMyPrayers } from "@/components/app/AddToMyPrayers";
 import { ListenButton } from "@/components/app/ListenButton";
 import { needTitle } from "@/lib/myPrayers";
-import { SAINT_PAGE_FIT, SHARED_FITS, placementKey } from "@/lib/prayerPlacement";
+import { SAINT_PAGE_FIT, SHARED_FITS, churchBookFit, placementKey } from "@/lib/prayerPlacement";
+import { isRubricLine, prayedLines, rubricText, useBookPrayers } from "@/lib/churchBooks";
+import { CHURCH_BOOKS } from "@/content/churchBooks/types";
 import css from "./ChurchGuide.module.css";
 
 const LONG = "EEEE, MMMM d, yyyy";
@@ -397,6 +399,43 @@ function FastPage({ id }: { id: SeasonId }) {
 
 // Saint
 
+// Saints whose page also has a full prayer from a church prayer book, by the saint's id there (SAINT_PRAYERS).
+// St. John the Forerunner's page prayer is already the book's, so it is not listed.
+const BOOK_SAINT_IDS: Record<string, string> = {
+  "nicholas-the-wonderworker": "nicholas",
+  "herman-of-alaska": "herman",
+  "innocent-of-alaska": "innocent_alaska",
+  "archangel-michael": "michael",
+};
+
+function BookSaintSection({ saintId }: { saintId: string }) {
+  const { settings } = useSettings();
+  const prayers = useBookPrayers(settings.westernRite)?.filter((prayer) => prayer.saintId === saintId) ?? [];
+  if (!prayers.length) return null;
+  return (
+    <Section title="A longer prayer">
+      {prayers.map((prayer) => {
+        const fit = churchBookFit(prayer);
+        return (
+          <div key={prayer.id} className={css.seasonPrayer}>
+            <p className={css.dayTitle}>{prayer.title}</p>
+            <ListenButton name={prayer.title} lines={prayedLines(prayer.lines)} />
+            {prayer.lines.map((line, index) =>
+              isRubricLine(line) ? (
+                <p key={index} className={classes("rubric", css.prayer)}>{rubricText(line)}</p>
+              ) : (
+                <p key={index} className={classes("scripture-text", css.prayer)}>{line}</p>
+              ),
+            )}
+            <AddToMyPrayers prayer={fit ? { id: `churchbook:${prayer.id}`, title: prayer.title, fit } : null} className={css.addToPrayers} />
+            <p className={css.prayerSource}>{CHURCH_BOOKS[prayer.book].credit}</p>
+          </div>
+        );
+      })}
+    </Section>
+  );
+}
+
 function SaintPage({ slug }: { slug: string }) {
   const saint = GUIDE_SAINTS.find((item) => item.slug === slug)!;
   const feast = saintFeast(saint);
@@ -419,6 +458,7 @@ function SaintPage({ slug }: { slug: string }) {
           {saint.source ? `From ${saint.source}.` : "A short prayer written for this app."} Your parish has the saint&rsquo;s troparion and kontakion.
         </p>
       </Section>
+      {BOOK_SAINT_IDS[slug] ? <BookSaintSection saintId={BOOK_SAINT_IDS[slug]} /> : null}
       {feast ? (
         <Section title="Feast day">
           <p>

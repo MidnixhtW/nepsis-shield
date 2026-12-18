@@ -28,7 +28,9 @@ import { classes } from "@/lib/classes";
 import { prayerAnchor } from "@/lib/prayerSearch";
 import { AddToMyPrayers } from "@/components/app/AddToMyPrayers";
 import { BOOK_TITLES, type AddablePrayer } from "@/lib/myPrayers";
-import { BOOK_FITS, SAINT_CATEGORY_FITS, SHARED_FITS } from "@/lib/prayerPlacement";
+import { BOOK_FITS, SAINT_CATEGORY_FITS, SHARED_FITS, churchBookFit } from "@/lib/prayerPlacement";
+import { bookPrayerPlace, isRubricLine, prayedLines, rubricText, useBookPrayers } from "@/lib/churchBooks";
+import { CHURCH_BOOKS, type BookPrayer } from "@/content/churchBooks/types";
 import css from "./PrayerBook.module.css";
 import { morningTrinity, morningFather, morningTheotokos, morningAngel, morningPatron, eveningIntro, eveningFather, eveningChrist, eveningSpirit, eveningTheotokos, nightPrayer, theotokosShort, stMichaelInvocation, stMichaelBeforeWatch, stMichaelProtection, SAINT_PRAYERS, SAINT_FILTERS, sharedPrayerBasics, repentancePrayer, griefPrayer, absentFromLiturgyPrayer, thanksgivingPrayer, mercyPrayer, beforeMeals, afterMeals, ocaOccasions, favoritePrayerOptions, prayerSources } from "@/content/prayerBookTexts";
 
@@ -93,6 +95,92 @@ function SharedPrayerBlock({ prayer }: { prayer: SharedPrayer }) {
       <AddToMyPrayers prayer={add} className={css.addToPrayers} />
     </div>
   );
+}
+
+// A prayer from one of the church prayer books, with its credit under it. The texts load when their part of the book
+// is opened. Rubrics, kept in square brackets in the books' files, are shown as rubrics and are not read aloud.
+function BookLines({ lines }: { lines: string[] }) {
+  return (
+    <div className={`scripture-text ${css.lines} ${css.bookLines}`}>
+      {lines.map((line, index) =>
+        isRubricLine(line) ? (
+          <p key={index} className={classes("rubric", css.bookRubric)}>{rubricText(line)}</p>
+        ) : (
+          <p key={index}>{line}</p>
+        ),
+      )}
+    </div>
+  );
+}
+
+function BookCredit({ prayer }: { prayer: BookPrayer }) {
+  return <p className={css.credit}>{CHURCH_BOOKS[prayer.book].credit}</p>;
+}
+
+function bookAddable(prayer: BookPrayer): AddablePrayer | null {
+  const fit = churchBookFit(prayer);
+  return fit ? { id: `churchbook:${prayer.id}`, title: prayer.title, fit } : null;
+}
+
+function BookPrayerBlock({ prayer }: { prayer: BookPrayer }) {
+  const [reader] = useReader();
+  const lines = prayedLines(prayer.lines);
+  const spoken = prayerNarration(prayer.title, lines);
+  const part = { text: spokenText(spoken), audio: clipUrl(reader, spoken) ?? clipUrl(reader, lines) };
+  return (
+    <div className={classes(css.panel, css.tinted)} data-prayer={prayer.id}>
+      <div className={css.panelHeader}>
+        <h3 className={css.panelTitle}>{prayer.title}</h3>
+        <ListenButton name={prayer.title} parts={[part]} placement="end" className={css.listen} />
+      </div>
+      <BookLines lines={prayer.lines} />
+      <BookCredit prayer={prayer} />
+      <AddToMyPrayers prayer={bookAddable(prayer)} className={css.addToPrayers} />
+    </div>
+  );
+}
+
+/** The book prayers shown in one part of the prayer book. Prayers to a saint are shown with that saint instead. */
+function BookPrayers({ section }: { section: string }) {
+  const prayers = useBookPrayers(section === "western");
+  const [searchParams] = useSearchParams();
+  const find = searchParams.get("find");
+  // The prayer search links to a book prayer by its id; the texts arrive after the part opens, so scroll once they do.
+  useEffect(() => {
+    if (!prayers || !find || !prayers.some((prayer) => prayer.id === find)) return;
+    document.querySelector(`[data-prayer="${CSS.escape(find)}"]`)?.scrollIntoView({ block: "start" });
+  }, [prayers, find]);
+  if (!prayers) return null;
+  return prayers
+    .filter((prayer) => !prayer.saintId && bookPrayerPlace(prayer).section === section)
+    .map((prayer) => <BookPrayerBlock key={prayer.id} prayer={prayer} />);
+}
+
+/** A saint's full prayer from a church prayer book, under the short invocation. */
+function BookSaintPrayer({ saintId, western }: { saintId: string; western: boolean }) {
+  const [reader] = useReader();
+  const prayers = useBookPrayers(western);
+  return (prayers ?? [])
+    .filter((prayer) => prayer.saintId === saintId)
+    .map((prayer) => {
+      const lines = prayedLines(prayer.lines);
+      return (
+        <div key={prayer.id} className={css.bookSaint} data-prayer={prayer.id}>
+          <div className={css.panelHeader}>
+            <p className={css.sharedTitle}>{prayer.title}</p>
+            <ListenButton
+              name={prayer.title}
+              parts={[{ text: spokenText(lines), audio: clipUrl(reader, lines) }]}
+              placement="end"
+              className={css.listen}
+            />
+          </div>
+          <BookLines lines={prayer.lines} />
+          <BookCredit prayer={prayer} />
+          <AddToMyPrayers prayer={bookAddable(prayer)} className={css.addToPrayers} />
+        </div>
+      );
+    });
 }
 
 function LinkRow({
@@ -294,6 +382,19 @@ export function PrayerBook({ showRule = true }: { showRule?: boolean }) {
                 {WESTERN_PRAYERS.map((prayer) => (
                   <SharedPrayerBlock key={prayer.id} prayer={prayer} />
                 ))}
+                <BookPrayers section="western" />
+                <Link
+                  to="/pray?tab=psalter"
+                  className={css.devotionLink}
+                >
+                  The Psalter
+                </Link>
+                <Link
+                  to="/pray?tab=services"
+                  className={css.devotionLink}
+                >
+                  The Litany and the offices for the dying and the departed
+                </Link>
                 <Link
                   to="/pray?tab=rosary"
                   className={css.devotionLink}
@@ -365,6 +466,7 @@ export function PrayerBook({ showRule = true }: { showRule?: boolean }) {
                 <PrayerBlock title="To the Theotokos" lines={morningTheotokos} add={bookPrayer("morning:theotokos")} />
                 <PrayerBlock title="To the Guardian Angel" lines={morningAngel} add={bookPrayer("morning:angel")} />
                 <PrayerBlock title="To one's Patron Saint" lines={morningPatron} add={bookPrayer("morning:patron")} />
+                <BookPrayers section="morning" />
 
                 <Button
                   asChild
@@ -379,6 +481,17 @@ export function PrayerBook({ showRule = true }: { showRule?: boolean }) {
                     Full Morning Prayers (OCA)
                   </a>
                 </Button>
+              </div>
+            </AccordionContent>
+          </AccordionItem>
+
+          <AccordionItem value="day" id="prayer-section-day" className={classes(css.item, css.itemSpaced)}>
+            <AccordionTrigger className={classes(css.trigger, css.tinted)}>
+              <span>Through the day</span>
+            </AccordionTrigger>
+            <AccordionContent className={css.content}>
+              <div className={css.stack}>
+                <BookPrayers section="day" />
               </div>
             </AccordionContent>
           </AccordionItem>
@@ -419,6 +532,7 @@ export function PrayerBook({ showRule = true }: { showRule?: boolean }) {
             <AccordionContent className={css.content}>
               <div className={css.stack}>
                 <PrayerBlock title="Before sleep" lines={nightPrayer} add={bookPrayer("night:before-sleep")} />
+                <BookPrayers section="night" />
                 <Button
                   asChild
                   variant="outline"
@@ -438,7 +552,7 @@ export function PrayerBook({ showRule = true }: { showRule?: boolean }) {
 
           <AccordionItem value="occasions" id="prayer-section-occasions" className={classes(css.item, css.itemSpaced)}>
             <AccordionTrigger className={classes(css.trigger, css.tinted)}>
-              <span>OCA: Occasions</span>
+              <span>Occasions and needs</span>
             </AccordionTrigger>
             <AccordionContent className={css.content}>
               <div className={css.stack}>
@@ -452,6 +566,7 @@ export function PrayerBook({ showRule = true }: { showRule?: boolean }) {
                     ))}
                   </div>
                 </div>
+                <BookPrayers section="occasions" />
               </div>
             </AccordionContent>
           </AccordionItem>
@@ -489,6 +604,7 @@ export function PrayerBook({ showRule = true }: { showRule?: boolean }) {
               <div className={css.stack}>
                 <PrayerBlock title="Before meals" lines={beforeMeals} />
                 <PrayerBlock title="After meals" lines={afterMeals} />
+                <BookPrayers section="meals" />
 
                 <Button
                   asChild
@@ -598,6 +714,8 @@ export function PrayerBook({ showRule = true }: { showRule?: boolean }) {
 
                       <AddToMyPrayers prayer={{ id: `saint:${p.id}`, title: p.title, fit: SAINT_CATEGORY_FITS[p.category] }} className={css.addToPrayers} />
 
+                      <BookSaintPrayer saintId={p.id} western={settings.westernRite} />
+
                       {p.ocaTroparionUrl ? (
                         <Button
                           asChild
@@ -617,6 +735,8 @@ export function PrayerBook({ showRule = true }: { showRule?: boolean }) {
                     </div>
                   ))}
                 </div>
+
+                <BookPrayers section="saints" />
 
                 <div className={css.panel}>
                   <p className={css.panelText}>

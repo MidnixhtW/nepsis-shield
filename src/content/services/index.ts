@@ -1,16 +1,18 @@
 // The church services in the app: what each is, when it is prayed, where the text comes from.
 // The texts are loaded only when opened, so they do not slow the first visit.
 import type { ServiceText } from "./types";
-
-export type ServiceId = "compline" | "hours" | "akathist" | "three-canons" | "panikhida" | "fallen-warriors";
+import { CHURCH_BOOKS } from "../churchBooks/types";
 
 export type ServiceInfo = {
-  id: ServiceId;
+  /** "compline", or a church book service's id ("ritual-litany-of-the-saints"). */
+  id: string;
   title: string;
   when: string;
   summary: string;
   minutes: string;
   source: string;
+  /** Shown only to those who pray the Western Rite. */
+  westernOnly?: boolean;
   load: () => Promise<{ default: ServiceText }>;
 };
 
@@ -74,6 +76,27 @@ export const SERVICES: ServiceInfo[] = [
   },
 ];
 
-export function isServiceId(value: string | null): value is ServiceId {
-  return SERVICES.some((service) => service.id === value);
+// The offices from the church prayer books (src/content/churchBooks), all of them Western Rite. Their texts and
+// descriptions sit in one file per book, so the list itself loads with them, only for those who pray the Western Rite.
+let bookServices: Promise<ServiceInfo[]> | null = null;
+
+export function loadBookServices(): Promise<ServiceInfo[]> {
+  bookServices ??= Promise.all([import("../churchBooks/stAndrew"), import("../churchBooks/orthodoxRitual")]).then(
+    ([stAndrew, ritual]) =>
+      [...stAndrew.STANDREW_SERVICES, ...ritual.RITUAL_SERVICES].map((service) => ({
+        id: service.id,
+        title: service.title,
+        when: service.when,
+        summary: service.summary,
+        minutes: /^\d+$/.test(service.minutes) ? `${service.minutes} min` : service.minutes,
+        source: CHURCH_BOOKS[service.book].credit,
+        westernOnly: service.westernOnly,
+        load: () => Promise.resolve({ default: service.text }),
+      })),
+    (error) => {
+      bookServices = null;
+      throw error;
+    },
+  );
+  return bookServices;
 }

@@ -14,6 +14,17 @@ export const CURRENT_VERSION = __APP_VERSION__.replace(/\.0$/, "");
 // Newest first. Written for the people using the app, not for developers.
 export const RELEASE_NOTES: ReleaseNote[] = [
   {
+    version: "1.7",
+    date: "December 18, 2026",
+    title: "Prayers from four church books",
+    changes: [
+      "More than a hundred prayers from four prayer books, used with the blessing of the churches that publish them: Prayers for Morning, Day and Night (St. Tikhon's Monastery Press), A Book of Prayers (Sts. Cyril and Methodius Church, Terryville), the Saint Andrew Service Book and the Orthodox Ritual. Each prayer names its book.",
+      "New morning, daytime, meal and bedtime prayers, prayers for many needs, longer prayers before and after Communion, and full prayers to St Nicholas, St Herman, St Innocent and the guardian angel.",
+      "For the Western Rite: the whole Psalter read through the month, the Stations of the Cross as the Saint Andrew book prints them, the Litany, the Litany of the Saints, prayers for the dying and the Office of the Dead.",
+      "Parts that only a priest may say are left out.",
+    ],
+  },
+  {
     version: "1.6.3",
     date: "December 18, 2026",
     title: "St Basil and St John the Forerunner",

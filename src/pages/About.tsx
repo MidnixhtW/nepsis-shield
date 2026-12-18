@@ -10,6 +10,7 @@ import { CURRENT_VERSION } from "@/lib/releaseInfo";
 import { CONTACT_URL, OPERATOR_NAME } from "@/lib/publicSite";
 import { classes } from "@/lib/classes";
 import { COMMONS_CREDITS } from "@/lib/tilePictures";
+import { CHURCH_BOOKS, type ChurchBookId } from "@/content/churchBooks/types";
 import css from "./About.module.css";
 
 // One line per work: a Commons icon cut for both a tile and a saint is credited once.
@@ -37,6 +38,14 @@ function Source({ name, href, children }: { name: string; href: string; children
     </li>
   );
 }
+
+// What each church prayer book gives the app, said after its title and publisher.
+const CHURCH_BOOK_USE: Record<ChurchBookId, string> = {
+  "stm-2019": "Morning prayers, prayers through the day, at table and before sleep.",
+  "terryville-2014": "Prayers for many needs, to the saints, before and after Holy Communion, and for the departed.",
+  "st-andrew-1996": "Western Rite prayers, the Litany, the Stations of the Cross and the Psalter.",
+  "orthodox-ritual-2016": "Western Rite litanies, prayers for the dying and the offices for the departed.",
+};
 
 // About, set like the front matter of a prayer book: what it is, what it is not, who made it. Where the texts come
 // from sits folded at the end, for anyone who wants it.
@@ -161,6 +170,14 @@ export default function About() {
               The historic icons on Today, on the tiles and beside the saints, public-domain works kept on this site. Each
               is credited with its painter below.
             </Source>
+            {(Object.keys(CHURCH_BOOKS) as ChurchBookId[]).map((id) => (
+              <li key={id}>
+                <span className={css.sourceLink}>{CHURCH_BOOKS[id].title}</span>
+                <span className={css.quiet}>
+                  , {CHURCH_BOOKS[id].publisher}. Used with permission. {CHURCH_BOOK_USE[id]}
+                </span>
+              </li>
+            ))}
             <li className={css.quiet}>
               New King James Version® copyright © 1982 by Thomas Nelson. Brenton&rsquo;s Septuagint, the KJV, the WEB and the
               Douay-Rheims are in the public domain. Prayers are credited where they appear.

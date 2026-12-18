@@ -6,5 +6,6 @@
   { "name": "vendor-ui", "path": "dist/assets/vendor-ui-*.js", "gzip": true, "limit": "36 kB" },
   { "name": "vendor-utils", "path": "dist/assets/vendor-utils-*.js", "gzip": true, "limit": "30 kB" },
   { "name": "Main stylesheet", "path": "dist/assets/index-*.css", "gzip": true, "limit": "11 kB" },
-  { "name": "All JavaScript", "path": "dist/assets/*.js", "gzip": true, "limit": "645 kB" }
+  { "name": "All JavaScript", "path": ["dist/assets/*.js", "!dist/assets/{stTikhon,terryville,stAndrew,orthodoxRitual,standrewStations,standrewPsalter}-*.js"], "gzip": true, "limit": "645 kB" },
+  { "name": "Church prayer book texts (loaded when opened)", "path": "dist/assets/{stTikhon,terryville,stAndrew,orthodoxRitual,standrewStations,standrewPsalter}-*.js", "gzip": true, "limit": "160 kB" }
 ]
