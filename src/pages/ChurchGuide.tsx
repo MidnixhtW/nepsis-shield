@@ -25,6 +25,7 @@ import { MediaFast } from "@/components/app/MediaFast";
 import { useDailyCalendar } from "@/hooks/useDailyCalendar";
 import { ocaLivesUrl } from "@/content/myPatrons";
 import { ocaSaintSearchUrl } from "@/lib/patronSaints";
+import { OCA_LIFE_FOR_GUIDE_SAINT, ocaSaintPath } from "@/lib/ocaSaints";
 import { LOOK_AROUND_STATE, ONBOARDING_KEY } from "@/lib/appEvents";
 import { useSettings } from "@/hooks/useSettings";
 import { getTradition, isEasternCatholic, traditionWord } from "@/lib/tradition";
@@ -455,7 +456,8 @@ function SaintPage({ slug }: { slug: string }) {
           className={css.addToPrayers}
         />
         <p className={css.advice}>
-          {saint.source ? `From ${saint.source}.` : "A short prayer written for this app."} Your parish has the saint&rsquo;s troparion and kontakion.
+          {saint.source ? `From ${saint.source}.` : "A short prayer written for this app."}{" "}
+          {OCA_LIFE_FOR_GUIDE_SAINT[slug] ? "The troparion and kontakion are with the life below." : <>Your parish has the saint&rsquo;s troparion and kontakion.</>}
         </p>
       </Section>
       {BOOK_SAINT_IDS[slug] ? <BookSaintSection saintId={BOOK_SAINT_IDS[slug]} /> : null}
@@ -468,10 +470,16 @@ function SaintPage({ slug }: { slug: string }) {
         </Section>
       ) : null}
       <Section title="The life">
-        <a href={ocaSaintSearchUrl(saint.search)} target="_blank" rel="noopener noreferrer" className={css.external}>
-          Read the life on the OCA website <ExternalLink />
-          <span className="sr-only"> (opens in a new tab)</span>
-        </a>
+        {OCA_LIFE_FOR_GUIDE_SAINT[slug] ? (
+          <Link to={ocaSaintPath(OCA_LIFE_FOR_GUIDE_SAINT[slug])} className={css.external}>
+            Read the life, with the troparion and kontakion
+          </Link>
+        ) : (
+          <a href={ocaSaintSearchUrl(saint.search)} target="_blank" rel="noopener noreferrer" className={css.external}>
+            Read the life on the OCA website <ExternalLink />
+            <span className="sr-only"> (opens in a new tab)</span>
+          </a>
+        )}
       </Section>
       <KeepItInTheApp line="Keep this prayer with you and add the saint's feast as a name-day reminder." />
     </article>

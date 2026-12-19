@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
+import { useQuery } from "@tanstack/react-query";
 import { format, isSameDay } from "date-fns";
 import { Calendar, ChevronDown, ChevronRight, ExternalLink, Search } from "@/components/icons";
 import { useDailyCalendar } from "@/hooks/useDailyCalendar";
@@ -23,6 +24,8 @@ import { AddToMyPrayers } from "@/components/app/AddToMyPrayers";
 import { ListenButton } from "@/components/app/ListenButton";
 import { needTitle } from "@/lib/myPrayers";
 import { SAINT_PAGE_FIT, placementKey } from "@/lib/prayerPlacement";
+import { slugify } from "@/lib/churchGuide";
+import { OCA_LIFE_FOR_GUIDE_SAINT, fetchOcaIndex, ocaDayKeyOf, ocaDayPath, ocaSaintPath } from "@/lib/ocaSaints";
 import css from "./Saints.module.css";
 
 // The button reads "Copied" for two seconds; only a failure gets a toast.
@@ -53,7 +56,7 @@ const MONTHS = ["January", "February", "March", "April", "May", "June", "July", 
 // One saint in the list: the round mark, the name in the heading face, the date, one line, and where it opens. A saint
 // with a page here opens it; the rest open the life on the OCA's website, and say so under the name.
 function SaintRow({ saint, today }: { saint: BrowsedSaint; today: Date }) {
-  const leaves = !saint.slug;
+  const leaves = !saint.slug && !saint.ocaId;
   const isToday = saint.today || (saint.date ? isSameDay(saint.date, today) : false);
   const inner = (
     <>
@@ -80,8 +83,8 @@ function SaintRow({ saint, today }: { saint: BrowsedSaint; today: Date }) {
   );
   return (
     <li>
-      {saint.slug ? (
-        <Link to={`/saints/${saint.slug}`} className={css.saintRow}>
+      {saint.slug || saint.ocaId ? (
+        <Link to={saint.slug ? `/saints/${saint.slug}` : ocaSaintPath(saint.ocaId!)} className={css.saintRow}>
           {inner}
           <ChevronRight className={css.rowGlyph} />
         </Link>
@@ -121,11 +124,15 @@ export default function Saints() {
   }, [currentDaily]);
 
   const saintSearch = search.trim();
+  // The OCA's saints are searched too; their list loads with the first search, not with the page.
+  // Once loaded it stays in the query cache, so clearing the search does not drop it.
+  const ocaIndex = useQuery({ queryKey: ["oca-index"], queryFn: fetchOcaIndex, enabled: Boolean(saintSearch), staleTime: Infinity });
   const year = churchDate(today, settings.calendarMode).getFullYear();
   const saints = useMemo(
-    () => browseSaints({ query: saintSearch, month, calendar: settings.calendarMode, year, currentDaily }),
-    [saintSearch, month, settings.calendarMode, year, currentDaily],
+    () => browseSaints({ query: saintSearch, month, calendar: settings.calendarMode, year, currentDaily, oca: ocaIndex.data }),
+    [saintSearch, month, settings.calendarMode, year, currentDaily, ocaIndex.data],
   );
+  const todaysLives = ocaDayPath(ocaDayKeyOf(churchDate(today, settings.calendarMode)));
   const localResults = useMemo(() => searchLocalSaintLibrary(saintSearch, currentDaily), [saintSearch, currentDaily]);
   const matchingPatronNeeds = localResults.patrons;
   const visiblePatronNeeds = saintSearch || showAllPatrons ? matchingPatronNeeds : matchingPatronNeeds.slice(0, 6);
@@ -236,6 +243,9 @@ export default function Saints() {
             ) : (
               <p className={css.status}>No saints listed.</p>
             )}
+            <Link to={todaysLives} className={classes(css.inlineLink, css.dayLink)}>
+              Lives and hymns of today&rsquo;s saints
+            </Link>
             {easternCatholic && todaysCalendar.length ? (
               <p className={classes(css.quiet, css.blockNote)}>
                 From the Orthodox calendar (OCA). Your eparchy&rsquo;s calendar may list different saints.
@@ -289,11 +299,17 @@ export default function Saints() {
                     <div className={css.patronActions}>
                       <CopyPrayerButton prayer={item.prayer} />
                       <AddToMyPrayers prayer={{ id: `need:${placementKey(item.need)}`, title: needTitle(item.saints, item.need), fit: SAINT_PAGE_FIT }} />
-                      <Button asChild variant="ghost" size="sm">
-                        <a href={ocaSaintSearchUrl(item.search)} target="_blank" rel="noopener noreferrer">
-                          Read life <ExternalLink className={css.iconAfter} /><span className="sr-only"> (opens in a new tab)</span>
-                        </a>
-                      </Button>
+                      {OCA_LIFE_FOR_GUIDE_SAINT[slugify(item.saints)] ? (
+                        <Button asChild variant="ghost" size="sm">
+                          <Link to={ocaSaintPath(OCA_LIFE_FOR_GUIDE_SAINT[slugify(item.saints)])}>Read life</Link>
+                        </Button>
+                      ) : (
+                        <Button asChild variant="ghost" size="sm">
+                          <a href={ocaSaintSearchUrl(item.search)} target="_blank" rel="noopener noreferrer">
+                            Read life <ExternalLink className={css.iconAfter} /><span className="sr-only"> (opens in a new tab)</span>
+                          </a>
+                        </Button>
+                      )}
                     </div>
                   </div>
                 </details>

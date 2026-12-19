@@ -390,3 +390,11 @@
   flex-shrink: 0;
   color: hsl(var(--ink-soft));
 }
+
+/* Under today's list: the way to the day's lives and hymns in the app, a full tap tall. */
+.dayLink {
+  display: inline-flex;
+  min-height: var(--tap);
+  align-items: center;
+  margin-top: var(--space-2);
+}

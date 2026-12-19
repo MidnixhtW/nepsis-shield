@@ -14,6 +14,17 @@ export const CURRENT_VERSION = __APP_VERSION__.replace(/\.0$/, "");
 // Newest first. Written for the people using the app, not for developers.
 export const RELEASE_NOTES: ReleaseNote[] = [
   {
+    version: "1.8",
+    date: "December 19, 2026",
+    title: "Every saint of the year",
+    changes: [
+      "Every saint on the OCA calendar now has a page in the app, with the troparion and kontakion and the life, from the Orthodox Church in America, used with permission.",
+      "Open any day to see all its saints, or search for a saint by name. Old Calendar dates follow your setting.",
+      "A day you open once stays on your phone for when you have no signal.",
+      "The lives are still being added. Until a saint's life arrives, the page has the hymns and a link to the life on oca.org.",
+    ],
+  },
+  {
     version: "1.7",
     date: "December 18, 2026",
     title: "Prayers from four church books",

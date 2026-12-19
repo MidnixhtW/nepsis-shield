@@ -36,6 +36,7 @@ const Settings = lazy(() => import("@/pages/Settings"));
 const PhilokaliaGuide = lazy(() => import("@/pages/PhilokaliaGuide"));
 const ChurchGuide = lazy(() => import("@/pages/ChurchGuide"));
 const Pause = lazy(() => import("@/pages/Pause"));
+const OcaSaints = lazy(() => import("@/pages/OcaSaints"));
 
 // One retry while online, none offline: without a signal three retries with backoff only hold a loading skeleton
 // for eight seconds before the offline message the reader needs (the Bible reader on a plane).
@@ -80,6 +81,8 @@ const App = () => (
             <Route path="/release-notes" element={<RouteShell section="me"><ReleaseNotes /></RouteShell>} />
             <Route path="/settings" element={<RouteShell section="me"><Settings /></RouteShell>} />
             <Route path="/saints" element={<RouteShell section="learn"><Saints /></RouteShell>} />
+            <Route path="/saints/oca/day/:day" element={<RouteShell section="learn"><OcaSaints view="day" /></RouteShell>} />
+            <Route path="/saints/oca/:id" element={<RouteShell section="learn"><OcaSaints view="saint" /></RouteShell>} />
             <Route path="/saints/:slug" element={<RouteShell section="learn"><ChurchGuide /></RouteShell>} />
             <Route path="/feasts" element={<RouteShell section="learn"><ChurchGuide /></RouteShell>} />
             <Route path="/feasts/:slug" element={<RouteShell section="learn"><ChurchGuide /></RouteShell>} />

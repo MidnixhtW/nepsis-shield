@@ -14,6 +14,14 @@
       "destination": "/:page.html"
     },
     {
+      "source": "/saints/oca/:id(\\d+)",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/saints/oca/day/:day(\\d\\d-\\d\\d)",
+      "destination": "/index.html"
+    },
+    {
       "source": "/:section(feasts|fasts|saints)/:slug",
       "destination": "/:section/:slug.html"
     },

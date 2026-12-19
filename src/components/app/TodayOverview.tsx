@@ -39,6 +39,7 @@ import { ShieldTriggers } from "@/components/app/ShieldTriggers";
 import { TraditionPrompt } from "@/components/app/TraditionPicker";
 import { fastingAdvice, getTradition, isEasternCatholic, traditionChosen, westernSeasonLine } from "@/lib/tradition";
 import { churchDate, orthodoxPascha, westernPascha } from "@/lib/fastingSeasons";
+import { ocaDayKeyOf, ocaDayPath } from "@/lib/ocaSaints";
 import { nameDaySaints } from "@/content/nameDaySaints";
 import { buildOcaDailyUrl, readingText } from "@/lib/orthocal";
 import { isWarriorSaint } from "@/lib/warriorSaints";
@@ -296,6 +297,7 @@ export function TodayOverview({ onNavigate, onOpenRoute }: {
             )}
             <div className={css.sourceActions}>
               <Button variant="outline" size="sm" onClick={() => onOpenRoute?.("/saints")}>All saints</Button>
+              <Button variant="outline" size="sm" onClick={() => onOpenRoute?.(ocaDayPath(ocaDayKeyOf(church)))}>Lives and hymns</Button>
               <Button asChild variant="ghost" size="sm">
                 <a href={sourceUrl} target="_blank" rel="noopener noreferrer"><span className="sr-only"> (opens in a new tab) </span>Full calendar <ExternalLink /></a>
               </Button>

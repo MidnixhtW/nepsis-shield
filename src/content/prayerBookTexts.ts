@@ -160,7 +160,7 @@ export const SAINT_PRAYERS: SaintPrayer[] = [
     category: "martyrs",
     lines: ["Holy Great Martyr George, pray to God for us."],
     ocaTroparionUrl:
-      "https://www.oca.org/saints/troparia/2020/07/03/205460-saint-george-the-god-bearer",
+      "https://www.oca.org/saints/troparia/2028/04/23/101184-greatmartyr-victory-bearer-and-wonderworker-george",
   },
   {
     id: "demetrios_thessaloniki",

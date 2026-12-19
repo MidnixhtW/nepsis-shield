@@ -5,6 +5,7 @@ import { fixedDate } from "@/lib/fastingSeasons";
 import { nameDaySaints } from "@/content/nameDaySaints";
 import { WESTERN_SAINTS } from "@/content/westernSaints";
 import { findPatronNeeds, patronNeeds, scorePatronNeed, tokenizeSaintQuery, type PatronNeed } from "@/lib/patronSaints";
+import type { OcaIndexEntry } from "@/lib/ocaSaints";
 
 const DAILY_SAINT_INDEX_KEY = "saints:daily-index:v1";
 const MAX_STORED_DAYS = 370;
@@ -209,7 +210,7 @@ export type LibrarySaint = {
 };
 
 /** A saint the browser lists, with the civil date of the feast on the person's calendar this year. */
-export type BrowsedSaint = LibrarySaint & { date: Date | null; today?: boolean; dateKey?: string };
+export type BrowsedSaint = LibrarySaint & { date: Date | null; today?: boolean; dateKey?: string; ocaId?: string };
 
 let library: LibrarySaint[] | null = null;
 
@@ -368,6 +369,8 @@ export function browseSaints(params: {
   calendar: CalendarMode;
   year: number;
   currentDaily?: { dateKey: string; calendarMode: CalendarMode; saints: string[]; sourceUrl: string };
+  /** The OCA's saints (public/saints/oca/index.json), searched once loaded. */
+  oca?: OcaIndexEntry[];
 }): BrowsedSaint[] {
   const query = params.query.trim();
   const withDates: BrowsedSaint[] = saintLibrary().map((saint) => ({
@@ -378,11 +381,13 @@ export function browseSaints(params: {
 
   if (!query) return withDates.filter(inMonth).sort(compareDates);
 
-  const scored = withDates
+  const ranked = withDates
     .map((saint) => ({ saint, score: scoreLibrarySaint(saint, query) }))
     .filter((item) => item.score > 0 && inMonth(item.saint))
-    .sort((a, b) => b.score - a.score || compareDates(a.saint, b.saint))
-    .map((item) => item.saint);
+    .sort((a, b) => b.score - a.score || compareDates(a.saint, b.saint));
+  const scored = ranked.map((item) => item.saint);
+  // Saints whose name holds the whole search; the rest share only some of its words.
+  const close = new Set(ranked.filter((item) => item.score >= 8).map((item) => item.saint.id));
 
   const known = new Set(scored.map((saint) => normalizeName(saint.name)));
   const fromCalendar = searchLocalSaintNames(query, params.currentDaily)
@@ -403,5 +408,60 @@ export function browseSaints(params: {
     })
     .filter((saint) => !params.month || (saint.date ? saint.date.getMonth() + 1 === params.month : false));
 
-  return [...scored, ...fromCalendar];
+  for (const saint of fromCalendar) known.add(normalizeName(saint.name));
+  const fromOca = params.oca
+    ? searchOcaIndex(params.oca, query)
+        .filter((entry) => !known.has(normalizeName(entry[1])))
+        .map<BrowsedSaint>(([id, name, key]) => {
+          const [month, day] = key.split("-").map(Number);
+          return {
+            id: `oca:${id}`,
+            name,
+            month,
+            day,
+            search: name,
+            haystack: name.toLowerCase(),
+            date: fixedDate(params.year, month, day, params.calendar),
+            ocaId: id,
+          };
+        })
+        .filter(inMonth)
+    : [];
+
+  // An OCA saint whose title holds the whole search comes before library saints that share only a word of it.
+  const phrase = normalizeName(plainWords(query));
+  const ocaClose = fromOca.filter((saint) => normalizeName(plainWords(saint.name)).includes(phrase));
+  const ocaRest = fromOca.filter((saint) => !ocaClose.includes(saint));
+  return [
+    ...scored.filter((saint) => close.has(saint.id)),
+    ...ocaClose,
+    ...scored.filter((saint) => !close.has(saint.id)),
+    ...fromCalendar,
+    ...ocaRest,
+  ];
+}
+
+function plainWords(text: string) {
+  return text
+    .toLowerCase()
+    .normalize("NFKD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/[’']/g, "");
+}
+
+/**
+ * The OCA saints whose title holds every word of the search (accents ignored), the closest first: the whole search
+ * in the title, then the shorter title.
+ */
+export function searchOcaIndex(index: OcaIndexEntry[], query: string, limit = 40): OcaIndexEntry[] {
+  const tokens = tokenizeSaintQuery(plainWords(query));
+  if (!tokens.length) return [];
+  const phrase = normalizeName(plainWords(query));
+  return index
+    .map((entry) => ({ entry, title: plainWords(entry[1]) }))
+    .filter(({ title }) => tokens.every((token) => title.includes(token)))
+    .map(({ entry, title }) => ({ entry, score: (normalizeName(title).includes(phrase) ? 10 : 0) - title.length / 200 }))
+    .sort((a, b) => b.score - a.score || a.entry[2].localeCompare(b.entry[2]))
+    .slice(0, limit)
+    .map(({ entry }) => entry);
 }

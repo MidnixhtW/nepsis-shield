@@ -1,5 +1,7 @@
-const CACHE_NAME = "nepsis-shield-pwa-v40";
+const CACHE_NAME = "nepsis-shield-pwa-v41";
 const NAVIGATION_TIMEOUT_MS = 4000;
+// Not versioned with the app: the OCA saints' days kept here survive updates (see the fetch handler).
+const OCA_CACHE = "nepsis-saints-oca-v1";
 const APP_SHELL = [
   "/",
   "/today",
@@ -84,6 +86,22 @@ self.addEventListener("fetch", (event) => {
   if (url.pathname.startsWith("/api/")) return;
   // Recorded prayers stream with range requests, which the cache below does not handle; let the browser fetch them.
   if (url.pathname.startsWith("/audio/")) return;
+
+  // The OCA lives (public/saints/oca, one file per day) are too large to download with the app. A day is kept the
+  // first time it is opened, in a cache of its own that app updates leave in place, and is read from there after.
+  // With a signal the kept copy is refreshed in the background, so lives added since show the next time.
+  if (url.pathname.startsWith("/saints/oca/") && url.pathname.endsWith(".json")) {
+    const kept = caches.open(OCA_CACHE).then((cache) => cache.match(request, { ignoreVary: true }).then((cached) => ({ cache, cached })));
+    const refresh = kept.then(({ cache }) =>
+      fetch(request).then((response) => {
+        if (response.ok) return cache.put(request, response.clone()).then(() => response);
+        return response;
+      }),
+    );
+    event.waitUntil(refresh.catch(() => undefined));
+    event.respondWith(kept.then(({ cached }) => cached || refresh));
+    return;
+  }
 
   if (request.mode === "navigate") {
     const saved = async () =>

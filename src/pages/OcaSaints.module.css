@@ -1,0 +1,204 @@
+.lead {
+  margin-top: calc(var(--space-2) * -1);
+  font-size: var(--text-base);
+  line-height: var(--leading-body);
+  color: hsl(var(--ink) / 0.85);
+}
+
+.status {
+  margin-top: var(--space-4);
+  font-size: var(--text-sm);
+  line-height: var(--leading-body);
+  color: hsl(var(--ink-soft));
+}
+
+.sectionTitle {
+  font-family: var(--font-heading);
+  font-size: var(--text-lg);
+  line-height: var(--leading-snug);
+  font-weight: 600;
+}
+
+/* A troparion or kontakion: its name, the tone as a small label, then the hymn as verse, a line to each phrase. */
+.hymn {
+  margin-top: var(--space-6);
+}
+
+.hymnTitle {
+  composes: sectionTitle;
+}
+
+.tone {
+  margin-top: var(--space-1);
+  font-size: var(--text-xs);
+  line-height: var(--leading-snug);
+  font-weight: 500;
+  color: hsl(var(--ink-soft));
+}
+
+.note {
+  margin-top: var(--space-2);
+  font-size: var(--text-sm);
+  font-style: italic;
+  line-height: var(--leading-body);
+  color: hsl(var(--ink-soft));
+}
+
+.verse {
+  margin-top: var(--space-3);
+  font-size: var(--text-base);
+  line-height: 1.7;
+  color: hsl(var(--ink));
+}
+
+.life {
+  margin-top: var(--space-6);
+}
+
+.lifeText {
+  margin-top: var(--space-3);
+  display: grid;
+  gap: var(--space-3);
+  font-size: var(--text-base);
+  line-height: var(--leading-body);
+  color: hsl(var(--ink));
+  max-width: 42rem;
+}
+
+.lifeText sup {
+  font-size: 0.7em;
+  line-height: 0;
+}
+
+.inlineLink {
+  color: hsl(var(--ink));
+  text-decoration: underline;
+  text-decoration-color: hsl(var(--gilt) / 0.7);
+  text-underline-offset: 3px;
+}
+
+@media (hover: hover) {
+  .inlineLink:hover {
+    text-decoration-color: hsl(var(--ink));
+  }
+}
+
+.credit {
+  margin-top: var(--space-6);
+  padding-top: var(--space-4);
+  border-top: 1px solid hsl(var(--rule) / 0.6);
+  display: grid;
+  gap: var(--space-1);
+  font-size: var(--text-sm);
+  line-height: var(--leading-body);
+  color: hsl(var(--ink-soft));
+}
+
+.quietLink {
+  display: inline-flex;
+  min-height: var(--tap);
+  width: fit-content;
+  align-items: center;
+  gap: var(--space-2);
+  color: hsl(var(--ink-soft));
+  text-decoration: underline;
+  text-decoration-color: hsl(var(--rule));
+  text-underline-offset: 3px;
+}
+
+@media (hover: hover) {
+  .quietLink:hover {
+    color: hsl(var(--ink));
+  }
+}
+
+.glyph {
+  width: 1rem;
+  height: 1rem;
+  flex-shrink: 0;
+}
+
+.daySection {
+  margin-top: var(--space-6);
+}
+
+.dayList {
+  margin-top: var(--space-3);
+  border-block: 1px solid hsl(var(--rule) / 0.6);
+}
+
+.dayList > li + li {
+  border-top: 1px solid hsl(var(--rule) / 0.6);
+}
+
+.dayRow {
+  display: flex;
+  min-height: var(--tap);
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-1);
+  color: hsl(var(--ink));
+  text-decoration: none;
+  transition: background-color var(--fast) var(--ease);
+}
+
+@media (hover: hover) {
+  .dayRow:hover {
+    background-color: hsl(var(--hover));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dayRow {
+    transition: none;
+  }
+}
+
+.dayText {
+  display: grid;
+  min-width: 0;
+  flex: 1;
+  gap: 0.125rem;
+}
+
+.dayName {
+  font-family: var(--font-heading);
+  font-size: var(--text-base);
+  line-height: var(--leading-snug);
+  font-weight: 600;
+  overflow-wrap: break-word;
+}
+
+.dayNote {
+  font-size: var(--text-sm);
+  line-height: var(--leading-snug);
+  color: hsl(var(--ink-soft));
+}
+
+.rowGlyph {
+  width: 1rem;
+  height: 1rem;
+  flex-shrink: 0;
+  color: hsl(var(--ink-soft));
+}
+
+.dayNav {
+  margin-top: var(--space-6);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.dayStep {
+  display: inline-flex;
+  min-height: var(--tap);
+  align-items: center;
+  gap: var(--space-1);
+  padding-inline: var(--space-2);
+  font-size: var(--text-sm);
+  color: hsl(var(--ink));
+  text-decoration: underline;
+  text-decoration-color: hsl(var(--rule));
+  text-underline-offset: 3px;
+}

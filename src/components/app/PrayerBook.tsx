@@ -31,6 +31,7 @@ import { BOOK_TITLES, type AddablePrayer } from "@/lib/myPrayers";
 import { BOOK_FITS, SAINT_CATEGORY_FITS, SHARED_FITS, churchBookFit } from "@/lib/prayerPlacement";
 import { bookPrayerPlace, isRubricLine, prayedLines, rubricText, useBookPrayers } from "@/lib/churchBooks";
 import { CHURCH_BOOKS, type BookPrayer } from "@/content/churchBooks/types";
+import { ocaSaintPath } from "@/lib/ocaSaints";
 import css from "./PrayerBook.module.css";
 import { morningTrinity, morningFather, morningTheotokos, morningAngel, morningPatron, eveningIntro, eveningFather, eveningChrist, eveningSpirit, eveningTheotokos, nightPrayer, theotokosShort, stMichaelInvocation, stMichaelBeforeWatch, stMichaelProtection, SAINT_PRAYERS, SAINT_FILTERS, sharedPrayerBasics, repentancePrayer, griefPrayer, absentFromLiturgyPrayer, thanksgivingPrayer, mercyPrayer, beforeMeals, afterMeals, ocaOccasions, favoritePrayerOptions, prayerSources } from "@/content/prayerBookTexts";
 
@@ -437,14 +438,7 @@ export function PrayerBook({ showRule = true }: { showRule?: boolean }) {
                       </a>
                     </Button>
                     <Button asChild variant="outline" size="sm" className={css.outlined}>
-                      <a
-                        href="https://www.oca.org/saints/lives/2021/11/08/103244-synaxis-of-the-archangel-michael-and-the-other-bodiless-powers"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                      >
-                        Life & feast note (OCA)
-                        <ExternalLink />
-                      </a>
+                      <Link to={ocaSaintPath("103244")}>The feast and its hymns</Link>
                     </Button>
                   </div>
                 </div>
