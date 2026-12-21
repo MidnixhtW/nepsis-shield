@@ -20,7 +20,7 @@ import {
 import { FEAST_AFTER_FAST, dateOnly, fixedDate, journeyDay, seasonFastingNote, type ChurchCalendar, type SeasonId, type SeasonInstance } from "@/lib/fastingSeasons";
 import { SHARED_PRAYERS, type SharedPrayer } from "@/content/sharedPrayers";
 import { fastBadge } from "@/components/app/DayIconBanner";
-import { FastRemindersButton, ShareSeasonButton } from "@/components/app/SeasonJourneyCard";
+import { FastRemindersButton, ShareSeasonButton } from "@/components/app/SeasonActions";
 import { MediaFast } from "@/components/app/MediaFast";
 import { useDailyCalendar } from "@/hooks/useDailyCalendar";
 import { ocaLivesUrl } from "@/content/myPatrons";

@@ -1,9 +1,5 @@
+/* One column, like the page of a church calendar: the day, its prayer, then sections parted by a thin rule. */
 .page {
-  display: grid;
-  gap: var(--space-6);
-}
-
-.columns {
   display: grid;
   align-items: start;
   gap: var(--space-6);
@@ -15,79 +11,136 @@
   gap: var(--space-5);
 }
 
-/* Small phones tighten so Begin and the shield prayers fit on the first screen. */
-@media (max-width: 39.99rem) and (max-height: 760px) {
-  .lead {
-    gap: var(--space-3);
-  }
-}
-
-/* Two columns on a wide screen: the cards, the Fathers and the one invitation on the left; the Church's day, the rule
-   of prayer and "When it's hard" on the right, so both columns end at about the same height. The last row takes any
-   extra height, so the right column has no gaps. */
-@media (min-width: 64rem) {
-  .columns {
-    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
-    grid-template-rows: auto auto 1fr;
-    grid-template-areas:
-      "lead rest"
-      "lead rule"
-      "lead hard";
-    gap: var(--space-6);
-  }
-
-  .lead {
-    grid-area: lead;
-  }
-
-  .rest {
-    grid-area: rest;
-  }
-
-  .rule {
-    grid-area: rule;
-  }
-
-  .hard {
-    grid-area: hard;
-  }
-}
-
-/* The featured cards and, just under their dots, the day's feast or season. */
-.featured {
+.rest {
   display: grid;
   min-width: 0;
-  gap: var(--space-2);
+  gap: var(--space-6);
 }
 
-.rest {
-  min-width: 0;
-}
+/* On a wide screen the day and its prayer stay in view on the left while the rest is read. */
+@media (min-width: 64rem) {
+  .page {
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr);
+    gap: calc(var(--space-6) * 2);
+  }
 
-.western {
-  padding-bottom: var(--space-5);
+  .lead {
+    position: sticky;
+    top: calc(var(--tap) + var(--space-6));
+  }
+
+  .rest > .section:first-child {
+    border-top: 0;
+    padding-top: 0;
+  }
 }
 
 .section {
-  padding-block: var(--space-6);
+  min-width: 0;
+  border-top: 1px solid hsl(var(--rule) / 0.8);
+  padding-top: var(--space-5);
 }
 
-.saintsFast {
-  scroll-margin-top: 6rem;
-}
-
-.sectionTitle {
+.title {
   font-size: var(--text-xl);
-  line-height: var(--leading-snug);
+  line-height: var(--leading-tight);
 }
 
-/* The h3s in "The Church today" sit a step under its h2. */
-.rest .sectionTitle {
+.rows {
+  margin-top: var(--space-2);
+}
+
+/* A reading or a saint: a plain line in the reading face, a finger tall. */
+.row {
+  display: flex;
+  min-height: var(--tap);
+  align-items: center;
+  padding-block: var(--space-1);
+  font-family: var(--font-heading);
   font-size: var(--text-lg);
+  line-height: 1.3;
+  font-variant-numeric: oldstyle-nums;
+  text-decoration: none;
+}
+
+@media (hover: hover) {
+  a.row:hover {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.25em;
+  }
+}
+
+.verse {
+  margin-top: var(--space-3);
+}
+
+.verseText {
+  font-size: var(--text-lg);
+  line-height: 1.5;
+}
+
+/* Clears the red initial when the verse is only a line long. */
+.verseFoot {
+  clear: both;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 var(--space-4);
+}
+
+/* No padding on its outer side, so its word ends where the text does. */
+.verseFoot > button {
+  padding-right: 0;
+}
+
+.reference {
+  font-family: var(--font-heading);
+  font-style: italic;
+  font-size: var(--text-base);
+  line-height: var(--leading-snug);
+  color: hsl(var(--ink-soft));
+}
+
+.patron {
+  display: block;
+  font-family: var(--font-ui);
+  font-size: var(--text-xs);
+  line-height: var(--leading-snug);
+  color: hsl(var(--ink-soft));
+}
+
+.lifeSummary {
+  cursor: pointer;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.chevron {
+  width: 1rem;
+  height: 1rem;
+  flex-shrink: 0;
+  color: hsl(var(--ink-soft));
+  transition: transform var(--fast) var(--ease);
+}
+
+.life[open] .chevron {
+  transform: rotate(180deg);
+}
+
+.lifeBody {
+  padding-block: var(--space-1) var(--space-4);
+  font-size: var(--text-base);
+}
+
+.lifeBody > * + * {
+  margin-top: var(--space-3);
 }
 
 .note {
   margin-top: var(--space-1);
+  font-family: var(--font-ui);
   font-size: var(--text-sm);
   line-height: var(--leading-body);
   color: hsl(var(--ink-soft));
@@ -97,170 +150,46 @@
   margin-top: var(--space-3);
 }
 
-.passages {
+.quietRow {
   margin-top: var(--space-2);
-  font-size: var(--text-base);
-  line-height: var(--leading-body);
-  font-weight: 600;
-}
-
-.gospel {
-  margin-top: var(--space-3);
-  font-size: var(--text-base);
-  line-height: var(--leading-body);
-  color: hsl(var(--ink) / 0.9);
-}
-
-.unavailable {
-  margin-top: var(--space-2);
-  font-size: var(--text-sm);
-  line-height: var(--leading-body);
-  color: hsl(var(--ink-soft));
-}
-
-.sectionButton {
-  margin-top: var(--space-4);
-}
-
-.saints {
-  margin-top: var(--space-3);
-  display: grid;
-  gap: var(--space-3);
-}
-
-.saintList {
-  display: grid;
-  gap: var(--space-2);
-  font-size: var(--text-base);
-  line-height: var(--leading-body);
-}
-
-.patron {
-  margin-top: var(--space-1);
-  display: flex;
-  width: fit-content;
-  align-items: center;
-  font-size: var(--text-xs);
-  line-height: var(--leading-snug);
-  font-weight: 600;
-  color: hsl(var(--gilt));
-}
-
-.lives {
-  display: grid;
-  gap: var(--space-2);
-}
-
-.livesLabel {
-  font-size: var(--text-sm);
-  line-height: var(--leading-body);
-  font-weight: 600;
-  color: hsl(var(--ink-soft));
-}
-
-.life {
-  border: 1px solid hsl(var(--rule) / 0.6);
-  border-radius: var(--radius);
-  background: hsl(var(--wash) / 0.2);
-}
-
-.lifeSummary {
-  display: flex;
-  min-height: var(--tap);
-  cursor: pointer;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-3);
-  padding: var(--space-2) var(--space-4);
-  border-radius: var(--radius);
-  font-size: var(--text-base);
-  line-height: var(--leading-body);
-  font-weight: 600;
-}
-
-.lifeChevron {
-  width: 1rem;
-  height: 1rem;
-  flex-shrink: 0;
-  color: hsl(var(--gilt));
-  transition: transform var(--fast) var(--ease);
-}
-
-.life[open] .lifeChevron {
-  transform: rotate(180deg);
-}
-
-.lifeBody {
-  padding-inline: var(--space-4);
-  padding-bottom: var(--space-4);
-  font-size: var(--text-base);
-  line-height: var(--leading-body);
-}
-
-.lifeBody > * + * {
-  margin-top: var(--space-3);
-}
-
-.fast {
-  font-size: var(--text-base);
-  line-height: var(--leading-body);
-}
-
-.sourceActions {
-  margin-top: var(--space-4);
   display: flex;
   flex-wrap: wrap;
-  gap: var(--space-2);
+  gap: 0 var(--space-5);
 }
 
-.hard {
-  min-width: 0;
+/* A text link a finger tall. */
+.quiet {
+  display: inline-flex;
+  min-height: var(--tap);
+  align-items: center;
+  gap: var(--space-1);
+  font-size: var(--text-sm);
+  color: hsl(var(--ink-soft));
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.25em;
 }
 
-/* Each band of Today opens on a rule and a plain title: The Church today, Your rule. */
-.bandTitle {
-  padding-top: var(--space-4);
-  border-top: var(--hairline);
-  font-size: var(--text-xl);
-  line-height: var(--leading-snug);
+.quiet svg {
+  width: 0.875rem;
+  height: 0.875rem;
 }
 
-.triggers {
-  margin-top: var(--space-3);
-}
-
-.rule {
-  min-width: 0;
-}
-
-/* Now that the band sits high on the page, it is left out while none of its cards has anything to show. */
-.rule:not(:has(.ruleColumn > *)) {
-  display: none;
-}
-
-.ruleGrid {
-  margin-top: var(--space-5);
-  display: grid;
-  align-items: start;
-  gap: var(--space-5);
-}
-
-/* Two columns on a tablet. From 64rem the rule sits under "The Church today" in the right column, as one. */
-@media (min-width: 48rem) and (max-width: 63.99rem) {
-  .ruleGrid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+@media (hover: hover) {
+  .quiet:hover {
+    color: hsl(var(--ink));
   }
 }
 
-.ruleColumn {
-  display: grid;
+/* Takes no room on a day when none of its cards shows. The holder of the day's occasions is always there, so the
+   block opens for a second card or for an occasion inside that holder. */
+.yours {
+  display: none;
   min-width: 0;
   gap: var(--space-5);
 }
 
-/* The day's order opens the band; the band title above already gives it room. */
-.ruleColumn > :first-child {
-  margin-top: 0;
+.yours:has(> :nth-child(2)),
+.yours:has([data-moment] > *) {
+  display: grid;
 }
-
-/* The reset sits under the prayers for the moment as a ruled row, not a box. */

@@ -122,8 +122,10 @@ export function dayIcon(day: Date, calendar: ChurchCalendar): DayIcon {
     case "pentecost":
       return { title: "The week of Pentecost", kind: "season", ...ICONS.pentecost };
     case "theotokos":
-    case "nativity-fast":
       return { title, kind: "season", ...ICONS.vladimir };
+    case "nativity-fast":
+      // From the Forefeast on 20 December the hymns already call Bethlehem to make ready, so the feast's own icon shows.
+      return { title, kind: "season", ...(church.getMonth() === 11 && church.getDate() >= 20 ? ICONS.nativity : ICONS.vladimir) };
     case "nativity":
       return { title, kind: "season", ...(church.getMonth() === 0 && church.getDate() >= 6 ? ICONS.theophany : ICONS.nativity) };
     default:

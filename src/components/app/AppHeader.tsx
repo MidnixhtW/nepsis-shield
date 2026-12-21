@@ -15,12 +15,10 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/
 import { NeedHelpNow } from "@/components/app/NeedHelpNow";
 import { ProtectionPsalm } from "@/components/app/ProtectionPsalm";
 import { BrandMark } from "@/components/app/BrandMark";
-import { GoldIcon } from "@/components/app/GoldIcon";
 
 import { unlockPhilokaliaGuide } from "@/lib/philokaliaUnlock";
-import { OPEN_HELP_EVENT, OPEN_MENU_EVENT } from "@/lib/appEvents";
+import { OPEN_MENU_EVENT } from "@/lib/appEvents";
 import { t } from "@/i18n";
-import { classes } from "@/lib/classes";
 import css from "./AppHeader.module.css";
 
 // The menu's search index and version line load only when the menu first opens.
@@ -49,11 +47,6 @@ function HelpNowButton() {
   const [open, setOpen] = useState(false);
   const [psalm, setPsalm] = useState("");
   const [params, setParams] = useSearchParams();
-  useEffect(() => {
-    const show = () => setOpen(true);
-    window.addEventListener(OPEN_HELP_EVENT, show);
-    return () => window.removeEventListener(OPEN_HELP_EVENT, show);
-  }, []);
   // ?help=psalm-90 (from the prayer search) opens this panel with Psalm 90 shown, then leaves the address as it was.
   const helpParam = params.get("help");
   useEffect(() => {
@@ -121,8 +114,7 @@ function HelpNowButton() {
   );
 }
 
-/** compact: the slim bar on every tab but Today, with the mark alone. */
-export function AppHeader({ compact = false }: { compact?: boolean }) {
+export function AppHeader() {
   const navigate = useNavigate();
   const secretTaps = useRef<number[]>([]);
   const [menuOpen, setMenuOpen] = useState(false);
@@ -147,20 +139,16 @@ export function AppHeader({ compact = false }: { compact?: boolean }) {
     <header className={css.header}>
       <Link to="/today" className={css.home}>
         <BrandMark detail="simple" className={css.mark} />
-        {/* On the other tabs the name shows only from 1120px; below that it is read but not seen. */}
-        <span className={classes(css.name, compact ? css.nameWide : css.nameTitle)}>Nepsis Shield</span>
+        <span className={css.name}>Nepsis Shield</span>
       </Link>
 
       <div className={css.actions}>
-        {/* Reminders, then Help now (the prayer for a hard moment and the crisis line), then the menu: round buttons in
-            a thin gold ring. Help keeps its words, so nobody has to guess at a symbol in a hard moment. */}
-        <Link to="/settings#prayer-reminders" aria-label="Prayer reminders" className={css.roundButton}>
-          <GoldIcon name="bell" className={css.bell} />
-        </Link>
+        {/* Help now (the prayer for a hard moment and the crisis line), then the menu, which has the reminders. Help
+            keeps its words, so nobody has to guess at a symbol in a hard moment. */}
         <HelpNowButton />
         <Sheet open={menuOpen} onOpenChange={setMenuOpen}>
           <SheetTrigger asChild>
-            <Button aria-label={t("header.menu")} size="icon" variant="ghost" className={classes(css.roundButton, css.menuButton)}>
+            <Button aria-label={t("header.menu")} size="icon" variant="ghost" className={css.menuButton}>
               <Menu className={css.barIcon} />
               <span className="sr-only">{t("header.menu")}</span>
             </Button>

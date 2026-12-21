@@ -1,7 +1,8 @@
 import type { ReactNode } from "react";
 import { Link } from "react-router";
 import { useSettings } from "@/hooks/useSettings";
-import { continueTile, LauncherIntro, SectionBackBar, SectionLauncher, type LauncherGroup, type LauncherTile } from "@/components/app/SectionLauncher";
+import { LauncherIntro, SectionBackBar } from "@/components/app/SectionLauncher";
+import { LearnContents, type ContentsEntry, type ContentsSection } from "@/components/app/LearnContents";
 import { PrayerSearch } from "@/components/app/PrayerSearch";
 import { CatechesisQA } from "@/components/app/CatechesisQA";
 import { InclusiveChristianPath } from "@/components/app/InclusiveChristianPath";
@@ -31,52 +32,58 @@ export type LearnTab = "welcome" | "path" | "challenges" | "creed" | "byheart" |
 
 // path and challenges are the parts of "Next step"; welcome is Becoming Orthodox, its own page; guide and serve are old
 // names for one page. Eastern Catholics see the Orthodox road under More, for reference, rather than as their next step.
-const BECOMING_ORTHODOX: LauncherTile = { to: "/learn?tab=welcome", art: "theophany", label: "Becoming Orthodox", hint: "From a first visit to baptism" };
-const ORTHODOX_FOR_REFERENCE: LauncherTile = { to: "/learn?tab=welcome", art: "theophany", label: "How people become Orthodox", hint: "The Orthodox road, for reference" };
+const BECOMING_ORTHODOX: ContentsEntry = { to: "/learn?tab=welcome", label: "Becoming Orthodox", hint: "From a first visit to baptism" };
+const ORTHODOX_FOR_REFERENCE: ContentsEntry = { to: "/learn?tab=welcome", label: "How people become Orthodox", hint: "The Orthodox road, for reference" };
 
-function buildLauncher(serving: boolean, tradition: Tradition = "orthodox"): LauncherGroup[] {
+// The whole icons that stand beside the first two sections, from the same files as the day's icon on Today.
+const THEOPHANY = { src: "/icons/days/baptism-15th-c-annunciation-cathedral-in-moscow.webp", width: 679, height: 900 };
+const NICHOLAS = { src: "/icons/days/novgorod-school-saint-nicholas-ng-m-02422-national-museum-of.webp", width: 638, height: 900 };
+
+function buildContents(serving: boolean, tradition: Tradition = "orthodox"): ContentsSection[] {
   const easternCatholic = isEasternCatholic(tradition);
   return [
     {
       title: "Start",
+      icon: THEOPHANY,
       // Inquirers come here first, so the road into the Church leads the list.
-      tiles: [
+      entries: [
         ...(easternCatholic ? [] : [BECOMING_ORTHODOX]),
-        { to: "/learn?tab=path", glyph: "sun", label: "Next step", hint: "A path for you, and short guided paths" },
+        { to: "/learn?tab=path", label: "Next step", hint: "Short guided paths" },
         ...(tradition === "western-rite"
-          ? [{ to: "/learn?tab=mass", glyph: "chalice" as const, label: "The Western Rite Mass", hint: "The Liturgy of St. Tikhon, part by part" }]
+          ? [{ to: "/learn?tab=mass", label: "The Western Rite Mass", hint: "The Liturgy of St. Tikhon, part by part" }]
           : []),
       ],
     },
     {
       title: "Saints",
-      tiles: [
-        { to: "/learn?tab=stories", art: "george", label: "Saint stories", hint: "One-minute stories to swipe and hear" },
-        { to: "/saints", art: "nicholas", label: "Lives and name days", hint: "The saints of each day, and name days" },
-        { to: "/saint-prayers", art: "pentecost", label: "Prayers to the saints", hint: "A prayer to each patron saint" },
+      icon: NICHOLAS,
+      entries: [
+        { to: "/saints", label: "Lives and name days", hint: "The saints of each day" },
+        { to: "/learn?tab=stories", label: "Saint stories", hint: "One minute each" },
+        { to: "/saint-prayers", label: "Prayers to the saints", hint: "A prayer to each patron" },
       ],
     },
     {
       title: "Faith and worship",
-      tiles: [
-        { to: "/learn?tab=byheart", glyph: "gospel", label: "Learn by heart", hint: "The Creed, Our Father, Psalm 90 and more" },
-        { to: "/learn?tab=qa", glyph: "saint", label: "Questions and answers", hint: "Short answers on the faith" },
-        { to: "/learn?tab=liturgy", glyph: "censer", label: "Divine Liturgy", hint: "Follow the service step by step" },
-        { to: "/learn?tab=hymns", glyph: "bell", label: "Hymns of the day", hint: "Troparia and kontakia" },
-        { to: "/feasts", glyph: "calendar", label: "Feasts and fasts", hint: "The great feasts and the fasts of the year" },
-        { to: "/philokalia", glyph: "lamp", label: "Philokalia guide", hint: "The Fathers on watchfulness" },
+      entries: [
+        { to: "/learn?tab=liturgy", label: "Divine Liturgy", hint: "Follow the service step by step" },
+        { to: "/feasts", label: "Feasts and fasts", hint: "The great feasts and the fasts of the year" },
+        { to: "/learn?tab=hymns", label: "Hymns of the day", hint: "Troparia and kontakia" },
+        { to: "/learn?tab=byheart", label: "Learn by heart", hint: "The Creed, Our Father, Psalm 90 and more" },
+        { to: "/learn?tab=qa", label: "Questions and answers", hint: "Short answers on the faith" },
+        { to: "/philokalia", label: "Philokalia guide", hint: "The Fathers on watchfulness" },
         serving
-          ? { to: "/learn?tab=serve", glyph: "clock", label: "Prayer on duty", hint: "Prayer before, during and after a shift" }
-          : { to: "/learn?tab=serve", glyph: "clock", label: "Faith at work", hint: "Prayer for the working day" },
+          ? { to: "/learn?tab=serve", label: "Prayer on duty", hint: "Before, during and after a shift" }
+          : { to: "/learn?tab=serve", label: "Faith at work", hint: "Prayer for the working day" },
       ],
     },
     {
       title: "More",
-      tiles: [
-        { to: "/learn?tab=parish", glyph: "church", label: "Find a parish", hint: "Churches near you" },
+      entries: [
+        { to: "/learn?tab=parish", label: "Find a parish", hint: "Churches near you" },
         ...(easternCatholic ? [ORTHODOX_FOR_REFERENCE] : []),
-        { to: "/learn?tab=audio", glyph: "sound", label: "Audio", hint: "Chant, talks and radio" },
-        { to: "/learn?tab=library", glyph: "panel", label: "Library", hint: "Articles and resources from your church" },
+        { to: "/learn?tab=audio", label: "Audio", hint: "Chant, talks and radio" },
+        { to: "/learn?tab=library", label: "Library", hint: "Articles and resources from your church" },
       ],
     },
   ];
@@ -164,17 +171,17 @@ export function LearnHub({ tab }: { tab: LearnTab | null }) {
   const serving = role !== "civilian";
   const recent = useRecentPlaces();
   const { settings } = useSettings();
-  const groups = buildLauncher(serving, getTradition(settings));
-  // The lead card picks up where you left off, so say so; otherwise it reads as a repeat of a tile below.
-  const last = continueTile(groups, recent);
-  const lead = last ? { ...last, cta: "Continue", duration: "Where you left off" } : undefined;
+  const sections = buildContents(serving, getTradition(settings));
+  // The place opened most recently that has a line here.
+  const entries = sections.flatMap((section) => section.entries);
+  const last = recent.map((place) => entries.find((entry) => entry.to === place.to)).find(Boolean);
 
   if (!tab) {
     return (
       <div className={css.hub}>
         <LauncherIntro title={t("learn.title")} />
         <PrayerSearch />
-        <SectionLauncher groups={groups} lead={lead ?? null} />
+        <LearnContents sections={sections} last={last} />
       </div>
     );
   }

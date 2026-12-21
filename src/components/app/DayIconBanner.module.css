@@ -228,13 +228,3 @@
 .fastFree {
   background: hsl(var(--success));
 }
-
-/* On Today, under the prayer card: the feast or season in a smaller size, after the card's title. */
-.compact {
-  padding-top: 0;
-}
-
-.titleCompact {
-  font-size: var(--text-xl);
-  line-height: var(--leading-tight);
-}

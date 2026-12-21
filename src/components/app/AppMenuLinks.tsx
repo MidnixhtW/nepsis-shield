@@ -108,6 +108,10 @@ export default function MenuLinks() {
             <SeasonLine />
           </MenuSection>
 
+          <MenuSection title="Prayer">
+            <MenuLink to="/settings#prayer-reminders" label="Prayer reminders" description="When the app reminds you to pray" />
+          </MenuSection>
+
           <MenuSection title="Appearance">
             <div className={css.inset}>
               <ThemeToggle variant="row" />

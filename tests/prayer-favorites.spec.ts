@@ -1,6 +1,6 @@
 import { expect, test } from "./fixtures";
 
-test("the star on a prayer in the prayer book adds it to Favorites on Me and Today", async ({ page }) => {
+test("the star on a prayer in the prayer book adds it to Favorites on Me", async ({ page }) => {
   await page.goto("/pray?tab=prayers");
   const favorites = page.getByRole("region", { name: "Favorites" });
   await expect(page.getByText("Pinned prayers")).toHaveCount(0);
@@ -16,9 +16,7 @@ test("the star on a prayer in the prayer book adds it to Favorites on Me and Tod
   await expect(page).toHaveURL(/tab=prayers&prayer=jesus$/);
   await expect(page.getByRole("region", { name: "Favorites" }).getByRole("heading", { name: "Jesus Prayer", level: 3 })).toBeVisible();
 
-  await page.goto("/today");
-  await page.getByRole("navigation", { name: "Quick links" }).getByRole("link", { name: "Favorites" }).click();
-  await expect(page).toHaveURL(/\/me\?view=favorites$/);
+  await page.goto("/me?view=favorites");
   await expect(page.getByRole("link", { name: /^Jesus Prayer/ }).first()).toBeVisible();
 });
 

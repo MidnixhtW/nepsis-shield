@@ -8,9 +8,9 @@ Every place belongs to one tab, and that tab is lit while it is open.
 
 ### Today `/today`
 
-- The hour's prayer, the day's feast, readings and saints, all on `/today` itself
-- Four quick links under the prayer card: Favorites `/me?view=favorites`, My rule `/me?tab=rule`, Recent `/me?view=recent`, Help now (opens the Need help now panel)
-- Under the quick links: the verse of the day, one verse from today's Gospel with a link to the whole reading, then your patron saint card once you have chosen one
+- One column, each thing said once: the day's icon, whole, with the feast and one red line (the season, the fast, the tone) that opens the fast's or feast's page; the prayer for the hour, the one filled button; the readings with one verse; the saints of the day, whose saved lives open in place; a word from the Fathers
+- What belongs to one day or one person shows only when it has something to say: a feast greeting, name day, memorials, your patron, names to remember, your rule, prayers due for review, a backup reminder. One invitation at a time comes last
+- Help now is in the header of every tab and holds the prayers for anger, fear, temptation, weariness and pride. Prayer reminders are in the menu. Favorites, My rule and Recent are on Me
 
 ### Pray `/pray`
 
@@ -28,7 +28,7 @@ Every place belongs to one tab, and that tab is lit while it is open.
 
 ### Read `/read`
 
-- Pray, Read and Learn open on picture tiles with the prayer search above them. Read's tiles are the three below, and each opens with Read as its parent row. The old `/readings` address opens the daily readings
+- Pray and Read open on picture tiles, and Learn on a page of contents, with the prayer search above them. Read's tiles are the three below, and each opens with Read as its parent row. The old `/readings` address opens the daily readings
 - Daily readings `/read?read=daily`
 - Bible `/read?read=bible`
 - Reading plans `/read?read=plans`

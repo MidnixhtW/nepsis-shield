@@ -1,5 +1,5 @@
 import { type ReactNode, useMemo } from "react";
-import { GoldIcon, type GoldIconName } from "@/components/app/GoldIcon";
+import { InkIcon, type InkIconName } from "@/components/app/InkIcon";
 import { classes } from "@/lib/classes";
 import { enterTab, leaveTab } from "@/lib/tabScroll";
 import { Link, useLocation, useNavigate } from "react-router";
@@ -10,15 +10,15 @@ import css from "./AppShell.module.css";
 
 export type AppSection = "today" | "pray" | "read" | "learn" | "me";
 
-type SectionItem = [AppSection, { label: MessageKey; icon: GoldIconName; aria: MessageKey }];
+type SectionItem = [AppSection, { label: MessageKey; icon: InkIconName; aria: MessageKey }];
 
-// The gold icons painted for the app: a church for Today, the censer for Pray, the Gospel book for Read, an open book
-// for Learn and a person for Me, your own rule, names and journal.
+// The five woodcut marks: a church for Today, the cross for Pray, an open book for Read, a lit candle for Learn and a
+// person for Me, your own rule, names and journal.
 const sectionMeta: Record<AppSection, SectionItem[1]> = {
   today: { label: "nav.today", icon: "church", aria: "nav.today.aria" },
-  pray: { label: "nav.pray", icon: "censer", aria: "nav.pray.aria" },
-  read: { label: "nav.read", icon: "gospel", aria: "nav.read.aria" },
-  learn: { label: "nav.learn", icon: "open-book", aria: "nav.learn.aria" },
+  pray: { label: "nav.pray", icon: "cross", aria: "nav.pray.aria" },
+  read: { label: "nav.read", icon: "book", aria: "nav.read.aria" },
+  learn: { label: "nav.learn", icon: "candle", aria: "nav.learn.aria" },
   me: { label: "nav.me", icon: "person", aria: "nav.me.aria" },
 };
 
@@ -67,7 +67,7 @@ function ShellNavigation({
             }}
           >
             <span className={css.tabBody}>
-              <GoldIcon name={meta.icon} className={css.tabIcon} />
+              <InkIcon name={meta.icon} className={css.tabIcon} />
               <span className={css.tabLabel}>
                 {t(meta.label)}
               </span>

@@ -142,9 +142,9 @@ test("empty Me shelves link onward instead of ending the road", async ({ page })
   await expect(page).toHaveURL(/\/pray\?tab=prayers/);
 });
 
-test("tile name bands line up across each row on Pray and Learn at 390", async ({ page }) => {
+test("tile name bands line up across each row on Pray and Read at 390", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
-  for (const path of ["/pray", "/learn"]) {
+  for (const path of ["/pray", "/read"]) {
     await page.goto(path);
     await expect(page.locator('[class*="_band_"]').first()).toBeVisible();
     const rows = await page.locator('[class*="_band_"]').evaluateAll((bands) => {

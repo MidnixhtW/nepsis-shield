@@ -9,7 +9,7 @@ test.beforeEach(async ({ page }) => {
   await page.route("https://orthocal.info/api/**", (route) => route.fulfill({ status: 503, body: "" }));
 });
 
-for (const path of ["/pray", "/read", "/learn"]) {
+for (const path of ["/pray", "/read"]) {
   test(`every tile on ${path} shows one picture that loads`, async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto(path);
@@ -29,14 +29,13 @@ for (const path of ["/pray", "/read", "/learn"]) {
   });
 }
 
-test("a place with no icon shows its gold mark in the framed plate, and Find a parish its picture", async ({ page }) => {
+test("a place with no icon shows its gold mark in the framed plate", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto("/learn");
-  const feasts = page.getByRole("link", { name: /^Feasts and fasts/ }).locator("img");
-  await expect(feasts).toHaveAttribute("src", "/art/icons/calendar.webp");
-  const frame = await feasts.locator("xpath=..").evaluate((node) => getComputedStyle(node).borderImageSource);
+  await page.goto("/pray");
+  const family = page.getByRole("region", { name: "At home" }).getByRole("link", { name: /^Family/ }).locator("img");
+  await expect(family).toHaveAttribute("src", /^\/art\/icons\/\w+\.webp$/);
+  const frame = await family.locator("xpath=..").evaluate((node) => getComputedStyle(node).borderImageSource);
   expect(frame).toContain("frame-square.webp");
-  await expect(page.getByRole("link", { name: /^Find a parish/ }).locator("img")).toHaveAttribute("src", /\/(icons|art)\/tiles\/parish\.webp$/);
 });
 
 test("About credits the pictures", async ({ page }) => {

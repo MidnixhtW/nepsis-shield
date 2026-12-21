@@ -1,0 +1,113 @@
+.contents {
+  display: grid;
+  gap: var(--space-5);
+}
+
+.last {
+  font-size: var(--text-sm);
+  line-height: var(--leading-body);
+  color: hsl(var(--ink-soft));
+}
+
+.lastLink {
+  display: inline-flex;
+  min-height: var(--tap);
+  align-items: center;
+  color: hsl(var(--ink));
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.25em;
+}
+
+.section {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-5);
+}
+
+.section + .section {
+  border-top: 1px solid hsl(var(--rule) / 0.8);
+  padding-top: var(--space-5);
+}
+
+.text {
+  min-width: 0;
+  flex: 1 1 0%;
+}
+
+/* The section's name as a rubric, the way a service book heads its parts. */
+.heading {
+  margin-bottom: var(--space-1);
+  font-style: italic;
+  font-weight: 400;
+  font-size: var(--text-lg);
+  line-height: var(--leading-snug);
+  color: hsl(var(--rubric));
+}
+
+.entry {
+  display: block;
+  min-height: var(--tap);
+  padding-block: var(--space-2);
+  text-decoration: none;
+}
+
+.name {
+  display: block;
+  font-family: var(--font-heading);
+  font-weight: 500;
+  font-size: 1.3125rem;
+  line-height: 1.25;
+  overflow-wrap: break-word;
+}
+
+.hint {
+  margin-top: 2px;
+  display: block;
+  font-size: var(--text-sm);
+  line-height: var(--leading-snug);
+  color: hsl(var(--ink-soft));
+}
+
+@media (hover: hover) {
+  .entry:hover .name {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+  }
+}
+
+/* The whole icon, never cropped. It steps aside when large text or a narrow phone needs the width. */
+.icon {
+  flex: 0 0 auto;
+  width: 6.625rem;
+  height: auto;
+  margin-top: var(--space-2);
+}
+
+@media (max-width: 21.5rem) {
+  .icon {
+    display: none;
+  }
+}
+
+/* On a wide screen the sections stand side by side, as on a spread. */
+@media (min-width: 64rem) {
+  .contents {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-6) calc(var(--space-6) * 2);
+  }
+
+  .last {
+    grid-column: 1 / -1;
+  }
+
+  .section + .section {
+    border-top: 0;
+    padding-top: 0;
+  }
+
+  .icon {
+    width: 8.5rem;
+  }
+}

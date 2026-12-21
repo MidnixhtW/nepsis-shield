@@ -12,7 +12,7 @@ import { InShell } from "@/components/app/PageContainer";
 export function RouteShell({ section, children, pageHasMain = false }: { section: AppSection; children: ReactNode; pageHasMain?: boolean }) {
   const navigate = useNavigate();
   return (
-    <AppShell header={<AppHeader compact />} section={section} onSectionChange={(next) => navigate(`/${next}`)} pageHasMain={pageHasMain}>
+    <AppShell header={<AppHeader />} section={section} onSectionChange={(next) => navigate(`/${next}`)} pageHasMain={pageHasMain}>
       <InShell.Provider value={true}>{children}</InShell.Provider>
     </AppShell>
   );

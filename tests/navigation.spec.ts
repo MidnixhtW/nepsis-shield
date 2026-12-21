@@ -13,10 +13,20 @@ test("Me holds Settings, and the header menu holds search and the theme picker",
   await expect(menu.getByRole("button", { name: /^Theme: / })).toBeVisible();
 });
 
-test("More under When it's hard on Today opens the Help panel", async ({ page }) => {
+test("Help now holds the prayers for anger, fear, temptation, weariness and pride", async ({ page }) => {
   await page.goto("/today");
-  await page.getByRole("region", { name: "When it’s hard" }).getByRole("button", { name: "More" }).click();
-  await expect(page.getByRole("dialog", { name: "Need help now" }).getByRole("heading", { name: "Need help now" })).toBeVisible();
+  await page.getByRole("banner").getByRole("button", { name: "Help now" }).click();
+  const help = page.getByRole("dialog", { name: "Need help now" });
+  await expect(help.getByRole("heading", { name: "Need help now" })).toBeVisible();
+  for (const line of ["Pause before acting.", "Breathe slowly and say the Jesus Prayer.", "Stop and pray before the next thought.", "Pray the short version of your rule of prayer.", "Ask for humility."]) {
+    await expect(help.getByRole("button", { name: line })).toBeVisible();
+  }
+});
+
+test("the menu holds the prayer reminders", async ({ page }) => {
+  await page.goto("/today");
+  await page.getByRole("button", { name: "Open menu" }).click();
+  await expect(page.getByRole("dialog").getByRole("link", { name: /^Prayer reminders/ })).toHaveAttribute("href", "/settings#prayer-reminders");
 });
 
 test("Pray opens on tiles, and old links still open their practice", async ({ page }) => {
@@ -42,7 +52,7 @@ test("the Rosary shows on Pray only for Western Rite parishes", async ({ page })
   await expect(page.getByRole("link", { name: /^Rosary and Angelus/ })).toBeVisible();
 });
 
-test("a starred practice shows on Me and Today, and Recently opened lists it", async ({ page }) => {
+test("a starred practice shows on Me, and Recently opened lists it", async ({ page }) => {
   await page.goto("/pray");
   // The star lives on the practice's own screen, beside its title.
   await page.getByRole("link", { name: /^Services/ }).click();
@@ -51,15 +61,13 @@ test("a starred practice shows on Me and Today, and Recently opened lists it", a
   await page.goto("/me");
   await expect(page.getByRole("link", { name: /Services Pray$/ })).toBeVisible();
   await expect(page.getByRole("link", { name: /Services Services ·|Services Pray,/ })).toBeVisible();
-  await page.goto("/today");
-  await expect(page.getByRole("navigation", { name: "Quick links" }).getByRole("link", { name: "Favorites" })).toHaveAttribute("href", "/me?view=favorites");
 });
 
 test("Begin on Today opens the prayer for the hour full screen", async ({ page }) => {
   await page.clock.setFixedTime(new Date(2026, 10, 5, 19, 0));
   await page.goto("/today");
-  await expect(page.getByRole("heading", { name: "Evening prayers", level: 2 })).toBeVisible();
-  await page.getByRole("link", { name: "Begin" }).click();
+  await expect(page.getByRole("heading", { name: "Evening prayers", level: 2 })).toBeAttached();
+  await page.getByRole("link", { name: /^Begin/ }).click();
   await expect(page.getByRole("dialog").getByText(/Evening prayers?, 1 of/)).toBeVisible();
   await expect(page).toHaveURL(/tab=daily$/);
 });

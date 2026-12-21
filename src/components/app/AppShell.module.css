@@ -184,7 +184,7 @@
 }
 
 /* Tabs: a plain row of five, as on a phone's own apps: no box, no filled block. The chosen tab is marked by its
-   colour and a short rule above it. */
+   ink and a short red rule under its name. */
 .nav {
   margin-inline: auto;
   display: grid;
@@ -219,34 +219,14 @@
   height: 2.5rem;
 }
 
-.tab::before {
-  content: "";
-  position: absolute;
-  left: 50%;
-  top: 0;
-  height: 2px;
-  width: 2.5rem;
-  transform: translateX(-50%);
-  background-color: transparent;
-  transition: background-color var(--medium) var(--ease);
-}
-
 @media (hover: hover) {
   .tab:hover {
     color: hsl(var(--ink));
   }
-
-  .tab:hover .tabIcon {
-    opacity: 0.85;
-  }
 }
 
 .tab[aria-current="page"] {
-  color: hsl(var(--gilt));
-}
-
-.tab[aria-current="page"]::before {
-  background-color: hsl(var(--gilt));
+  color: hsl(var(--ink));
 }
 
 .tabBody {
@@ -263,22 +243,16 @@
   gap: var(--space-2);
 }
 
-/* The painted gold icons, dimmed on the tabs not open, so the open one is the brightest thing in the bar. */
+/* The woodcut marks take the tab's own ink. */
 .tabIcon {
   width: 1.75rem;
   height: 1.75rem;
   flex-shrink: 0;
-  opacity: 0.6;
-  transition: opacity var(--fast) var(--ease);
 }
 
 .navDesktop .tabIcon {
   width: 1.5rem;
   height: 1.5rem;
-}
-
-.tab[aria-current="page"] .tabIcon {
-  opacity: 1;
 }
 
 /* Never cut: at 200% text a name may reach past its column's padding, but every name is one short word and
@@ -290,7 +264,10 @@
   font-size: min(var(--text-xs), calc(0.19rem + 5.15vw));
   font-weight: 500;
   line-height: 1;
-  color: hsl(var(--ink-soft));
+  color: inherit;
+  /* The rule under the open tab's name keeps its place on the others, so no name moves. */
+  padding-bottom: 3px;
+  border-bottom: 2px solid transparent;
 }
 
 .navDesktop .tabLabel {
@@ -298,15 +275,8 @@
 }
 
 .tab[aria-current="page"] .tabLabel {
-  color: hsl(var(--gilt));
+  border-bottom-color: hsl(var(--rubric));
   font-weight: 600;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .tabIcon,
-  .tab::before {
-    transition: none;
-  }
 }
 
 /* Medium widths (tablets, small windows) and short landscape screens: the five tabs stand in a rail at the left
@@ -358,13 +328,6 @@
     height: auto;
     min-height: 3.5rem;
     padding-block: var(--space-1);
-  }
-  .tab::before {
-    left: 0;
-    top: 50%;
-    height: 2.5rem;
-    width: 2px;
-    transform: translateY(-50%);
   }
   .main {
     padding-bottom: var(--space-6);

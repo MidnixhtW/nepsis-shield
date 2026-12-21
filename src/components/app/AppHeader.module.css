@@ -23,7 +23,7 @@
   flex-shrink: 0;
   height: 2.25rem;
   width: 2.25rem;
-  color: hsl(var(--gilt));
+  color: hsl(var(--ink));
 }
 
 .name {
@@ -33,45 +33,25 @@
   font-family: var(--font-heading);
   font-weight: 600;
   letter-spacing: var(--heading-tracking);
-  font-size: var(--text-base);
-  line-height: var(--leading-body);
-  color: hsl(var(--gilt));
-}
-
-/* On Today the name is the page's title in the gold serif, as large as the bar allows. */
-.nameTitle {
-  font-size: var(--text-xl);
+  font-size: var(--text-lg);
   line-height: var(--leading-tight);
+  color: hsl(var(--ink));
 }
 
-/* On a phone the title stands alone, as on the mockup, so the whole name fits beside the three buttons. */
+/* On a phone the name stands alone; the seal takes its place only when large text leaves no room for it (below). */
 @media (max-width: 39.99rem) {
-  .home:has(.nameTitle) .mark {
+  .home .mark {
     display: none;
-  }
-}
-
-@media (min-width: 40rem) {
-  .nameTitle {
-    font-size: var(--text-2xl);
-  }
-}
-
-/* Off Today, the name is seen only from 1120px; narrower, the mark stands alone and the name is still read. */
-@media (max-width: 69.99rem) {
-  .nameWide {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-    white-space: nowrap;
   }
 }
 
 /* At 150% text and up on a phone the bar is too narrow for the whole name, so it goes rather than showing "N.". The
    name is hidden only from sight, so the seal link is still read as "Nepsis Shield". */
 @container (max-width: 17.5rem) {
+  .home .mark {
+    display: block;
+  }
+
   .name {
     position: absolute;
     width: 1px;
@@ -101,45 +81,15 @@
   height: 18px;
 }
 
-/* The header's buttons: round, in a thin gold ring on the page colour. */
-.roundButton {
-  display: inline-flex;
-  width: var(--tap);
-  height: var(--tap);
-  flex-shrink: 0;
-  align-items: center;
-  justify-content: center;
-  border: 1px solid hsl(var(--gilt) / 0.8);
-  border-radius: 9999px;
-  background: hsl(var(--leaf));
-  color: hsl(var(--gilt));
-  transition: background-color var(--fast) var(--ease);
-}
-
-@media (hover: hover) {
-  .roundButton:hover {
-    background: hsl(var(--hover));
-  }
-}
-
-.bell {
-  width: 1.625rem;
-  height: 1.625rem;
-}
-
 .menuButton {
-  border-radius: 9999px;
-  color: hsl(var(--gilt));
+  color: hsl(var(--ink));
 }
 
-/* Help now: the same gold ring drawn round its words, so it reads as type and not as a stock symbol. */
+/* Help now is plain words, a finger tall. */
 .helpButton {
   height: var(--tap);
   min-width: var(--tap);
-  padding-inline: var(--space-4);
-  border: 1px solid hsl(var(--gilt) / 0.8);
-  border-radius: 9999px;
-  background: hsl(var(--leaf));
+  padding-inline: var(--space-3);
   font-family: var(--font-ui);
   font-size: var(--text-sm);
   line-height: var(--leading-body);

@@ -217,7 +217,7 @@ const Index = () => {
   return (
     <QuickStartDialog>
     <AppShell
-      header={<AppHeader compact={section !== "today"} />}
+      header={<AppHeader />}
       section={section}
       onSectionChange={onSectionChange}
     >
@@ -233,7 +233,7 @@ const Index = () => {
         <div className={css.sections}>
           {section === "today" ? (
             <div className={css.today}>
-              <TodayOverview onNavigate={navigateTo} onOpenRoute={(path) => navigate(path)} />
+              <TodayOverview onNavigate={navigateTo} />
             </div>
           ) : null}
 

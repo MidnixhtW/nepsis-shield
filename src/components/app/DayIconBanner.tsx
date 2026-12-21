@@ -12,7 +12,7 @@ import { useResponderMode } from "@/lib/responderMode";
 import { classes } from "@/lib/classes";
 import css from "./DayIconBanner.module.css";
 
-// The top of Today: the day's icon, whole and uncropped, in a thin brass mount, with its credit as the
+// Today on the landing page: the day's icon, whole and uncropped, in a thin brass mount, with its credit as the
 // caption. Nothing is written on the icon itself, so no word covers a holy face. Under it, left aligned, the feast or
 // season in ink behind the season's ribbon, one line of facts for the day ending in a small Share button, then the fast
 // and the tone.
@@ -24,8 +24,6 @@ export function DayIconBanner({
   fasting,
   headingLevel = "h1",
   westernSeason,
-  compact = false,
-  seasonShown = false,
 }: {
   today: Date;
   calendar: ChurchCalendar;
@@ -36,10 +34,6 @@ export function DayIconBanner({
   headingLevel?: "h1" | "h2";
   /** For Western Rite users: the Western season ("Advent, first week"), said first. */
   westernSeason?: string;
-  /** On Today, under the featured cards that already show the icons and their credits: the words only, smaller. */
-  compact?: boolean;
-  /** The featured fast card above already names the fast and its week, so the block does not say them again. */
-  seasonShown?: boolean;
 }) {
   const Heading = headingLevel;
   const icon = dayIcon(today, calendar);
@@ -47,14 +41,7 @@ export function DayIconBanner({
   const firstSaint = saints?.find(Boolean);
   // The heading names the day from the season's journey first (Lazarus Saturday, Thomas Sunday, the Procession of the
   // Cross), then a feast, then the season. The icon only gives the image.
-  const fromCalendar = todayHeading(today, calendar);
-  // When the fast card above names the season, the block names the day instead (its saint, or the date), and leaves
-  // out the week, which the card shows.
-  const named = seasonShown
-    ? fromCalendar.source === "season"
-      ? { heading: "", source: "ordinary" as const, time: "" }
-      : { ...fromCalendar, time: "" }
-    : fromCalendar;
+  const named = todayHeading(today, calendar);
   const ordinary = named.source === "ordinary";
   const heading = named.heading || (firstSaint ? firstSaint : format(today, "EEEE, MMMM d"));
   const fast = fasting ? fastBadge(fasting) : null;
@@ -76,7 +63,7 @@ export function DayIconBanner({
   const words = (
     <>
       {/* The ribbon marks where the year stands, in the season's colour; the name itself is ink, as red means "do". */}
-      <Heading className={classes(css.title, headingLevel === "h2" && css.titleSecondary, compact && css.titleCompact)}>
+      <Heading className={classes(css.title, headingLevel === "h2" && css.titleSecondary)}>
         <SeasonRibbon className={css.ribbon} />
         <span className={css.titleText}>{heading}</span>
       </Heading>
@@ -108,15 +95,6 @@ export function DayIconBanner({
       ) : null}
     </>
   );
-
-  if (compact) {
-    return (
-      // Each featured card above carries its own icon's credit, so the words here have none.
-      <section aria-label="Today's feast or season" className={classes(css.section, css.compact)}>
-        {words}
-      </section>
-    );
-  }
 
   return (
     <section aria-label="Today's feast or season" className={css.section}>
@@ -157,7 +135,7 @@ export function DayIconBanner({
 
 // Share makes a story-sized image of the day and opens the share sheet. It is a small icon at the end of the date line,
 // with a full tap area, so it does not stand above Begin.
-function ShareDayButton({ card }: { card: ShareCardInput }) {
+export function ShareDayButton({ card }: { card: ShareCardInput }) {
   const [busy, setBusy] = useState(false);
   async function share() {
     setBusy(true);

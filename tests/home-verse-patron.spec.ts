@@ -3,7 +3,7 @@ import type { Page } from "@playwright/test";
 import { verseOfDay } from "../src/lib/verseOfDay";
 import type { DailyData } from "../src/lib/orthocal";
 
-// Today: the verse of the day under the quick links, word for word from the saved Gospel, and the patron card under it.
+// Today: the verse of the day under the readings, word for word from the saved Gospel, and the patron card.
 test.use({ serviceWorkers: "block" });
 
 const GOSPEL = [
@@ -57,26 +57,20 @@ test("the verse is one whole verse of the Gospel, unchanged, or of the Epistle w
   expect(verseOfDay(undefined)).toBeUndefined();
 });
 
-test("the verse of the day sits under the quick links, with its reference, Share and the whole reading", async ({ page }) => {
+test("the verse of the day sits under the readings, with its reference, Share and the whole reading", async ({ page }) => {
   await serve(page, WITH_GOSPEL);
   await page.clock.setFixedTime(new Date(2026, 11, 18, 9, 0));
   await page.goto("/today");
-  const card = page.getByRole("region", { name: "Verse of the day" });
+  const card = page.getByRole("region", { name: "Readings" });
   await expect(card.locator("blockquote")).toHaveText(GOSPEL[0].content);
-  await expect(card.locator("figcaption")).toHaveText("Luke 13:10");
-  await expect(card.locator("figcaption")).toHaveCSS("font-style", "italic");
+  await expect(card.locator("figcaption")).toContainText("Luke 13:10");
+  await expect(card.getByText("Luke 13:10")).toHaveCSS("font-style", "italic");
   await expect(card.getByRole("button", { name: "Share this verse" })).toBeVisible();
-
-  // Directly under the quick links, on a flat plate (no background image).
-  const quick = page.getByRole("navigation", { name: "Quick links" });
-  const follows = await quick.evaluate((nav, verse) => nav.nextElementSibling === verse, await card.elementHandle());
-  expect(follows).toBe(true);
-  await expect(card).toHaveCSS("background-image", "none");
 
   const share = await card.getByRole("button", { name: "Share this verse" }).boundingBox();
   expect(share && share.height >= 44).toBeTruthy();
 
-  const whole = card.getByRole("link", { name: "Read the whole Gospel" });
+  const whole = card.getByRole("link", { name: "Luke 13.10-17" });
   const box = await whole.boundingBox();
   expect(box && box.height >= 44).toBeTruthy();
   // At 320px (200% zoom on a phone) nothing runs off the side.
@@ -91,22 +85,19 @@ test("the verse of the day sits under the quick links, with its reference, Share
 test("with no reading saved and no signal, the verse is left out", async ({ page }) => {
   await serve(page, WITH_GOSPEL, true);
   await page.goto("/today");
-  await expect(page.getByRole("navigation", { name: "Quick links" })).toBeVisible();
-  await expect(page.getByRole("region", { name: "Verse of the day" })).toHaveCount(0);
+  await expect(page.getByRole("region", { name: "Readings" })).toBeVisible();
+  await expect(page.getByRole("region", { name: "Readings" }).locator("blockquote")).toHaveCount(0);
 });
 
-test("the patron card follows the verse once a patron is chosen, and is left out before", async ({ page }) => {
+test("the patron card shows once a patron is chosen, and is left out before", async ({ page }) => {
   await serve(page, WITH_GOSPEL);
   await page.goto("/today");
-  await expect(page.getByRole("region", { name: "Verse of the day" })).toBeVisible();
+  await expect(page.getByRole("region", { name: "Readings" })).toBeVisible();
   await expect(page.getByText("Your patron saint")).toHaveCount(0);
   await expect(page.getByText("Choose your patron saint")).toHaveCount(0);
 
   await setPatron(page, { name: "St. Nicholas the Wonderworker", month: 12, day: 6 });
   await page.reload();
-  const verse = page.getByRole("region", { name: "Verse of the day" });
   const patron = page.getByRole("link", { name: /Your patron saint/ });
   await expect(patron).toContainText("St. Nicholas the Wonderworker");
-  const follows = await verse.evaluate((el, card) => el.nextElementSibling === card, await patron.elementHandle());
-  expect(follows).toBe(true);
 });

@@ -12,7 +12,7 @@ test.beforeEach(async ({ page }) => {
 test("during the Nativity Fast, Today opens the fast's page, which counts the day as the Church does", async ({ page }) => {
   await page.clock.setFixedTime(new Date(2026, 11, 18, 10, 0)); // December 18, 2026
   await page.goto("/today");
-  await page.getByRole("link", { name: "Keep the Nativity Fast day by day" }).click();
+  await page.getByRole("region", { name: "Today's feast or season" }).getByRole("link", { name: /week\./ }).click();
   await expect(page).toHaveURL(/\/fasts\/nativity-fast$/);
   await expect(page.getByRole("heading", { level: 1, name: "The Nativity Fast 2026" })).toBeVisible();
   await expect(page.getByText("Nativity Fast, day 34 of 40")).toBeVisible();

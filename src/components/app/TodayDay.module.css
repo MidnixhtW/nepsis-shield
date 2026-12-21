@@ -1,0 +1,127 @@
+.day {
+  min-width: 0;
+}
+
+.plate {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* The whole icon at its own proportions, with nothing drawn round it. --icon-ratio (height over width) is set on the
+   image, so its height is known before the file arrives. On a phone it leaves room for Begin above the tab bar. */
+.icon {
+  display: block;
+  height: min(35svh, calc((100vw - 2rem) * var(--icon-ratio, 1.33)));
+  width: auto;
+  max-width: 100%;
+}
+
+@media (max-width: 39.99rem) and (max-height: 760px) {
+  .icon {
+    height: min(27svh, calc((100vw - 2rem) * var(--icon-ratio, 1.33)));
+  }
+}
+
+/* The smallest phones: Begin still shows above the tab bar. */
+@media (max-width: 39.99rem) and (max-height: 620px) {
+  .icon {
+    height: 19svh;
+  }
+}
+
+@media (min-width: 40rem) {
+  .icon {
+    height: min(46vh, 28rem);
+    object-fit: contain;
+  }
+}
+
+.caption {
+  text-align: center;
+  font-size: var(--text-xs);
+  line-height: var(--leading-snug);
+  color: hsl(var(--ink-soft));
+}
+
+/* 44px to tap, drawn as one line of small text. */
+.credit {
+  display: inline-block;
+  padding-block: calc((var(--tap) - 1.1375rem) / 2);
+  margin-bottom: calc(var(--space-2) * -1);
+  text-decoration: none;
+}
+
+@media (hover: hover) {
+  .credit:hover {
+    color: hsl(var(--ink));
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
+  }
+}
+
+/* The date, with Share at its end. */
+.dateRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.date {
+  font-size: var(--text-sm);
+  line-height: var(--leading-snug);
+  color: hsl(var(--ink-soft));
+}
+
+.hour {
+  display: none;
+}
+
+@media (min-width: 40rem) {
+  .hour {
+    display: inline;
+  }
+}
+
+.title {
+  text-wrap: balance;
+  font-size: clamp(1.875rem, 1.5rem + 2vw, 2.5rem);
+  line-height: 1.12;
+  overflow-wrap: break-word;
+}
+
+/* One line of rubric, as a church calendar prints the fast and the tone. */
+.facts {
+  margin-top: var(--space-2);
+  font-family: var(--font-heading);
+  font-style: italic;
+  font-size: var(--text-lg);
+  line-height: 1.35;
+  color: hsl(var(--rubric));
+  font-variant-numeric: oldstyle-nums;
+}
+
+/* A finger tall without moving the lines around it. */
+.factsLink {
+  position: relative;
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: hsl(var(--rubric) / 0.4);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.25em;
+}
+
+.factsLink::before {
+  content: "";
+  position: absolute;
+  inset: 50% 0 auto;
+  height: var(--tap);
+  transform: translateY(-50%);
+}
+
+@media (hover: hover) {
+  .factsLink:hover {
+    text-decoration-color: currentColor;
+  }
+}

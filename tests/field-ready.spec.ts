@@ -15,7 +15,7 @@ test("the length chosen in the prayer is the one Today names and begins", async 
   await page.getByRole("button", { name: /Length and reading options/ }).click();
   await page.getByRole("radiogroup", { name: "Length", exact: true }).getByRole("radio", { name: "Watch (1 min)" }).click();
   await page.goto("/today");
-  await expect(page.getByText(/The Watch rule, about a minute\./)).toBeVisible();
+  await expect(page.getByText(/The Watch rule, about a minute/)).toBeVisible();
   await page.getByRole("link", { name: /^Begin/ }).click();
   const dialog = page.getByRole("dialog");
   await expect(dialog.getByText(/Watch rule, 1 of/)).toBeVisible();
@@ -110,14 +110,14 @@ test("the next two weeks of the calendar are kept for offline use", async ({ pag
   }), { timeout: 20_000 }).toBeGreaterThanOrEqual(14);
 
   // With the network gone, Today still has the same saints, straight from the device.
-  const saints = page.locator("#saints-fast li").first();
+  const saints = page.locator("section[aria-labelledby=today-saints] li").first();
   await expect(saints).toBeVisible();
   const firstSaint = (await saints.textContent())?.trim() ?? "";
   expect(firstSaint).not.toBe("");
   await page.unroute("https://orthocal.info/api/**");
   await page.route("https://orthocal.info/api/**", (route) => route.abort());
   await page.reload();
-  await expect(page.locator("#saints-fast li").first()).toHaveText(firstSaint);
+  await expect(page.locator("section[aria-labelledby=today-saints] li").first()).toHaveText(firstSaint);
   expect(calls).toBeGreaterThanOrEqual(13);
 });
 });

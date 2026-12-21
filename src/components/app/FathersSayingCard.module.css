@@ -1,58 +1,30 @@
-.section {
-  display: grid;
-  justify-items: center;
-  padding-block: var(--space-4);
-  text-align: center;
-}
-
-/* The painted scroll dividers, kept small so they frame the saying rather than outweigh it. */
-.divider {
-  display: block;
-  width: min(13rem, 60%);
-  height: auto;
-}
-
-/* The father's name first, then the saying, as a quotation is set in a book. */
-.figure {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  margin-block: var(--space-3);
-}
-
-/* Small capitals, spaced, in gold. */
-.who {
-  font-family: var(--font-heading);
-  font-size: var(--text-base);
-  line-height: var(--leading-body);
-  font-weight: 600;
-  font-variant-caps: all-small-caps;
-  letter-spacing: 0.12em;
-  color: hsl(var(--gilt));
-}
-
 .saying {
-  margin-top: var(--space-2);
   max-width: 34ch;
   font-size: var(--text-xl);
   line-height: var(--leading-snug);
-  text-wrap: balance;
-  color: hsl(var(--ink));
+  text-wrap: pretty;
 }
 
-@media (min-width: 40rem) {
-  .saying {
-    font-size: var(--text-2xl);
-  }
+.who {
+  margin-top: var(--space-2);
+  font-family: var(--font-heading);
+  font-style: italic;
+  font-size: var(--text-base);
+  line-height: var(--leading-snug);
+  color: hsl(var(--ink-soft));
 }
 
 .footer {
-  margin-top: var(--space-3);
+  margin-top: var(--space-1);
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
-  justify-content: center;
-  gap: var(--space-2) var(--space-4);
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+/* No padding on its outer side, so its word ends where the text does. */
+.footer > button {
+  padding-right: 0;
 }
 
 .source {

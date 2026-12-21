@@ -1,14 +1,14 @@
 import { expect, test } from "./fixtures";
 
-// Pray, Read and Learn open on a grid of picture tiles with a search field above them.
+// Pray and Read open on a grid of picture tiles, and Learn on a page of contents, each with a search field above.
 
 test.beforeEach(async ({ page }) => {
   await page.route("https://orthocal.info/api/**", (route) => route.fulfill({ status: 503, body: "" }));
 });
 
-test("Pray, Read and Learn open on two tiles across a phone, with search at the top", async ({ page }) => {
+test("Pray and Read open on two tiles across a phone, with search at the top", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
-  for (const path of ["/pray", "/read", "/learn"]) {
+  for (const path of ["/pray", "/read"]) {
     await page.goto(path);
     await expect(page.getByRole("search", { name: "Find a prayer or page" })).toBeVisible();
     const grid = page.locator("main ul").filter({ has: page.locator("li a") }).first();
@@ -27,11 +27,33 @@ test("Pray, Read and Learn open on two tiles across a phone, with search at the 
 
 test("the tiles are four across on a desktop", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto("/pray");
+  const items = page.getByRole("region", { name: "Pray now" }).getByRole("listitem");
+  const ys = await Promise.all([0, 1, 2, 3].map(async (i) => (await items.nth(i).boundingBox())!.y));
+  expect(new Set(ys.map(Math.round)).size).toBe(1);
+});
+
+test("Learn opens on a page of contents: every place by name, a finger tall, with two whole icons", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/learn");
-  const items = page.getByRole("region", { name: "Faith and worship" }).getByRole("listitem");
-  const ys = await Promise.all([0, 1, 2, 3, 4].map(async (i) => (await items.nth(i).boundingBox())!.y));
-  expect(new Set(ys.slice(0, 4).map(Math.round)).size).toBe(1);
-  expect(ys[4]).toBeGreaterThan(ys[0]);
+  await expect(page.getByRole("search", { name: "Find a prayer or page" })).toBeVisible();
+  await expect(page.locator("main").getByRole("heading", { level: 2 })).toHaveText(["Start", "Saints", "Faith and worship", "More"]);
+  const entries = page.locator("main section li a");
+  await expect(entries).toHaveCount(15);
+  for (const box of await entries.evaluateAll((links) => links.map((link) => link.getBoundingClientRect().height))) expect(box).toBeGreaterThanOrEqual(44);
+  const icons = page.locator("main section img");
+  await expect(icons).toHaveCount(2);
+  for (const icon of await icons.all()) {
+    await icon.scrollIntoViewIfNeeded();
+    await expect.poll(() => icon.evaluate((node: HTMLImageElement) => node.naturalWidth > 0)).toBe(true);
+    // Shown at its own proportions, never cropped.
+    const off = await icon.evaluate((node: HTMLImageElement) => Math.abs(node.clientWidth / node.clientHeight - node.naturalWidth / node.naturalHeight));
+    expect(off).toBeLessThan(0.02);
+  }
+  for (const width of [320, 390]) {
+    await page.setViewportSize({ width, height: 700 });
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(0);
+  }
 });
 
 test("a tile's name sits on a solid band and the tile opens its practice", async ({ page }) => {
@@ -74,9 +96,9 @@ test("Read opens on its tiles, and its old addresses still open the readings", a
   await expect(page.getByRole("heading", { level: 1, name: "Bible" })).toBeVisible();
 });
 
-test("Learn keeps its Continue card above the tiles", async ({ page }) => {
+test("Learn says where you left off", async ({ page }) => {
   await page.goto("/learn?tab=audio");
   await expect(page.getByRole("heading", { level: 1, name: "Audio" })).toBeVisible();
   await page.goto("/learn");
-  await expect(page.getByRole("link", { name: /^Audio.*Continue/ })).toBeVisible();
+  await expect(page.getByText("Where you left off:").getByRole("link", { name: "Audio" })).toHaveAttribute("href", "/learn?tab=audio");
 });
