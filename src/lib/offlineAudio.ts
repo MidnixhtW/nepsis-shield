@@ -1,9 +1,9 @@
 // Recorded prayers kept on the device, so a reader can be heard on a flight or with no signal. Stored with the Cache
 // API in the page itself (not the service worker), which also works inside the Android app. Playback asks
 // `playableUrl` first: a saved recording plays from the device, anything else streams as before.
-import { Capacitor } from "@capacitor/core";
+// A recording saved before the voices were redone counts as not saved, but still plays when there is no signal.
 import { NARRATION_CLIPS } from "@/content/narrationManifest";
-import { PUBLIC_SITE_URL } from "@/lib/publicSite";
+import { clipPath } from "@/lib/narration";
 
 const AUDIO_CACHE = "nepsis-audio-v1";
 const CHANGE_EVENT = "nepsis:offline-audio-change";
@@ -12,9 +12,10 @@ function hasCacheApi() {
   return typeof caches !== "undefined";
 }
 
-function clipPath(reader: string, id: string) {
-  const base = Capacitor.isNativePlatform() ? PUBLIC_SITE_URL : "";
-  return `${base}/audio/${reader}/${id}.mp3`;
+/** Path and version, so an older recording under the same name is told apart. */
+function clipKey(url: string) {
+  const { pathname, search } = new URL(url, window.location.href);
+  return pathname + search;
 }
 
 /** The recordings a reader has, as the URLs the app plays. */
@@ -26,8 +27,8 @@ export async function savedClipCount(reader: string) {
   if (!hasCacheApi()) return 0;
   try {
     const cache = await caches.open(AUDIO_CACHE);
-    const keys = new Set((await cache.keys()).map((request) => new URL(request.url).pathname));
-    return readerClipUrls(reader).filter((url) => keys.has(new URL(url, window.location.href).pathname)).length;
+    const keys = new Set((await cache.keys()).map((request) => clipKey(request.url)));
+    return readerClipUrls(reader).filter((url) => keys.has(clipKey(url))).length;
   } catch {
     return 0;
   }
@@ -44,6 +45,8 @@ export async function saveReaderOffline(reader: string, onProgress?: (done: numb
       const response = await fetch(url);
       if (!response.ok) throw new Error(`Could not download a recording (${response.status}).`);
       await cache.put(url, response);
+      // The older recording goes only once the new one is saved.
+      await cache.delete(url.replace(/\?.*$/, ""));
     }
     done += 1;
     onProgress?.(done, urls.length);
@@ -54,7 +57,7 @@ export async function saveReaderOffline(reader: string, onProgress?: (done: numb
 export async function removeReaderOffline(reader: string) {
   if (!hasCacheApi()) return;
   const cache = await caches.open(AUDIO_CACHE);
-  await Promise.all(readerClipUrls(reader).map((url) => cache.delete(url)));
+  await Promise.all(readerClipUrls(reader).map((url) => cache.delete(url, { ignoreSearch: true })));
   window.dispatchEvent(new Event(CHANGE_EVENT));
 }
 
@@ -71,7 +74,8 @@ export async function playableUrl(url: string): Promise<string> {
   const known = objectUrls.get(url);
   if (known) return known;
   try {
-    const cached = await (await caches.open(AUDIO_CACHE)).match(url);
+    const cache = await caches.open(AUDIO_CACHE);
+    const cached = (await cache.match(url)) ?? (navigator.onLine ? undefined : await cache.match(url, { ignoreSearch: true }));
     if (!cached) return url;
     const local = URL.createObjectURL(await cached.blob());
     objectUrls.set(url, local);

@@ -10,7 +10,7 @@ import path from "node:path";
 const ROOT = path.resolve(import.meta.dirname, "../..");
 const OUT = path.join(ROOT, "narration-samples");
 const API = "https://api.elevenlabs.io/v1";
-const MODEL = "eleven_multilingual_v2";
+const MODEL = "eleven_v4";
 
 function readKey() {
   if (process.env.ELEVENLABS_API_KEY) return process.env.ELEVENLABS_API_KEY.trim();
@@ -80,7 +80,7 @@ for (const voice of chosen) {
     body: JSON.stringify({
       text: SAMPLE,
       model_id: MODEL,
-      voice_settings: { stability: 0.6, similarity_boost: 0.75, style: 0, use_speaker_boost: true, speed: 0.9 },
+      voice_settings: { stability: 0.5, similarity_boost: 0.75 },
     }),
   });
   const file = path.join(OUT, `${voice.name.split(/\s+/)[0].toLowerCase()}.mp3`);

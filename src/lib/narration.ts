@@ -47,6 +47,18 @@ export function useReader(): [ReaderId, (id: ReaderId) => void] {
   return [reader, setReader];
 }
 
+/**
+ * Goes up when recordings are made again under the same file names (4: ElevenLabs v4, Dec 2026), so a browser or an
+ * offline save holding the older recording fetches the new one.
+ */
+export const RECORDING_VERSION = 4;
+
+/** The address of one recording, on the website for the Android app. */
+export function clipPath(reader: string, id: string) {
+  const base = Capacitor.isNativePlatform() ? PUBLIC_SITE_URL : "";
+  return `${base}/audio/${reader}/${id}.mp3?v=${RECORDING_VERSION}`;
+}
+
 const clipSets = new Map<string, Set<string>>();
 function clipsFor(reader: string) {
   let set = clipSets.get(reader);
@@ -67,6 +79,5 @@ export function clipUrl(reader: ReaderId, lines: string[], exact = false): strin
   const id = clipId(spokenText(lines));
   const voice = clipsFor(reader).has(id) ? reader : !exact && clipsFor("abba").has(id) ? "abba" : undefined;
   if (!voice) return undefined;
-  const base = Capacitor.isNativePlatform() ? PUBLIC_SITE_URL : "";
-  return `${base}/audio/${voice}/${id}.mp3`;
+  return clipPath(voice, id);
 }

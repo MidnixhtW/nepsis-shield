@@ -38,4 +38,26 @@ test.describe("production PWA", () => {
     await expect.poll(() => page.evaluate(() => caches.has("nepsis-shield-pwa-v0"))).toBe(false);
     expect(await page.evaluate(async () => Boolean(await (await caches.open("nepsis-audio-v1")).match("/audio/abba/saved.mp3")))).toBe(true);
   });
+
+  test("a recording saved before the voices were redone plays offline, and the new one plays with a signal", async ({ page, context }) => {
+    await page.addInitScript(() => {
+      const played: string[] = [];
+      (window as unknown as { __played: string[] }).__played = played;
+      HTMLMediaElement.prototype.play = function play(this: HTMLMediaElement) {
+        played.push(this.src);
+        return Promise.resolve();
+      };
+    });
+    const played = () => page.evaluate(() => (window as unknown as { __played: string[] }).__played.at(-1) ?? "");
+    await page.goto("/pray?tab=prayers&section=shared", { waitUntil: "load" });
+    await page.evaluate(async () => {
+      await (await caches.open("nepsis-audio-v1")).put("/audio/abba/53ad909b969f2791.mp3", new Response("older"));
+    });
+    await page.getByRole("button", { name: "Listen to Repentance" }).click();
+    await expect.poll(played).toContain("/audio/abba/53ad909b969f2791.mp3?v=");
+    await page.getByRole("button", { name: "Stop listening to Repentance" }).click();
+    await context.setOffline(true);
+    await page.getByRole("button", { name: "Listen to Repentance" }).click();
+    await expect.poll(played).toMatch(/^blob:/);
+  });
 });
