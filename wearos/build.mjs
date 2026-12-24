@@ -19,6 +19,7 @@ const ROOT = dirname(fileURLToPath(import.meta.url));
 const FACES = {
   'st-michael': 'nepsis-st-michael.apk',
   'orthodox-digital': 'nepsis-orthodox-digital.apk',
+  'michael-traditions': 'nepsis-michael-ages.apk',
 };
 const exe = (name) => (process.platform === 'win32' ? `${name}.exe` : name);
 const run = (cmd, args, opts = {}) => execFileSync(cmd, args, { stdio: 'inherit', ...opts });
