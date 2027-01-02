@@ -1,4 +1,5 @@
 import { Link, Navigate } from "react-router";
+import { useEffect, useState } from "react";
 import { DayIconBanner } from "@/components/app/DayIconBanner";
 import { useDailyCalendar } from "@/hooks/useDailyCalendar";
 import { Capacitor } from "@capacitor/core";
@@ -9,7 +10,8 @@ import { LOOK_AROUND_STATE, ONBOARDING_KEY } from "@/lib/appEvents";
 import { getStoredItem } from "@/lib/deviceStorage";
 import { useSettings } from "@/hooks/useSettings";
 import { BEEN_HERE_KEY } from "@/lib/recentPlaces";
-import { buildFlow } from "@/content/dailyPrayerSteps";
+import { buildFlow, recommendedTime } from "@/content/dailyPrayerSteps";
+import { getTradition } from "@/lib/tradition";
 import type { ChurchCalendar } from "@/lib/fastingSeasons";
 import { TRUST_LINE } from "@/lib/trustLine";
 import css from "./Home.module.css";
@@ -27,16 +29,22 @@ function shouldSkipHome() {
 }
 
 // The main way in starts the short setup (church, calendar, rule, look); "Open the app" in the header looks around first.
-function StartButton() {
+function StartButton({ western }: { western: boolean }) {
+  const [destination, setDestination] = useState("/pray?tab=daily");
+  useEffect(() => {
+    const time = recommendedTime();
+    const westernTabs = { morning: "lauds-west", evening: "vespers-west", night: "compline-west" };
+    setDestination(western ? `/pray?tab=${westernTabs[time]}` : `/pray?tab=daily&begin=${time}`);
+  }, [western]);
   return (
     <Button asChild className={css.startButton}>
-      <Link to="/today">Set up your prayers</Link>
+      <Link to={destination}>Start praying</Link>
     </Button>
   );
 }
 
 // The page opens on what the app is and the one button, so both sit in the first screen of a phone.
-function HeroStatement() {
+function HeroStatement({ western }: { western: boolean }) {
   return (
     <div className={css.hero}>
       <h1 className={css.heroTitle}>Orthodox prayer for every day</h1>
@@ -45,8 +53,10 @@ function HeroStatement() {
         no signal.
       </p>
       <div className={css.heroAction}>
-        <StartButton />
+        <StartButton western={western} />
+        <Link to="/today" className={css.setupLink}>Set up your prayer rule</Link>
         <p className={css.trust}>{TRUST_LINE}</p>
+        <p className={css.serviceNote}>Includes prayers for military members, first responders and chaplains.</p>
       </div>
     </div>
   );
@@ -64,7 +74,8 @@ function TodayHeroLive() {
         .join(" and ")
     : "";
   return (
-    <section aria-label="Today" className={classes(css.hero, css.heroLive)}>
+    <section aria-label="Today preview" className={classes(css.hero, css.heroLive)}>
+      <p className={css.previewLabel}>Today in the Church</p>
       <DayIconBanner
         headingLevel="h2"
         today={today}
@@ -121,8 +132,10 @@ export default function Home() {
       </header>
 
       <main id="main-content">
-        <HeroStatement />
-        <TodayHeroLive />
+        <div className={css.intro}>
+          <HeroStatement western={getTradition(settings) === "western-rite"} />
+          <TodayHeroLive />
+        </div>
 
         <section aria-labelledby="what-it-is">
           <div className={css.about}>

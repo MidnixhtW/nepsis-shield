@@ -59,7 +59,7 @@
 }
 
 .heroLive {
-  padding-top: 0;
+  padding-top: var(--space-4);
 }
 
 .heroTitle {
@@ -115,12 +115,78 @@
   margin-top: var(--space-5);
 }
 
+.setupLink {
+  display: flex;
+  width: fit-content;
+  min-height: var(--tap);
+  align-items: center;
+  margin-top: var(--space-2);
+  color: hsl(var(--ink));
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.serviceNote {
+  margin-top: var(--space-3);
+  font-size: var(--text-sm);
+  line-height: var(--leading-body);
+  color: hsl(var(--ink));
+}
+
+.previewLabel {
+  margin-bottom: var(--space-3);
+  font-family: var(--font-heading);
+  font-size: var(--text-base);
+  font-weight: 600;
+  color: hsl(var(--gilt));
+}
+
+/* Keep the icon and its calendar information together on phones. */
+@media (min-width: 22rem) {
+  .heroLive > section {
+    display: grid;
+    grid-template-columns: minmax(6rem, 0.8fr) minmax(0, 1.2fr);
+    align-items: center;
+    gap: var(--space-4);
+  }
+
+  .heroLive > section > figure {
+    min-width: 0;
+    width: 100%;
+  }
+
+  .heroLive > section > figure img {
+    width: auto;
+    max-width: calc(100% - 8px);
+    height: auto;
+    max-height: 19rem;
+  }
+}
+
+@media (min-width: 64rem) {
+  .intro {
+    display: grid;
+    max-width: var(--page-width);
+    margin-inline: auto;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: center;
+    gap: 2rem;
+    padding-block: 2rem;
+  }
+
+  .heroLive {
+    width: 100%;
+    border-left: 1px solid hsl(var(--rule));
+    padding-top: var(--space-6);
+  }
+}
+
 .trust {
   margin-top: var(--space-3);
   max-width: 34rem;
   font-size: var(--text-sm);
   line-height: var(--leading-body);
-  color: hsl(var(--ink-soft));
+  color: hsl(var(--ink));
 }
 
 .excerpt {
@@ -194,10 +260,6 @@
   .hero {
     padding-inline: var(--space-6);
     padding-top: var(--space-6);
-  }
-
-  .heroLive {
-    padding-top: 0;
   }
 
   .about {
