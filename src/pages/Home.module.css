@@ -59,7 +59,7 @@
 }
 
 .heroLive {
-  padding-top: 0;
+  padding-top: var(--space-4);
 }
 
 .heroTitle {
@@ -139,10 +139,6 @@
   font-size: var(--text-base);
   font-weight: 600;
   color: hsl(var(--gilt));
-}
-
-.heroLive {
-  padding-top: var(--space-4);
 }
 
 /* Keep the icon and its calendar information together on phones. */
@@ -264,10 +260,6 @@
   .hero {
     padding-inline: var(--space-6);
     padding-top: var(--space-6);
-  }
-
-  .heroLive {
-    padding-top: 0;
   }
 
   .about {
